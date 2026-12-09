@@ -222,12 +222,22 @@
     "evidence": {
       "adverts": 608,
       "profil_block": 525,
-      "state_a_german_requirement": 17,
+      "state_a_german_requirement": 18,
       "name_a_cefr_level": 10,
       "b2": 8,
       "c1": 2,
-      "name_an_actionable_recognition_route": 5,
-      "note": "2.8 per cent state a level and 0.8 per cent name the route, so the advert layer is thin by nature and must never be presented as covering the country."
+      "state_a_requirement_without_a_level": 8,
+      "explain_the_recognition_route": 0,
+      "employer_support_in_the_recognition_process": 2,
+      "uses_Anerkennung_to_mean_the_german_qualification": 8,
+      "note": "2.9 per cent of the corpus states a level and none of it explains the recognition route, so the advert layer is thin by nature and must never be presented as covering the country. Recounted from the adverts themselves on 2026-12-09 after the two blocks in this file were found to disagree.",
+      "patterns": {
+        "state_a_german_requirement": "case-insensitive: (deutsch|german) within 60 characters of (kenntnis|sprache|niveau|fliessend|wort und schrift|erforderlich|voraussetzung), or the reverse within 40 characters. The narrower pattern (deutschkenntnis|sprachkenntnis) gives 16; the broader one catches adverts such as a Charite advert requiring 'verhandlungssicher ... in deutscher Sprache', which states a requirement without the noun.",
+        "name_a_cefr_level": "word-boundary \\b(A1|A2|B1|B2|C1|C2)\\b anywhere in the advert text; every hit was checked by hand and all ten are attached to a German language requirement",
+        "explain_the_recognition_route": "an advert that describes the Anerkennung route itself. Ten adverts match (anerkennung|gleichwertigkeit|kenntnispruefung|anpassungslehrgang|defizitbescheid|berufsanerkennung), but eight use 'Anerkennung' to mean the German state qualification the applicant must already hold ('staatliche Anerkennung als Gesundheits- und Krankenpfleger'), and two advertise a role or support in the Anerkennungsverfahren. None explains the route.",
+        "denominator": "the 608 .txt files in /downloads/nursegulf/deprofil/, one per German advert in the feed"
+      },
+      "corrections_made": "on 2026-12-09 this block said 17 adverts state a requirement and 5 name an actionable recognition route, and claims_the_page_may_make said a level is stated for 17 of 608 postings. The measured figures are 18 with a requirement, 10 with a level, and no advert explaining the route. Both blocks now carry the measured numbers."
     },
     "readable": {
       "definitions": {
@@ -1007,10 +1017,11 @@
   },
   "claims_the_page_may_make": [
     "this post fits your qualification and your clinical area",
-    "before you can be hired at all, this Land requires recognition and, where verified, a language level; the advert states a level for 17 of 608 postings and then the advert wins"
+    "before you can be hired at all, this Land requires recognition and, where verified, a language level; the advert itself states a level for 10 of the 608 postings and where it does the advert wins"
   ],
   "claims_the_page_may_not_make": [
-    "that a nurse matches a German job, without the recognition and language gates stated"
+    "that a nurse matches a German job, without the recognition and language gates stated",
+    "that the German adverts state a level as a rule. Ten of 608 do, and none of them explains how recognition works."
   ],
   "renderer_constraints": [
     "The feed carries a city, not a Land. The page may state the Land rule and show the Land table; it may not say which Land a posting is in, or what applies to the posting in front of the reader.",
