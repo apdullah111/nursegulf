@@ -31,3 +31,14 @@
   text-wrap: pretty;
 }
 
+
+/* The answer key for a question did not arrive. The question is not marked in that case, so the
+   note has to say so in words: an empty rationale under a marked answer reads as a wrong answer. */
+.qnote {
+  margin: var(--sp-3) 0 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid rgba(214, 92, 92, 0.45);
+  border-radius: 10px;
+}
+.qnote p { margin: 0 0 var(--sp-2); }
+.qnote p:last-child { margin-bottom: 0; }

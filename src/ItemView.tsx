@@ -146,8 +146,8 @@ function BowtieDiagram({ children, version }: { children: React.ReactNode; versi
 }
 
 export function ItemView({ item, answer, onChange, mode, reveal, disabled, locked, hideContext, letters, struck = [], onStrike, maxSelections = 0, onMaxHit }: Props) {
-  /* The answer key for this question arrives from the account database, one item at a time. */
-  useItemKeys([item]);
+  /* The answer key is asked for when the answer is checked, not when the question is drawn: a
+     visitor who never answers never asks for it, and a signed-out visitor cannot ask at all. */
   const isCase = !!item.caseId;
   const type = item.itemType;
   /* The Gulf practice bank carries formats the SNLE paper never shows: select-all, matrix, cloze,

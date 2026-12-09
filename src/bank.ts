@@ -320,11 +320,20 @@ const KEY_API = () => {
   const cfg = (typeof window !== 'undefined' && (window as any).NURSEGULF_AUTH) || {};
   const base = cfg.supabaseUrl || 'https://nqvloooqjaxdhyasmlvr.supabase.co';
   const anon = cfg.supabaseAnonKey || 'sb_publishable_A4FwNJlfVmdBnalGgp3dFg_RgB_J8Ax';
-  return { url: String(base).replace(/\/$/, '') + '/rest/v1/rpc/ng_key', anon };
+  /* The key is served to an account, not to the public. The page carries the signed-in account's
+     token when there is one; the anon key stays in the apikey header because that names the
+     project, but on its own it no longer gets an answer back. */
+  let token = '';
+  try {
+    const auth = (window as any).NurseGulfAuth;
+    const session = auth && typeof auth.getSession === 'function' ? auth.getSession() : null;
+    token = (session && session.access_token) || '';
+  } catch { token = ''; }
+  return { url: String(base).replace(/\/$/, '') + '/rest/v1/rpc/ng_key', anon, token };
 };
 
 const keyLoaded = new Set<string>();
-const keyPending = new Map<string, Promise<void>>();
+const keyPending = new Map<string, Promise<boolean>>();
 const keyListeners = new Set<() => void>();
 
 export const keyIsLoaded = (id: string) => keyLoaded.has(id);
@@ -365,25 +374,27 @@ function applyKey(item: Item, k: any) {
   keyLoaded.add(item.id);
 }
 
-/** The key for one item. Resolves immediately once that item's key is in hand. */
-export function ensureKey(item: Item): Promise<void> {
-  if (!item || !item.id) return Promise.resolve();
-  if (keyLoaded.has(item.id)) return Promise.resolve();
+/** The key for one item. Resolves true once that item's key is in hand, false when it did not
+    arrive (a session that ended, a network drop, a refusal), so the caller can say so instead of
+    marking an answer against an empty key. */
+export function ensureKey(item: Item): Promise<boolean> {
+  if (!item || !item.id) return Promise.resolve(false);
+  if (keyLoaded.has(item.id)) return Promise.resolve(true);
   const started = keyPending.get(item.id);
   if (started) return started;
   const api = KEY_API();
   const p = fetch(api.url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', apikey: api.anon, Authorization: 'Bearer ' + api.anon },
+    headers: { 'Content-Type': 'application/json', apikey: api.anon, Authorization: 'Bearer ' + (api.token || api.anon) },
     body: JSON.stringify({ p_item: item.id }),
   })
     .then((r) => (r.ok ? r.json() : null))
     .then((k) => { applyKey(item, k); keyListeners.forEach((fn) => fn()); })
-    /* A key that did not arrive leaves the question answerable and its feedback quiet, which is the
-       same state the review screen already shows while the rationale is still in flight. It is not
-       cached as loaded, so the next screen that asks tries again. */
+    /* A key that did not arrive is reported back as false rather than swallowed: the screen that
+       asked has to tell the reader, because an empty rationale under a marked answer reads as a
+       wrong answer. Nothing is cached as loaded, so the next screen that asks tries again. */
     .catch(() => {})
-    .then(() => { keyPending.delete(item.id); });
+    .then(() => { keyPending.delete(item.id); return keyLoaded.has(item.id); });
   keyPending.set(item.id, p);
   return p;
 }

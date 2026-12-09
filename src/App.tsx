@@ -1575,6 +1575,10 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
   /** answer and checked state per item, so Previous brings the item back as it was left */
   const [given, setGiven] = useState<Record<number, { pick: Answer; checked: boolean }>>({});
   const [correctCount, setCorrectCount] = useState(0);
+  /* Set when the answer key for the question could not be fetched. The answer is not marked in that
+     case: a marked answer with an empty rationale reads as a wrong answer, and a session that has
+     ended must be named rather than shown as a blank panel. */
+  const [keyProblem, setKeyProblem] = useState(false);
   const [rule, setRule] = useState<SataRule>(() => getSataRule());
   const pickRule = (r: SataRule) => { setSataRule(r); setRule(r); };
 
@@ -1723,9 +1727,17 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
   const setPick = (p: Answer) => setGiven((g) => ({ ...g, [i]: { pick: p, checked: false } }));
 
   const check = async () => {
-    /* The key for this question comes from the account database; it is normally already in hand,
-       because the item asked for it the moment it was on screen. */
-    await ensureKey(q);
+    /* The key for this question comes from the account database, and this is the only moment it is
+       asked for: the answer is in, so the key has a reason to leave the server. Signed out, the
+       button opens the account card instead of reaching here. */
+    const gotKey = await ensureKey(q);
+    if (!gotKey) {
+      /* Nothing is marked and nothing is counted: the reader is told the key did not arrive, and
+         told to sign in again, rather than shown an empty rationale under a marked answer. */
+      setKeyProblem(true);
+      return;
+    }
+    setKeyProblem(false);
     const ok = isCorrect(q, pick);
     setGiven((g) => ({ ...g, [i]: { pick, checked: true } }));
     setCorrectCount((c) => c + (ok ? 1 : 0));
@@ -1735,6 +1747,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
   const advance = () => {
     const nx = i + 1;
     setI(nx);
+    setKeyProblem(false);
     if (set[nx]) markSeen([set[nx].id]);
   };
 
@@ -1742,6 +1755,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
     const pv = i - 1;
     if (pv < 0) return;
     setI(pv);
+    setKeyProblem(false);
     if (set[pv]) markSeen([set[pv].id]);
   };
 
@@ -1775,6 +1789,17 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
         )}
         {checked && q.itemType === 'sata' && <SataSummary item={q} answer={pick} rule={rule} />}
         {checked && <Explanations item={q} />}
+        {keyProblem && (
+          <div className="qnote" role="alert">
+            <p>
+              We could not load the answer for this question, so nothing was marked and it does not
+              count as wrong. If your session has ended, sign in again, then press Check answer.
+            </p>
+            {signedOut && (
+              <button className="btn s" data-gate="" data-auth-open="" onClick={() => openAccountCard('signin')}>Sign in again</button>
+            )}
+          </div>
+        )}
         <div className="actions">
           <button className="btn s" onClick={back} disabled={i === 0}>Previous</button>
           {!checked
