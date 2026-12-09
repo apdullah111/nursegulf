@@ -29,3 +29,8 @@ These apply to every country file here, and to the page that renders them.
    nursing qualification table, its specialty list, the DHP eligibility table in Qatar, and Bahrain's
    per-title requirements. Download the document and read it as pages before concluding a table does
    not exist.
+9. **A timestamp moves when the content moves.** `built_at` in each file is set by
+   `python3 jobs/country-requirements/stamp.py`, which runs after any edit and before the commit.
+   On 9 Dec DE.json grew by 5,806 bytes while `built_at` still read 11:23, so the page's "as of
+   9 December" clause was backed by a clock that had not moved. A stale timestamp is worse than none,
+   because it looks like provenance.
