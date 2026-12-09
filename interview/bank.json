@@ -167,7 +167,7 @@
           "correct": 0,
           "why": "Tachycardia, hypotension and oliguria after surgery are hypovolaemia until proven otherwise, most often bleeding or third-spacing. The nurse's job is to recognise the pattern, check the wound, drains and haemoglobin, and get a review and fluid order fast.",
           "source": {
-            "label": "NICE CG50 Acutely ill adults in hospital: recognising and responding to deterioration (2007); read 8 Dec 2026 (NICE copyright, all rights reserved; download for private research, study or in-house use only, publication needs NICE permission)",
+            "label": "NICE CG50 Acutely ill adults in hospital: recognising and responding to deterioration (2007): observations monitored with a track and trigger system, a response triggered by the score or clinical concern, and hourly urine output considered in specific circumstances; reading this pattern as bleeding or hypovolaemia and ordering fluid is clinical practice, not CG50 wording; read 9 Dec 2026 (NICE copyright, all rights reserved; download for private research, study or in-house use only, publication needs NICE permission)",
             "url": "https://www.nice.org.uk/guidance/cg50"
           }
         },
@@ -199,7 +199,7 @@
             "Raise the bed rails on both sides of the bed and carry on with the rest of your round"
           ],
           "correct": 0,
-          "why": "Most falls are a patient trying to reach the toilet, water or the door. Staying with them and meeting the need removes the reason. Restraint is a last resort with legal and clinical conditions attached, and raised rails are themselves an entrapment risk.",
+          "why": "Most falls are a patient trying to reach the toilet, water or the door. Staying with them and meeting the need removes the reason. Restraint is a last resort with legal and clinical conditions attached, and raised rails do not remove the reason the patient is getting up.",
           "source": {
             "label": "GAHAR Handbook for Hospital Standards 2025, GSR.05 fall assessment and prevention and CSS.12 restraint and seclusion; read 8 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
@@ -4671,7 +4671,7 @@
         {
           "id": "daf-34",
           "origin": "generic",
-          "prompt": "Which entry in a clinical record meets the documentation standard?",
+          "prompt": "What is good practice for an entry in a clinical record?",
           "options": [
             "A block written at the end of the shift, with times estimated from memory",
             "A contemporaneous entry, written as the care is given, by the nurse",
@@ -4681,7 +4681,7 @@
           "correct": 1,
           "why": "The entry carries the time, what was observed, what was done, by whom and the response, written as it happens. Contemporaneous, timed, factual entries are what stand up when the record is examined months later, and a retrospective block loses both accuracy and credibility.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, IMT.08 and IMT.09 patient's medical record; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, IMT.09 medical record review: records are to be accurate, current, clinically pertinent and complete, with a sample reviewed at least quarterly for completeness and legibility of entries; contemporaneous, timed and signed entries are common record-keeping practice, not standard wording; read 8 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards",
@@ -4700,7 +4700,7 @@
           "correct": 1,
           "why": "Heparin is one of the medicines most often involved in serious harm. Independent double-checking, and the prescription being explicit in units, are the controls.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Medication Management and Safety; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, MMS.06 high-alert medications and concentrated electrolytes: anticoagulants are named as high-alert medicines, and the hospital needs a uniform process for their safe storage and administration, with strategies to prevent inadvertent use; the independent double-check of the drug, concentration, rate and prescription by a second registered nurse is common practice, not standard wording; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards",
@@ -4709,7 +4709,7 @@
         {
           "id": "daf-36",
           "origin": "generic",
-          "prompt": "Which insulin practice meets the standard?",
+          "prompt": "What is good practice for giving insulin?",
           "options": [
             "Sharing a pen between patients on the same bay, provided the needle and the cap are changed each time it is used by a patient",
             "Storing insulin correctly, using a pen or vial for one patient only, and double-checking the dose and the glucose before giving it",
@@ -4719,7 +4719,7 @@
           "correct": 1,
           "why": "Insulin errors are common and harmful. Single-patient pens, correct storage and a check against a current glucose reading are the safeguards.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Medication Management and Safety; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, MMS.06 high-alert medications and concentrated electrolytes: hypoglycaemic agents are named as high-alert medicines and the hospital needs a uniform process for their safe storage and administration; single-patient pens and the double check of dose and glucose are common practice, not standard wording; read 8 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards",
@@ -4728,7 +4728,7 @@
         {
           "id": "daf-37",
           "origin": "generic",
-          "prompt": "Two medicines have names that look and sound alike. What should be in place?",
+          "prompt": "Two medicines have names that look and sound alike. What control reduces the risk of picking the wrong one?",
           "options": [
             "Nothing, because the pharmacist will notice the difference when the chart is checked on the ward round",
             "Tall-man lettering, separated storage and a warning label, so the difference is visible at the point of choice",
@@ -4738,7 +4738,7 @@
           "correct": 1,
           "why": "Look-alike, sound-alike pairs are a recognised error source. Separation and visual differentiation at the point where the choice is made are the controls.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Medication Management and Safety; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, MMS.07 look-alike and sound-alike medications: the hospital needs a policy with a list of such medicines and storage, labelling and dispensing requirements, and the handbook names physical separation and tall-man lettering as methods some hospitals use; the warning label and the combination in the answer are common practice, not standard wording; read 8 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards",
@@ -4755,9 +4755,9 @@
             "Nothing if the stay was short and no medicine was changed while they were in, because the community prescription list is already correct and unchanged"
           ],
           "correct": 1,
-          "why": "Transitions are where medicines are lost or doubled. A reconciled list, explained and given to the patient, is the standard.",
+          "why": "Transitions are where medicines are lost or doubled. The standard requires reconciliation on admission, on transfer and at discharge, with the patient and family involved; a written list explained and given to the patient is common practice.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Medication Management and Safety; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, MMS.10 medication reconciliation across interfaces of care: reconciliation on admission against the best possible medication history, each time care is transferred, and on discharge by checking the discharge prescription against what was prescribed before and during the episode, with patients and family involved and changes recorded; teaching the patient and giving them the list is common practice, not standard wording; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards",
@@ -4795,7 +4795,7 @@
           "correct": 1,
           "why": "Contact with the surroundings counts as a moment even when the patient is never touched: the bed, the stand and the sheets are how organisms travel between patients on the same pair of hands.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Infection Prevention and Control; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, IPC.04 hand hygiene (GSR.22): the hospital's hand hygiene policy must cover the indications for hand hygiene and the monitoring of compliance, and the policy is built on the WHO five moments of hand hygiene, the fifth of which is after touching the patient's surroundings; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards",
@@ -4814,7 +4814,7 @@
           "correct": 1,
           "why": "The consent must match the procedure, be given by the right person and be understood. A signature that does not match the procedure is not consent, and the mismatch is resolved before the patient enters theatre.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Patient-Centeredness Culture; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, PCC.09 informed consent validity with PCC.08 informed consent: consent is valid only for the process it was taken for and becomes invalid when the plan of care changes or the person performing the procedure changes, with a process for taking a new one; stopping and escalating before the patient enters theatre is common practice, not standard wording; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards",
@@ -4852,7 +4852,7 @@
           "correct": 1,
           "why": "The bedside two-person check is the last barrier against a wrong-unit transfusion, and the patient is observed closely for the first fifteen minutes.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Medication Management and Safety; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, ICD.21 transfusion of blood and blood products: the policy must cover visually checking the bag for integrity, the rate of transfusion, recording the transfusion, and monitoring and reporting adverse events, and the compliance evidence requires bags checked before transfusion and the patient's condition monitored and recorded; the bedside check by two staff and the fifteen-minute observation are common practice, not standard wording; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards",
@@ -4909,7 +4909,7 @@
           "correct": 1,
           "why": "Reporting serves both the individual and the system. Incidents that are not recorded cannot be fixed.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Infection Prevention and Control; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, OGM.17 staff health programme: exposure control and management of work-related biological hazards such as blood-borne pathogens, and recording and management of staff incidents such as injuries with corrective action and measures to prevent recurrence; starting the exposure pathway in the same shift is common practice, not standard wording; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards",
@@ -4926,9 +4926,9 @@
             "Wait for the next ward round and ask the doctor to write the instruction themselves then"
           ],
           "correct": 1,
-          "why": "Verbal orders are read back in full and countersigned. For controlled drugs the policy is stricter still.",
+          "why": "Verbal and telephone orders are written down by the person receiving them, read back in full and confirmed by the ordering physician. A stricter local rule for controlled drugs is common practice and is set by the hospital's own policy.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Medication Management and Safety; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.02 verbal and telephone orders: documented by the receiver, read back by the receiver and confirmed by the ordering physician, with documentation and authentication requirements; the stricter rule for controlled drugs is common practice, not standard wording; read 8 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards",
@@ -4937,7 +4937,7 @@
         {
           "id": "daf-48",
           "origin": "generic",
-          "prompt": "A patient does not speak Arabic or English. What does the standard require for consent and teaching?",
+          "prompt": "A patient does not speak Arabic or English. What do you do for consent and teaching?",
           "options": [
             "A relative who speaks the language translates for them",
             "A qualified interpreter, with the conversation documented",
@@ -4947,7 +4947,7 @@
           "correct": 1,
           "why": "Consent and teaching must be understood, so the interpretation is qualified and the conversation is documented. Using a child or relative as interpreter undermines consent and confidentiality.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Patient-Centeredness Culture; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, PCC.08 informed consent and PCC.04 admission consent: consent is obtained in a manner and language that the patient understands, and admission consent is in writing in a language the patient understands; the qualified interpreter, the documentation and avoiding relatives as interpreters are common practice, not standard wording; read 8 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards",
@@ -4966,7 +4966,7 @@
           "correct": 1,
           "why": "Precautions are specific and audited. Shared equipment and hands are the route of spread, which is why dedicated equipment matters.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Infection Prevention and Control; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, IPC.12 transmission-based precautions: placement in the standardized isolation room or a labelled assigned area, appropriate PPE selected by risk assessment, hand hygiene, and staff trained in the precautions for that type of isolation; dedicated equipment kept in the room and cleaning of shared items are common practice, not standard wording; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards",
@@ -5921,7 +5921,7 @@
         {
           "id": "kasr-35",
           "origin": "generic",
-          "prompt": "What must a shift handover carry to meet the standard?",
+          "prompt": "What is good practice for a shift handover?",
           "options": [
             "A verbal summary of the diagnosis and of the treatment plan that the medical team has already written up in the notes, read from the file",
             "The current condition, recent observations and what has changed, the treatment given, what is pending, and the risks to watch, with the receiving nurse able to question it",
@@ -5929,9 +5929,9 @@
             "The next of kin and the contact address, so that the ward staff can reach the family quickly if anything changes during the night"
           ],
           "correct": 1,
-          "why": "The standard asks for the current condition, the changes, the treatment given and the outstanding risks, in a way the receiving nurse can question; a diagnosis list does not say what to watch.",
+          "why": "The standard asks for a standardised method such as SBAR, with an opportunity to ask and respond to questions. What the handover carries, the current condition, the changes, the treatment given and the outstanding risks, is practice, and a diagnosis list does not say what to watch.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.04 handover communication; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.04 handover communication: a standardised method such as SBAR used between shifts and between departments, with an opportunity to ask and respond to questions, and the process recorded; the content list in the answer is common practice, not standard wording; read 8 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards"
@@ -5947,9 +5947,9 @@
             "When a member of the family raises it with the nurse, and again at discharge"
           ],
           "correct": 1,
-          "why": "The risk changes with the patient; transfer, a fall and any change in condition or drugs are the moments to reassess and adjust the plan.",
+          "why": "The standard requires the risk of falling to be assessed on admission and periodically reassessed, at the frequency the hospital's own policy sets. Reassessing on transfer, after a fall and when the condition or medicines change is common practice, and it is what a good policy builds in.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.05 fall assessment and prevention; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.05 fall assessment and prevention: risk assessed on admission and periodically reassessed, with the frequency set by the hospital policy; the further triggers in the answer are common practice, not standard wording; read 8 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards"
@@ -6019,9 +6019,9 @@
             "It applies only to major surgery, and to the procedures that are done under a general anaesthetic on that list"
           ],
           "correct": 1,
-          "why": "The time-out happens before the start, with the team present, and checks identity, site, procedure, consent, allergies and what is needed on the table.",
+          "why": "GSR.16 requires the time-out just before the start, after induction, with the team including the nurse, to verify the right patient, procedure, site and side and that prophylactic antibiotics have been given where they apply. Consent, imaging and implants are checked in the pre-operative verification under SAS.06, and checking allergies is common practice.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.16 time-out and sign-out; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, GSR.16 time-out and sign-out (SAS.07): right patient, surgery, site and side and prophylactic antibiotics, just before the start and after induction; SAS.06 pre-operative checklist: informed consent, results of investigations and diagnostic imaging, implantable devices and special prostheses; allergies at the time-out are common practice, not standard wording; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards"
@@ -6039,7 +6039,7 @@
           "correct": 1,
           "why": "Near misses are the cheapest warning a hospital gets; a no-blame reporting route is what turns one person's catch into a system fix.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Medication Management and Safety; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, MMS.17 medication errors, near misses and medication therapy problems: detected, reported and acted upon, with a standardized reporting format; OGM.14 culture of safety and quality: a blame-free environment where errors and near misses are treated as learning opportunities; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards"
@@ -6057,7 +6057,7 @@
           "correct": 0,
           "why": "An independent second check of the drug, dose, route and pump setting is the control for the medicines that cause the most harm when they are wrong.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Medication Management and Safety; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, MMS.06 high-alert medications and concentrated electrolytes: anticoagulants, hypoglycaemic agents and concentrated electrolytes (such as potassium chloride at 2 mEq/mL or more) are named as high-risk, with a uniform process for safe storage and administration; the independent second-nurse check is common practice, not standard wording; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards"
@@ -6075,7 +6075,7 @@
           "correct": 1,
           "why": "Reconciliation at admission, transfer and discharge is where omissions and duplicates are caught; doing it at one point only leaves the other transitions open.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Medication Management and Safety; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, MMS.10 medication reconciliation across interfaces of care: reconciliation on admission against the best possible medication history, during the episode of care each time care is transferred, and on discharge; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards"
@@ -6093,7 +6093,7 @@
           "correct": 1,
           "why": "Compliance is measured where transmission happens and the result goes back to the people who can change it; posters and purchase counts say nothing about practice.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Infection Prevention and Control; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, IPC.04 hand hygiene (GSR.22): the policy must cover monitoring the compliance, and the surveyor observes compliance with technique and the WHO five moments using the WHO observation audit tool; feeding the result back to the team and acting on it is common practice, not standard wording; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards"
@@ -6111,7 +6111,7 @@
           "correct": 0,
           "why": "Sterility depends on everything that touches the field, on the field staying in view and dry, and on replacing anything doubtful; a wet field and reaching across it both carry contamination.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Infection Prevention and Control; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, IPC.10 aseptic technique: staff must prevent inadvertent breaks in aseptic technique and alert others when the field or objects are potentially contaminated, and surgical asepsis uses a sterile technique to prevent the transfer of organisms; keeping the field in view and dry and replacing anything doubtful are common practice, not standard wording; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards"
@@ -6129,7 +6129,7 @@
           "correct": 0,
           "why": "Precautions only work if everyone entering knows what they are and the equipment stays with the patient; a note in the file never reaches the porter, the visitor or the cleaner.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Infection Prevention and Control; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, IPC.12 transmission-based precautions: patients with suspected or confirmed communicable disease are identified and separated in labelled assigned areas or rooms, with PPE and hand hygiene according to the type of isolation; naming the precautions on signage at the door and keeping equipment in the room are common practice, not standard wording; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards"
@@ -6145,9 +6145,9 @@
             "Consent can be taken afterwards, once the operation is over, if the patient agrees to it at that point"
           ],
           "correct": 0,
-          "why": "The doctor explains, the patient signs, the witness confirms the process, and the record shows who explained what and when; a relative signing for a competent adult, or consent after the fact, is not consent.",
+          "why": "The doctor explains the risks, benefits and alternatives, the patient signs, a witness confirms the process, and the record shows who explained what and when. The standard requires the hospital to define which procedures need consent and what the patient is told, and it allows consent from someone other than the patient only in defined situations under the law and the hospital's policy. A relative signing for every adult patient, or consent taken after the operation, is not what it describes.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, PCC.08 informed consent; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, PCC.08 informed consent: the hospital defines which procedures need consent, the information the patient is given (success, risks, benefits, alternatives), and the situations where someone other than the patient may consent; the witness and the who-explained entry are common practice, not standard wording; read 8 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards"
@@ -6165,7 +6165,7 @@
           "correct": 1,
           "why": "A complaint is answered by being heard, recorded, given a route and a time, and acted on; dismissing it or making promises nobody can keep is how a complaint becomes a legal case.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Patient-Centeredness Culture; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, PCC.16 complaints and suggestions: a defined process with mechanisms to inform patients and families of the channels, tracking of the complaint, a named responsibility for responding, and a timeframe for giving feedback to the patient; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards"
@@ -6183,7 +6183,7 @@
           "correct": 0,
           "why": "Privacy is a right rather than a convenience: screening, minimal exposure and asking the patient before anyone else stays are what respect it on a busy ward.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, Patient-Centeredness Culture; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, PCC.13 dignity, privacy and confidentiality: privacy is protected during clinical interviews, examinations, procedures and transport, patients may want privacy from other staff, other patients or accompanying family, and the surveyor observes examinations to check that privacy is maintained; screening the patient and keeping exposure to what the examination needs is common practice, not standard wording; read 9 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards"
@@ -6201,7 +6201,7 @@
           "correct": 1,
           "why": "A record is evidence: complete, timed and signed entries, corrections that leave the original readable, and no erasure or delay; a record written from memory at the end of a shift is worth little.",
           "source": {
-            "label": "GAHAR Handbook for Hospital Standards 2025, IMT.08 and IMT.09 patient's medical record; read 8 Dec 2026 (no reuse terms stated)",
+            "label": "GAHAR Handbook for Hospital Standards 2025, IMT.08 medical record management (uniform contents and order, standardized entries) and IMT.09 medical record review; the entry and correction rules in the answer are common record-keeping practice, not standard wording; read 8 Dec 2026 (no reuse terms stated)",
             "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
           },
           "basis": "standards"
@@ -7472,11 +7472,11 @@
             "Wait for the troponin result before involving the doctor"
           ],
           "correct": 1,
-          "why": "Suspected acute coronary syndrome is a time-critical pathway: immediate assessment, an ECG without delay and aspirin as prescribed. Walking a patient with possible ischaemia to test the pain is unsafe, and the troponin does not come before the ECG.",
+          "why": "NICE says to start management immediately when an acute coronary syndrome is suspected, take a resting 12-lead ECG as soon as possible, offer aspirin 300 mg unless there is clear evidence of allergy, and monitor pulse, blood pressure, rhythm and saturation until a firm diagnosis is made. Troponin is taken on arrival alongside the ECG, so it is not a reason to wait or to delay the doctor. Sending a patient to walk to the ECG room to see whether the pain worsens is not part of the pathway and risks harm.",
           "source": {
             "kind": "document",
-            "label": "NICE NG185 Acute coronary syndromes (2020, updated 2023); read 8 Dec 2026 (NICE copyright, all rights reserved; download for private research, study or in-house use only)",
-            "url": "https://www.nice.org.uk/guidance/ng185"
+            "label": "NICE CG95 Recent-onset chest pain of suspected cardiac origin: assessment and diagnosis, Recommendations: management started immediately, resting 12-lead ECG as soon as possible, aspirin 300 mg, monitoring until a firm diagnosis; read 9 Dec 2026 (NICE copyright, all rights reserved; download for private research, study or in-house use only)",
+            "url": "https://www.nice.org.uk/guidance/cg95/chapter/Recommendations"
           },
           "basis": "hospital"
         },
