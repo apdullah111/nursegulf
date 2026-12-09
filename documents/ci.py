@@ -7,9 +7,9 @@
       sweep that confirms 46 unchanged files moves every timestamp on the page and nothing else,
       and that must not produce a commit.
 
-  python3 documents/ci.py stale documents/manifest.json 7
-      true when the last committed sweep is older than seven days, so the page's sweep date cannot
-      sit still through a quiet fortnight and read as a mirror nobody has touched.
+  python3 documents/ci.py stale documents/manifest.json
+      true when the committed sweep date is an earlier UTC day than today, so the page's stamp
+      cannot sit still through a quiet week and read as a mirror nobody has touched.
 
   python3 documents/ci.py message documents/log.jsonl 41 [refresh]
       A commit subject and body built from the transitions appended to the log since line 41.
@@ -57,8 +57,16 @@ def fingerprint(path):
     print(hashlib.sha256(blob).hexdigest())
 
 
-def stale(path, days):
-    """Is the last committed sweep older than `days`? A missing manifest counts as stale."""
+def stale(path):
+    """Is the last committed sweep on an earlier UTC calendar date than today?
+
+    Dates, not ages, and that is deliberate. The re-check runs every five hours and a run that
+    changes nothing commits nothing, so a quiet week leaves the committed sweep date untouched
+    while every sweep still ran and the publisher was still checked. An age test would call that
+    week stale and re-date a page whose sweep never stopped; a date test asks the only question the
+    page's claim rests on, whether the stamp names today. A missing manifest still counts as stale:
+    no stamp at all is not a claim we can support.
+    """
     try:
         m = json.load(open(path, encoding='utf-8'))
     except (FileNotFoundError, ValueError):
@@ -75,8 +83,8 @@ def stale(path, days):
         return
     if when.tzinfo is None:
         when = when.replace(tzinfo=datetime.timezone.utc)
-    age = datetime.datetime.now(datetime.timezone.utc) - when
-    print('true' if age.days >= int(days) else 'false')
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    print('true' if when.astimezone(datetime.timezone.utc).date() < today else 'false')
 
 
 def counts_line(path):

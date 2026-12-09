@@ -79,6 +79,26 @@ and this zip must never overwrite them. Change the output path in `build-zip.sh`
   back to asking for every feed.
 - Supabase is called directly from the browser. No build-time secret is involved.
 
+### The publish is gated on CI, and that gate lives in `deploy-publish.sh`
+
+Nothing publishes unless the "build and smoke" workflow on the source branch has a completed run
+whose conclusion is `success` for the source commit the build names. The check is in
+`/downloads/nightly/deploy-publish.sh`, immediately after it reads `(source <sha>)` out of the
+message, and it fails closed: a run that has not appeared yet, a conclusion that is anything but
+success, an API that will not answer, and a ten-minute wait that runs out all stop the publish.
+"No answer yet" is not a pass. It was added on 9 December after three commits whose `build:site`
+failed reached production, because the deploy pushes to main and Pages serves main, so the smoke job
+gated nothing by itself.
+
+Deploying from a GitHub Actions workflow with `needs: smoke` was considered and declined, for three
+reasons that would have to change before it becomes the right answer. The Pages source can only be
+switched to GitHub Actions in repository settings, by a person with admin rights. An artifact has no
+exclude list, so the collector-owned paths (`jobs/`, `events/`, `scholarships/`, `diplomas/`, the
+forms state) would have to be overlaid from main after the build, which is `deploy-excludes.txt`
+written a second time in another language. And the only risk the artifact path closes that this gate
+does not is a push to main that bypasses the publish script; that risk is better answered by branch
+protection on main, which is the same settings change with far less machinery.
+
 ## Question bank
 
 - `public/bank/index.json` lists the batch files to load; the loader reads them in order and later

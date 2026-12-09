@@ -54,7 +54,7 @@ jobs:
       - name: what the page says now
         run: |
           python3 forms/ci.py fingerprint forms/manifest.json > /tmp/before.txt
-          python3 forms/ci.py stale forms/manifest.json 7 > /tmp/stale.txt
+          python3 forms/ci.py stale forms/manifest.json > /tmp/stale.txt
           cat forms/log.jsonl 2>/dev/null | wc -l > /tmp/log-start.txt
 
       - name: re-check the publishers and rebuild the page
@@ -80,7 +80,7 @@ jobs:
           elif [ "$stale" = true ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "reason=refresh" >> "$GITHUB_OUTPUT"
-            echo "Nothing changed, but the last committed sweep is over seven days old. Re-dating the page."
+            echo "Nothing changed, but the committed sweep date is not today. Re-dating the page."
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Nothing changed and the sweep date is recent. Nothing committed."
