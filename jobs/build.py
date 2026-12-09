@@ -1043,11 +1043,65 @@ def drk_de():
     print('drk_de candidates',len(cands),'read',len(out),file=sys.stderr)
     return out
 
+# ---------------- Asklepios (DE) ----------------
+# The careers site is a Next.js app whose job list comes from its own search endpoint: a POST with
+# the page's searchEndpoint id and paging. That endpoint answers a plain request with no cookies, so
+# the list is read directly; every posting is then fetched on its own page, where a schema.org
+# JobPosting block carries the title, the posting date, the closing date, the employer and the city.
+ASK_EP='/.rest/search/job/de/4bc0fdbd-f9f5-4f83-a5be-8ca06c8b2d5f'
+ASK_API='https://www.asklepios.com/api/search'
+def _ask_page(q,o,l=100):
+    body=json.dumps({'searchEndpoint':ASK_EP,'q':q,'o':o,'l':l,'filter':{}}).encode()
+    req=urllib.request.Request(ASK_API,data=body,method='POST',headers={
+        'Content-Type':'application/json','Accept':'application/json',
+        'Origin':'https://www.asklepios.com','Referer':'https://www.asklepios.com/karriere/jobs',
+        'User-Agent':DE_UA.get('User-Agent','Mozilla/5.0')})
+    with urllib.request.urlopen(req,timeout=30) as r:
+        return json.loads(r.read().decode('utf-8','replace'))
+def asklepios_de():
+    items={}
+    for q in ('Pflege','Pflegefachkraft','Krankenpfleger'):
+        o=0
+        while o<1500:
+            d=_ask_page(q,o)
+            its=d.get('items') or []
+            for it in its:
+                u=it.get('jobLink')
+                if u and u not in items: items[u]=it
+            o+=100
+            if o>=(d.get('count') or 0) or not its: break
+            time.sleep(0.3)
+        time.sleep(0.3)
+    cands=[(u,it) for u,it in items.items()
+           if it.get('title') and DE_NURSE.search(it['title']) and not DE_NOT_JOB.search(it['title'])]
+    def one(pair):
+        u,it=pair
+        try: s=_de_get(u)
+        except Exception: return None
+        js=_de_ld(s)
+        if not js: return None
+        x=js[0]
+        title=strip(html.unescape(x.get('title') or it.get('title') or ''))
+        if not DE_NURSE.search(title) or DE_NOT_JOB.search(title): return None
+        desc=re.sub(r'<[^>]+>',' ',x.get('description') or '')
+        org=x.get('hiringOrganization') or {}
+        org=org.get('name') if isinstance(org,dict) else None
+        city=_de_place(x) or (it.get('location') or '').strip()
+        return _de_row('Asklepios',strip(org or it.get('company') or 'Asklepios'),title,city,u,
+            (x.get('datePosted') or '')[:10] or None,(x.get('validThrough') or '')[:10] or None,
+            html.unescape(desc),x.get('employmentType'))
+    out=[]
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for r in ex.map(one,cands):
+            if r: out.append(r)
+    print('asklepios_de candidates',len(cands),'read',len(out),file=sys.stderr)
+    return out
+
 def germany():
     """Three routes, deduped on each advert's own identity (Charite Kennziffer in the URL,
     Vivantes slug, onlyfy job id), never on the title."""
     out=[]; seen=set()
-    for name,fn in (('charite',charite_de),('vivantes',vivantes_de),('onlyfy',onlyfy_de),('drk',drk_de)):
+    for name,fn in (('charite',charite_de),('vivantes',vivantes_de),('onlyfy',onlyfy_de),('drk',drk_de),('asklepios',asklepios_de)):
         p=os.path.join(CACHE,'de_'+name+'.json')
         part=None
         if os.path.exists(p) and not os.environ.get('FORCE') and time.time()-os.path.getmtime(p)<21600:
