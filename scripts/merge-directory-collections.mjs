@@ -53,8 +53,20 @@ const problems = [];
 if (!c.id || typeof c.id !== 'string') problems.push('collection.id is missing');
 if (c.kind !== 'hospital') problems.push(`collection.kind is ${JSON.stringify(c.kind)}, not "hospital"`);
 if (!c.name || typeof c.name !== 'string') problems.push('collection.name is missing');
-if (!Array.isArray(c.photos) || !c.photos.length) problems.push('collection.photos is empty: a hospital is published only with its own photograph');
-else if (!c.photos.some((p) => p && p.src === `photos/${c.id}.webp`)) problems.push(`collection.photos names no cover at photos/${c.id}.webp, so the hospital would not be published`);
+/* A card publishes on its own photograph, or on its own mark when the record declares one. The
+   renderer has always known that (heroMode in src/interview.ts); this door did not, and refused
+   every mark card the renderer would have drawn. The rule here is the renderer's rule and nothing
+   wider: a cover at photos/<id>.webp, or hero:"mark" together with a logo file that is on disk. A
+   declared mark with nothing behind it is the empty card the plate exists to avoid, so it fails. */
+const declaredMark = c.hero === 'mark';
+const hasCover = Array.isArray(c.photos) && c.photos.some((p) => p && p.src === `photos/${c.id}.webp`);
+const hasLogo = typeof c.logo === 'string' && c.logo.trim() !== '' && fs.existsSync(path.join(photoDir, c.logo));
+if (declaredMark) {
+  if (!hasLogo) problems.push(`collection declares hero "mark" but carries no logo on disk, so the card would publish with nothing to show`);
+} else if (!hasCover) {
+  if (!Array.isArray(c.photos) || !c.photos.length) problems.push('collection.photos is empty and the record declares no mark: a hospital publishes on its own photograph or on its own mark');
+  else problems.push(`collection.photos names no cover at photos/${c.id}.webp, so the hospital would not be published`);
+}
 for (const p of c.photos || []) {
   if (!p || !p.src) { problems.push('a photograph entry has no src'); continue; }
   if (!fs.existsSync(path.join(photoDir, p.src))) problems.push(`${p.src} is named in the collection but is not on disk`);
