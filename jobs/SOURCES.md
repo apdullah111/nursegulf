@@ -37,6 +37,55 @@ it, and that is the basis on which their postings are read. We never present as 
 an explicit block; this is the narrow case where the rule names other agents and not us. If Asklepios
 objects, their rows come out the same day.
 
+## Verdicts, one per source
+
+Of 3583 rows, 2197 rest on terms that have been read and passed, and 1386 sit on sources whose
+terms have not been read yet. Those are named below with the reason. A source whose terms fail the
+test is not in the feed at all; the failures are listed under "Boards left out, and why".
+
+| Source | Country | Rows | Verdict | What the terms say | Date read |
+|---|---|---|---|---|---|
+| CHS | US | 998 | **passed** | Read in full: a copyright assertion, and no clause forbidding copying or republishing. | 2026-12-09 |
+| Mayo Clinic | US | 357 | **passed** | One clause on sales ("prohibit sales to dealers or resellers"); nothing on copying or republishing. | 2026-12-09 |
+| Asklepios | DE | 336 | **passed** | Read in full: the careers Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
+| Vivantes Berlin | DE | 135 | **passed** | Read in full: the Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
+| Ramsay Health Care (SmartRecruiters) | AU | 132 | **passed** | Terms read: the clauses on content concern material users submit, with no prohibition on listing postings. | before 2026-12-09 |
+| Sheikh Shakhbout Medical City | AE | 68 | **passed** | No terms page exists; the site publishes a privacy policy only, so there is no prohibition to fail. | 2026-12-09 |
+| DRK Kliniken Berlin | DE | 58 | **passed** | Read in full: the Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
+| Aster DM Healthcare | AE/QA/OM | 40 | **passed** | Read in full: "All rights reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
+| Charite Berlin | DE | 23 | **passed** | Read in full: the Impressum carries a bare copyright notice, no prohibition found. | 2026-12-09 |
+| NMC Healthcare | AE | 19 | **passed** | Read in full: a bare copyright notice ("All Rights Reserved"), no prohibition found. | 2026-12-09 |
+| Fakeeh Care | SA | 13 | **passed** | Read in full: "All Rights Reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
+| KFSHRC | SA | 11 | **passed** | Read in full: no prohibition on copying or republishing. | before 2026-12-09 |
+| Saudi Hospital | JO | 4 | **passed** | Read in full: "All Rights Reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
+| Taiba | KW | 2 | **passed** | Read in full: "All rights reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
+| Muscat Private Hospital | OM | 1 | **passed** | Personal and non-commercial use only, with no ban on automated access: rows carry facts and a link, so the restriction is respected. | 2026-12-09 |
+| I Work for NSW (NSW public sector) | AU | 493 | *unread* | Terms page not read yet. | not read |
+| Te Whatu Ora | NZ | 232 | *unread* | Terms page not read yet. | not read |
+| careers.pageuppeople.com/532 (SA Health) | AU | 186 | *unread* | Terms page not read yet. | not read |
+| Queensland Health (SmartJobs) | AU | 108 | *unread* | Terms page not read yet. | not read |
+| search.jobs.wa.gov.au (WA Government Jobs) | AU | 59 | *unread* | Terms page not read yet. robots.txt crawl-delay is honoured (5 s). | not read |
+| careers.healthscope.com.au | AU | 56 | *unread* | Terms page not read yet. | not read |
+| Job Bank Canada | CA | 47 | *unread* | Terms page not reached: the site closes the connection on a plain fetch. | not read |
+| HSE | IE | 44 | *unread* | Terms page not read yet. | not read |
+| inPA | IT | 35 | *unread* | Terms page not read yet. | not read |
+| careers.monashhealth.org | AU | 22 | *unread* | Terms page not read yet. | not read |
+| careers.easternhealth.org.au | AU | 17 | *unread* | Terms page not read yet. | not read |
+| careers.wh.org.au | AU | 17 | *unread* | Terms page not read yet. | not read |
+| careers.alfredhealth.org.au | AU | 16 | *unread* | Terms page not read yet. | not read |
+| American Hospital Dubai | AE | 15 | *unread* | Home page answers 403; with the browser line. | not read |
+| HMG | SA | 9 | *unread* | Terms page is a JavaScript shell and has not been read yet. | not read |
+| Wuzzuf | EG | 6 | *unread* | Home page answers 403; with the browser line. | not read |
+| careers.rch.org.au | AU | 6 | *unread* | Terms page not read yet. | not read |
+| Forasna | EG | 4 | *unread* | Home page answers 403; with the browser line. | not read |
+| LAU MC | LB | 4 | *unread* | Site sits behind a WAF; the terms page has not been reached. | not read |
+| Bahrain Specialist Hospital | BH | 3 | *unread* | Site does not answer at all; passed to the deploy line as a dead domain. | not read |
+| JHAH | SA | 3 | *unread* | Terms page not read yet. | not read |
+| AMH | BH | 1 | *unread* | Only a privacy policy is published on the site; still looking for terms. | not read |
+| Badr Al Samaa Hospitals | OM | 1 | *unread* | Home page answers 403; with the browser line. | not read |
+| Ibn Al-Nafees | BH | 1 | *unread* | No terms page found on the site. | not read |
+| careers.petermac.org | AU | 1 | *unread* | Terms page not read yet. | not read |
+
 ## Boards in the feed
 
 ### Saudi Arabia (SA) - 36 postings

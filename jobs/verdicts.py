@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Build the verdict table at the top of SOURCES.md: one row per source, what its terms say and
+the date they were read. Unread sources stay in the table with the reason, so the page cannot
+overstate how much of the feed is settled."""
+import json,glob,re,sys
+PASS,FAIL,UNREAD='passed','failed','unread'
+V={
+ 'CHS':('US',PASS,'Read in full: a copyright assertion, and no clause forbidding copying or republishing.','2026-12-09'),
+ 'Mayo Clinic':('US',PASS,'One clause on sales ("prohibit sales to dealers or resellers"); nothing on copying or republishing.','2026-12-09'),
+ 'Sheikh Shakhbout Medical City':('AE',PASS,'No terms page exists; the site publishes a privacy policy only, so there is no prohibition to fail.','2026-12-09'),
+ 'NMC Healthcare':('AE',PASS,'Read in full: a bare copyright notice ("All Rights Reserved"), no prohibition found.','2026-12-09'),
+ 'Aster DM Healthcare':('AE/QA/OM',PASS,'Read in full: "All rights reserved" and no clause prohibiting copying or republishing.','2026-12-09'),
+ 'Fakeeh Care':('SA',PASS,'Read in full: "All Rights Reserved" and no clause prohibiting copying or republishing.','2026-12-09'),
+ 'Saudi Hospital':('JO',PASS,'Read in full: "All Rights Reserved" and no clause prohibiting copying or republishing.','2026-12-09'),
+ 'Taiba':('KW',PASS,'Read in full: "All rights reserved" and no clause prohibiting copying or republishing.','2026-12-09'),
+ 'KFSHRC':('SA',PASS,'Read in full: no prohibition on copying or republishing.','before 2026-12-09'),
+ 'Muscat Private Hospital':('OM',PASS,'Personal and non-commercial use only, with no ban on automated access: rows carry facts and a link, so the restriction is respected.','2026-12-09'),
+ 'Asklepios':('DE',PASS,'Read in full: the careers Impressum is a bare legal notice, no prohibition found.','2026-12-09'),
+ 'Vivantes Berlin':('DE',PASS,'Read in full: the Impressum is a bare legal notice, no prohibition found.','2026-12-09'),
+ 'DRK Kliniken Berlin':('DE',PASS,'Read in full: the Impressum is a bare legal notice, no prohibition found.','2026-12-09'),
+ 'Charite Berlin':('DE',PASS,'Read in full: the Impressum carries a bare copyright notice, no prohibition found.','2026-12-09'),
+ 'Ramsay Health Care (SmartRecruiters)':('AU',PASS,'Terms read: the clauses on content concern material users submit, with no prohibition on listing postings.','before 2026-12-09'),
+ 'I Work for NSW (NSW public sector)':('AU',UNREAD,'Terms page not read yet.',''),
+ 'careers.pageuppeople.com/532 (SA Health)':('AU',UNREAD,'Terms page not read yet.',''),
+ 'Queensland Health (SmartJobs)':('AU',UNREAD,'Terms page not read yet.',''),
+ 'search.jobs.wa.gov.au (WA Government Jobs)':('AU',UNREAD,'Terms page not read yet. robots.txt crawl-delay is honoured (5 s).',''),
+ 'careers.healthscope.com.au':('AU',UNREAD,'Terms page not read yet.',''),
+ 'careers.monashhealth.org':('AU',UNREAD,'Terms page not read yet.',''),
+ 'careers.easternhealth.org.au':('AU',UNREAD,'Terms page not read yet.',''),
+ 'careers.alfredhealth.org.au':('AU',UNREAD,'Terms page not read yet.',''),
+ 'careers.wh.org.au':('AU',UNREAD,'Terms page not read yet.',''),
+ 'careers.rch.org.au':('AU',UNREAD,'Terms page not read yet.',''),
+ 'careers.petermac.org':('AU',UNREAD,'Terms page not read yet.',''),
+ 'Te Whatu Ora':('NZ',UNREAD,'Terms page not read yet.',''),
+ 'Job Bank Canada':('CA',UNREAD,'Terms page not reached: the site closes the connection on a plain fetch.',''),
+ 'HSE':('IE',UNREAD,'Terms page not read yet.',''),
+ 'inPA':('IT',UNREAD,'Terms page not read yet.',''),
+ 'HMG':('SA',UNREAD,'Terms page is a JavaScript shell and has not been read yet.',''),
+ 'JHAH':('SA',UNREAD,'Terms page not read yet.',''),
+ 'American Hospital Dubai':('AE',UNREAD,'Home page answers 403; with the browser line.',''),
+ 'LAU MC':('LB',UNREAD,'Site sits behind a WAF; the terms page has not been reached.',''),
+ 'Bahrain Specialist Hospital':('BH',UNREAD,'Site does not answer at all; passed to the deploy line as a dead domain.',''),
+ 'AMH':('BH',UNREAD,'Only a privacy policy is published on the site; still looking for terms.',''),
+ 'Ibn Al-Nafees':('BH',UNREAD,'No terms page found on the site.',''),
+ 'Wuzzuf':('EG',UNREAD,'Home page answers 403; with the browser line.',''),
+ 'Forasna':('EG',UNREAD,'Home page answers 403; with the browser line.',''),
+ 'Badr Al Samaa Hospitals':('OM',UNREAD,'Home page answers 403; with the browser line.',''),
+}
+def main():
+    counts={}
+    for f in glob.glob('countries/*.json'):
+        d=json.load(open(f))
+        for r in d['jobs']:
+            counts.setdefault(r['source'],{}); counts[r['source']][r['country']]=counts[r['source']].get(r['country'],0)+1
+    missing=[s for s in counts if s not in V]
+    if missing: print('MISSING verdict for:',missing,file=sys.stderr)
+    order={PASS:0,UNREAD:1,FAIL:2}
+    rows=sorted(counts.items(),key=lambda kv:(order[V.get(kv[0],('',UNREAD,'',''))[1]],-sum(kv[1].values()),kv[0]))
+    lines=['| Source | Country | Rows | Verdict | What the terms say | Date read |','|---|---|---|---|---|---|']
+    label={PASS:'**passed**',UNREAD:'*unread*',FAIL:'**failed**'}
+    for s,cc in rows:
+        country,verdict,note,date=V.get(s,('',UNREAD,'Not read.',''))
+        lines.append(f'| {s} | {country} | {sum(cc.values())} | {label[verdict]} | {note} | {date or "not read"} |')
+    tot=sum(sum(cc.values()) for _,cc in counts.items())
+    up=sum(sum(cc.values()) for s,cc in counts.items() if V.get(s,('',UNREAD,'',''))[1]==UNREAD)
+    pp=sum(sum(cc.values()) for s,cc in counts.items() if V.get(s,('',UNREAD,'',''))[1]==PASS)
+    head=[f'Of {tot} rows, {pp} rest on terms that have been read and passed, and {up} sit on sources whose',
+          'terms have not been read yet. Those are named below with the reason. A source whose terms fail the',
+          'test is not in the feed at all; the failures are listed under "Boards left out, and why".','']
+    block='## Verdicts, one per source\n\n'+'\n'.join(head+lines)+'\n'
+    src=open('SOURCES.md').read()
+    src=re.sub(r'## Verdicts, one per source.*?\n(?=## )','',src,flags=re.S)
+    src=src.replace('## Boards in the feed',block+'\n## Boards in the feed',1)
+    open('SOURCES.md','w').write(src)
+    print(f'table written: {len(rows)} sources, {tot} rows, {pp} on read terms, {up} unread')
+if __name__=='__main__': main()
