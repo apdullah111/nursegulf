@@ -101,7 +101,10 @@ const hasPhotograph = (c: Collection): boolean => {
 
 const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string) => void }) => {
   const n = itemsOf(c).length;
-  const meta = [c.city, shownQuestions(c) ? `${shownQuestions(c)} questions` : 'Hiring route'].filter(Boolean).join(' · ');
+  /* The card says where the hospital is, and how many questions it holds only when it holds some.
+     It used to say "Hiring route" in the place the other cards say "20 questions", which on a card
+     with no questions read as the card admitting it had nothing. */
+  const meta = [c.city, c.country, shownQuestions(c) ? `${shownQuestions(c)} questions` : ''].filter(Boolean).join(' · ');
   const main = mainPhoto(c);
   const shown = main && photoMaxWidth(main.src) >= PHOTO_FLOOR ? main : null;
   return (
@@ -411,7 +414,7 @@ const CollectionPage = ({ c, go, mode, find }: { c: Collection; go: (n: string, 
         <div className="iv-hero-txt">
           <h1>{c.name}</h1>
           <p className="iv-sub">
-            {[c.city, shownQuestions(c) ? `${shownQuestions(c)} questions` : 'hiring route'].filter(Boolean).join(' · ')}
+            {[c.city, c.country, shownQuestions(c) ? `${shownQuestions(c)} questions` : ''].filter(Boolean).join(' · ')}
           </p>
         </div>
       </header>
