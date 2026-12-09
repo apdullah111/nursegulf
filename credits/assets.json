@@ -359,11 +359,12 @@
     "line": null,
     "page_path": "/interview/khoula-hospital/",
     "what": "none",
-    "decision": "no photograph: Oman Observer and Times of Oman pieces on the new buildings carry a prosthetics-fitting photograph with a patient in it, not the building; Times of Oman serves images at 700x400, which cannot make a 480-wide 4:5 crop; Wikimedia Commons has nothing.",
+    "decision": "no photograph: Oman Observer and Times of Oman pieces on the new buildings carry a prosthetics-fitting photograph with a patient in it, not the building; Times of Oman serves images at 700x400, which cannot make a 480-wide 4:5 crop; Wikimedia Commons has nothing. Superseded 9 December 2026 by the Ministry of Health photograph library: the hospital publishes its entrance on the ministry's own page.",
     "checked_at": "2026-12-08",
     "carries_image": false,
     "reason": "no_photograph",
-    "source_type": null
+    "source_type": null,
+    "superseded": true
   },
   {
     "hospital": "Muscat Private Hospital",
@@ -420,7 +421,8 @@
     "reason": "no_photograph",
     "variant": null,
     "source_kind": null,
-    "source_type": null
+    "source_type": null,
+    "superseded": true
   },
   {
     "hospital": "Badr Al Samaa Hospital",
@@ -2887,5 +2889,43 @@
     "reason": null,
     "checked_at": "2026-12-09",
     "decision": "Added 9 December 2026. Source 450x350, shipped at native aspect with a 320 sibling, no crop and no upscale; usable width for a 16:10 strip is 450."
+  },
+  {
+    "hospital": "Khoula Hospital",
+    "collection": "khoula-hospital",
+    "country": "Oman",
+    "kind": "photo",
+    "source_url": "https://moh.gov.om/media/xobfpl3t/",
+    "source_label": "the Ministry of Health's own photo library, Khoula Hospital page",
+    "image_url": "https://moh.gov.om/media/xobfpl3t/",
+    "licence": null,
+    "line": null,
+    "page_path": "/interview/khoula-hospital/",
+    "what": "cover photograph",
+    "decision": "Added 9 December 2026. The entrance sign with the national flag and the hospital buildings behind, an ambulance in front, no people in frame. 640x800 with 480 and 320 siblings and no 720, because the ministry original is 800x588 and a 720 would be an upscale.",
+    "checked_at": "2026-12-09",
+    "carries_image": true,
+    "people": false,
+    "reason": "cleared",
+    "source_type": "official"
+  },
+  {
+    "hospital": "Nizwa Hospital",
+    "collection": "nizwa-hospital",
+    "country": "Oman",
+    "kind": "photo",
+    "source_url": "https://moh.gov.om/media/25ibe5d0/",
+    "source_label": "the Ministry of Health's own photo library, Nizwa Hospital page",
+    "image_url": "https://moh.gov.om/media/25ibe5d0/",
+    "licence": null,
+    "line": null,
+    "page_path": "/interview/nizwa-hospital/",
+    "what": "cover photograph",
+    "decision": "Added 9 December 2026. A 4:5 crop from the ministry's 1627x1080 aerial of the complex, nobody in frame, 720x900 with 640, 480 and 320 siblings. The card carries no gallery: its entrance name stone is 275x183, which cannot fill a 320px gallery tile at 16:10 without upscaling, so it stays out.",
+    "checked_at": "2026-12-09",
+    "carries_image": true,
+    "people": false,
+    "reason": "cleared",
+    "source_type": "official"
   }
 ]
