@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Activate lifetime access · NurseGulf</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<!--
+  NurseGulf - the address the activation letter names: /redeem/.
+
+  A static file, not a route, so it is served on whatever host the site is on and needs no build
+  change. It exists because a letter that says "enter it at <address>/redeem" has to have a page
+  there: a dead address in a welcome letter is the worst first impression the site can make.
+
+  It carries the code from the link (?code=...) into the same dialog the account menu opens, so a
+  doctor can click through from the email and paste nothing at all. Signed out, it says so and
+  points at the site rather than showing a form that cannot work.
+-->
+<style>
+  :root { --c-bg:#070d10; --c-ink:#dceef2; --c-ink-2:#aac4c8; --c-ink-3:#7f979b; --c-line:rgba(220,238,242,.10); --c-surface:rgba(220,238,242,.045); --c-accent-bright:#2dd4bf; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:32px 20px;
+    background: radial-gradient(900px 420px at 50% -160px, rgba(45,212,191,.10), transparent 70%), var(--c-bg);
+    color:var(--c-ink); font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  .card { max-width:520px; width:100%; background:var(--c-surface); border:1px solid var(--c-line); border-radius:16px; padding:26px; }
+  h1 { font-size:22px; margin:0 0 10px; letter-spacing:-.2px; }
+  p { color:var(--c-ink-2); margin:0 0 14px; }
+  a { color:var(--c-accent-bright); }
+  .small { font-size:14px; color:var(--c-ink-3); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Activate lifetime access</h1>
+    <p id="line">Opening the activation box...</p>
+    <p class="small" id="back"><a href="../">Back to NurseGulf</a></p>
+  </main>
+
+<script>
+(function () {
+  'use strict';
+  var B = location.pathname.replace(/redeem\/.*$/, '');
+  var line = document.getElementById('line');
+  var tries = 0;
+
+  function codeFromUrl() {
+    try { return new URLSearchParams(location.search).get('code') || ''; } catch (e) { return ''; }
+  }
+
+  function load(src) {
+    return new Promise(function (done) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = s.onerror = function () { done(); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function session() {
+    var a = window.NurseGulfAuth;
+    return a && typeof a.getSession === 'function' ? a.getSession() : null;
+  }
+
+  function start() {
+    tries += 1;
+    var a = window.NurseGulfAuth, r = window.NurseGulfRedeem;
+    if (!a || !r) {
+      if (tries > 40) { line.textContent = 'The activation box did not load. Check your connection and reload this page.'; return; }
+      setTimeout(start, 300);
+      return;
+    }
+    var s = session();
+    if (!s) {
+      line.textContent = 'Sign in to NurseGulf first, then come back to this page and enter your code.';
+      var p = document.createElement('p');
+      p.className = 'small';
+      p.innerHTML = 'Open the <a href="../">NurseGulf home page</a> to sign in.';
+      document.querySelector('main').insertBefore(p, document.getElementById('back'));
+      return;
+    }
+    line.textContent = 'Paste your code below. It works once and locks to this account.';
+    r.open(codeFromUrl());
+  }
+
+  load(B + 'auth/vendor/supabase.js')
+    .then(function () { return load(B + 'auth/config.js'); })
+    .then(function () { return load(B + 'auth/ng-auth.js'); })
+    .then(function () { return load(B + 'auth/ng-redeem.js'); })
+    .then(function () { setTimeout(start, 120); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NurseGulf admin - activation codes</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<!--
+  NurseGulf - the owner's activation-code desk.
+
+  A static file, not a route: it is copied into the build like privacy.html, deliberately absent
+  from the sitemap (scripts/routes.mjs -> EXCLUDED_FROM_SITEMAP) and disallowed in robots.txt. It
+  is not linked from anywhere on the site, so the only way in is the address.
+
+  WHAT IT CAN AND CANNOT DO. Nothing here is the security: every call goes to a database function
+  that refuses anyone but the owner's account, so a stranger who finds this page gets a sign-in
+  prompt and then a refusal, and never a code. The page only decides what to show.
+
+  The code is shown once, at the moment it is minted. It is not stored in this page, not put in the
+  address bar, and the ledger below shows it masked. If it is lost, mint another one; that is
+  cheaper than a page that can reprint live codes.
+
+  It shares the site's session: the same storage key the accounts module uses, so being signed in
+  on the site is being signed in here.
+-->
+<style>
+  :root {
+    --c-bg: #070d10;
+    --c-surface: rgba(220, 238, 242, .045);
+    --c-surface-2: rgba(220, 238, 242, .07);
+    --c-line: rgba(220, 238, 242, .10);
+    --c-ink: #dceef2;
+    --c-ink-2: #aac4c8;
+    --c-ink-3: #7f979b;
+    --c-accent: #139487;
+    --c-accent-bright: #2dd4bf;
+    --c-warn: #f0b429;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(900px 420px at 50% -160px, rgba(45, 212, 191, .09), transparent 70%), var(--c-bg);
+    color: var(--c-ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 26px 22px 60px; }
+  h1 { font-size: 26px; margin: 8px 0 6px; letter-spacing: -.3px; }
+  .sub { color: var(--c-ink-3); margin: 0 0 26px; font-size: 15px; }
+  .card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 14px; padding: 18px; margin: 0 0 16px; }
+  label { display: block; font-size: 14px; color: var(--c-ink-2); margin-bottom: 7px; }
+  input[type=text] {
+    width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--c-line);
+    background: var(--c-surface-2); color: var(--c-ink); font: inherit;
+  }
+  input[type=text]:focus { outline: 2px solid var(--c-accent); outline-offset: 1px; }
+  button {
+    margin-top: 14px; padding: 11px 18px; border-radius: 10px; border: 0; cursor: pointer;
+    background: var(--c-accent); color: #eafcf9; font: inherit; font-weight: 600;
+  }
+  button:disabled { opacity: .55; cursor: default; }
+  button.ghost { background: transparent; border: 1px solid var(--c-line); color: var(--c-ink-2); font-weight: 500; }
+  .code {
+    font: 600 26px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: 2px; word-break: break-all; margin: 6px 0 10px; color: #eafcf9;
+  }
+  .warn { color: var(--c-warn); font-size: 14px; margin: 0; }
+  .muted { color: var(--c-ink-3); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--c-line); vertical-align: top; }
+  th { color: var(--c-ink-3); font-weight: 500; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .hide { display: none !important; }
+  .err { color: #ff8f8f; font-size: 14px; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Activation codes</h1>
+  <p class="sub">Lifetime access, minted one at a time. Owner only.</p>
+
+  <div id="state" class="card">
+    <p class="muted" id="stateText">Checking your session...</p>
+  </div>
+
+  <div id="desk" class="hide">
+    <div class="card">
+      <label for="note">Who is it for? (optional, for your own ledger)</label>
+      <input type="text" id="note" placeholder="Dr. Ahmed - ECU, 9 Dec" autocomplete="off">
+      <button id="mint">Mint a code</button>
+      <p class="err hide" id="mintErr"></p>
+    </div>
+
+    <div class="card hide" id="result">
+      <p class="muted" style="margin:0 0 4px;">New code - shown once</p>
+      <div class="code" id="code"></div>
+      <button class="ghost" id="copy">Copy</button>
+      <p class="warn" style="margin-top:12px;">This is the only time this page shows it. It is not saved anywhere you can read it back here. Lost it? Mint another.</p>
+    </div>
+
+    <div class="card">
+      <p class="muted" style="margin:0 0 10px;">Every code, newest first. Codes are masked here.</p>
+      <table>
+        <thead><tr><th>Code</th><th>For</th><th>Minted</th><th>Redeemed by</th></tr></thead>
+        <tbody id="ledger"><tr><td colspan="4" class="muted">Loading...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="../auth/vendor/supabase.js"></script>
+<script src="../auth/config.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var OWNER = 'apdullahhassan8@gmail.com';
+  var CFG = window.NURSEGULF_AUTH || {};
+  var state = document.getElementById('state');
+  var stateText = document.getElementById('stateText');
+  var desk = document.getElementById('desk');
+
+  function fail(msg) { stateText.textContent = msg; }
+
+  if (!window.supabase || typeof window.supabase.createClient !== 'function' || !CFG.supabaseUrl) {
+    fail('The account tools did not load. Reload the page.');
+    return;
+  }
+
+  /* The same storage key the accounts module uses, so this page sees the session the site holds. */
+  var client = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: 'pkce', storageKey: 'nursegulf-auth' }
+  });
+
+  function who(session) {
+    var u = session && session.user;
+    return u && u.email ? String(u.email).toLowerCase() : '';
+  }
+
+  function ready(session) {
+    state.classList.add('hide');
+    desk.classList.remove('hide');
+    loadLedger();
+  }
+
+  function mask(code) {
+    var s = String(code || '');
+    if (s.length < 8) return s;
+    return s.slice(0, 4) + '-****-****-' + s.slice(-4);
+  }
+
+  function loadLedger() {
+    client.rpc('ng_lifetime_ledger').then(function (res) {
+      var body = document.getElementById('ledger');
+      if (res.error) { body.innerHTML = '<tr><td colspan="4" class="muted">The ledger could not be read just now.</td></tr>'; return; }
+      var rows = res.data;
+      if (typeof rows === 'string') { try { rows = JSON.parse(rows); } catch (e) { rows = []; } }
+      if (!rows || !rows.length) { body.innerHTML = '<tr><td colspan="4" class="muted">No codes yet.</td></tr>'; return; }
+      body.innerHTML = '';
+      rows.forEach(function (r) {
+        var tr = document.createElement('tr');
+        [mask(r.code), r.note || '-', String(r.minted_at || '').slice(0, 16).replace('T', ' '),
+         r.email || (r.redeemed_at ? 'redeemed' : 'not yet')].forEach(function (v) {
+          var td = document.createElement('td');
+          td.textContent = v;
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    });
+  }
+
+  client.auth.getSession().then(function (res) {
+    var session = res && res.data ? res.data.session : null;
+    if (!session) {
+      fail('Sign in on the site first, then come back to this page.');
+      return;
+    }
+    if (who(session) !== OWNER) {
+      fail('This page is for the site owner.');
+      return;
+    }
+    ready(session);
+  }, function () { fail('The session could not be read. Reload the page.'); });
+
+  document.getElementById('mint').addEventListener('click', function () {
+    var btn = this;
+    var err = document.getElementById('mintErr');
+    var note = document.getElementById('note').value.trim();
+    err.classList.add('hide');
+    btn.disabled = true;
+    btn.textContent = 'Minting...';
+    client.rpc('ng_mint_lifetime_code', { p_note: note || null }).then(function (res) {
+      btn.disabled = false;
+      btn.textContent = 'Mint a code';
+      if (res.error) { err.textContent = 'That did not work: ' + res.error.message; err.classList.remove('hide'); return; }
+      var out = res.data || {};
+      if (!out.ok) { err.textContent = 'The database refused to mint one.'; err.classList.remove('hide'); return; }
+      document.getElementById('code').textContent = out.code;
+      document.getElementById('result').classList.remove('hide');
+      document.getElementById('note').value = '';
+      loadLedger();
+    }, function () {
+      btn.disabled = false;
+      btn.textContent = 'Mint a code';
+      err.textContent = 'No connection to the server. Try again.';
+      err.classList.remove('hide');
+    });
+  });
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var text = document.getElementById('code').textContent;
+    var btn = this;
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+    else done();
+  });
+})();
+</script>
+</body>
+</html>
