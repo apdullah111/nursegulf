@@ -1,0 +1,196 @@
+{
+  "collection": {
+    "id": "stanford-hospital",
+    "name": "Stanford Hospital",
+    "city": "Stanford, California",
+    "country": "United States",
+    "kind": "hospital",
+    "logo": "photos/stanford-hospital-logo.svg",
+    "photos": [],
+    "short": "An academic health system hospital in the Bay Area.",
+    "profile": "Stanford Hospital stands on the Stanford Medicine campus in Palo Alto, with 600 inpatient beds and its main inpatient building at 500 Pasteur Drive, opened for patient care in 2019. Its own figures count 53 operating rooms, about 72,500 adult and 16,300 paediatric emergency visits a year, and around 450 patients flown in annually by Life Flight, and it describes itself as the only Level 1 trauma centre between San Francisco and San Jose.",
+    "hiring": {
+      "lines": [
+        "Stanford Health Care recruits through its own careers site, which lists the openings it has across the organisation."
+      ]
+    },
+    "hiring_checked_at": "2026-12-09",
+    "note": "There is no published interview set for this hospital. Everything here is preparation: trauma and acute ward work, drawn from UK and WHO guidance, and the questions asked in nursing interviews everywhere. Nothing here is a claim about what this hospital asks.",
+    "reported": [
+      {
+        "title": "Practice: trauma and acute care",
+        "questions": [
+          {
+            "text": "What do you do in the first minutes of a major trauma?",
+            "answer": "Airway with the neck held still, breathing, circulation with the bleeding controlled, and a disability check, in that order, with the team told what you find. The observations are repeated, not taken once."
+          },
+          {
+            "text": "How do you care for a patient with a head injury?",
+            "answer": "The coma score at the interval the protocol sets, the pupils, the blood pressure and the oxygen, the position of the head, and any change reported at once."
+          },
+          {
+            "text": "How do you care for a patient with a chest drain?",
+            "answer": "The drain and the dressing, the swing and the bubbling, the volume and its character, and whether it is still needed. A drain that stops is checked against the patient, not only the bottle."
+          },
+          {
+            "text": "How do you care for a patient with a pelvic binder or after pelvic surgery?",
+            "answer": "The binder and the skin under it, the bleeding and the observations, the urine and the catheter, the clot prophylaxis as prescribed, and the pain that stops them moving."
+          },
+          {
+            "text": "A patient arrives with a suspected spinal injury. What do you do?",
+            "answer": "Keep the neck and spine aligned, log-roll only with the team, check the sensation and movement in the limbs and record it, and do not sit them up for anything without an instruction."
+          },
+          {
+            "text": "How do you care for a patient after surgery?",
+            "answer": "Airway, breathing, circulation, wound and drain, pain, fluid balance, temperature and mobilisation, with the complications you are watching for named."
+          },
+          {
+            "text": "What are the signs of sepsis and what happens in the first hour?",
+            "answer": "New confusion, fast breathing, low blood pressure, high or low temperature. Cultures before antibiotics if that does not delay them, fluids and antibiotics on time, and the times written down."
+          },
+          {
+            "text": "How do you care for a patient with a tracheostomy?",
+            "answer": "Aseptic suction only when needed, humidification, the stoma and the ties checked, emergency equipment at the bedside, and the patient taught how to call for help."
+          },
+          {
+            "text": "A patient's early warning score is rising. What do you do?",
+            "answer": "Repeat the observations, look at the patient and not only the number, follow the escalation policy, and stay with them until someone senior arrives. Record the time you called."
+          },
+          {
+            "text": "How do you care for a patient who is confused and trying to climb out of bed?",
+            "answer": "Look for the cause first: pain, hypoxia, glucose, retention, constipation, a new drug, withdrawal or sleep. Then use the least restrictive measure that keeps them safe and record what you tried."
+          },
+          {
+            "text": "How do you hand over at the change of shift?",
+            "answer": "Sick patients first, then anything pending, in a fixed order: who they are, why they are in, what has been done, what is outstanding, what to watch for."
+          },
+          {
+            "text": "What belongs in a nursing record?",
+            "answer": "What you saw, what you did, when, who you told and what they said. Facts and times, not opinions. If it is not written, it did not happen."
+          }
+        ]
+      },
+      {
+        "title": "Practice: how nursing is regulated in the United States",
+        "note": "System knowledge, not exam practice: licensure, scope, privacy law and accreditation in the United States, with sources.",
+        "questions": [
+          {
+            "text": "Who licenses a nurse in the United States?",
+            "answer": "The board of nursing in the state or jurisdiction where you will practise. Licensure is how a board grants permission to practise after deciding an applicant is competent, and the requirements are set jurisdiction by jurisdiction.",
+            "source": {
+              "label": "The National Council of State Boards of Nursing (NCSBN), Licensure; read 9 December 2026",
+              "url": "https://www.ncsbn.org/nursing-regulation/licensure.page"
+            }
+          },
+          {
+            "text": "Where do you find the scope of practice for your role?",
+            "answer": "In that jurisdiction's nurse practice act and its regulations, published by its board of nursing. Scope is written in law at state level, so the same job title does not carry the same permissions everywhere.",
+            "source": {
+              "label": "The National Council of State Boards of Nursing (NCSBN), Licensure; read 9 December 2026",
+              "url": "https://www.ncsbn.org/nursing-regulation/licensure.page"
+            }
+          },
+          {
+            "text": "What are the Uniform Licensure Requirements?",
+            "answer": "The essential prerequisites for initial, endorsement, renewal and reinstatement licensure that apply across every NCSBN jurisdiction. The list was established in 1999 and updated in 2011.",
+            "source": {
+              "label": "The National Council of State Boards of Nursing (NCSBN), Licensure; read 9 December 2026",
+              "url": "https://www.ncsbn.org/nursing-regulation/licensure.page"
+            }
+          },
+          {
+            "text": "What is the Nurse Licensure Compact?",
+            "answer": "An arrangement by which a nurse holds one multistate licence recognised in the states that have joined it. NCSBN's own map records that 43 jurisdictions have enacted the compact, so the states outside it need their own licence.",
+            "source": {
+              "label": "The National Council of State Boards of Nursing (NCSBN), Nurse Licensure Compact states map (43 jurisdictions have enacted the NLC); read 9 December 2026",
+              "url": "https://www.ncsbn.org/files/NLC_Map.pdf"
+            }
+          },
+          {
+            "text": "What does the HIPAA Privacy Rule require of you on the ward?",
+            "answer": "That protected health information is safeguarded, and that its use and disclosure without the patient's authorization is limited to what the rule allows. It also gives patients rights over their information, including seeing and obtaining a copy of their record and asking for corrections.",
+            "source": {
+              "label": "U.S. Department of Health and Human Services, The HIPAA Privacy Rule; read 9 December 2026",
+              "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/index.html"
+            }
+          },
+          {
+            "text": "Does HIPAA apply to every health organisation?",
+            "answer": "It applies to health plans, health care clearinghouses, and those health care providers that conduct certain health care transactions electronically. In practice that covers most hospitals, but the answer is the rule's own scope rather than 'everyone in healthcare'.",
+            "source": {
+              "label": "U.S. Department of Health and Human Services, The HIPAA Privacy Rule; read 9 December 2026",
+              "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/index.html"
+            }
+          },
+          {
+            "text": "What does it mean that a hospital is Joint Commission accredited?",
+            "answer": "That it has been through an objective evaluation of its compliance with performance standards for quality and safety. The standards and the accreditation are the accreditor's, and survey findings are what a nurse sees reflected in policy and inspection on the ward.",
+            "source": {
+              "label": "The Joint Commission, About Us; read 9 December 2026",
+              "url": "https://www.jointcommission.org/about-us/facts-about-the-joint-commission/"
+            }
+          },
+          {
+            "text": "You hold a licence in one state and apply in another. What decides whether you need a second licence?",
+            "answer": "Whether both states are in the Nurse Licensure Compact. If they are, one multistate licence covers both; if either is outside the compact, that state's board issues its own licence.",
+            "source": {
+              "label": "The National Council of State Boards of Nursing (NCSBN), Nurse Licensure Compact states map (43 jurisdictions have enacted the NLC); read 9 December 2026",
+              "url": "https://www.ncsbn.org/files/NLC_Map.pdf"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Asked in nursing interviews everywhere",
+        "questions": [
+          {
+            "text": "Tell me about yourself.",
+            "answer": "Qualification, registration, the experience that matters for this post, and what you want next, in three sentences."
+          },
+          {
+            "text": "Why nursing?",
+            "answer": "Answer from your own experience rather than with a slogan."
+          },
+          {
+            "text": "Why this hospital?",
+            "answer": "Something true about the place and about what you want to learn there."
+          },
+          {
+            "text": "What is your greatest weakness?",
+            "answer": "A real one and what you do about it."
+          },
+          {
+            "text": "A doctor gives you an instruction you believe is unsafe. What do you do?",
+            "answer": "Say what worries you, ask them to explain, escalate if you are not satisfied, and record it."
+          },
+          {
+            "text": "Tell me about a mistake you made.",
+            "answer": "What happened, what you did at once, and what changed afterwards."
+          },
+          {
+            "text": "How do you manage stress?",
+            "answer": "Prioritise by clinical risk, ask for help early, and say what keeps you steady outside work."
+          },
+          {
+            "text": "How do you deal with a colleague who is not pulling their weight?",
+            "answer": "Speak to them privately first, then take it to the charge nurse."
+          },
+          {
+            "text": "How would you explain a procedure to a patient whose first language is not English?"
+          },
+          {
+            "text": "Where do you see yourself in three years?"
+          },
+          {
+            "text": "Do you have any questions for us?"
+          },
+          {
+            "text": "What do you know about working in a UAE private hospital?"
+          }
+        ]
+      }
+    ],
+    "hero": "mark"
+  },
+  "credits": []
+}
