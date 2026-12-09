@@ -1,0 +1,224 @@
+<!--
+  An offline harness for the account dialog: no network, no Supabase project, no real account.
+
+  It stands in a stub auth client, loads the real public/auth/ng-auth.js, config.js and CSS, and
+  drives every screen so the flows can be checked after any change to them.
+
+  How to run, from the repository root, with Chrome installed:
+
+    google-chrome-stable --headless=new --no-sandbox --virtual-time-budget=9000 \
+      --dump-dom "file://$PWD/tests/auth-harness/test.html?confirm=0" | sed -n 's/.*<pre id="out">//p'
+
+  test.html?confirm=0   signs up with the confirmation flag off: the person goes straight in
+  test.html?confirm=1   the code screen, a wrong code, an expired code, the right code, resend
+  test.html?recovery=1&mode=link&code=abc123   a reset link lands and opens "choose a new password"
+  index.html?state=signup   any single screen, for a screenshot: signup, signup-filled, signup-error,
+                            code, code-error, code-ok, recover, recover-sent, newpass, signin, menu
+
+  The stub answers from memory. It proves the screens and the calls they make, not that Supabase
+  accepts them; that needs one real signup once the sender is live.
+-->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>auth tests</title>
+<link rel="stylesheet" href="../../public/auth/ng-auth.css">
+<style>.ng-overlay, .ng-card { transition: none !important; opacity: 1 !important; }</style>
+</head>
+<body>
+<pre id="out">running</pre>
+<script>
+(function () {
+  var log = [];
+  var q = new URLSearchParams(location.search);
+  var confirmOn = q.get('confirm') === '1';
+  window.__sent = [];
+
+  function builder() {
+    var res = { data: null, error: null };
+    var api = { select: function () { return api; }, eq: function () { return api; }, order: function () { return api; },
+      limit: function () { return api; }, maybeSingle: function () { return Promise.resolve(res); },
+      single: function () { return Promise.resolve(res); }, upsert: function () { return api; },
+      update: function () { return api; }, insert: function () { return api; }, delete: function () { return api; },
+      then: function (ok) { return Promise.resolve(res).then(ok); } };
+    return api;
+  }
+  var listeners = [];
+  var session = null;
+  function makeSession(email) {
+    return { access_token: 'stub', refresh_token: 'stub', user: { id: 'u1', email: email, user_metadata: { full_name: 'Ahmed Hassan', phone: '+201042204019' } } };
+  }
+  var client = {
+    auth: {
+      getSession: function () { return Promise.resolve({ data: { session: session }, error: null }); },
+      onAuthStateChange: function (cb) { listeners.push(cb); return { data: { subscription: { unsubscribe: function () {} } } }; },
+      signUp: function (args) {
+        window.__sent.push({ call: 'signUp', args: args });
+        if (confirmOn) return Promise.resolve({ data: { user: { id: 'u2', email: args.email, identities: [{}] }, session: null }, error: null });
+        session = makeSession(args.email);
+        return Promise.resolve({ data: { user: session.user, session: session }, error: null });
+      },
+      resend: function (args) { window.__sent.push({ call: 'resend', args: args }); return Promise.resolve({ data: {}, error: null }); },
+      verifyOtp: function (args) {
+        window.__sent.push({ call: 'verifyOtp', args: args });
+        if (String(args.token) === '000000') return Promise.resolve({ data: {}, error: { message: 'Token is invalid' } });
+        if (String(args.token) === '111111') return Promise.resolve({ data: {}, error: { message: 'Token has expired or is invalid' } });
+        session = makeSession(args.email);
+        listeners.forEach(function (cb) { cb('SIGNED_IN', session); });
+        return Promise.resolve({ data: { session: session, user: session.user }, error: null });
+      },
+      resetPasswordForEmail: function (email, opts) { window.__sent.push({ call: 'resetPasswordForEmail', args: { email: email, opts: opts } }); return Promise.resolve({ data: {}, error: null }); },
+      exchangeCodeForSession: function (code) { window.__sent.push({ call: 'exchangeCodeForSession', args: { code: code } }); session = makeSession('reset@example.com'); listeners.forEach(function (cb) { cb('SIGNED_IN', session); }); return Promise.resolve({ data: { session: session }, error: null }); },
+      setSession: function (t) { window.__sent.push({ call: 'setSession', args: t }); return Promise.resolve({ data: { session: makeSession('reset@example.com') }, error: null }); },
+      updateUser: function (args) { window.__sent.push({ call: 'updateUser', args: args }); return Promise.resolve({ data: { user: session && session.user }, error: null }); },
+      signOut: function () { session = null; return Promise.resolve({ error: null }); },
+      signInWithPassword: function (args) {
+        window.__sent.push({ call: 'signInWithPassword', args: args });
+        if (args.password === 'wrong') return Promise.resolve({ data: {}, error: { message: 'Invalid login credentials' } });
+        if (args.password === 'unconfirmed') return Promise.resolve({ data: {}, error: { message: 'Email not confirmed' } });
+        session = makeSession(args.email);
+        listeners.forEach(function (cb) { cb('SIGNED_IN', session); });
+        return Promise.resolve({ data: { session: session, user: session.user }, error: null });
+      }
+    },
+    from: function () { return builder(); }
+  };
+  window.supabase = { createClient: function () { return client; } };
+
+  window.addEventListener('load', function () {
+    if (confirmOn) { window.NURSEGULF_AUTH.emailConfirmationEnabled = true; window.NURSEGULF_AUTH.passwordRecoveryEnabled = true; }
+  });
+})();
+</script>
+<script src="../../public/auth/config.js"></script>
+<script>
+  var hp = new URLSearchParams(location.search);
+  window.__params = hp;
+  if (hp.get('confirm') === '1') {
+    window.NURSEGULF_AUTH.emailConfirmationEnabled = true;
+    window.NURSEGULF_AUTH.passwordRecoveryEnabled = true;
+  }
+  if (hp.get('recovery') === '1') window.NURSEGULF_AUTH.passwordRecoveryEnabled = true;
+</script>
+<script src="../../public/auth/ng-auth.js"></script>
+<script>
+(function () {
+  var out = document.getElementById('out');
+  var lines = [];
+  function say(s) { lines.push(s); out.textContent = lines.join('\n'); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms || 120); }); }
+  function $(s) { return document.querySelector(s); }
+  function fill(sel, v) { var el = $(sel); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }
+  function submit() { var f = $('.ng-card form'); f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); }
+  function cardText() { return ($('.ng-card') || {}).innerText || ''; }
+
+  async function openSignupAndFill(o) {
+    window.NurseGulfAuth.open('signup');
+    await wait();
+    fill('#ng-name', o.name || 'Ahmed Hassan');
+    fill('#ng-email', o.email || 'ahmed@example.com');
+    if (o.dial) $('.ng-dial').value = o.dial;
+    fill('#ng-phone', o.phone);
+    fill('#ng-password', o.password || 'NurseGulf2026');
+    $('#ng-consent').checked = true;
+  }
+
+  async function run() {
+    var params = window.__params;
+    var confirmOn = params.get('confirm') === '1';
+    if (params.get('mode') === 'link') {
+      await wait(500);
+      say('recovery link: ' + (cardText().indexOf('Choose a new password') !== -1 ? 'PASS' : 'FAIL') + ' (' + cardText().split('\n')[0] + ')');
+      say('exchanged: ' + JSON.stringify(window.__sent.filter(function (s) { return s.call === 'exchangeCodeForSession'; })));
+      say('address cleaned: ' + (location.search === '' ? 'PASS' : 'FAIL (' + location.search + ')'));
+      document.title = 'done';
+      return;
+    }
+
+    /* 1-4: what phone number reaches the account for each way of typing it */
+    var cases = [
+      { label: 'egypt-local', phone: '01042204019', dial: '+20', want: '+201042204019' },
+      { label: 'saudi-local', phone: '0512345678', dial: '+966', want: '+966512345678' },
+      { label: 'international', phone: '+44 7911 123456', dial: '+20', want: '+447911123456' },
+      { label: 'double-zero', phone: '00447911123456', dial: '+20', want: '+447911123456' }
+    ];
+    for (var i = 0; i < cases.length; i++) {
+      window.__sent.length = 0;
+      await openSignupAndFill(cases[i]);
+      submit();
+      await wait(200);
+      var sent = window.__sent.filter(function (s) { return s.call === 'signUp'; })[0];
+      var got = sent && sent.args.options.data.phone;
+      say('phone ' + cases[i].label + ': ' + (got === cases[i].want ? 'PASS' : 'FAIL') + ' (' + got + ')');
+    }
+
+    /* 5: an empty number never reaches the server */
+    window.__sent.length = 0;
+    await openSignupAndFill({ phone: '' });
+    submit();
+    await wait(200);
+    var blocked = window.__sent.filter(function (s) { return s.call === 'signUp'; }).length === 0;
+    say('phone required: ' + (blocked ? 'PASS' : 'FAIL') + ' (' + ($('#ng-phone-err') || {}).textContent + ')');
+
+    /* 6: with confirmation off the account is signed in on the spot, no code screen */
+    window.__sent.length = 0;
+    await openSignupAndFill({ phone: '1001234567' });
+    submit();
+    await wait(300);
+    if (!confirmOn) {
+      say('confirm off, straight in: ' + (cardText().indexOf('You are in') !== -1 ? 'PASS' : 'FAIL') + ' (' + cardText().split('\n')[0] + ')');
+    } else {
+      say('confirm on, code screen: ' + (cardText().indexOf('Check your email') !== -1 ? 'PASS' : 'FAIL') + ' (' + cardText().split('\n')[0] + ')');
+
+      /* 7: a wrong code says so in code words */
+      fill('#ng-code', '000000');
+      submit();
+      await wait(250);
+      say('wrong code: ' + (cardText().indexOf('That code is not right') !== -1 ? 'PASS' : 'FAIL') + ' (' + cardText().split('\n').slice(-2).join(' | ') + ')');
+
+      fill('#ng-code', '111111');
+      submit();
+      await wait(250);
+      say('expired code: ' + (cardText().indexOf('That code has expired') !== -1 ? 'PASS' : 'FAIL'));
+
+      /* 8: the right code finishes the signup */
+      fill('#ng-code', '482913');
+      submit();
+      await wait(300);
+      var v = window.__sent.filter(function (s) { return s.call === 'verifyOtp'; })[0];
+      say('right code: ' + (cardText().indexOf('You are in') !== -1 ? 'PASS' : 'FAIL') + ' (sent ' + JSON.stringify(v && v.args) + ')');
+
+      /* 9: resend is offered and throttled, then the length rules on a fresh code screen */
+      await window.NurseGulfAuth.signOut();
+      window.__sent.length = 0;
+      await openSignupAndFill({ phone: '1001234567' });
+      submit();
+      await wait(250);
+      var link = Array.prototype.filter.call(document.querySelectorAll('.ng-link'), function (b) { return b.textContent.indexOf('Send a new code') !== -1; })[0];
+      link.click();
+      await wait(200);
+      say('resend: ' + (window.__sent.filter(function (s) { return s.call === 'resend'; }).length === 1 && link.disabled ? 'PASS' : 'FAIL') + ' (' + link.textContent + ')');
+
+      /* 10: the box takes six to eight digits and never sends on its own */
+      window.__sent.length = 0;
+      fill('#ng-code', '482913');
+      await wait(300);
+      say('no auto-submit at six digits: ' + (window.__sent.filter(function (s) { return s.call === 'verifyOtp'; }).length === 0 ? 'PASS' : 'FAIL'));
+
+      fill('#ng-code', '48291');
+      submit();
+      await wait(250);
+      say('five digits refused: ' + (window.__sent.filter(function (s) { return s.call === 'verifyOtp'; }).length === 0 ? 'PASS' : 'FAIL') + ' (' + (($('#ng-code-err') || {}).textContent || '') + ')');
+
+      fill('#ng-code', '48291307');
+      submit();
+      await wait(300);
+      var eight = window.__sent.filter(function (s) { return s.call === 'verifyOtp'; });
+      say('eight digits accepted: ' + (eight.length === 1 && eight[0].args.token === '48291307' && cardText().indexOf('You are in') !== -1 ? 'PASS' : 'FAIL') + ' (sent ' + (eight[0] && eight[0].args.token) + ')');
+    }
+    if (!confirmOn) document.title = 'done';
+  }
+  run();
+})();
+</script>
+</body>
+</html>

@@ -52,7 +52,7 @@ function reportHref(job: Job): string {
     `url: ${job.url}`,
     job.last_checked ? `last checked: ${job.last_checked}` : 'last checked: not yet checked',
   ].join('\n');
-  return `mailto:nursegulf@mailfence.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:nursegulf.eg@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 function JobRow({ job }: { job: Job }) {

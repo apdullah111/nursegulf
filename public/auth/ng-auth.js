@@ -27,6 +27,11 @@
   var SUPPORT = CFG.supportEmail || '';
   var STORE_KEY = 'nursegulf-auth';
   var RECOVERY = CFG.passwordRecoveryEnabled === true;
+  /* Email confirmation. While this is false an account is usable the moment it is created and
+     no page asks for a code, which is what every signup today depends on. It goes true only
+     when the mailbox lane says the sender is live: a code that cannot arrive is a signup that
+     cannot finish. */
+  var CONFIRM = CFG.emailConfirmationEnabled === true;
 
   var client = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {
     auth: {
@@ -51,7 +56,8 @@
     busy: false,
     pending: null,        /* the element whose click opened the dialog */
     replay: false,
-    resendAt: 0
+    resendAt: 0,
+    resetSent: false     /* the reset link has been asked for, so the screen says so */
   };
 
   /* What this module knows, and what the page is allowed to say.
@@ -136,15 +142,68 @@
     return String(name || '').trim().split(/\s+/)[0] || '';
   }
 
-  function cleanPhone(raw) {
+  /* Country codes the signup offers, Egypt first because most people who use this are in Egypt
+     or the Gulf. A number typed in full international form (+...) is used exactly as typed and
+     the picker is ignored, so the list never blocks anyone whose country is not on it. */
+  var DIAL = [
+    ['+20', 'Egypt'],
+    ['+966', 'Saudi'],
+    ['+971', 'UAE'],
+    ['+965', 'Kuwait'],
+    ['+974', 'Qatar'],
+    ['+973', 'Bahrain'],
+    ['+968', 'Oman'],
+    ['+962', 'Jordan'],
+    ['+961', 'Lebanon'],
+    ['+964', 'Iraq'],
+    ['+967', 'Yemen'],
+    ['+970', 'Palestine'],
+    ['+249', 'Sudan'],
+    ['+218', 'Libya'],
+    ['+216', 'Tunisia'],
+    ['+213', 'Algeria'],
+    ['+212', 'Morocco'],
+    ['+44', 'UK'],
+    ['+1', 'US/Canada'],
+    ['+49', 'Germany'],
+    ['+39', 'Italy'],
+    ['+33', 'France'],
+    ['+41', 'Switzerland'],
+    ['+353', 'Ireland'],
+    ['+90', 'Turkey'],
+    ['+91', 'India'],
+    ['+63', 'Philippines'],
+    ['+92', 'Pakistan'],
+    ['+880', 'Bangladesh'],
+    ['+60', 'Malaysia'],
+    ['+65', 'Singapore'],
+    ['+61', 'Australia'],
+    ['+27', 'South Africa'],
+    ['+254', 'Kenya'],
+    ['+234', 'Nigeria']
+  ];
+
+  /* A number as the person typed it, in international form. The trunk zero in front of a
+     national number is not part of it, so it is dropped, and the country code the picker shows
+     is put in front. The old version guessed Egypt for any number starting with 0, which
+     quietly turned a Saudi or Kuwaiti number into an Egyptian one. */
+  function cleanPhone(raw, dial) {
     var v = String(raw || '').replace(/[\s()\-.]/g, '');
     if (!v) return '';
     if (v.slice(0, 2) === '00') v = '+' + v.slice(2);
-    if (v[0] !== '+') {
-      if (/^0\d{9,10}$/.test(v)) v = '+20' + v.slice(1);      /* local Egyptian */
-      else if (/^\d{8,15}$/.test(v)) v = '+' + v;
-    }
-    return v;
+    if (v[0] === '+') return v;
+    v = v.replace(/^0+/, '');
+    if (!v) return '';
+    return (dial || DIAL[0][0]) + v;
+  }
+
+  function countrySelect() {
+    var select = h('select', { class: 'ng-dial', 'aria-label': 'Country code' });
+    DIAL.forEach(function (row) {
+      select.appendChild(h('option', { value: row[0], text: row[0] + ' ' + row[1] }));
+    });
+    select.value = DIAL[0][0];
+    return select;
   }
 
   function validPhone(v) {
@@ -171,6 +230,7 @@
     if (raw.indexOf('invalid login credentials') !== -1) return 'That email and password do not match an account.';
     if (raw.indexOf('email not confirmed') !== -1) return 'This account cannot sign in yet. Write to ' + SUPPORT + ' and we will sort it out.';
     if (raw.indexOf('already registered') !== -1 || raw.indexOf('already been registered') !== -1) return 'That email already has an account. If it is yours, write to ' + SUPPORT + ' and it will be restored.';
+    if (raw.indexOf('otp_expired') !== -1 || raw.indexOf('invalid or has expired') !== -1) return 'That code is not right, or it has expired. Ask for a new one.';
     if (raw.indexOf('token has expired') !== -1 || (raw.indexOf('invalid') !== -1 && raw.indexOf('token') !== -1)) return 'That sign-in did not work. Try again with your email and password.';
     if (raw.indexOf('for security purposes') !== -1) return 'Just a moment - please wait a few seconds before trying again.';
     if (raw.indexOf('rate limit') !== -1) return 'Too many attempts in a short time. Please wait a few minutes.';
@@ -422,9 +482,21 @@
       ui.sub.textContent = 'Sign in with your email and password.';
       ui.body.appendChild(signinForm());
     } else if (state.view === 'recover') {
-      ui.title.textContent = 'Reset your password';
-      ui.sub.textContent = 'Write to ' + SUPPORT + ' from the address on the account and we will set a new password by hand. It can take a few hours.';
+      if (RECOVERY && !state.resetSent) {
+        ui.title.textContent = 'Reset your password';
+        ui.sub.textContent = 'We will email you a link to set a new one.';
+      } else if (RECOVERY) {
+        ui.title.textContent = 'Check your email';
+        ui.sub.textContent = 'If ' + state.email + ' has an account, the link is on its way.';
+      } else {
+        ui.title.textContent = 'Reset your password';
+        ui.sub.textContent = 'Write to ' + SUPPORT + ' from the address on the account and we will set a new password by hand. It can take a few hours.';
+      }
       ui.body.appendChild(recoverForm());
+    } else if (state.view === 'code') {
+      ui.title.textContent = 'Check your email';
+      ui.sub.textContent = 'We sent a six-digit code to ' + state.email + '.';
+      ui.body.appendChild(codeForm());
     } else if (state.view === 'newpass') {
       ui.title.textContent = 'Choose a new password';
       ui.sub.textContent = 'Set the password you want to use from now on.';
@@ -441,7 +513,11 @@
   function signupForm() {
     var name = field({ id: 'ng-name', name: 'name', label: 'Full name', autocomplete: 'name', placeholder: 'Ahmed Hassan', value: state.name });
     var email = field({ id: 'ng-email', name: 'email', label: 'Email', type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'you@example.com', value: state.email });
-    var phone = field({ id: 'ng-phone', name: 'phone', label: 'Phone number', type: 'tel', autocomplete: 'tel', inputmode: 'tel', placeholder: '+20 100 123 4567', hint: 'With country code. Used only for your account.' });
+    var phone = field({ id: 'ng-phone', name: 'phone', label: 'Phone number', type: 'tel', autocomplete: 'tel-national', inputmode: 'tel', placeholder: '100 123 4567', hint: 'Used only for your account. It is not your sign-in.' });
+    /* The country picker sits inside the same field, in front of the number, so the country is
+       never guessed from the length of what was typed. Egypt is the default and can be changed. */
+    var dial = countrySelect();
+    phone.node.querySelector('.ng-input-wrap').insertBefore(dial, phone.input);
     var pw = field({ id: 'ng-password', name: 'password', label: 'Password', type: 'password', autocomplete: 'new-password', placeholder: 'At least 8 characters' });
     var strength = h('div', { class: 'ng-strength', 'data-score': '0', 'aria-hidden': 'true' }, [h('i'), h('i'), h('i'), h('i')]);
     pw.node.insertBefore(strength, pw.err);
@@ -476,13 +552,13 @@
 
       var fullName = name.input.value.trim().replace(/\s+/g, ' ');
       var mail = email.input.value.trim().toLowerCase();
-      var tel = cleanPhone(phone.input.value);
+      var tel = cleanPhone(phone.input.value, dial.value);
       var pass = pw.input.value;
       var bad = false;
 
       if (fullName.length < 2) { setErr(name, 'Please write your name as it should appear.'); bad = true; }
       if (!validEmail(mail)) { setErr(email, 'Enter a valid email address.'); bad = true; }
-      if (!validPhone(tel)) { setErr(phone, 'Add your country code, for example +20 100 123 4567.'); bad = true; }
+      if (!validPhone(tel)) { setErr(phone, 'That number does not look right. Check the country code and the digits.'); bad = true; }
       if (pass.length < 8) { setErr(pw, 'Use at least 8 characters.'); bad = true; }
       if (!consent.checked) { error.textContent = 'Please accept the privacy note to continue.'; error.hidden = false; bad = true; }
       if (bad) { var firstBad = ui.card.querySelector('[aria-invalid="true"]'); if (firstBad) firstBad.focus(); return; }
@@ -523,9 +599,15 @@
           await afterAuth();
           return;
         }
-        /* No session means the project still asks Supabase to send its own
-           confirmation mail, which this site does not use. Say so plainly
-           rather than showing a code box that cannot be filled. */
+        /* No session means the project asked for the emailed code before the account can be used.
+           That is true only once the sender is live, so the code screen appears only when
+           emailConfirmationEnabled says it should. With the flag off the line below is what the
+           person sees, and it is only reachable if confirmation were switched on in the dashboard
+           without the flag: the code screen is then the honest next step, not a note to sign in. */
+        if (CONFIRM) {
+          setView('code', { email: mail });
+          return;
+        }
         error.textContent = 'Account created. Check your email to confirm it, then sign in.';
         error.hidden = false;
       } catch (err) {
@@ -567,6 +649,9 @@
         if (res.error) {
           var msg = String(res.error.message || '').toLowerCase();
           if (msg.indexOf('email not confirmed') !== -1) {
+            /* The address has an account that never finished confirming. With confirmation on,
+               the way forward is the code screen, not a note to write to support. */
+            if (CONFIRM) { setView('code', { email: mail }); return; }
             error.textContent = 'This account cannot sign in yet. Write to ' + SUPPORT + ' and we will sort it out.';
             error.hidden = false;
             return;
@@ -589,20 +674,148 @@
   }
 
   function recoverForm() {
-    /* There is no mailer, so there is nothing this screen could send. It tells
-       the truth and hands the person the address that a human answers. Kept
-       behind passwordRecoveryEnabled, which stays false until a mailer exists. */
-    var btn = h('button', {
-      class: 'ng-submit', type: 'button', text: 'Email ' + SUPPORT,
-      onclick: function () { window.location.href = 'mailto:' + SUPPORT + '?subject=Password%20reset'; }
+    /* With no mailer there is nothing this screen could send, so it tells the truth and hands the
+       person the address a human answers. With one (passwordRecoveryEnabled), it sends the link
+       Supabase signs, and says the same thing whether or not the address has an account. */
+    if (!RECOVERY) {
+      var mailBtn = h('button', {
+        class: 'ng-submit', type: 'button', text: 'Email ' + SUPPORT,
+        onclick: function () { window.location.href = 'mailto:' + SUPPORT + '?subject=Password%20reset'; }
+      });
+      return h('form', { novalidate: true }, [
+        h('p', { class: 'ng-alt' }, [
+          document.createTextNode('Nobody can reset it from this page yet.')
+        ]),
+        mailBtn,
+        altLine('Remembered it?', 'Sign in', function () { setView('signin'); })
+      ]);
+    }
+
+    if (state.resetSent) {
+      return h('div', {}, [
+        h('p', { class: 'ng-alt' }, [
+          document.createTextNode('The link works once and expires in one hour. If it is not there in a minute, look in spam.')
+        ]),
+        h('button', {
+          class: 'ng-submit', type: 'button', text: 'Back to sign in',
+          onclick: function () { state.resetSent = false; setView('signin'); }
+        })
+      ]);
+    }
+
+    var email = field({ id: 'ng-email', name: 'email', label: 'Email', type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'you@example.com', value: state.email });
+    var error = formError();
+    var btn = submitBtn('Send the link');
+    var form = h('form', { novalidate: true }, [email.node, error, btn]);
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (state.busy) return;
+      clearErrs({ email: email });
+      error.hidden = true;
+      var mail = email.input.value.trim().toLowerCase();
+      if (!validEmail(mail)) { setErr(email, 'Enter the email address on the account.'); return; }
+      state.email = mail;
+      btn.setBusy(true); state.busy = true;
+      try {
+        var res = await client.auth.resetPasswordForEmail(mail, { redirectTo: returnTo() });
+        if (res.error) { error.textContent = mapError(res.error); error.hidden = false; return; }
+        state.resetSent = true;
+        render();
+      } catch (err) {
+        error.textContent = mapError(err);
+        error.hidden = false;
+      } finally {
+        btn.setBusy(false); state.busy = false;
+      }
     });
-    return h('form', { novalidate: true }, [
-      h('p', { class: 'ng-alt' }, [
-        document.createTextNode('Nobody can reset it from this page yet.')
-      ]),
-      btn,
-      altLine('Remembered it?', 'Sign in', function () { setView('signin'); })
-    ]);
+
+    return form;
+  }
+
+  /* The code step. It is only reachable when emailConfirmationEnabled is on: with the flag off
+     nothing sends a code, so a signup still finishes with no email at all. */
+  function codeForm() {
+    /* Six to eight digits, and nothing is sent until Confirm email is pressed: the length of the
+       code is a project setting, and a box that only accepts six would lock everyone out the day
+       that setting drifts to eight. The copy still says six because the setting is six. */
+    var code = field({ id: 'ng-code', name: 'code', label: 'Six-digit code', type: 'text', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: '8', placeholder: '123456' });
+    code.input.className += ' ng-code-input';
+    var error = formError();
+    var btn = submitBtn('Confirm email');
+    var resend = h('button', { class: 'ng-link', type: 'button', text: 'Send a new code' });
+    var note = h('p', { class: 'ng-alt' }, [document.createTextNode('Nothing yet? '), resend]);
+    var ticker = null;
+
+    function cooldown(seconds) {
+      var left = seconds;
+      resend.disabled = true;
+      resend.textContent = 'Sent. Another in ' + left + 's';
+      clearInterval(ticker);
+      ticker = setInterval(function () {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(ticker); ticker = null;
+          resend.disabled = false;
+          resend.textContent = 'Send a new code';
+          return;
+        }
+        resend.textContent = 'Sent. Another in ' + left + 's';
+      }, 1000);
+    }
+
+    resend.addEventListener('click', async function () {
+      if (state.busy || resend.disabled) return;
+      error.hidden = true;
+      resend.disabled = true;
+      try {
+        var res = await client.auth.resend({ type: 'signup', email: state.email });
+        if (res.error) { resend.disabled = false; error.textContent = mapError(res.error); error.hidden = false; return; }
+        cooldown(45);
+      } catch (err) {
+        resend.disabled = false;
+        error.textContent = mapError(err);
+        error.hidden = false;
+      }
+    });
+
+    var form = h('form', { novalidate: true }, [code.node, error, btn, note]);
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (state.busy) return;
+      clearErrs({ code: code });
+      error.hidden = true;
+      var digits = code.input.value.replace(/\D/g, '');
+      if (digits.length < 6 || digits.length > 8) { setErr(code, 'The code is six digits.'); return; }
+      btn.setBusy(true); state.busy = true;
+      try {
+        /* 'email' is Supabase's catch-all for a six-digit code sent to an address. */
+        var res = await client.auth.verifyOtp({ email: state.email, token: digits, type: 'email' });
+        if (res.error) {
+          /* On this screen every failure is about the code, so the message is written here rather
+             than borrowed from the sign-in vocabulary ("that sign-in did not work" would be
+             nonsense to someone looking at a code box). */
+          var raw = String(res.error.message || '').toLowerCase();
+          error.textContent = raw.indexOf('rate limit') !== -1
+            ? mapError(res.error)
+            : raw.indexOf('expired') !== -1
+              ? 'That code has expired. Ask for a new one.'
+              : 'That code is not right. Check the six digits and try again.';
+          error.hidden = false;
+          return;
+        }
+        state.session = res.data.session;
+        await afterAuth();
+      } catch (err) {
+        error.textContent = mapError(err);
+        error.hidden = false;
+      } finally {
+        btn.setBusy(false); state.busy = false;
+      }
+    });
+
+    return form;
   }
 
   function newPasswordForm() {
@@ -784,6 +997,15 @@
     var emailLine = h('span', { text: emailText });
     emailLine.title = emailText;
     metaRow.appendChild(emailLine);
+    /* The number the account holds, shown back to the person it belongs to and nobody else. It is
+       not a sign-in and there is no way to change it yet: a new number would have to be confirmed
+       before it replaced the old one, and that step does not exist. */
+    var tel = state.profile && state.profile.phone;
+    if (tel) {
+      var phoneLine = h('span', { text: tel });
+      phoneLine.title = tel;
+      metaRow.appendChild(phoneLine);
+    }
     ui.menu.appendChild(metaRow);
     ui.menu.appendChild(h('button', {
       type: 'button', role: 'menuitem', text: 'Sign out',
@@ -1285,6 +1507,39 @@
 
   /* ---------------------------------------------------------------- boot */
 
+  /* Where a reset link comes back to: this page's own directory, so it is right on the
+     Cloudflare host (root) and on the GitHub Pages host (/nursegulf/) with no address written
+     into the code. */
+  function returnTo() {
+    return location.origin + location.pathname.replace(/[^/]*$/, '');
+  }
+
+  /* A reset link arrives with a one-time credential in the address. It is exchanged for a session
+     and the person lands on "choose a new password"; the credential is then removed from the
+     address bar so a refresh cannot try to spend it twice. */
+  async function takeRecoveryLink() {
+    if (!RECOVERY) return false;
+    var q = new URLSearchParams(location.search);
+    var hash = new URLSearchParams(String(location.hash || '').replace(/^#/, ''));
+    var ok = false;
+    try {
+      if (hash.get('type') === 'recovery' && hash.get('access_token')) {
+        var set = await client.auth.setSession({
+          access_token: hash.get('access_token'),
+          refresh_token: hash.get('refresh_token') || ''
+        });
+        ok = !set.error;
+      } else if (q.get('code')) {
+        var ex = await client.auth.exchangeCodeForSession(q.get('code'));
+        ok = !ex.error;
+      }
+    } catch (e) { ok = false; }
+    if (!ok) return false;
+    try { history.replaceState({}, '', location.pathname); } catch (e) { /* older browser */ }
+    openDialog('newpass');
+    return true;
+  }
+
   buildUI();
   paintAllowance();
 
@@ -1309,6 +1564,7 @@
     paintAllowance();
   });
 
+  takeRecoveryLink();
   client.auth.getSession().then(function (res) {
     var session = res && res.data && res.data.session;
     /* A signed-out visitor is the ordinary case, and Supabase answers the session probe
