@@ -487,7 +487,7 @@ def kfshrc(limit=5000):
 # ---------------- Oracle Recruiting Cloud tenants (Gulf) ----------------
 # Every host below was opened in a real browser on 2026-12-08 and rendered its posting
 # page (title, location, full description). Hosts not listed stay dropped in emit().
-ORC_VERIFIED={'eiby.fa.em2.oraclecloud.com','fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com','hcdt.fa.us2.oraclecloud.com','fa-exxn-saasfaprod1.fa.ocs.oraclecloud.com','fa-epvs-saasfaprod1.fa.ocs.oraclecloud.com'}
+ORC_VERIFIED={'eiby.fa.em2.oraclecloud.com','fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com','hcdt.fa.us2.oraclecloud.com','fa-exxn-saasfaprod1.fa.ocs.oraclecloud.com','fa-epvs-saasfaprod1.fa.ocs.oraclecloud.com','fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com'}
 ORC_TENANTS=[('NMC Healthcare','eiby.fa.em2.oraclecloud.com','CX_1','hospital'),
              ('Sheikh Shakhbout Medical City','fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','hospital'),
              ('Aster DM Healthcare','hcdt.fa.us2.oraclecloud.com','CX','hospital')]
