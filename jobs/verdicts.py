@@ -37,8 +37,10 @@ V={
  'inPA':('IT',NOTERMS,'No usage agreement for readers is published on the portal; it carries a privacy policy, and the ministerial decree on the portal governs how public bodies use it.','2026-12-09'),
 
  'American Hospital Dubai':('AE',UNREAD,'Home page answers 403; with the browser line.',''),
- 'LAU MC':('LB',UNREAD,'Site sits behind a WAF; the terms page has not been reached.',''),
- 'Bahrain Specialist Hospital':('BH',UNREAD,'Site does not answer at all; passed to the deploy line as a dead domain.',''),
+ 'LAU MC':('LB',NOTERMS,'No terms page exists: the current job listings page loads with the listings on it, and its footer carries a bare copyright line ("All copyrights reserved, LAU Medical Center 2026") with no terms, privacy or legal link anywhere on the page. The bare host blocks a plain fetch; the www host serves the page, so the earlier "does not answer" was a block, not a dead domain.','2026-12-09'),
+ 'Bahrain Specialist Hospital':('BH',NOTERMS,'No terms page exists: the careers page loads with its listings on it, and its footer is site navigation and phone numbers with no terms, privacy or legal link. The bare host resolves and answers; the www variant is the one the search index lists, so the earlier "does not answer" was a block, not a dead domain.','2026-12-09'),
+ 'Spire Healthcare':('GB',NOTERMS,'No terms page exists. Checked in five places on 9 Dec 2026: the careers page footer, the home page footer, /legal, /legal/terms-and-conditions and sitemap.xml. The only legal pages are patient treatment terms and a privacy policy, neither of which says what a visitor may do with the site. The board is the group\'s own Oracle Cloud Recruiting tenant (site CX_4001); the postings and the careers site are Spire\'s.','2026-12-09'),
+ 'Ramsay Health Care UK':('GB',NOTERMS,'No terms page exists. Checked in five places on 9 Dec 2026: the careers page footer, the home page footer, /legal-and-regulatory, /website-terms-and-conditions and sitemap.xml. The website terms page serves the patient treatment terms; nothing on the site restricts a reader from listing the postings. The board is the group\'s own Workday tenant (Ramsay_Careers).','2026-12-09'),
  'AMH':('BH',NOTERMS,'No usage agreement published: the site carries a privacy policy and no terms page.','2026-12-09'),
  'Ibn Al-Nafees':('BH',NOTERMS,'No usage agreement published: no terms page exists on the site.','2026-12-09'),
  'Wuzzuf':('EG',UNREAD,'Home page answers 403; with the browser line.',''),

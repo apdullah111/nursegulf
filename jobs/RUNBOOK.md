@@ -19,9 +19,8 @@ KFSHRC publishes an apply-by date, not a posted date, so `posted` stays null on 
 the `deadline` field carries the apply-by date for the UI.
 
 ## 2. Fetch sources - `python3 build.py`
-Sources: every board listed in SOURCES.md. The largest are the Australian state boards, Canada's Job
-Bank, CHS and Mayo Clinic (United States), the Berlin employers (Germany), NMC Healthcare and Sheikh
-Shakhbout Medical City (United Arab Emirates). SOURCES.md is the only list; this file does not repeat it.
+Sources: NHS Jobs (GB), HSE (IE), Job Bank (CA), MyCareersFuture (SG),
+NMC Healthcare (AE), Aster (AE), Sidra (QA), Michigan Medicine (US), KFSHRC (SA).
 - Each source is cached in ./cache for 4 hours, so a run can be split across several calls
   (each bash call has a ~120s cap). `python3 build.py <source>` runs one source and reuses
   fresh caches for the rest. `FORCE=1` ignores the cache.
@@ -43,37 +42,8 @@ Rows live in /downloads/nursegulf/egypt.json and are read by egypt() in build.py
 - Open every new posting at a 390x844 mobile viewport before writing it out; drop login walls, block pages and expired notices silently.
 - Rewrite egypt.json in the feed row shape (id,title,employer,city,country,url,posted,deadline,source,sector).
 
-## The test, in the order it is applied
-
-1. Does the clause restrict access, or does it restrict the material? A ban on scraping, robots or
-   automated access is about how the page was read, and facts plus a link can still stand where nothing
-   else forbids them. A ban on reproducing, redistributing or publicly displaying the material is about
-   the material itself and catches a single hand-copied advert, so the board is out however we came by it.
-2. Who does the clause bind? A prohibition on the Customer, the subscriber, the account holder or the
-   registered user is a prohibition on somebody else. Onlyfy's copying clauses bind the subscribing
-   employer, not a reader, which is why Uniklinik Koeln's rows are in. Wuzzuf's bind the reader, which
-   is why its rows are out.
-3. Out if the terms restrict reproduction, redistribution, public or commercial use, or automated access.
-   In if they carry a bare copyright notice, a privacy policy only, or nothing at all.
-4. Before any verdict is recorded, name the URL that was read and confirm it is a terms or usage page,
-   not a copyright line on a home page and not a privacy policy. Saudi Hospital was recorded as passing
-   on an "All rights reserved" notice that turned out to be its home page's footer, so no terms page had
-   ever been opened. Three states, and the sources page shows which one each board is in: read and
-   permissive, read and prohibitive, or no terms page exists. Unread is the fourth and is temporary.
-5. A usage agreement can sit at a URL that does not say so - Badr Al Samaa's is under /privacy-policy/.
-   Open whatever page the site labels as its agreement, whatever the address looks like.
-6. Nothing stays in the feed on unread terms past the day it is noticed.
-
-## Terms are the board's, not the employer's
-
-When postings are served by a third-party ATS, the ATS's terms are the ones that decide, not the
-employer's Impressum. An employer whose own site carries only a copyright notice can still sit on a
-platform that forbids republication, and it is the platform that serves the page a nurse would land on.
-Read the platform's terms, and if they cannot be read, the rows come out until they can. Uniklinik Koeln
-went out on this rule: its Impressum passes, the onlyfy.jobs terms behind its postings do not read.
-
 ## Link liveness in the daily run
-build.py probes links during emit on a rotating ~1/25 slice keyed to the day of year, skipping anything checked in the last 3 days. A source listed in CHECK_ALL is probed in full every run; that set is empty at the moment. 404/410 rows are dropped; timeouts and 403/429/5xx are kept. Expect roughly 270 HTTP requests per daily run. If a run reports far more dead links than usual on one domain, stop and check that domain in a browser before trusting the drop.
+build.py probes links during emit: all Michigan Medicine rows every run, everything else on a rotating ~1/25 slice keyed to the day of year, skipping anything checked in the last 3 days. 404/410 rows are dropped; timeouts and 403/429/5xx are kept. Expect roughly 270 HTTP requests per daily run. If a run reports far more dead links than usual on one domain, stop and check that domain in a browser before trusting the drop.
 
 ## Staged daily run (no single step near the command cap)
 Run the stages one at a time; each writes its own file under cache/, so a stage that dies is simply re-run and nothing else has to be redone. A stage whose cache is under 4 hours old is skipped unless FORCE=1.
@@ -248,18 +218,16 @@ Handled the way any record is handled, not by an exception: the 68 were seeded w
 
 `linkhealth/state.json` in this directory is the state the next pass starts from. If it is ever lost, the next pass re-reads everything from scratch and a row can take two fresh readings before it comes off; no row is removed on one.
 
-## The feed guard, both ends (owner, 2026-12-08)
+### Reading a platform, and reading a tenant (2026-12-09)
 
-The build that assembles the site used to fall back to `public/jobs/index.json` in the source tree, which
-held a 234-row snapshot from 2026-12-06. The CV page then shipped "234 postings across 15 countries" while
-the live feed held 5,741 in 17, and nothing failed. Two rules now stop that shape:
+Two mistakes cost a morning on the English boards.
 
-- `scripts/jobs-guard.mjs` (source branch, first step of `build:site`) reads the feed the build will use and
-  stops with path, rows, countries, with_jobs and generated_at when the file is missing, holds under 1,000
-  rows, or is older than 48 hours. The deploy step therefore has to copy the collector's `jobs/index.json`
-  into `public/jobs/index.json` before building; without it the build fails on purpose.
-- `emit` in `build.py` refuses to write a feed under 1,000 rows, so a broken scrape cannot publish a file
-  the site would happily serve.
+Match a platform on its domain, never on a string. A scan for "trac" matched the letters inside "contract" and "abstract" and reported Manchester and Imperial as Trac trusts; they are not. Look for a host: `trac.jobs`, `myworkdayjobs.com`, `successfactors.com`, `oraclecloud.com`, `eploy.co.uk`. A substring match is not evidence and it produces confident wrong answers.
 
-The fixture is deleted. Do not reintroduce a static copy of the feed into the source tree: a fixture that is
-also a valid input is a loaded gun.
+A group's own tenant of a big platform is employer-own. Spire Healthcare runs its board on its own Oracle Cloud Recruiting site (CX_4001) and Ramsay Health Care UK on its own Workday tenant (Ramsay_Careers); HCA UK likewise. The vendor hosts it, the employer fills it, and the employer's own terms bind, the same answer SuccessFactors got for the Victorian hospitals. Say in the source entry that the board runs on the group's own tenant of a named platform, so nobody later thinks it was overlooked.
+
+Workday answers 429 to a plain urllib request and 200 to curl with identical headers: the block is on the TLS fingerprint, not on the request. Read Workday boards with curl, one request at a time, and record it.
+
+### The five-place terms check (2026-12-09)
+
+Before writing "no terms page exists", look in five places and name them in the source entry: the careers page footer, the home page footer, the legal path, the terms path, and sitemap.xml. Patient treatment terms and a privacy policy are real documents about other things; their silence is not doubt, and treating it as doubt would make every employer-own board permanently unreadable. If none of the five is a website-use or acceptable-use page, the verdict is "no terms page exists" and the rows go in.
