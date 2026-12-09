@@ -8,22 +8,30 @@
     "regulated": {
       "value": "regulated",
       "verified": true,
-      "statement": "Egypt regulates the nursing professions through a syndicate created by Law 155 of 1976, published in the Official Gazette on 9 November 1976, alongside the Ministry of Health and Population.",
-      "cite": "https://nazra.org/sites/nazra/files/attachments/q_a_law_on-_nursing_professions_syndicate_en.pdf",
+      "statement": "Egypt requires a nurse to be registered with the General Syndicate of the Nursing Profession and to hold a licence from the Ministry of Health to practise. The Syndicate states it was established by Law No. 115 of 1976.",
+      "cite": "https://egyptianursingsyndicate.org/",
       "verified_at": "2026-12-09"
     },
     "route": {
-      "verified": false,
+      "verified": true,
       "regulated": "regulated",
-      "statement": "the syndicate exists by law and its stated purpose is to organize members of the profession and advance its standards",
-      "cite": "https://nazra.org/sites/nazra/files/attachments/q_a_law_on-_nursing_professions_syndicate_en.pdf",
-      "caveat": "the licence route itself was not read: neither the Ministry's licensing requirement nor the syndicate's membership conditions were read on an official page, so no degree, experience, exam or language figure is claimed. The source read is a civil-society Q&A on the law, not a regulator's page, and is cited as such."
+      "statement": "the Syndicate's own page sets two steps with their documents. Registration with the Syndicate (al-qayd) needs: a copy of the academic qualification with the original for inspection, a copy of the criminal record addressed to the Ministry of Health, a copy of the identity card with the original, two recent photographs in official uniform, payment of the Syndicate's registration fee, Egyptian nationality subject to the exceptions in the law, and good conduct and reputation. The Ministry of Health licence (tarkhis) needs: the Syndicate registration fee receipt, the original academic qualification, the original criminal record addressed to the Ministry of Health, the identity card with the original, six photographs in official uniform, the original birth certificate, and the marriage certificate for married applicants. The Syndicate warns that certificates from private nursing academies or bodies not authorised by the Ministry of Higher Education and the Ministry of Health are not accepted for registration or for the licence.",
+      "cite": "https://egyptianursingsyndicate.org/",
+      "verified_at": "2026-12-09",
+      "caveat": "read on the Syndicate's own site. The Ministry of Health's own licensing page was not read: mohp.gov.eg returned no readable content for this pass, so the Ministry's side of the route rests on the Syndicate's description of it. No degree-level, experience or examination requirement is stated on the pages read, so none is claimed."
     },
     "language": {
       "verified": false,
       "level": null,
       "caveat": "not read"
     },
-    "postings_note": "4 postings in the feed"
+    "postings_note": "4 postings in the feed",
+    "law_number": {
+      "value": "115 of 1976",
+      "statement": "the Syndicate states on its own site that it was established by Law No. 115 of 1976",
+      "conflict": "the civil-society Q&A read earlier in the day cites Law 155 of 1976. Two sources, two numbers, and the earlier one is not a regulator's page. Recorded as 115 on the Syndicate's own statement, with this note, until the Official Gazette text is read.",
+      "cite": "https://egyptianursingsyndicate.org/",
+      "verified_at": "2026-12-09"
+    }
   }
 }
