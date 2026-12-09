@@ -145,8 +145,9 @@ request.
 
 Not covered in England yet: Nuffield Health (its search is at nuffieldhealth.com/jobs-careers and was not
 read in this pass), HCA UK (a Workday tenant of its own, not read in this pass), Circle Health Group (403 to a
-plain request), The London Clinic (/careers is a 404), Manchester University NHS Foundation Trust and
-Imperial College Healthcare (neither publishes on Trac, both unread).
+plain request), The London Clinic (/careers is a 404). Manchester University NHS Foundation Trust and Imperial
+College Healthcare are out rather than unread: both serve their vacancy lists from Trac's host, which is the
+reason in the exclusions below.
 
 ### Ireland (IE) - 44 postings
 
@@ -223,6 +224,16 @@ permission from SWDA". Singapore is being rebuilt from the hospital groups' own 
   for personal use. Publishing is a prohibition on the material, so English trusts whose postings are served on
   Trac yield nothing. Read from trac.jobs/about/terms on 9 December 2026 via the search index, because the site
   answers 403 to a direct fetch.
+- **Trac-served trust pages (Imperial College Healthcare, Manchester University NHS Foundation Trust)** - out 9
+  December 2026. Both publish vacancies on their own domain, but neither serves the list itself:
+  imperial.nhs.uk/careers/search-and-apply loads feeds.trac.jobs/js/v12/EmbeddedJobsBoard.js, and
+  mft.nhs.uk/careers/search-apply loads feeds.trac.jobs/js/v1/SelfServiceFeed.js. The postings are fetched from
+  Trac's host, and the only terms attached to that material are Trac's, which forbid publishing any element of
+  its site. The test that sorts these from the employer-own boards: whose host serves the material, and does
+  that party prohibit. An employer's own tenant is in, because the employer fills the board and owns the
+  vacancies; a platform that prohibits and serves the material from its own host is out, even when a reader
+  arrives from the trust's own page. Imperial publishes no terms of use at all (/terms-of-use and
+  /about-us/terms-of-use both answer 404), so there is no trust permission to fall back on either.
 - **HMG (Dr Sulaiman Al Habib)** (9 postings, Saudi Arabia) - out 9 December 2026. Their terms allow a user to
   use information from the site only "for its own personal and non-commercial use", forbid selling, reselling,
   transmitting or disseminating it to third parties, and forbid reproducing or retransmitting it "without the

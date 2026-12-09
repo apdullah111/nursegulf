@@ -231,3 +231,11 @@ Workday answers 429 to a plain urllib request and 200 to curl with identical hea
 ### The five-place terms check (2026-12-09)
 
 Before writing "no terms page exists", look in five places and name them in the source entry: the careers page footer, the home page footer, the legal path, the terms path, and sitemap.xml. Patient treatment terms and a privacy policy are real documents about other things; their silence is not doubt, and treating it as doubt would make every employer-own board permanently unreadable. If none of the five is a website-use or acceptable-use page, the verdict is "no terms page exists" and the rows go in.
+
+### Whose host serves the material (2026-12-09)
+
+The question that sorts a platform from a tenant: whose host serves the material, and does that party prohibit?
+
+SuccessFactors on the Victorian hospitals: the platform's terms contained no prohibition, so there was nothing to override and the hospital's terms decided by default. Spire on its own Oracle tenant and Ramsay on its own Workday tenant: the employer fills the board and owns the vacancies, so the vendor's terms do not bind a reader of the employer's site. Trac embedded on imperial.nhs.uk and on mft.nhs.uk/careers/search-apply: the page is the trust's, but the list is loaded by feeds.trac.jobs from Trac's host, and Trac's terms forbid publishing any element of its site. Out.
+
+A page on the trust's own domain is not by itself permission. Check for an embedded feed script before believing a list is in-house.
