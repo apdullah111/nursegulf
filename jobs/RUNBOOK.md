@@ -43,6 +43,14 @@ Rows live in /downloads/nursegulf/egypt.json and are read by egypt() in build.py
 - Open every new posting at a 390x844 mobile viewport before writing it out; drop login walls, block pages and expired notices silently.
 - Rewrite egypt.json in the feed row shape (id,title,employer,city,country,url,posted,deadline,source,sector).
 
+## Terms are the board's, not the employer's
+
+When postings are served by a third-party ATS, the ATS's terms are the ones that decide, not the
+employer's Impressum. An employer whose own site carries only a copyright notice can still sit on a
+platform that forbids republication, and it is the platform that serves the page a nurse would land on.
+Read the platform's terms, and if they cannot be read, the rows come out until they can. Uniklinik Koeln
+went out on this rule: its Impressum passes, the onlyfy.jobs terms behind its postings do not read.
+
 ## Link liveness in the daily run
 build.py probes links during emit on a rotating ~1/25 slice keyed to the day of year, skipping anything checked in the last 3 days. A source listed in CHECK_ALL is probed in full every run; that set is empty at the moment. 404/410 rows are dropped; timeouts and 403/429/5xx are kept. Expect roughly 270 HTTP requests per daily run. If a run reports far more dead links than usual on one domain, stop and check that domain in a browser before trusting the drop.
 

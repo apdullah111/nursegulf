@@ -46,12 +46,11 @@ objects, their rows come out the same day.
 - **HMG** - 9 postings - read from talents.hmg.com - robots allowed, checked 9 Dec 2026.
 - **JHAH** - 3 postings - read from careers.jhah.com - robots allowed, checked 9 Dec 2026.
 
-### United Arab Emirates (AE) - 105 postings
+### United Arab Emirates (AE) - 102 postings
 
 - **Sheikh Shakhbout Medical City** - 68 postings - read from fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com - robots allowed, checked 9 Dec 2026.
 - **NMC Healthcare** - 19 postings - read from eiby.fa.em2.oraclecloud.com - robots allowed, checked 9 Dec 2026.
 - **American Hospital Dubai** - 15 postings - read from fa-epvs-saasfaprod1.fa.ocs.oraclecloud.com - robots allowed, checked 9 Dec 2026.
-- **Mediclinic** - 3 postings - read from careers.mediclinic.com - robots allowed, checked 9 Dec 2026.
 
 ### Qatar (QA) - 7 postings
 
@@ -143,6 +142,10 @@ objects, their rows come out the same day.
 
 ## Boards left out, and why
 
+- **Mediclinic** (3 postings, United Arab Emirates) - out 9 December 2026. Their terms allow a user to
+  use information from the site "for its own personal and non-commercial use" and state that "under no
+  circumstances may a user ... reproduce, transcribe, store in a retrieval system ... or retransmit in
+  any form" what they obtain from it. Personal use plus an explicit ban on reproducing, so out.
 - **Uniklinik Koeln** (56 postings, Germany) - out 9 December 2026. The postings are served by the
   onlyfy.jobs platform, whose terms we could not read: the terms page and its PDF both answer with a
   JavaScript shell rather than the text. The employer's own Impressum carries a bare copyright notice,
