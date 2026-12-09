@@ -141,6 +141,30 @@ Consumer rule for listing-page rows: the link is the board, not the vacancy. Sho
 
 **A country at zero is reported with its reason**: what was probed, what it returned, and what the next route would be. A bare zero is not a report.
 
+**Correction, 2026-12-09: an APPLY button does not prove a vacancy is open.** The paragraph below
+argued that a live apply action on the employer's own candidate-experience site proved liveness, and
+exempted Aster's Oman and Qatar rows from the 365-day cap on that basis. The owner read Aster's own
+portal and found requisitions dated 2022 and 2023 for Oman, 2023 and 2024 for Qatar and 2022 through
+2026 for India, every one of them still served with an apply action. A page that is up is not a job
+that is open, and a nurse who spent an evening on a four-year-old advert was misled by us. The cap
+now applies to every stage, and it is enforced at emit rather than in each collector, so no stage can
+leak a stale row again. The old reasoning is left here because the next person will wonder why Aster
+was ever exempt.
+
+**The age rule at emit (owner, 2026-12-09).** Three states, and the page shows which one a row is in:
+a posting older than 365 days (`POSTED_MAX_AGE_DAYS`) is dropped, whatever the employer's board still
+lists; six to twelve months (`POSTED_MARK_AGE_DAYS` 180) ships with `possibly_closed: true` and the
+date shown, because we cannot prove either way and the date lets the reader judge; and every row
+carries `posted_state`, which is `board` when the date is the employer's own, `board_publishes_none`
+only where a board has been read and proven to publish no date (today: Healthscope alone), and
+`unread` otherwise. `unread` is a limit of ours and must never render as the board's own claim.
+
+**A board that prints a date is not a board that publishes none.** On 9 December the AU source note
+said SA Health and the WA Government Jobs board publish no posting date, so 245 rows shipped undated.
+Both publish one: PageUp prints "Advertised: 08 Dec 2026" and the WA board carries schema.org
+`datePosted`. Read the posting before writing a sentence about what a board publishes, because an
+undated row and a false note are the same error as a citation to a document that does not say it.
+
 **Liveness proof, and where the age cap applies.** The 365-day Oracle cap was a proxy for "is this actually open", written because a source could list requisitions without proving they were live. The proof is now direct: where the employer's own open-requisitions site serves the requisition with a live apply action, liveness is proven and the age cap does not apply. A title, job category, location, job schedule, posting date and a working APPLY action is not a stub. Aster's Oman and Qatar rows qualify this way even though the tenant publishes no description for them: each requisition opens on the candidate-experience site with all of that and an APPLY NOW button, today. What follows from it:
 - The real posting date goes on the card exactly as the source gives it, 2022 through 2024 included. Never omitted, rounded, or shown as recent. A nurse deciding whether to apply to something open since 2024 is entitled to see that.
 - No summary is invented to fill a gap. Where the source publishes no description the field stays empty and SOURCES.md records that the source publishes none. An empty summary is honest; a generated one is the first fiction in the feed.
