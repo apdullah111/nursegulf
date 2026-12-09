@@ -39,7 +39,7 @@ objects, their rows come out the same day.
 
 ## Verdicts, one per source
 
-Of 2964 rows, 2944 rest on a source that has been read (its terms permit, or it publishes none), and 20 sit on sources whose
+Of 2955 rows, 2948 rest on a source that has been read (its terms permit, or it publishes none), and 7 sit on sources whose
 terms have not been read yet. Those are named below with the reason. A source whose terms fail the
 test is not in the feed at all; the failures are listed under "Boards left out, and why".
 
@@ -72,10 +72,9 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 | inPA | IT | 35 | **no terms page** | No usage agreement for readers is published on the portal; it carries a privacy policy, and the ministerial decree on the portal governs how public bodies use it. | 2026-12-09 |
 | careers.easternhealth.org.au | AU | 17 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
 | careers.rch.org.au | AU | 6 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
+| Forasna | EG | 4 | **no terms page** | No usage agreement published: the site carries a privacy policy and a copyright line, and no terms page. The copyright line is ownership language, not a prohibition. | 2026-12-09 |
 | AMH | BH | 1 | **no terms page** | No usage agreement published: the site carries a privacy policy and no terms page. | 2026-12-09 |
 | Ibn Al-Nafees | BH | 1 | **no terms page** | No usage agreement published: no terms page exists on the site. | 2026-12-09 |
-| HMG | SA | 9 | *unread* | Terms page is a JavaScript shell and has not been read yet. | not read |
-| Forasna | EG | 4 | *unread* | Home page answers 403; with the browser line. | not read |
 | LAU MC | LB | 4 | *unread* | Site sits behind a WAF; the terms page has not been reached. | not read |
 | Bahrain Specialist Hospital | BH | 3 | *unread* | Site does not answer at all; passed to the deploy line as a dead domain. | not read |
 
@@ -193,6 +192,10 @@ permission from SWDA". Singapore is being rebuilt from the hospital groups' own 
 
 ## Boards left out, and why
 
+- **HMG (Dr Sulaiman Al Habib)** (9 postings, Saudi Arabia) - out 9 December 2026. Their terms allow a user to
+  use information from the site only "for its own personal and non-commercial use", forbid selling, reselling,
+  transmitting or disseminating it to third parties, and forbid reproducing or retransmitting it "without the
+  prior written consent of HMG UAE". Prohibition plus prior permission, so out.
 
 - **Queensland Health (SmartJobs)** (108 postings, Australia) - out 9 December 2026, on the link rule rather
   than the licence: a row link opens the board's general search page and does not show the vacancy, so a nurse

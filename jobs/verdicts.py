@@ -33,7 +33,6 @@ V={
  'Te Whatu Ora':('NZ',PASS,'Health New Zealand licenses the material under CC BY 4.0, images excluded: a licence to copy with attribution. A posting page opens without an account, checked 9 Dec 2026.','2026-12-09'),
  'HSE':('IE',PASS,'Read in full: the career hub terms and the site disclaimer carry a copyright attribution line and no clause restricting copying, republication or automated access.','2026-12-09'),
  'inPA':('IT',NOTERMS,'No usage agreement for readers is published on the portal; it carries a privacy policy, and the ministerial decree on the portal governs how public bodies use it.','2026-12-09'),
- 'HMG':('SA',UNREAD,'Terms page is a JavaScript shell and has not been read yet.',''),
 
  'American Hospital Dubai':('AE',UNREAD,'Home page answers 403; with the browser line.',''),
  'LAU MC':('LB',UNREAD,'Site sits behind a WAF; the terms page has not been reached.',''),
@@ -41,7 +40,7 @@ V={
  'AMH':('BH',NOTERMS,'No usage agreement published: the site carries a privacy policy and no terms page.','2026-12-09'),
  'Ibn Al-Nafees':('BH',NOTERMS,'No usage agreement published: no terms page exists on the site.','2026-12-09'),
  'Wuzzuf':('EG',UNREAD,'Home page answers 403; with the browser line.',''),
- 'Forasna':('EG',UNREAD,'Home page answers 403; with the browser line.',''),
+ 'Forasna':('EG',NOTERMS,'No usage agreement published: the site carries a privacy policy and a copyright line, and no terms page. The copyright line is ownership language, not a prohibition.','2026-12-09'),
  'Badr Al Samaa Hospitals':('OM',UNREAD,'Home page answers 403; with the browser line.',''),
 }
 def main():
