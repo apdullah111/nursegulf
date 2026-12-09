@@ -1,0 +1,46 @@
+name: Events recheck
+
+# Daily provenance pass over events/index.json.
+# Drops rows whose end date has passed, re-stamps last_checked on the rest,
+# refreshes generated_at, and fails the job when a row's source 404s.
+
+on:
+  schedule:
+    - cron: "20 3 * * *"   # 03:20 UTC, about 05:20 Cairo (06:20 while Egypt is on summer time)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: events-recheck
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Re-check every event source
+        run: python3 scripts/events_recheck.py --file events/index.json
+
+      # Runs even when the check above failed, so the pruned feed still ships
+      # and the red job carries the broken source.
+      - name: Commit the refreshed feed
+        if: always()
+        run: |
+          set -e
+          if git diff --quiet -- events/index.json; then
+            echo "events/index.json unchanged"
+            exit 0
+          fi
+          git config user.name "nursegulf-bot"
+          git config user.email "nursegulf-bot@users.noreply.github.com"
+          git add events/index.json
+          git commit -m "events: daily recheck $(date -u +%Y-%m-%d)"
+          git push

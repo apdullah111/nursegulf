@@ -79,13 +79,6 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
 .more-item .more-txt b{font:650 var(--fs-body) 'Inter Variable';letter-spacing:-.01em}
 .more-item .more-txt em{font-style:normal;font-size:var(--fs-meta);line-height:1.35;color:var(--ink-3)}
 .more-item > svg{color:var(--ink-3);flex:none}
-/* The account rows: who is signed in, and the way out. The address is one line cut with an ellipsis
-   and never wrapped, because a real address is longer than the sheet and wrapping it changes the
-   sheet's height after it has been laid out. The row that only shows who you are is not a control,
-   so it does not light up under the pointer like the rows that go somewhere. */
-.more-item.acct-who{cursor:default}
-.more-item.acct-who:hover{background:var(--surface);border-color:var(--line)}
-.more-item .acct-mail{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes moreUp{from{transform:translateY(14px);opacity:.6}to{transform:translateY(0);opacity:1}}
 @keyframes moreFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.more-sheet,.more-scrim{animation:none}}
@@ -379,10 +372,6 @@ header.top .more-btn::after {
 .iv-app .iv-hl-seg.ok:not(.sel){background:rgba(52,211,153,.2);border-bottom:2px dashed rgba(52,211,153,.95);box-shadow:inset 0 0 0 1px rgba(52,211,153,.6);color:inherit}
 .iv-app .iv-hl-score{margin:12px 0 0;font:600 var(--fs-small)/1.5 'Inter Variable';color:var(--ink-2)}
 .iv-app .iv-hl-seg.bad{background:rgba(248,113,113,.38);border-bottom:2px solid rgba(248,113,113,.95);color:#ffecec}
-.iv-app .iv-hl-count{margin:10px 0 0;font:600 var(--fs-small)/1.5 'Inter Variable';color:var(--ink-2)}
-.qcard .ans-gate{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 16px;padding:10px 14px;border:1px solid rgba(245,183,97,.42);border-radius:var(--r-2);background:rgba(245,183,97,.1)}
-.qcard .ans-gate p{margin:0;font:400 var(--fs-small)/1.55 'Inter Variable';color:var(--ink-2);max-width:56ch}
-.qcard .ans-gate b{color:var(--ink);font-weight:600}
 .iv-app .iv-select{font:400 var(--fs-body) 'Inter Variable';color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line-strong);border-radius:var(--r-2);padding:8px 10px;min-width:140px;max-width:100%}
 .iv-app .iv-select option{background:#0d1416;color:var(--ink)}
 .iv-app .iv-select.ok{border-color:rgba(52,211,153,.6)}
@@ -999,16 +988,3 @@ body.exam-live .ng-auth-user{display:none !important}
 /* ---------- credits: sources grouped by the domain they came from ---------- */
 .credit-src { margin: 0; }
 .credit-host { font: 600 var(--fs-meta)/1.2 var(--ff-body); color: var(--ink-3); margin: var(--sp-5) 0 var(--sp-2); letter-spacing: .02em; }
-
-/* Signed out the item is readable but not answerable: no pointer affordance on any control, the
-   highlight segments lose their underline and the "N of M selected" counter goes, so nothing on the
-   item invites a tap that cannot land. Three classes beat the two-class shell rules wherever they
-   sit in the cascade, and this sheet is loaded on the app route as well as inside both exam shells. */
-/* Signed out, the item is read-only but the answer rows must still be hit-testable: with
-   pointer-events off on the input and the label, every tap landed on the bare li, no click
-   reached a control, and the account gate never saw it, so a tap on an answer did nothing at
-   all. The gate opens the card on that click; the app itself still refuses the answer. */
-.iv.iv-locked button, .iv.iv-locked select, .iv.iv-locked [role="button"] { pointer-events: none; }
-.iv.iv-locked .iv-hl-seg { border-bottom: 0; cursor: default; }
-.iv.iv-locked .iv-hl-count { display: none; }
-.iv.iv-locked .iv-opt { cursor: default; }
