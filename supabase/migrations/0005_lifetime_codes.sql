@@ -25,6 +25,13 @@ begin;
 /* gen_random_bytes lives here on Supabase. Harmless if it is already installed. */
 create extension if not exists pgcrypto with schema extensions;
 
+/* The entitlement row this function writes carries an end date. Lifetime leaves it null, which is
+   exactly what lifetime means; the subscription work later puts a date in it. Added here rather
+   than assumed, because the column did not exist in this project and a function that names a
+   missing column only fails the day somebody redeems a code. */
+alter table public.entitlements add column if not exists expires_at timestamptz;
+alter table public.entitlements add column if not exists term text;
+
 /* --------------------------------------------------------------- the table */
 
 create table if not exists public.lifetime_codes (

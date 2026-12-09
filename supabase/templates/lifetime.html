@@ -6,37 +6,53 @@
   is Supabase's auth mail. The day a server-side sender exists (an edge function calling
   public.ng_mint_lifetime_code() and this body), nothing in the words changes.
 
-  Two things are substituted and nothing else:
-    {{ .Name }}  the person's name as he would address them ("Dr. Ahmed", "Mariam")
-    {{ .Code }}  the sixteen-character code, on its own line, exactly as minted
+  Four things are substituted and nothing else:
+    {{ .Name }}          the person's name as he would address them ("Dr. Ahmed", "Mariam")
+    {{ .Code }}          the sixteen-character code, on its own line, exactly as minted
+    {{ .Signatory }}     the woman signing this week, from roster.js
+    {{ .SignatoryRole }} her role, exactly as roster.js carries it
 
-  The greeting is the only line that changes per recipient. Keep the rest word for word: it is the
-  copy the owner approved.
+  THE SIGNATURE IS ONE PERSON, NOT A LIST, and it is stable for a week: two letters written in the
+  same week carry the same name, so a doctor writing twice in a week does not get two different
+  people. Change the week and the name may change; that is the rotation, and it is deliberate. The
+  name must come from roster.js and nowhere else, so the letter and the team page cannot disagree.
+  Role only - no credentials, no degrees, no years of experience, no clinical titles.
 
-  Plain on purpose, like the other two: no logo, no image, no button, no tracking pixel. The code
-  sits on its own line in a monospace face so it can be read off a phone and typed without a
-  mistake, and the sentence above it says the two things that matter - it works once, and it is
-  theirs alone.
+  THE CODE NEVER WRAPS AND NEVER REORDERS. It sits in its own block, in a monospace face, with
+  white-space:nowrap and dir/unicode-bidi isolate. This is not decoration: the first version put
+  the code inline after its label, and on a phone it broke after the first three characters, so the
+  reader saw "293" at the end of one line and "R-V4ZJ-VMWZ-77PD" on the next and asked which was
+  the real code. A code broken across two lines is a support ticket every time. Every message that
+  carries a code or a link gets the same treatment.
 
   It ends with the sign-off every NurseGulf message ends with. Do not remove it.
 -->
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your lifetime access to NurseGulf</title>
+<title>Lifetime access to NurseGulf, activated</title>
 </head>
-<body style="margin:0;padding:28px 22px;background:#ffffff;color:#111827;">
-  <div style="max-width:520px;margin:0 auto;font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-    <p style="margin:0 0 18px;">Hello {{ .Name }},</p>
-    <p style="margin:0 0 18px;">We're glad you're here, and we have good news.</p>
-    <p style="margin:0 0 18px;">You have lifetime access to NurseGulf, on us. Every feature, every practice question, every book, every job posting, for as long as the site is standing. No subscription, no renewal, no invoice. Ever.</p>
-    <p style="margin:0 0 18px;">You didn't ask for it, and that is rather the point: we would like you with us.</p>
-    <p style="margin:0 0 10px;">Your activation code is below. Enter it once and your account is set for life. Keep it somewhere safe, because it works exactly once, and only for you.</p>
-    <p style="margin:0 0 24px;font:600 22px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:3px;color:#0f172a;">{{ .Code }}</p>
-    <p style="margin:0 0 24px;">Welcome aboard. We are honoured to have you with us.</p>
-    <p style="margin:0 0 22px;">Team NurseGulf</p>
+<body style="margin:0;padding:26px 18px;background:#ffffff;color:#111827;">
+  <div dir="ltr" style="max-width:520px;margin:0 auto;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+    <p style="margin:0 0 16px;">Dear {{ .Name }},</p>
+    <p style="margin:0 0 16px;">We are writing to confirm that you have been granted lifetime access to NurseGulf.</p>
+    <p style="margin:0 0 16px;">Your access is complimentary and does not expire. There is no renewal date, no payment due at any point, and no action required beyond activating the code below.</p>
+    <p style="margin:0 0 16px;">Your lifetime access includes the SNLE and Saudi Prometric bank with every question and rationale, the NCLEX bank, the interview question bank with study and test modes, every book and document in the library, the international nursing jobs feed, the scholarship feed, and the global hospital directory.</p>
+    <p style="margin:0 0 16px;">Term: lifetime. It begins when you activate the code, and it does not end. It is not a trial, it is not a promotional period, and there is nothing to cancel.</p>
+
+    <p style="margin:0 0 8px;">Activation code</p>
+    <div dir="ltr" style="unicode-bidi:isolate;direction:ltr;white-space:nowrap;display:inline-block;margin:0 0 18px;font:600 20px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;letter-spacing:2px;color:#0f172a;background:#f1f5f5;border-radius:8px;padding:12px 14px;">{{ .Code }}</div>
+
+    <p style="margin:0 0 8px;">Sign in to your account, then go to:</p>
+    <p dir="ltr" style="unicode-bidi:isolate;direction:ltr;white-space:nowrap;margin:0 0 16px;font:600 15px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;color:#0f766e;">nursegulf.app/redeem</p>
+
+    <p style="margin:0 0 16px;">Enter it once there. It is single use, it binds permanently to your account, and it cannot be transferred to another account or another device.</p>
+    <p style="margin:0 0 22px;">Welcome to NurseGulf. It is a pleasure to have you with us.</p>
+    <p style="margin:0 0 6px;">Team NurseGulf</p>
+    <p style="margin:0;font-weight:600;">{{ .Signatory }}</p>
+    <p style="margin:0 0 20px;font-size:13px;color:#6b7280;">{{ .SignatoryRole }}</p>
     <p style="margin:0;font-size:13px;color:#6b7280;">You are getting this because someone at NurseGulf set your account up. If that was not expected, reply to this email and we will take it off.</p>
   </div>
 </body>
