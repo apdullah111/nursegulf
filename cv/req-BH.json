@@ -1,1 +1,132 @@
-{"built_at":"2026-12-08T11:24:08.290Z","country":"BH","source":"each posting's own page, read at build time (1 of 2 readable)","full_text":false,"note":"Requirement records read from the posting's own page where the page could be read, and from the feed's truncated summary where it could not. Only a posting that states at least two requirements is ranked; the rest are counted and left out. No frequency claims are made for this country, because the readable postings are not a random sample.","postings":[{"id":"bh-amh-f4e4d12e32","title":"Registered Nurses, multiple specialties","spec":"general","level":"entry","years":5,"items":["cl_ed"]},{"id":"bh-ibn-al-nafee-8ab58442d8","title":"Staff Nurses","spec":"general","level":"entry","years":5,"items":["cert_bls","cl_icu","cl_paeds"]}]}
+{
+ "built_at": "2026-12-09T12:33:41.711710Z",
+ "country": "BH",
+ "source": "advert pages on the employers' own boards, fetched today",
+ "full_text": true,
+ "note": "Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.",
+ "postings": [
+  {
+   "key": "BH|american mission hospital|registered nurses multiple specialties|a ali manama",
+   "posting_id": "bh-amh-f4e4d12e32",
+   "id": "bh-amh-f4e4d12e32",
+   "title": "Registered Nurses, multiple specialties",
+   "employer": "American Mission Hospital",
+   "city": "A'ali / Manama",
+   "url": "https://www.amh.org.bh/careers",
+   "posted": null,
+   "spec": "theatre",
+   "level": "entry",
+   "years": 5,
+   "items": [
+    "cert_infection",
+    "cl_paeds",
+    "cl_icu",
+    "cl_nicu"
+   ],
+   "chars": 4359,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "BH|ibn al nafees hospital|staff nurses|",
+   "posting_id": "bh-ibn-al-nafee-8ab58442d8",
+   "id": "bh-ibn-al-nafee-8ab58442d8",
+   "title": "Staff Nurses",
+   "employer": "Ibn Al-Nafees Hospital",
+   "city": "",
+   "url": "https://www.ibnalnafees.com/careers",
+   "posted": null,
+   "spec": "icu",
+   "level": "entry",
+   "years": 3,
+   "items": [
+    "lang_english",
+    "edu_bsn",
+    "cert_bls"
+   ],
+   "chars": 4377,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "BH|bahrain specialist hospital|urgent opening for registered nurse dialysis|",
+   "posting_id": "bh-bahrain-spec-74ccb5c977",
+   "id": "bh-bahrain-spec-74ccb5c977",
+   "title": "Urgent Opening For Registered Nurse (Dialysis)",
+   "employer": "Bahrain Specialist Hospital",
+   "city": "",
+   "url": "https://bahrainspecialisthospital.com/careers/urgent-opening-for-registered-nurse-dialysis",
+   "posted": null,
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_masters",
+    "cl_mental",
+    "cl_paeds",
+    "cl_periop_other",
+    "cl_midwifery",
+    "cl_dialysis",
+    "cl_cardiac",
+    "cl_oncology",
+    "cl_ortho"
+   ],
+   "chars": 8779,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "BH|bahrain specialist hospital|registered nurse|",
+   "posting_id": "bh-bahrain-spec-b87c75e953",
+   "id": "bh-bahrain-spec-b87c75e953",
+   "title": "Registered Nurse",
+   "employer": "Bahrain Specialist Hospital",
+   "city": "",
+   "url": "https://bahrainspecialisthospital.com/careers/registered-nurse",
+   "posted": null,
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_masters",
+    "cl_mental",
+    "cl_paeds",
+    "cl_periop_other",
+    "cl_midwifery",
+    "cl_cardiac",
+    "cl_oncology",
+    "cl_ortho"
+   ],
+   "chars": 8725,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "BH|bahrain specialist hospital|director of nursing arabic speaking|",
+   "posting_id": "bh-bahrain-spec-5590adf550",
+   "id": "bh-bahrain-spec-5590adf550",
+   "title": "Director of Nursing (Arabic speaking)",
+   "employer": "Bahrain Specialist Hospital",
+   "city": "",
+   "url": "https://bahrainspecialisthospital.com/careers/director-of-nursing-arabic-speaking",
+   "posted": null,
+   "spec": "periop_other",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "lang_arabic",
+    "edu_masters",
+    "cl_mental",
+    "cl_paeds",
+    "cl_periop_other",
+    "cl_midwifery",
+    "cl_cardiac",
+    "cl_oncology",
+    "cl_ortho"
+   ],
+   "chars": 8743,
+   "text_source": "advert body",
+   "cv_indexable": true
+  }
+ ]
+}

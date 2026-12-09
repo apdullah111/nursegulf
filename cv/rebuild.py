@@ -5,10 +5,11 @@ Key: country|norm(employer)|norm(title)|norm(city), so a refresh does not orphan
 posting URL changes. Advert text is stored beside the record so a rebuild needs no re-crawl.
 An item is assigned only where the advert says it.
 """
-import json,re,os,sys,subprocess,unicodedata,html,urllib.parse,datetime,time
+import json,re,os,sys,glob,subprocess,unicodedata,html,urllib.parse,datetime,time,collections
 
 ROOT=os.environ.get('NG_JOBS','/tmp/ng/repo/jobs')
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/ng/repo/cv'
+TEXT=os.environ.get('NG_CVTEXT','/downloads/nursegulf/cvtext')
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
 
 def get(u,as_json=False):
@@ -100,57 +101,154 @@ SPEC=[(k,re.compile(p,re.I)) for k,p in SPEC]
 LEVEL_SPEC=re.compile(r'\b(specialist|advanced nurse practitioner|clinical nurse specialist|ANP|CNS)\b',re.I)
 LEVEL_ADV=re.compile(r'\b(senior|sister|charge nurse|manager|lead|director|head of|supervisor)\b',re.I)
 
+# A required tenure exists only where the advert binds a number to experience language. UK adverts
+# are full of "a global hospital group with over 50 years' experience" and "founded over 50 years
+# ago", and the old first-match-anywhere rule read every one of those as a required tenure: 96 of
+# the 159 GB records asked for 16, 18, 40, 50 or 60 years, and the same value drives the badge the
+# page prints and the order it sorts in. So the number must sit next to experience language, and a
+# number attached to the organisation, its history, its estate or its founding is not a requirement.
+# No binding, no value: a card that says nothing about experience is honest, "Asks 50y" is not.
+YEARW = r'(?:years?|yrs?)'
+Y_AFTER = re.compile(r"(?<![\d.,])(\d{1,2})\s*\+?\s*" + YEARW + r"(?:['\u2019]s?)?\s*(?P<tail>[^.;:\n]{0,60})", re.I)
+TAIL_OK = re.compile(r'\b(experience|post[\s-]?(?:registration|qualification|qualifying|graduat|grad))', re.I)
+Y_BEFORE = re.compile(r'experience\b[^.;:\n]{0,60}?(?:of\s+)?'
+                      r'(?:at\s+least\s+|a\s+minimum\s+of\s+|minimum\s+of\s+|minimum\s+|no\s+less\s+than\s+)?'
+                      r'(\d{1,2})\s*\+?\s*' + YEARW, re.I)
+Y_MIN = re.compile(r'(?:at\s+least|a\s+minimum\s+of|minimum\s+of|minimum|no\s+less\s+than)\s+'
+                   r'(\d{1,2})\s*\+?\s*' + YEARW, re.I)
+ORG = re.compile(r'(founded|established|since|anniversary|celebrat|heritage|history|estate|'
+                 r'group|provider|operating in|part of|about us|ago\b|aged|years of (?:caring|providing|'
+                 r'delivering|service|expertise|innovation|experience in))', re.I)
+PRE_ORG = re.compile(r'(?:over|more than|almost|nearly|last|past|some)\s+$', re.I)
+# an age is not a tenure: "Security Guard (21-40yr old, 2yr Experience)" is a listing of roles
+AGE = re.compile(r'^\s*(?:years?|yrs?)?[-\s]*(?:old\b|of age)', re.I)
+
+def years_for(text):
+    cands = []
+    for m in Y_AFTER.finditer(text):
+        if TAIL_OK.search(m.group('tail')): cands.append((m.start(1), int(m.group(1))))
+    for rx in (Y_BEFORE, Y_MIN):
+        for m in rx.finditer(text):
+            cands.append((m.start(1), int(m.group(1))))
+    out = []
+    for pos, n in cands:
+        if n < 1 or n > 45: continue
+        win = text[max(0, pos - 70):pos]
+        if ORG.search(win) or PRE_ORG.search(win): continue
+        if AGE.search(text[pos + len(str(n)):pos + len(str(n)) + 14]): continue
+        out.append((pos, n))
+    if not out: return None
+    out.sort()
+    return out[0][1]
+
 def record_for(r,text):
-    items=[k for k,rx in ITEMS if rx.search(text)]
+    # A clinical area counts when the advert's own title names it, or when the body returns to it
+    # more than once. One mention in a hospital's boilerplate is not a requirement of the post.
+    items=[]
+    for k,rx in ITEMS:
+        if not rx.search(text): continue
+        if k.startswith('cl_'):
+            if rx.search(r['title']) or len(rx.findall(text))>=2: items.append(k)
+        else: items.append(k)
     spec='general'
     for k,rx in SPEC:
         if rx.search(r['title']+' '+text): spec=k; break
     level='specialist' if LEVEL_SPEC.search(r['title']) else ('advanced' if LEVEL_ADV.search(r['title']) else 'entry')
-    m=re.search(r'(\d+)\s*\+?\s*(?:years?|yrs?)',text,re.I)
-    return {'key':key_of(r),'id':r['id'],'title':r['title'],'employer':r['employer'],'city':r.get('city') or '',
+    return {'key':key_of(r),'posting_id':r['id'],'id':r['id'],'title':r['title'],'employer':r['employer'],'city':r.get('city') or '',
             'url':r['url'],'posted':r.get('posted'),'spec':spec,'level':level,
-            'years':int(m.group(1)) if m else None,'items':items,'chars':len(text),
-            'text_source':'advert body'}
+            'years':years_for(text),'items':items,'chars':len(text),
+            'text_source':'advert body','cv_indexable':True}
+
+def prune(dirs):
+    """A record with no posting behind it is a trap: a page prints it as a requirement table for a
+    country whose postings cannot reach it. So the rule is not a one-off cleanup: on every run, a
+    record survives only if its posting is in the feed today. A file left with nothing is removed."""
+    for out in dirs:
+        for f in sorted(glob.glob(os.path.join(out,'req-*.json'))):
+            d=json.load(open(f)); cc=d.get('country')
+            cf=os.path.join(ROOT,'countries',str(cc)+'.json')
+            feedids={j['id'] for j in json.load(open(cf))['jobs']} if os.path.exists(cf) else set()
+            before=len(d['postings'])
+            keep=[p for p in d['postings'] if p.get('posting_id',p.get('id')) in feedids]
+            if not keep:
+                os.remove(f); print('prune',cc,before,'-> file removed, no posting behind any record')
+            elif len(keep)<before:
+                d['postings']=keep; d['pruned_at']=datetime.datetime.utcnow().isoformat()+'Z'
+                json.dump(d,open(f,'w'),ensure_ascii=False,indent=1)
+                print('prune',cc,before,'->',len(keep))
+            else:
+                print('prune',cc,before,'-> unchanged')
+
+MIN_SAMPLE=15
+
+def write_profile(dirs):
+    """profile.json is the frequency table the CV page quotes: how many postings in a country ask
+    for each requirement. It is derived from the same records, so it is rebuilt with them, and a
+    country with fewer than MIN_SAMPLE readable records is left out rather than quoted from noise."""
+    for out in dirs:
+        countries={}
+        for f in sorted(glob.glob(os.path.join(out,'req-*.json'))):
+            d=json.load(open(f)); cc=d.get('country')
+            recs=[p for p in d['postings'] if p.get('cv_indexable',True)]
+            if len(recs)<MIN_SAMPLE: continue
+            cf=os.path.join(ROOT,'countries',str(cc)+'.json')
+            total=len(json.load(open(cf))['jobs']) if os.path.exists(cf) else len(recs)
+            countries[cc]={'total':total,'described':len(recs),'source':d.get('source'),
+                           'items':dict(collections.Counter(i for p in recs for i in p['items']))}
+        json.dump({'built_at':datetime.datetime.utcnow().isoformat()+'Z','vocabulary_version':1,
+                   'min_sample':MIN_SAMPLE,'countries':countries},
+                  open(os.path.join(out,'profile.json'),'w'),ensure_ascii=False,indent=1)
+        print('profile',out.split('/')[-1],{k:(v['total'],v['described']) for k,v in countries.items()})
 
 def main():
     made={}
-    for cc in ('GB','OM'):
+    for cc in [c.strip() for c in os.environ.get('NG_CVCOUNTRIES','GB,OM').split(',') if c.strip()]:
         rows=json.load(open(os.path.join(ROOT,'countries',cc+'.json')))['jobs']
         recs=[];miss=[]
         for r in rows:
             u=r['url']
-            d0=os.path.join(OUT,'text',cc)
+            d0=os.path.join(TEXT,cc)
             slug0=re.sub(r'[^a-z0-9]+','-',key_of(r).lower())[:110]
             cached=os.path.join(d0,slug0+'.txt')
             if os.path.exists(cached):
                 text=open(cached).read()
-                if text: recs.append(record_for(r,text))
+                if text:
+                    rec=record_for(r,text)
+                    srcf=cached[:-4]+'.src'
+                    tsrc=open(srcf).read().strip() if os.path.exists(srcf) else 'advert body'
+                    rec['text_source']=tsrc; rec['cv_indexable']=not tsrc.startswith('title-only')
+                    recs.append(rec)
                 else: miss.append(r['id'])
                 continue
             text=None; tsrc='advert body'
             if 'oraclecloud.com' in u: res=oracle_text(u)
             elif 'myworkdayjobs.com' in u or 'myworkdaysite.com' in u: res=workday_text(u)
-            else: res=None
+            else:
+                # Gulf employer sites serve the advert as a plain page. Read it rather than leaving
+                # the posting unread: the same years rule then applies to text we actually fetched.
+                res=None
+                code,b=get(u)
+                if code=='200':
+                    t=strip_html(b)
+                    if len(t)>400: res=(t,'')
             if res:
                 body,meta=res
                 text=body or meta
-                if not body and meta: tsrc='requisition fields only (board publishes no advert body)'
+                if not body and meta: tsrc='title-only (Aster publishes no advert body: no description, responsibilities, qualifications or skills on the requisition)'
             if not text: miss.append(r['id']); continue
             rec=record_for(r,text); rec['text_source']=tsrc
-            d=os.path.join(OUT,'text',cc); os.makedirs(d,exist_ok=True)
-            open(os.path.join(d,re.sub(r'[^a-z0-9]+','-',rec['key'].lower())[:110]+'.txt'),'w').write(text)
+            rec['cv_indexable']=not tsrc.startswith('title-only')
+            d=os.path.join(TEXT,cc); os.makedirs(d,exist_ok=True)
+            sl=re.sub(r'[^a-z0-9]+','-',rec['key'].lower())[:110]
+            open(os.path.join(d,sl+'.txt'),'w').write(text)
+            open(os.path.join(d,sl+'.src'),'w').write(tsrc)
             recs.append(rec); time.sleep(0.1)
-        bykey={}
+        # Two postings can share a key (same employer, title and city). The key stays exactly as
+        # it is so anything joining on it keeps working; posting_id is what tells them apart.
+        base=collections.Counter(r['key'] for r in recs)
         for rec in recs:
-            if rec['key'] in bykey:
-                k=bykey[rec['key']]
-                if rec['chars']>k['chars']:
-                    rec.setdefault('also',[]).extend(k.get('also',[])+[{'id':k['id'],'url':k['url'],'posted':k['posted']}])
-                    bykey[rec['key']]=rec
-                else:
-                    k.setdefault('also',[]).append({'id':rec['id'],'url':rec['url'],'posted':rec['posted']})
-            else: bykey[rec['key']]=rec
-        recs=list(bykey.values())
+            if base[rec['key']]>1:
+                rec['also']=[{'id':o['id'],'url':o['url'],'posted':o['posted']} for o in recs if o is not rec and o['key']==rec['key']]
         made[cc]=recs
         print(cc,'feed',len(rows),'records',len(recs),'no_text',len(miss),miss[:5])
         os.makedirs(OUT,exist_ok=True)
@@ -160,8 +258,15 @@ def main():
           'note':'Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.',
           'postings':recs},open(os.path.join(OUT,f'req-{cc}.json'),'w'),ensure_ascii=False,indent=1)
     for cc,recs in made.items():
-        feed={key_of(r) for r in json.load(open(os.path.join(ROOT,'countries',cc+'.json')))['jobs']}
-        keys={r['key'] for r in recs}
-        print(cc,'matched',len(feed&keys),'feed',len(feed),'records',len(keys))
+        feed=[r for r in json.load(open(os.path.join(ROOT,'countries',cc+'.json')))['jobs']]
+        fid={r['id'] for r in feed}; rid={r['id'] for r in recs}
+        shared=sum(1 for r in recs if r.get('also'))
+        print(cc,'feed',len(feed),'records',len(recs),'matched',len(fid&rid),
+              'shared_key_records',shared,'distinct_keys',len({r['key'] for r in recs}),
+              'indexable',sum(1 for r in recs if r.get('cv_indexable')))
 
-if __name__=='__main__': main()
+if __name__=='__main__':
+    main()
+    dirs=sys.argv[1:] or [OUT]
+    prune(dirs)
+    write_profile(dirs)
