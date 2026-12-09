@@ -164,7 +164,7 @@ export function readGeneral(p: ParsedCV): GeneralReading {
       missing: [
         p.education.hasDegree
           ? 'The graduation date beside the degree'
-          : 'The degree itself: what it is in, where it was awarded, and the year',
+          : 'The degree itself, with the subject, where it was awarded, and the year',
       ],
       where: 'the Education section',
       why: 'A licensing body reads the qualification and its date before anything else.',
@@ -186,7 +186,7 @@ export function readGeneral(p: ParsedCV): GeneralReading {
       missing: [
         p.certificates.length
           ? `The year on ${p.certificates.length - certsDated === 1 ? 'one certificate' : `${p.certificates.length - certsDated} certificates`}`
-          : 'Any certificate at all: BLS, infection control, IV cannulation',
+          : 'Any certificate at all, such as BLS, infection control or IV cannulation',
       ],
       where: 'the Certifications section',
       why: 'An undated certificate cannot be checked by anyone reading it.',
@@ -199,7 +199,7 @@ export function readGeneral(p: ParsedCV): GeneralReading {
       missing: [
         employers.length
           ? `Months as well as years on ${employers.length - dated === 1 ? 'one role' : `${employers.length - dated} roles`}`
-          : 'Your work history: employer, title and dates',
+          : 'Your work history, with employer, title and dates',
       ],
       where: 'each entry in the Experience section',
       why: 'Years alone hide a gap and overstate a short post.',
@@ -218,7 +218,7 @@ export function readGeneral(p: ParsedCV): GeneralReading {
       label: 'A named clinical area',
       severity: 'gap',
       ok: p.experience.clusters.length > 0 || WARD_NAMED.test(p.text),
-      missing: ['The kind of unit you worked in: medical, surgical, ICU, emergency, theatre'],
+      missing: ['The kind of unit you worked in, such as medical, surgical, ICU, emergency or theatre'],
       where: 'the Experience section',
       why: 'It is the first thing a nurse manager matches against their own vacancy.',
     },
@@ -227,7 +227,7 @@ export function readGeneral(p: ParsedCV): GeneralReading {
       label: 'Something countable about what you did',
       severity: 'gap',
       ok: evidence >= 2,
-      missing: ['Numbers that show scale: beds on the ward, patients per shift, procedures done'],
+      missing: ['Numbers that show scale, such as beds on the ward, patients per shift or procedures done'],
       where: 'the bullet points under each role',
       why: 'Duties describe the job. Numbers describe what you did in it.',
     },
@@ -266,8 +266,8 @@ export function readGeneral(p: ParsedCV): GeneralReading {
       ok: p.wordCount >= 120 && p.wordCount <= 900,
       missing: [
         p.wordCount < 120
-          ? 'More substance: the page is thin enough to read in twenty seconds'
-          : 'Cutting it back: a screener gives one page, not four',
+          ? 'More substance, because the page is thin enough to read in twenty seconds'
+          : 'Cutting it back, because a screener gives one page, not four',
       ],
       where: 'the whole page',
       why: 'Length is not quality, but too short says nothing and too long is not read.',
