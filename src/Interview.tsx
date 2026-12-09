@@ -125,6 +125,19 @@ const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?
       : widest && photoMaxWidth(widest.src) >= PHOTO_FLOOR
         ? widest
         : null;
+  /* What the plate prints under the mark, and only what the record holds: the question count, the
+     bed count when one is stated, the first clause of an accreditation when one is recorded, and
+     the general-set note for a card that is not one hospital's. No field, no line. */
+  const plateExtra = c as unknown as { beds_display?: string; accreditation?: { label?: string } };
+  const plateBits: string[] = [];
+  if (shownQuestions(c)) plateBits.push(`${shownQuestions(c)} questions`);
+  if (c.kind === 'general') plateBits.push('general, not one hospital');
+  if (plateExtra.beds_display) plateBits.push(String(plateExtra.beds_display));
+  if (plateExtra.accreditation && plateExtra.accreditation.label) {
+    const clause = String(plateExtra.accreditation.label).split(';')[0].trim();
+    plateBits.push(clause.length > 40 ? `${clause.slice(0, 39).trimEnd()}…` : clause);
+  }
+  const plateFacts = plateBits.join(' · ');
   return (
     <button className="ph-tile ui-card" data-mark={c.id} onClick={() => go('interview', c.id)}>
       {shown ? (
@@ -155,7 +168,10 @@ const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?
             <span className="ph-mark-plate"><img className="ph-mark" src={logoHref(c)} alt="" loading="lazy" decoding="async" /></span>
             <span className="ph-mark-txt">
               <span className="ph-name">{c.name}</span>
-              <span className="ph-city">{meta}</span>
+              <span className="ph-mark-facts">
+                <span>{[c.city, c.country].filter(Boolean).join(' · ')}</span>
+                {plateFacts ? <span>{plateFacts}</span> : null}
+              </span>
             </span>
           </span>
         </>
