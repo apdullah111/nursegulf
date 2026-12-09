@@ -6,7 +6,8 @@
   "renderer_constraints": [
     "A fact with verified false is not printed as a fact. The page says the requirement is not verified yet rather than implying there is none.",
     "No jurisdiction's rule is applied to another. Where the answer is per emirate, per Land or per province, the file says so and the page must not name a rule for a posting it cannot place.",
-    "Registration and licensing are conditions of working at all, not things to score against a CV."
+    "Registration and licensing are conditions of working at all, not things to score against a CV.",
+    "The UAE is presented as one national qualification document applied by four authorities, each assessing within its own jurisdiction, with the deciding authority named per emirate where it is verified. The page must not say the UAE has six independent rules, nor that it has a single rule with no per-authority assessment."
   ],
   "claims_the_page_may_make": [
     "this post fits your qualification and clinical area"
@@ -60,7 +61,27 @@
         "regulated": "unverified"
       }
     ],
-    "postings_note": "the feed's UAE rows carry a city, not an emirate: Abu Dhabi 81, Dubai 4, Sharjah 2 as of 2026-12-09"
+    "postings_note": "the feed's UAE rows carry a city, not an emirate: Abu Dhabi 81, Dubai 4, Sharjah 2 as of 2026-12-09",
+    "licensing_structure": {
+      "verified": true,
+      "qualification_requirements": "national: one document, the UAE Unified Healthcare Professionals Qualification Requirements (PQR), third version, issued jointly by the Ministry of Health and Prevention, the Department of Health Abu Dhabi, the Dubai Health Authority and the Sharjah Health Authority",
+      "assessment": "per authority: each of the four authorities assesses the documents an applicant submits within its own geographical jurisdiction, against that one document",
+      "deciding_authority_by_emirate": {
+        "Abu Dhabi": "Department of Health (DoH), Abu Dhabi",
+        "Dubai": "Dubai Health Authority (DHA)",
+        "Sharjah and the northern emirates": "the Sharjah Health Authority is one of the four authorities named in the PQR; that it decides for the northern emirates is not stated in what was read, so it stays unverified"
+      },
+      "note": "so the UAE is neither six independent rules nor one rule: the qualification requirements are national and the assessment is per authority. A page that says either of those alone is wrong.",
+      "cite": "https://www.doh.gov.ae/en/pqr",
+      "verified_at": "2026-12-09"
+    },
+    "nursing_levels": {
+      "verified": true,
+      "statement": "the DoH nursing scope document sets four nursing levels: Assistant Nurse, Registered Nurse, Specialty Nurse (oncology, community, critical care, dialysis, emergency, home care, infection control, mental health, neonatal, pediatric, school) and Advanced Practice Nurse (for example Certified Anesthesia Nurse and Nurse Practitioner). A DoH licensed Registered Nurse is one who completed a nursing science degree from an accredited nursing programme as per the PQR.",
+      "cite": "https://www.doh.gov.ae/-/media/59C71DCFBE58464E9DBCE9463F05DA88.ashx",
+      "verified_at": "2026-12-09",
+      "caveat": "this is the scope-of-practice document, which describes what each level does. The qualification, experience and examination table that says what each level must hold is a separate PQR document: this one cites it as 'Unified-Healthcare-Professional-Qualification (15).pdf' and it is not read, so no threshold is claimed."
+    }
   },
   "regulated_states": {
     "regulated": "a regulator for the profession exists and the licensing route is published and has been read",
