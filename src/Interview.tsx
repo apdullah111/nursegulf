@@ -115,14 +115,16 @@ const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?
   const widest = (c.photos || [])
     .filter((p) => p && p.src)
     .reduce<PhotoRec | null>((best, p) => (!best || photoMaxWidth(p.src) > photoMaxWidth(best.src) ? p : best), null);
+  /* The cover wins on the tile, whatever else the record declares. A record that declares a mark
+     keeps it on its own page hero; on the wall a real frame of the building is worth more to a
+     reader than a mark already carried on the page behind it. Failing a cover, the tile takes the
+     widest photograph the record holds that clears the floor, and failing that it shows the mark. */
   const shown =
-    heroMode(c) === 'mark'
-      ? (main ? null : widest && photoMaxWidth(widest.src) >= PHOTO_FLOOR ? widest : null)
-      : main && photoMaxWidth(main.src) >= PHOTO_FLOOR
-        ? main
-        : widest && photoMaxWidth(widest.src) >= PHOTO_FLOOR
-          ? widest
-          : null;
+    main && photoMaxWidth(main.src) >= PHOTO_FLOOR
+      ? main
+      : widest && photoMaxWidth(widest.src) >= PHOTO_FLOOR
+        ? widest
+        : null;
   return (
     <button className="ph-tile ui-card" data-mark={c.id} onClick={() => go('interview', c.id)}>
       {shown ? (
