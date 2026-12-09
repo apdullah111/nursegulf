@@ -35,3 +35,12 @@
   letter-spacing: 0.02em;
   color: var(--ng-muted, #6d8186);
 }
+
+/* ------------------------------------------------------------------- the mark
+   The key in the dialog header. It had no rule of its own, so the inline SVG took the width it
+   asked for and drew a 573px key over the success panel on a desktop window. Sized here, once, and
+   told to keep its own colour so it cannot inherit the heading's. */
+.ng-head { display: flex; align-items: flex-start; gap: 12px; }
+.ng-mark { flex: 0 0 auto; width: 28px; height: 28px; margin-top: 2px; color: var(--ng-accent, #0f766e); }
+.ng-mark svg { display: block; width: 100%; height: 100%; }
+.ng-x { margin-left: auto; }

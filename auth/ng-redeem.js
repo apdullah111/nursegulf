@@ -18,7 +18,21 @@
 (function () {
   'use strict';
 
-  var B = '/nursegulf/';
+  /* The base every asset this module pulls is built from. It used to be the literal
+     '/nursegulf/', which is the GitHub Pages subpath: on the canonical origin the site sits at
+     the root, so the dialog's stylesheet was requested at /nursegulf/auth/ng-redeem.css and came
+     back 404. The module's own script URL is the honest source for where it was loaded from. */
+  var B = (function () {
+    try {
+      var s = document.currentScript && document.currentScript.src;
+      if (!s) {
+        var l = document.querySelector('link[href*="auth/ng-redeem.css"]');
+        s = l ? l.href : '';
+      }
+      if (s) return s.replace(/auth\/ng-redeem\.(js|css).*$/, '');
+    } catch (e) {}
+    return location.pathname.replace(/redeem\/.*$/, '');
+  })();
   var PENDING = 'ngr.pending';
   var state = {
     ent: null,        /* { plan, granted_at } or null */
