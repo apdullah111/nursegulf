@@ -46,12 +46,17 @@ export type CheckResult = {
   action?: 'add' | 'obtain';
 };
 
+/** A step that cannot be done by editing the CV: a licence or registration to hold first. */
+export type BeforeApplying = { id: string; label: string; count: number; total: number; segment: string };
+
 export type Evaluation = {
   destination: string;
   destinationName: string;
   documented: boolean;
   destinationNote: string;
   checks: CheckResult[];
+  /** the steps that come before applying, kept out of the fraction because no CV edit moves them */
+  before: BeforeApplying[];
   findings: Finding[];
   met: number;
   total: number;
@@ -85,6 +90,7 @@ export const CANNOT_KNOW = [
 export function evaluate(parsed: ParsedCV, destCode: string, profile: CvProfile | null): Evaluation {
   const dest = DESTINATIONS.find((d) => d.code === destCode) || DESTINATIONS[0];
   const checks: CheckResult[] = [];
+  const before: BeforeApplying[] = [];
   const findings: Finding[] = [];
   const notes: string[] = [];
 
@@ -137,16 +143,20 @@ export function evaluate(parsed: ParsedCV, destCode: string, profile: CvProfile 
           || (id === 'edu_diploma' && (parsed.items.includes('edu_bsn') || parsed.items.includes('edu_masters')))
           || (id === 'edu_bsn' && parsed.items.includes('edu_masters'));
         const isBoardLicence = item.cat === 'registration';
+        // A licence the candidate has to obtain is not a line on the CV, so it is not scored with
+        // the checks that measure the CV. It gets its own line under the fraction instead.
+        if (isBoardLicence) {
+          before.push({ id: 'freq_' + id, label: item.label, count, total: seg.total, segment: seg.label });
+          continue;
+        }
         checks.push({
           id: 'freq_' + id,
           label: isBoardLicence ? `${item.label} before applying` : item.label,
           severity: isBoardLicence || share >= 0.5 ? 'gap' : 'minor',
           ok: met,
-          missing: met ? [] : [isBoardLicence
-            ? `the registration itself, which is issued by the ${dest.name} board and cannot be added by editing the CV`
-            : `a line naming ${item.label.toLowerCase()} in the ${item.where} section`],
-          where: isBoardLicence ? 'Before applying' : item.where,
-          action: isBoardLicence ? 'obtain' : 'add',
+          missing: met ? [] : [`a line naming ${item.label.toLowerCase()} in the ${item.where} section`],
+          where: item.where,
+          action: 'add',
           citation: `${count} of ${seg.total} ${seg.label} mention it.`,
           why: 'Employers in this market ask for it. A CV that never names it reads as if the applicant has not done it.',
           count, total: seg.total, segment: seg.label,
@@ -180,6 +190,7 @@ export function evaluate(parsed: ParsedCV, destCode: string, profile: CvProfile 
     documented: dest.documented,
     destinationNote: dest.note,
     checks,
+    before,
     findings,
     met: checks.filter((c) => c.ok).length,
     total: checks.length,

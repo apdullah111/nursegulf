@@ -80,6 +80,9 @@
 .cv-verdict-mid strong.long span{font-size:var(--fs-meta)}
 .cv-verdict-mid strong span{font-size:var(--fs-small);color:var(--cv-ink-3);font-weight:600}
 .cv-verdict-mid em{font:600 10px 'Inter Variable';letter-spacing:.04em;text-transform:uppercase;color:var(--cv-ink-3);font-style:normal;white-space:normal;line-height:1.05;max-width:58px;margin:0 auto;text-align:center}
+.cv-before{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.cv-before li{font-size:var(--fs-small);color:var(--cv-ink-2);line-height:1.5}
+.cv-before strong{color:var(--cv-ink);font-weight:600;margin-right:6px}
 .cv-verdict-copy{flex:1 1 280px;min-width:0}
 .cv-verdict-copy h2{font-size:clamp(19px,2.4vw,25px);margin-bottom:8px}
 .cv-verdict-copy p{margin:0 0 8px;color:var(--cv-ink-2);font-size:var(--fs-small);line-height:1.6;max-width:64ch}

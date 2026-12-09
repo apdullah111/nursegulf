@@ -330,6 +330,16 @@ export function Cv() {
                     no ring to agree with, so the line carries the whole case. */}
                 <h2>{countryHeading(evaluation)}</h2>
                 <p>{destInfo?.note}</p>
+                {evaluation.before.length > 0 && (
+                  <ul className="cv-before">
+                    {evaluation.before.map((b) => (
+                      <li key={b.id}>
+                        <strong>Before you apply</strong>
+                        {` ${b.label}. ${b.count} of ${b.total} ${b.segment} mention it.`}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {evaluation.total >= 2 && (
                   <p className="cv-verdict-fine">
                     The ring is the share of this country's own checks that passed. It is not a mark out of
