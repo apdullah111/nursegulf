@@ -280,8 +280,6 @@ export function Jobs() {
   const [state, setState] = useState<JobsState>({ kind: 'loading' });
   const [picked, setPicked] = useState<string | null>(null);
   const [q, setQ] = useState('');
-  const [onlyWithJobs, setOnlyWithJobs] = useState(false);
-  const [showEmpty, setShowEmpty] = useState(false);
 
   const load = useCallback(() => {
     setState({ kind: 'loading' });
@@ -297,15 +295,10 @@ export function Jobs() {
     () => countries.filter((c: any) => (c.count ?? c.jobs.length) > 0).sort((a: any, b: any) => (b.count ?? b.jobs.length) - (a.count ?? a.jobs.length) || a.name.localeCompare(b.name)),
     [countries],
   );
-  const without = useMemo(
-    () => countries.filter((c: any) => (c.count ?? c.jobs.length) === 0).sort((a: any, b: any) => a.name.localeCompare(b.name)),
-    [countries],
-  );
 
   const needle = q.trim().toLowerCase();
   const match = (c: Country) => !needle || c.name.toLowerCase().includes(needle) || c.nameAr.includes(q.trim()) || c.code.toLowerCase() === needle;
   const shownWith = withJobs.filter(match);
-  const shownWithout = without.filter(match);
 
   const selected = picked ? countries.find((c) => c.code === picked) || null : null;
   const stamp = feed ? fmtStamp(feed.generatedAt) || 'an undated feed' : '';
@@ -366,14 +359,14 @@ export function Jobs() {
           stamp={stamp}
           onBack={() => setPicked(null)}
           withJobsCount={withJobs.length}
-          onShowWithJobs={() => { setOnlyWithJobs(true); setPicked(null); }}
+          onShowWithJobs={() => setPicked(null)}
         />
         {false && <CountryDetail
           country={selected}
           stamp={stamp}
           onBack={() => setPicked(null)}
           withJobsCount={withJobs.length}
-          onShowWithJobs={() => { setOnlyWithJobs(true); setPicked(null); }}
+          onShowWithJobs={() => setPicked(null)}
         />}
       </>
     );
@@ -406,9 +399,6 @@ export function Jobs() {
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a country" aria-label="Search a country" />
           {q && <button className="jobs-clear" onClick={() => setQ('')} aria-label="Clear search"><IconX size={14} stroke={2.2} /></button>}
         </label>
-        <button className={'jobs-toggle' + (onlyWithJobs ? ' on' : '')} onClick={() => setOnlyWithJobs((v) => !v)}>
-          Show countries with listings only
-        </button>
       </div>
 
       {shownWith.length > 0 && (
@@ -428,40 +418,14 @@ export function Jobs() {
         </>
       )}
 
-      {!onlyWithJobs && shownWithout.length > 0 && (
-        <>
-          <button
-            className="jobs-group-h muted jobs-group-toggle"
-            onClick={() => setShowEmpty((v) => !v)}
-            aria-expanded={showEmpty || Boolean(needle)}
-          >
-            No current listings <span>{shownWithout.length}</span>
-            <em>{showEmpty || needle ? 'Hide' : 'Show'}</em>
-          </button>
-          {(showEmpty || Boolean(needle)) && (
-            <div className="jobs-grid">
-              {shownWithout.map((c) => (
-                <button key={c.code} className="jobs-country" onClick={() => setPicked(c.code)}>
-                  <span className="jobs-country-name">
-                    {c.name}
-                    {c.nameAr && <em>{c.nameAr}</em>}
-                  </span>
-                  <span className="jobs-country-count">0</span>
-                </button>
-              ))}
-            </div>
-          )}
-        </>
-      )}
-
-      {shownWith.length === 0 && (onlyWithJobs || needle) && (
+      {shownWith.length === 0 && needle && (
         <Empty
           inline
           level={3}
           kind="match"
           title="No country matches"
-          body={`The feed covers ${countries.length} ${countries.length === 1 ? 'country' : 'countries'}; the search and the listings filter are hiding all of them.`}
-          actions={<button className="btn s" onClick={() => { setQ(''); setOnlyWithJobs(false); }}>Show every country</button>}
+          body={`The feed covers ${countries.length} ${countries.length === 1 ? 'country' : 'countries'}; the search is hiding all of them.`}
+          actions={<button className="btn s" onClick={() => setQ('')}>Show every country</button>}
         />
       )}
 
