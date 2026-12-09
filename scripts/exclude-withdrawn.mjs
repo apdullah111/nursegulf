@@ -10,7 +10,7 @@
    another size. What is not dropped: anything a record still carries, so a page that references an
    excluded file fails check-internal-links rather than shipping a broken image.
 */
-import { existsSync, readFileSync, unlinkSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIST = 'dist';
@@ -47,15 +47,33 @@ for (const rel of named) {
   for (const w of [320, 640, 960]) wanted.add(stem.replace(/\.(webp|png|svg|jpg|jpeg)$/, `-${w}.$1`));
 }
 
+/* The real frame goes, and a neutral placeholder takes its place at the same path. Two reasons,
+   and the second is the one that forced it: a static host cannot withdraw a URL by deleting the
+   file, because an edge cache will keep serving the bytes it already has (cf-cache-status: HIT,
+   s-maxage 604800), and Pages refreshes a path by deploying a new asset at it. So the path stays
+   live and serves a card that says the photograph was withdrawn, which is true and is not the
+   photograph. */
+const PLACEHOLDER = 'public/credits/withdrawn.webp';
 let removed = 0;
+let placed = 0;
 const gone = [];
 for (const rel of [...wanted].sort()) {
   const target = join(DIST, 'interview', rel);
-  if (!existsSync(target)) continue;
-  unlinkSync(target);
-  removed += 1;
-  gone.push(rel);
+  if (existsSync(target)) {
+    unlinkSync(target);
+    removed += 1;
+    gone.push(rel);
+  }
+  if (!/\.(webp|png|jpg|jpeg)$/i.test(rel)) continue;
+  if (!existsSync(PLACEHOLDER)) {
+    console.error(`exclude-withdrawn: ${PLACEHOLDER} is missing; ${rel} would answer 404 and an edge cache could keep the old bytes`);
+    process.exit(1);
+  }
+  /* Every withdrawn path gets the placeholder whether or not a file was there: the served tree and
+     the build do not hold the same copies, and a path that answers 404 in one origin and 200 in the
+     other is a hole somebody has to explain later. */
+  copyFileSync(PLACEHOLDER, target);
+  placed += 1;
 }
 
-console.log(`exclude-withdrawn: ${named.size} file(s) named by the ledger, ${removed} removed from dist`
-  + (removed ? `: ${gone.join(', ')}` : ''));
+console.log(`exclude-withdrawn: ${named.size} file(s) named by the ledger, ${removed} real file(s) removed, ${placed} path(s) carrying the withdrawn placeholder`);
