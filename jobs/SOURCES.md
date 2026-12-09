@@ -113,12 +113,11 @@ objects, their rows come out the same day.
 - **CHS** - 998 postings - read from jobs.chs.net - robots allowed, checked 9 Dec 2026.
 - **Mayo Clinic** - 357 postings - read from fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com, Mayo's own Oracle career site - robots allowed, checked 9 Dec 2026; terms read 9 Dec 2026, no prohibition on copying or republishing.
 
-### Germany (DE) - 608 postings
+### Germany (DE) - 552 postings
 
 - **Asklepios** - 336 postings - read from karriere.asklepios.com - robots allowed, checked 9 Dec 2026.
 - **Vivantes Berlin** - 135 postings - read from karriere.vivantes.de - robots allowed, checked 9 Dec 2026.
 - **DRK Kliniken Berlin** - 58 postings - read from jobs.drk-kliniken-berlin.de - robots allowed, checked 9 Dec 2026.
-- **Uniklinik Koeln** - 56 postings - read from jobs-uk-koeln.onlyfy.jobs (robots asks 1 s between requests; honoured) - robots allowed, checked 9 Dec 2026.
 - **Charite Berlin** - 23 postings - read from karriere.charite.de - robots allowed, checked 9 Dec 2026.
 
 ### Singapore (SG) - no board in the feed yet
@@ -144,6 +143,11 @@ objects, their rows come out the same day.
 
 ## Boards left out, and why
 
+- **Uniklinik Koeln** (56 postings, Germany) - out 9 December 2026. The postings are served by the
+  onlyfy.jobs platform, whose terms we could not read: the terms page and its PDF both answer with a
+  JavaScript shell rather than the text. The employer's own Impressum carries a bare copyright notice,
+  which would pass, but the platform that serves the postings is the board, so the rows come out until
+  its terms are read and pass.
 - **Michigan Medicine** (2 postings, United States) - out 9 December 2026. Their terms had not been
   read, and nothing sits in this feed on terms nobody has read. Back in as soon as the terms are read
   and pass.
