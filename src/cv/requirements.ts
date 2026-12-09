@@ -29,16 +29,18 @@ export const DESTINATIONS: Destination[] = [
   // nothing on the page could ask for them: content a reader could not reach. Their notes do not
   // name a regulator, because the site has no guide for these countries yet and a wrong regulator
   // is worse than an unnamed one. Naming them is a separate pass, from primary sources.
-  { code: 'KW', name: 'Kuwait', route: 'Registration to practise in Kuwait', documented: false,
-    requirementSet: true, note: 'This site has no guide to Kuwait registration yet, so registration is not scored here. Everything else is scored against what the Kuwait postings in the feed actually ask for.' },
-  { code: 'BH', name: 'Bahrain', route: 'Registration to practise in Bahrain', documented: false,
-    requirementSet: true, note: 'This site has no guide to Bahrain registration yet, so registration is not scored here. Everything else is scored against what the Bahrain postings in the feed actually ask for.' },
-  { code: 'OM', name: 'Oman', route: 'Registration to practise in Oman', documented: false,
-    requirementSet: true, note: 'This site has no guide to Oman registration yet, so registration is not scored here. Everything else is scored against what the Oman postings in the feed actually ask for.' },
-  { code: 'JO', name: 'Jordan', route: 'Registration to practise in Jordan', documented: false,
-    requirementSet: true, note: 'This site has no guide to Jordan registration yet, so registration is not scored here. Everything else is scored against what the Jordan postings in the feed actually ask for.' },
-  { code: 'LB', name: 'Lebanon', route: 'Registration to practise in Lebanon', documented: false,
-    requirementSet: true, note: 'This site has no guide to Lebanon registration yet, so registration is not scored here. Everything else is scored against what the Lebanon postings in the feed actually ask for.' },
+  { code: 'KW', name: 'Kuwait', route: 'Ministry of Health licence', documented: false,
+    requirementSet: true, note: 'This site has no guide to Kuwait registration yet, so what the Ministry of Health requires is not scored here. Everything else is scored against what the Kuwait postings in the feed actually ask for.' },
+  // The NHRA licensing procedure page this note rests on is the same page the interview bank's
+  // three nursing items cite. If it moves, both break: the note here and those citations.
+  { code: 'BH', name: 'Bahrain', route: 'NHRA licence', documented: false,
+    requirementSet: true, note: 'This site has no guide to Bahrain registration yet, so what the NHRA requires is not scored here. Everything else is scored against what the Bahrain postings in the feed actually ask for.' },
+  { code: 'OM', name: 'Oman', route: 'Ministry of Health licence', documented: false,
+    requirementSet: true, note: 'This site has no guide to Oman registration yet, so what the Ministry of Health requires is not scored here. Everything else is scored against what the Oman postings in the feed actually ask for.' },
+  { code: 'JO', name: 'Jordan', route: 'Jordanian Nursing Council registration', documented: false,
+    requirementSet: true, note: 'This site has no guide to Jordan registration yet, so what the Jordanian Nursing Council requires is not scored here. Everything else is scored against what the Jordan postings in the feed actually ask for.' },
+  { code: 'LB', name: 'Lebanon', route: 'Ministry of Public Health licence', documented: false,
+    requirementSet: true, note: 'This site has no guide to Lebanon registration yet, so what the Ministry of Public Health requires is not scored here. Licensed nurses belong to the Order of Nurses in Lebanon. Everything else is scored against what the Lebanon postings in the feed actually ask for.' },
   { code: 'GB', name: 'United Kingdom', route: 'NMC registration', documented: false,
     requirementSet: true, note: 'This site has no guide to UK registration yet, so what the NMC requires is not scored here. Everything else is scored against what the UK postings in the feed actually ask for.' },
   { code: 'SG', name: 'Singapore', route: 'Singapore Nursing Board registration', documented: false,
