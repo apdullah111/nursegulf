@@ -14,6 +14,10 @@ republishing and do not require prior written permission; what is published is t
 employer, city, posting and closing dates - with a link back to the board's own posting, not the advert's
 prose; and a board that objects is removed the same day, without argument.
 
+Every row in this feed carries only facts an employer published - title, employer, city, posting and
+closing dates, salary where the employer states one - plus a link to that employer's own posting. The
+advert's own text is never published, here or anywhere else in the feed, whatever the source.
+
 What was checked: every board's robots.txt was read on 9 December 2026. No board in this feed blocks
 the crawl of the pages we read. Reading each board's terms page is in progress; where it has been read,
 the line says so and what it said. A board whose terms turn out to forbid republication leaves the feed
@@ -43,14 +47,12 @@ objects, their rows come out the same day.
 - **HMG** - 9 postings - read from talents.hmg.com - robots allowed, checked 9 Dec 2026.
 - **JHAH** - 3 postings - read from careers.jhah.com - robots allowed, checked 9 Dec 2026.
 
-### United Arab Emirates (AE) - 125 postings
+### United Arab Emirates (AE) - 105 postings
 
 - **Sheikh Shakhbout Medical City** - 68 postings - read from fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com - robots allowed, checked 9 Dec 2026.
 - **NMC Healthcare** - 19 postings - read from eiby.fa.em2.oraclecloud.com - robots allowed, checked 9 Dec 2026.
-- **SEHA** - 18 postings - read from fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com - robots allowed, checked 9 Dec 2026.
 - **American Hospital Dubai** - 15 postings - read from fa-epvs-saasfaprod1.fa.ocs.oraclecloud.com - robots allowed, checked 9 Dec 2026.
 - **Mediclinic** - 3 postings - read from careers.mediclinic.com - robots allowed, checked 9 Dec 2026.
-- **Zulekha Hospital** - 2 postings - read from www.zulekhahospitals.com - robots allowed, checked 9 Dec 2026.
 
 ### Qatar (QA) - 7 postings
 
@@ -70,10 +72,9 @@ objects, their rows come out the same day.
 
 - **Saudi Hospital** - 4 postings - read from www.alsaudihospital.com - robots allowed, checked 9 Dec 2026.
 
-### Lebanon (LB) - 7 postings
+### Lebanon (LB) - 4 postings
 
 - **LAU MC** - 4 postings - read from www.laumcrh.com - robots allowed, checked 9 Dec 2026.
-- **AUBMC** - 3 postings - read from fa-exxn-saasfaprod1.fa.ocs.oraclecloud.com - robots allowed, checked 9 Dec 2026.
 
 ### Bahrain (BH) - 5 postings
 
@@ -146,6 +147,15 @@ objects, their rows come out the same day.
 
 ## Boards left out, and why
 
+- **SEHA** (18 postings, United Arab Emirates) - out 9 December 2026. Their terms say unauthorized
+  reproduction of the site's content "in any form (partial or full) is not permitted without obtaining
+  our written permission", and that "prior written permission from SEHA is required for any use".
+- **Zulekha Hospital** (2 postings, United Arab Emirates) - out 9 December 2026. Their terms list
+  "making, transmitting or storing electronic copies of materials protected by copyright without the
+  permission of the owner" as prohibited.
+- **AUBMC** (3 postings, Lebanon) - out 9 December 2026. The American University of Beirut's copyright
+  page requires that reproduced material carry a notice that "permission for copying was granted by
+  AUB", so permission is required.
 - **Bundesagentur fuer Arbeit (Germany's federal job board)** - excluded. Their terms state that the
   copyright in the portal, its structure and its contents belongs to the Bundesagentur entirely, that
   private recruitment agencies are expressly forbidden from using the portal to build their own pool of

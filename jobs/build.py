@@ -1670,6 +1670,9 @@ WAF_HOSTS=('jobs.lifepointhealth.net','jobs.chs.net','www.laumcrh.com')  # LAU a
 EXCLUDED_HOSTS=('arbeitsagentur.de','rest.arbeitsagentur.de',
                 'jobs.nhs.uk','mycareersfuture.gov.sg','api.mycareersfuture.gov.sg',
                 'lifepointhealth.net')
+# Boards whose terms we have read and that fail the test (owner, 2026-12-09). They are dropped by
+# source name rather than host because SEHA, SSMC and AUBMC share Oracle tenants with each other.
+EXCLUDED_SOURCES=('SEHA','Zulekha Hospital','AUBMC')
 def excluded_host(u):
     try: h=urllib.parse.urlsplit(u or '').netloc.lower()
     except Exception: return False
@@ -1970,6 +1973,7 @@ def emit(rows,probe=False):
             return None
         for r in js:
             r['salary']=salary_for(r)
+        js=[r for r in js if r.get('source') not in EXCLUDED_SOURCES]
         _ex=[r for r in js if excluded_host(r.get('url'))]
         if _ex:
             print(f'excluded board rows dropped in {code}: {len(_ex)}',file=sys.stderr)
