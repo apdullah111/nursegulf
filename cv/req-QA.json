@@ -1,0 +1,65 @@
+{
+ "built_at": "2026-12-09T09:05:58Z",
+ "country": "QA",
+ "source": "each posting's own page, read at build time (0 of 7 readable)",
+ "full_text": "",
+ "note": "Read from each posting's own page on Aster DM Healthcare's careers site (the Oracle Candidate Experience record behind the job page: /hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails/<id>). All seven postings carry the title, the location (Doha), the schedule and a study level, and none carries a description, a qualifications section or a responsibilities section: those three fields are empty strings on every one of the seven. The only requirement-shaped field the board publishes is StudyLevel, which reads \"Bachelor's Degree\" on six postings and \"Doctorate Degree\" on the seventh, a Senior Staff Nurse post; a field that says a staff nurse job needs a doctorate is not trustworthy as a requirement, so nothing was recorded from it. No requirement was inferred, and Qatar cannot be scored until the feed carries postings that publish requirement text.",
+ "postings": [
+  {
+   "id": "qa-aster-dm-hea-0f9ad8f1c1",
+   "title": "Head Nurse - Dr.Moopens Aster Hospital",
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": []
+  },
+  {
+   "id": "qa-aster-dm-hea-305dc863f6",
+   "title": "Staff Nurse - Dr.Moopens Aster Hospital",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": []
+  },
+  {
+   "id": "qa-aster-dm-hea-7038a8dd3f",
+   "title": "Staff Nurse - Dr.Moopens Aster Hospital",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": []
+  },
+  {
+   "id": "qa-aster-dm-hea-90786d326f",
+   "title": "Senior Staff Nurse - Aster Medical Centre Plus-Al Hilal",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": []
+  },
+  {
+   "id": "qa-aster-dm-hea-914bc66995",
+   "title": "Staff Nurse - Dr.Moopens Aster Hospital",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": []
+  },
+  {
+   "id": "qa-aster-dm-hea-b0ec69bb71",
+   "title": "Head Nurse - Dr.Moopens Aster Hospital",
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": []
+  },
+  {
+   "id": "qa-aster-dm-hea-b10f7ae629",
+   "title": "Staff Nurse - Dr.Moopens Aster Hospital",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": []
+  }
+ ]
+}
