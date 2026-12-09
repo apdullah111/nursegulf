@@ -294,7 +294,7 @@ function SignInEntry({ where, onDone }: { where?: 'sheet'; onDone?: () => void }
     return (
       <div className="more-group">
         <h4>Account</h4>
-        <button className="more-item signin-sheet" onClick={open}>
+        <button className="more-item signin-sheet" data-auth-open="" onClick={open}>
           <span className="more-ic"><IconUser size={18} stroke={1.8} /></span>
           <span className="more-txt">
             <b>Sign in</b>
@@ -304,7 +304,7 @@ function SignInEntry({ where, onDone }: { where?: 'sheet'; onDone?: () => void }
       </div>
     );
   }
-  return <button className="signin-link" onClick={open}>Sign in</button>;
+  return <button className="signin-link" data-auth-open="" onClick={open}>Sign in</button>;
 }
 
 /** Signed in, the More sheet says who is signed in and offers the way out. The account chip on the
@@ -450,7 +450,7 @@ function AnswerGate() {
   return (
     <div className="ans-gate" role="note">
       <p><b>Answering needs an account.</b> Sign in and your answers and progress stay with your account, on any device.</p>
-      <button type="button" className="btn s" onClick={open}>Create an account</button>
+      <button type="button" className="btn s" data-auth-open="" onClick={open}>Create an account</button>
     </div>
   );
 }
@@ -1766,7 +1766,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
         <div className="actions">
           <button className="btn s" onClick={back} disabled={i === 0}>Previous</button>
           {!checked
-            ? <button className="btn p" data-gate="" disabled={signedOut ? false : pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0)) || short} onClick={signedOut ? () => openAccountCard('signin') : check}><LockedLabel lockedText="Sign in to answer">{short && need !== null ? `Select ${need - pickedN} more` : pick === null ? 'Choose an answer' : 'Check answer'}</LockedLabel></button>
+            ? <button className="btn p" data-gate="" data-auth-open="" disabled={signedOut ? false : pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0)) || short} onClick={signedOut ? () => openAccountCard('signin') : check}><LockedLabel lockedText="Sign in to answer">{short && need !== null ? `Select ${need - pickedN} more` : pick === null ? 'Choose an answer' : 'Check answer'}</LockedLabel></button>
             : <button className="btn p" onClick={advance}>{i + 1 === set.length ? 'See result' : 'Next question'} <IconArrowRight size={18} /></button>}
         </div>
       </div>
