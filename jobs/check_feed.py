@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Refuse to publish a feed whose country files and index disagree, or that carries a
+board we excluded on its terms.
+
+The defect this exists for (2026-12-09): jobs/index.json on main was the 10:30 generation
+with the permitted counts, while jobs/countries/*.json were still the 8 Dec pre-exclusion
+generation - GB 759 rows from NHS Jobs, SG 2,125 from MyCareersFuture - because the publish
+commit carried the index and not the country files. An index and the files it indexes
+published from two generations is the whole defect, and nothing noticed it for a day.
+
+    python3 jobs/check_feed.py            # checks jobs/ next to this file
+    python3 jobs/check_feed.py --base DIR
+"""
+import json, os, sys, urllib.parse
+
+def load(p):
+    with open(p) as f:
+        return json.load(f)
+
+def host_of(u):
+    try:
+        return (urllib.parse.urlsplit(u or '').hostname or '').lower()
+    except Exception:
+        return ''
+
+def check(base):
+    errs = []
+    ip = os.path.join(base, 'index.json')
+    if not os.path.exists(ip):
+        return [f'no index.json in {base}']
+    idx = load(ip)
+    gen = idx.get('generated_at')
+    for c in idx.get('countries', []):
+        code, count = c.get('code'), c.get('count')
+        fp = os.path.join(base, 'countries', f'{code}.json')
+        if not os.path.exists(fp):
+            errs.append(f'{code}: index lists {count} rows but countries/{code}.json does not exist')
+            continue
+        cf = load(fp)
+        cgen = cf.get('generated_at')
+        if cgen != gen:
+            errs.append(f'{code}: country file generated {cgen} but index generated {gen} (two generations published together)')
+        ccount = cf.get('count', len(cf.get('jobs', [])))
+        if ccount != count:
+            errs.append(f'{code}: index says {count} rows, country file says {ccount}')
+        if len(cf.get('jobs', [])) != ccount:
+            errs.append(f'{code}: country file count {ccount} but it holds {len(cf.get("jobs", []))} jobs')
+    return errs
+
+def check_terms(base):
+    errs = []
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import build as B
+        hosts = tuple(h.lower() for h in getattr(B, 'EXCLUDED_HOSTS', ()))
+        sources = {s.lower() for s in getattr(B, 'EXCLUDED_SOURCES', ())}
+    except Exception as e:
+        return [f'could not load the exclusion lists from build.py: {e}']
+    d = os.path.join(base, 'countries')
+    if not os.path.isdir(d):
+        return errs
+    for fn in sorted(os.listdir(d)):
+        if not fn.endswith('.json'):
+            continue
+        cf = load(os.path.join(d, fn))
+        bad = []
+        for j in cf.get('jobs', []):
+            h = host_of(j.get('url'))
+            if h and hosts and any(h == x or h.endswith('.' + x) for x in hosts):
+                bad.append((h, j.get('id')))
+            elif (j.get('source') or '').lower() in sources:
+                bad.append((j.get('source'), j.get('id')))
+        if bad:
+            ex = ', '.join(f'{h} {i}' for h, i in bad[:3])
+            errs.append(f'{fn}: {len(bad)} row(s) from a board excluded on its terms ({ex})')
+    return errs
+
+def main(argv):
+    base = os.path.dirname(os.path.abspath(__file__))
+    if '--base' in argv:
+        base = argv[argv.index('--base') + 1]
+    errs = check(base) + check_terms(base)
+    if errs:
+        print('feed check FAILED:', file=sys.stderr)
+        for e in errs:
+            print('  ' + e, file=sys.stderr)
+        return 1
+    print('feed check ok: index and country files are one generation, no excluded board in the tree')
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

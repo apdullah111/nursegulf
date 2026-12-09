@@ -332,3 +332,21 @@ does not name, and a ranking must never score a title against a category it was 
 The way to turn a mapping into a fact is to read the advert text we already hold for the employer's own
 words ("with DHA/DOH licence", "Bachelor in Nursing required") and record those separately from our
 inference.
+
+## Before any publish: `python3 jobs/check_feed.py` (added 2026-12-09)
+
+The 9 Dec defect: `jobs/index.json` on main was the 10:30 generation with the permitted counts
+(GB 159, SG 0, DE 608) while `jobs/countries/*.json` were still the 8 Dec pre-exclusion generation
+(GB 759 from NHS Jobs, SG 2,125 from MyCareersFuture, DE 201). An index and the files it indexes
+published from two generations, and nothing noticed it for a day. `cv/req-GB.json` and
+`cv/req-SG.json` were built downstream of exactly those stale files.
+
+`jobs/check_feed.py` fails on either half:
+
+- a country file whose `generated_at` differs from the index that references it, or whose count
+  disagrees with the index or with its own `jobs` array;
+- a row whose source or URL host is on `EXCLUDED_HOSTS` or `EXCLUDED_SOURCES` in build.py.
+
+Run it on the tree you are about to commit. `build.py` also runs it at the end of every build and
+exits non-zero if the tree it just wrote would not be publishable. Against origin/main on 9 Dec it
+reported 20 generation mismatches and 5,000+ rows from excluded boards.

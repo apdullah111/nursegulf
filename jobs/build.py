@@ -2304,3 +2304,7 @@ def main():
 
 if __name__=='__main__':
     main()
+    # Refuse to leave a tree that cannot be published: index and country files from two
+    # generations, or a row from a board excluded on its terms (2026-12-09 defect).
+    import check_feed
+    sys.exit(check_feed.main([]))
