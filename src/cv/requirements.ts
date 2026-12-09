@@ -12,23 +12,32 @@ export type Destination = {
   name: string;
   route: string;
   documented: boolean;
+  /** whether cv/req-<code>.json is published for this destination. False means the page does not
+      ask for a file that does not exist: it says so instead, and the console stays clean. */
+  requirementSet: boolean;
   note: string;
 };
 
 export const DESTINATIONS: Destination[] = [
   { code: 'SA', name: 'Saudi Arabia', route: 'SCFHS classification, then the SNLE', documented: true,
-    note: 'Scored against the SCFHS classification, and against what the postings we can read actually ask for.' },
+    requirementSet: true, note: 'Scored against the SCFHS classification, and against what the postings we can read actually ask for.' },
   { code: 'AE', name: 'United Arab Emirates', route: 'DHA or DOH licensing', documented: false,
-    note: 'This site has no guide to UAE licensing yet, so what DHA or DOH requires is not scored here. Everything else is scored against what the UAE postings we can read actually ask for.' },
+    requirementSet: true, note: 'This site has no guide to UAE licensing yet, so what DHA or DOH requires is not scored here. Everything else is scored against what the UAE postings we can read actually ask for.' },
   { code: 'QA', name: 'Qatar', route: 'QCHP registration', documented: false,
-    note: 'This site has no guide to Qatar registration yet, so what QCHP requires is not scored here.' },
+    requirementSet: false, note: 'This site has no guide to Qatar registration yet, so what QCHP requires is not scored here.' },
   { code: 'GB', name: 'United Kingdom', route: 'NMC registration', documented: false,
-    note: 'This site has no guide to UK registration yet, so what the NMC requires is not scored here. Everything else is scored against what the UK postings in the feed actually ask for.' },
+    requirementSet: true, note: 'This site has no guide to UK registration yet, so what the NMC requires is not scored here. Everything else is scored against what the UK postings in the feed actually ask for.' },
   { code: 'SG', name: 'Singapore', route: 'Singapore Nursing Board registration', documented: false,
-    note: 'This site has no guide to Singapore registration yet, so what the Singapore Nursing Board requires is not scored here. Everything else is scored against what the Singapore postings in the feed actually ask for.' },
-  // Germany has the most postings of any country outside the Gulf. Until the site has a guide
-  // to the Anerkennung, the chip says what Qatar's says: the recognition is not scored here.
+    requirementSet: true, note: 'This site has no guide to Singapore registration yet, so what the Singapore Nursing Board requires is not scored here. Everything else is scored against what the Singapore postings in the feed actually ask for.' },
+  // Germany has the most postings of any country outside the Gulf, and it has no requirement set
+  // because the data for one does not exist in our own feed. The German rows we hold are the
+  // duties paragraph and nothing else (about 158 characters, Vivantes' "Ihre Aufgaben"), and
+  // today's feed rows carry no advert prose at all. A German set needs the advert's own
+  // "Ihr Profil" block, where the language level and the Anerkennung route are stated, and that
+  // has to be fetched from each posting page: a crawl, not a read of data we already have.
+  // Until that exists the chip says what Qatar's says, and no file is asked for.
   { code: 'DE', name: 'Germany', route: 'Anerkennung of the nursing qualification', documented: false,
+    requirementSet: false,
     note: 'This site has no guide to German recognition yet, so what the Anerkennung requires is not scored here.' },
 ];
 

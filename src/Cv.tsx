@@ -117,7 +117,7 @@ export function Cv() {
   const destInfo = DESTINATIONS.find((d) => d.code === dest) || null;
 
   useEffect(() => {
-    if (!parsed || !dest) { setReq(null); setReqState('idle'); return; }
+    if (!parsed || !dest || !destInfo?.requirementSet) { setReq(null); setReqState('idle'); return; }
     let live = true;
     setReqState('loading');
     fetch(`${BASE}cv/req-${dest}.json`, { cache: 'no-store' })
@@ -151,7 +151,7 @@ export function Cv() {
   const general = useMemo(() => (parsed ? readGeneral(parsed) : null), [parsed]);
   const evaluation = useMemo(() => (parsed && dest ? evaluate(parsed, dest, profile) : null), [parsed, dest, profile]);
   const ranking: Ranking | null = useMemo(
-    () => (parsed && jobs && dest ? rankPostings(parsed, jobs, req, dest) : null),
+    () => (parsed && jobs && dest && destInfo?.requirementSet ? rankPostings(parsed, jobs, req, dest) : null),
     [parsed, jobs, req, dest],
   );
 
@@ -366,6 +366,13 @@ export function Cv() {
               whether the clinical area matches. This is a match against what a posting asks for.
               It is not a chance of being hired, and nobody can know that before you apply.
             </p>
+
+            {dest && !destInfo?.requirementSet && (
+              <div className="card pad cv-empty">
+                <IconInfoCircle size={18} stroke={1.8} />
+                <p>No requirement file is built for {destInfo?.name} yet, so its postings cannot be ranked here.</p>
+              </div>
+            )}
 
             {dest && ranking && reqState !== 'loading' && (
               <>
