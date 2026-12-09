@@ -9,6 +9,11 @@ A board is in this feed when its own terms allow a third party to list its posti
 the posting, and it is out when they forbid it. Where a board forbids it, the board is named here with
 the reason in plain words, so a reader can see what was left out and why rather than guessing.
 
+The standard, in one sentence: postings are taken only from boards whose terms do not forbid copying or
+republishing and do not require prior written permission; what is published is the factual fields - title,
+employer, city, posting and closing dates - with a link back to the board's own posting, not the advert's
+prose; and a board that objects is removed the same day, without argument.
+
 What was checked: every board's robots.txt was read on 9 December 2026. No board in this feed blocks
 the crawl of the pages we read. Reading each board's terms page is in progress; where it has been read,
 the line says so and what it said. A board whose terms turn out to forbid republication leaves the feed
@@ -103,7 +108,7 @@ objects, their rows come out the same day.
 - **careers.rch.org.au** - 6 postings - read from careers.rch.org.au - robots allowed, checked 9 Dec 2026.
 - **careers.petermac.org** - 1 postings - read from careers.petermac.org - robots allowed, checked 9 Dec 2026.
 
-### United States (US) - 2408 postings
+### United States (US) - 1,000 postings
 
 - **Lifepoint Health** - 1408 postings - read from jobs.lifepointhealth.net (robots asks 10 s between requests; honoured) - robots allowed, checked 9 Dec 2026.
 - **CHS** - 998 postings - read from jobs.chs.net - robots allowed, checked 9 Dec 2026.
@@ -146,6 +151,10 @@ objects, their rows come out the same day.
   postings, and that anyone who has downloaded and stored their data must delete it once the placement
   process is over. Nothing there permits a third party to republish their listings, so no postings are
   taken from them, and no key is being requested. Read in full on 9 December 2026.
+- **Lifepoint Health (United States)** - excluded on 9 December 2026. Their terms of use state that you
+  may not modify, copy, reproduce, republish, upload, post, transmit or distribute in any way any Content
+  without Lifepoint's prior written permission, and that you may not circumvent any mechanism preventing
+  unauthorised reproduction. A written-permission requirement is a refusal, so all 1,408 rows came out.
 - **NHS Jobs (United Kingdom)** - excluded on 9 December 2026. Their acceptable-use terms allow printing
   and downloading extracts only "for personal non-commercial use", and the reader agrees not to use
   NHS Jobs for commercial purposes without prior written agreement, nor to copy, reproduce, distribute,

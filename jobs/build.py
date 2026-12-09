@@ -1660,7 +1660,8 @@ WAF_HOSTS=('jobs.lifepointhealth.net','jobs.chs.net','www.laumcrh.com')  # LAU a
 # A board whose own terms forbid a third party from listing its postings. A row from one of these is a
 # defect, not a source: drop it and say so, so no later stage can quietly reintroduce it.
 EXCLUDED_HOSTS=('arbeitsagentur.de','rest.arbeitsagentur.de',
-                'jobs.nhs.uk','mycareersfuture.gov.sg','api.mycareersfuture.gov.sg')
+                'jobs.nhs.uk','mycareersfuture.gov.sg','api.mycareersfuture.gov.sg',
+                'lifepointhealth.net')
 def excluded_host(u):
     try: h=urllib.parse.urlsplit(u or '').netloc.lower()
     except Exception: return False
@@ -2112,7 +2113,7 @@ def emit(rows,probe=False):
 import os,time
 from throttle import pace
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse','gulfinbound','au','nz','hmg']
+STAGE_SOURCES=['jobbank','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse','gulfinbound','au','nz','hmg']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
@@ -2183,7 +2184,7 @@ def main():
 
     only=sys.argv[1:] 
     rows=[]
-    SOURCES=[jobbank,mcf,lifepoint,chs,umich,kfshrc,fakeeh,jhah,egypt,italy,hse,nhs]
+    SOURCES=[jobbank,chs,umich,kfshrc,fakeeh,jhah,egypt,italy,hse,nhs]
     # Oracle Recruiting Cloud tenants (nmc, aster, sidra, inova, parkview, providence, uchealth, fmol,
     # christ, mosaic, adena, hoag, cottage, goodsam, sask, ucm, texaschildrens, uwhealth, northbay,
     # kingman, ssmc, kaaun) are not scraped: their URLs are WAF-blocked for candidates and every row
