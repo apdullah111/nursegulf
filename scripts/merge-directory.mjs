@@ -53,6 +53,21 @@ try { bank = JSON.parse(fs.readFileSync(bankPath, 'utf8')); } catch (e) { stop([
 const present = new Set((bank.collections || []).map((c) => c && c.id).filter(Boolean));
 const before = present.size;
 
+/* The roster is the allowlist, not a file someone remembers to apply. data/roster-final.json names
+   the cards that are meant to be served in keep_by_country; a fragment naming any other id is a
+   card that came out on purpose, so it is left alone and counted rather than merged back in. The
+   other half of the gate matters more: after the merge, a served hospital card outside the
+   allowlist is a build failure, so a retired card cannot quietly return the next time this runs. */
+const rosterPath = opt('--roster', path.join('data', 'roster-final.json'));
+let allow = null;
+if (fs.existsSync(rosterPath)) {
+  try {
+    const roster = JSON.parse(fs.readFileSync(rosterPath, 'utf8'));
+    const ids = Object.values(roster.keep_by_country || {}).flat().filter(Boolean);
+    if (ids.length) allow = new Set(ids);
+  } catch (e) { stop([`cannot read the roster at ${rosterPath}: ${e.message}`]); }
+}
+
 /* An update is a fragment that says so. Without the declaration a fragment for a card already in
    the bank is skipped, because re-applying an old fragment over a card edited since would undo
    that work. With it, the fragment walks through the same merge guard, which still refuses a
@@ -119,12 +134,14 @@ const added = [];
 const skipped = [];
 const updated = [];
 const unchanged = [];
+const retired = [];
 for (const file of fragments) {
   const full = path.join(dir, file);
   let fragment;
   try { fragment = JSON.parse(fs.readFileSync(full, 'utf8')); } catch (e) { stop([`${file} is not valid JSON: ${e.message}`]); }
   const id = fragment && fragment.collection && fragment.collection.id;
   if (!id) stop([`${file} carries no collection.id, so it cannot be matched to a card`]);
+  if (allow && !allow.has(id)) { retired.push(id); continue; }
   const isUpdate = fragment.mode === 'update';
   if (present.has(id) && !isUpdate) { skipped.push(id); continue; }
   let force = [];
@@ -172,8 +189,16 @@ const missing = fragments
   .map((f) => {
     try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).collection.id; } catch { return f; }
   })
-  .filter((id) => !present.has(id));
+  .filter((id) => !present.has(id) && !(allow && !allow.has(id)));
 if (missing.length) stop(missing.map((id) => `${id} is in ${dir} and has no record in ${bankPath} after the merge`));
+
+if (allow) {
+  const outside = (bank.collections || [])
+    .filter((c) => c && c.kind === 'hospital' && c.id && !allow.has(c.id))
+    .map((c) => c.id);
+  if (outside.length) stop([`served hospital card outside the roster allowlist: ${outside.join(', ')}`]);
+  console.log(`merge-directory: roster allowlist holds ${allow.size} ids; ${retired.length} fragment(s) name retired ids and were left alone${retired.length ? ` (${retired.join(', ')})` : ''}`);
+}
 
 if (!dryRun && metaAdded.length) fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n');
 

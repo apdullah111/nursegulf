@@ -1,0 +1,451 @@
+{
+ "generated": "2026-12-10",
+ "basis": "data/roster-66.json (commit 21bd2ce), his 21:40 rule applied: each country keeps its biggest five or six.",
+ "authoritative_for": "the deploy lane, to regenerate the served hospital collections from. Nothing in this file has been applied to the site.",
+ "frozen_total": 69,
+ "held_by_main": [
+  {
+   "id": "al-salam",
+   "why": "held on Main's ruling of 10 December: stays regardless of the cap"
+  },
+  {
+   "id": "al-hussein",
+   "why": "held on Main's ruling of 10 December: stays regardless of the cap"
+  },
+  {
+   "id": "taiba-hospital",
+   "why": "held on Main's ruling of 10 December: stays regardless of the cap"
+  },
+  {
+   "id": "kuwait-hospital",
+   "why": "held on Main's ruling of 10 December: stays regardless of the cap"
+  }
+ ],
+ "over_six": {
+  "Egypt": "9, because two of the nine are holds (al-salam, al-hussein) and the other seven are the ones he named himself; the cap cannot reach six in Egypt without breaking a hold or dropping one of his own picks",
+  "Kuwait": "5, within the cap"
+ },
+ "keep_by_country": {
+  "Bahrain": [
+   "american-mission-hospital",
+   "royal-bahrain-hospital",
+   "salmaniya-medical-complex"
+  ],
+  "Canada": [
+   "montreal-general-hospital",
+   "sickkids",
+   "sunnybrook-health-sciences-centre",
+   "the-ottawa-hospital",
+   "toronto-general-hospital",
+   "vancouver-general-hospital"
+  ],
+  "Egypt": [
+   "al-hussein",
+   "al-nas",
+   "al-salam",
+   "baheya",
+   "cleopatra",
+   "dar-al-fouad",
+   "hospital-57357",
+   "magdi-yacoub",
+   "saudi-german"
+  ],
+  "England": [
+   "addenbrookes-hospital",
+   "guys-hospital",
+   "kings-college-hospital",
+   "royal-brompton-hospital",
+   "st-thomas-hospital",
+   "uclh"
+  ],
+  "Germany": [
+   "dusseldorf-university-hospital",
+   "frankfurt-university-hospital",
+   "heidelberg-university-hospital",
+   "lmu-klinikum-munich",
+   "uke-hamburg",
+   "university-hospital-cologne"
+  ],
+  "Jordan": [
+   "istishari-hospital",
+   "king-hussein-cancer-center"
+  ],
+  "Kuwait": [
+   "al-salam-international-hospital",
+   "al-seef-hospital",
+   "kuwait-hospital",
+   "royale-hayat-hospital",
+   "taiba-hospital"
+  ],
+  "Oman": [
+   "khoula-hospital",
+   "nizwa-hospital",
+   "royal-hospital",
+   "sohar-hospital",
+   "sultan-qaboos-hospital"
+  ],
+  "Qatar": [
+   "al-wakra-hospital",
+   "aspetar-doha",
+   "ncccr-doha",
+   "sidra-doha"
+  ],
+  "Saudi Arabia": [
+   "dsfh-jeddah",
+   "johns-hopkins-aramco-healthcare",
+   "kamc-makkah",
+   "kamc-riyadh",
+   "kfshrc",
+   "king-fahad-medical-city"
+  ],
+  "Singapore": [
+   "changi-general-hospital",
+   "gleneagles-hospital",
+   "national-university-hospital-singapore",
+   "singapore-general-hospital",
+   "tan-tock-seng-hospital"
+  ],
+  "United Arab Emirates": [
+   "american-hospital-dubai",
+   "cleveland-clinic-abu-dhabi",
+   "dubai-hospital",
+   "rashid-hospital",
+   "sheikh-khalifa-medical-city",
+   "ssmc-abu-dhabi"
+  ],
+  "United States": [
+   "brigham-and-womens-hospital",
+   "cleveland-clinic-ohio",
+   "massachusetts-general-hospital",
+   "mayo-clinic",
+   "md-anderson",
+   "stanford-hospital"
+  ]
+ },
+ "counts": {
+  "Bahrain": 3,
+  "Canada": 6,
+  "Egypt": 9,
+  "England": 6,
+  "Germany": 6,
+  "Jordan": 2,
+  "Kuwait": 5,
+  "Oman": 5,
+  "Qatar": 4,
+  "Saudi Arabia": 6,
+  "Singapore": 5,
+  "United Arab Emirates": 6,
+  "United States": 6
+ },
+ "retired": [
+  {
+   "id": "kasr-al-ainy",
+   "name": "Kasr Al Ainy Hospitals — Cairo University",
+   "city": "Cairo",
+   "country": "Egypt",
+   "reason": "Removed by his explicit instruction: he does not want it, and he does not want government and university hospitals like it on the wall. It is the Cairo University teaching hospital.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Removed by his explicit instruction: he does not want it, and he does not want government and university hospitals like it on the wall. It is the Cairo University teaching hospital."
+   }
+  },
+  {
+   "id": "hadi-clinic",
+   "name": "Hadi Clinic",
+   "city": "Jabriya",
+   "country": "Kuwait",
+   "reason": "A clinic rather than a hospital, which is his own exclusion. Thinnest record in the set: no photograph, no mark, profile only.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "A clinic rather than a hospital, which is his own exclusion. Thinnest record in the set: no photograph, no mark, profile only."
+   }
+  },
+  {
+   "id": "new-mowasat-hospital",
+   "name": "New Mowasat Hospital",
+   "city": "Salmiya",
+   "country": "Kuwait",
+   "reason": "Private, thin record, no photograph and no mark. Same reason as Taiba, and the two are near neighbours in the same market.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Private, thin record, no photograph and no mark. Same reason as Taiba, and the two are near neighbours in the same market."
+   }
+  },
+  {
+   "id": "al-nahdha-hospital",
+   "name": "Al Nahdha Hospital",
+   "city": "Muscat",
+   "country": "Oman",
+   "reason": "A Ministry of Health specialty hospital with a thin record, no photograph and no mark. The ministry's larger hospitals carry the country.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "A Ministry of Health specialty hospital with a thin record, no photograph and no mark. The ministry's larger hospitals carry the country."
+   }
+  },
+  {
+   "id": "al-masarra-hospital",
+   "name": "Al-Masarra Hospital",
+   "city": "Muscat",
+   "country": "Oman",
+   "reason": "A Ministry of Health psychiatric hospital, thin record, no photograph, no mark. Its patients are not the nursing audience the directory serves.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "A Ministry of Health psychiatric hospital, thin record, no photograph, no mark. Its patients are not the nursing audience the directory serves."
+   }
+  },
+  {
+   "id": "badr-al-samaa-hospital",
+   "name": "Badr Al Samaa Hospital",
+   "city": "Ruwi",
+   "country": "Oman",
+   "reason": "One branch of a private chain, thin record, one photograph and no mark. The chain name travels; this branch does not.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "One branch of a private chain, thin record, one photograph and no mark. The chain name travels; this branch does not."
+   }
+  },
+  {
+   "id": "muscat-private-hospital",
+   "name": "Muscat Private Hospital",
+   "city": "Muscat",
+   "country": "Oman",
+   "reason": "Small private hospital. It has the best gallery of the seven, which is why it was the last one out rather than the first, but its structured data is as thin as the rest and it is the least known of Oman's remaining cards.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Small private hospital. It has the best gallery of the seven, which is why it was the last one out rather than the first, but its structured data is as thin as the rest and it is the least known of Oman's remaining cards."
+   }
+  },
+  {
+   "id": "kfmc",
+   "name": "King Fahad Medical City",
+   "city": "Riyadh",
+   "country": "Saudi Arabia",
+   "reason": "Duplicate card. king-fahad-medical-city is the same hospital and carries the fuller record: a 1,067-character profile, five photographs and a logo. This entry was a thin stub with no profile and no photograph, so the fuller record survives and this one is retired.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Duplicate card. king-fahad-medical-city is the same hospital and carries the fuller record: a 1,067-character profile, five photographs and a logo. This entry was a thin stub with no profile and no photograph, so the fuller record survives and this one is retired."
+   }
+  },
+  {
+   "id": "ain-shams",
+   "name": "Ain Shams University Hospitals (El-Demerdash)",
+   "city": "Cairo · El-Abbassia",
+   "country": "Egypt",
+   "reason": "Removed by his explicit instruction, the second he named after Kasr Al Ainy. It is the Ain Shams University teaching hospital, and it comes out completely rather than being reworked.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Removed by his explicit instruction, the second he named after Kasr Al Ainy. It is the Ain Shams University teaching hospital, and it comes out completely rather than being reworked."
+   }
+  },
+  {
+   "id": "nasser-institute",
+   "name": "Nasser Institute for Research and Treatment",
+   "city": "Cairo · Shubra Misr",
+   "country": "Egypt",
+   "reason": "Removed by his explicit instruction, the third he named. A government institute rather than a hospital in his sense, and it comes out completely.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Removed by his explicit instruction, the third he named. A government institute rather than a hospital in his sense, and it comes out completely."
+   }
+  },
+  {
+   "id": "nci-cairo",
+   "name": "National Cancer Institute, Cairo University",
+   "city": "Cairo",
+   "country": "Egypt",
+   "reason": "Removed by his explicit instruction, the fourth he named. A Cairo University institute, and it comes out completely.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Removed by his explicit instruction, the fourth he named. A Cairo University institute, and it comes out completely."
+   }
+  },
+  {
+   "id": "abu-el-rish",
+   "name": "Abu El Rish Specialized Pediatric Hospital",
+   "city": "Cairo",
+   "country": "Egypt",
+   "reason": "A Cairo University pediatric teaching hospital. Removed by his explicit instruction with Alexandria University, in the same pass that cleared the government and university hospitals out of Egypt.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "A Cairo University pediatric teaching hospital. Removed by his explicit instruction with Alexandria University, in the same pass that cleared the government and university hospitals out of Egypt."
+   }
+  },
+  {
+   "id": "alexandria-university-hospitals",
+   "name": "Alexandria University Hospitals",
+   "city": "Alexandria",
+   "country": "Egypt",
+   "reason": "A university hospital group. Removed by his explicit instruction in the same pass, so Egypt keeps only its private and charitable cards plus Al-Hussein.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "A university hospital group. Removed by his explicit instruction in the same pass, so Egypt keeps only its private and charitable cards plus Al-Hussein."
+   }
+  },
+  {
+   "id": "dr-sulaiman-al-habib-riyadh",
+   "name": "Dr Sulaiman Al Habib",
+   "city": "Riyadh",
+   "country": "Saudi Arabia",
+   "reason": "Removed by his explicit instruction. A private Saudi hospital group rather than a single hospital, and its card covers six Riyadh facilities at once, the same objection he raised to a group card in Egypt.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Removed by his explicit instruction. A private Saudi hospital group rather than a single hospital, and its card covers six Riyadh facilities at once, the same objection he raised to a group card in Egypt."
+   }
+  },
+  {
+   "id": "doha-clinic-hospital",
+   "name": "Doha Clinic Hospital",
+   "city": "Doha",
+   "country": "Qatar",
+   "reason": "Removed by his explicit instruction. He named it as Al Doha Clinic or Al Doha Hospital; the card is doha-clinic-hospital, Doha, Qatar, and his name for it differs from ours. Record kept with this reason.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Removed by his explicit instruction. He named it as Al Doha Clinic or Al Doha Hospital; the card is doha-clinic-hospital, Doha, Qatar, and his name for it differs from ours. Record kept with this reason."
+   }
+  },
+  {
+   "id": "international-medical-center",
+   "name": "International Medical Center",
+   "city": "El Shorouk, Cairo",
+   "country": "Egypt",
+   "reason": "Removed by his instruction: Egypt is the seven he named by hand, and the International Medical Center is not among them.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Removed by his instruction: Egypt is the seven he named by hand, and the International Medical Center is not among them."
+   }
+  },
+  {
+   "id": "kfsh-dammam",
+   "name": "King Fahd Specialist Hospital",
+   "city": "Dammam",
+   "country": "Saudi Arabia",
+   "reason": "Falls outside the five-or-six rule he set: it is the least recognised of the Saudi pool outside the eastern province, and Saudi Arabia keeps six of the seven.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Falls outside the five-or-six rule he set: it is the least recognised of the Saudi pool outside the eastern province, and Saudi Arabia keeps six of the seven."
+   }
+  },
+  {
+   "id": "burjeel-medical-city",
+   "name": "Burjeel Medical City",
+   "city": "Abu Dhabi",
+   "country": "United Arab Emirates",
+   "reason": "Falls outside the five-or-six rule he set: it is one of the two least-recognised of the eight UAE records against the six kept.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Falls outside the five-or-six rule he set: it is one of the two least-recognised of the eight UAE records against the six kept."
+   }
+  },
+  {
+   "id": "mediclinic-city-hospital",
+   "name": "Mediclinic City Hospital",
+   "city": "Dubai",
+   "country": "United Arab Emirates",
+   "reason": "Falls outside the five-or-six rule he set: it is one of the two least-recognised of the eight UAE records against the six kept.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Falls outside the five-or-six rule he set: it is one of the two least-recognised of the eight UAE records against the six kept."
+   }
+  },
+  {
+   "id": "manchester-royal-infirmary",
+   "name": "Manchester Royal Infirmary",
+   "city": "Manchester",
+   "country": "England",
+   "reason": "Falls outside the five-or-six rule he set: England keeps six of nine, chosen on standing, and it is not among the six.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Falls outside the five-or-six rule he set: England keeps six of nine, chosen on standing, and it is not among the six."
+   }
+  },
+  {
+   "id": "royal-free-hospital",
+   "name": "Royal Free Hospital",
+   "city": "London",
+   "country": "England",
+   "reason": "Falls outside the five-or-six rule he set: England keeps six of nine, chosen on standing, and it is not among the six.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Falls outside the five-or-six rule he set: England keeps six of nine, chosen on standing, and it is not among the six."
+   }
+  },
+  {
+   "id": "royal-liverpool-university-hospital",
+   "name": "Royal Liverpool University Hospital",
+   "city": "Liverpool",
+   "country": "England",
+   "reason": "Falls outside the five-or-six rule he set: England keeps six of nine, chosen on standing, and it is not among the six.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Falls outside the five-or-six rule he set: England keeps six of nine, chosen on standing, and it is not among the six."
+   }
+  },
+  {
+   "id": "foothills-medical-centre",
+   "name": "Foothills Medical Centre",
+   "city": "Calgary, Alberta",
+   "country": "Canada",
+   "reason": "Falls outside the five-or-six rule he set: it is Calgary's large teaching hospital but the least known outside Alberta, and Canada keeps six of eight.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Falls outside the five-or-six rule he set: it is Calgary's large teaching hospital but the least known outside Alberta, and Canada keeps six of eight."
+   }
+  },
+  {
+   "id": "royal-victoria-hospital",
+   "name": "Royal Victoria Hospital",
+   "city": "Montreal, Quebec",
+   "country": "Canada",
+   "reason": "Main's ruling: the card shows a building the hospital stopped operating from when the Royal Victoria's major operations moved to the McGill University Health Centre's Glen site on 26 April 2015, so it comes off.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Main's ruling: the card shows a building the hospital stopped operating from when the Royal Victoria's major operations moved to the McGill University Health Centre's Glen site on 26 April 2015, so it comes off."
+   }
+  },
+  {
+   "id": "tubingen-university-hospital",
+   "name": "University Hospital Tübingen",
+   "city": "Tübingen",
+   "country": "Germany",
+   "reason": "Falls outside the five-or-six rule he set: it is the smallest of the seven German university hospitals and the least internationally recognised.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Falls outside the five-or-six rule he set: it is the smallest of the seven German university hospitals and the least internationally recognised."
+   }
+  },
+  {
+   "id": "ucsf-medical-center",
+   "name": "UCSF Medical Center",
+   "city": "San Francisco, California",
+   "country": "United States",
+   "reason": "Main's ruling: the sixth United States slot goes to Stanford, whose gallery is already finished, so UCSF comes off.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Main's ruling: the sixth United States slot goes to Stanford, whose gallery is already finished, so UCSF comes off."
+   }
+  },
+  {
+   "id": "ronald-reagan-ucla-medical-center",
+   "name": "Ronald Reagan UCLA Medical Center",
+   "city": "Los Angeles",
+   "country": "United States",
+   "reason": "Falls outside the five-or-six rule he set: the United States keeps six of nine on standing, and the sixth went to Stanford.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Falls outside the five-or-six rule he set: the United States keeps six of nine on standing, and the sixth went to Stanford."
+   }
+  },
+  {
+   "id": "mount-sinai-hospital",
+   "name": "The Mount Sinai Hospital",
+   "city": "New York",
+   "country": "United States",
+   "reason": "Falls outside the five-or-six rule he set: the United States keeps six of nine on standing, and the sixth went to Stanford.",
+   "flag": {
+    "retired": true,
+    "retired_reason": "Falls outside the five-or-six rule he set: the United States keeps six of nine on standing, and the sixth went to Stanford."
+   }
+  }
+ ],
+ "note": "Per country: Bahrain 3, Canada 6, Egypt 9, England 6, Germany 6, Jordan 2, Kuwait 5, Oman 5, Qatar 4, Saudi Arabia 6, Singapore 5, United Arab Emirates 6, United States 6. Total 69."
+}
