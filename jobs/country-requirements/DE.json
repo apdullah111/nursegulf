@@ -1,0 +1,197 @@
+{
+ "country": "DE",
+ "profession": "Pflegefachkraft (nursing)",
+ "built_at": "2026-12-09T11:23:08.823454Z",
+ "method": "Country facts are read from the authorities and cited to the page. Advert facts come only from the advert text. Nothing is inferred from one Land to another: a Land whose rule has not been read says unverified.",
+ "country_layer": {
+  "regulated": {
+   "value": true,
+   "statement": "Nursing is a regulated profession in Germany. Recognition of a foreign qualification is a condition of practising, not an employer preference, and the competent authority decides it in a Bescheid.",
+   "cite": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+  },
+  "legal_basis": {
+   "statement": "The Berufsqualifikationsfeststellungsgesetz together with federal professional law and the law of the Land.",
+   "cite": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+  },
+  "procedure": {
+   "statement": "The competent authority compares the foreign qualification with the German reference occupation (Gleichwertigkeitsprüfung) and records the result in a Bescheid. Where there are wesentliche Unterschiede it sets an Ausgleichsmaßnahme; passing it establishes equivalence, and only then are the remaining conditions for Berufszulassung checked, including personal suitability and German.",
+   "cite": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+  },
+  "duration": {
+   "value": "three to four months",
+   "as_stated_by": "the federal portal, as a typical figure and not a promise about a case",
+   "cite": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+  },
+  "ausgleichsmassnahmen": {
+   "values": [
+    "Anpassungslehrgang",
+    "Eignungsprüfung",
+    "Kenntnisprüfung"
+   ],
+   "statement": "For regulated professions the authority sets one of these to close the wesentliche Unterschiede.",
+   "cite": "https://www.anerkennung-in-deutschland.de/html/de/pro/anerkennungsverfahren.php"
+  },
+  "language_rule": {
+   "statement": "The German level is set by the Land, not by the employer and not federally. It is a condition of the Berufsurkunde or Erlaubnis, proven in reading, speaking, listening and writing, and the certificate must come from a recognised provider. Each Land is listed separately below; a Land not read says unverified.",
+   "cites": [
+    "https://rp.baden-wuerttemberg.de/themen/bildung/ausbildung/seiten/faq-pflege-gesundheitsfachberufe/sprachkenntnisse/",
+    "https://www.berlin.de/lageso/gesundheit/berufe-im-gesundheitswesen/ausbildung-ausserhalb-der-europaeischen-union-drittstaat/nichtakademische-berufe/",
+    "https://www.hamburg.de/service/info/111160682/"
+   ]
+  },
+  "fachsprachpruefung": {
+   "statement": "Fachsprache is tested separately from Allgemeinsprache, at Land or chamber level. Verified for North Rhine-Westphalia only.",
+   "cites": [
+    "https://www.pflegekammer-nrw.de/bildung-und-anerkennung/fachsprachpruefung/"
+   ]
+  },
+  "land_attribution": {
+   "statement": "Postings are not counted by Land in this file. The feed carries a city, not a Land, and attributing 43 cities to 16 Länder by hand would put a number on the page that nobody checked. The Land table lists every Land, so a reader can find theirs; the counts belong to the feed, where they are computed from real rows.",
+   "cite": null
+  }
+ },
+ "land_table": [
+  {
+   "land": "Berlin",
+   "language_level": "B2",
+   "language_detail": "Zertifikat Stufe B2 from Goethe-Institut, telc, TestDaF or an ECL-certified school, not older than 3 years; C2 for Logopädie. Kenntnisprüfung or Anpassungslehrgang where the training differs substantially and experience does not close the gap.",
+   "authority": "Referat für die Anerkennung ausländischer Gesundheitsberufe / Landesprüfungsamt at LAGeSo Berlin",
+   "cite": "https://www.berlin.de/lageso/gesundheit/berufe-im-gesundheitswesen/ausbildung-ausserhalb-der-europaeischen-union-drittstaat/nichtakademische-berufe/",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "land": "Hamburg",
+   "language_level": "B2",
+   "language_detail": "Certificate of at least B2 as a condition of the Erlaubnis.",
+   "authority": "the competent authority named on the City of Hamburg service page",
+   "cite": "https://www.hamburg.de/service/info/111160682/",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "land": "Baden-Württemberg",
+   "language_level": "B2",
+   "language_detail": "B2 or B2 Pflege for the Berufsurkunde, all four skills, certificate from an ALTE full member such as Goethe, telc or ÖSD; C1 in Sozialpädagogik, C2 in Logopädie; exemptions exist, for example ten years at a German-speaking school.",
+   "authority": "Regierungspräsidien Baden-Württemberg",
+   "cite": "https://rp.baden-wuerttemberg.de/themen/bildung/ausbildung/seiten/faq-pflege-gesundheitsfachberufe/sprachkenntnisse/",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "land": "Nordrhein-Westfalen",
+   "language_level": "unverified",
+   "language_detail": "The level was not read from an NRW page, so it is not stated here.",
+   "authority": "Zentrale Anerkennungsstelle für Gesundheitsberufe (ZAG-PuG) at the Bezirksregierung Münster, statewide",
+   "cite": "https://www.bezreg-muenster.de/themen/gesundheit-und-soziales/zentrale-anerkennungsstelle-fuer-gesundheitsberufe/anerkennung-1",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "land": "Bayern",
+   "language_level": "unverified",
+   "language_detail": "Not read from a Bavarian page.",
+   "authority": "Landesamt für Pflege (named in the Bavarian material; the page itself was not read for this file)",
+   "cite": "https://www.lfp.bayern.de/anerkennung/pflegefachkraft/",
+   "verified_at": null
+  },
+  {
+   "land": "Brandenburg",
+   "language_level": "unverified",
+   "language_detail": "Not read.",
+   "authority": "unverified",
+   "cite": null,
+   "verified_at": null
+  },
+  {
+   "land": "Hessen",
+   "language_level": "unverified",
+   "language_detail": "Not read.",
+   "authority": "unverified",
+   "cite": null,
+   "verified_at": null
+  },
+  {
+   "land": "Sachsen",
+   "language_level": "unverified",
+   "language_detail": "Not read.",
+   "authority": "unverified",
+   "cite": null,
+   "verified_at": null
+  },
+  {
+   "land": "Schleswig-Holstein",
+   "language_level": "unverified",
+   "language_detail": "Not read.",
+   "authority": "unverified",
+   "cite": null,
+   "verified_at": null
+  },
+  {
+   "land": "Rheinland-Pfalz",
+   "language_level": "unverified",
+   "language_detail": "Not read.",
+   "authority": "unverified",
+   "cite": null,
+   "verified_at": null
+  },
+  {
+   "land": "Mecklenburg-Vorpommern",
+   "language_level": "unverified",
+   "language_detail": "Not read.",
+   "authority": "unverified",
+   "cite": null,
+   "verified_at": null
+  },
+  {
+   "land": "the other five Länder",
+   "language_level": "unverified",
+   "language_detail": "No postings in the feed today, and nothing read.",
+   "authority": "unverified",
+   "cite": null,
+   "verified_at": null
+  }
+ ],
+ "advert_layer": {
+  "fields": [
+   "the German qualification the advert names (Pflegefachkraft, examiniert, Gesundheits- und Krankenpfleger)",
+   "a Fachweiterbildung the advert requires",
+   "years of experience where the advert gives a number",
+   "the clinical area"
+  ],
+  "override_rule": "A posting that states a German level overrides the country default for that posting and says so, because the advert is the better evidence for that post.",
+  "measured_on": "608 German adverts read 2026-12-09, all five boards",
+  "evidence": {
+   "adverts": 608,
+   "profil_block": 525,
+   "state_a_german_requirement": 17,
+   "name_a_cefr_level": 10,
+   "b2": 8,
+   "c1": 2,
+   "name_an_actionable_recognition_route": 5,
+   "note": "2.8 per cent state a level and 0.8 per cent name the route, so the advert layer is thin by nature and must never be presented as covering the country."
+  }
+ },
+ "fetch_limits": [
+  {
+   "board": "Uniklinik Köln",
+   "postings": 56,
+   "blocks_found": 0,
+   "note": "the advert renders client-side and the fetch returns a shell, so the absence of a block is our limit, not the advert's"
+  },
+  {
+   "board": "Charité Berlin",
+   "postings": 23,
+   "blocks_found": 2,
+   "note": "same: client-side rendering, our limit"
+  }
+ ],
+ "corpus": {
+  "path": "/downloads/nursegulf/deprofil/",
+  "files": 608,
+  "note": "the extracted text of every German advert, kept so a re-analysis needs no refetch"
+ },
+ "claims_the_page_may_make": [
+  "this post fits your qualification and your clinical area",
+  "before you can be hired at all, this Land requires recognition and, where verified, a language level; the advert states a level for 17 of 608 postings and then the advert wins"
+ ],
+ "claims_the_page_may_not_make": [
+  "that a nurse matches a German job, without the recognition and language gates stated"
+ ]
+}
