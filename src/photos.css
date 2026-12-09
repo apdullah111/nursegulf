@@ -208,20 +208,24 @@
    its own chip near the top, the name set large at the foot, the city on a rule under it - so the
    card says "no photograph yet" on purpose. The chip keeps the measured cream/dark colours in
    ui.css; only its size and position change. */
-.ph-shot--mark{display:flex;flex-direction:column;justify-content:space-between;gap:var(--sp-3);
-  padding:18px 16px;border:1px solid var(--line);
+.ph-shot--mark{display:flex;flex-direction:column;padding:16px 15px;border:1px solid var(--line);
   background-image:
     repeating-linear-gradient(135deg, rgba(45,212,191,.07) 0 1px, transparent 1px 9px),
     linear-gradient(160deg, var(--c-surface-2), var(--c-surface))}
 /* A soft warm off-white, not pure white: on a near-black site a pure white block pulls the eye
    harder than the photographs beside it, so the card with the least to show becomes the loudest.
    The hairline makes it read as a plate rather than as a hole cut in the card. */
-.ph-mark-plate{display:grid;place-items:center;align-self:flex-start;margin-block:auto;max-width:76%;min-height:56px;
-  padding:10px 12px;border-radius:12px;
+/* The mark takes the room the photograph would have taken and is sized to it, so the card is
+   finished rather than waiting: the chip fills the picture area and the mark inside it grows to
+   it, centred. What the record actually knows then sits under it - name, place, questions, beds or
+   accreditation when the record has them - and nothing is printed for a field the record lacks. */
+.ph-mark-plate{display:grid;place-items:center;flex:1;min-height:0;width:100%;padding:14px;
+  border-radius:14px;
   background:#f3eee4;box-shadow:inset 0 0 0 1px rgb(28 25 20 / .10)}
-.ph-mark{max-width:100%;max-height:46px;width:auto;height:auto;object-fit:contain}
-.ph-mark-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
-.ph-shot--mark .ph-name{font:750 clamp(17px,1vw + 10px,22px)/1.16 var(--ff-head);letter-spacing:-.02em;
+.ph-mark{max-width:88%;max-height:140px;width:auto;height:auto;object-fit:contain}
+.ph-mark-txt{display:flex;flex-direction:column;gap:5px;margin-top:14px;min-width:0}
+.ph-shot--mark .ph-name{font:750 clamp(16px,1vw + 9px,21px)/1.16 var(--ff-head);letter-spacing:-.02em;
   color:var(--c-ink);text-wrap:balance}
-.ph-shot--mark .ph-city{width:100%;padding-top:8px;border-top:1px solid var(--line);
-  font:500 var(--fs-small)/1.3 var(--ff-body);color:var(--c-ink-3)}
+.ph-mark-facts{display:flex;flex-direction:column;gap:2px;padding-top:8px;
+  border-top:1px solid var(--line);
+  font:500 12px/1.35 var(--ff-body);color:var(--c-ink-3)}
