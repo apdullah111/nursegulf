@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{overflow-wrap:anywhere}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -31,12 +31,12 @@ a{color:#1a5c8f}
 <p class="klass">Antiarrhythmic · class III with classes I, II and IV activity · Intravenous infusion in 5% dextrose, by a three-phase loading schedule</p>
 <p class="why">The antiarrhythmic whose dose is a schedule rather than a rate: 150 mg fast, then two slower phases, and the label's own warning that above 2100 mg a day the pressure falls.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> The blood pressure falls first, and the label's answer is to slow the infusion and support the circulation rather than to stop the drug. <span class="s">[ami-5]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>Amiodarone hydrochloride injection, 50 mg/mL</td></tr>
 <tr><td>Rapid loading rate</td><td>15 mg/min</td></tr>
 <tr><td>Maintenance</td><td>0.5 to 1 mg/min</td></tr>
 <tr><td>Rate ceiling</td><td>Do not exceed an initial infusion rate of 30 mg/min.</td></tr>
-</table>
+</table></div>
 <p class="basis">150 mg over 10 minutes, which is 15 mg/min, given first. The label's schedule then slows in two steps rather than continuing at this rate, and those steps are in the maintenance row.</p>
 <p class="basis">1 mg/min for the next 6 hours (360 mg), then 0.5 mg/min for the remaining 18 hours (540 mg), and 0.5 mg/min, 720 mg in 24 hours, after that. The range is not a choice within a phase: each figure belongs to its own window of the first day.</p>
 <h2>Guideline dosing</h2>
@@ -96,7 +96,7 @@ a{color:#1a5c8f}
 <li>Contraindicated in cardiogenic shock, marked sinus bradycardia, second- or third-degree AV block without a functioning pacemaker, and hypersensitivity including iodine. <span class="s">[ami-8]</span></li>
 <li>Interactions can persist after withdrawal because of the long half-life of the parent drug and its metabolite. <span class="s">[ami-6]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">ami-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a53668c-adda-44c2-a743-e79e467437e3">Amiodarone Hydrochloride Injection - prescribing information</a><br><span class="s">Dosage and Administration, first 24 hours</span></td><td class="q">Loading Infusions First Rapid: 150 mg over the FIRST 10 minutes (15 mg/min). Add 3 mL of amiodarone (150 mg) to 100 mL D 5W (concentration = 1.5 mg/mL). Infuse 100 mL over 10 minutes. Followed by Slow: 360 mg over the NEXT 6 hours (1 mg/min). Add 18 mL of amiodarone (900 mg) to 500 mL D 5W (concentration = 1.8 mg/mL). Infuse 200 mL at a rate of 0.556 mL/min. Maintenance Infusion 540 mg over the REMAINING 18 hours (0.5 mg/min).</td></tr>
 <tr><td class="s">ami-2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a53668c-adda-44c2-a743-e79e467437e3">Amiodarone Hydrochloride Injection - prescribing information</a><br><span class="s">Dosage and Administration, after 24 hours</span></td><td class="q">After the first 24 hours, continue the maintenance infusion rate of 0.5 mg/min (720 mg per 24 hours) utilizing a concentration of 1 mg/mL to 6 mg/mL</td></tr>
 <tr><td class="s">ami-3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a53668c-adda-44c2-a743-e79e467437e3">Amiodarone Hydrochloride Injection - prescribing information</a><br><span class="s">Dosage and Administration, rate limit and daily dose</span></td><td class="q">The first 24-hour dose may be individualized for each patient; however, in controlled clinical trials, mean daily doses above 2100 mg were associated with an increased risk of hypotension. Do not exceed an initial infusion rate of 30 mg/min.</td></tr>
@@ -106,5 +106,5 @@ a{color:#1a5c8f}
 <tr><td class="s">ami-7</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a53668c-adda-44c2-a743-e79e467437e3">Amiodarone Hydrochloride Injection - prescribing information</a><br><span class="s">Clinical Pharmacology, mechanism of action</span></td><td class="q">Amiodarone is generally considered a class III antiarrhythmic drug, but it possesses electrophysiologic characteristics of all four Vaughan Williams classes. Like class I drugs, amiodarone blocks sodium channels at rapid pacing frequencies, and like class II drugs, amiodarone exerts a noncompetitive antisympathetic action.</td></tr>
 <tr><td class="s">ami-8</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a53668c-adda-44c2-a743-e79e467437e3">Amiodarone Hydrochloride Injection - prescribing information</a><br><span class="s">Contraindications</span></td><td class="q">Cardiogenic shock; Marked sinus bradycardia; Second- or third-degree atrio-ventricular (AV) block unless a functioning pacemaker is available; Known hypersensitivity to any of the components of amiodarone, including iodine</td></tr>
 <tr><td class="s">ami-gl1</td><td><a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/Algorithms/AlgorithmACLS_CA_200402.pdf">Adult Cardiac Arrest Algorithm, 2020 American Heart Association Guidelines for CPR and ECC</a><br><span class="s">Adult Cardiac Arrest Algorithm, drug box</span></td><td class="q">Amiodarone IV/IO dose: First dose: 300 mg bolus. Second dose: 150 mg.</td></tr>
-</table>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

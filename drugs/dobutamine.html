@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{overflow-wrap:anywhere}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -31,12 +31,12 @@ a{color:#1a5c8f}
 <p class="klass">Inotrope · direct beta-1 agonist with mild beta-2 and alpha effects · IV infusion into a large vein, by infusion pump</p>
 <p class="why">For a heart that is failing to pump rather than a tank that is too empty: raises cardiac output with comparatively little change in rate or resistance.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> The beta stimulation escalates into tachyarrhythmias, myocardial ischaemia and ventricular fibrillation, which is why rate and rhythm are the check. <span class="s">[dob-10]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>250 mg in 500 mL (500 mcg/mL)</td></tr>
 <tr><td>Starting rate</td><td>0.5 to 1 mcg/kg/min</td></tr>
 <tr><td>Maintenance</td><td>2 to 20 mcg/kg/min</td></tr>
 <tr><td>Infusion range</td><td>0.5 to 40 mcg/kg/min</td></tr>
-</table>
+</table></div>
 <p class="basis">The label says infusion should be started at a low rate, 0.5 to 1.0 microgram/kg/min, and titrated at intervals of a few minutes.</p>
 <p class="basis">In reported trials the optimal infusion rates were usually 2 to 20 micrograms/kg/min, sometimes slightly outside that range.</p>
 <h2>Generic name</h2><ul>
@@ -117,7 +117,7 @@ a{color:#1a5c8f}
 <li>Contraindicated in idiopathic hypertrophic subaortic stenosis and in previous hypersensitivity to the solution. <span class="s">[dob-4]</span></li>
 <li>Patients with pre-existing hypertension appear to face an increased risk of an exaggerated pressor response. <span class="s">[dob-5]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">dob-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee09a55f-9992-48bb-b8d6-1184bd548536">Dobutamine Injection, USP - Prescribing Information</a><br><span class="s">Indications and Usage</span></td><td class="q">Dobutamine Injection, USP is indicated when parenteral therapy is necessary for inotropic support in the short-term treatment of patients with cardiac decompensation due to depressed contractility resulting either from organic heart disease or from cardiac surgical procedures. Experience with intravenous dobutamine in controlled trials does not extend beyond 48 hours.</td></tr>
 <tr><td class="s">dob-2.3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee09a55f-9992-48bb-b8d6-1184bd548536">Dobutamine Injection, USP - Prescribing Information</a><br><span class="s">Dosage and Administration, preparation and recommended dosage</span></td><td class="q">Infusion of dobutamine should be started at a low rate (0.5-1.0 microgram/kg/min) and titrated at intervals of a few minutes, guided by the patient's response, including systemic blood pressure, urine flow, frequency of ectopic activity, heart rate ... optimal infusion rates have varied from patient to patient, usually 2-20 micrograms/kg/min ... On rare occasions, infusion rates up to 40 micrograms/kg/min have been required ... Do not add dobutamine injection to 5% Sodium Bicarbonate Injection or to any other strongly alkaline solution.</td></tr>
 <tr><td class="s">dob-4</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee09a55f-9992-48bb-b8d6-1184bd548536">Dobutamine Injection, USP - Prescribing Information</a><br><span class="s">Contraindications</span></td><td class="q">Dobutamine hydrochloride is contraindicated in patients with idiopathic hypertrophic subaortic stenosis and in patients who have shown previous manifestations of hypersensitivity to Dobutamine Injection solution.</td></tr>
@@ -130,6 +130,6 @@ a{color:#1a5c8f}
 <tr><td class="s">dob-12.2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee09a55f-9992-48bb-b8d6-1184bd548536">Dobutamine Injection, USP - Prescribing Information</a><br><span class="s">Clinical Pharmacology, pharmacodynamics</span></td><td class="q">The onset of action of dobutamine is within 1 to 2 minutes; however, as much as 10 minutes may be required to obtain the peak effect of a particular infusion rate ... The effective infusion rate of dobutamine varies widely from patient to patient, and titration is always necessary.</td></tr>
 <tr><td class="s">dob-12.3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee09a55f-9992-48bb-b8d6-1184bd548536">Dobutamine Injection, USP - Prescribing Information</a><br><span class="s">Clinical Pharmacology, pharmacokinetics</span></td><td class="q">The plasma half-life of dobutamine in humans is 2 minutes. The principal routes of metabolism are methylation of the catechol and conjugation.</td></tr>
 <tr><td class="s">dob-16</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee09a55f-9992-48bb-b8d6-1184bd548536">Dobutamine Injection, USP - Prescribing Information</a><br><span class="s">How Supplied</span></td><td class="q">Dobutamine Injection, USP is supplied in 20 mL single-dose glass vials containing 250 mg dobutamine, respectively, as the hydrochloride.</td></tr>
-<tr><td class="s">model-uncalibrated</td><td>Uncalibrated starting estimate, not a clinical value and not a measurement<br><span class="s">pd block</span></td><td class="q">No simulator measurement exists for this drug yet; the magnitudes are a starting estimate for the calibration tool, anchored only on the label's stated onset, peak and half-life.</td></tr>
-</table>
+<tr class="est"><td><span class="est-badge">Model estimate</span></td><td>No label source<br><span class="s">Uncalibrated starting estimate, not a clinical value and not a measurement</span></td><td class="q">No simulator measurement exists for this drug yet; the magnitudes are a starting estimate for the calibration tool, anchored only on the label's stated onset, peak and half-life.</td></tr>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

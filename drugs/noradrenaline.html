@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{overflow-wrap:anywhere}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -31,12 +31,12 @@ a{color:#1a5c8f}
 <p class="klass">Vasopressor · alpha-1 agonist with beta-1 cardiac activity · IV infusion into a large vein (central venous catheter preferred)</p>
 <p class="why">First-line vasopressor in septic and other vasodilatory shock: restores mean arterial pressure when fluid alone has not.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> Extravasation is the local danger and it has an antidote: the ischaemic area is infiltrated with phentolamine. <span class="s">[us-label-5.1]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>4 mg in 1,000 mL (4 mcg/mL) is the label's dilution; 4 mg in 250 mL (16 mcg/mL) is the bag the simulator prepares</td></tr>
 <tr><td>Starting rate</td><td>8 to 12 mcg/min</td></tr>
 <tr><td>Maintenance</td><td>2 to 4 mcg/min</td></tr>
 <tr><td>Infusion range</td><td>2 to 70 mcg/min</td></tr>
-</table>
+</table></div>
 <p class="basis">US label section 2.2: initial dosage 8 to 12 mcg per minute, then adjust to the desired haemodynamic effect.</p>
 <p class="basis">US label section 2.2: typical maintenance intravenous dosage 2 to 4 mcg per minute.</p>
 <h2>Guideline dosing</h2>
@@ -143,7 +143,7 @@ a{color:#1a5c8f}
 <li>The two sources disagree on contraindications: the US label states none, while the UK SmPC contraindicates hypersensitivity to noradrenaline tartrate or to any excipient. Both are recorded here rather than resolved. <span class="s">[us-label-4, smpc-4.3]</span></li>
 <li>Elderly patients may be more sensitive to its effects and are at greater risk of adverse reactions; start at the low end of the range and avoid leg veins. <span class="s">[us-label-8.5, smpc-4.4]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">us-label-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c7dd2b0-cc10-4db6-bf56-6eb154ebeb10">LEVOPHED (norepinephrine bitartrate) injection, for intravenous use - Prescribing Information</a><br><span class="s">Section 1, Indications and Usage</span></td><td class="q">LEVOPHED is indicated to raise blood pressure in adult patients with severe, acute hypotension.</td></tr>
 <tr><td class="s">us-label-2.1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c7dd2b0-cc10-4db6-bf56-6eb154ebeb10">LEVOPHED - Prescribing Information</a><br><span class="s">Section 2.1, Important Dosage and Administration Instructions</span></td><td class="q">Address hypovolemia before initiation of LEVOPHED therapy ... Infuse LEVOPHED into a large vein. Avoid infusions into the veins of the leg in the elderly or in patients with occlusive vascular disease of the legs. Avoid using a catheter-tie-in technique.</td></tr>
 <tr><td class="s">us-label-2.2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c7dd2b0-cc10-4db6-bf56-6eb154ebeb10">LEVOPHED - Prescribing Information</a><br><span class="s">Section 2.2, Dosage</span></td><td class="q">After an initial dosage of 8 to 12 mcg per minute via intravenous infusion, assess patient response and adjust dosage ... Monitor blood pressure every two minutes until the desired hemodynamic effect is achieved, and then monitor blood pressure every five minutes for the duration of the infusion. Typical maintenance intravenous dosage is 2 to 4 mcg per minute.</td></tr>
@@ -178,7 +178,7 @@ a{color:#1a5c8f}
 <tr><td class="s">ssc-2021-rec9</td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8486643/">Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021 - recommendation 9</a><br><span class="s">Recommendation 9, mean arterial pressure. Not open access: Springer Nature copyright; PMC re-use is a time-limited publisher grant, not a licence.</span></td><td class="q">we recommend an initial target mean arterial pressure (MAP) of 65 mm Hg over higher MAP targets</td></tr>
 <tr><td class="s">ssc-2021-vasoactive</td><td><a href="https://www.sccm.org/SCCM/media/SCCM/PDFs/Surviving-Sepsis-Campaign-2021-Guidelines-Infographic_Vasoactive-Agent.pdf">Surviving Sepsis Campaign 2021 - Vasoactive Agent Management infographic</a><br><span class="s">Vasoactive agent management panel</span></td><td class="q">Use norepinephrine as first-line vasopressor. Target a MAP of 65 mm Hg. If central access is not yet available: consider initiating vasopressors peripherally (short period, vein proximal to the antecubital fossa). If MAP is inadequate despite low-to-moderate norepinephrine: consider adding vasopressin.</td></tr>
 <tr><td class="s">phentolamine-2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=e146c7ee-d2fa-433c-8768-0945e4ff0990&amp;type=display">Phentolamine Mesylate for Injection USP, 5 mg - prescribing information</a><br><span class="s">Indications and Usage; Dosage and Administration, item 2</span></td><td class="q">indicated for the prevention or treatment of dermal necrosis and sloughing following intravenous administration or extravasation of norepinephrine ... For Treatment: 5-10 mg of Phentolamine Mesylate for Injection, USP in 10 mL of saline is injected into the area of extravasation within 12 hours.</td></tr>
-<tr><td class="s">model-sim-curve</td><td>Simulator measured drug curve (internal calibration), not a clinical source<br><span class="s">drug census report, noradrenaline pressure arm</span></td><td class="q">noradrenaline 8 mcg/min MAP +10 and HR -5; at 20 mcg/min MAP +14 and HR -10, against control drift of MAP -1, HR +7, RR +6 in the same five minutes.</td></tr>
+<tr class="est"><td><span class="est-badge">Simulator measurement</span></td><td>Internal calibration<br><span class="s">Simulator measured curve, not a clinical source</span></td><td class="q">noradrenaline 8 mcg/min MAP +10 and HR -5; at 20 mcg/min MAP +14 and HR -10, against control drift of MAP -1, HR +7, RR +6 in the same five minutes.</td></tr>
 <tr><td class="s">nor-gl1</td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8486643/">International Guidelines for Management of Sepsis and Septic Shock</a><br><span class="s">Vasoactive agents, Recommendation 37</span></td><td class="q">For adults with septic shock, we recommend using norepinephrine as the first-line agent over other vasopressors.</td></tr>
-</table>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

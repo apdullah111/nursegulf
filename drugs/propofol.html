@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{overflow-wrap:anywhere}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -31,13 +31,13 @@ a{color:#1a5c8f}
 <p class="klass">Sedative-hypnotic · GABA-A positive modulator · IV infusion of a lipid emulsion</p>
 <p class="why">The fast-on, fast-off sedative for a ventilated patient: it titrates to a sedation target within minutes and clears quickly enough to allow a daily wake-up, at the cost of hypotension.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> Overdosage is likely to cause cardiorespiratory depression, with no specific antidote. <span class="s">[prop-10.1]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>10 mg/mL (1%) emulsion in single-dose vials of 100 mg per 10 mL, 200 mg per 20 mL, 500 mg per 50 mL and 1,000 mg per 100 mL</td></tr>
 <tr><td>Starting rate</td><td>5 mcg/kg/min</td></tr>
 <tr><td>Maintenance</td><td>5 to 50 mcg/kg/min</td></tr>
 <tr><td>Infusion range</td><td>5 to 66.7 mcg/kg/min</td></tr>
 <tr><td>Rate ceiling</td><td>Administration should not exceed 4 mg/kg/hour unless the benefits outweigh the risks.</td></tr>
-</table>
+</table></div>
 <p class="basis">The label gives one initiation rate for ICU sedation, 5 mcg/kg/min, increased in steps of 5 to 10 mcg/kg/min until the wanted sedation level is reached, with at least 5 minutes between adjustments.</p>
 <p class="basis">Most adult ICU patients need 5 to 50 mcg/kg/min. The label adds that medical ICU patients may need 50 or more, and that administration should not exceed 4 mg/kg/hour unless the benefits outweigh the risks.</p>
 <h2>Generic name</h2><ul>
@@ -116,7 +116,7 @@ a{color:#1a5c8f}
 <li>Contraindicated in known hypersensitivity to propofol, egg or soybean. <span class="s">[prop-4]</span></li>
 <li>Strict aseptic technique is a warning in its own right, because the emulsion supports microbial growth. <span class="s">[prop-5.2]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">prop-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee0c3437-614d-4631-a061-257f5f60c70b">DIPRIVAN (propofol) injectable emulsion - Prescribing Information, Highlights</a><br><span class="s">Highlights, Indications and Usage, Limitations of Use</span></td><td class="q">DIPRIVAN is an intravenous general anesthetic and sedation drug indicated for: ... Intensive Care Unit (ICU) Sedation of Intubated, Mechanically Ventilated Adult Patients ... DIPRIVAN is not indicated for use in Pediatric ICU sedation since the safety of this regimen has not been established.</td></tr>
 <tr><td class="s">prop-2.1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee0c3437-614d-4631-a061-257f5f60c70b">DIPRIVAN (propofol) injectable emulsion - Prescribing Information</a><br><span class="s">Section 2.1, Guidelines for Aseptic Technique for ICU Sedation</span></td><td class="q">DIPRIVAN must be prepared for single dose only. Strict aseptic techniques must be followed ... Administration should commence promptly and must be completed within 12 hours after the vial has been spiked. The tubing and any unused DIPRIVAN drug product must be discarded after 12 hours.</td></tr>
 <tr><td class="s">prop-2.6</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee0c3437-614d-4631-a061-257f5f60c70b">DIPRIVAN (propofol) injectable emulsion - Prescribing Information</a><br><span class="s">Section 2.6, Intensive Care Unit (ICU) Sedation, initiation</span></td><td class="q">When indicated, initiation of sedation should begin at 5 mcg/kg/min (0.3 mg/kg/hour). The infusion rate should be increased by increments of 5 mcg/kg/min to 10 mcg/kg/min (0.3 mg/kg/hour to 0.6 mg/kg/hour) until the desired level of sedation is achieved. A minimum period of 5 minutes between adjustments should be allowed for onset of peak drug effect.</td></tr>
@@ -137,6 +137,6 @@ a{color:#1a5c8f}
 <tr><td class="s">prop-12.1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee0c3437-614d-4631-a061-257f5f60c70b">DIPRIVAN (propofol) injectable emulsion - Prescribing Information</a><br><span class="s">Section 12.1, Mechanism of Action</span></td><td class="q">The mechanism of action, like all general anesthetics, is poorly understood. However, propofol is thought to produce its sedative/anesthetic effects by the positive modulation of the inhibitory function of the neurotransmitter GABA through the ligand-gated GABAA receptors.</td></tr>
 <tr><td class="s">prop-12.2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee0c3437-614d-4631-a061-257f5f60c70b">DIPRIVAN (propofol) injectable emulsion - Prescribing Information</a><br><span class="s">Section 12.2, Pharmacodynamics</span></td><td class="q">Pharmacodynamic properties of propofol are dependent upon the therapeutic blood propofol concentrations. Steady-state propofol blood concentrations are generally proportional to infusion rates. Undesirable side effects, such as cardiorespiratory depression, are likely to occur at higher blood concentrations which result from bolus dosing or rapid increases in infusion rates. An adequate interval (3 to 5 minutes) must be allowed between dose adjustments ... If spontaneous ventilation is maintained, the major cardiovascular effect is arterial hypotension (sometimes greater than a 30% decrease) with little or no change in heart rate and no appreciable decrease in cardiac output. If ventilation is assisted or controlled (positive pressure ventilation), there is an increase in the incidence and the degree of depression of cardiac output. Addition of an opioid, used as a premedicant, further decreases cardiac output and respiratory drive.</td></tr>
 <tr><td class="s">prop-12.3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee0c3437-614d-4631-a061-257f5f60c70b">DIPRIVAN (propofol) injectable emulsion - Prescribing Information</a><br><span class="s">Section 12.3, Pharmacokinetics</span></td><td class="q">Propofol is metabolized by hepatic conjugation to inactive metabolites which are excreted by the kidney ... Propofol has a steady-state volume of distribution (10-day infusion) approaching 60 L/kg in healthy adults ... The terminal half-life of propofol after a 10-day infusion is 1 day to 3 days.</td></tr>
-<tr><td class="s">model-uncalibrated</td><td>Uncalibrated starting estimate, not a clinical value and not a measurement<br><span class="s">pd block</span></td><td class="q">No simulator measurement exists for this drug yet; the magnitudes are a starting estimate for the calibration tool, anchored on the label's stated haemodynamic profile and its 3 to 5 minute interval between dose adjustments.</td></tr>
-</table>
+<tr class="est"><td><span class="est-badge">Model estimate</span></td><td>No label source<br><span class="s">Uncalibrated starting estimate, not a clinical value and not a measurement</span></td><td class="q">No simulator measurement exists for this drug yet; the magnitudes are a starting estimate for the calibration tool, anchored on the label's stated haemodynamic profile and its 3 to 5 minute interval between dose adjustments.</td></tr>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{overflow-wrap:anywhere}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -31,12 +31,12 @@ a{color:#1a5c8f}
 <p class="klass">Vasopressor · pure alpha-1 adrenergic agonist · IV continuous infusion (or diluted bolus); must be diluted before use</p>
 <p class="why">A pure vasoconstrictor for vasodilatory shock, and the pressor of choice when a fast heart rate is the problem rather than the answer.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> Overdose is a rapid rise in blood pressure, with reflex bradycardia and arrhythmias. <span class="s">[phe-10]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>10 mg in 500 mL (20 mcg/mL)</td></tr>
 <tr><td>Starting rate</td><td>0.5 mcg/kg/min</td></tr>
 <tr><td>Maintenance</td><td>0.5 to 6 mcg/kg/min</td></tr>
 <tr><td>Infusion range</td><td>0.5 to 6 mcg/kg/min</td></tr>
-</table>
+</table></div>
 <p class="basis">The label sets no separate starting dose for vasodilatory shock: it gives a titrated band of 0.5 to 6 micrograms/kg/min and says no bolus. The pump starts at the floor of that band.</p>
 <p class="basis">Label section 2.3: in septic or other vasodilatory shock, 0.5 to 6 micrograms/kg/min by continuous infusion, titrated to the blood pressure goal, with no bolus.</p>
 <h2>Generic name</h2><ul>
@@ -114,7 +114,7 @@ a{color:#1a5c8f}
 <li>Use with care where angina, heart failure or pulmonary arterial hypertension could be worsened. <span class="s">[phe-5.1]</span></li>
 <li>It contains a sulfite, and sulfite sensitivity is listed among its adverse reactions. <span class="s">[phe-6]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">phe-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=f2dce7f1-6538-4747-9792-665eee45c0a9">Phenylephrine Hydrochloride Injection 10 mg/mL - Prescribing Information, Highlights</a><br><span class="s">Highlights, Indications and Usage</span></td><td class="q">Phenylephrine Hydrochloride Injection 10 mg/mL is alpha-1 adrenergic receptor agonist indicated for increasing blood pressure in adults with clinically important hypotension resulting primarily from vasodilation in the settings of anesthesia and septic shock.</td></tr>
 <tr><td class="s">phe-2.1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=f2dce7f1-6538-4747-9792-665eee45c0a9">Phenylephrine Hydrochloride Injection 10 mg/mL - Prescribing Information</a><br><span class="s">Section 2.1, General Administration Instructions</span></td><td class="q">MUST BE DILUTED before administration ... The diluted solution should not be held for more than 4 hours at room temperature or for more than 24 hours under refrigerated conditions ... Correct intravascular volume depletion. Correct acidosis. Acidosis may reduce the effectiveness of phenylephrine.</td></tr>
 <tr><td class="s">phe-2.2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=f2dce7f1-6538-4747-9792-665eee45c0a9">Phenylephrine Hydrochloride Injection 10 mg/mL - Prescribing Information</a><br><span class="s">Section 2.2, Preparation</span></td><td class="q">For continuous intravenous infusion, withdraw 10 mg (1 mL of 10 mg/mL concentration) of phenylephrine hydrochloride injection 10 mg/mL and add to 500 mL of 5% Dextrose Injection, USP or 0.9% Sodium Chloride Injection, USP (providing a final concentration of 20 mcg/mL).</td></tr>
@@ -132,6 +132,6 @@ a{color:#1a5c8f}
 <tr><td class="s">phe-12.2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=f2dce7f1-6538-4747-9792-665eee45c0a9">Phenylephrine Hydrochloride Injection 10 mg/mL - Prescribing Information</a><br><span class="s">Section 12.2, Pharmacodynamics</span></td><td class="q">increases in systolic blood pressure, diastolic blood pressure, mean arterial blood pressure, and total peripheral vascular resistance are observed. The onset of blood pressure increase following an intravenous bolus ... is rapid and the effect may persist for up to 20 minutes. As mean arterial pressure increases ... vagal activity also increases, resulting in reflex bradycardia. Most vascular beds are constricted, including renal, splanchnic, and hepatic.</td></tr>
 <tr><td class="s">phe-12.3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=f2dce7f1-6538-4747-9792-665eee45c0a9">Phenylephrine Hydrochloride Injection 10 mg/mL - Prescribing Information</a><br><span class="s">Section 12.3, Pharmacokinetics</span></td><td class="q">Following an intravenous infusion of phenylephrine hydrochloride, the effective half-life was approximately 5 minutes ... phenylephrine is extensively metabolized by the liver with only 12% of the dose excreted unchanged in the urine.</td></tr>
 <tr><td class="s">phe-16</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=f2dce7f1-6538-4747-9792-665eee45c0a9">Phenylephrine Hydrochloride Injection 10 mg/mL - Prescribing Information</a><br><span class="s">Section 16, How Supplied</span></td><td class="q">Phenylephrine Hydrochloride Injection, USP, is supplied as follows: 10 mg per mL supplied as a 1 mL single dose vial.</td></tr>
-<tr><td class="s">model-uncalibrated</td><td>Uncalibrated starting estimate, not a clinical value and not a measurement<br><span class="s">pd block</span></td><td class="q">No simulator measurement exists for this drug yet; the magnitudes are a starting estimate for the calibration tool, anchored only on the label's stated onset, offset and half-life.</td></tr>
-</table>
+<tr class="est"><td><span class="est-badge">Model estimate</span></td><td>No label source<br><span class="s">Uncalibrated starting estimate, not a clinical value and not a measurement</span></td><td class="q">No simulator measurement exists for this drug yet; the magnitudes are a starting estimate for the calibration tool, anchored only on the label's stated onset, offset and half-life.</td></tr>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{overflow-wrap:anywhere}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -31,11 +31,11 @@ a{color:#1a5c8f}
 <p class="klass">Thrombolytic (fibrin-specific plasminogen activator) · Intravenous, a single bolus over 5 seconds</p>
 <p class="why">The one thrombolytic in this library that is a bolus rather than an infusion: there is no pump to slow and nothing to stop once it is in. The dose is a weight band with a hard maximum, and the decision is made before the drug is drawn up.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> It is a fibrinolytic given as one bolus with nothing to titrate down, and it can cause significant, sometimes fatal, internal or external bleeding, especially at arterial and venous puncture sites. <span class="s">[tn-7]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>25 mg or 50 mg lyophilised powder, reconstituted to 5 mg/mL</td></tr>
 <tr><td>Starting dose</td><td>15 to 25 mg</td></tr>
 <tr><td>Maximum dose</td><td>The maximum recommended dose is 25 mg (5 mL) in acute ischaemic stroke and 50 mg (10 mL) in STEMI; above the top weight band the dose does not rise further.</td></tr>
-</table>
+</table></div>
 <p class="basis">Acute ischaemic stroke: a single intravenous bolus over 5 seconds, within 3 hours of symptom onset, by weight band, 15 mg under 60 kg, 17.5 mg for 60 to under 70 kg, 20 mg for 70 to under 80 kg, 22.5 mg for 80 to under 90 kg and 25 mg at 90 kg or more. STEMI uses a separate table, 30 to 50 mg, also as a single bolus.</p>
 <h2>Generic name</h2><ul>
 <li>Tenecteplase, a tissue plasminogen activator. <span class="s">[tn-1]</span></li>
@@ -89,7 +89,7 @@ a{color:#1a5c8f}
 <h2>Drug interactions and warnings</h2><ul>
 <li>Contraindicated in active internal bleeding, intracranial or intraspinal surgery or trauma within 2 months, known bleeding diathesis, current severe uncontrolled hypertension, and intracranial conditions that raise bleeding risk; in stroke, active intracranial haemorrhage; in STEMI, a history of intracranial haemorrhage or ischaemic stroke within 3 months. Other drugs that impair haemostasis add to the bleeding risk. <span class="s">[tn-6, tn-7]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">tn-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e647640d-c395-4b4b-a0be-1162f9c21d84">TNKase (tenecteplase) for injection (prescribing information)</a><br><span class="s">Indications and Usage</span></td><td class="q">TNKase is a tissue plasminogen activator (tPA) indicated: for the treatment of acute ischemic stroke (AIS) in adults. ( 1.1 ) to reduce the risk of death associated with acute ST elevation myocardial infarction (STEMI) in adults.</td></tr>
 <tr><td class="s">tn-2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e647640d-c395-4b4b-a0be-1162f9c21d84">TNKase (tenecteplase) for injection (prescribing information)</a><br><span class="s">Dosage and Administration, highlights, both maxima</span></td><td class="q">Individualize dosage based on patient's weight; the maximum recommended dose is 25 mg (5 mL). ( 2.1 ) Acute STEMI Initiate treatment as soon as possible after the onset of STEMI symptoms. ( 2.2 ) Individualize dosage based on patient's weight; the maximum recommended dose is 50 mg (10 mL).</td></tr>
 <tr><td class="s">tn-3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e647640d-c395-4b4b-a0be-1162f9c21d84">TNKase (tenecteplase) for injection (prescribing information)</a><br><span class="s">Dosage and Administration 2.1, acute ischaemic stroke</span></td><td class="q">Initiate treatment as soon as possible and within 3 hours after the onset of stroke symptoms. TNKase is for intravenous (IV) administration only, administered as a single bolus over 5 seconds. Individualize dosage based on the patient's weight (see Table 1 ). The maximum recommended dose is 25 mg (5 mL).</td></tr>
@@ -108,5 +108,5 @@ a{color:#1a5c8f}
 <tr><td class="s">tn-16</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e647640d-c395-4b4b-a0be-1162f9c21d84">TNKase (tenecteplase) for injection (prescribing information)</a><br><span class="s">Dosage and Administration 2.1, blood pressure</span></td><td class="q">During and following TNKase administration for the treatment of acute ischemic stroke, frequently monitor and control blood pressure.</td></tr>
 <tr><td class="s">tn-17</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e647640d-c395-4b4b-a0be-1162f9c21d84">TNKase (tenecteplase) for injection (prescribing information)</a><br><span class="s">Dosage and Administration 2.5, incompatibility</span></td><td class="q">TNKase is incompatible with dextrose containing solutions. When used together, precipitation may occur.</td></tr>
 <tr><td class="s">tn-18</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e647640d-c395-4b4b-a0be-1162f9c21d84">TNKase (tenecteplase) for injection (prescribing information)</a><br><span class="s">Clinical Pharmacology 12.2, pharmacodynamics</span></td><td class="q">Following administration of 30, 40, or 50 mg of TNKase in patients with STEMI, there are decreases in circulating fibrinogen (4%–15%) and plasminogen (11%</td></tr>
-</table>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

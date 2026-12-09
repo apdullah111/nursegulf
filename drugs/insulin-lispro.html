@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{overflow-wrap:anywhere}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -32,10 +32,10 @@ a{color:#1a5c8f}
 <div class="band">Dose and warning record. It carries the labelled dose where the labelling gives one, the mechanism as far as the labelling states it, what happens as the dose goes up or down, and the warnings that matter at the bedside. It does not carry kinetics, a plotted dose-response curve, or a full adverse-reaction profile.</div>
 <p class="why">The other mealtime analogue, and the one whose label also describes an intravenous route, diluted and under medical supervision. That sentence is why it appears on an ICU shelf at all, and why the subcutaneous and intravenous instructions have to be read as two different drugs.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> It is the meal insulin and it acts fast: given for a meal that does not arrive, the glucose is falling inside the hour, and the label's intravenous route is only after dilution and under medical supervision. <span class="s">[insulin-lispro-2]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>U-100 and U-200 solutions, 100 and 200 units/mL</td></tr>
 <tr><td>Dose</td><td><em>Not published in the labelling</em></td></tr>
-</table>
+</table></div>
 <p class="basis">The label publishes no fixed dose: it requires the dose to be individualised to metabolic needs, blood glucose and the glycaemic goal, and it names no starting dose.</p>
 <h2>Generic name</h2><ul>
 <li>Insulin lispro, a rapid-acting human insulin analogue given subcutaneously at mealtimes. <span class="s">[insulin-lispro-7]</span></li>
@@ -81,7 +81,7 @@ a{color:#1a5c8f}
 <h2>Drug interactions and warnings</h2><ul>
 <li>Contraindicated during an episode of hypoglycaemia and in hypersensitivity to insulin lispro or its excipients; a pen must never be shared between patients, and the intravenous route is only after dilution and under medical supervision. <span class="s">[insulin-lispro-6, insulin-lispro-8, insulin-lispro-2]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">insulin-lispro-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51d3dc11-52b9-4296-a2f4-58c770d4448d">Humalog (insulin lispro) injection - prescribing information</a><br><span class="s">Dosage and Administration, section 2.2, subcutaneous injection</span></td><td class="q">Subcutaneous injection ( 2.2 ): Administer HUMALOG ® U-100 or U-200 by subcutaneous injection into the abdominal wall, thigh, upper arm, or buttocks within 15 minutes before a meal or immediately after a meal.</td></tr>
 <tr><td class="s">insulin-lispro-2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51d3dc11-52b9-4296-a2f4-58c770d4448d">Humalog (insulin lispro) injection - prescribing information</a><br><span class="s">Dosage and Administration, section 2.2, intravenous infusion</span></td><td class="q">Intravenous Infusion ( 2.2 ): Administer HUMALOG U-100 by intravenous infusion ONLY after dilution and under medical supervision.</td></tr>
 <tr><td class="s">insulin-lispro-3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51d3dc11-52b9-4296-a2f4-58c770d4448d">Humalog (insulin lispro) injection - prescribing information</a><br><span class="s">Clinical Pharmacology, Pharmacodynamics</span></td><td class="q">Studies in normal volunteers and patients with diabetes demonstrated that HUMALOG has a more rapid onset of action and a shorter duration of activity than regular human insulin when given subcutaneously.</td></tr>
@@ -90,5 +90,5 @@ a{color:#1a5c8f}
 <tr><td class="s">insulin-lispro-6</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51d3dc11-52b9-4296-a2f4-58c770d4448d">Humalog (insulin lispro) injection - prescribing information</a><br><span class="s">Contraindications</span></td><td class="q">HUMALOG is contraindicated: during episodes of hypoglycemia [see Warnings and Precautions ( 5.3 )] . in patients who are hypersensitive to insulin lispro or to any of the excipients in HUMALOG</td></tr>
 <tr><td class="s">insulin-lispro-7</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51d3dc11-52b9-4296-a2f4-58c770d4448d">Humalog (insulin lispro) injection - prescribing information</a><br><span class="s">Indications and Usage</span></td><td class="q">HUMALOG is indicated to improve glycemic control in adult and pediatric patients with diabetes mellitus.</td></tr>
 <tr><td class="s">insulin-lispro-8</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51d3dc11-52b9-4296-a2f4-58c770d4448d">Humalog (insulin lispro) injection - prescribing information</a><br><span class="s">Warnings and Precautions, section 5.1, never share a pen</span></td><td class="q">Never share a HUMALOG prefilled pen, cartridge, reusable pen compatible with Lilly 3 mL cartridges, or syringe between patients, even if the needle is changed</td></tr>
-</table>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

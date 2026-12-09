@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{overflow-wrap:anywhere}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -31,13 +31,13 @@ a{color:#1a5c8f}
 <p class="klass">Vasopressor · V1 receptor agonist, non-adrenergic · IV infusion, diluted before use</p>
 <p class="why">The add-on pressor in vasodilatory shock: it works through V1 receptors rather than adrenergic ones, so it still constricts when catecholamines are at their ceiling.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> Overdose shows as excessive vasoconstriction: hypertension and ischaemia in the beds the label names, with a falling cardiac index. <span class="s">[vas-12.2]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>20 units/mL vial, diluted to 1 unit/mL for infusion</td></tr>
 <tr><td>Starting rate</td><td>0.01 to 0.03 units/min</td></tr>
 <tr><td>Maintenance</td><td>0.01 to 0.07 units/min</td></tr>
 <tr><td>Infusion range</td><td>0.01 to 0.1 units/min</td></tr>
 <tr><td>Rate ceiling</td><td>A fixed dose of 0.03 units/min for septic shock, used up to 0.06 units/min in trials; higher doses have been associated with cardiac, digital and splanchnic ischaemia.</td></tr>
-</table>
+</table></div>
 <p class="basis">The label gives 0.01 to 0.07 units/minute for septic shock and 0.03 to 0.1 units/minute post-cardiotomy. The pump starts in the overlapping part of the two bands.</p>
 <p class="basis">Label section 2.2: septic shock 0.01 to 0.07 units/minute; post-cardiotomy shock 0.03 to 0.1 units/minute. The maintenance band here is the septic one, which is the adult ICU use.</p>
 <h2>Generic name</h2><ul>
@@ -118,7 +118,7 @@ a{color:#1a5c8f}
 <li>Contraindicated in known allergy or hypersensitivity to 8-L-arginine vasopressin or to chlorobutanol. <span class="s">[vas-4]</span></li>
 <li>In pregnancy it may induce tonic uterine contractions. <span class="s">[vas-8.1]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">vas-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5232a8bc-d7ae-48a5-e063-6294a90a76ca">Vasopressin Injection - Prescribing Information, Highlights</a><br><span class="s">Highlights, Indications and Usage</span></td><td class="q">Vasopressin injection is indicated to increase blood pressure in adults with vasodilatory shock who remain hypotensive despite fluids and catecholamines.</td></tr>
 <tr><td class="s">vas-2.1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5232a8bc-d7ae-48a5-e063-6294a90a76ca">Vasopressin Injection - Prescribing Information</a><br><span class="s">Section 2.1, Preparation of Diluted Solutions</span></td><td class="q">Dilute vasopressin injection with 0.9% Sodium Chloride Injection or 5% Dextrose Injection to either 0.1 units/mL or 1 unit/mL for intravenous administration. Discard unused diluted solution after 18 hours at room temperature or 24 hours under refrigeration.</td></tr>
 <tr><td class="s">vas-2.2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5232a8bc-d7ae-48a5-e063-6294a90a76ca">Vasopressin Injection - Prescribing Information</a><br><span class="s">Section 2.2, Administration</span></td><td class="q">Post-cardiotomy shock: 0.03 units/minute to 0.1 units/minute. Septic shock: 0.01 units/minute to 0.07 units/minute.</td></tr>
@@ -139,8 +139,8 @@ a{color:#1a5c8f}
 <tr><td class="s">vas-12.2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5232a8bc-d7ae-48a5-e063-6294a90a76ca">Vasopressin Injection - Prescribing Information</a><br><span class="s">Section 12.2, Pharmacodynamics</span></td><td class="q">In patients with vasodilatory shock, vasopressin in therapeutic doses increases systemic vascular resistance and mean arterial blood pressure and reduces the dose requirements for norepinephrine. Vasopressin tends to decrease heart rate and cardiac output. The pressor effect is proportional to the infusion rate ... The pressor effect reaches its peak within 15 minutes. After stopping the infusion, the pressor effect fades within 20 minutes. There is no evidence for tachyphylaxis or tolerance.</td></tr>
 <tr><td class="s">vas-12.3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5232a8bc-d7ae-48a5-e063-6294a90a76ca">Vasopressin Injection - Prescribing Information</a><br><span class="s">Section 12.3, Pharmacokinetics</span></td><td class="q">Steady state plasma concentrations are achieved after 30 minutes of continuous intravenous infusion ... At infusion rates used in vasodilatory shock (0.01 units/minute to 0.1 units/minute), the clearance of vasopressin is 9 to 25 mL/min/kg ... The apparent t1/2 of vasopressin at these levels is 10 minutes or less.</td></tr>
 <tr><td class="s">vas-16</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5232a8bc-d7ae-48a5-e063-6294a90a76ca">Vasopressin Injection - Prescribing Information</a><br><span class="s">Section 16, How Supplied</span></td><td class="q">Injection: 20 units/mL in a single-dose vial and 200 units/10 mL (20 units/mL) in a multiple-dose vial.</td></tr>
-<tr><td class="s">model-uncalibrated</td><td>Uncalibrated starting estimate, not a clinical value and not a measurement<br><span class="s">pd block</span></td><td class="q">No simulator measurement exists for this drug yet; the magnitudes are a starting estimate for the calibration tool, anchored only on the label's stated time to peak and fade.</td></tr>
+<tr class="est"><td><span class="est-badge">Model estimate</span></td><td>No label source<br><span class="s">Uncalibrated starting estimate, not a clinical value and not a measurement</span></td><td class="q">No simulator measurement exists for this drug yet; the magnitudes are a starting estimate for the calibration tool, anchored only on the label's stated time to peak and fade.</td></tr>
 <tr><td class="s">ssc-38</td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8486643/">Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021</a><br><span class="s">Vasoactive agents, recommendation 38 and its remark. Not open access: Springer Nature copyright; PMC re-use is a time-limited publisher grant, not a licence.</span></td><td class="q">we suggest adding vasopressin instead of escalating the dose of norepinephrine ... vasopressin is usually started when the dose of norepinephrine is in the range of 0.25-0.5 mcg/kg/min</td></tr>
 <tr><td class="s">ssc-03</td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8486643/">Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021</a><br><span class="s">Vasoactive agents, rationale for recommendation 38. Not open access: Springer Nature copyright; PMC re-use is a time-limited publisher grant, not a licence.</span></td><td class="q">usually administered at a fixed dose of 0.03 units/min for the treatment of septic shock. In clinical trials, vasopressin was used up to 0.06 units/min ... Higher doses of vasopressin have been associated with cardiac, digital, and splanchnic ischaemia</td></tr>
-</table>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

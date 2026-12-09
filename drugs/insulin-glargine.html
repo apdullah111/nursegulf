@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{overflow-wrap:anywhere}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -32,10 +32,10 @@ a{color:#1a5c8f}
 <div class="band">Dose and warning record. It carries the labelled dose where the labelling gives one, the mechanism as far as the labelling states it, what happens as the dose goes up or down, and the warnings that matter at the bedside. It does not carry kinetics, a plotted dose-response curve, or a full adverse-reaction profile.</div>
 <p class="why">The basal insulin that is meant to be boring: once a day, at the same time, never mixed, never diluted. Its bedside lesson is the opposite of the mealtime analogues, because there is no peak to watch for and a dose given in error keeps working all day.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> There is no peak to catch it: once the dose is in, the glucose falls slowly across the day, so a low at three in the morning is treated with glucose and a smaller next basal dose, not by stopping anything. <span class="s">[insulin-glargine-3]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>U-100 solution, 100 units/mL, in vials and prefilled pens</td></tr>
 <tr><td>Dose</td><td><em>Not published in the labelling</em></td></tr>
-</table>
+</table></div>
 <p class="basis">The label publishes no fixed dose: it requires individualisation to metabolic needs, blood glucose, the type of diabetes and prior insulin use, and it puts the starting dose in a section this record does not quote.</p>
 <h2>Generic name</h2><ul>
 <li>Insulin glargine, a long-acting basal insulin analogue given subcutaneously once daily. <span class="s">[insulin-glargine-7]</span></li>
@@ -82,7 +82,7 @@ a{color:#1a5c8f}
 <h2>Drug interactions and warnings</h2><ul>
 <li>Contraindicated during an episode of hypoglycaemia and in hypersensitivity to insulin glargine or its excipients; a pen, syringe or needle must never be shared between patients, even with a new needle. <span class="s">[insulin-glargine-6, insulin-glargine-8, insulin-glargine-2]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">insulin-glargine-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5e07a0c-7e14-4756-9152-9fea485d654a">Lantus (insulin glargine) injection - prescribing information</a><br><span class="s">Dosage and Administration, section 2.2, dosage</span></td><td class="q">Individualize dosage based on metabolic needs, blood glucose monitoring, glycemic control, type of diabetes, and prior insulin use.</td></tr>
 <tr><td class="s">insulin-glargine-2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5e07a0c-7e14-4756-9152-9fea485d654a">Lantus (insulin glargine) injection - prescribing information</a><br><span class="s">Dosage and Administration, section 2.1, administration</span></td><td class="q">Administer subcutaneously into the abdominal area, thigh, or deltoid once daily at any time of day, but at the same time every day.</td></tr>
 <tr><td class="s">insulin-glargine-3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5e07a0c-7e14-4756-9152-9fea485d654a">Lantus (insulin glargine) injection - prescribing information</a><br><span class="s">Clinical Pharmacology, Pharmacodynamics</span></td><td class="q">The duration of action after abdominal, deltoid, or thigh subcutaneous administration of LANTUS was similar. The time course of action of insulins, including LANTUS, may vary between patients and within the same patient.</td></tr>
@@ -91,5 +91,5 @@ a{color:#1a5c8f}
 <tr><td class="s">insulin-glargine-6</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5e07a0c-7e14-4756-9152-9fea485d654a">Lantus (insulin glargine) injection - prescribing information</a><br><span class="s">Contraindications</span></td><td class="q">LANTUS is contraindicated: During episodes of hypoglycemia [see Warnings and Precautions (5.3) ] In patients with hypersensitivity to insulin glargine or any of the excipients in LANTUS</td></tr>
 <tr><td class="s">insulin-glargine-7</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5e07a0c-7e14-4756-9152-9fea485d654a">Lantus (insulin glargine) injection - prescribing information</a><br><span class="s">Indications and Usage</span></td><td class="q">LANTUS is indicated to improve glycemic control in adult and pediatric patients with diabetes mellitus.</td></tr>
 <tr><td class="s">insulin-glargine-8</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5e07a0c-7e14-4756-9152-9fea485d654a">Lantus (insulin glargine) injection - prescribing information</a><br><span class="s">Warnings and Precautions, section 5.1, never share a pen</span></td><td class="q">Never share a LANTUS SoloStar prefilled pen, insulin syringe, or needle between patients, even if the needle is changed</td></tr>
-</table>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

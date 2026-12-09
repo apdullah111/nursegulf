@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{overflow-wrap:anywhere}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -31,11 +31,11 @@ a{color:#1a5c8f}
 <p class="klass">Vasodilator (organic nitrate) · Intravenous infusion, diluted, through non-absorbing tubing and a pump</p>
 <p class="why">The one infusion in this library where the dose written on the pump is not the dose the patient receives. Nitroglycerin soaks into ordinary PVC tubing, the label measured 20 to 60% of the drug arriving in published studies, and the fraction changes during a single infusion. The page exists because the tubing is part of the dose.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> The dose you set is not the dose the patient gets: nitroglycerin migrates into PVC tubing, only 20 to 60% of the drug reached the patient in published studies using it, the fraction varies during a single infusion, and no correction factor exists. Use the least absorptive tubing available. <span class="s">[ng-7]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>50 mg per 10 mL vial (5 mg/mL), diluted to 100, 200 or 400 mcg/mL</td></tr>
 <tr><td>Starting rate</td><td>5 mcg/min</td></tr>
 <tr><td>Rate ceiling</td><td>The label sets no maximum infusion rate: it caps the concentration at 400 mcg/mL and leaves the rate to titration against blood pressure and heart rate, since there is no fixed optimum dose.</td></tr>
-</table>
+</table></div>
 <p class="basis">With a non-absorbing set, start at 5 mcg/min through a pump that delivers exactly and constantly, and titrate in 5 mcg/min steps every 3 to 5 minutes until there is a response; above 20 mcg/min without a response, the steps become 10 and then 20 mcg/min. The 25 mcg/min or more reported in clinical studies came from PVC sets, so a dose taken from that experience is too high once low-absorbing tubing is used.</p>
 <h2>Generic name</h2><ul>
 <li>Nitroglycerin injection, an organic nitrate vasodilator. <span class="s">[ng-1]</span></li>
@@ -88,7 +88,7 @@ a{color:#1a5c8f}
 <h2>Drug interactions and warnings</h2><ul>
 <li>Contraindicated in allergy to organic nitrates and in pericardial tamponade, restrictive cardiomyopathy or constrictive pericarditis, where cardiac output depends on venous return; vasodilator effects are additive with other vasodilators. <span class="s">[ng-11]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">ng-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c52cdf6-87be-4719-b105-f08be096d462">Nitroglycerin Injection (prescribing information)</a><br><span class="s">Indications and Usage</span></td><td class="q">Nitroglycerin Injection is indicated for treatment of peri-operative hypertension; for control of congestive heart failure in the setting of acute myocardial infarction; for treatment of angina pectoris in patients who have not responded to sublingual nitroglycerin and β -blockers; and for induction of intraoperative hypotension.</td></tr>
 <tr><td class="s">ng-2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c52cdf6-87be-4719-b105-f08be096d462">Nitroglycerin Injection (prescribing information)</a><br><span class="s">Dosage and Administration, dilution</span></td><td class="q">Initial Dilution: Aseptically transfer the contents of one nitroglycerin vial (50 mg of nitroglycerin) into a 500 mL glass bottle of either Dextrose (5%) Injection or Sodium Chloride Injection (0.9%). This yields a final concentration of 100 mcg/mL. Diluting 5 mg nitroglycerin into 100 mL will yield a final concentration of 50 mcg/mL. Maintenance Dilution: It is important to consider the fluid requirements of the patient as well as the expected duration of infusion in selecting the appropriate dilution of Nitroglycerin Injection. After the initial dosage titration, the concentration of the solution may be increased, if necessary, to limit fluids given to the patient. The nitroglycerin concentration should not exceed 400 mcg/mL.</td></tr>
 <tr><td class="s">ng-3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c52cdf6-87be-4719-b105-f08be096d462">Nitroglycerin Injection (prescribing information)</a><br><span class="s">Dosage and Administration, changing concentration</span></td><td class="q">If the concentration is adjusted, it is imperative to flush or replace the infusion set before a new concentration is utilized. If the set were not flushed or replaced, it could take minutes to hours, depending upon the flow rate and the dead space of the set, for the new concentration to reach the patient.</td></tr>
@@ -110,5 +110,5 @@ a{color:#1a5c8f}
 <tr><td class="s">ng-19</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c52cdf6-87be-4719-b105-f08be096d462">Nitroglycerin Injection (prescribing information)</a><br><span class="s">Adverse Reactions, methemoglobinemia</span></td><td class="q">Extremely rarely, ordinary doses of organic nitrates have caused methemoglobinemia in normal-seeming patients.</td></tr>
 <tr><td class="s">ng-20</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c52cdf6-87be-4719-b105-f08be096d462">Nitroglycerin Injection (prescribing information)</a><br><span class="s">Clinical Pharmacology, mechanism</span></td><td class="q">The principal pharmacological action of Nitroglycerin Injection is relaxation of vascular smooth muscle and consequent dilatation of peripheral arteries and veins, especially the latter. Dilatation of the veins promotes peripheral pooling of blood and decreases venous return to the heart, thereby reducing left ventricular end-diastolic pressure and pulmonary capillary wedge pressure (preload). Arteriolar relaxation reduces systemic vascular resistance, systolic arterial pressure, and mean arterial pressure (afterload).</td></tr>
 <tr><td class="s">ng-21</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c52cdf6-87be-4719-b105-f08be096d462">Nitroglycerin Injection (prescribing information)</a><br><span class="s">Dosage and Administration, concentrated drug</span></td><td class="q">NITROGLYCERIN INJECTION IS A CONCENTRATED, POTENT DRUG WHICH MUST BE DILUTED IN DEXTROSE (5%) INJECTION OR SODIUM CHLORIDE (0.9%) INJECTION PRIOR TO ITS INFUSION. NITROGLYCERIN INJECTION SHOULD NOT BE MIXED WITH OTHER DRUGS.</td></tr>
-</table>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>

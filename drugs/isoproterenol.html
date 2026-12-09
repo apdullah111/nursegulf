@@ -15,8 +15,8 @@ h1{font-size:30px;margin:6px 0 2px}
 h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 ul{margin:6px 0 0;padding-left:20px}
 li{margin:5px 0}
-.s{color:var(--muted);font-size:12px;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}
+.s{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0;font-size:14px}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.est td{background:var(--band)}.est td:first-child{border-left:3px solid var(--bandline)}.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{overflow-wrap:anywhere}}
 th,td{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 .dose td:first-child{width:34%;color:var(--muted)}
@@ -31,12 +31,12 @@ a{color:#1a5c8f}
 <p class="klass">Inotrope and chronotrope · non-selective beta agonist with almost no alpha activity · IV infusion; diluted before use</p>
 <p class="why">When the problem is rate and squeeze rather than tone: a pure beta agonist that raises heart rate and contractility while vascular resistance falls.</p>
 <p class="keyharm"><strong>The one thing to get right.</strong> A heart rate above 110 beats per minute is the label's own signal to decrease or temporarily stop the infusion. <span class="s">[iso-2.2]</span></p>
-<h2>Dose</h2><table class="dose">
+<h2>Dose</h2><div class="tw"><table class="dose">
 <tr><td>Strength</td><td>1 mg in 500 mL (2 mcg/mL)</td></tr>
 <tr><td>Starting rate</td><td>0.5 mcg/min</td></tr>
 <tr><td>Maintenance</td><td>0.5 to 5 mcg/min</td></tr>
 <tr><td>Infusion range</td><td>0.5 to 30 mcg/min</td></tr>
-</table>
+</table></div>
 <p class="basis">The label says dosage should generally be started at the lowest recommended dose and increased gradually, and the recommended adult band starts at 0.5 micrograms per minute.</p>
 <p class="basis">Label section 2.2: 0.5 to 5 micrograms per minute by intravenous infusion for adults in shock and hypoperfusion states.</p>
 <h2>Generic name</h2><ul>
@@ -107,7 +107,7 @@ a{color:#1a5c8f}
 <li>Contraindicated in tachycardia, ventricular arrhythmias and angina pectoris, and in hypersensitivity to its components. <span class="s">[iso-4]</span></li>
 <li>It contains metabisulfite, which can cause allergic reactions including anaphylaxis in susceptible people. <span class="s">[iso-5.2]</span></li>
 </ul>
-<h2>Sources</h2><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
+<h2>Sources</h2><div class="tw"><table><tr><th>id</th><th>document</th><th>what it says here</th></tr>
 <tr><td class="s">iso-1</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=212af0f4-42c7-425d-8baf-9a2f594289a2">Isoproterenol Hydrochloride Injection, USP - Prescribing Information, Highlights</a><br><span class="s">Highlights, Indications and Usage</span></td><td class="q">Isoproterenol hydrochloride injection is a beta-adrenergic agonist indicated: To improve hemodynamic status in patients in distributive shock and shock due to reduced cardiac output (1); For treatment of bronchospasm occurring during anesthesia (1).</td></tr>
 <tr><td class="s">iso-2.2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=212af0f4-42c7-425d-8baf-9a2f594289a2">Isoproterenol Hydrochloride Injection, USP - Prescribing Information</a><br><span class="s">Section 2.2, Recommended Dosage</span></td><td class="q">Dosage should generally be started at the lowest recommended dose and increased gradually based on patient response ... Dilute 5 mL (1 mg) in 500 mL of 5% Dextrose Injection, USP ... 0.5 mcg to 5 mcg per minute ... Rates over 30 mcg per minute have been used in advanced stages of shock. Adjust the rate of infusion based on heart rate, central venous pressure, systemic blood pressure, and urine flow. If the heart rate exceeds 110 beats per minute, consider decreasing or temporarily discontinuing the infusion.</td></tr>
 <tr><td class="s">iso-4</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=212af0f4-42c7-425d-8baf-9a2f594289a2">Isoproterenol Hydrochloride Injection, USP - Prescribing Information</a><br><span class="s">Section 4, Contraindications</span></td><td class="q">Isoproterenol hydrochloride injection is contraindicated in patients with: Tachycardia; Ventricular arrhythmias; Angina pectoris.</td></tr>
@@ -121,6 +121,6 @@ a{color:#1a5c8f}
 <tr><td class="s">iso-12.2</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=212af0f4-42c7-425d-8baf-9a2f594289a2">Isoproterenol Hydrochloride Injection, USP - Prescribing Information</a><br><span class="s">Section 12.2, Pharmacodynamics</span></td><td class="q">Intravenous infusion of isoproterenol in man lowers peripheral vascular resistance, primarily in skeletal muscle but also in renal and mesenteric vascular beds. Diastolic pressure falls. Renal blood flow is decreased in normotensive subjects but is increased markedly in shock. Systolic blood pressure may remain unchanged or rise, although mean arterial pressure typically falls. Cardiac output is increased because of the positive inotropic and chronotropic effects of the drug ... Isoproterenol relaxes almost all varieties of smooth muscle when the tone is high ... tolerance to this effect develops with overuse of the drug.</td></tr>
 <tr><td class="s">iso-12.3</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=212af0f4-42c7-425d-8baf-9a2f594289a2">Isoproterenol Hydrochloride Injection, USP - Prescribing Information</a><br><span class="s">Section 12.3, Pharmacokinetics</span></td><td class="q">Isoproterenol is metabolized primarily in the liver and other tissues by COMT ... The duration of action of isoproterenol may therefore be longer than that of epinephrine but is still brief.</td></tr>
 <tr><td class="s">iso-16</td><td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=212af0f4-42c7-425d-8baf-9a2f594289a2">Isoproterenol Hydrochloride Injection, USP - Prescribing Information</a><br><span class="s">Section 16, How Supplied</span></td><td class="q">Isoproterenol Hydrochloride Injection, USP is supplied as: 1 mL containing 0.2 mg per 1 mL and 5 mL containing 1 mg per 5 mL.</td></tr>
-<tr><td class="s">model-uncalibrated</td><td>Uncalibrated starting estimate, not a clinical value and not a measurement<br><span class="s">pd block</span></td><td class="q">No simulator measurement exists for this drug yet, and the label states no onset, half-life or steady state; the magnitudes are a starting estimate for the calibration tool.</td></tr>
-</table>
+<tr class="est"><td><span class="est-badge">Model estimate</span></td><td>No label source<br><span class="s">Uncalibrated starting estimate, not a clinical value and not a measurement</span></td><td class="q">No simulator measurement exists for this drug yet, and the label states no onset, half-life or steady state; the magnitudes are a starting estimate for the calibration tool.</td></tr>
+</table></div>
 <footer>Educational simulation only. The doses, rates and effects on this page are taken from published product labelling to teach how the drug behaves in a simulated patient. They are not a prescription, a protocol or a dosing instruction. Never use this page to start, change or stop treatment for a real patient: follow your unit's protocol, the current product label, and the prescriber's order. Built 2026-12-08. Draft. Clinical review pending.</footer></main></body></html>
