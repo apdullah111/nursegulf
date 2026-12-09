@@ -1,0 +1,55 @@
+{
+ "country": "AE",
+ "profession": "Registered nurse",
+ "built_at": "2026-12-09T11:25:07.429174Z",
+ "method": "Country facts are read from the regulator and cited. Where a regulator's page was not read, or was read only at the level of its title and headings, the fact is marked unverified in the same object. Nothing is carried from one jurisdiction to another.",
+ "renderer_constraints": [
+  "A fact with verified false is not printed as a fact. The page says the requirement is not verified yet rather than implying there is none.",
+  "No jurisdiction's rule is applied to another. Where the answer is per emirate, per Land or per province, the file says so and the page must not name a rule for a posting it cannot place.",
+  "Registration and licensing are conditions of working at all, not things to score against a CV."
+ ],
+ "claims_the_page_may_make": [
+  "this post fits your qualification and clinical area"
+ ],
+ "claims_the_page_may_not_make": [
+  "that a nurse can be hired in this country without the licensing route stated, or that one emirate's rule covers the country"
+ ],
+ "country_layer": {
+  "regulated": {
+   "value": "per emirate",
+   "verified": true,
+   "statement": "Health professional licensing in the UAE is run per emirate rather than as one national register. Dubai's regulator registers the professional in the Dubai Medical Registry and a facility then activates that registration into a licence before practice.",
+   "cite": "https://dha.gov.ae/sheryan/wps/portal/home/services-professional/service-description?CATALOGUE_TYPE=PROFESSIONAL&scode=NRG",
+   "verified_at": "2026-12-09"
+  },
+  "emirates": [
+   {
+    "emirate": "Dubai",
+    "verified": true,
+    "authority": "Dubai Health Authority (DHA), Sheryan",
+    "route": "Registration confirms the applicant meets the requirements for the category, title and specialty and enters them in the Dubai Medical Registry; it is valid one year and a healthcare facility must activate it into a licence to practise. The process lists primary source verification by Dataflow and a CBT assessment by Prometric where required.",
+    "cite": "https://dha.gov.ae/sheryan/wps/portal/home/services-professional/service-description?CATALOGUE_TYPE=PROFESSIONAL&scode=NRG",
+    "verified_at": "2026-12-09",
+    "language": "unverified"
+   },
+   {
+    "emirate": "Abu Dhabi",
+    "verified": false,
+    "authority": "Department of Health (DoH)",
+    "route": "unverified",
+    "language": "unverified",
+    "caveat": "the DoH eServices page was read and does not state the nurse licensing route, so nothing is claimed here. This matters: 81 of the 87 UAE postings in the feed are in Abu Dhabi.",
+    "cite": "https://www.doh.gov.ae/en/eservices"
+   },
+   {
+    "emirate": "Sharjah and the northern emirates",
+    "verified": false,
+    "authority": "unverified",
+    "route": "unverified",
+    "language": "unverified",
+    "caveat": "not read"
+   }
+  ],
+  "postings_note": "the feed's UAE rows carry a city, not an emirate: Abu Dhabi 81, Dubai 4, Sharjah 2 as of 2026-12-09"
+ }
+}
