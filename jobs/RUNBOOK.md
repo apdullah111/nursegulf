@@ -55,9 +55,14 @@ Rows live in /downloads/nursegulf/egypt.json and are read by egypt() in build.py
    is why its rows are out.
 3. Out if the terms restrict reproduction, redistribution, public or commercial use, or automated access.
    In if they carry a bare copyright notice, a privacy policy only, or nothing at all.
-4. A usage agreement can sit at a URL that does not say so - Badr Al Samaa's is under /privacy-policy/.
+4. Before any verdict is recorded, name the URL that was read and confirm it is a terms or usage page,
+   not a copyright line on a home page and not a privacy policy. Saudi Hospital was recorded as passing
+   on an "All rights reserved" notice that turned out to be its home page's footer, so no terms page had
+   ever been opened. Three states, and the sources page shows which one each board is in: read and
+   permissive, read and prohibitive, or no terms page exists. Unread is the fourth and is temporary.
+5. A usage agreement can sit at a URL that does not say so - Badr Al Samaa's is under /privacy-policy/.
    Open whatever page the site labels as its agreement, whatever the address looks like.
-5. Nothing stays in the feed on unread terms past the day it is noticed.
+6. Nothing stays in the feed on unread terms past the day it is noticed.
 
 ## Terms are the board's, not the employer's
 

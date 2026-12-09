@@ -3,11 +3,11 @@
 the date they were read. Unread sources stay in the table with the reason, so the page cannot
 overstate how much of the feed is settled."""
 import json,glob,re,sys
-PASS,FAIL,UNREAD='passed','failed','unread'
+PASS,FAIL,UNREAD,NOTERMS='passed','failed','unread','noterms'
 V={
  'CHS':('US',PASS,'Read in full: a copyright assertion, and no clause forbidding copying or republishing.','2026-12-09'),
  'Mayo Clinic':('US',PASS,'One clause on sales ("prohibit sales to dealers or resellers"); nothing on copying or republishing.','2026-12-09'),
- 'Sheikh Shakhbout Medical City':('AE',PASS,'No terms page exists; the site publishes a privacy policy only, so there is no prohibition to fail.','2026-12-09'),
+ 'Sheikh Shakhbout Medical City':('AE',NOTERMS,'No terms or usage page exists; the site publishes a privacy policy only, so there is no prohibition to fail.','2026-12-09'),
  'NMC Healthcare':('AE',PASS,'Read in full: a bare copyright notice ("All Rights Reserved"), no prohibition found.','2026-12-09'),
  'Aster DM Healthcare':('AE/QA/OM',PASS,'Read in full: "All rights reserved" and no clause prohibiting copying or republishing.','2026-12-09'),
  'Fakeeh Care':('SA',PASS,'Read in full: "All Rights Reserved" and no clause prohibiting copying or republishing.','2026-12-09'),
@@ -20,10 +20,10 @@ V={
  'Uniklinik Koeln':('DE',PASS,'Read in full in the browser: nothing restricts the material; both copying clauses bind the subscribing employer, not a reader.','2026-12-09'),
  'Ramsay Health Care (SmartRecruiters)':('AU',PASS,'Terms read: the clauses on content concern material users submit, with no prohibition on listing postings.','before 2026-12-09'),
  'I Work for NSW (NSW public sector)':('AU',UNREAD,'Terms page not read yet.',''),
- 'careers.pageuppeople.com/532 (SA Health)':('AU',UNREAD,'Terms page not read yet.',''),
+ 'careers.pageuppeople.com/532 (SA Health)':('AU',PASS,'Read in full: the conditions page publishes content under CC BY 4.0, which permits reuse with attribution, and every row links back to the posting.','2026-12-09'),
  'Queensland Health (SmartJobs)':('AU',UNREAD,'Terms page not read yet.',''),
- 'search.jobs.wa.gov.au (WA Government Jobs)':('AU',UNREAD,'Terms page not read yet. robots.txt crawl-delay is honoured (5 s).',''),
- 'careers.healthscope.com.au':('AU',UNREAD,'Terms page not read yet.',''),
+ 'search.jobs.wa.gov.au (WA Government Jobs)':('AU',NOTERMS,'No usage agreement published: the board carries a privacy-disclosure statement only. The wa.gov.au terms cover that website, not this board. robots.txt crawl-delay honoured (5 s).','2026-12-09'),
+ 'careers.healthscope.com.au':('AU',NOTERMS,'No usage agreement published: the careers site carries a copyright line only.','2026-12-09'),
  'careers.monashhealth.org':('AU',UNREAD,'Terms page not read yet.',''),
  'careers.easternhealth.org.au':('AU',UNREAD,'Terms page not read yet.',''),
  'careers.alfredhealth.org.au':('AU',UNREAD,'Terms page not read yet.',''),
@@ -53,17 +53,17 @@ def main():
             counts.setdefault(r['source'],{}); counts[r['source']][r['country']]=counts[r['source']].get(r['country'],0)+1
     missing=[s for s in counts if s not in V]
     if missing: print('MISSING verdict for:',missing,file=sys.stderr)
-    order={PASS:0,UNREAD:1,FAIL:2}
+    order={PASS:0,NOTERMS:1,UNREAD:2,FAIL:3}
     rows=sorted(counts.items(),key=lambda kv:(order[V.get(kv[0],('',UNREAD,'',''))[1]],-sum(kv[1].values()),kv[0]))
     lines=['| Source | Country | Rows | Verdict | What the terms say | Date read |','|---|---|---|---|---|---|']
-    label={PASS:'**passed**',UNREAD:'*unread*',FAIL:'**failed**'}
+    label={PASS:'**read, permissive**',NOTERMS:'**no terms page**',UNREAD:'*unread*',FAIL:'**read, prohibitive**'}
     for s,cc in rows:
         country,verdict,note,date=V.get(s,('',UNREAD,'Not read.',''))
         lines.append(f'| {s} | {country} | {sum(cc.values())} | {label[verdict]} | {note} | {date or "not read"} |')
     tot=sum(sum(cc.values()) for _,cc in counts.items())
     up=sum(sum(cc.values()) for s,cc in counts.items() if V.get(s,('',UNREAD,'',''))[1]==UNREAD)
-    pp=sum(sum(cc.values()) for s,cc in counts.items() if V.get(s,('',UNREAD,'',''))[1]==PASS)
-    head=[f'Of {tot} rows, {pp} rest on terms that have been read and passed, and {up} sit on sources whose',
+    pp=sum(sum(cc.values()) for s,cc in counts.items() if V.get(s,('',UNREAD,'',''))[1] in (PASS,NOTERMS))
+    head=[f'Of {tot} rows, {pp} rest on a source that has been read (its terms permit, or it publishes none), and {up} sit on sources whose',
           'terms have not been read yet. Those are named below with the reason. A source whose terms fail the',
           'test is not in the feed at all; the failures are listed under "Boards left out, and why".','']
     block='## Verdicts, one per source\n\n'+'\n'.join(head+lines)+'\n'

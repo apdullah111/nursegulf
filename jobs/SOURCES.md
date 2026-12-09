@@ -39,32 +39,32 @@ objects, their rows come out the same day.
 
 ## Verdicts, one per source
 
-Of 3612 rows, 2248 rest on terms that have been read and passed, and 1364 sit on sources whose
+Of 3612 rows, 2549 rest on a source that has been read (its terms permit, or it publishes none), and 1063 sit on sources whose
 terms have not been read yet. Those are named below with the reason. A source whose terms fail the
 test is not in the feed at all; the failures are listed under "Boards left out, and why".
 
 | Source | Country | Rows | Verdict | What the terms say | Date read |
 |---|---|---|---|---|---|
-| CHS | US | 998 | **passed** | Read in full: a copyright assertion, and no clause forbidding copying or republishing. | 2026-12-09 |
-| Mayo Clinic | US | 357 | **passed** | One clause on sales ("prohibit sales to dealers or resellers"); nothing on copying or republishing. | 2026-12-09 |
-| Asklepios | DE | 336 | **passed** | Read in full: the careers Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
-| Vivantes Berlin | DE | 135 | **passed** | Read in full: the Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
-| Ramsay Health Care (SmartRecruiters) | AU | 132 | **passed** | Terms read: the clauses on content concern material users submit, with no prohibition on listing postings. | before 2026-12-09 |
-| Sheikh Shakhbout Medical City | AE | 68 | **passed** | No terms page exists; the site publishes a privacy policy only, so there is no prohibition to fail. | 2026-12-09 |
-| DRK Kliniken Berlin | DE | 58 | **passed** | Read in full: the Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
-| Uniklinik Koeln | DE | 56 | **passed** | Read in full in the browser: nothing restricts the material; both copying clauses bind the subscribing employer, not a reader. | 2026-12-09 |
-| Aster DM Healthcare | AE/QA/OM | 40 | **passed** | Read in full: "All rights reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
-| Charite Berlin | DE | 23 | **passed** | Read in full: the Impressum carries a bare copyright notice, no prohibition found. | 2026-12-09 |
-| NMC Healthcare | AE | 19 | **passed** | Read in full: a bare copyright notice ("All Rights Reserved"), no prohibition found. | 2026-12-09 |
-| Fakeeh Care | SA | 13 | **passed** | Read in full: "All Rights Reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
-| KFSHRC | SA | 11 | **passed** | Read in full: no prohibition on copying or republishing. | before 2026-12-09 |
-| Taiba | KW | 2 | **passed** | Read in full: "All rights reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
+| CHS | US | 998 | **read, permissive** | Read in full: a copyright assertion, and no clause forbidding copying or republishing. | 2026-12-09 |
+| Mayo Clinic | US | 357 | **read, permissive** | One clause on sales ("prohibit sales to dealers or resellers"); nothing on copying or republishing. | 2026-12-09 |
+| Asklepios | DE | 336 | **read, permissive** | Read in full: the careers Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
+| careers.pageuppeople.com/532 (SA Health) | AU | 186 | **read, permissive** | Read in full: the conditions page publishes content under CC BY 4.0, which permits reuse with attribution, and every row links back to the posting. | 2026-12-09 |
+| Vivantes Berlin | DE | 135 | **read, permissive** | Read in full: the Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
+| Ramsay Health Care (SmartRecruiters) | AU | 132 | **read, permissive** | Terms read: the clauses on content concern material users submit, with no prohibition on listing postings. | before 2026-12-09 |
+| DRK Kliniken Berlin | DE | 58 | **read, permissive** | Read in full: the Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
+| Uniklinik Koeln | DE | 56 | **read, permissive** | Read in full in the browser: nothing restricts the material; both copying clauses bind the subscribing employer, not a reader. | 2026-12-09 |
+| Aster DM Healthcare | AE/QA/OM | 40 | **read, permissive** | Read in full: "All rights reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
+| Charite Berlin | DE | 23 | **read, permissive** | Read in full: the Impressum carries a bare copyright notice, no prohibition found. | 2026-12-09 |
+| NMC Healthcare | AE | 19 | **read, permissive** | Read in full: a bare copyright notice ("All Rights Reserved"), no prohibition found. | 2026-12-09 |
+| Fakeeh Care | SA | 13 | **read, permissive** | Read in full: "All Rights Reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
+| KFSHRC | SA | 11 | **read, permissive** | Read in full: no prohibition on copying or republishing. | before 2026-12-09 |
+| Taiba | KW | 2 | **read, permissive** | Read in full: "All rights reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
+| Sheikh Shakhbout Medical City | AE | 68 | **no terms page** | No terms or usage page exists; the site publishes a privacy policy only, so there is no prohibition to fail. | 2026-12-09 |
+| search.jobs.wa.gov.au (WA Government Jobs) | AU | 59 | **no terms page** | No usage agreement published: the board carries a privacy-disclosure statement only. The wa.gov.au terms cover that website, not this board. robots.txt crawl-delay honoured (5 s). | 2026-12-09 |
+| careers.healthscope.com.au | AU | 56 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
 | I Work for NSW (NSW public sector) | AU | 493 | *unread* | Terms page not read yet. | not read |
 | Te Whatu Ora | NZ | 232 | *unread* | Terms page not read yet. | not read |
-| careers.pageuppeople.com/532 (SA Health) | AU | 186 | *unread* | Terms page not read yet. | not read |
 | Queensland Health (SmartJobs) | AU | 108 | *unread* | Terms page not read yet. | not read |
-| search.jobs.wa.gov.au (WA Government Jobs) | AU | 59 | *unread* | Terms page not read yet. robots.txt crawl-delay is honoured (5 s). | not read |
-| careers.healthscope.com.au | AU | 56 | *unread* | Terms page not read yet. | not read |
 | Job Bank Canada | CA | 47 | *unread* | Terms page not reached: the site closes the connection on a plain fetch. | not read |
 | HSE | IE | 44 | *unread* | Terms page not read yet. | not read |
 | inPA | IT | 35 | *unread* | Terms page not read yet. | not read |
