@@ -13,7 +13,7 @@ export type Funding = 'full' | 'partial' | 'none';
 /** the collector's Egyptian-applicant check: can he actually use this entry */
 export type Eligible = 'yes' | 'conditional' | 'no';
 
-export type Level = 'masters' | 'phd';
+export type Level = 'bachelor' | 'masters' | 'phd';
 
 /** the collector's type field: funder-run schemes, university master's and university PhD awards */
 export type EntryType = 'scholarship_scheme' | 'masters_programme' | 'phd_programme' | '';
@@ -113,6 +113,7 @@ export const ELIGIBLE: { key: Eligible; label: string }[] = [
 export const eligibleLabel = (e: Eligible) => ELIGIBLE.find((x) => x.key === e)?.label || '';
 
 export const LEVELS: { key: Level; label: string }[] = [
+  { key: 'bachelor', label: "Bachelor's" },
   { key: 'masters', label: "Master's" },
   { key: 'phd', label: 'PhD' },
 ];
@@ -135,9 +136,13 @@ const parseType = (raw: string): EntryType => {
   return (TYPES as string[]).includes(s) ? (s as EntryType) : '';
 };
 
+/* A level the page did not state is never guessed into a neighbouring one: an award for a
+   school leaver is a bachelor's award, and it used to be folded into Master's because the mapping
+   only knew two values. The order matters: a doctoral string can also contain the word master's. */
 const parseLevel = (raw: string, type: string): Level => {
   const s = raw.toLowerCase();
   if (s.includes('phd') || s.includes('doctor') || s.includes('dphil')) return 'phd';
+  if (s.includes('bachelor') || s.includes('undergrad') || s.includes('bsc') || s.includes('بكالوريوس')) return 'bachelor';
   return 'masters';
 };
 

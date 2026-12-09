@@ -833,7 +833,7 @@ header.top .more-btn::after {
   .sch-fact.wide{grid-column:auto}
 }
 @media(max-width:640px){
-  .fund-row[aria-label="Level"] .fund-pill{flex:1 1 calc(33.33% - 6px);padding:0 8px;font-size:var(--fs-meta)}
+  .fund-row[aria-label="Level"] .fund-pill{flex:1 1 calc(50% - 6px);padding:0 8px;font-size:var(--fs-meta)}
   .fund-row[aria-label="Level"] .fund-pill b{padding:2px 6px}
 }
 
