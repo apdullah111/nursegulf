@@ -39,7 +39,7 @@ objects, their rows come out the same day.
 
 ## Verdicts, one per source
 
-Of 3612 rows, 2549 rest on a source that has been read (its terms permit, or it publishes none), and 1063 sit on sources whose
+Of 3612 rows, 2572 rest on a source that has been read (its terms permit, or it publishes none), and 1040 sit on sources whose
 terms have not been read yet. Those are named below with the reason. A source whose terms fail the
 test is not in the feed at all; the failures are listed under "Boards left out, and why".
 
@@ -62,25 +62,25 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 | Sheikh Shakhbout Medical City | AE | 68 | **no terms page** | No terms or usage page exists; the site publishes a privacy policy only, so there is no prohibition to fail. | 2026-12-09 |
 | search.jobs.wa.gov.au (WA Government Jobs) | AU | 59 | **no terms page** | No usage agreement published: the board carries a privacy-disclosure statement only. The wa.gov.au terms cover that website, not this board. robots.txt crawl-delay honoured (5 s). | 2026-12-09 |
 | careers.healthscope.com.au | AU | 56 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
+| careers.easternhealth.org.au | AU | 17 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
+| careers.rch.org.au | AU | 6 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
 | I Work for NSW (NSW public sector) | AU | 493 | *unread* | Terms page not read yet. | not read |
 | Te Whatu Ora | NZ | 232 | *unread* | Terms page not read yet. | not read |
 | Queensland Health (SmartJobs) | AU | 108 | *unread* | Terms page not read yet. | not read |
 | Job Bank Canada | CA | 47 | *unread* | Terms page not reached: the site closes the connection on a plain fetch. | not read |
 | HSE | IE | 44 | *unread* | Terms page not read yet. | not read |
 | inPA | IT | 35 | *unread* | Terms page not read yet. | not read |
-| careers.monashhealth.org | AU | 22 | *unread* | Terms page not read yet. | not read |
-| careers.easternhealth.org.au | AU | 17 | *unread* | Terms page not read yet. | not read |
-| careers.wh.org.au | AU | 17 | *unread* | Terms page not read yet. | not read |
-| careers.alfredhealth.org.au | AU | 16 | *unread* | Terms page not read yet. | not read |
+| careers.monashhealth.org | AU | 22 | *unread* | The careers site links to monashhealth.org/disclaimer, which needs a proper read. | not read |
+| careers.wh.org.au | AU | 17 | *unread* | The careers site links to a terms of use page at westernhealth.org.au, which answers 403 to a plain fetch. | not read |
+| careers.alfredhealth.org.au | AU | 16 | *unread* | The careers site links to a disclaimer page at alfredhealth.org.au, which needs a proper read. | not read |
 | HMG | SA | 9 | *unread* | Terms page is a JavaScript shell and has not been read yet. | not read |
-| careers.rch.org.au | AU | 6 | *unread* | Terms page not read yet. | not read |
 | Forasna | EG | 4 | *unread* | Home page answers 403; with the browser line. | not read |
 | LAU MC | LB | 4 | *unread* | Site sits behind a WAF; the terms page has not been reached. | not read |
 | Bahrain Specialist Hospital | BH | 3 | *unread* | Site does not answer at all; passed to the deploy line as a dead domain. | not read |
 | JHAH | SA | 3 | *unread* | Terms page not read yet. | not read |
 | AMH | BH | 1 | *unread* | Only a privacy policy is published on the site; still looking for terms. | not read |
 | Ibn Al-Nafees | BH | 1 | *unread* | No terms page found on the site. | not read |
-| careers.petermac.org | AU | 1 | *unread* | Terms page not read yet. | not read |
+| careers.petermac.org | AU | 1 | *unread* | The board links to platform terms and a privacy policy; neither has been read. | not read |
 
 ## Boards in the feed
 
