@@ -5488,159 +5488,215 @@
       "kind": "hospital",
       "name": "King Faisal Specialist Hospital & Research Centre",
       "short": "KFSH&RC",
-      "city": "Riyadh · Jeddah · Madinah",
+      "city": "Riyadh · Al Mathar Al Gharbi",
       "country": "Saudi Arabia",
       "rank": 1,
       "logo": "logos/kfshrc.svg",
       "logo_source": "https://www.kfshrc.edu.sa/-/media/project/kfshrc-new/header/logo.svg",
-      "listed": {
-        "label": "KFSH&RC careers portal",
-        "url": "https://services.kfshrc.edu.sa/en/home/careers"
+      "profile": "Saudi Arabia's specialist and tertiary referral centre, run as three campuses: Riyadh, the flagship; Jeddah, opened in 2000; and Madinah, opened in 2021. The foundation stone was laid in 1970 and the hospital opened in 1975; since 2021 it has run as an independent not-for-profit foundation. It works as an academic medical centre, combining care with research and teaching, with centres of excellence in organ transplantation, cancer and genomic medicine. Its nursing organisation holds ANCC Magnet recognition.",
+      "profile_source": {
+        "label": "KFSH&RC about us and Nursing at KFSH&RC, read 9 Dec 2026",
+        "url": "https://www.kfshrc.edu.sa/en/about-us"
       },
-      "note": "One of the two Saudi referral centres nurses most often ask about.",
       "hiring": {
-        "source": {
-          "label": "KFSH&RC careers page (official); read 8 Dec 2026 (careers page, no reuse terms stated)",
-          "url": "https://www.kfshrc.edu.sa/en/careers"
-        },
-        "vacancies": {
-          "label": "KFSH&RC job listings",
-          "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing"
-        },
         "lines": [
-          "Applications go through the KFSH&RC careers portal, which lists nursing posts across Riyadh, Jeddah and Madinah.",
-          "The portal publishes the recruitment process step by step, from screening to the panel interview and the offer.",
-          "Expect the interview in English for clinical posts: the panel assesses clinical reasoning and communication in English, not just your CV."
+          "Applications go through the hospital's careers portal at kfshrc.edu.sa/en/careers, which lists nursing posts across Riyadh, Jeddah and Madinah with the requirements for each.",
+          "Shortlisted applicants sit an English Language Competency Test; a valid IELTS score of 5.5 or above exempts you from it.",
+          "The interview is with the hiring team for the unit, and it covers clinical expertise, professional experience and how you work with a team.",
+          "The hospital says shortlisted candidates hear within two to four weeks; after selection come a formal offer letter, then visa processing and onboarding, with relocation support for international nurses.",
+          "Nursing development runs through the hospital's own learning system, its CME activity and its accredited fellowship and residency programmes."
         ]
       },
-      "notes": [
-        {
-          "text": "The interview is usually a panel of two to four people, held in person or remotely, and it weighs problem solving and handling pressure heavily alongside communication and knowledge of hospital policy.",
-          "provenance_note": "Reported for KFSH&RC by a Saudi careers site, not by the hospital.",
-          "source": {
-            "label": "abdullah9vi.com, KFSH&RC interview guide, read 8 Dec 2026 (platform page, no reuse terms stated)",
-            "url": "https://www.abdullah9vi.com/2026/05/kfshrc-interview-guide-2026.html"
-          }
-        }
-      ],
-      "items": [
-        {
-          "id": "kfsh-g1",
-          "origin": "generic",
-          "prompt": "A patient's family asks you a question about the diagnosis that the doctor has not yet discussed with them. What do you say?",
-          "options": [
-            "Answer their question, because the family has a right to know what the diagnosis is",
-            "Explain that the doctor will discuss the plan, offer to arrange that conversation, and stay with them",
-            "Say that you are not allowed to discuss anything with families and refer them to the ward",
-            "Refer them to the hospital website where the condition and its treatment are explained"
-          ],
-          "correct": 1,
-          "why": "Explaining the diagnosis is the treating doctor's job. Your job is to keep the family informed about nursing care, arrange the conversation they need, and not leave them feeling dismissed.",
-          "source": {
-            "kind": "document",
-            "label": "Nursing and Midwifery Council Code, section 5: respect people's right to privacy and confidentiality, which is what the family's question about an undisclosed diagnosis turns on; read 8 Dec 2026 (terms unresolved: the document text carried no copyright line when read)",
-            "url": "https://www.nmc.org.uk/globalassets/sitedocuments/nmc-publications/nmc-code.pdf"
-          }
-        },
-        {
-          "id": "kfsh-g2",
-          "origin": "generic",
-          "prompt": "Two of your patients need attention at the same moment. How do you decide who first?",
-          "options": [
-            "Whichever of the two rooms is nearer, so that less time is lost walking between them",
-            "The one whose observation is most abnormal, using an ABCDE assessment, and call for help for the other",
-            "The one who called first, because they have been waiting the longest for someone to come",
-            "The one whose family is at the bedside and can tell you what has changed today or overnight"
-          ],
-          "correct": 1,
-          "why": "Priority follows physiology, not order of asking. Assess both briefly with ABCDE, start on the more unstable patient, and escalate for a second nurse rather than trying to be in two places.",
-          "source": {
-            "kind": "document",
-            "label": "Resuscitation Council UK, the ABCDE approach: the patient with the most abnormal airway, breathing or circulation is assessed and treated first, and expert help is called for the other; read 8 Dec 2026 (Resuscitation Council UK copyright, all rights reserved)",
-            "url": "https://www.resus.org.uk/library/abcde-approach"
-          }
-        },
-        {
-          "id": "kfsh-g3",
-          "origin": "generic",
-          "prompt": "You realise you gave a medication an hour early. What do you do first?",
-          "options": [
-            "Record it as given at the correct time and keep to the chart",
-            "Assess the patient and tell the nurse in charge and the prescriber",
-            "Wait and see whether the patient has any effect before telling anyone",
-            "Write the incident report first and tell nobody until it has been filed"
-          ],
-          "correct": 1,
-          "why": "Patient safety comes before paperwork or reputation. Assess, escalate, monitor, then document honestly and file the incident report.",
-          "source": {
-            "kind": "policy",
-            "label": "Hospital medication-error policy: assess the patient first, then inform the nurse in charge and the prescriber",
-            "url": null
-          }
-        },
-        {
-          "id": "kfsh-g4",
-          "origin": "generic",
-          "prompt": "Why do you want to work at a referral centre rather than a general hospital?",
-          "options": [
-            "Because the salary is higher and the benefits are better than the ones at my current hospital",
-            "Because the cases are more complex and the standards and teaching are stronger, and say what you bring to that",
-            "Because it is closer to home and the commute every day would be much shorter for me than now",
-            "Because the work is easier and the shifts are less demanding than the ones I do at my hospital now"
-          ],
-          "correct": 1,
-          "why": "Referral centres select for nurses who want complex cases and continuous learning. Name the specific area you want to grow in and what you already do well.",
-          "source": null
-        }
-      ],
-      "finding": "4 general questions. Its careers portal publishes the recruitment process, and its accreditations and rankings are on its own site. Two photographs of its clinical space.",
-      "photo_source": "https://www.kfshrc.edu.sa/-/media/kfsh-media-team/doubles-robotic-surgeries.jpeg",
       "photos": [
         {
           "src": "photos/kfshrc.webp",
-          "caption": "Robotic surgery theatre in use",
-          "alt": "Surgical team operating with a robotic surgery system",
-          "credit": "KFSH&RC newsroom",
+          "caption": "The hospital at its Riyadh campus",
+          "alt": "The main hospital building and its landscaped forecourt in Riyadh",
+          "credit": "the hospital's own website",
+          "section": "Overview"
+        },
+        {
+          "src": "photos/kfshrc-g3.webp",
+          "caption": "Robotic cardiac surgery theatre",
+          "alt": "Surgeons at the robotic console in an operating theatre",
+          "credit": "the hospital's newsroom",
           "section": "The wards"
         },
         {
-          "src": "photos/kfshrc-g2.webp",
-          "caption": "Radiopharmaceutical cleanroom",
-          "alt": "Staff member in sterile gown working at a radiopharmaceutical hot cell",
-          "credit": "KFSH&RC newsroom",
+          "src": "photos/kfshrc-g4.webp",
+          "caption": "Operating theatre in use",
+          "alt": "Surgical team operating under theatre lights",
+          "credit": "the hospital's newsroom",
           "section": "The wards"
+        },
+        {
+          "src": "photos/kfshrc-g5.webp",
+          "caption": "Cardiac theatre",
+          "alt": "Cardiac surgical team working under theatre lights",
+          "credit": "the hospital's Heart Centre of Excellence page",
+          "section": "The wards"
+        },
+        {
+          "src": "photos/kfshrc-g6.webp",
+          "caption": "The Biobank Centre",
+          "alt": "The hospital's Biobank Centre building",
+          "credit": "the hospital's newsroom",
+          "section": "The hospital"
         }
       ],
-      "profile": "Saudi Arabia's specialist and tertiary referral centre, run as three campuses: Riyadh, the flagship, with more than 1,500 beds; Jeddah with about 470; and Madinah, the newest, with about 300. It opened in 1975 and describes itself as an academic medical centre, combining patient care with research and education. Its programmes lead in organ transplantation, cancer and genomic medicine, and it reports the world's first fully robotic heart transplant. The hospital publishes its own rankings: 12th globally in Brand Finance's top 250 hospitals for 2026, 153rd in Newsweek's World's Best Hospitals 2026, and 123rd in Newsweek's World's Best Smart Hospitals 2027.",
-      "profile_source": {
-        "label": "KFSH&RC, about us, read 8 Dec 2026",
-        "url": "https://www.kfshrc.edu.sa/en/about-us"
-      },
-      "slogan": {
-        "text": "To shape the future of specialized healthcare.",
-        "kind": "vision",
-        "note": "The hospital's published vision statement. It is the closest thing KFSH&RC publishes to a line under its name; it is labelled as a vision, not as a slogan."
-      },
-      "accreditation": {
-        "label": "JCI accredited academic medical centre, renewed July 2024 for three years; also CBAHI accredited",
-        "source": {
-          "label": "KFSH&RC, awards and accreditations, read 8 Dec 2026",
-          "url": "https://www.kfshrc.edu.sa/en/about-us/award-and-accreditations"
+      "reported": [
+        {
+          "title": "Why this hospital",
+          "questions": [
+            {
+              "text": "Why did you choose KFSH&RC specifically?",
+              "classification": "Expected",
+              "answer": "Because this is where the hardest cases in the Kingdom come: a tertiary referral centre for organ transplantation, cancer and complex cardiac care, with nursing that holds ANCC Magnet recognition. I want to nurse patients whose care turns on evidence and precision, and to keep learning in a hospital that runs its own education and research rather than treating the job as a posting.",
+              "rationale": "The panel is testing whether you know the hospital and whether your reason survives a follow-up question. Name its actual work, transplant and oncology and critical care and complex patients, and its nursing credentials, not its reputation in general."
+            },
+            {
+              "text": "What do you know about its mission, vision and values?",
+              "classification": "Expected",
+              "answer": "Its vision is to shape the future of specialised healthcare, and its mission is to serve society with the highest level of healthcare and best patient experience in an integrated education and research setting. In practice that means care, research and teaching in one institution, which is why nurses here are expected to work from evidence and to teach the nurses coming after them.",
+              "rationale": "Quote the two statements as the hospital publishes them, then translate them into what a nurse does on a shift. A recitation with no translation sounds memorised."
+            },
+            {
+              "text": "What makes nursing at KFSH&RC different from nursing at other hospitals?",
+              "classification": "Expected",
+              "answer": "It is an ANCC Magnet-recognised nursing organisation: professional governance, advanced practice nurses leading complex care, and a stated expectation that nurses take part in research and innovation. What that means on the floor is that practice questions are supposed to be answered with evidence, and that a nurse who raises one is doing the job rather than causing trouble.",
+              "rationale": "Magnet recognition is the concrete difference. Name it and name what it changes for a bedside nurse, governance, research and professional development, rather than saying the hospital is international."
+            },
+            {
+              "text": "Which of its specialised services are you most interested in, and why?",
+              "classification": "Expected",
+              "answer": "Transplant and critical care, in the unit I have applied to. A transplant patient moves from theatre to intensive care to a ward within days, and the nursing decisions in that window, immunosuppression timing, fluid balance and the first signs of infection, are the ones I want to be good at.",
+              "rationale": "Answer with the unit you applied for, then one clinical reason you can defend. A vague answer reads as a candidate who will take any post."
+            }
+          ]
+        },
+        {
+          "title": "Your practice and patient safety",
+          "questions": [
+            {
+              "text": "What can you contribute to its nursing department?",
+              "classification": "Expected",
+              "answer": "A safe pair of hands on the shift and something beyond it: my strength in haemodynamic monitoring and early escalation, the habit of documenting and reporting early, and the willingness to precept new nurses, which the hospital's transition-to-practice programme depends on.",
+              "rationale": "The contribution has to be something the department can use on a rota, not a personality trait."
+            },
+            {
+              "text": "How would you apply evidence-based nursing practice in this hospital?",
+              "classification": "Expected",
+              "answer": "I start from the hospital's own policies and care bundles, because that is where the evidence is already translated for this patient group. I use them, I audit my own practice against them, and when a practice looks out of date I raise it through the unit's governance route with the evidence in hand.",
+              "rationale": "Evidence-based practice in a Magnet hospital is a governed process, not a personal reading habit. The answer that lands names policy, audit and the route for change."
+            },
+            {
+              "text": "How would you maintain the hospital's patient safety standards?",
+              "classification": "Expected",
+              "answer": "By keeping the basics exact every time: identification before every medication and procedure, hand hygiene at the five moments, the surgical safety checklist, falls and pressure-injury risk on admission and at every handover, and speaking up through the reporting system when something nearly went wrong.",
+              "rationale": "Patient safety in a tertiary centre is judged on adherence to standard work. Answer with the standards you will follow, then the reporting culture that goes with them."
+            },
+            {
+              "text": "What do you know about its nursing quality and accreditation standards?",
+              "classification": "Expected",
+              "answer": "It holds ANCC Magnet recognition for nursing excellence, ANCC accreditation for nursing continuing professional development and for its transition-to-practice programme, and Beacon awards for critical care units; the hospital is JCI accredited.",
+              "rationale": "These are the credentials a nursing panel expects a serious candidate to have read. Naming them shows you read the nursing pages, not just the home page."
+            },
+            {
+              "text": "How would you handle a patient safety incident according to hospital policy?",
+              "classification": "Expected",
+              "answer": "Attend to the patient first, escalate to the nurse in charge and the treating team, document exactly what happened and what was done in the medical record, report it through the hospital's incident system, and keep the conversation with the patient or family to what the disclosure policy allows.",
+              "rationale": "The order matters: patient, escalation, record, report, disclosure. A candidate who starts with the paperwork has the priority wrong."
+            }
+          ]
+        },
+        {
+          "title": "The panel",
+          "questions": [
+            {
+              "text": "Why should we select you over another candidate?",
+              "classification": "Expected",
+              "answer": "Because I can show you what I do under pressure and how I work inside a team, with one example and its outcome, and because I prepared for this unit rather than for any hospital, which is what the next months of orientation here will reward.",
+              "rationale": "Close with evidence, not adjectives. One specific example from your own practice beats a list of strengths."
+            }
+          ]
+        },
+        {
+          "title": "Transplant nursing",
+          "questions": [
+            {
+              "text": "Day five after a liver transplant: temperature 38.6, rising bilirubin, and tenderness over the graft. What do you do?",
+              "classification": "Expected",
+              "answer": "Take blood cultures and full observations, inform the transplant team, and prepare for an urgent review and imaging. Fever with rising bilirubin and graft tenderness after transplant is rejection or infection until proven otherwise. Cultures before antibiotics and immediate escalation are what change the outcome.",
+              "rationale": "Fever with rising bilirubin and graft tenderness after transplant is rejection or infection until proven otherwise. Cultures before antibiotics and immediate escalation are what change the outcome."
+            },
+            {
+              "text": "Six hours after a heart transplant the patient is bradycardic at 48, blood pressure 88/54, with cool peripheries. What do you do?",
+              "classification": "Expected",
+              "answer": "Assess ABCDE, record a 12-lead ECG, check the pacing wires and notify the transplant team immediately. Bradyarrhythmia with poor perfusion early after cardiac transplant suggests graft dysfunction or rejection and needs immediate assessment and escalation. The denervated heart does not respond as a normal heart would.",
+              "rationale": "Bradyarrhythmia with poor perfusion early after cardiac transplant suggests graft dysfunction or rejection and needs immediate assessment and escalation. The denervated heart does not respond as a normal heart would."
+            },
+            {
+              "text": "A transplant patient on tacrolimus, three months after surgery, arrives with a fever and a cold sore and asks for a flu vaccine. What do you advise?",
+              "classification": "Expected",
+              "answer": "Explain that live vaccines are avoided on immunosuppression, refer to the team for the inactivated vaccine, and have the fever reviewed. Live vaccines are contraindicated in immunosuppressed transplant patients. The fever needs review because infection on immunosuppression can present mildly and progress fast.",
+              "rationale": "Live vaccines are contraindicated in immunosuppressed transplant patients. The fever needs review because infection on immunosuppression can present mildly and progress fast."
+            }
+          ]
+        },
+        {
+          "title": "Oncology and haematology",
+          "questions": [
+            {
+              "text": "An oncology patient on day nine of chemotherapy has a temperature of 38.4 and a neutrophil count of 0.3. What is your first priority?",
+              "classification": "Expected",
+              "answer": "Start the sepsis pathway now: cultures, lactate and the prescribed broad-spectrum antibiotic within the hour, with the oncology team informed. Fever in neutropenia is a medical emergency. Antibiotics within one hour reduce mortality, and a patient who looks well can deteriorate within hours.",
+              "rationale": "Fever in neutropenia is a medical emergency. Antibiotics within one hour reduce mortality, and a patient who looks well can deteriorate within hours."
+            },
+            {
+              "text": "During a chemotherapy infusion the patient reports burning at the cannula site and the skin is reddening. The drug is a vesicant. What do you do?",
+              "classification": "Expected",
+              "answer": "Stop the infusion immediately, leave the cannula in place, aspirate residual drug, and follow the agent-specific antidote and compress protocol while escalating. Stopping the infusion and aspirating through the cannula limits tissue damage. Whether the compress is warm or cold depends on the drug, so the protocol for that agent decides it.",
+              "rationale": "Stopping the infusion and aspirating through the cannula limits tissue damage. Whether the compress is warm or cold depends on the drug, so the protocol for that agent decides it."
+            },
+            {
+              "text": "On day 18 after a stem cell transplant the patient has two litres of watery diarrhoea and a new rash on both palms. What do you suspect and what do you do?",
+              "classification": "Expected",
+              "answer": "Graft-versus-host disease: report it, keep strict fluid balance, assess the skin, send stool studies and follow the team's immunosuppression plan. Diarrhoea with a palm rash after engraftment is the classic presentation of acute GVHD. Accurate intake and output and early reporting drive the treatment decision.",
+              "rationale": "Diarrhoea with a palm rash after engraftment is the classic presentation of acute GVHD. Accurate intake and output and early reporting drive the treatment decision."
+            },
+            {
+              "text": "Forty-eight hours into treatment for lymphoma the potassium is 6.4, uric acid is high and urine output has fallen. What is your priority?",
+              "classification": "Expected",
+              "answer": "Escalate for urgent management: continuous cardiac monitoring, strict fluid balance, and the prescribed hypouricaemic therapy and electrolyte correction. Tumour lysis syndrome kills through hyperkalaemia and acute kidney injury. Monitoring and rapid correction are the nursing contribution, and potassium must never be supplemented.",
+              "rationale": "Tumour lysis syndrome kills through hyperkalaemia and acute kidney injury. Monitoring and rapid correction are the nursing contribution, and potassium must never be supplemented."
+            },
+            {
+              "text": "Three days after a CAR-T infusion the patient has a temperature of 39, blood pressure 92/50, a rising CRP and new confusion. What do you do?",
+              "classification": "Expected",
+              "answer": "Recognise possible cytokine release syndrome, escalate immediately, and prepare the prescribed tocilizumab and supportive care. Cytokine release syndrome after CAR-T infusion can progress within hours. Early recognition and protocol treatment are what keep it out of intensive care.",
+              "rationale": "Cytokine release syndrome after CAR-T infusion can progress within hours. Early recognition and protocol treatment are what keep it out of intensive care."
+            }
+          ]
+        },
+        {
+          "title": "Critical care",
+          "questions": [
+            {
+              "text": "A ventilated patient's peak pressures are climbing, the trachea is deviated, breath sounds are absent on one side and the blood pressure is falling. What do you do?",
+              "classification": "Expected",
+              "answer": "Call for urgent help, prepare for needle decompression, and stay with the patient. Tension pneumothorax is a clinical diagnosis and a minutes-matter emergency. Waiting for a chest X-ray, or trying suction first, costs the patient time.",
+              "rationale": "Tension pneumothorax is a clinical diagnosis and a minutes-matter emergency. Waiting for a chest X-ray, or trying suction first, costs the patient time."
+            },
+            {
+              "text": "A patient with a T4 spinal cord injury has a blood pressure of 190/110, a pounding headache and sweating. What do you do first?",
+              "classification": "Expected",
+              "answer": "Sit the patient upright, loosen tight clothing, check and empty the bladder including a kinked catheter, and look for a bowel or skin trigger while escalating. Removing the trigger is the treatment. Sitting up and relieving bladder distension lowers the pressure faster than a drug given while the cause remains.",
+              "rationale": "Removing the trigger is the treatment. Sitting up and relieving bladder distension lowers the pressure faster than a drug given while the cause remains."
+            }
+          ]
         }
-      },
-      "founder": {
-        "name": null,
-        "note": "No single founder. KFSH&RC is a government institution: its foundation stone was laid in 1970 and it was inaugurated in 1975. The hospital names no person as its founder, so the founder block stays empty."
-      },
-      "framing": {
-        "labelled": "General preparation.",
-        "parts": [
-          "Specialist hospitals in Saudi Arabia interview nurses against the department, not the hospital. Expect the panel to be made up of nursing management from the unit you applied to, with HR present.",
-          "English is part of the assessment for clinical posts, including for candidates whose first language is Arabic. Answer in English and keep the clinical terms precise.",
-          "Expect questions about pressure and problem solving: a shift that went wrong, a deteriorating patient, a conflict with a colleague or a family.",
-          "Bring your licensing and registration paperwork to the conversation. Saudi nursing posts turn on the classification and the transfer of your registration, and interviewers ask about it."
-        ]
-      }
+      ],
+      "reported_title": null
     },
     {
       "id": "kfmc",
