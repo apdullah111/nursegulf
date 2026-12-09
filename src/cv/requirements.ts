@@ -26,6 +26,10 @@ export const DESTINATIONS: Destination[] = [
     note: 'This site has no guide to UK registration yet, so what the NMC requires is not scored here. Everything else is scored against what the UK postings in the feed actually ask for.' },
   { code: 'SG', name: 'Singapore', route: 'Singapore Nursing Board registration', documented: false,
     note: 'This site has no guide to Singapore registration yet, so what the Singapore Nursing Board requires is not scored here. Everything else is scored against what the Singapore postings in the feed actually ask for.' },
+  // Germany has the most postings of any country outside the Gulf. Until the site has a guide
+  // to the Anerkennung, the chip says what Qatar's says: the recognition is not scored here.
+  { code: 'DE', name: 'Germany', route: 'Anerkennung of the nursing qualification', documented: false,
+    note: 'This site has no guide to German recognition yet, so what the Anerkennung requires is not scored here.' },
 ];
 
 export type Requirement = {
