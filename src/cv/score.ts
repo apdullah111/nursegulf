@@ -91,6 +91,13 @@ export function evaluate(parsed: ParsedCV, destCode: string, profile: CvProfile 
   if (dest.code === 'SA') {
     for (const r of SA_REQUIREMENTS) {
       const ok = r.test(parsed);
+      // A "<id>_details" check only adds to its "<id>" sibling when the sibling passed. If the sibling
+      // is present and failed, the same evidence already drew its card, so the details card is dropped.
+      if (r.id.endsWith('_details')) {
+        const base = r.id.slice(0, -'_details'.length);
+        const sib = checks.find((c) => c.id === base);
+        if (sib && !sib.ok) continue;
+      }
       checks.push({
         id: r.id, label: r.label, severity: r.severity, ok, missing: ok ? [] : r.missing(parsed),
         where: r.where, citation: r.citation, why: r.why,
