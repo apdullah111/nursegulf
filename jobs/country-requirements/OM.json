@@ -15,10 +15,16 @@
     "route": {
       "verified": true,
       "regulated": "regulated",
-      "statement": "the Ministry of Health's SOP for licensing and assessing nursing categories lists among the documents a nursing degree (diploma or bachelor) and an experience certificate, with the experience figures printed in the document as diploma minimum four years and bachelor minimum three years; verification of the applicant's certificates, degrees and experience is part of the process, with Dataflow named among the verification routes; the process includes an interview and an examination, including a viva examination, with rules for a second and further attempt and for applicants whose absence from the country exceeds two years.",
+      "statement": "Ministry of Health Standard Operation Procedures, Licensing & Assessing Nursing Categories Department (MoH/DGPHE/SOP/009/Vers.03, November 2025), applicable to all private health establishments licensed by the DGPHE. To appoint a nurse the establishment submits the applicant's documents electronically through the MoH portal: a letter from the clinic requesting country entry, a CV, certificate validation by Dataflow, a Pearson Vue test or another test approved by the concerned authority, the higher secondary school certificate, the nursing mark sheet (transcript), the nursing degree (diploma, bachelor and so on), nursing registration from the professional council (optional), an experience certificate, a police clearance certificate and a copy of the passport. The establishment pays, the system issues the letter to Immigration for the visit visa, the head of department schedules an interview, and on passing the examination a letter goes to the Ministry of Manpower through the MoH portal; the labour card and licence form follow and the licence is issued. An applicant who fails is allowed two more attempts.",
       "cite": "https://www.moh.gov.om/media/kf4nwtvx/sop-of-licensing-and-assessing-nursing-categories.pdf",
       "verified_at": "2026-12-09",
-      "caveat": "read from a text extraction that interleaves the procedure's steps and its document list. The four-year and three-year figures appear in the document's list of documents to submit, printed as the experience requirement beside each qualification level, but the table layout did not survive extraction, so which title each figure attaches to is not recorded. No per-category table is claimed."
+      "experience_requirement": {
+        "as_printed": "Experience certificate (Diploma minimum 4 years and bachelor minimum 3 years)",
+        "page": "page 6 of 15 of the PDF, in the required-documents list of procedure 1.1",
+        "note": "this is the document's own wording, read from the PDF layout text rather than a web extraction. It puts a longer experience requirement on a diploma than on a bachelor's degree, which reads as an inversion for those qualifications. It is recorded as printed and not corrected here: either the ministry means it, or the document contains an error, and neither is mine to settle. A reader should check it against the current SOP before relying on it.",
+        "verified": true
+      },
+      "caveat": "this SOP is the appointment procedure for private health establishments. It contains no per-category qualification table, so no degree or experience figure is claimed for Assistant Nurse, Specialist Nurse or any other category, and the language requirement is not stated."
     },
     "language": {
       "verified": false,
