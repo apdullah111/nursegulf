@@ -10309,6 +10309,132 @@
           ]
         }
       ]
+    },
+    {
+      "id": "international-medical-center",
+      "kind": "hospital",
+      "name": "International Medical Center",
+      "short": "IMC",
+      "city": "El Shorouk, Cairo",
+      "country": "Egypt",
+      "listed": {
+        "label": "International Medical Center, Contact IMC; read 9 Dec 2026 (hospital site, no reuse terms stated)",
+        "url": "http://www.imc.org.eg/imc/ContactIMC.aspx"
+      },
+      "profile": "A private multi-specialty hospital on the Cairo to Ismailia desert road near El Shorouk City. Its own departments page lists about thirty departments, among them cardiology, cardiothoracic surgery, oncology and surgical oncology, neurosurgery, orthopaedics and spine surgery, paediatrics, obstetrics and gynaecology, radiology, anaesthesia and pain management.",
+      "profile_source": {
+        "label": "International Medical Center, Departments; read 9 Dec 2026 (hospital site, no reuse terms stated)",
+        "url": "http://www.imc.org.eg/imc/Departments.aspx"
+      },
+      "note": "Address as the hospital publishes it: Km 42, Cairo to Ismailia Desert Road, near El Shorouk City, Gate 2, Cairo. Hotline 16221.",
+      "beds_display": null,
+      "hiring": {
+        "source": {
+          "label": "International Medical Center, site navigation and contact page; read 9 Dec 2026 (hospital site, no reuse terms stated)",
+          "url": "http://www.imc.org.eg/imc/ContactIMC.aspx"
+        },
+        "lines": [
+          "No vacancies or careers page is published on the hospital's own site; its navigation runs About IMC, Services, Departments, Reservation, Doctors, Consultants, News, Suggestion and Contact.",
+          "The contact page is the only route the site offers for getting in touch about work."
+        ]
+      },
+      "vacancies": {
+        "status": "none-found",
+        "where": "no vacancies page on the hospital's own site",
+        "url": "http://www.imc.org.eg/imc/",
+        "source": {
+          "label": "International Medical Center, site navigation; read 9 Dec 2026 (hospital site, no reuse terms stated)",
+          "url": "http://www.imc.org.eg/imc/"
+        }
+      },
+      "application": {
+        "requires_employer_registration": null,
+        "portal_name": null,
+        "portal_url": null,
+        "steps": [],
+        "summary": "No application route is published on the hospital's own site when checked; the contact page is the only route offered.",
+        "source": {
+          "label": "International Medical Center, Contact IMC; read 9 Dec 2026 (hospital site, no reuse terms stated)",
+          "url": "http://www.imc.org.eg/imc/ContactIMC.aspx"
+        }
+      },
+      "wards": [
+        "Anaesthesia",
+        "Cardiology",
+        "Cardiothoracic surgery",
+        "Dental surgery",
+        "Ear, nose and throat",
+        "Chest diseases",
+        "Dermatology and andrology",
+        "Gastroenterology, hepatology and endoscopy",
+        "Geriatric medicine",
+        "Nephrology and endocrinology",
+        "Neurology",
+        "Neurosurgery",
+        "Obstetrics and gynaecology",
+        "Ophthalmology",
+        "Oncology",
+        "Orthopaedics and spine surgery",
+        "Pain management",
+        "Paediatrics",
+        "Plastic surgery",
+        "Physical medicine and rehabilitation",
+        "Radiology",
+        "Rheumatology and immunology",
+        "Surgical oncology",
+        "Urology"
+      ],
+      "wards_source": {
+        "label": "International Medical Center, Departments; read 9 Dec 2026 (hospital site, no reuse terms stated)",
+        "url": "http://www.imc.org.eg/imc/Departments.aspx"
+      },
+      "framing": {
+        "labelled": "Third-party notes",
+        "parts": [],
+        "say": [
+          "a private multi-specialty hospital",
+          "on the Cairo to Ismailia desert road near El Shorouk City",
+          "about thirty departments"
+        ],
+        "avoid": [
+          "quoting a bed count, which the site does not publish",
+          "naming a founding year the site does not state on the pages read"
+        ]
+      },
+      "items": [],
+      "finding": "Departments and address from the hospital's own site, read 9 December 2026. The site publishes no vacancies page, so the hiring block records that absence rather than a route. Photographs are the hospital's own, from its site's image folders.",
+      "notes": [],
+      "rank": 9,
+      "logo": "logos/international-medical-center.png",
+      "logo_source": "http://www.imc.org.eg/imc/Images/Logo.png",
+      "logo_page": "http://www.imc.org.eg/imc/",
+      "photo": "photos/international-medical-center.webp",
+      "photo_source": "http://www.imc.org.eg/IMCSlider/20251127_130857_qqrr%202%20.jpg",
+      "photo_page": "http://www.imc.org.eg/imc/",
+      "photo_what": "the hospital entrance from the forecourt, its sign over the doors",
+      "photos": [
+        {
+          "src": "photos/international-medical-center.webp",
+          "caption": "The hospital entrance",
+          "alt": "The International Medical Center entrance from the forecourt, its sign above the doors",
+          "credit": "the hospital's own website",
+          "section": "Overview"
+        },
+        {
+          "src": "photos/international-medical-center-g2.webp",
+          "caption": "A treatment room",
+          "alt": "A treatment room with an examination chair and monitoring equipment",
+          "credit": "the hospital's own website",
+          "section": "The wards"
+        },
+        {
+          "src": "photos/international-medical-center-g3.webp",
+          "caption": "The laboratory",
+          "alt": "A laboratory analyser with a technician's gloved hands loading a sample rack",
+          "credit": "the hospital's own website",
+          "section": "The wards"
+        }
+      ]
     }
   ]
 }
