@@ -6,6 +6,7 @@ import {
   Country, JobsState, Job, byBestForYou, byHighestPay, feedAgeHours, fmtDate, fmtSalary, fmtStamp, groupRequisitions,
   loadJobs,
 } from './jobs';
+import { TeachingState, isOpen, loadTeaching } from './jobsTeaching';
 import { parseFeedCheck } from './linkhealth';
 import { Empty } from './Empty';
 import { LinkCheck } from './LinkCheck';
@@ -232,7 +233,179 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
   );
 }
 
+/* Three tracks, three different kinds of job, switched at the top of the page:
+
+     بكالوريوس  the nursing feed, exactly as it was, every country and the picker intact
+     المعيدين   academic appointments at universities and university hospitals
+     المدرسين   teaching posts, England tonight, from the Department for Education feed
+
+   They are three sets, not three slices of one list: a nurse in England and an English teacher
+   in England are two different searches, so the teaching rows never enter the country picker. */
+type Track = 'bsc' | 'academic' | 'teaching';
+
+const TRACKS: { key: Track; ar: string; en: string }[] = [
+  { key: 'bsc', ar: 'بكالوريوس', en: 'Nursing' },
+  { key: 'academic', ar: 'المعيدين', en: 'Academic' },
+  { key: 'teaching', ar: 'المدرسين', en: 'Teaching' },
+];
+
+function JobsTabs({ track, onPick }: { track: Track; onPick: (t: Track) => void }) {
+  return (
+    <div className="jobs-tracks" role="tablist" aria-label="Which jobs">
+      {TRACKS.map((t) => (
+        <button
+          key={t.key}
+          role="tab"
+          aria-selected={track === t.key}
+          className={'jobs-track' + (track === t.key ? ' on' : '')}
+          onClick={() => onPick(t.key)}
+        >
+          <span className="jobs-track-ar" lang="ar" dir="rtl">{t.ar}</span>
+          <span className="jobs-track-en">{t.en}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* Academic appointments are not published on the boards this site reads, so the track has no
+   verified rows. It says so in one line and shows no list, no count and no placeholder card. */
+function AcademicTrack() {
+  return (
+    <>
+      <div className="ui-head">
+        <h1 className="ui-title">المعيدين</h1>
+        <p className="ui-lede">Teaching assistant and demonstrator posts at universities, nursing colleges and university hospitals.</p>
+      </div>
+      <Empty
+        kind="list"
+        title="This track is being filled"
+        body="Academic appointments go out on a university's own faculty pages rather than on the job boards this site reads, so there is no verified post to show yet. The track opens with the first one; until then this page says that plainly rather than listing nothing under a heading."
+      />
+    </>
+  );
+}
+
+function TeachingTrack() {
+  const [state, setState] = useState<TeachingState>({ kind: 'loading' });
+
+  const load = useCallback(() => {
+    setState({ kind: 'loading' });
+    loadTeaching().then(setState);
+  }, []);
+
+  useEffect(() => { load(); }, [load]);
+
+  if (state.kind === 'loading') {
+    return (
+      <>
+        <div className="ui-head">
+          <h1 className="ui-title">المدرسين</h1>
+          <p className="ui-lede">Teaching posts in English-medium schools, from the Department for Education's own vacancy service.</p>
+        </div>
+        <p className="ui-note" role="status">Reading today&rsquo;s teaching file.</p>
+      </>
+    );
+  }
+
+  if (state.kind !== 'ok') {
+    const missing = state.kind === 'missing';
+    return (
+      <>
+        <div className="ui-head">
+          <h1 className="ui-title">المدرسين</h1>
+        </div>
+        <Empty
+          kind="down"
+          title={missing ? 'The teaching list is not published yet' : 'The teaching list could not be read'}
+          body={
+            missing
+              ? 'The file the teaching track reads has not been published. Nothing that should be here is missing; there is nothing to list yet.'
+              : 'The teaching file is there but it did not load. One retry is worth trying; if it fails again the feed needs a fix on our side.'
+          }
+          actions={<button className="btn s" onClick={load}><IconRefresh size={16} stroke={2} />Try again</button>}
+        />
+      </>
+    );
+  }
+
+  const doc = state.doc;
+  const now = Date.now();
+  const open = doc.jobs.filter((r) => isOpen(r, now));
+  const employers = new Set(doc.jobs.map((r) => r.employer)).size;
+  const stamp = doc.generatedAt ? fmtStamp(doc.generatedAt) : '';
+  const age = doc.generatedAt ? feedAgeHours(doc.generatedAt) : null;
+
+  /* The file is rebuilt daily and its earliest apply-by date is the day after it was built, so a
+     list that has stopped being rebuilt is not current. The page keeps the date it was built and
+     says so instead of presenting old posts as open. */
+  const attribution = (
+    <p className="jobs-attrib">
+      {doc.attribution || (doc.source ? `Source: ${doc.source}.` : '')}
+      {doc.sourceUrl && (
+        <>
+          {' '}
+          <a href={doc.sourceUrl} target="_blank" rel="noreferrer">Teaching Vacancies<IconExternalLink size={13} stroke={2} /></a>
+        </>
+      )}
+      {doc.licence && <span className="jobs-attrib-lic">{doc.licence}</span>}
+    </p>
+  );
+
+  return (
+    <>
+      <div className="ui-head">
+        <h1 className="ui-title">المدرسين</h1>
+        <p className="ui-lede">Teaching posts in English-medium schools, from the Department for Education's own vacancy service.</p>
+      </div>
+
+      <div className="jobs-meta">
+        <span className="tag teal">{stamp ? `Updated ${stamp}` : 'No timestamp in the file'}</span>
+        <span>{open.length} open {open.length === 1 ? 'post' : 'posts'} from {employers} {employers === 1 ? 'employer' : 'employers'}</span>
+        {doc.count !== null && doc.count !== doc.jobs.length && <span>{doc.jobs.length} in the file</span>}
+      </div>
+
+      {attribution}
+
+      {age !== null && age > STALE_HOURS && (
+        <p className="jobs-warn">
+          <IconAlertTriangle size={15} stroke={2} />
+          This teaching file was last rebuilt {Math.floor(age / 24)} {Math.floor(age / 24) === 1 ? 'day' : 'days'} ago, so the
+          apply-by dates below may already have passed. It is rebuilt every day; if that stops, the page keeps the date it was
+          built rather than calling old posts current.
+        </p>
+      )}
+
+      {open.length === 0 && doc.jobs.length > 0 && (
+        <p className="jobs-warn">
+          <IconAlertTriangle size={15} stroke={2} />
+          Every posting in the last file has passed its apply-by date{stamp ? ` (file built ${stamp})` : ''}, so none is shown as open. The list returns with the next rebuild.
+        </p>
+      )}
+
+      {open.length > 0 && (
+        <div className="jobs-teach-list">
+          {open.map((r) => (
+            <a key={r.id} className="jobs-teach-row" href={r.url} target="_blank" rel="noreferrer">
+              <span className="jobs-teach-title">{r.title}</span>
+              <span className="jobs-teach-emp">{r.employer}</span>
+              <span className="jobs-teach-meta">
+                {r.city && <><IconMapPin size={13} stroke={2} />{r.city}</>}
+                {r.deadline && <span>Apply by {fmtDate(r.deadline)}</span>}
+                {r.posted && <span>Posted {fmtDate(r.posted)}</span>}
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      {attribution}
+    </>
+  );
+}
+
 export function Jobs() {
+  const [track, setTrack] = useState<Track>('bsc');
   const [state, setState] = useState<JobsState>({ kind: 'loading' });
   const [picked, setPicked] = useState<string | null>(null);
   const [q, setQ] = useState('');
@@ -243,6 +416,24 @@ export function Jobs() {
   }, []);
 
   useEffect(() => { load(); }, [load]);
+
+  if (track === 'teaching') {
+    return (
+      <>
+        <JobsTabs track={track} onPick={setTrack} />
+        <TeachingTrack />
+      </>
+    );
+  }
+
+  if (track === 'academic') {
+    return (
+      <>
+        <JobsTabs track={track} onPick={setTrack} />
+        <AcademicTrack />
+      </>
+    );
+  }
 
   const feed = state.kind === 'ok' ? state.feed : null;
   const countries = feed?.countries || [];
@@ -266,6 +457,7 @@ export function Jobs() {
        does not move. */
     return (
       <>
+        <JobsTabs track={track} onPick={setTrack} />
         <div className="ui-head">
           <h1 className="ui-title">Jobs</h1>
           <p className="ui-lede">Nursing vacancies by country, from the boards the feed reads.</p>
@@ -287,6 +479,7 @@ export function Jobs() {
     const missing = state.kind === 'missing';
     return (
       <>
+        <JobsTabs track={track} onPick={setTrack} />
         <div className="ui-head">
           <h1 className="ui-title">Jobs</h1>
         </div>
@@ -321,6 +514,7 @@ export function Jobs() {
 
   return (
     <>
+      <JobsTabs track={track} onPick={setTrack} />
       <div className="ui-head">
         <h1 className="ui-title">Jobs</h1>
         <p className="ui-lede">Nursing vacancies in every country the feed covers.</p>
