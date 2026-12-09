@@ -32,6 +32,33 @@
       "conflict": "the civil-society Q&A read earlier in the day cites Law 155 of 1976. Two sources, two numbers, and the earlier one is not a regulator's page. Recorded as 115 on the Syndicate's own statement, with this note, until the Official Gazette text is read.",
       "cite": "https://egyptianursingsyndicate.org/",
       "verified_at": "2026-12-09"
+    },
+    "ministry_page_attempts": {
+      "outcome": "the Ministry of Health and Population's own page stating the nursing licence requirements was sought and not found",
+      "attempts": [
+        {
+          "what": "plain fetch of https://www.mohp.gov.eg/",
+          "result": "returned no readable content"
+        },
+        {
+          "what": "cloud browser, https://www.mohp.gov.eg/ on config-c",
+          "result": "loaded on the second attempt with wait_until=none; the homepage lists ministry services behind a script menu and carries no nursing-licensing page"
+        },
+        {
+          "what": "site search for a Ministry page on nursing licensing (site:mohp.gov.eg with the Arabic terms for nursing, licence and practice)",
+          "result": "returned sector service pages, none of which states the nursing licence requirements"
+        },
+        {
+          "what": "three sector service pages: SectorServices.aspx Deptcode=28 SectorCode=5, Deptcode=26 SectorCode=4, Deptcode=66 SectorCode=14",
+          "result": "these cover a midwifery licensing programme after a normal-birth training programme, the technical secondary nursing schools, and a document list including a licence to practise among other items; none is the nursing licence page"
+        }
+      ],
+      "verified": true,
+      "verified_at": "2026-12-09",
+      "note": "so the Ministry's half of the route rests on the Syndicate's description of it, and this record says the Ministry page was looked for and not found rather than leaving the gap silent. A reader with a Ministry contact can settle it in one question."
     }
-  }
+  },
+  "renderer_constraints": [
+    "The Ministry of Health half of the Egyptian route rests on the Syndicate's description of it: the Ministry's own nursing-licence page was sought on mohp.gov.eg and not found, and the attempts are recorded in ministry_page_attempts. The page must not present that half as the Ministry's own statement."
+  ]
 }
