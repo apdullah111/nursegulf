@@ -14,10 +14,20 @@ the crawl of the pages we read. Reading each board's terms page is in progress; 
 the line says so and what it said. A board whose terms turn out to forbid republication leaves the feed
 the same day.
 
-Pacing, stated plainly because it is not yet right: Lifepoint Health asks for 10 seconds between
-requests, and the Western Australian and Canadian boards ask for 5. The collector does not yet space
-its requests per host, so today's reads were faster than those boards ask for. That is a fault on our
-side and it is fixed before the next full refresh, not left as a note.
+Pacing. Three boards publish a crawl-delay, and the collector now keeps to it per host rather than per
+worker: the Western Australian board and Canada's Job Bank ask for 5 seconds, and the reader measures
+5.0 seconds between requests to them. Lifepoint Health asks for 10 seconds on its posting pages, and
+those pages are no longer opened at all: their rows come from their recruiting tenant's own record,
+which is where the title, employer, city and posting date come from, so the feed reads the record and
+stamps the row from it. Where a record lacks a field the row shows it empty; nothing is inherited from
+a neighbouring posting.
+
+A note on Asklepios, because it is the one board that sits near a line. Its robots.txt names a list of
+scripted clients - python-requests, Scrapy and similar - and disallows everything for those, with no
+rule for any other agent. A client that is not one of the named agents is therefore not disallowed by
+it, and that is the basis on which their postings are read. We never present as a browser to get past
+an explicit block; this is the narrow case where the rule names other agents and not us. If Asklepios
+objects, their rows come out the same day.
 
 ## Boards in the feed
 

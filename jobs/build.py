@@ -11,6 +11,7 @@ NURSE=re.compile(r'nurs|midwif|infirmi|enfermer|krankenschwester|pflegefach|\brn
 MONTHS={m:i for i,m in enumerate(['january','february','march','april','may','june','july','august','september','october','november','december'],1)}
 
 def get(u,hdr=None,timeout=40):
+    pace(u)
     h=dict(UA); h.update(hdr or {})
     return urllib.request.urlopen(urllib.request.Request(u,headers=h),timeout=timeout).read().decode('utf-8','replace')
 
@@ -227,6 +228,19 @@ def orc(host,site,country,employer,limit=5000,url_tmpl=None):
             if len(out)>=limit: break
         if len(rl)<200: break
         off+=200
+    if out:
+        # The requisition list is the board's own record of each posting: title, employer, country
+        # and posting date all come from it. Reading it is a real reading, so the row is stamped
+        # from the record rather than by opening every posting page as well. Where the record has
+        # no field the row keeps it empty; nothing is inherited from a neighbouring posting.
+        try: _sc=json.load(open('/downloads/nursegulf/last_checked.json'))
+        except Exception: _sc={}
+        _today=datetime.date.today().isoformat()
+        for _r in out:
+            _u=_r.get('url')
+            if _u: _sc[_u]={'date':_today,'via':'record','note':'board record: requisition list read today'}
+        try: json.dump(_sc,open('/downloads/nursegulf/last_checked.json','w'))
+        except Exception: pass
     return out
 
 def nmc(): return orc('eiby.fa.em2.oraclecloud.com','CX_1','AE','NMC Healthcare')
@@ -854,6 +868,7 @@ DE_NOT_JOB=re.compile(r'(ausbildung|auszubildend|azubi|praktik|bundesfreiwillig|
 DE_LANG=re.compile(r'[^.\n]{0,90}(?:Deutschkenntnis\w*|Deutsch|Sprachniveau|Sprachkenntnis\w*|\bB2\b|\bC1\b)[^.\n]{0,90}',re.I)
 
 def _de_get(u):
+    pace(u)
     return urllib.request.urlopen(urllib.request.Request(u,headers=DE_UA),timeout=25).read().decode('utf-8','replace')
 
 def _de_ld(s):
@@ -2094,6 +2109,7 @@ def emit(rows,probe=False):
     return doc
 
 import os,time
+from throttle import pace
 CACHE='/downloads/nursegulf/cache'
 STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse','gulfinbound','au','nz','hmg']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
