@@ -1,4 +1,4 @@
-name: documents recheck
+name: forms recheck
 
 # /documents/ is a static mirror of the documents SCFHS, DataFlow, NCSBN and the state boards publish.
 # This re-checks all of them, plus the pages the official notices sit on, every five hours and
@@ -45,13 +45,13 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: documents/cache/notices
-          key: documents-notices-${{ github.run_id }}
-          restore-keys: documents-notices-
+          key: forms-notices-${{ github.run_id }}
+          restore-keys: forms-notices-
 
       - name: what the page says now
         run: |
           python3 documents/ci.py fingerprint documents/manifest.json > /tmp/before.txt
-          python3 documents/ci.py stale documents/manifest.json 7 > /tmp/stale.txt
+          python3 documents/ci.py stale documents/manifest.json > /tmp/stale.txt
           cat documents/log.jsonl 2>/dev/null | wc -l > /tmp/log-start.txt
 
       - name: re-check the publishers and rebuild the page
@@ -71,7 +71,7 @@ jobs:
           elif [ "$stale" = true ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "reason=refresh" >> "$GITHUB_OUTPUT"
-            echo "Nothing changed, but the last committed sweep is over seven days old. Re-dating the page."
+            echo "Nothing changed, but the committed sweep date is not today. Re-dating the page."
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Nothing changed and the sweep date is recent. Nothing committed."
@@ -81,8 +81,8 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         run: |
           set -euo pipefail
-          git config user.name "nursegulf documents bot"
-          git config user.email "documents-bot@users.noreply.github.com"
+          git config user.name "nursegulf forms bot"
+          git config user.email "forms-bot@users.noreply.github.com"
           log_start="$(cat /tmp/log-start.txt)"
           if [ "${{ steps.diff.outputs.reason }}" = "refresh" ]; then
             python3 documents/ci.py message documents/log.jsonl "$log_start" refresh > /tmp/msg.txt
