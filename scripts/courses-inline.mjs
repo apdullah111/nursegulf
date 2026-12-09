@@ -27,21 +27,21 @@ export const INLINE_TAG_ID = 'ng-courses-feed';
    course descriptions fails the build instead of shipping a two-megabyte catalogue page. */
 export const COURSES_TAG_CEILING = 200 * 1024;
 
-export function readCoursesFeed(p = COURSES_FEED_PATH) {
+export function readCoursesFeed(p = COURSES_FEED_PATH, key = 'courses') {
   if (!fs.existsSync(p)) {
     throw new Error(`courses-inline: ${p} is missing - the catalogue page would ship with no rows`);
   }
   const raw = fs.readFileSync(p, 'utf8');
   const parsed = JSON.parse(raw);
-  const rows = Array.isArray(parsed?.courses) ? parsed.courses : [];
+  const rows = Array.isArray(parsed?.[key]) ? parsed[key] : [];
   if (!rows.length) {
     throw new Error('courses-inline: the feed has no rows - refusing to inline an empty catalogue');
   }
   return { raw, rows: rows.length };
 }
 
-export function coursesFeedTag(p = COURSES_FEED_PATH, rel = 'courses/index.json') {
-  const { raw, rows } = readCoursesFeed(p);
+export function coursesFeedTag(p = COURSES_FEED_PATH, rel = 'courses/index.json', key = 'courses') {
+  const { raw, rows } = readCoursesFeed(p, key);
   const json = JSON.stringify({ [rel]: JSON.parse(raw) }).replace(/</g, '\\u003c');
   const tag = `<script type="application/json" id="${INLINE_TAG_ID}">${json}</script>`;
   if (Buffer.byteLength(tag) > COURSES_TAG_CEILING) {
@@ -67,7 +67,7 @@ export function injectCoursesTag(htmlPath, opts = {}) {
   if (html.includes(`id="${INLINE_TAG_ID}"`)) return { already: true };
   const { tag, rows, bytes } = opts.missing
     ? missingTag(opts.missing)
-    : coursesFeedTag();
+    : coursesFeedTag(opts.feedPath, opts.rel, opts.key);
   if (!html.includes('</body>')) {
     throw new Error(`courses-inline: ${htmlPath} has no </body> to put the feed before`);
   }

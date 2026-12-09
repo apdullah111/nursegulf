@@ -407,7 +407,15 @@ if (fs.existsSync(coursesPage)) {
   const inlined = injectCoursesTag(coursesPage);
   if (inlined.rows) console.log(`courses-inline: ${inlined.rows} rows, ${inlined.bytes} bytes in ${inlined.path}`);
 }
-for (const rel of ['events/index.json', 'diplomas/index.json']) {
+const eventsPage = path.join(DIST, 'events', 'index.html');
+const eventsFeed = path.join(DIST, 'events', 'index.json');
+if (fs.existsSync(eventsPage)) {
+  const e = fs.existsSync(eventsFeed)
+    ? injectCoursesTag(eventsPage, { feedPath: eventsFeed, rel: 'events/index.json', key: 'events' })
+    : injectCoursesTag(eventsPage, { missing: 'events/index.json' });
+  console.log(`events-inline: ${e.rows || 0} rows, ${e.bytes || 0} bytes in the events page`);
+}
+for (const rel of ['diplomas/index.json']) {
   const page = path.join(DIST, rel.split('/')[0], 'index.html');
   if (fs.existsSync(page) && !fs.existsSync(path.join(DIST, rel))) {
     const m = injectCoursesTag(page, { missing: rel });
