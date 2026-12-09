@@ -1189,7 +1189,7 @@
               "classification": "Expected",
               "source": null,
               "no_source_note": null,
-              "answer": "Take it from an arterial line where there is one, otherwise from a heparinised syringe after a good flush and a discard, with no air in the sample and the needle capped, and take it to the analyser at once because the values drift. Then read it as four numbers and a question: the pH tells you whether it is acid or alkaline, the carbon dioxide tells you whether the respiratory side is the cause, the bicarbonate tells you whether the metabolic side is, and the oxygen and the lactate tell you how bad the gas exchange and the perfusion are. The answer the panel wants is the sentence that says which side is responsible and whether the body is compensating.",
+              "answer": "Take it from an arterial line where there is one, otherwise from a heparinised syringe after a good flush and a discard, with no air in the sample and the needle capped, and take it to the analyser at once because the values drift. Then read it as four numbers and a question: the pH tells you whether it is acid or alkaline, the carbon dioxide tells you whether the respiratory side is the cause, the bicarbonate tells you whether the metabolic side is, and the oxygen and the lactate tell you how bad the gas exchange and the perfusion are. The answer the panel wants is the sentence that says which side is responsible and whether the body is compensating. The values to quote: pH 7.35 to 7.45, carbon dioxide 4.7 to 6.0 kPa (35 to 45 mmHg), oxygen 10.6 to 13.3 kPa (80 to 100 mmHg), bicarbonate 22 to 26 mmol/L, base excess -2 to +2, lactate under 2 mmol/L on arterial blood. Ranges differ slightly between analysers and by sex, so the range printed on your analyser's report is the one to read your patient against.",
               "rationale": "It tests whether the candidate reads the gas as a compensation story rather than four separate abnormal numbers.",
               "arabic": "إجراء غازات الدم الشرياني وقيمها",
               "verified_at": "2026-12-09",
@@ -2124,8 +2124,11 @@
             {
               "text": "What is the Braden Scale?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "NICE, Pressure ulcers: prevention and management (CG179), Recommendations 1.1.3 and 1.1.4: a validated scale such as the Braden scale, the Waterlow score or the Norton risk-assessment scale is considered to support clinical judgement when assessing pressure ulcer risk, and risk is reassessed if there is a change in clinical status; read 9 Dec 2026 (NICE copyright, all rights reserved)",
+                "url": "https://www.nice.org.uk/guidance/cg179/chapter/Recommendations"
+              },
+              "no_source_note": null,
               "answer": "A pressure injury risk score built from six subscales: sensory perception, moisture, activity, mobility, nutrition, and friction and shear. It runs from 6 to 23, and the lower the score the higher the risk. It is repeated on admission and whenever the patient's condition changes, and it drives the prevention plan rather than being filed.",
               "rationale": "Whether you use a risk tool to change care or to fill a form.",
               "arabic": "ما هو مقياس برايدن؟",
@@ -2182,8 +2185,11 @@
             {
               "text": "What are the nursing responsibilities before blood transfusion?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "NHS Blood and Transplant, Administration of blood components in adults: the bedside checks cross-check the tag, the unit label and the prescription and positively identify the patient by identity band and verbal confirmation, and pulse, temperature, blood pressure and respiratory rate are recorded up to an hour before, 15 minutes after commencing and within an hour of completion; read 9 Dec 2026 (no reuse terms stated in the copy read)",
+                "url": "https://nhsbtdbe.blob.core.windows.net/umbraco-assets-corp/20649/blood-component-administration-guide.pdf"
+              },
+              "no_source_note": null,
               "answer": "Confirm the order and that consent has been taken, do the bedside check with a second person against two identifiers and the unit's label (patient, unit number, blood group, expiry), take and record baseline observations, make sure the line is patent and the correct gauge, start the transfusion within the time the policy allows, and stay with the patient for the first fifteen minutes before the next set of observations.",
               "rationale": "The bedside check and the first fifteen minutes are where transfusion deaths are prevented.",
               "arabic": "ما هي مسؤوليات التمريض قبل نقل الدم؟",
@@ -2229,8 +2235,11 @@
             {
               "text": "What is the importance of accurate nursing documentation?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "Nursing and Midwifery Council, The Code: professional standards of practice and behaviour for nurses, midwives and nursing associates, section 10: keep clear and accurate records relevant to your practice, which includes but is not limited to patient records; read 9 Dec 2026 (Nursing and Midwifery Council copyright)",
+                "url": "https://www.nmc.org.uk/standards/code/read-the-code-online/"
+              },
+              "no_source_note": null,
               "answer": "The record is the only account of the care that survives the shift. It has to be contemporaneous, factual and objective, signed and timed, and it has to say what was observed, what was done, what was said and to whom, and what the response was. It supports the next decision, protects the patient, and is the legal record of your practice.",
               "rationale": "Documentation is where a good shift is either provable or lost, and it is the last question of many interviews for that reason.",
               "arabic": "ما أهمية التوثيق التمريضي الدقيق؟",
@@ -3110,8 +3119,11 @@
             {
               "text": "A patient develops a seizure. What are your nursing interventions?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "SIGN, Diagnosis and management of epilepsy in adults (SIGN 143, 2018), management of prolonged seizures including status epilepticus: a tonic-clonic seizure lasting five minutes or more is treated, with intervention indicated after five minutes of seizure, and definitions of status epilepticus varying between five and thirty minutes; read 9 Dec 2026 (no reuse terms stated in the copy read)",
+                "url": "https://www.sign.ac.uk/media/1079/sign143_2018.pdf"
+              },
+              "no_source_note": null,
               "answer": "Protect the head and clear the area, do not restrain or put anything in the mouth, note the time and the character of the movements, and give oxygen. Turn them into the recovery position when it stops, check the glucose and the observations, document what you saw, and call for help if it lasts beyond five minutes or repeats.",
               "rationale": "Safety, timing, oxygen, then documentation.",
               "arabic": "مريض أصيب بتشنج. ما هي تدخلاتك التمريضية؟",
@@ -3121,8 +3133,11 @@
             {
               "text": "A patient develops signs of sepsis. What will you do?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "Surviving Sepsis Campaign, Hour-1 Bundle: measure the lactate level, obtain blood cultures before antibiotics, give broad-spectrum antibiotics and begin rapid administration of 30 mL/kg crystalloid for hypotension or a lactate of 4 mmol/L or more, all within one hour of recognition; read 9 Dec 2026 (Society of Critical Care Medicine and the European Society of Intensive Care Medicine copyright, all rights reserved)",
+                "url": "https://sccm.org/SCCM/media/SCCM/PDFs/Surviving-Sepsis-Campaign-Hour-1-Bundle.pdf"
+              },
+              "no_source_note": null,
               "answer": "Recognise it early with the observations and the screening tool, and escalate at once, because the treatment is time-critical. Take cultures and lactate as ordered, give the broad-spectrum antibiotics and the fluids within the hour the bundle requires, and monitor the urine output, the pressure and the conscious level.",
               "rationale": "The hour matters: antibiotics and fluids are the intervention.",
               "arabic": "مريض ظهرت عليه علامات الإنتان. ماذا تفعل؟",
