@@ -933,7 +933,7 @@
               "classification": "Expected",
               "source": null,
               "no_source_note": null,
-              "answer": "Group them by what they do rather than in one list. Oxygen is a drug with a target range and it is prescribed. Aspirin and nitroglycerin belong to the chest pain pathway. Adrenaline is the arrest drug and the anaphylaxis drug, at very different doses and routes, which is exactly why it is a high-alert drug. Atropine is for the bradycardia that is causing a problem, amiodarone and adenosine are rhythm drugs, and dopamine and noradrenaline are the vasoactive infusions that run through a pump with a second checker. Furosemide is for the fluid overloaded patient and morphine for pain and for pulmonary oedema, both with their monitoring. The safety answer underneath all of them is the same: right patient, right drug, right dose, right route, right time, and a double check for anything on a pump or a high-alert list.",
+              "answer": "Group them by what they do rather than in one list. Oxygen is a drug with a target range and it is prescribed. Aspirin and nitroglycerin belong to the chest pain pathway. Adrenaline is the arrest drug and the anaphylaxis drug, at very different doses and routes, which is exactly why it is a high-alert drug. Atropine is for the bradycardia that is causing a problem, amiodarone and adenosine are rhythm drugs, and dopamine and noradrenaline are the vasoactive infusions that run through a pump with a second checker. Furosemide is for the fluid overloaded patient and morphine for pain, with its monitoring. It is no longer routine in pulmonary oedema: it eases the breathlessness but depresses ventilation and increases the chance of needing invasive ventilation, so it is not a routine treatment. The safety answer underneath all of them is the same: right patient, right drug, right dose, right route, right time, and a double check for anything on a pump or a high-alert list.",
               "rationale": "The list is a prompt for the candidate, and the panel is listening for the routes and doses that differ and for the pump check.",
               "arabic": "الأدوية المهمة في الطوارئ حسب البروتوكول",
               "verified_at": "2026-12-09",
@@ -1014,130 +1014,464 @@
           "title": "ICU topics, education team sheet",
           "questions": [
             {
-              "text": "Patient right & Education"
+              "text": "Patient right & Education",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Two things the ICU does differently from a ward. The right: the patient and family are told what is happening in words they can use, consent is taken for what needs consenting, they are involved in the plan as far as they can be, and confidentiality holds even when the bed space has no walls, which in practice means curtains, screens and not discussing a patient at the central desk by name. The education: the family is taught what the machines are doing and what the visiting rules are, and the patient who is awake is taught about their own lines, their sedation and their mobilisation, because the ICU stay is the start of a long recovery and the teaching starts on day one.",
+              "rationale": "It is the question where a candidate either treats the ICU as a technical place or as a place where a frightened family is standing in the corridor, and the second answer is the one that gets the job.",
+              "arabic": "حقوق المريض والتعليم في العناية المركزة",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Patient assessment"
+              "text": "Patient assessment",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "A full assessment rather than a set of observations: airway and the security of it, breathing with the ventilator settings and the saturation, circulation with the rhythm, the blood pressure, the perfusion and the urine output, neurology with the conscious level and the pupils, then the lines, the drains, the wound, the skin and the pain, and the chart to see the trend. The order matters because a patient who is deteriorating usually shows it in the trend before the single reading, and the handover you give should be the same order, so that the next nurse can follow the story.",
+              "rationale": "It tests whether the candidate assesses by system and reads trends, which is the whole of ICU nursing in one answer.",
+              "arabic": "تقييم المريض في العناية المركزة",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "BLS & ACLS"
+              "text": "BLS & ACLS",
+              "classification": "Expected",
+              "source": {
+                "label": "Resuscitation Council UK, adult basic and advanced life support guidelines (2021): 100-120 compressions a minute at 5-6 cm with 30 to 2, 120-150 J for the initial biphasic shock, adrenaline 1 mg after the third shock in a shockable rhythm and as soon as possible in a non-shockable one, amiodarone 300 mg after three shocks, and 2-minute cycles of compressions; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+                "url": "https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-advanced-life-support-guidelines"
+              },
+              "no_source_note": null,
+              "answer": "BLS is the same everywhere: recognise the arrest, call for help, compressions at 100 to 120 a minute at 5 to 6 cm with 30 compressions to 2 breaths, attach the defibrillator as soon as it arrives and shock a shockable rhythm, and keep the interruptions short. ACLS adds the team: a leader who names people to roles, a rhythm check every two minutes, adrenaline 1 mg after the third shock in a shockable rhythm and as soon as possible in a non-shockable one, amiodarone 300 mg after three shocks, and a search for the reversible cause while the compressions continue. The thing that is judged is not the algorithm but whether you can say who does what in the first thirty seconds.",
+              "rationale": "The panel listens for the team structure and for the drug timing that differs between shockable and non-shockable rhythms.",
+              "arabic": "الإنعاش الأساسي والمتقدم",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Receiving & Endorsement ICU (SBAR)"
+              "text": "Receiving & Endorsement ICU (SBAR)",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "SBAR, in that order and out loud, because the ICU handover is where the next shift's first hour is decided. Situation: who the patient is, the bed, the diagnosis and why they are here. Background: what brought them in, the operation or the admission, the lines and the ventilation. Assessment: the systems now, the trend over the shift, what is worrying you and what is stable. Recommendation: what you want the next nurse to watch, what is due in the next few hours, and what to call about. Then the receiver reads back the parts that matter and asks questions, and both of you look at the patient together before one of you leaves.",
+              "rationale": "The read-back and the look at the patient together are what separate a real handover from a recital.",
+              "arabic": "استلام وتسليم العناية المركزة بأسلوب SBAR",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "International patient safety goals"
+              "text": "International patient safety goals",
+              "classification": "Expected",
+              "source": {
+                "label": "Joint Commission International, International Patient Safety Goals (8th edition, effective 1 January 2025): identify patients correctly, improve effective communication, improve the safety of high-alert medications, ensure safe surgery and reduce the risk of health-care associated infections, with falls renumbered out of the goals chapter to AOP.02.00; read 9 Dec 2026 (Joint Commission International, all rights reserved)",
+                "url": "https://www.jointcommission.org/en/standards/international-patient-safety-goals"
+              },
+              "no_source_note": null,
+              "answer": "The five goals as the 8th edition has them: identify patients correctly, improve effective communication, improve the safety of high-alert medications, ensure safe surgery, and reduce the risk of health-care associated infections. In an ICU they are visible in particular places: two identifiers before every drug and every sample, the handover and the read-back as the communication goal, the high-alert infusions with their double checks and their pumps, and the bundles as the infection goal. Falls is no longer one of the goals; it sits in the Assessment of Patients chapter as AOP.02.00, which is worth knowing when a panel asks the list.",
+              "rationale": "It is the goal question again, asked in an ICU context, so the answer that places each goal in a real ICU practice is the one that lands.",
+              "arabic": "أهداف سلامة المريض الدولية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Glasgow coma scale (GCS)"
+              "text": "Glasgow coma scale (GCS)",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Three parts, each scored on its own and then added: eye opening, best verbal response and best motor response, out of fifteen in total, and written as E, V, M so that the next nurse can see which part changed rather than only the total. In an intubated patient the verbal score is recorded as intubated rather than guessed, and the motor score carries most of the information. The number on its own is less useful than the trend, and the trend is what you escalate.",
+              "rationale": "The intubated verbal score is the detail that shows the candidate has scored a real patient rather than read about it.",
+              "arabic": "مقياس غلاسكو للوعي",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Vital signs"
+              "text": "Vital signs",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "In an ICU the observations are a set rather than five numbers: the rhythm on the monitor, the blood pressure both ways where a line is in, the saturation against the oxygen or the ventilator setting, the respiratory rate from the ventilator, the temperature, the urine output by the hour, the conscious level, the pain score and the glucose. The set is recorded at the interval the unit sets and read as a trend, and what you escalate is a change in the pattern rather than a single number that looks odd.",
+              "rationale": "It rewards the answer that treats observations as a trend and knows the ICU adds urine output, conscious level and ventilator data to the ward set.",
+              "arabic": "العلامات الحيوية في العناية المركزة",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Wound dressing"
+              "text": "Wound dressing",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Clean gloves to take the old dressing off, the wound inspected and described before anything covers it again, then sterile gloves and a sterile field for the new one, cleaning from the clean area outwards with the solution the order says, and a dressing chosen for what the wound is doing rather than what is in the cupboard. The date, the time, the wound appearance and the dressing used go in the notes, and the ICU twist is that the dressing is done when the patient's other care allows it to stay undisturbed, because every time it comes off is a chance for infection and a chance for the tube to move.",
+              "rationale": "The description of the wound before the new dressing goes on is the part candidates skip, and it is the part the next nurse needs.",
+              "arabic": "تغيير ضماد الجرح",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Braden scale"
+              "text": "Braden scale",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Six things scored, and the total is used as a prompt rather than a verdict: sensory perception, moisture, activity, mobility, nutrition and friction and shear. A lower score means higher risk, and the score is what triggers the turning regimen, the surface the patient is on and the skin inspection interval in the unit's policy. What the panel wants to hear is that you score it on admission and when the patient changes, and that the score changes what you do that shift.",
+              "rationale": "It tests whether the scale is a form that gets filled or a decision that gets made.",
+              "arabic": "مقياس برايدن لتقييم خطر قرح الفراش",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Physical assessment"
+              "text": "Physical assessment",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The physical assessment in an ICU is a system-by-system examination you can do at the bedside and repeat: inspect the chest and the abdomen, auscultate the lungs and the heart and the bowel sounds, palpate the abdomen and the peripheral pulses, check the capillary refill and the temperature of the limbs, look at the pupils and the conscious level, and look at the skin over the pressure areas and under the devices. The point of doing it every shift rather than when something goes wrong is that you learn what this patient's normal sounds like, which is the only way to hear the change.",
+              "rationale": "It rewards a repeatable routine and the idea of a personal baseline, which is what a real ICU assessment is for.",
+              "arabic": "الفحص السريري الجسدي",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "ECG"
+              "text": "ECG",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Read it in an order so nothing dangerous is missed: rate, rhythm and whether there is a P wave for every QRS, the width of the QRS, then the ST segment and the T waves, and compare with the previous trace rather than with a textbook. In an ICU the trace is on the monitor continuously, so the skill is noticing a change and confirming it on a twelve-lead rather than diagnosing from three leads. The rhythms that change what you do at once are the ones that make the patient unstable, and the patient comes before the trace.",
+              "rationale": "It tests a method and the habit of comparing with the last trace, which is the ICU version of the skill.",
+              "arabic": "قراءة تخطيط القلب",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Ryle Insertions & Feeding"
+              "text": "Ryle Insertions & Feeding",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "A Ryle tube is a fine nasogastric tube for feeding and for drainage, and the safety is in the position check before anything goes down it: the mark at the nose, the pH of the aspirate or the X-ray confirmation the policy requires, and the tube secured so it cannot migrate. Feeding runs by pump at the rate and the regimen prescribed, with the head of the bed up, the residual and the tolerance checked as the policy says, the tube flushed before and after, and the feed stopped and the patient assessed if the abdomen distends or they vomit. The tube is re-checked after any episode of coughing, retching or retaping, because that is when it moves.",
+              "rationale": "The re-check after coughing is the answer that shows someone has managed a real tube.",
+              "arabic": "أنبوب رايل (الأنبوب الأنفي المعدي) والتغذية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Blood Transfusion"
+              "text": "Blood Transfusion",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Two people and a set of checks before the bag is spiked: the prescription, the unit and the patient's identity against the blood unit's label, the blood group, the expiry, and the patient's own history of reactions, with the observations recorded as a baseline. It runs through a filter set with saline, at the rate the order says, and the patient is watched closely at the start and at each set of observations, because most reactions show early. If there is a reaction the transfusion stops, the line is kept open with saline through new tubing, the doctor is called, the unit and the tubing are kept and returned, and the reaction is reported.",
+              "rationale": "The keep-the-line-and-keep-the-bag instruction is the practical detail that separates a trained answer.",
+              "arabic": "نقل الدم",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Sampling (urine - sputum - Blood) Culture"
+              "text": "Sampling (urine - sputum - Blood) Culture",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "A culture is only as good as the sample and the label: the right container for the site, the skin cleaned and the site allowed to dry, the specimen taken before the antibiotics where that is possible, and enough of it to grow something. The label goes on at the bedside with the patient's identifiers, the site, the time and who took it, and the request form matches it, because a mislabelled culture is worse than no culture: it gives a result that belongs to nobody and can lead to the wrong antibiotic. Urine, sputum and blood each have their own technique, and the commonest failure in all three is the label done at the desk.",
+              "rationale": "It is judged on the bedside label and the before-antibiotics timing, which are the two things that make a culture worth taking.",
+              "arabic": "أخذ العينات للزراعة: بول، بلغم، دم",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "CVP measuring"
+              "text": "CVP measuring",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The central venous pressure is read from the transducer at the level of the right atrium, with the patient positioned the same way each time, the line zeroed and the trace checked for the waveform, and the reading taken at end expiration. What it tells you is a trend rather than a number, and the trend is read next to the blood pressure, the urine output and the perfusion, because a single CVP in a ventilated patient is a weak signal on its own. If the trace is damped or the reading does not fit the patient, the line and the transducer are checked before the number is written.",
+              "rationale": "The zeroing, the level and the end-expiration timing are the technical answer, and the scepticism about a single number is the clinical one.",
+              "arabic": "قياس الضغط الوريدي المركزي",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "ABG procedure & values"
+              "text": "ABG procedure & values",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Take it from an arterial line where there is one, otherwise from a heparinised syringe after a good flush and a discard, with no air in the sample and the needle capped, and take it to the analyser at once because the values drift. Then read it as four numbers and a question: the pH tells you whether it is acid or alkaline, the carbon dioxide tells you whether the respiratory side is the cause, the bicarbonate tells you whether the metabolic side is, and the oxygen and the lactate tell you how bad the gas exchange and the perfusion are. The answer the panel wants is the sentence that says which side is responsible and whether the body is compensating.",
+              "rationale": "It tests whether the candidate reads the gas as a compensation story rather than four separate abnormal numbers.",
+              "arabic": "إجراء غازات الدم الشرياني وقيمها",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Allergy test"
+              "text": "Allergy test",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "An allergy test is done where resuscitation is possible, with the emergency drugs and the staff at hand, and with the patient's history taken first, because a previous reaction is the biggest risk factor for the next one. The skin is marked, the allergen introduced by the route and dose the protocol says, and the site and the patient are observed for the time the protocol sets, with the observations recorded. A reaction is treated as anaphylaxis, not observed further, and the result is documented with what was given, how much and when.",
+              "rationale": "The preparedness and the treat-as-anaphylaxis reflex are what the panel is testing; the technique is in the protocol.",
+              "arabic": "اختبار الحساسية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Extravasation"
+              "text": "Extravasation",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Stop the infusion, do not remove the cannula, and aspirate what you can back through it before taking it out, then elevate the limb and apply the warm or cold compress the protocol says for the drug that extravasated. Escalate at once, because some drugs, the vesicants, need an antidote infiltrated into the site and that is time-critical. Then document what drug, what volume, what the site looked like and when, mark the area and photograph it if the policy allows, and follow the patient up because the injury can develop over days.",
+              "rationale": "Do not remove the cannula and aspirate first is the answer that shows someone has been taught this properly.",
+              "arabic": "تسرب الدواء الوريدي خارج الوريد (Extravasation)",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Pre & post-operative care"
+              "text": "Pre & post-operative care",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Before: the consent, the site marked, the fasting and the fluids as ordered, the observations and the baseline bloods, the allergies, the thromboprophylaxis and the warming, and the family told where to wait. After: the airway and the breathing until they are awake, the pain, the wound and the drain, the urine output, the temperature, the nausea, the oxygen and the mobilisation plan, and the handover that says what was done and what the surgeon wants next. The one thing that must not be lost between the two is the plan for the analgesia and the fluids, because the first night is decided by them.",
+              "rationale": "The panel listens for the handover across the theatre-ICU boundary and for the analgesia plan, which is where the first night goes wrong.",
+              "arabic": "الرعاية قبل وبعد العملية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "ICU bundles (VAP - CLABSI - CAUTI - SSI)"
+              "text": "ICU bundles (VAP - CLABSI - CAUTI - SSI)",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Four bundles and the same logic in each: a small set of evidence-based steps done together every time, with a check that they were done. For ventilator-associated pneumonia it is head up, oral care, sedation held where it can be, the circuit left alone and the weaning assessed daily. For central line infection it is the insertion checklist, chlorhexidine skin preparation, full barrier at insertion, daily review of whether the line is still needed and the dressing and the hubs cared for. For catheter-associated urinary tract infection it is the indication reviewed daily and the earliest removal. For surgical site infection it is the prophylaxis timing, the skin preparation and the glucose and temperature.",
+              "rationale": "The answer that names the daily review in each bundle is the one that shows the candidate knows bundles are about stopping things as much as doing them.",
+              "arabic": "حزم العناية المركزة: الالتهاب الرئوي المرتبط بالمنفسة، عدوى الدم المرتبطة بالقسطرة، عدوى المسالك، عدوى الموقع الجراحي",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Mechanical ventilation"
+              "text": "Mechanical ventilation",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Mechanical ventilation is a set of settings and a set of questions. The settings: the mode, the tidal volume by predicted body weight, the rate, the positive end-expiratory pressure, the inspired oxygen and the alarm limits. The questions each shift: is the patient synchronous with the machine, what are the peak and plateau pressures doing, is the oxygen coming down, is the sedation being held and the weaning assessed, and is the tube secure at the depth it was taped at. The nurse's job is to notice the patient fighting the ventilator before the pressure alarm does, and to know that a sudden rise in pressure with a falling saturation is a problem in the tube or the chest, not a setting to change.",
+              "rationale": "The peak pressure and the fighting-the-machine answers are what separate a nurse who has looked after a ventilated patient from one who has read about it.",
+              "arabic": "التهوية الميكانيكية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "RASS Score"
+              "text": "RASS Score",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The Richmond Agitation-Sedation Scale runs from combative at the top to unarousable at the bottom, with zero being alert and calm, and it is scored by observing the patient, then speaking to them, then touching them, in that order. It is used to set and review a sedation target with the team rather than to record a number for its own sake, and the daily sedation hold exists to see what the patient does when the drug is lightened. The score, the target and what the patient did during the hold are what you hand over.",
+              "rationale": "The observation-then-voice-then-touch sequence and the sedation target are what the panel wants; the number alone is a form entry.",
+              "arabic": "مقياس ريتشموند للهياج والتهدئة (RASS)",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "D.C & cardioversion"
+              "text": "D.C & cardioversion",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Defibrillation is for the arrest: ventricular fibrillation or pulseless ventricular tachycardia, unsynchronised, a shock delivered as soon as the pads are on with the high energy the machine gives. Cardioversion is for an organised rhythm with a pulse, such as atrial fibrillation or flutter or a fast regular tachycardia that is making the patient unstable, and it is synchronised to the R wave so the shock does not land on the T wave. Cardioversion is a procedure with sedation and consent, defibrillation is an emergency without either, and mixing the two up is how a synchronised shock gets delivered to a patient who is already in arrest.",
+              "rationale": "The synchronised against unsynchronised distinction and the sedation that goes with one and not the other is the whole answer.",
+              "arabic": "الصدمة الكهربائية غير المتزامنة والتقويم المتزامن",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "High alert Medications"
+              "text": "High alert Medications",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "In an ICU the high-alert drugs are mostly infusions: insulin, heparin, the vasopressors, the sedatives and the opioids, plus concentrated potassium and any chemotherapy that comes through. The controls are what matter: a pump with a library and a hard limit, a double check of the drug, the concentration and the rate by two nurses, the line labelled at the pump, the patient's own dedicated lumen where the drug needs one, and a second check whenever the rate changes. The single most useful habit to describe is never leaving a syringe or a bag without a label on it, because in an ICU everything looks like everything else.",
+              "rationale": "It is the same question as the ward version with a sharper edge, and the pump library plus the line labelling is the ICU-specific answer.",
+              "arabic": "الأدوية عالية الخطورة في العناية المركزة",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Suction"
+              "text": "Suction",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Suction when there is an indication, not on a timetable: visible secretions, a rising airway pressure, a saw-tooth trace on the ventilator, a falling saturation or a patient who is coughing and cannot clear. Before it, explain to the patient if they are awake, pre-oxygenate, and have the suction working and the catheter the right size; during it, keep it short, watch the rhythm and the saturation, and stop if the heart rate drops; after it, let the patient recover, reassess the chest and record what came up and what it looked like. Suctioning a patient who does not need it costs them oxygen and gives them an infection.",
+              "rationale": "The indication rather than the routine, and the bradycardia to watch for, are what mark out someone who has done it.",
+              "arabic": "الشفط (سحب الإفرازات)",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "IV IG"
+              "text": "IV IG",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Intravenous immunoglobulin is a blood product and it is treated like one: the prescription and the indication checked, the batch and the expiry recorded, the patient's history of reactions and, where relevant, IgA deficiency noted, and the rate started slowly and increased only as the prescription allows. The patient is watched for the reactions it is known for, which include headache, flushing, fever, a fall in blood pressure and, later, renal and thrombotic problems, and the observations are recorded through the infusion. Any reaction means stopping it, keeping the line open and calling the doctor.",
+              "rationale": "Treating it as a blood product rather than as a bag of medicine is the answer the panel is listening for.",
+              "arabic": "الغلوبولين المناعي الوريدي",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Albumin infusion"
+              "text": "Albumin infusion",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Albumin is a volume expander and it is given for a reason written in the prescription, not because the number on the chart is low. It runs at the prescribed rate with the observations recorded, and the patient is watched for overload, which in an ICU means the rising central venous pressure, the falling saturation, the crackles and the oedema rather than only the blood pressure. Because it is a blood product the batch is recorded and any reaction is treated the same way as a transfusion reaction: stop, keep the line, call, keep the bag, report.",
+              "rationale": "The overload signs and the blood-product paperwork are the two halves of a safe answer.",
+              "arabic": "نقل الألبومين",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Chest tube care"
+              "text": "Chest tube care",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "A chest drain is kept below the level of the chest, upright, and with every connection taped and checked, because the complication to prevent is air or fluid going back in. Each shift you look at whether it is swinging with breathing and whether it is bubbling, at how much has drained and what it looks like, at the dressing and the skin, and at the patient's breathing, pain and saturation; you do not clamp it except for a specific reason in the unit's policy, and you never lift it above the chest. A sudden large drainage, a drain that stops swinging, or surgical emphysema spreading up the neck are all calls to the doctor now.",
+              "rationale": "Never clamp and never lift above the chest are the two rules that get candidates the job, and the sudden-drainage call is the third.",
+              "arabic": "العناية بأنبوب الصدر",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Angina & MI & DKA & Shock & Stroke"
+              "text": "Angina & MI & DKA & Shock & Stroke",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Each of these is a pathway rather than a diagnosis, and the first minute is the same: ABCDE, oxygen if needed, monitoring, and call for help early. Angina and MI: ECG and aspirin, and the STEMI pathway if the trace says so. DKA: fluids first, then the insulin infusion with potassium watched closely, and the reason for the DKA found. Shock: the type identified from the signs, then fluid, blood, antibiotics, adrenaline or vasopressors accordingly. Stroke: the time of onset established and the stroke pathway activated, with the glucose and the blood pressure checked on the way.",
+              "rationale": "The panel listens for the first action in each and for the one that is different, potassium in DKA and time of onset in stroke.",
+              "arabic": "الذبحة واحتشاء القلب والحُماض الكيتوني والصدمة والجلطة",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "p. embolism - edema"
+              "text": "p. embolism - edema",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "A pulmonary embolism shows as sudden breathlessness, pleuritic pain, a fast heart rate and a falling saturation, often with a risk factor in the history, and the response is oxygen, monitoring, an urgent doctor and the anticoagulation or thrombolysis the team decides, with the patient kept still and watched for the crash. Pulmonary oedema shows as breathlessness that is worse lying flat, crackles, frothy sputum and a falling saturation, and the response is sitting the patient up, oxygen, the diuretic and the nitrate the prescription allows, and watching the urine output. Both are respiratory emergencies with a cardiac cause, and the difference in the first move is sitting up and offloading fluid against oxygen and anticoagulation.",
+              "rationale": "It rewards separating the two patterns by their first move rather than reciting two lists of symptoms.",
+              "arabic": "الانسداد الرئوي والوذمة الرئوية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Colostomy Care"
+              "text": "Colostomy Care",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Look at the stoma before you look at the bag: colour, which should be pink and moist rather than dark or pale, size, whether it is protruding or retracting, and the skin around it, which should be intact and not excoriated. Then the appliance: measured so the opening fits the stoma rather than the old template, the skin cleaned and dried, the barrier prepared and pressed on for the time the product needs, and the bag emptied before it is full. The output is described, because the character and the volume of it are clinical information, and the patient is taught to do it themselves from the first day they are able.",
+              "rationale": "Assessing the stoma rather than the bag, and teaching the patient, is the difference between a task and nursing.",
+              "arabic": "العناية بفغر القولون",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Gastrostomy Care"
+              "text": "Gastrostomy Care",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The gastrostomy site is checked each shift for redness, leakage, pain and the position of the tube at its mark, and the skin around it is kept clean and dry without pulling the tube. Feeding runs as prescribed with the head of the bed up, the tube flushed before and after, the residual and the tolerance checked as the policy says, and the feed stopped if the abdomen distends or the patient vomits. The tube is rotated and checked as the unit's policy says, and any change in the length at the mark is reported rather than pushed back in.",
+              "rationale": "The mark at the skin and the do-not-push-it-back rule are the practical safety answers.",
+              "arabic": "العناية بفغر المعدة",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Pain Assessment (Pain Scale)"
+              "text": "Pain Assessment (Pain Scale)",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The scale depends on the patient: a number from zero to ten when they can tell you, the faces scale or the same number explained in their language when they cannot use words easily, and a behavioural tool such as the pain, agitation and delirium assessment when they are sedated or ventilated, because grimacing and guarding are the pain score of a patient who cannot speak. The score is recorded with what was given and when it was given, and it is reassessed after the intervention, because a pain score that is never rechecked is a number without a purpose. Pain that does not fit the operation is a finding to report, not a reason to increase the opioid.",
+              "rationale": "The reassessment and the behavioural tool for the sedated patient are what separate a trained answer from a scale name.",
+              "arabic": "تقييم الألم ومقاييسه",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Fall Risk Assessment"
+              "text": "Fall Risk Assessment",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Assessed on admission and again whenever something changes: the sedation, the mobility, the drugs, the delirium, the transfer back from theatre. The tool the unit uses gives a score, and the score triggers a set of things rather than a note: the bed low and braked, the call bell in reach, the non-slip footwear, the space clear, the patient orientated to where they are, and the supervision the score says they need. In an ICU the risk is highest in the patient who is being weaned and mobilised, which is exactly the patient everyone is pleased about.",
+              "rationale": "The weaned and mobilised patient as the highest risk is the ICU-specific insight the panel is listening for.",
+              "arabic": "تقييم خطر السقوط",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Electrolyte Imbalance"
+              "text": "Electrolyte Imbalance",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Sodium, potassium, calcium and magnesium, each with its own symptoms and its own danger. Potassium is the one that kills: the ECG changes as it rises, the patient can be asymptomatic until the rhythm goes, and replacement is given at the rate and by the route the prescription says with the cardiac monitor on and the level rechecked. Sodium problems are corrected slowly and the rate of correction matters more than the number, calcium shows as tingling, cramps and a long QT, and magnesium explains a low calcium or a resistant low potassium. The answer the panel wants is the one that says which electrolyte you would correct first in a monitored patient and why.",
+              "rationale": "Naming potassium and the rate of correction is what shows the candidate has actually managed an electrolyte problem.",
+              "arabic": "اختلال الأملاح (الشوارد)",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "National Safety Requirement (NSR)"
+              "text": "National Safety Requirement (NSR)",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The national safety requirements are the standards the hospital is surveyed against by the national accreditation body, and in practice they arrive on the ward as policies, audits, KPIs and mandatory reporting rather than as a document you read once. What a nurse does with them: follow the policy that came from the standard, document what the audit will look for, report the incident even when it is your own, and know which indicators the unit is being measured on this quarter. If a panel asks for a specific requirement, the honest answer names the policy and the audit rather than reciting a clause.",
+              "rationale": "It rewards the candidate who knows how a national standard reaches the bedside rather than one who can quote a clause number.",
+              "arabic": "المتطلبات الوطنية للسلامة",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "IV Fluid"
+              "text": "IV Fluid",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Fluids are a drug with a prescription, a rate and a risk. The prescription is checked for the type, the volume and the rate, the bag is checked for the drug and the expiry and labelled with the time it started, and the site is checked before and during the infusion. In an ICU the assessment is the point: the urine output, the blood pressure, the central venous pressure where there is one, the lung sounds, the oedema and the daily weight tell you whether the fluid is going where it is needed. Overload is the complication nurses cause, so the answer that names it is the one that lands.",
+              "rationale": "Naming overload as the nurse's own complication is the mark of someone who has watched it happen.",
+              "arabic": "السوائل الوريدية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "OVR"
+              "text": "O2 Therapy",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Oxygen is prescribed to a target range rather than given because the saturation looks low, and the target depends on the patient: the ones at risk of retaining carbon dioxide are held to a lower target than everyone else, and that is written in the prescription. The device is chosen for the target and the patient's effort, from a nasal cannula through a fixed-performance mask to high-flow therapy and non-invasive ventilation, with humidification where the flow needs it. The saturation, the device, the flow and the patient's work of breathing are recorded together, because a saturation without the device and the flow tells the next nurse nothing.",
+              "rationale": "Oxygen as a prescribed drug with a target range, and the carbon dioxide retainers, is the answer that separates a trained nurse from a helpful one.",
+              "arabic": "العلاج بالأكسجين",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "O2 Therapy"
+              "text": "5 moment of hand hygiene",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Your 5 Moments for Hand Hygiene (poster): before touching a patient, before a clean or aseptic procedure, after body fluid exposure risk and after glove removal, after touching a patient, and after touching patient surroundings; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://cdn.who.int/media/docs/default-source/integrated-health-services-%28ihs%29/infection-prevention-and-control/your-5-moments-for-hand-hygiene-poster.pdf"
+              },
+              "no_source_note": null,
+              "answer": "Five moments: before touching a patient, before a clean or aseptic procedure, after a body fluid exposure risk and after the gloves come off, after touching a patient, and after touching the patient's surroundings. In an ICU the moments are dense, because one nurse touches several patients, their lines and their machines in a shift, and the moment that gets missed is the one after touching the surroundings, the ventilator, the pump and the bed rail. Alcohol rub when the hands are not visibly soiled, soap and water when they are, and gloves never instead of either.",
+              "rationale": "The ICU-specific insight is which moment gets missed, and that is what makes the answer sound like the unit rather than a poster.",
+              "arabic": "لحظات نظافة اليدين الخمس",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "5 moment of hand hygiene"
+              "text": "Post Mortem Care & Palliative Care",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "After death the care is for the patient's dignity and for the family, in that order: the death verified and documented by the doctor, the family told and given time and privacy with the patient, the lines and tubes removed as the policy allows, the patient washed and positioned and the room made presentable, and the property listed and handed over with a signature. In palliative care the same principle runs through the last days: comfort rather than measurement, the pain, the breathlessness, the secretions, the mouth care and the anxiety treated, the family included, and the conversations documented so that the next shift does not have to ask again. What a panel listens for is whether you can say the word dying without flinching.",
+              "rationale": "It is a question about composure as much as procedure, and the answer that stays practical is the one that sounds experienced.",
+              "arabic": "رعاية ما بعد الوفاة والرعاية التلطيفية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Post Mortem Care & Palliative Care"
-            },
-            {
-              "text": "Different Between RRT & Code Blue"
+              "text": "Different Between RRT & Code Blue",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The rapid response team is called for a patient who is deteriorating but has a pulse: the nurse at the bedside is worried, the observations meet the escalation criteria, and the team comes to the bedside to assess and decide whether the patient needs a higher level of care. The code blue team is called for the patient who has arrested and needs resuscitation now, and it arrives with the crash cart and takes over the arrest. The two calls have different triggers and different teams, and the skill being tested is knowing which one you need and being willing to make the call early, because the commonest failure in both is waiting.",
+              "rationale": "The willingness to call early is the answer the panel wants, and the distinction between deteriorating and arrested is the clinical part.",
+              "arabic": "الفرق بين فريق الاستجابة السريعة وفريق الكود الأزرق",
+              "verified_at": "2026-12-09",
+              "overlap": null
             }
           ]
         },
@@ -1145,55 +1479,194 @@
           "title": "Ward topics, education team sheet",
           "questions": [
             {
-              "text": "Patient education"
+              "text": "Patient education",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Ward patient education is short, specific and repeated, because the patient is tired and the family is doing the remembering. It covers what is wrong and what the plan is in plain words, the medicines and what each is for, the mobilisation and the breathing exercises that prevent the complications, the wound or the device they are going home with and how to look after it, the warning signs that mean come back, and who to call. You teach it, you ask them to say it back, and you write in the notes what you taught and what they understood, because the read-back is the only proof it landed.",
+              "rationale": "The teach-back and the documentation of what was understood are what the panel listens for; a leaflet handed over is not education.",
+              "arabic": "تعليم المريض في القسم",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Patient right"
+              "text": "Patient right",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "On a ward the right shows up in small transactions: being told who you are and what you are about to do before you do it, being asked before a procedure rather than after, being given the choice to refuse and having that refusal respected and documented, privacy when the curtains are open and confidentiality at the desk, and access to their own records and to an interpreter when they need one. The right that is most often breached by a busy nurse is the right to be told what is happening, which costs a sentence and is the one patients complain about.",
+              "rationale": "It rewards the answer that turns rights into the ordinary moments of a shift rather than a charter recited from memory.",
+              "arabic": "حقوق المريض",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Documentation (N. Notes - N. Care Plane)"
+              "text": "Documentation (N. Notes - N. Care Plane)",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The nursing notes are a legal record and a clinical one: what you observed, what you did, what the patient said, what you told the doctor and what came back, written at the time and signed, in the order it happened. The care plan is the same information as a plan rather than a diary: the problem, the goal, the intervention and the review date, so that the next shift knows what is being tried and whether it is working. The habit that makes both good is writing what a colleague who has never met the patient would need at three in the morning, and never writing an opinion you would not say out loud.",
+              "rationale": "The three-in-the-morning test is the line that shows the candidate has thought about why the record exists.",
+              "arabic": "التوثيق: ملاحظات التمريض وخطة الرعاية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Patient connections care"
+              "text": "Patient connections care",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Every line, tube and drain is a connection that can be pulled, blocked or infected, so each shift you check what it is, where it goes, whether it is still needed, and what it looks like at the skin. The dressing is dated, the line is labelled with what is running through it, the tubing is traced back to the patient before a drug goes in, and the pump is checked against the prescription. Anything that is no longer needed comes out, because the commonest ward infection is the device nobody remembered to remove.",
+              "rationale": "The remove-what-is-not-needed habit is the answer that shows the nurse understands device care as an infection decision.",
+              "arabic": "العناية بالوصلات والخطوط",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Care For Bedridden patient"
+              "text": "Care For Bedridden patient",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The bedridden patient is a schedule rather than a task: turn and reposition at the interval the assessment sets, inspect the skin at every turn and record what you see, keep the heels off the surface, keep the skin clean and dry, and use the surface and the cushions the assessment calls for. On top of the skin: the breathing exercises and the sitting up that prevent chest infection, the movement and hydration that prevent constipation, the passive and active exercises for the joints, the mouth care, the eye care and the pressure area under the oxygen tubing and the catheter. The family can be taught half of it, and the patient who is turned by the same two nurses each time is turned better.",
+              "rationale": "It tests whether the candidate thinks in prevention schedules rather than in tasks completed.",
+              "arabic": "رعاية المريض طريح الفراش",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Ryle feeding & N. management"
+              "text": "Ryle feeding & N. management",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "A Ryle tube on a ward is for feeding or for drainage, and the safety is in the position check before every use: the mark at the nose, the pH of the aspirate or the X-ray the policy requires, and the tube secured so it cannot migrate. Feeding runs at the prescribed rate with the head of the bed up, the residual and the tolerance checked as the policy says, the tube flushed before and after, and the feed stopped if the abdomen distends or the patient vomits. The tube is re-checked after coughing, retching or retaping, and the patient's mouth is cared for because a tube down the nose means a mouth that is not being used.",
+              "rationale": "The re-check after coughing and the mouth care are the two details that show someone has actually nursed a feeding tube.",
+              "arabic": "التغذية بالأنبوب الأنفي المعدي والعناية به",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Sampling (urine - sputum)"
+              "text": "Sampling (urine - sputum)",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "For urine and sputum the sample is only as good as the technique and the label. Urine: the correct container, a midstream or a catheter sample taken as the policy says, never from the drainage bag, and the label at the bedside with the patient's identifiers, the time and the site. Sputum: taken before the antibiotics where possible, from a deep cough rather than saliva, into a sterile pot, and the patient taught the difference between sputum and spit. Both are labelled where they are taken, because a specimen labelled at the desk is a result that may belong to the wrong patient.",
+              "rationale": "The never-from-the-bag rule for urine and the sputum-not-saliva teaching are the practical answers.",
+              "arabic": "أخذ عينات البول والبلغم",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "CVP measuring & complication"
+              "text": "CVP measuring & complication",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "The CVP is read from the transducer at the level of the right atrium, with the patient positioned the same way each time, the line zeroed, the trace checked for a waveform, and the reading taken at end expiration. On a ward it is a trend read next to the blood pressure, the urine output and the perfusion rather than a number on its own. The complications to name are the ones that come with the line rather than the reading: infection, pneumothorax at insertion, air embolism, thrombosis, and a damped or wrongly zeroed trace that gives a number nobody should act on.",
+              "rationale": "The complications belong to the line, not the measurement, and saying so is what marks the experienced answer.",
+              "arabic": "قياس الضغط الوريدي المركزي ومضاعفاته",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "TPN- PT. Monitoring"
+              "text": "TPN- PT. Monitoring",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "Total parenteral nutrition is a prescription with a rate and a clock: the bag is checked against the prescription, the line is dedicated, the infusion runs at the rate ordered and never sped up to catch up, and the bag is changed as the policy says with the tubing. The monitoring is the point: the blood glucose, the electrolytes, the weight, the fluid balance and the liver function are checked on the schedule, and the catheter site is inspected every shift for infection, because a TPN line is a line. The patient is watched for the hyperglycaemia and the refeeding that a sudden start or a sudden stop can cause, and it is never stopped abruptly without the team's plan.",
+              "rationale": "Never speed it up to catch up and never stop it abruptly are the two answers that show experience.",
+              "arabic": "التغذية الوريدية الكاملة ومراقبة المريض",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "High alert drugs - 10 rights of medications"
+              "text": "High alert drugs - 10 rights of medications",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "High-alert drugs are the ones where a small error does a lot of harm: insulin, heparin, concentrated potassium, opioids, chemotherapy and adrenaline are the usual list, and every hospital adds to it. The ten rights are the familiar five, right patient, drug, dose, route and time, plus the ones that catch the errors the five miss: the right documentation, the right reason, the right to refuse, the right assessment and the right response or evaluation. In practice the controls are what matter, a second checker for a calculation or a pump, tall-man lettering on the labels, read-back of a verbal order, and never leaving a drawn-up syringe unlabelled.",
+              "rationale": "The extra five rights and the double check are what separate a candidate who has been taught the list from one who has used it.",
+              "arabic": "الأدوية عالية الخطورة وحقوق إعطاء الدواء العشرة",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Chest tube care & complication"
+              "text": "Chest tube care & complication",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "A chest drain on a ward is kept upright and below the level of the chest, with every connection taped, and it is never lifted above the chest or clamped without a specific instruction, because the complication to prevent is air or fluid going back in. Each shift you look at whether it swings with breathing, whether it bubbles, how much has drained and what it looks like, and at the dressing and the skin around it. The complications to name are a drain that stops swinging, a sudden large drainage or a sudden stop, surgical emphysema spreading up the neck, a blocked or kinked tube, infection at the site and, if it is pulled out, the emergency of a patient who needs it re-sited at once.",
+              "rationale": "The pulled-out drain as an emergency and the never-clamp rule are what a ward panel listens for.",
+              "arabic": "العناية بأنبوب الصدر ومضاعفاته",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "DKA (S & S - management)"
+              "text": "DKA (S & S - management)",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "DKA shows as the high glucose, the ketones, the acidosis on the gas, the deep sighing breathing, the dehydration, the abdominal pain and the smell on the breath, often in a patient who has been ill, missed insulin or has an infection. The management is fluids first, then the fixed-rate insulin infusion, with the potassium watched closely because the insulin drives it down, the glucose and the ketones checked hourly, the precipitant found and treated, and the patient on a monitor. The two errors to describe are giving a bolus of insulin before the fluids and forgetting the potassium, and both are what the panel is listening for.",
+              "rationale": "Fluids first and the potassium are the two clinical points that decide whether the answer sounds safe.",
+              "arabic": "الحُماض الكيتوني السكري: العلامات والتدبير",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "5 moments of hand hygiene"
+              "text": "5 moments of hand hygiene",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Your 5 Moments for Hand Hygiene (poster): before touching a patient, before a clean or aseptic procedure, after body fluid exposure risk and after glove removal, after touching a patient, and after touching patient surroundings; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://cdn.who.int/media/docs/default-source/integrated-health-services-%28ihs%29/infection-prevention-and-control/your-5-moments-for-hand-hygiene-poster.pdf"
+              },
+              "no_source_note": null,
+              "answer": "Five moments: before touching a patient, before a clean or aseptic procedure, after a body fluid exposure risk and after the gloves come off, after touching a patient, and after touching the patient's surroundings. On a ward the last one is the one that gets missed, at the end of a round when the hands have been on the bed rail, the locker and the chart, and it is the one that carries the organism to the next patient. Alcohol rub when the hands are not visibly soiled, soap and water when they are, and gloves instead of neither.",
+              "rationale": "The moment that gets missed on a ward is the surroundings, and naming it is what makes the answer local rather than recited.",
+              "arabic": "لحظات نظافة اليدين الخمس",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Urinary catheter care"
+              "text": "Urinary catheter care",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "A urinary catheter is cared for by deciding every day whether it is still needed, because the commonest hospital infection is the one that comes with a catheter nobody reviewed. The bag stays below the bladder and off the floor, the tubing is not kinked and the bag is emptied with a separate container for each patient, the meatus is washed daily with soap and water rather than antiseptic, and the bag is changed on the schedule the policy sets. The signs to report are the new confusion, the fever, the flank pain and the changed urine, and the answer to give a panel is that a catheter that is not needed is the one to remove.",
+              "rationale": "Daily review and the meatus with soap and water rather than antiseptic are the two answers that show current practice.",
+              "arabic": "العناية بالقسطرة البولية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "Tracheostomy care"
+              "text": "Tracheostomy care",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "A tracheostomy is an airway before it is a wound: the tapes are secure at the right tightness, the stoma is cleaned and dried and the dressing changed as the policy says, and the inner cannula is cleaned or changed on schedule. Suction only when indicated, with the right size catheter and the depth marked, and the patient watched for the bradycardia and the desaturation that suctioning causes. At the bedside there is a spare tracheostomy of the same size, a bag and mask, suction and the call for help, because a blocked or displaced tube is an airway emergency, and the humidification and the mouth care matter more than they look.",
+              "rationale": "The spare tube at the bedside and the blocked-or-displaced emergency are the answers that show the candidate has looked after one.",
+              "arabic": "العناية بفتحة القصبة الهوائية",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "DVT N. Management"
+              "text": "DVT N. Management",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "DVT is prevented rather than treated: the risk assessed on admission and again when the patient changes, then the mechanical prophylaxis, the stockings or the intermittent compression as prescribed, the early mobilisation, the hydration, and the exercises taught to the patient in bed. The pharmacological prophylaxis is prescribed and given on time, with the renal function and the bleeding risk checked as the prescription requires. The signs to report are the new unilateral swelling, the calf pain and the warmth, and the answer to give is that a suspected DVT is reported and not massaged, because the danger is the clot that travels.",
+              "rationale": "The do-not-massage rule and the risk reassessment are what separate a ward answer from a textbook one.",
+              "arabic": "الوقاية من الجلطة الوريدية العميقة وتدبيرها",
+              "verified_at": "2026-12-09",
+              "overlap": null
             },
             {
-              "text": "SBAR"
+              "text": "SBAR",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": null,
+              "answer": "SBAR is the handover and the phone call: Situation, who the patient is and what is wrong now; Background, why they are in and what has been done; Assessment, what you have found and what you think; Recommendation, what you want the doctor to do and by when. It is used for the routine handover and for the call for help at three in the morning, and the difference it makes is that the doctor arrives or answers knowing what they are walking into. The receiver reads back the instruction, and you write what you were told and what you did about it.",
+              "rationale": "The read-back and the documentation of the instruction are the parts that make SBAR safe rather than merely organised.",
+              "arabic": "أسلوب SBAR في التسليم والاتصال",
+              "verified_at": "2026-12-09",
+              "overlap": null
             }
           ]
         },
@@ -2063,8 +2536,11 @@
             {
               "text": "What are the principles of the ABCDE assessment?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "Resuscitation Council UK, The ABCDE Approach (updated July 2024): assess and treat in Airway, Breathing, Circulation, Disability, Exposure order, treating a life-threatening problem before moving to the next, with the assessment repeated after every intervention; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+                "url": "https://www.resus.org.uk/library/abcde-approach"
+              },
+              "no_source_note": null,
               "answer": "Airway, breathing, circulation, disability and exposure, in that order, and you treat each problem before you move to the next. It is repeated after every intervention and whenever the patient changes, because a patient who was stable two minutes ago may not be now.",
               "rationale": "The order and the reassessment are the two things being tested.",
               "arabic": "ما هي مبادئ تقييم ABCDE؟",
@@ -2096,8 +2572,11 @@
             {
               "text": "How do you manage an anaphylactic reaction?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "Resuscitation Council UK, Emergency treatment of anaphylaxis: guidelines for healthcare providers (May 2021): intramuscular adrenaline is first-line, 500 micrograms (0.5 mL of 1 mg/mL) for adults and children over 12, given into the anterolateral thigh and repeated after 5 minutes if airway, breathing or circulation problems persist, with the patient laid flat and the legs raised; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+                "url": "https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf"
+              },
+              "no_source_note": null,
               "answer": "Stop the trigger, call for help, and give adrenaline intramuscularly into the outer thigh at once, 0.5 mg of 1 in 1000 for an adult, repeated after five minutes if there is no improvement. Lay the patient flat with the legs raised, give high-flow oxygen, start a fluid bolus, monitor continuously, and add antihistamine and steroid only after adrenaline.",
               "rationale": "Adrenaline first and intramuscular is the answer; everything else is second line.",
               "arabic": "كيف تدير تفاعل التأق (Anaphylaxis)؟",
@@ -2107,8 +2586,11 @@
             {
               "text": "What are the initial interventions for stroke?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "NICE, Stroke and transient ischaemic attack in over 16s (NG128), Recommendations: thrombectomy offered as soon as possible and within 6 hours of onset, and up to 24 hours for people last known to be well between 6 and 24 hours earlier on imaging selection, which is why the time the patient was last known well decides the treatment; read 9 Dec 2026 (NICE copyright, all rights reserved)",
+                "url": "https://www.nice.org.uk/guidance/ng128/chapter/Recommendations"
+              },
+              "no_source_note": null,
               "answer": "Note the exact time the symptoms started or the patient was last seen well, because it decides the treatment. Airway and oxygen if needed, check and correct the glucose, keep the patient nil by mouth, do not lower the blood pressure unless it is very high, and get an urgent CT to separate a clot from a bleed before any aspirin.",
               "rationale": "The time of onset and the CT come before any drug.",
               "arabic": "ما هي التدخلات الأولية للسكتة الدماغية؟",
@@ -2250,8 +2732,11 @@
             {
               "text": "What is the management of anaphylactic shock?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "Resuscitation Council UK, Emergency treatment of anaphylaxis: guidelines for healthcare providers (May 2021): intramuscular adrenaline is first-line, 500 micrograms (0.5 mL of 1 mg/mL) for adults and children over 12, given into the anterolateral thigh and repeated after 5 minutes if airway, breathing or circulation problems persist, with the patient laid flat and the legs raised; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+                "url": "https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf"
+              },
+              "no_source_note": null,
               "answer": "Adrenaline intramuscularly first, into the outer thigh, repeated every five minutes as needed, with the trigger removed, the patient flat with the legs raised, high-flow oxygen and a rapid fluid bolus. Monitor continuously and call for the arrest team, because the airway can close within minutes.",
               "rationale": "Same answer as the anaphylaxis question: adrenaline, intramuscular, immediately.",
               "arabic": "ما هو تدبير الصدمة التحسسية؟",
@@ -3103,7 +3588,7 @@
             },
             {
               "text": "IPSG - International Patient Safety Goals",
-              "answer": "Identify patients correctly, improve effective communication, improve the safety of high-alert medications, ensure safe surgery, reduce the risk of health-care-associated infection, and reduce the risk of harm from falls. Each is met by a practice you can name at the bedside."
+              "answer": "Identify patients correctly, improve effective communication, improve the safety of high-alert medications, ensure safe surgery, reduce the risk of health-care-associated infection, and reduce the risk of harm from falls. Each is met by a practice you can name at the bedside. That is the 7th-edition set; the 8th edition, effective 1 January 2025, has five goals, and falls moved out of the goals into AOP.02.00 as a fall-risk standard, so quote the set your hospital is surveyed against."
             },
             {
               "text": "Bundles",
@@ -4574,7 +5059,7 @@
           "questions": [
             {
               "text": "What are the 6 International Patient Safety Goals (IPSG)?",
-              "answer": "Identify patients correctly; improve effective communication; improve the safety of high-alert medications; ensure safe surgery with the right patient, site and procedure; reduce the risk of health-care-associated infection; and reduce the risk of patient harm from falls. Each goal is met by a practice you can name, such as two identifiers at the bedside, a read-back on a telephone order, and a time-out before the incision."
+              "answer": "Identify patients correctly; improve effective communication; improve the safety of high-alert medications; ensure safe surgery with the right patient, site and procedure; reduce the risk of health-care-associated infection; and reduce the risk of patient harm from falls. Each goal is met by a practice you can name, such as two identifiers at the bedside, a read-back on a telephone order, and a time-out before the incision. That is the 7th-edition set; the 8th edition, effective 1 January 2025, has five goals, and falls moved out of the goals into AOP.02.00 as a fall-risk standard, so quote the set your hospital is surveyed against."
             },
             {
               "text": "What are the different types of isolation precautions?",
@@ -5843,7 +6328,7 @@
             },
             {
               "text": "What are the International Patient Safety Goals?",
-              "answer": "Identify patients correctly, improve effective communication, improve the safety of high-alert medications, ensure safe surgery, reduce the risk of health-care-associated infection, and reduce the risk of harm from falls. Each is met by a practice you can name at the bedside."
+              "answer": "Identify patients correctly, improve effective communication, improve the safety of high-alert medications, ensure safe surgery, reduce the risk of health-care-associated infection, and reduce the risk of harm from falls. Each is met by a practice you can name at the bedside. That is the 7th-edition set; the 8th edition, effective 1 January 2025, has five goals, and falls moved out of the goals into AOP.02.00 as a fall-risk standard, so quote the set your hospital is surveyed against."
             },
             {
               "text": "What are the 5 Moments of Hand Hygiene?",
@@ -6463,7 +6948,7 @@
             },
             {
               "text": "International Patient Safety Goals (IPSG)",
-              "answer": "Identify patients correctly, improve effective communication, improve the safety of high-alert medications, ensure safe surgery, reduce the risk of health-care-associated infection, and reduce the risk of harm from falls. Each is met by a practice you can name at the bedside."
+              "answer": "Identify patients correctly, improve effective communication, improve the safety of high-alert medications, ensure safe surgery, reduce the risk of health-care-associated infection, and reduce the risk of harm from falls. Each is met by a practice you can name at the bedside. That is the 7th-edition set; the 8th edition, effective 1 January 2025, has five goals, and falls moved out of the goals into AOP.02.00 as a fall-risk standard, so quote the set your hospital is surveyed against."
             },
             {
               "text": "Blood transfusion and its complications",
@@ -6516,7 +7001,7 @@
             },
             {
               "text": "The International Patient Safety Goals in detail.",
-              "answer": "Each goal has a practice attached: two identifiers at the bedside for identification; a read-back for verbal and telephone orders; independent double checks and clear labelling for high-alert medicines; a time-out with the site marked for surgery; hand hygiene and aseptic technique for infection; and a falls risk assessment with the interventions that follow it."
+              "answer": "Each goal has a practice attached: two identifiers at the bedside for identification; a read-back for verbal and telephone orders; independent double checks and clear labelling for high-alert medicines; a time-out with the site marked for surgery; hand hygiene and aseptic technique for infection; and a falls risk assessment with the interventions that follow it. That is the 7th-edition set; the 8th edition, effective 1 January 2025, has five goals, and falls moved out of the goals into AOP.02.00 as a fall-risk standard, so quote the set your hospital is surveyed against."
             },
             {
               "text": "Infection control and standard precautions.",
