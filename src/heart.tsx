@@ -8,6 +8,8 @@ const Heart3D = React.lazy(() => {
 
 /** Anatomical hero: the Human Reference Atlas heart in natural tissue colour,
     with pointer parallax. Nothing is drawn in its place before it arrives. */
+const BASE = (import.meta as any).env?.BASE_URL || '/';
+
 export function Heart() {
   const ref = useRef<HTMLDivElement | null>(null);
   /* A still of the frame the canvas draws first. It lives here, not inside Heart3D,
@@ -78,13 +80,28 @@ export function Heart() {
       <div className="heart-3d">
         {/* nothing stands in for the model: the hero stays empty until the
             anatomical heart itself is on screen, so no other heart is ever seen */}
-        <img
-          ref={posterRef}
-          className="heart-poster"
-          src={((import.meta as any).env?.BASE_URL || '/') + 'models/heart-poster.webp'}
-          alt=""
-          decoding="async"
-        />
+        {/* One still per fill the hero uses. The canvas sizes the specimen from --heart-fill, and a
+            still that is a different size from the canvas it fades into is a visible twitch on the
+            first element on the page. Each source is the hero's own frame at that breakpoint, so
+            the two agree at every width the site serves; only the one the browser picks is
+            downloaded. The order matters: <picture> takes the first source that matches, while the
+            stylesheet takes the last rule that matches, so the most specific query comes first.
+            The plain src is the widest-tier still and the fallback for a browser without picture. */}
+        <picture>
+          <source media="(max-width: 600px) and (max-height: 660px)" srcSet={BASE + 'models/heart-poster-55.webp'} />
+          <source media="(max-width: 600px) and (max-height: 740px)" srcSet={BASE + 'models/heart-poster-60.webp'} />
+          <source media="(max-width: 600px)" srcSet={BASE + 'models/heart-poster-70.webp'} />
+          <source media="(min-width: 1120px)" srcSet={BASE + 'models/heart-poster-62.webp'} />
+          <source media="(min-width: 920px) and (max-width: 1119px)" srcSet={BASE + 'models/heart-poster-70.webp'} />
+          <source media="(max-width: 919px)" srcSet={BASE + 'models/heart-poster.webp'} />
+          <img
+            ref={posterRef}
+            className="heart-poster"
+            src={BASE + 'models/heart-poster.webp'}
+            alt=""
+            decoding="async"
+          />
+        </picture>
         {mount3d && <React.Suspense fallback={null}><Heart3D onFirstFrame={() => posterRef.current?.classList.add('is-gone')} /></React.Suspense>}
       </div>
       {!posterOnly && (
