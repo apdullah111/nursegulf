@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 /**
  * Served-HTML text for the 24 section routes: /learn/<section>/ and /practice/<section>/.
  *
@@ -14,6 +16,64 @@
  */
 
 const TRACK_LABEL = { gulf: 'SNLE', nclex: 'NCLEX-RN' };
+
+/* The bank itself, read at build time, because the study screen states what a section covers and the
+   served HTML said only its weight. Read from public/bank rather than typed: the topics and the item
+   mix are what the bank holds today, and they change when the bank does. */
+const TYPE_LABEL = {
+  mcq: 'multiple choice', sata: 'select-all-that-apply', cloze: 'cloze',
+  highlight: 'highlight', matrix: 'matrix', case_study: 'case study', bowtie: 'bowtie',
+};
+const plural = (n, one, many) => `${Number(n).toLocaleString('en-US')} ${n === 1 ? one : many}`;
+const human = (s) => String(s).replace(/_/g, ' ');
+
+let DETAIL = null;
+function detail() {
+  if (DETAIL) return DETAIL;
+  DETAIL = new Map();
+  const dir = 'public/bank';
+  const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
+  for (const f of index.files || []) {
+    const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    for (const it of data.items || []) {
+      const key = `${it.track || ''}|${it.section || ''}`;
+      let e = DETAIL.get(key);
+      if (!e) { e = { items: 0, topics: new Map(), types: new Map() }; DETAIL.set(key, e); }
+      e.items++;
+      if (it.topic) e.topics.set(it.topic, (e.topics.get(it.topic) || 0) + 1);
+      if (it.item_type) e.types.set(it.item_type, (e.types.get(it.item_type) || 0) + 1);
+    }
+  }
+  return DETAIL;
+}
+
+/** The bank rows behind a route: the route id and every bank section id that resolves to it. */
+function sectionDetail(f) {
+  let acc = null;
+  const keys = (f.bankSections && f.bankSections.length) ? f.bankSections : [f.id];
+  for (const key of keys) {
+    const d = detail().get(`${f.track}|${key}`);
+    if (!d) continue;
+    if (!acc) acc = { items: 0, topics: new Map(), types: new Map() };
+    acc.items += d.items;
+    for (const [k, n] of d.topics) acc.topics.set(k, (acc.topics.get(k) || 0) + n);
+    for (const [k, n] of d.types) acc.types.set(k, (acc.types.get(k) || 0) + n);
+  }
+  return acc;
+}
+
+/** The item mix the section is practised on. Zero is said out loud, as everywhere else here. */
+function mixClause(f) {
+  const d = sectionDetail(f);
+  if (!d || !d.items) return '';
+  /* The total in this sentence is the one the page already states, and the mix is only written when
+     the rows agree with it. A breakdown that adds up to a different number from the count beside it
+     is the sort of sentence a reader notices and nobody can explain. */
+  if (Number(d.items) !== Number(f.items)) return '';
+  const parts = [...d.types.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${TYPE_LABEL[k] || human(k)}`);
+  if (!parts.length) return '';
+  return esc(`Of those, ${parts.join(', ')}.`);
+}
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const stop = (s) => (/[.!?]$/.test(s) ? s : s + '.');
@@ -49,7 +109,13 @@ export function sectionBlock(rel, facts) {
   const f = (facts || []).find((x) => x.id === m[2]);
   if (!f) return '';
   const blurb = (f.blurb || '').trim();
-  const body = [blueprint(f), blurb ? esc(stop(blurb)) : '', coverage(f, screen)].filter(Boolean).join(' ');
+  /* The study screen also states what the section covers and what the bank holds for it: without
+     those two the block was a weight, a blurb and a count, about 60 characters clear of the floor
+     and no help to a reader who arrived from a search. Practice keeps the shorter block, because
+     its page is a scored run and the item mix is the same list it shows on screen. */
+  const body = [blueprint(f), blurb ? esc(stop(blurb)) : '', coverage(f, screen)]
+    .concat(screen === 'learn' ? [mixClause(f)] : [])
+    .filter(Boolean).join(' ');
   return `<div class="wrap"><h1>${esc(f.name)}</h1><p>${body}</p></div>`;
 }
 

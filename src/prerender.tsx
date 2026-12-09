@@ -24,7 +24,7 @@ import { setInlineFeed } from './courses';
 import { Books } from './Books';
 import { normalizeItem, sectionCounts } from './bank';
 import { Explanations } from './ItemView';
-import { SECTIONS } from './taxonomy';
+import { SECTIONS, sectionMeta } from './taxonomy';
 
 const noop = () => {};
 const BASE = import.meta.env.BASE_URL; // '/nursegulf/', trailing slash
@@ -189,6 +189,8 @@ export type SectionFact = {
   weight: number | null;
   range: [number, number] | null;
   items: number;
+  /** the bank's own section ids that resolve to this route id, so a block can read the bank rows */
+  bankSections: string[];
 };
 
 /**
@@ -227,6 +229,8 @@ export function sectionFacts(summary?: any): SectionFact[] {
     weight: typeof s.weight === 'number' ? s.weight : null,
     range: Array.isArray(s.range) ? ([s.range[0], s.range[1]] as [number, number]) : null,
     items: byTrack[s.track]?.get(s.id) ?? 0,
+    bankSections: Object.keys((summary && summary.counts && summary.counts[s.track]) || {})
+      .filter((k) => sectionMeta(s.track as any, k).id === s.id),
   }));
 }
 

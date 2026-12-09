@@ -745,15 +745,15 @@
    "topic": "high_low_glucose_matrix",
    "difficulty": "medium",
    "item_type": "matrix",
-   "stem": "For each finding, decide whether it points to a low blood glucose or a high blood glucose. The matrix marks the finding that points to a low glucose.",
+   "stem": "For each finding, decide whether it points to a low blood glucose or a high blood glucose.",
    "options": [
-    "Blurred vision with a sudden feeling of faintness",
+    "Blurred vision with a dry mouth and tiredness over several days",
     "Sweating, tremor and hunger with confusion",
     "Thirst with passing large volumes of urine",
     "Deep sighing breathing with a fruity smell on the breath"
    ],
    "correct_index": 1,
-   "explanation_correct": "Sweating with tremor, hunger and confusion is the adrenergic picture of a low glucose, while sighing breathing with a fruity smell, thirst and large urine volumes belong to a very high glucose.",
+   "explanation_correct": "Sweating with tremor, hunger and confusion is the adrenergic picture of a low glucose, while blurred vision with a dry mouth and tiredness, sighing breathing with a fruity smell, thirst and large urine volumes belong to a high glucose.",
    "key_point": "Low glucose: sweaty, shaky, hungry, confused.",
    "interaction": {
     "kind": "matrix",
@@ -763,8 +763,8 @@
     ],
     "rows": [
      {
-      "text": "Blurred vision with a sudden feeling of faintness",
-      "correct_column": "Low blood glucose"
+      "text": "Blurred vision with a dry mouth and tiredness over several days",
+      "correct_column": "High blood glucose"
      },
      {
       "text": "Sweating, tremor and hunger with confusion",
@@ -784,7 +784,7 @@
    "row_notes": [
     "Deep sighing breathing with a fruity smell points to a very high glucose with ketones.",
     "Thirst with large urine volumes is a feature of a high glucose, not a low one.",
-    "Blurred vision with faintness fits a low glucose rather than a high one."
+    "Blurred vision with a dry mouth and tiredness building over days fits a high glucose rather than a low one."
    ]
   }
  ]

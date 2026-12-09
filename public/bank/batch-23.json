@@ -220,7 +220,7 @@
    "item_type": "sata",
    "stem": "A client with chest pain has an order for sublingual nitroglycerin. Before giving the first tablet the blood pressure is 104/68 mmHg and the client is sitting upright. Which actions are correct? Select all that apply.",
    "options": [
-    "Instructing the client to call for help if the pain is unrelieved after three tablets",
+    "Instructing the client to call for emergency help if the pain is not gone five minutes after the first tablet",
     "Giving a second tablet immediately if the first does not work within 30 seconds",
     "Asking whether the client has taken a phosphodiesterase inhibitor for erectile dysfunction",
     "Rechecking the blood pressure and pain after each dose",
@@ -246,7 +246,16 @@
    "scoring_alternatives": [
     "partial_credit",
     "all_or_nothing"
-   ]
+   ],
+   "source": {
+    "title": "What to do (womenshealth.gov, HHS Office on Women's Health)",
+    "url": "https://womenshealth.gov/heart-attack/what-do",
+    "section": "What to do",
+    "licence": "Public domain (US Government work, HHS Office on Women's Health)",
+    "noncommercial": false,
+    "grounds": "The page tells a person whose doctor has prescribed nitroglycerin and who has chest pain to take one dose, wait five minutes, and call 911 right away if the pain has not gone away or is getting worse, and says up to two more doses can be taken, one every five minutes, while waiting for the ambulance.",
+    "adaptation": "Nothing is quoted; the grounds restate the page's instruction in our words. Checked by hand against the fetched page (last updated February 22, 2021). The NIH MedlinePlus angina article (https://medlineplus.gov/ency/article/000198.htm) gives the same five-minute trigger and also lists three doses, but its review credit names A.D.A.M., so the page is not a federal-only text and is named here as corroboration only, not as the licensed source. Neither page is a pharmacology reference; the item teaches the patient-facing instruction. The build does not fetch cited URLs, so this match is not machine-checked."
+   }
   },
   {
    "track": "nclex",

@@ -775,7 +775,7 @@
    "topic": "antihypertensive_timing_matrix",
    "difficulty": "medium",
    "item_type": "matrix",
-   "stem": "For each finding in a client started on a new antihypertensive, decide whether it is expected or should be reported. The matrix marks the finding that must be reported at once and needs the medicine stopped.",
+   "stem": "For each finding in a client started on a new antihypertensive, decide whether it needs the medicine held and reported at once, or is expected or can be raised at review.",
    "options": [
     "Dizziness when standing up quickly in the first days",
     "A dry cough that has developed over two weeks",
@@ -783,30 +783,30 @@
     "A mild headache in the first few days"
    ],
    "correct_index": 2,
-   "explanation_correct": "Postural dizziness and a mild early headache are expected as the pressure adjusts, and a new persistent cough is reported at review without stopping the drug. Swelling of the lips and tongue is angioedema: it threatens the airway, the medicine is stopped at once and the prescriber is told immediately, which is why it is the one finding the matrix marks.",
+   "explanation_correct": "Postural dizziness and a mild early headache are expected as the pressure adjusts, and a new persistent cough is raised at review without stopping the drug. Swelling of the lips and tongue is angioedema: it threatens the airway, the medicine is stopped at once and the prescriber is told immediately, which is why it is the one finding in the first column.",
    "key_point": "Report a new cough at review, but lip or tongue swelling is angioedema: it threatens the airway, so the medicine is stopped and the prescriber told at once.",
    "interaction": {
     "kind": "matrix",
     "columns": [
-     "Should be reported",
-     "Expected finding"
+     "Report at once and hold the medicine",
+     "Expected, or raise at review"
     ],
     "rows": [
      {
       "text": "Dizziness when standing up quickly in the first days",
-      "correct_column": "Expected finding"
+      "correct_column": "Expected, or raise at review"
      },
      {
       "text": "A dry cough that has developed over two weeks",
-      "correct_column": "Should be reported"
+      "correct_column": "Expected, or raise at review"
      },
      {
       "text": "Swelling of the lips and tongue",
-      "correct_column": "Should be reported"
+      "correct_column": "Report at once and hold the medicine"
      },
      {
       "text": "A mild headache in the first few days",
-      "correct_column": "Expected finding"
+      "correct_column": "Expected, or raise at review"
      }
     ]
    },
@@ -814,7 +814,7 @@
    "row_notes": [
     "Postural dizziness in the first days is an expected effect of lowering the pressure.",
     "A mild early headache is common and settles within days.",
-    "A cough that has developed over two weeks is not the expected early effect and is reported."
+    "A cough that has developed over two weeks is raised at review and the drug is not stopped at once."
    ]
   },
   {

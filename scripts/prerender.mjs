@@ -195,7 +195,17 @@ const descFor = (id, desc) => {
 
 let written = 0;
 for (const { id, path: rel } of PRERENDER_ROUTES) {
-  const body = renderRoute(id, summary);
+  /* /jobs/ and /scholarships/ are feed pages: their rows arrive at runtime, so without this the
+     served HTML is a heading and a lede and nothing a crawler can read. The block describes what the
+     page holds and how it is kept current, with no figure in it, because the feed is rebuilt through
+     the day and a count copied into the HTML goes stale on a public page. */
+  const rendered = renderRoute(id, summary);
+  const feedBlock = pageBlock(rel, PAGE_FACTS, { heading: false });
+  /* Before the footer, not after it: the footer is the last thing in #root on every page, and a
+     paragraph appended after it reads as a stray line under the sign-off. */
+  const body = feedBlock && rendered.includes('<footer')
+    ? rendered.replace('<footer', feedBlock + '<footer')
+    : rendered + feedBlock;
   if (!body) throw new Error(`prerender: no markup for route ${id}`);
   const meta = META[id];
   if (!meta) throw new Error(`prerender: no title for route ${id} in scripts/route-meta.json`);

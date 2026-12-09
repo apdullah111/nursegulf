@@ -175,19 +175,19 @@
     "Give an antihistamine and continue at the same rate",
     "Increase the rate to finish the dose",
     "Document it as an expected effect and continue",
-    "Stop or slow the infusion and report the reaction"
+    "Stop the infusion and report the reaction"
    ],
    "correct_index": 3,
    "correct_indices": [
     3
    ],
-   "explanation_correct": "Flushing and neck redness suggest an infusion-related reaction, which is managed by slowing or stopping the infusion and reporting.",
+   "explanation_correct": "Flushing and neck redness suggest an infusion-related reaction, which is managed by stopping the infusion and reporting it; the drug is restarted only as prescribed, over a longer time.",
    "explanations_wrong": {
     "0": "Continuing at the same rate continues the reaction.",
     "1": "A faster rate worsens the reaction.",
     "2": "This is not an effect to ignore without action."
    },
-   "key_point": "Vancomycin flushing: slow or stop, report.",
+   "key_point": "Vancomycin flushing: stop, report, restart only as prescribed.",
    "id": "nclex-0859"
   },
   {

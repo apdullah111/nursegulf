@@ -38,23 +38,32 @@
    "item_type": "mcq",
    "stem": "A patient with stable angina is given a glyceryl trinitrate spray. Which instruction is correct?",
    "options": [
-    "Sit down before using it, and call for help if the pain is not eased after three doses",
-    "Use it while standing so the drug works faster",
-    "Take it with a glass of water to improve absorption",
-    "Use it only after the pain has lasted an hour"
+    "Sit down first, and call emergency help if pain persists five minutes after a dose",
+    "Use it while standing so that the drug works faster and the pain eases sooner",
+    "Take it with a glass of water to improve absorption of the drug into the blood",
+    "Use it only after the pain has lasted a whole hour, so that the spray is not overused"
    ],
    "correct_index": 0,
    "correct_indices": [
     0
    ],
-   "explanation_correct": "Nitrates lower the blood pressure quickly, so the patient sits down first, and pain that persists after three doses over about 15 minutes needs emergency assessment.",
+   "explanation_correct": "Nitrates lower the blood pressure quickly, so the patient sits down first, and chest pain that is not eased five minutes after a dose needs emergency help.",
    "explanations_wrong": {
     "1": "Standing increases the risk of fainting from the fall in blood pressure.",
     "2": "The spray is used under the tongue, not swallowed with water.",
     "3": "Waiting an hour risks myocardial damage from unrelieved ischaemia."
    },
-   "key_point": "GTN: sit down, up to three doses, then get help.",
-   "id": "gulf-0682"
+   "key_point": "GTN: sit down, one dose, wait five minutes, then get emergency help.",
+   "id": "gulf-0682",
+   "source": {
+    "title": "What to do (womenshealth.gov, HHS Office on Women's Health)",
+    "url": "https://womenshealth.gov/heart-attack/what-do",
+    "section": "What to do",
+    "licence": "Public domain (US Government work, HHS Office on Women's Health)",
+    "noncommercial": false,
+    "grounds": "The page tells a person whose doctor has prescribed nitroglycerin and who has chest pain to take one dose, wait five minutes, and call 911 right away if the pain has not gone away or is getting worse, and says up to two more doses can be taken, one every five minutes, while waiting for the ambulance.",
+    "adaptation": "Nothing is quoted; the grounds restate the page's instruction in our words. Checked by hand against the fetched page (last updated February 22, 2021). The NIH MedlinePlus angina article (https://medlineplus.gov/ency/article/000198.htm) gives the same five-minute trigger and also lists three doses, but its review credit names A.D.A.M., so the page is not a federal-only text and is named here as corroboration only, not as the licensed source. Neither page is a pharmacology reference; the item teaches the patient-facing instruction. The build does not fetch cited URLs, so this match is not machine-checked."
+   }
   },
   {
    "track": "gulf",
