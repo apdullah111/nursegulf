@@ -1,4 +1,4 @@
-import{r as N,j as t}from"./react-vendor-BriE5KIz.js";import{f as xe,r as K,g as Pe,h as We,j as z,C as Y,B as qe}from"./index-B75GA0B9.js";import{i as Be}from"./jobs-CgZV1CnT.js";import{I as Ge}from"./IconExternalLink-CyZpOzK-.js";/**
+import{r as N,j as t}from"./react-vendor-BriE5KIz.js";import{f as xe,r as K,g as Pe,h as We,j as z,C as Y,B as qe}from"./index-Bwhq5Qk2.js";import{i as Be}from"./jobs-CgZV1CnT.js";import{I as Ge}from"./IconExternalLink-BVBNtLC1.js";/**
  * @license @tabler/icons-react v3.55.0 - MIT
  *
  * This source code is licensed under the MIT license.
