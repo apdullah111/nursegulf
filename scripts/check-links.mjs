@@ -48,7 +48,7 @@ const liveAt = args.indexOf('--live');
 const DIR = dirAt >= 0 ? args[dirAt + 1] : null;
 const LIVE = liveAt >= 0 ? (args[liveAt + 1] && !args[liveAt + 1].startsWith('--') ? args[liveAt + 1] : 'https://apdullah111.github.io/nursegulf/') : null;
 const CRAWL_ONLY = args.includes('--crawl-only');
-const BASE = '/nursegulf/';
+const BASE = '/';
 const ROOT = dirname(fileURLToPath(import.meta.url)) + '/..';
 
 /* A link check is a claim about a moment. Without the moment in its own output it reads as a claim

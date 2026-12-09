@@ -30,7 +30,7 @@ const CREDITS_NOTE = JSON.parse(fs.readFileSync('src/credits-note.json', 'utf8')
    nodes, so the last one built is kept here rather than duplicated. */
 let SITE_GRAPH_OUT = null;
 
-const BASE = '/nursegulf/'; // the build-time path base (vite.config.ts); the public address lives in scripts/site.mjs
+const BASE = '/'; // root-base variant for Cloudflare Pages, this tree only (vite.config.ts); the public address lives in scripts/site.mjs
 const DIST = 'dist';
 
 /* prerender is not idempotent: a second run on the same dist takes the previous run's landing page
@@ -500,7 +500,9 @@ if (thin.length) {
      site stylesheet the page names at the one this build actually wrote, and fail if the page names
      none, because then it would ship unstyled and nothing else would notice. */
   const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
-  const cssMatch = homeHtml.match(/\/nursegulf\/assets\/index-[A-Za-z0-9_-]+\.css/);
+  // Derived from BASE rather than hardcoded: the base is a build setting, and a second literal here
+  // is what broke the first root-base build.
+  const cssMatch = homeHtml.match(new RegExp(BASE + 'assets/index-[A-Za-z0-9_-]+\\.css'));
   if (!cssMatch) {
     console.error('prerender: FAILED - dist/index.html names no hashed site stylesheet, so the forms page cannot be pointed at one');
     process.exit(1);
@@ -586,3 +588,31 @@ console.log(`prerender: coverage ok - ${coverage.served} page(s) served, ${cover
    here rather than as another step on the build line. */
 await import('./check-browse-marks.mjs');
 
+
+/* The base is a build setting, but some pages are checked in already generated (forms/index.html,
+   the public/ documents, the drug pages) and were authored under /nursegulf/, so they ship their
+   links verbatim. When the build runs at a different base those root-relative links point at a
+   directory the host will not have: the page renders and every link behind it 404s. Rewrite them
+   here, once, on the artefact. Only root-relative occurrences are touched, so an absolute canonical
+   URL to the old public address is left alone for scripts/site.mjs to decide, rather than being
+   mangled into a bare origin. */
+if (BASE !== '/nursegulf/') {
+  const RE = /(?<![A-Za-z0-9.:-])\/nursegulf\//g;
+  let refs = 0;
+  let pages = 0;
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(p); continue; }
+      if (!p.endsWith('.html')) continue;
+      const s = fs.readFileSync(p, 'utf8');
+      const hits = (s.match(RE) || []).length;
+      if (!hits) continue;
+      fs.writeFileSync(p, s.replace(RE, BASE));
+      refs += hits;
+      pages += 1;
+    }
+  };
+  walk(DIST);
+  console.log(`base: rewrote ${refs} root-relative /nursegulf/ reference(s) to ${BASE} in ${pages} page(s)`);
+}

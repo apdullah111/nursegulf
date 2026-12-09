@@ -33,7 +33,7 @@ const args = process.argv.slice(2);
 const dirAt = args.indexOf('--dir');
 const ROOT = dirAt >= 0 ? args[dirAt + 1] : '.';
 const JSON_OUT = args.includes('--json');
-const BASE = '/nursegulf/';
+const BASE = '/';
 
 const hard = [];
 const soft = [];
