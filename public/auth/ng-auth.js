@@ -526,7 +526,7 @@
         /* No session means the project still asks Supabase to send its own
            confirmation mail, which this site does not use. Say so plainly
            rather than showing a code box that cannot be filled. */
-        error.textContent = 'Your account was created, but the sign-in did not finish. Try signing in with your email and password.';
+        error.textContent = 'Account created. Check your email to confirm it, then sign in.';
         error.hidden = false;
       } catch (err) {
         error.textContent = mapError(err);
