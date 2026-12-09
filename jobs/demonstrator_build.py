@@ -26,6 +26,8 @@ CACHE = '/downloads/nursegulf/cache/squ_detail.json'
 CACHE_HOURS = 12
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'demonstrator', 'index.json')
 
+DMU_LIST = 'https://qa.dmu.ae/careers'
+
 SQU_BASE = 'https://careers.squ.edu.om/'
 SQU_LIST = SQU_BASE + 'JobListing.aspx?lang=e'
 
@@ -194,8 +196,60 @@ def squ():
     return rows
 
 
+def dmu():
+    """Dubai Medical University's own careers board. Its robots.txt allows the
+    careers pages by name ("public and are meant to be read and indexed")."""
+    listing = get(DMU_LIST)
+    links = []
+    for u in re.findall(r'href="(https://qa\.dmu\.ae/careers/jobs/[^"]+)"', listing):
+        if u not in links:
+            links.append(u)
+    teach = re.compile(r'(clinical instructor|lecturer|teaching assistant|demonstrator|instructor)', re.I)
+    nursing = re.compile(r'(nurs|midwif)', re.I)
+    rows = []
+    for u in links:
+        try:
+            page = text(get(u))
+        except Exception:  # noqa: BLE001
+            continue
+        m = re.search(r'^(.*?)\s*\|\s*Dubai Medical University', page)
+        title = m.group(1).strip() if m else ''
+        def field(label):
+            f = re.search(label + r'\s*:\s*(.*?)\s*(?:Category|Department|Location|Open|Job ID)\s*:', page)
+            return f.group(1).strip() if f else ''
+        dept = field('Department')
+        cat = field('Category')
+        opening = closing = ''
+        mo = re.search(r'Open\s*:\s*([0-9]{1,2} [A-Za-z]{3} [0-9]{4})\s*to\s*([0-9]{1,2} [A-Za-z]{3} [0-9]{4})', page)
+        if mo:
+            opening = datetime.strptime(mo.group(1), '%d %b %Y').date().isoformat()
+            closing = datetime.strptime(mo.group(2), '%d %b %Y').date().isoformat()
+        if not title or not teach.search(title) or not nursing.search(title + ' ' + dept + ' ' + cat):
+            continue
+        rows.append({
+            'id': 'dmu-' + u.rstrip('/').rsplit('/', 1)[-1][:8],
+            'track': 'demonstrator',
+            'level': title,
+            'subject': dept,
+            'title': ', '.join(x for x in [title, dept] if x),
+            'employer': 'Dubai Medical University',
+            'city': 'Dubai',
+            'country': 'AE',
+            'url': u,
+            'posted': opening,
+            'deadline': closing,
+            'source': 'Dubai Medical University careers',
+            'sector': cat,
+            'department': dept,
+            'eligibility': 'Open',
+            'qualification': '',
+        })
+    print(f'dmu: {len(links)} posts open on the board, {len(rows)} nursing teaching rows')
+    return rows
+
+
 def main():
-    rows = squ()
+    rows = squ() + dmu()
     rows.sort(key=lambda r: (r['deadline'] or '9999', r['title']))
     doc = {
         'generated_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -217,6 +271,15 @@ def main():
                           'robots.txt and no terms link, and the university site returned 503 on every '
                           'page tried that day; the only legal text on the board is a bare copyright '
                           'line in the footer. Recheck the university terms when the site is back.'),
+            },
+            {
+                'source': 'Dubai Medical University careers',
+                'country': 'AE',
+                'url': DMU_LIST,
+                'rows': sum(1 for r in rows if r['country'] == 'AE'),
+                'terms': ('read 10 December 2026: its robots.txt names the careers pages as public and '
+                          'meant to be read and indexed (applicant pages are disallowed and are not '
+                          'touched). No separate terms page found; qa.dmu.ae/terms serves a shell.'),
             },
         ],
         'jobs': rows,

@@ -116,8 +116,11 @@ different job and are not taken. Rows carry the employer's own advert link.
 | University | Country | Rows | Verdict | What the terms say | Date read |
 |---|---|---|---|---|---|
 | Sultan Qaboos University | OM | 17 | **no terms page reachable** | `careers.squ.edu.om` publishes no robots.txt and no terms link; the only legal text on the board is a bare copyright line in the footer. The university site returned 503 (maintenance) on every page tried on 10 December 2026, so its terms are unread. Nothing found that forbids listing. | 2026-12-10 |
+| Dubai Medical University | AE | 0 | **read, permissive** | Its robots.txt names the careers pages as public and meant to be read and indexed; applicant pages are disallowed and are not touched. No separate terms page found (qa.dmu.ae/terms serves a shell). Four posts open on 10 December 2026, none of them nursing. | 2026-12-10 |
 
 The 17 SQU rows are every entry grade in the College of Nursing plus the grades a nurse can hold in the College of Medicine & Health Sciences (six clinical instructors, two lecturers); basic-science demonstratorships are not taken. Where a post is restricted to Omani nationals the row says so in `eligibility`.
+
+Boards wired in and read daily, with no nursing rows on 10 December 2026: Dubai Medical University (AE), above.
 
 Left out, and why:
 - **RAK Medical & Health Sciences University (AE)** - read, prohibitive. Its terms at
