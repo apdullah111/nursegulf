@@ -16,7 +16,7 @@
    ========================================================================== */
 
 import ASSETS from '../public/credits/assets.json';
-import BANK from '../public/interview/bank.json';
+import BANK from './generated/interview-bank.json';
 
 type Entry = {
   what: string;
