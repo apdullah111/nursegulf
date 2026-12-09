@@ -382,7 +382,7 @@ const CollectionPage = ({ c, go, mode, find }: { c: Collection; go: (n: string, 
         <IconArrowLeft size={16} stroke={2} /> All hospitals
       </button>
 
-      {c.photo ? (
+      {c.photo && !main && heroMode(c) !== 'mark' ? (
         <figure className="iv-photo">
           <img
             src={photoHref(c)}
