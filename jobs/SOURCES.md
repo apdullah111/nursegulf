@@ -109,15 +109,15 @@ A separate file, not part of index.json, so the nursing feed's shape and counts 
 
 ## Demonstrator track - Gulf universities, `jobs/demonstrator/index.json`
 
-The المعيدين tab: demonstrator, lecturer, teaching-assistant and clinical-instructor posts in nursing
-colleges at Gulf universities, read from each university's own careers site. Professorial grades are a
+The المعيدين tab: demonstrator, lecturer, teaching-assistant and clinical-instructor posts at Gulf
+universities, read from each university's own careers site. Professorial grades are a
 different job and are not taken. Rows carry the employer's own advert link.
 
 | University | Country | Rows | Verdict | What the terms say | Date read |
 |---|---|---|---|---|---|
-| Sultan Qaboos University | OM | 9 | **no terms page reachable** | `careers.squ.edu.om` publishes no robots.txt and no terms link; the only legal text on the board is a bare copyright line in the footer. The university site returned 503 (maintenance) on every page tried on 10 December 2026, so its terms are unread. Nothing found that forbids listing. | 2026-12-10 |
+| Sultan Qaboos University | OM | 17 | **no terms page reachable** | `careers.squ.edu.om` publishes no robots.txt and no terms link; the only legal text on the board is a bare copyright line in the footer. The university site returned 503 (maintenance) on every page tried on 10 December 2026, so its terms are unread. Nothing found that forbids listing. | 2026-12-10 |
 
-Of the 9 SQU rows, 6 are restricted to Omani nationals and 3 are open. The row says which in `eligibility`.
+The 17 SQU rows are every entry grade in the College of Nursing plus the grades a nurse can hold in the College of Medicine & Health Sciences (six clinical instructors, two lecturers); basic-science demonstratorships are not taken. Where a post is restricted to Omani nationals the row says so in `eligibility`.
 
 Left out, and why:
 - **RAK Medical & Health Sciences University (AE)** - read, prohibitive. Its terms at

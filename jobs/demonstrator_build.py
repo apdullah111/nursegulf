@@ -47,7 +47,15 @@ TITLES = [
 # entry academic grades: the posts a graduate applies to
 ENTRY = {'Demonstrator', 'Lecturer', 'Teaching Assistant', 'Clinical Instructor',
          'Instructor', 'Senior Instructor'}
-NURSING = 'College of Nursing'
+# grades taken per college. Nursing: every entry grade. Medicine & Health Sciences:
+# the posts a nurse can hold (clinical instructor, lecturer, instructor); the pure
+# basic-science demonstratorships (anatomy, pathology) are not for a nursing graduate.
+COLLEGE_GRADES = {
+    'College of Nursing': ENTRY,
+    'College of Medicine & Health Sciences': {'Clinical Instructor', 'Lecturer',
+                                              'Instructor', 'Senior Instructor',
+                                              'Teaching Assistant'},
+}
 
 
 def get(url, tries=2):
@@ -156,7 +164,7 @@ def squ():
         if not f:
             continue
         seen += 1
-        if f['college'] != NURSING or f['job'] not in ENTRY:
+        if f['job'] not in COLLEGE_GRADES.get(f['college'], ()):
             continue
         deadline = iso(f['closing'])
         if deadline and deadline < today:
@@ -181,7 +189,7 @@ def squ():
             'qualification': f['qualification'],
         })
     print(f'squ: {len(jpids)} adverts on the board, {seen} read, '
-          f'{len(rows)} nursing entry-grade rows, {dropped_past} past their closing date, '
+          f'{len(rows)} entry-grade rows a nurse can hold, {dropped_past} past their closing date, '
           f'{fetched} pages fetched this run')
     return rows
 
@@ -193,11 +201,12 @@ def main():
         'generated_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'track': 'demonstrator',
         'count': len(rows),
-        'note': ('Demonstrator, lecturer, teaching-assistant and clinical-instructor posts in nursing '
-                 'colleges at Gulf universities, read from each university\'s own careers site. '
-                 'Professorial grades are a different job and are not listed. Every row opens on the '
-                 'employer\'s own advert. Where a post is restricted to nationals, the row says so '
-                 'in eligibility.'),
+        'note': ('Demonstrator, lecturer, teaching-assistant and clinical-instructor posts at Gulf '
+                 'universities, read from each university\'s own careers site. In nursing colleges every '
+                 'entry grade is taken; in a college of medicine and health sciences only the grades a '
+                 'nurse can hold (clinical instructor, lecturer, instructor). Professorial grades and '
+                 'basic-science demonstratorships are not listed. Every row opens on the employer\'s own '
+                 'advert. Where a post is restricted to nationals, the row says so in eligibility.'),
         'sources': [
             {
                 'source': 'Sultan Qaboos University careers',
