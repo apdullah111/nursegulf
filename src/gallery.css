@@ -2,7 +2,12 @@
    The frame's aspect ratio is fixed so nothing shifts while photographs arrive, and every
    slide is painted inside it, so a late image cannot push the page around. */
 .gal{position:relative;margin:0 0 var(--sp-4);border:1px solid var(--line);border-radius:var(--r-3);
-  overflow:hidden;background:var(--surface-2);aspect-ratio:16/10}
+  overflow:hidden;background:var(--surface-2);aspect-ratio:16/10;
+  /* The frame asks for about 696 device pixels on a phone at DPR 2 and 2124 on a retina laptop at
+     full width, while the median photograph on this site is 768 wide at its widest. Capped at 720
+     CSS px and centred, a 768 source is exact on a standard laptop and a 549 source is a 1.3x
+     stretch rather than a 1.9x one. The phone frame is narrower than the cap already. */
+  max-width:720px;margin-inline:auto}
 /* One shape on every viewport. The frame used to be 4:5 on a phone, which cropped a landscape
    photograph to its height and threw away its width: a 549x341 frame became 273 usable pixels and
    then read as "too small" when it was only being cut to the wrong shape. Most hospital
