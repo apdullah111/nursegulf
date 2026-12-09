@@ -108,11 +108,12 @@ objects, their rows come out the same day.
 - **careers.rch.org.au** - 6 postings - read from careers.rch.org.au - robots allowed, checked 9 Dec 2026.
 - **careers.petermac.org** - 1 postings - read from careers.petermac.org - robots allowed, checked 9 Dec 2026.
 
-### United States (US) - 1,000 postings
+### United States (US) - 1,357 postings
 
 - **Lifepoint Health** - 1408 postings - read from jobs.lifepointhealth.net (robots asks 10 s between requests; honoured) - robots allowed, checked 9 Dec 2026.
 - **CHS** - 998 postings - read from jobs.chs.net - robots allowed, checked 9 Dec 2026.
 - **Michigan Medicine** - 2 postings - read from careers.umich.edu - robots allowed, checked 9 Dec 2026.
+- **Mayo Clinic** - 357 postings - read from fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com, Mayo's own Oracle career site - robots allowed, checked 9 Dec 2026; terms read 9 Dec 2026, no prohibition on copying or republishing.
 
 ### Germany (DE) - 608 postings
 

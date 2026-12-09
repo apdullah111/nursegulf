@@ -244,6 +244,14 @@ def orc(host,site,country,employer,limit=5000,url_tmpl=None):
     return out
 
 def nmc(): return orc('eiby.fa.em2.oraclecloud.com','CX_1','AE','NMC Healthcare')
+# Nursing assistants, interns and students are not nurses: a vacancy feed for nurses should not
+# count a CNA post as one, and the boards mix them in under a nurse keyword.
+US_NOT_NURSE=re.compile(r'(certified nursing assistant|nursing assistant|\bcna\b|nurse aide|nursing intern|student nurse|nurse extern|patient care tech|nurse tech)',re.I)
+def mayo():
+    """Mayo Clinic's own Oracle career site. Terms read 9 Dec 2026: no prohibition on copying or
+    republishing and no written-permission requirement, so their postings are taken."""
+    return [r for r in orc('fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com','CX_1','US','Mayo Clinic')
+            if not US_NOT_NURSE.search(r['title'] or '')]
 def lifepoint(): return orc('ibnjjb.fa.ocs.oraclecloud.com','CX_1001','US','Lifepoint Health',url_tmpl='https://jobs.lifepointhealth.net/job/x/x/{id}/')
 def providence(): return orc('evac.fa.us2.oraclecloud.com','CX_1001','US','Providence')
 def uchealth(): return orc('eswt.fa.us6.oraclecloud.com','CX_1001','US','UC Health')
@@ -2113,7 +2121,7 @@ def emit(rows,probe=False):
 import os,time
 from throttle import pace
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse','gulfinbound','au','nz','hmg']
+STAGE_SOURCES=['jobbank','mayo','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse','gulfinbound','au','nz','hmg']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
@@ -2184,7 +2192,7 @@ def main():
 
     only=sys.argv[1:] 
     rows=[]
-    SOURCES=[jobbank,chs,umich,kfshrc,fakeeh,jhah,egypt,italy,hse,nhs]
+    SOURCES=[jobbank,chs,mayo,umich,kfshrc,fakeeh,jhah,egypt,italy,hse,nhs]
     # Oracle Recruiting Cloud tenants (nmc, aster, sidra, inova, parkview, providence, uchealth, fmol,
     # christ, mosaic, adena, hoag, cottage, goodsam, sask, ucm, texaschildrens, uwhealth, northbay,
     # kingman, ssmc, kaaun) are not scraped: their URLs are WAF-blocked for candidates and every row
