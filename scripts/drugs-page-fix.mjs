@@ -35,7 +35,7 @@ const EXTRA_CSS = [
   '.est td{background:var(--band)}',
   '.est td:first-child{border-left:3px solid var(--bandline)}',
   '.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}',
-  '@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{overflow-wrap:anywhere}}',
+  '@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{font-size:26px}}@media (max-width:380px){h1{font-size:22px}}',
 ].join('');
 
 const EST_ROWS = [
@@ -61,13 +61,18 @@ for (const name of fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort(
 
   if (html.includes('@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}}')) {
     html = html.replace('@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}}',
-      '@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{overflow-wrap:anywhere}}');
+      '@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{font-size:26px}}@media (max-width:380px){h1{font-size:22px}}');
+    cssFixed++;
+  }
+
+  if (html.includes('h1{overflow-wrap:anywhere}')) {
+    html = html.split('h1{overflow-wrap:anywhere}}').join('h1{font-size:26px}}@media (max-width:380px){h1{font-size:22px}}');
     cssFixed++;
   }
 
   if (!html.includes('@media (max-width:560px)') && html.includes('.est-badge{')) {
     html = html.replace('.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}',
-      '.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{overflow-wrap:anywhere}}');
+      '.est-badge{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--bandline);border-radius:4px;padding:1px 6px;color:#8a6a12;background:#fff;white-space:nowrap}@media (max-width:560px){table{font-size:13px}th,td{padding:5px 6px}.est-badge{white-space:normal}h1{font-size:26px}}@media (max-width:380px){h1{font-size:22px}}');
     cssFixed++;
   }
 
