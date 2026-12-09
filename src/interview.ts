@@ -249,8 +249,11 @@ export const mainPhoto = (c: Collection): PhotoRec | null => {
 };
 
 export const otherPhotos = (c: Collection): PhotoRec[] => {
+  /* Every photograph that is not the cover. A card publishing on its mark has no cover at all, and
+     returning nothing in that case silently emptied the strip of the first mark card to go live -
+     six photographs in the bank and an empty gallery on the page. An absent cover means the card is
+     a plate for its hero, not that its photographs do not exist. */
   const main = mainPhoto(c);
-  if (!main) return [];
   return (c.photos || []).filter((p) => p !== main);
 };
 
