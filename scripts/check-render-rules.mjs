@@ -19,6 +19,15 @@ const widthsSrc = fs.existsSync('src/generated/photo-widths.ts')
   ? fs.readFileSync('src/generated/photo-widths.ts', 'utf8')
   : '';
 
+/* An empty map does not mean "no photograph is wide enough". It means the build never measured
+   them, and every cover then reads as 0px: the check reports every photographed record as
+   unpublished, which is a failure with the wrong cause and, on a tree where the generated file
+   happens to exist from an earlier run, a pass with no evidence behind it. */
+if (!widthsSrc.trim()) {
+  console.error('render-rules: FAILED - src/generated/photo-widths.ts is missing, so no photograph has a measured width. Run scripts/photo-widths.mjs first; it is now a build step ahead of this check.');
+  process.exit(1);
+}
+
 /* One photograph per line in the generated module, so the widest offered width is the largest
    number on that line. Reading it line by line avoids trusting a regular expression over the whole
    file, which is what made the first version of this check report every card as 320 wide. */
