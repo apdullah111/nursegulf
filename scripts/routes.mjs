@@ -36,7 +36,11 @@ const heroMode = (c) => {
   if (cover) return 'photo';
   return 'none';
 };
-const isPublished = (c) => c.kind !== 'hospital' || heroMode(c) !== 'none';
+/* A retired record is not published at all. The retire flag is the one place a card is taken off
+   the wall, and a page that keeps answering 200 for a hospital the owner removed is worse than no
+   removal: it looks done and it is not. So the flag gates the page and the sitemap entry here, and
+   src/prerender.tsx applies the same rule. */
+const isPublished = (c) => !c.retired && (c.kind !== 'hospital' || heroMode(c) !== 'none');
 
 const interviewRoutes = () =>
   INTERVIEW_COLLECTIONS.filter(isPublished).map((c) => ({

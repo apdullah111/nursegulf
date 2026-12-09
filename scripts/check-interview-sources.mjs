@@ -41,7 +41,9 @@ const isPlainObject = (v) => typeof v === 'object' && v !== null && !Array.isArr
 
 /** The same rule the router and the prerender use: a hospital is on the site only when its record
  *  names its own exterior cover, photos/<id>.webp. Everything else is published unconditionally. */
-const isPublished = (c) => c.kind !== 'hospital' || (c.photos || []).some((p) => p && p.src === `photos/${c.id}.webp`);
+/* A retired record has no page, so there is nothing to count and nothing to prove. Same rule as
+   src/interview.ts, scripts/routes.mjs and src/prerender.tsx. */
+const isPublished = (c) => !c.retired && (c.kind !== 'hospital' || (c.photos || []).some((p) => p && p.src === `photos/${c.id}.webp`));
 
 /** A source is usable when the renderer can read a label off it and it says where it came from.
  *  An item that carries no source at all is allowed: a question with no document behind it is

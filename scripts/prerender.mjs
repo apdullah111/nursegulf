@@ -620,3 +620,8 @@ if (BASE !== '/nursegulf/') {
 /* Withdrawn images leave the artefact here, after every page is written and before the link
    check runs, so a page that still points at one fails the build instead of shipping a 404. */
 await import('./exclude-withdrawn.mjs');
+
+/* A retired card's photographs leave the artefact too - a static host cannot unpublish a file by
+   hiding the card that showed it. Unlike a withdrawal, a retired card gets a plain 404 and no
+   placeholder: he chose not to be associated with the hospital. */
+await import('./exclude-retired.mjs');
