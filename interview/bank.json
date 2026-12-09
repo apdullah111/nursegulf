@@ -2267,8 +2267,11 @@
             {
               "text": "What is the difference between STEMI and NSTEMI?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "NICE, Acute coronary syndromes (NG185), Recommendations: coronary reperfusion therapy, either primary PCI or fibrinolysis, is delivered as quickly as possible for eligible people with acute STEMI, and coronary angiography with follow-on PCI is considered for people with unstable angina or NSTEMI according to the risk assessment; read 9 Dec 2026 (NICE copyright, all rights reserved)",
+                "url": "https://www.nice.org.uk/guidance/ng185/chapter/Recommendations"
+              },
+              "no_source_note": null,
               "answer": "A STEMI shows ST elevation in two contiguous leads, which usually means a complete occlusion, and it needs immediate reperfusion by primary PCI or thrombolysis. An NSTEMI shows ST depression, T wave inversion or a normal ECG with a raised troponin, which means partial occlusion, and it is managed with medication and an early invasive strategy rather than immediate lysis.",
               "rationale": "The difference is the treatment, not the label, and the interviewer is testing that.",
               "arabic": "ما الفرق بين STEMI وNSTEMI؟",
@@ -2289,8 +2292,11 @@
             {
               "text": "What are the characteristics of ventricular tachycardia?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "Resuscitation Council UK, 2021 Resuscitation Guidelines, Adult advanced life support: ventricular tachycardia with a pulse is treated with a synchronised shock at 120 to 150 J, and pulseless ventricular tachycardia with defibrillation; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+                "url": "https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-advanced-life-support-guidelines"
+              },
+              "no_source_note": null,
               "answer": "A wide-complex tachycardia, usually regular, at a rate above about 120, with no clear relationship between P waves and QRS. A run of more than thirty seconds, or one that causes hypotension, chest pain or a reduced conscious level, is sustained and needs immediate treatment, cardioversion if there is a pulse and defibrillation if there is not.",
               "rationale": "The distinction that matters is whether there is a pulse and whether the patient is stable.",
               "arabic": "ما هي خصائص تسرع القلب البطيني؟",
@@ -2300,8 +2306,11 @@
             {
               "text": "What is ventricular fibrillation?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "Resuscitation Council UK, 2021 Resuscitation Guidelines, Adult advanced life support: ventricular fibrillation and pulseless ventricular tachycardia are treated with immediate defibrillation, with chest compressions continued while the defibrillator is readied and resumed at once after the shock; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+                "url": "https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-advanced-life-support-guidelines"
+              },
+              "no_source_note": null,
               "answer": "Chaotic electrical activity in the ventricles with no coordinated contraction, so there is no cardiac output. On the monitor it is a disorganised wavy line, the patient is unresponsive with no pulse, and the treatment is immediate defibrillation with continuous compressions.",
               "rationale": "It is the rhythm the whole arrest algorithm is built around.",
               "arabic": "ما هو الرجفان البطيني؟",
@@ -2322,8 +2331,11 @@
             {
               "text": "What is the difference between SVT and VT?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "Resuscitation Council UK, 2021 Resuscitation Guidelines, Adult advanced life support: a tachycardia with a pulse is treated with synchronised cardioversion, 70 to 120 J for atrial flutter and paroxysmal supraventricular tachycardia and 120 to 150 J for ventricular tachycardia, while pulseless ventricular tachycardia and ventricular fibrillation are defibrillated; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+                "url": "https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-advanced-life-support-guidelines"
+              },
+              "no_source_note": null,
               "answer": "SVT is a narrow-complex tachycardia, usually regular, with QRS under 120 milliseconds, and a stable patient can often be converted with vagal manoeuvres or adenosine. VT is wide-complex, comes from the ventricle, and is more likely in a patient with structural heart disease; an unstable patient with either needs synchronised cardioversion, and a pulseless VT is defibrillated.",
               "rationale": "The width of the complex and the stability of the patient decide the treatment.",
               "arabic": "ما الفرق بين SVT وVT؟",
@@ -2333,8 +2345,11 @@
             {
               "text": "What are the indications for temporary pacemaker insertion?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "Resuscitation Council UK, 2021 Resuscitation Guidelines, Adult advanced life support: in bradycardia atropine is given first and transcutaneous pacing is used when atropine is ineffective, with fist pacing attempted only while pacing equipment is awaited; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+                "url": "https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-advanced-life-support-guidelines"
+              },
+              "no_source_note": null,
               "answer": "Symptomatic bradycardia that does not respond to atropine, complete heart block, high-grade second-degree block, sick sinus syndrome with symptoms, and prophylaxis before surgery in a patient with a conduction defect. It is also used to override a tachyarrhythmia and, in some protocols, after an inferior infarct with heart block.",
               "rationale": "It tests whether you know pacing is for symptomatic or high-risk block, not for any slow rate.",
               "arabic": "ما هي دواعي تركيب منظم ضربات القلب المؤقت؟",
@@ -2399,9 +2414,12 @@
             {
               "text": "What are the nursing interventions for acute pulmonary edema?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
-              "answer": "Sit the patient upright, give oxygen to target and consider non-invasive ventilation, and give the diuretic and the nitrate the team prescribes; morphine only if it is prescribed for severe pain or distress, because routine opiates are no longer recommended in acute pulmonary oedema. Monitor the respiratory rate, the saturation, the blood pressure and the urine output closely, insert a catheter if one is needed to measure the response, and watch for the blood pressure falling as the diuresis takes effect.",
+              "source": {
+                "label": "NICE, Acute heart failure: diagnosis and management (CG187), Recommendations: intravenous diuretic therapy is offered, opiates are not routinely offered, and nitrates are not routinely offered either but are used in specific circumstances such as concomitant myocardial ischaemia, severe hypertension or regurgitant aortic or mitral valve disease, with the blood pressure monitored; read 9 Dec 2026 (NICE copyright, all rights reserved)",
+                "url": "https://www.nice.org.uk/guidance/cg187/chapter/Recommendations"
+              },
+              "no_source_note": null,
+              "answer": "Sit the patient upright, give oxygen to target and consider non-invasive ventilation, and give the intravenous diuretic the team prescribes. Nitrates are not routine in acute heart failure: they are given in specific circumstances such as myocardial ischaemia or severe hypertension, with the blood pressure monitored as they run. Morphine only if it is prescribed for severe pain or distress, because routine opiates are no longer recommended in acute pulmonary oedema. Monitor the respiratory rate, the saturation, the blood pressure and the urine output closely, insert a catheter if one is needed to measure the response, and watch for the blood pressure falling as the diuresis takes effect.",
               "rationale": "Position and oxygen first, then the drugs, then the measurement of whether they worked.",
               "arabic": "ما هي التدخلات التمريضية في الوذمة الرئوية الحادة؟",
               "verified_at": "2026-12-09",
@@ -2498,8 +2516,11 @@
             {
               "text": "What is the purpose of troponin testing?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "NICE, Acute coronary syndromes (NG185), Recommendations: the assessment of suspected acute coronary syndrome includes a resting 12-lead ECG and blood tests such as troponin I or T, with risk assessment guiding whether coronary angiography follows; read 9 Dec 2026 (NICE copyright, all rights reserved)",
+                "url": "https://www.nice.org.uk/guidance/ng185/chapter/Recommendations"
+              },
+              "no_source_note": null,
               "answer": "Troponin is released when heart muscle is damaged, so a rise with a compatible history and ECG supports a myocardial infarction, and a serial change over hours shows the damage evolving. A single normal value early does not exclude an infarct, and troponin also rises in other causes of strain such as pulmonary embolism, sepsis and renal failure.",
               "rationale": "The serial change and the false positives are what the question is testing.",
               "arabic": "ما الغرض من تحليل التروبونين؟",
