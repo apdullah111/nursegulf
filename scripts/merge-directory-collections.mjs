@@ -126,7 +126,7 @@ if (at >= 0) {
   if (changedAnswers.length) {
     console.log(`${c.id}: answers this merge will change: ${changedAnswers.length}`);
     for (const t of changedAnswers) console.log(`  - ${t}`);
-    if (args.includes('--guard') && !args.includes('--force')) {
+    if (!args.includes('--force')) {
       fail(changedAnswers.map((t) => `answer changed without --force: "${t}"`));
     }
   }
