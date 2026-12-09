@@ -19,7 +19,7 @@ name: forms recheck
 
 on:
   schedule:
-    - cron: '0 */5 * * *'
+    - cron: '23 */5 * * *'   # minute 23, deliberately not the documents sweep's 17, so the two never contend
   workflow_dispatch:
 
 permissions:

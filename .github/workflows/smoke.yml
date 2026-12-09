@@ -1,0 +1,89 @@
+# Every push to source builds the site and smokes the BUILT output. Two commits today
+# shipped a dead route behind a green build - a TDZ throw in the practice loader and an
+# auth module that would not parse - and neither would have survived this: the route
+# 404s, or the page falls back to the home title, and the run goes red in seconds.
+#
+# The route set is read from dist: every page the build produced is checked, so a new route cannot
+# ship uncovered. scripts/smoke-routes.txt holds only the exceptions - pages whose content is
+# rendered by the entry chunk on load - and each line there carries its reason. An exception the
+# build no longer writes fails the run. A page that could carry a heading and does not is the
+# defect this caught on /books/, where 98KB of shell had no h1 and no titles for a crawler.
+name: build and smoke
+on:
+  push:
+    branches: [source]
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write   # to dispatch a missed sweep
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      # build:site starts with scripts/jobs-guard.mjs, which refuses a missing, tiny or stale
+      # jobs feed. The collector's feed lives on main, not in the source tree, so the source build
+      # fetches it here: the same step the deploy runs, so CI checks the same thing the deploy does
+      # instead of skipping the guard.
+      - name: the collector's jobs feed, for the guard
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin main
+          mkdir -p public/jobs
+          git show FETCH_HEAD:jobs/index.json > public/jobs/index.json
+          node scripts/jobs-guard.mjs
+      # A cron we do not control will drop fires again: scheduled events are delayed at high load,
+      # and the top of the hour is the worst minute for it, which is why both sweeps sat at 01:13Z
+      # with two fires due and neither run. Every push repairs a missed sweep, so a dropped fire
+      # costs at most the gap between pushes rather than a day. One dispatch per workflow per push.
+      - name: a dropped sweep is caught up on the next push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          now=$(date -u +%s)
+          for wf in documents-recheck.yml forms-recheck.yml; do
+            created=$(gh run list --workflow "$wf" --limit 1 --json createdAt --jq '.[0].createdAt // ""' 2>/dev/null || echo "")
+            if [ -z "$created" ]; then
+              age=999999
+              echo "sweep catch-up: $wf has no run on record, so it is overdue"
+            else
+              age=$(( now - $(date -u -d "$created" +%s) ))
+            fi
+            if [ "$age" -gt 21600 ]; then
+              echo "sweep catch-up: $wf last ran ${age}s ago (over 6h), dispatching one run"
+              gh workflow run "$wf" || echo "sweep catch-up: dispatch of $wf failed, the schedule is still the fallback"
+            else
+              echo "sweep catch-up: $wf ran ${age}s ago, nothing to do"
+            fi
+          done
+      - run: npm run build:site
+      # Blocks. The baseline it was waiting on is empty: the two errors it recorded (a duplicate
+      # SimLoading identifier and a Vitals.nibp property) no longer occur, so the condition the old
+      # comment named is met. A typecheck step that cannot fail is a step nobody reads.
+      - name: type check
+        run: npm run typecheck
+      - name: smoke the built routes
+        run: node scripts/smoke.mjs dist
+      # The canary: walk the SERVED site from the root and ask the host for every link a page
+      # actually carries. It reads no route list on purpose - a list checked against its own copy
+      # is how /interview/general/ stayed invisible for a day, because both copies were filtered the
+      # same wrong way and agreed. It BLOCKS. A 404 on an internal link fails on the first attempt;
+      # a network error, a 5xx or a 429 is retried once first, so a Pages hiccup does not turn into a
+      # red run people learn to ignore.
+      - name: every link the served site carries has a page
+        run: node scripts/check-links.mjs --live --crawl-only
+      # The two guards that decide whether a page is thin, and whether every served page is in the
+      # sitemap or excluded with a reason, both run only inside a build. These prove they can fail,
+      # on a synthetic tree, in milliseconds - so neither can rot into a check that always passes.
+      - name: prove the coverage, content and inline-summary guards can fail
+        run: |
+          node scripts/coverage-test.mjs
+          node scripts/page-text-test.mjs
+          node scripts/bank-inline-test.mjs
