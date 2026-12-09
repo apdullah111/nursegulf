@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f766e" />
+<!-- Poster frame: the field's own still frame, painted with the first paint so the hero is never
+     a flat colour while the shaders compile and the scene builds. The live canvas fades in over
+     it when it is actually drawing (see goLive in src/bg/living-background.js), and if WebGL is
+     unavailable the poster simply stays. Two files, ~6 KB each, same origin, preloaded by media. -->
+<link rel="preload" as="image" href="/nursegulf/bg-poster-phone.webp" media="(max-width: 899px)" />
+<link rel="preload" as="image" href="/nursegulf/bg-poster-wide.webp" media="(min-width: 900px)" />
+<style>
+  #ng-poster{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:#050d0e url('/nursegulf/bg-poster-phone.webp') center/cover no-repeat;
+    transition:opacity .55s ease}
+  @media (min-width:900px){#ng-poster{background-image:url('/nursegulf/bg-poster-wide.webp')}}
+  #ng-poster.ng-poster-out{opacity:0}
+  @media (prefers-reduced-motion: reduce){#ng-poster{transition:none}}
+</style>
+<noscript><style>#ng-poster{display:none}</style></noscript>
+<style>
+</style>
+    <title>King Fahad Medical City, Riyadh interview questions for nurses · NurseGulf</title>
+<meta name="description" content="What King Fahad Medical City, Riyadh asks nurses at interview: 50 questions and the official hiring route, with a model answer under each question." />
+<script>
+/* The recovery that has to live outside the bundle.
+   A publish swaps HTML and hashed assets as separate files, so a visitor can hold a page whose
+   entry chunk is not there yet. When that happens no JavaScript of ours runs at all, and the app's
+   own failure screen cannot help: it is inside the thing that failed. This block runs from the
+   document itself, with no dependency, and does two jobs.
+
+   One: if the entry script errors, fetch it once more with a cache-busting query, in place, and
+   only say anything if that second attempt fails too. A retry costs one request and keeps the
+   prerendered page on screen; a reload would throw away what is already painted.
+
+   Two: if #root is still empty after a long wait, say so, because a page that is painting its
+   chrome and nothing else looks exactly like a broken one. The wait is deliberately generous -
+   forty-five seconds is far past a slow phone on a bad connection - because a false "did not
+   finish loading" over a page that was about to render is worse than the wait. It disarms the
+   moment the root has content and never fires again in that document. */
+(function () {
+  var EMPTY_WAIT_MS = 45000;
+  /* The poster is a wave field painted over the page, and the app is what fades it. If the
+     bundle never runs - blocked, 404 after a publish, a parse error - nothing fades it, and a
+     visitor gets a wave field with no page under it and no way out. The prerendered content is
+     already in the document and needs no script, so after this deadline the poster is dropped
+     and the page is let through. On a load that works the app sets data-ng-app long before
+     this fires and disarm() clears the timer, so the normal path is untouched. */
+  var POSTER_WAIT_MS = 12000;
+  var root = null, obs = null, timer = null, posterTimer = null, done = false, retried = false;
+  /* Armed at parse, not inside watch(). A module script that never executes blocks
+     DOMContentLoaded, so a deadline attached to that event never fires in exactly the case it was
+     written for: the bundle answers and hangs. mounted() reads an attribute and failOpen() reads the
+     DOM, so both are safe this early, and disarm() still clears this the moment the app mounts. */
+  posterTimer = setTimeout(function () { if (!mounted()) failOpen(); }, POSTER_WAIT_MS);
+  function el() { if (!root) root = document.getElementById('root'); return root; }
+  /* The prerendered HTML fills #root before any script runs, so a child count says nothing about
+     whether the app is alive. The bundle sets data-ng-app on <html> once it has rendered; that, and
+     only that, is "the app is running". */
+  function mounted() { return document.documentElement.hasAttribute('data-ng-app'); }
+  /* Nothing above the content: the poster faded, the intro overlay taken out of the way. Used only
+     when the app has not signalled ready by the deadline, or when the entry script has failed. */
+  function failOpen() {
+    var p = document.getElementById('ng-poster');
+    if (p) p.classList.add('ng-poster-out');
+    var i = document.getElementById('ng-intro');
+    if (i && i.parentNode) i.parentNode.removeChild(i);
+    try { document.documentElement.classList.remove('ng-intro-on'); } catch (e) {}
+  }
+  function disarm() {
+    if (done) return;
+    done = true;
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (posterTimer) { clearTimeout(posterTimer); posterTimer = null; }
+    if (obs) { obs.disconnect(); obs = null; }
+  }
+  function entry() { return document.querySelector('script[type="module"][src*="assets/index-"]'); }
+  function screen() {
+    if (done && document.getElementById('ng-entry-fail')) return;
+    disarm();
+    if (document.getElementById('ng-entry-fail')) return;
+    var host = document.body || document.documentElement;
+    if (!host) return;
+    var box = document.createElement('div');
+    box.id = 'ng-entry-fail';
+    box.setAttribute('role', 'alert');
+    box.setAttribute('style', 'position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px;background:#080e0f;color:#e6f6f3;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center');
+    box.innerHTML = '<div><h1 style="font-size:22px;line-height:1.3;margin:0 0 12px;font-weight:700">This page did not finish loading</h1>'
+      + '<p style="margin:0 0 20px;color:#9fb3ae;max-width:46ch;margin-left:auto;margin-right:auto">A newer version of the site was published while this tab was open, so the page could not fetch the files it was built with. Reload to get the current one.</p>'
+      + '<a id="ng-entry-fail-again" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#2dd4bf;color:#04100f;font-weight:700;text-decoration:none">Reload</a></div>';
+    host.appendChild(box);
+    var a = document.getElementById('ng-entry-fail-again');
+    if (a) a.href = location.pathname + '?v=' + Date.now() + location.hash;
+  }
+  /* A document held in a browser cache names the chunks of the build it came from. When one of
+     those is gone - which is what a publish does - refetching that name cannot help: the file no
+     longer exists anywhere. The only thing that works is asking for the document again, so this
+     reloads once, with a cache-buster, and says something small while it does. */
+  var RELOAD_KEY = 'ng.entry-reload-at';
+  function lastReload() { try { return Number(sessionStorage.getItem(RELOAD_KEY) || 0); } catch (e) { return 0; } }
+  function markReload() { try { sessionStorage.setItem(RELOAD_KEY, String(Date.now())); } catch (e) {} }
+  function bar() {
+    if (document.getElementById('ng-entry-updating')) return;
+    var host = document.body || document.documentElement;
+    if (!host) return;
+    var el = document.createElement('div');
+    el.id = 'ng-entry-updating';
+    el.setAttribute('aria-hidden', 'true');
+    el.setAttribute('style', 'position:fixed;top:0;left:0;right:0;height:2px;z-index:2147483646;background:rgba(45,212,191,.35);overflow:hidden;pointer-events:none');
+    el.innerHTML = '<div style="width:40%;height:100%;background:#2dd4bf;animation:ng-entry-updating-run 1.1s ease-in-out infinite"></div>';
+    var st = document.createElement('style');
+    st.textContent = '@keyframes ng-entry-updating-run{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}';
+    document.head.appendChild(st);
+    host.appendChild(el);
+  }
+  function retry() {
+    var now = Date.now();
+    if (now - lastReload() < 10000) { screen(); return; }
+    retried = true;
+    markReload();
+    bar();
+    setTimeout(function () {
+      location.replace(location.pathname + '?v=' + now + location.hash);
+    }, 60);
+  }
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'SCRIPT') return;
+    var src = t.src || '';
+    if (!/assets\/index-/.test(src) && !/[?&]r=\d+/.test(src)) return;
+    if (done || mounted()) { disarm(); return; }
+    if (retried) { screen(); return; }
+    retry();
+  }, true);
+  function watch() {
+    if (mounted()) { disarm(); return; }
+    obs = new MutationObserver(function () { if (mounted()) disarm(); });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-ng-app'] });
+    timer = setTimeout(function () { if (!mounted()) { failOpen(); screen(); } }, EMPTY_WAIT_MS);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+  else watch();
+})();
+</script>
+<script>
+/* The account bundle (supabase, config, the dialog) is 255 KB and nothing on the page needs it to
+   paint. It loads once the page is loaded and the browser is idle, or the moment Sign in is used. */
+(function () {
+  var B = '/nursegulf/';
+  /* The auth files are served with max-age=600 and have no hash in their names, so a phone that
+     loaded the page before a publish keeps running the gate it downloaded then - which is how a
+     fixed gate stayed broken on a real phone. Stamp them with the entry chunk hash: the page
+     already loads that file, its name changes with every build, and the stamp therefore changes
+     with every publish without adding a request. */
+  var V = (function () {
+    try {
+      var e = document.querySelector('script[type="module"][src*="assets/index-"]');
+      var m = e && String(e.src).match(/assets\/index-([A-Za-z0-9_-]+)\.js/);
+      return m ? '?v=' + m[1] : '';
+    } catch (err) { return ''; }
+  })();
+  var pending = null;
+  window.__ngLoadAuth = function () {
+    if (pending) return pending;
+    pending = new Promise(function (done) {
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = B + 'auth/ng-auth.css' + V;
+      document.head.appendChild(css);
+      /* The redeem module is not loaded: activation codes are deferred until the
+         domain is accepted and a real sender exists. No entry point, no stub. */
+      var srcs = [B + 'auth/vendor/supabase.js' + V, B + 'auth/config.js' + V, B + 'auth/ng-auth.js' + V];
+      (function next(i) {
+        if (i >= srcs.length) { done(); return; }
+        var s = document.createElement('script');
+        s.src = srcs[i];
+        s.onload = s.onerror = function () { next(i + 1); };
+        document.head.appendChild(s);
+      })(0);
+    });
+    return pending;
+  };
+  /* The gate has to be armed for every visitor, signed in or not: this loader is what installs the
+     click interceptor and defines window.NurseGulfAuth. It still waits for load + idle so the first
+     paint is never blocked by a 255 KB download. */
+  /* A practice route is fetching its question bank, and the account bundle is another 56 KB of a
+     slow connection competing with it at the exact moment a learner is waiting for question one.
+     While the bank is loading the idle timer waits; it is capped so the gate is always armed, and
+     a page that never sets the flag behaves exactly as before. */
+  var idle = function () {
+    var waitForBank = function (tries) {
+      if (window.__ngBankBusy && tries > 0) { window.setTimeout(function () { waitForBank(tries - 1); }, 400); return; }
+      window.__ngLoadAuth();
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(function () { waitForBank(25); }, { timeout: 3000 });
+    else window.setTimeout(function () { waitForBank(25); }, 2000);
+  };
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
+
+  /* The bundle is not downloaded for a signed-out visitor, so on the first click
+     there is no gate in the page yet and the click would go through ungated -
+     the gate was correct and simply never armed. This interceptor is the small
+     thing that is always there: it holds the first click, fetches the bundle,
+     and replays that click once the real gate is in place. The replay carries
+     __ngReplay so this listener ignores it and the gate sees it normally. */
+  var INTERACTIVE = 'button, a[href], input, select, textarea, label[for], summary, [role="button"], [role="tab"], [role="link"], [contenteditable="true"], [onclick], [tabindex]';
+  /* An account is only asked for on the mock exam, or once the ten free items are
+     used, so the ordinary first click has nothing to wait for: holding it for a
+     255 KB download would make the site feel slow for no gain. */
+  var gateCouldMatter = function () {
+    try {
+      if (/\/mock(\/|$)/.test(String(location.pathname || ''))) return true;
+      var s = JSON.parse(localStorage.getItem('ng.store.v2') || 'null');
+      var n = s && s.answers ? Object.keys(s.answers).length : 0;
+      return n >= 10;
+    } catch (err) { return true; }
+  };
+  var hold = function (e) {
+    if (window.NurseGulfAuth) return;          /* the real gate is armed and owns clicks */
+    if (e.__ngReplay) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    /* the footer is not the gate's business: the privacy note and the credits page open
+       without an account, first click or not */
+    if (t.closest('.ng-root, .ng-user, .ng-menu, .ng-toast, .foot')) return;
+    var hit = t.closest(INTERACTIVE);
+    if (!hit || hit.disabled) return;
+    if (!gateCouldMatter()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    window.__ngLoadAuth().then(function () {
+      setTimeout(function () {
+        var again = new MouseEvent(e.type === 'submit' ? 'click' : e.type, { bubbles: true, cancelable: true, view: window });
+        again.__ngReplay = true;
+        /* The page re-renders while the bundle loads (the chip and the gate both
+           render on boot), so the node we held can be gone by now and a dispatch
+           into it is a click nobody hears. Find the control that now stands in
+           its place before replaying; if there is none, a held click on a gated
+           control can only mean "ask them to sign in", so open the gate. */
+        var target = hit;
+        if (!target.isConnected) {
+          var label = String((hit.getAttribute && (hit.getAttribute('aria-label') || hit.textContent)) || '').trim().slice(0, 40);
+          var tag = hit.tagName ? hit.tagName.toLowerCase() : '';
+          var found = null;
+          if (tag && label) {
+            var candidates = document.querySelectorAll(tag);
+            for (var i = 0; i < candidates.length; i++) {
+              var c = candidates[i];
+              if (!c.isConnected) continue;
+              var cl = String((c.getAttribute && (c.getAttribute('aria-label') || c.textContent)) || '').trim().slice(0, 40);
+              if (cl === label) { found = c; break; }
+            }
+          }
+          target = found;
+        }
+        if (target && target.isConnected) {
+          target.dispatchEvent(again);
+        } else {
+          /* Nothing stands where the click was aimed. Ask for an account only if
+             this visitor actually needs one: a returning visitor whose session is
+             still loading must never be told to sign in. Give the session a
+             moment to arrive before deciding. */
+          var tries = 0;
+          (function settle() {
+            var A = window.NurseGulfAuth;
+            if (A && A.hasAccess && A.hasAccess()) return;
+            if (tries++ < 8) { setTimeout(settle, 400); return; }
+            if (A && A.open) { try { A.open(); } catch (err) { /* the gate stays closed, as before */ } }
+          })();
+        }
+      }, 0);
+    });
+  };
+  document.addEventListener('click', hold, true);
+  document.addEventListener('submit', hold, true);
+  document.addEventListener('auxclick', hold, true);
+})();
+</script>
+<!-- The name's face (14 KB) is not preloaded on purpose. It is not needed until
+     the credit line arrives about a second in, and a preload competes with the
+     stylesheet and the entry bundle for a slow link's bandwidth: measured on the
+     deploy agent's own 1.6 Mbps profile, the preload cost 70-85 ms of first
+     paint. The @font-face below is discovered at first paint instead, and
+     ng-intro.js waits for document.fonts before it measures the glyphs, so the
+     dust always lands on the face that is actually painted. -->
+<style id="ng-intro-css">
+/* ==========================================================================
+   NurseGulf opening screen  ·  ng-intro.css
+   Shown once per browser session on the site root only. Inlined into
+   index.html <head> by the build so it paints with no extra request.
+   Hidden by default: the inline head script adds .ng-intro-on to <html>.
+   ========================================================================== */
+/* The name's face: Instrument Serif, subsetted to the ASCII a credit line can
+   use (14 KB, OFL, public/fonts/OFL-InstrumentSerif.txt), preloaded above and
+   served from this origin. Everything else on the screen stays in the site's
+   own sans. */
+@font-face{
+  font-family:'NG Signature';
+  src:url('/nursegulf/fonts/ng-signature.woff2') format('woff2');
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0020-007E,U+2013-2014,U+2018-201D;
+}
+#ng-intro{
+  --ngi-bg:#070d10;
+  --ngi-teal:#2dd4bf;
+  --ngi-deep:#139487;
+  --ngi-core:#f6fffd;
+  --ngi-size:clamp(17px,2.3vw,30px);
+  position:fixed; inset:0; z-index:2147483000;
+  display:none; overflow:hidden;
+  overscroll-behavior:contain;
+  background:var(--ngi-bg);
+  contain:layout paint style;
+  font-family:'Plus Jakarta Sans Variable','Inter Variable',system-ui,-apple-system,'Segoe UI',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  cursor:pointer;
+}
+html.ng-intro-on #ng-intro{display:block}
+
+#ng-intro .ngi-bg{
+  position:absolute; inset:0;
+  background:radial-gradient(120% 88% at 50% 40%,#0a171b 0%,#081115 54%,#050a0c 100%);
+}
+#ng-intro .ngi-bg::after{
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(66% 42% at 50% 104%,rgba(19,148,135,.10),transparent 74%);
+}
+
+/* the light the tube throws on the wall behind it, not a halo stuck on the type */
+#ng-intro .ngi-spill{
+  position:absolute; left:50%; top:50%; width:min(1120px,124vw); height:min(460px,58vh);
+  transform:translate(-50%,-50%); pointer-events:none; opacity:0;
+  background:radial-gradient(closest-side,rgba(45,212,191,.2),rgba(19,148,135,.085) 52%,transparent 76%);
+}
+
+#ng-intro .ngi-stage{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:0 max(20px,6vw); text-align:center;
+  will-change:opacity, transform;
+}
+
+#ng-intro .ngi-sign{
+  margin:0; max-width:min(860px,90vw);
+  /* no orphan last line at 320 */
+  text-wrap:balance;
+  font-size:var(--ngi-size); line-height:1.6;
+  font-weight:500; letter-spacing:.004em;
+  color:#c6e2e0; opacity:0;
+  will-change:opacity, transform;
+  text-shadow:
+    0 0 1px rgba(255,255,255,.5),
+    0 0 14px rgba(45,212,191,.15),
+    0 0 40px rgba(19,148,135,.11);
+}
+/* the credit line above the name: quiet, letterspaced, set as a credit */
+#ng-intro .ngi-eyebrow{
+  display:block; margin:0 0 .9em;
+  font-size:clamp(11px,.56em,17px); line-height:1.25; font-weight:600;
+  letter-spacing:.26em; color:rgba(172,198,201,.62);
+  text-shadow:0 0 12px rgba(45,212,191,.12);
+}
+/* the name: the one place the tube is lit. A white-cored line, a tight inner
+   ring of the site's own teal, and a wide bloom at low opacity, so it reads as
+   light falling on the letters rather than a glow stuck to them. */
+#ng-intro .ngi-sign b{
+  font-family:'NG Signature',Georgia,'Times New Roman',serif;
+  font-weight:400; font-size:1.74em; line-height:1;
+  letter-spacing:.002em; color:var(--ngi-core);
+  text-shadow:
+    0 0 1px rgba(255,255,255,.95),
+    0 0 4px rgba(214,255,249,.66),
+    0 0 11px rgba(45,212,191,.62),
+    0 0 24px rgba(45,212,191,.42),
+    0 0 52px rgba(19,148,135,.32),
+    0 0 104px rgba(19,148,135,.22);
+}
+
+/* narrow screens: the name and its comma own their line, and the description
+   starts as its own block, so the signature never ends on a hanging article.
+   Above the breakpoint the element is not rendered and the natural wrap wins,
+   which is the good wrap at 1280. */
+#ng-intro .ngi-br{display:none}
+@media (max-width:640px){
+  #ng-intro .ngi-br{display:inline}
+}
+
+#ng-intro .ngi-hint{
+  position:absolute; left:50%; transform:translateX(-50%);
+  bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 16px));
+  font-size:10px; font-weight:600; letter-spacing:.3em; text-transform:uppercase;
+  color:rgba(200,225,228,.34); opacity:0; white-space:nowrap; pointer-events:none;
+}
+
+#ng-intro .ngi-bloom{
+  position:absolute; left:50%; top:50%; width:74vmax; height:74vmax;
+  transform:translate(-50%,-50%) scale(.55); border-radius:50%;
+  opacity:0; pointer-events:none;
+  background:radial-gradient(closest-side,rgba(180,255,244,.16),rgba(45,212,191,.08) 46%,transparent 73%);
+}
+
+#ng-intro .ngi-dust{position:absolute; left:0; top:0; pointer-events:none}
+
+@media (prefers-reduced-motion: reduce){
+  #ng-intro .ngi-dust,#ng-intro .ngi-bloom{display:none}
+  #ng-intro .ngi-stage,#ng-intro .ngi-sign{will-change:auto}
+}
+</style>
+<script id="ng-intro-boot">
+/* NurseGulf opening screen - the decision, made before first paint.
+   Shown only on a genuine first open of the site root: never on a deep link,
+   never on a reload (the session flag is set here, not after the animation),
+   never twice in one browser session. If anything here fails, the overlay
+   simply never appears and the site is untouched. */
+(function () {
+  try {
+    var seg = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean);
+    var isRoot = seg.length <= 1;
+    var isHome = !location.hash || location.hash === '#' || location.hash === '#/';
+    var seen = false;
+    try { seen = !!sessionStorage.getItem('ng-intro-seen'); } catch (e) { seen = true; }
+    if (!isRoot || !isHome || seen) {
+      /* ours, not the builder's: take the overlay out of the DOM entirely rather than leaving it
+         hidden, so nothing later in the page can light it up and an exam route cannot inherit it */
+      document.addEventListener('DOMContentLoaded', function () {
+        var el = document.getElementById('ng-intro');
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      });
+      return;
+    }
+    try { sessionStorage.setItem('ng-intro-seen', '1'); } catch (e) {}
+    document.documentElement.className += ' ng-intro-on';
+    /* The intro's clock starts here, at parse, not when its script finally runs: the 5.6s then
+       overlaps the load instead of stacking on top of it. On a fast link the difference is
+       nothing (first paint is ~150ms in); on a 1.6 Mbps phone it is the two seconds between
+       parse and the intro script being able to start. */
+    try { window.__ngIntroAt = performance.now(); } catch (e) { window.__ngIntroAt = 0; }
+    /* The splash already means "any tap skips me", but until ng-intro.js runs (after the fonts,
+       ~2.5s in on a slow link) nothing is listening, so a tap in the first two seconds does
+       nothing and the page looks broken. This is the same meaning, available from parse. */
+    var ngSkip = function (e) {
+      try {
+        if (!document.documentElement.classList.contains('ng-intro-on')) return;
+        if (e && e.type === 'keydown' && /^(Tab|Shift|Control|Alt|Meta)$/.test(e.key || '')) return;
+        var el = document.getElementById('ng-intro');
+        window.__ngIntroSkipped = 1;
+        document.documentElement.classList.add('ng-intro-skipped');
+        if (el) el.style.display = 'none';
+        document.documentElement.classList.remove('ng-intro-on');
+      } catch (err) { /* never trap the page behind the overlay */ }
+    };
+    window.addEventListener('pointerdown', ngSkip, { capture: true, passive: true });
+    window.addEventListener('touchstart', ngSkip, { capture: true, passive: true });
+    window.addEventListener('wheel', ngSkip, { capture: true, passive: true });
+    window.addEventListener('keydown', ngSkip, true);
+  } catch (e) {}
+})();
+</script>
+<script defer src="/nursegulf/intro/ng-intro.js"></script>
+  <script type="module" crossorigin src="/nursegulf/assets/index-C1AHgahT.js"></script>
+  <link rel="modulepreload" crossorigin href="/nursegulf/assets/react-vendor-BriE5KIz.js">
+  <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-BCnJT5FJ.css">
+  <link rel="canonical" href="https://apdullah111.github.io/nursegulf/interview/king-fahad-medical-city/" />
+  <link rel="icon" href="https://apdullah111.github.io/nursegulf/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://apdullah111.github.io/nursegulf/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://apdullah111.github.io/nursegulf/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://apdullah111.github.io/nursegulf/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://apdullah111.github.io/nursegulf/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NurseGulf" />
+  <meta property="og:image" content="https://apdullah111.github.io/nursegulf/og-image-1200x630.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://apdullah111.github.io/nursegulf/og-image-1200x630.jpg" />
+  <meta property="og:title" content="King Fahad Medical City, Riyadh interview questions for nurses · NurseGulf" />
+  <meta property="og:description" content="What King Fahad Medical City, Riyadh asks nurses at interview: 50 questions and the official hiring route, with a model answer under each question." />
+  <meta property="og:url" content="https://apdullah111.github.io/nursegulf/interview/king-fahad-medical-city/" />
+  <meta name="twitter:title" content="King Fahad Medical City, Riyadh interview questions for nurses · NurseGulf" />
+  <meta name="twitter:description" content="What King Fahad Medical City, Riyadh asks nurses at interview: 50 questions and the official hiring route, with a model answer under each question." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://apdullah111.github.io/nursegulf/#abdullah-hassan","name":"Abdullah Hassan","alternateName":"Abdullah Hassan","jobTitle":"Founder","worksFor":{"@id":"https://apdullah111.github.io/nursegulf/#organization"},"sameAs":["https://github.com/apdullah111"]},{"@type":"Organization","@id":"https://apdullah111.github.io/nursegulf/#organization","name":"NurseGulf","alternateName":"NurseGulf Practice","url":"https://apdullah111.github.io/nursegulf/","description":"A free nursing platform: practice questions with a rationale for every option, timed mock exams on the published blueprint, licensing pathways, and jobs and scholarships abroad.","logo":{"@type":"ImageObject","url":"https://apdullah111.github.io/nursegulf/logo-512.png","width":512,"height":512},"founder":{"@id":"https://apdullah111.github.io/nursegulf/#abdullah-hassan"},"sameAs":["https://nursegulf.substack.com/","https://substack.com/@nursegulf","https://medium.com/@nursegulf","https://www.tiktok.com/@nurse_gulf"]},{"@type":"WebSite","@id":"https://apdullah111.github.io/nursegulf/#website","name":"NurseGulf Practice","url":"https://apdullah111.github.io/nursegulf/","publisher":{"@id":"https://apdullah111.github.io/nursegulf/#organization"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://apdullah111.github.io/nursegulf/"},{"@type":"ListItem","position":2,"name":"Pathways","item":"https://apdullah111.github.io/nursegulf/pathways/"},{"@type":"ListItem","position":3,"name":"King Fahad Medical City, Riyadh interview questions for nurses","item":"https://apdullah111.github.io/nursegulf/interview/king-fahad-medical-city/"}]}]}</script>
+</head>
+<body>
+<div id="ng-poster" aria-hidden="true"></div>
+<div id="ng-intro" data-lang="en" role="note">
+  <div class="ngi-bg"></div>
+  <div class="ngi-spill"></div>
+  <div class="ngi-stage">
+    <p class="ngi-sign"><span class="ngi-eyebrow">This website was designed by</span> <b>Abdullah Hassan</b>,<br class="ngi-br" /> a nursing student at the Egyptian Chinese University.</p>
+  </div>
+  <canvas class="ngi-dust" aria-hidden="true"></canvas>
+  <div class="ngi-bloom" aria-hidden="true"></div>
+  <div class="ngi-hint">tap anywhere to skip</div>
+</div>
+<!-- /ng-intro -->
+<div id="root"><nav class="pw-snav" aria-label="Pathways"><a class="pw-snav-brand" href="/nursegulf/">NurseGulf</a><span class="pw-snav-links"><a href="/nursegulf/pathways/">Pathways</a><a href="/nursegulf/pathway/egypt/">The Egyptian paperwork</a><a href="/nursegulf/pathway/snle/">Saudi SNLE</a><a href="/nursegulf/pathway/nclex/">US NCLEX-RN</a><a href="/nursegulf/pathway/india/">Sitting the NCLEX in India</a><a href="/nursegulf/forms/">Official forms</a></span></nav><div class="iv-wrap"><button class="iv-back"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-arrow-left"><path d="M5 12l14 0"></path><path d="M5 12l6 6"></path><path d="M5 12l6 -6"></path></svg> All hospitals</button><figure class="ph-hero" style="max-width:526px;margin-inline:auto"><img class="ph-hero-img" src="/nursegulf/interview/photos/king-fahad-medical-city.webp" srcSet="/nursegulf/interview/photos/king-fahad-medical-city-320.webp 320w, /nursegulf/interview/photos/king-fahad-medical-city.webp 526w" sizes="(min-width: 1140px) 1062px, calc(100vw - 42px)" alt="The sand-coloured Main Hospital building at King Fahad Medical City with lawns, palms and a planted bed in front" loading="eager" decoding="async"/></figure><header class="iv-hero"><span class="iv-tile is-lg"><img src="/nursegulf/interview/logos/king-fahad-medical-city.png" alt="" loading="eager" decoding="async"/></span><div class="iv-hero-txt"><h1>King Fahad Medical City</h1><p class="iv-sub">Riyadh · Saudi Arabia · 50 questions</p></div></header><p class="iv-lede">King Fahad Medical City is a Ministry of Health medical city in Riyadh, built at a cost of 2.3 billion Saudi Riyals and described in its own corporate profile as one of the ministry&#x27;s greatest medical achievements. It began in 1425 H, corresponding to 2004, and works on a capacity of 1,200 beds across four hospitals: a 235-bed Main Hospital providing medical, surgical, critical care and dental services, a 163-bed Rehabilitation Hospital with inpatient, day rehabilitation and outpatient care, a 252-bed Children&#x27;s Hospital and a 206-bed Maternity Hospital. It expects to treat more than 50,000 inpatients and over 600,000 outpatients a year, and its stated aim is to be the benchmark in the provision of specialised healthcare, advancing medicine through education, training and research. Its departments include pulmonary medicine and critical care, dentistry with oral and maxillofacial surgery and a craniofacial anomalies unit, and surgical specialties covering urology, orthopaedics, ENT, plastic surgery, thoracic surgery, general surgery and ophthalmology.</p><div class="gal" role="group" aria-roledescription="carousel" aria-label="Photographs of King Fahad Medical City"><figure class="gal-slide on" aria-hidden="false"><img src="/nursegulf/interview/photos/king-fahad-medical-city-g2-640.webp" srcSet="/nursegulf/interview/photos/king-fahad-medical-city-g2-320.webp 320w, /nursegulf/interview/photos/king-fahad-medical-city-g2-640.webp 640w, /nursegulf/interview/photos/king-fahad-medical-city-g2.webp 950w" sizes="(min-width: 1140px) 1062px, calc(100vw - 42px)" alt="A curved glass hospital building behind a row of tall palms, with a lit entrance canopy" loading="eager" decoding="async"/></figure><figure class="gal-slide" aria-hidden="true"><img src="/nursegulf/interview/photos/king-fahad-medical-city-g3-640.webp" srcSet="/nursegulf/interview/photos/king-fahad-medical-city-g3-320.webp 320w, /nursegulf/interview/photos/king-fahad-medical-city-g3-640.webp 640w, /nursegulf/interview/photos/king-fahad-medical-city-g3.webp 1063w" sizes="(min-width: 1140px) 1062px, calc(100vw - 42px)" alt="A long curved hospital facade of blue glass and white bands under a bright sky" loading="eager" decoding="async"/></figure><button class="gal-ctl gal-prev" type="button" data-browse="" aria-label="Previous photograph">‹</button><button class="gal-ctl gal-next" type="button" data-browse="" aria-label="Next photograph">›</button><div class="gal-dots"><button type="button" data-browse="" class="on" aria-label="Photograph 1 of 4" aria-current="true"></button><button type="button" data-browse="" class="" aria-label="Photograph 2 of 4" aria-current="false"></button><button type="button" data-browse="" class="" aria-label="Photograph 3 of 4" aria-current="false"></button><button type="button" data-browse="" class="" aria-label="Photograph 4 of 4" aria-current="false"></button></div><div class="gal-bar"><i></i></div></div><p class="iv-note">The hospital&#x27;s own material comes first; everything under Practice is preparation on the specialty drawn from UK and WHO guidance, not a claim about what this hospital asks.</p><section class="iv-block"><h2>How they hire</h2><ul class="iv-route"><li>KFMC runs its own recruitment section on kfmc.med.sa, at /EN/Recruitment, separate from the clinical pages, and that is where its vacancies are posted. The listings are rendered by the site itself, so open the page in a browser rather than expecting an email address on it.</li><li>The medical city is four hospitals under one administration: Main, Rehabilitation, Children&#x27;s and Maternity. The advert names the hospital and the department, so check which of the four you are applying to before you prepare, because a paediatric answer will not land in a maternity interview.</li><li>It is a Ministry of Health facility, and its own profile sets out the mission in three parts: highly specialised care, education and training, and research. If you are asked why you want to work here, the training and research side is a real part of the job rather than a slogan, and worth naming with something you want to learn.</li><li>The department list is unusually specific for a government hospital, and it is worth reading before an interview: oral and maxillofacial surgery, a craniofacial anomalies unit, urology, orthopaedics, ENT, plastic and thoracic surgery, ophthalmology, pulmonary medicine and critical care. Pick the one you are applying to and be able to talk about it.</li><li>Nursing in Saudi Arabia runs on professional classification through the Saudi Commission for Health Specialties. Ask at interview whether the hospital supports the classification process and how long it takes for someone arriving from outside the Kingdom, because it is the step that decides your start date.</li></ul></section><section class="iv-block"><div class="iv-asked"><div class="iv-asked-g"><h3 class="iv-asked-h">What this hospital&#x27;s own material points to</h3><ol class="iv-asked-list"><li class="iv-asked-q">Why do you want to work at King Fahad Medical City?<span class="iv-asked-model">Because it is four hospitals on one campus rather than one building: a 235-bed Main Hospital, a 163-bed Rehabilitation Hospital, a 252-bed Children&#x27;s Hospital and a 206-bed Maternity Hospital, on a capacity of 1,200 beds. A nurse can move between services without changing employer, and the referral base is the whole medical city. It is also a Ministry of Health facility that puts education, training and research in its mission rather than in a brochure.</span></li><li class="iv-asked-q">What do you know about the medical city?<span class="iv-asked-model">That it began in 1425 H, which is 2004, that it was built at a cost of 2.3 billion Saudi Riyals, and that it works on a capacity of 1,200 beds across four hospitals. Its own profile says it expects to treat more than 50,000 inpatients and over 600,000 outpatients a year, and that its aim is to be the benchmark in specialised healthcare. The department list runs from oral and maxillofacial surgery to pulmonary medicine and critical care.</span></li><li class="iv-asked-q">Which of the four hospitals are you applying to, and why that one?<span class="iv-asked-model">I would name it precisely and say why in clinical terms: the Children&#x27;s Hospital if I want paediatric acute work, Maternity if I want the delivery suite and postnatal care, Rehabilitation if I want the longer stay and the functional goals, Main if I want the medical, surgical and critical care mix with the dental services. The four have different rhythms and different patients, and an answer that could apply to any of them is not an answer.</span></li><li class="iv-asked-q">The mission names education, training and research. What would that mean for you in your first year?<span class="iv-asked-model">That I would expect to be taught, not just deployed: a named preceptor, protected study time, and a route to a specialty qualification I can start within the year. It also means the hospital generates its own evidence, so I would expect to be asked to take part in audits rather than only to follow protocols. A mission sentence is worth nothing unless I can describe what it looks like on my rota.</span></li><li class="iv-asked-q">Why a Ministry of Health hospital rather than a private one?<span class="iv-asked-model">Because a public tertiary hospital takes the patients who have nowhere else to go: the complex case, the patient with several conditions at once, the family who cannot pay a private rate. That is the work I trained for. A ministry hospital of this size also carries the teaching and research that private hospitals buy in rather than run, and I would rather be inside the part that generates the evidence.</span></li><li class="iv-asked-q">Where do you see yourself in three years?<span class="iv-asked-model">Classified and settled on one unit, with a specialty qualification started in whatever that unit is strong in, and precepting new staff. In a medical city this size the internal moves are real, so I would rather go deep in one hospital first than rotate through four and belong to none.</span></li><li class="iv-asked-q">What kind of patients would you expect to care for?<span class="iv-asked-model">It depends which of the four I join, and that is the first thing I would establish. Across the campus it is a tertiary referral mix: complex medical and surgical inpatients, critical care, children needing a specialist centre, maternity, and rehabilitation patients who stay long enough that the goal is function rather than discharge. The craniofacial and oral and maxillofacial services are unusual enough that patients travel for them.</span></li><li class="iv-asked-q">A long-stay rehabilitation patient stops trying. What do you do?<span class="iv-asked-model">I would ask what changed before I assumed it was motivation: sleep, pain, a new medication, a family visit that went badly, or a goal that has stopped being theirs and has become the team&#x27;s. Then I would set a goal small enough to win this week and make sure the patient, not just the therapists, can see the progress. In rehabilitation the patient does the work, so the plan only holds if they own it.</span></li><li class="iv-asked-q">Why Riyadh, and how long will you stay?<span class="iv-asked-model">A real reason rather than the salary: family here, a community here, or a specialty concentrated in this city. Then a straight answer on time: years, not one contract, long enough to finish a qualification and be useful on a unit. Hospitals here have seen a lot of short stays, so an honest number is worth more than an enthusiastic one.</span></li><li class="iv-asked-q">How would you settle into a team drawn from many countries?<span class="iv-asked-model">By assuming the differences are habits rather than standards, and asking about them early: how this unit does a dressing, what it calls a thing, who to go to at three in the morning. I would find the person who has been on the unit longest and learn the local way before suggesting a change. What breaks international teams is not language, it is a new arrival correcting people in their first week.</span></li><li class="iv-asked-q">What would you want to know about the department before accepting?<span class="iv-asked-model">Which of the four hospitals and which unit, the shift pattern, the ratio on a normal shift, how many posts are empty, who the preceptor would be, and what happens in the first month. I would ask those as questions rather than assumptions, because a large medical city can move a new nurse between buildings and I want to know where I will actually be standing.</span></li><li class="iv-asked-q">What should I ask about induction and preceptorship?<span class="iv-asked-model">How long the induction is, whether it is classroom time or supernumerary shifts on the unit, and who the preceptor will be. Ask whether the preceptor is named and has protected time or is whoever happens to be on shift. On a campus of four hospitals, ask whether the induction covers the medical city or only your own building, because you will be sending patients between them.</span></li><li class="iv-asked-q">What should I ask about staffing and skill mix?<span class="iv-asked-model">The ratio on a typical shift rather than the best one, and how many of those nurses are senior. What happens when someone calls in sick and who covers. Then how many posts on the unit are currently empty, because a ward carrying three vacancies is a different job from the one in the advert.</span></li><li class="iv-asked-q">What should I ask about development and promotion?<span class="iv-asked-model">What the hospital has actually funded in the last year: which courses, which conferences, which specialty qualifications, and whether study time is paid. What the route from staff nurse to charge nurse looks like and whether it is advertised internally. A medical city that puts education in its mission should be able to give you the list rather than the assurance.</span></li></ol></div><div class="iv-asked-g"><h3 class="iv-asked-h">Practice: The patients and the units</h3><ol class="iv-asked-list"><li class="iv-asked-q">How would you care for a child who is frightened of you?<span class="iv-asked-model">I get down to their height, I tell them what I am going to do before I do it, and I give them something they can choose, even if it is only which arm. I use the parent as the constant and I do not ask the parent to hold the child down unless there is no alternative, because that teaches the child that the person who protects them is part of the restraint. Then I say when it is finished.</span></li><li class="iv-asked-q">How would you care for a patient who speaks neither Arabic nor English?<span class="iv-asked-model">A professional interpreter first, and family only for comfort, never for consent or a diagnosis, because a relative will soften what was said and you cannot check what was understood. Then teach-back: the patient tells me in their own words what happens next. I record the language used and who interpreted, so the next shift does not start from zero.</span></li><li class="iv-asked-q">What does culturally safe care mean on a ward in Riyadh?<span class="iv-asked-model">Asking rather than assuming: who the patient wants told about their diagnosis, whether they want to pray at a particular time, what they can eat, and whether they are comfortable being examined by a nurse of a particular sex. The assumptions are the risk, because a nurse can be right about one family&#x27;s custom and wrong about the next bed. The practical part is building those questions into the admission routine.</span></li><li class="iv-asked-q">How would you involve a patient&#x27;s family without letting them take over the care?<span class="iv-asked-model">I would agree with the patient first what the family may be told and who speaks for them, then give the family a defined role: what they can do that helps, when to step out, who to ask. Families in a long admission become part of the ward, and the ones who go wrong are usually the ones nobody gave a job to. The patient&#x27;s consent decides the boundary, not the family&#x27;s confidence.</span></li><li class="iv-asked-q">How would you prepare a child for a procedure?<span class="iv-asked-model">With the truth at their level, in advance, and with something to do: what will happen, what it will feel like, how long it takes, and what they can choose. I would use play or a photograph for a young child, and I would tell the parent the same script so the child hears one story rather than two. Then I would check back with the child, not only the parent, that they understood.</span></li><li class="iv-asked-q">What would you do if a patient refused a treatment you thought they needed?<span class="iv-asked-model">I would accept that it is their decision if they have capacity, make sure they have the information a reasonable person would want, and record the conversation and who was present. I would ask whether anything could change their mind, and I would offer a second conversation with the clinician rather than repeat my own. What I would not do is describe it as non-compliance in the notes.</span></li></ol></div><div class="iv-asked-g"><h3 class="iv-asked-h">Practice: Assessment and the deteriorating patient</h3><ol class="iv-asked-list"><li class="iv-asked-q">How do you recognise a deteriorating patient?<span class="iv-asked-model">On the trend, not the single set of observations: a rising respiratory rate, a falling urine output, new confusion, or a patient who has stopped complaining. I would score the observations, act on the score, and escalate on the trajectory rather than waiting for a number to cross a line. The most reliable sign is usually the one that made me stop at the end of the bed.</span></li><li class="iv-asked-q">What are the signs of sepsis and what do you do first?<span class="iv-asked-model">A suspected infection plus signs of organ dysfunction: new confusion, a high respiratory rate, low blood pressure, not passing urine, mottled skin. I would take a full set of observations including a lactate if the protocol asks for it, escalate immediately rather than at the next round, and expect antibiotics within the hour. Sepsis is won or lost in the first hour, and the nurse is usually the person who notices.</span></li><li class="iv-asked-q">A patient with central chest pain arrives. What is your priority?<span class="iv-asked-model">Treat it as possible acute coronary syndrome until proven otherwise: observations, continuous monitoring, a 12-lead ECG quickly, and a medical review without delay, with aspirin and analgesia as prescribed. I would stay with the patient while the ECG is taken, because a patient who arrests alone in a cubicle is the failure mode. Everything else on my list can wait ten minutes.</span></li><li class="iv-asked-q">How do you assess a patient&#x27;s fluid balance?<span class="iv-asked-model">Input and output measured rather than estimated, daily weight where the patient can be weighed, and the clinical picture alongside the chart: mucous membranes, skin turgor, capillary refill, heart rate, blood pressure and urine concentration. The chart is only as good as the recording, so I check what has actually gone in and out rather than what the previous shift wrote. Then I compare it with what the prescription intended.</span></li><li class="iv-asked-q">How do you know when to call for help?<span class="iv-asked-model">Earlier than feels comfortable. I would call when the observations trigger the escalation protocol, and also when something does not fit even if the numbers are acceptable: a patient who looks wrong, a nurse&#x27;s instinct that has not yet become a measurement. The cost of an unnecessary call is a conversation; the cost of a late one is a patient.</span></li><li class="iv-asked-q">What is your approach to a patient with new confusion?<span class="iv-asked-model">Treat it as a physical sign first, not a behaviour: check oxygen, glucose, pain, bladder, bowels, infection, medication and constipation before concluding anything about the patient&#x27;s mind. Then non-drug measures: orientation, glasses and hearing aids, daylight, sleep at night, family present, and getting them moving. Sedation hides the cause and lengthens the stay.</span></li><li class="iv-asked-q">How do you assess pain in a patient who cannot tell you about it?<span class="iv-asked-model">With a tool validated for that patient group and with the people who know them: facial expression, body movement, guarding, breathing pattern, and changes in behaviour at rest and on movement. I would also treat the cause where I can and review whether the analgesia worked, rather than recording a score and moving on. Pain that is not assessed is pain that is not treated.</span></li><li class="iv-asked-q">What would you do for a patient at risk of falls on a busy ward?<span class="iv-asked-model">Assess the risk and act on the specific factors rather than applying a blanket label: medication that sedates, blood pressure on standing, vision, footwear, continence, the route to the toilet, and whether the bed and call bell are in reach. Then review it daily, because a patient who needed help on Monday may be safe alone by Friday. Restraint is not a falls prevention measure.</span></li></ol></div><div class="iv-asked-g"><h3 class="iv-asked-h">Practice: Medicines and safety</h3><ol class="iv-asked-list"><li class="iv-asked-q">Walk me through the checks before you give a medicine.<span class="iv-asked-model">Right patient, right drug, right dose, right route, right time, and the reason it was prescribed: I want to know what it is for, not only that it was written. I check allergies, the last dose, and whether the observations or a recent result make this dose unsafe now. If any of those does not fit the patient in front of me, I stop and ask before I give it.</span></li><li class="iv-asked-q">Tell me about a time you caught a medication error before it reached a patient.<span class="iv-asked-model">One specific case: what was prescribed, what made me stop, what I did and who I told. It is usually a dose or a route that does not fit the patient rather than a wrong name, so I check against the last administration and the renal function before giving anything unfamiliar. Then I report it even though nothing happened, because a near miss that stays in one nurse&#x27;s head teaches nobody.</span></li><li class="iv-asked-q">A doctor gives an order you think is wrong. What do you do?<span class="iv-asked-model">I do not carry it out, and I say so directly with the reason: the dose, the allergy, the result it conflicts with. If we still disagree I escalate to the nurse in charge and then to the on-call consultant, and I document that I raised it and what was decided. Being new in a large hospital makes that harder, not optional.</span></li><li class="iv-asked-q">How do you manage a patient&#x27;s insulin safely?<span class="iv-asked-model">By matching the insulin to the meal and the glucose rather than to the clock alone, checking the glucose before the dose, knowing the patient&#x27;s usual pattern, and knowing what to do if they have not eaten. I would never give a dose I cannot explain, and I would record the site and the time so the next shift can see the pattern. Hypoglycaemia is the emergency to watch for.</span></li><li class="iv-asked-q">What do you check before starting an intravenous infusion?<span class="iv-asked-model">The prescription and the fluid, the line and the site, the rate and the pump settings, and the patient&#x27;s current balance and electrolytes. I would confirm the cannula is patent and not inflamed, and I would know what to look for if it tissued. Then I document the start time and volume so the next check is against a record rather than a memory.</span></li><li class="iv-asked-q">How do you prevent a hospital-acquired venous thromboembolism?<span class="iv-asked-model">By treating it as a routine: assess the risk on admission and after any change, make sure the prescribed prophylaxis is actually given and the stockings are the right size and on, and keep the patient moving where they can. The failures are usually the missed dose on a busy shift and the stockings left in the locker. I would check both at every handover.</span></li><li class="iv-asked-q">A patient refuses their medicine. What do you do?<span class="iv-asked-model">I would ask why before I do anything else, because the answer decides the next step: a side effect, a fear, a religious concern, a tablet they cannot swallow, or a decision to stop. I would explain what the medicine is for, offer the alternatives that exist, and record the refusal and the conversation. If it is a medicine they cannot safely stop, I escalate the same shift rather than the next day.</span></li></ol></div><div class="iv-asked-g"><h3 class="iv-asked-h">Practice: Infection, wounds and daily care</h3><ol class="iv-asked-list"><li class="iv-asked-q">When do you wash your hands on a shift?<span class="iv-asked-model">At the five moments: before touching a patient, before a clean procedure, after body fluid exposure, after touching a patient, and after touching their surroundings. In practice that means at the door, between patients, and before and after gloves, because gloves are not a substitute. The failure is not ignorance, it is the moment when you are busy and the gel is three steps away.</span></li><li class="iv-asked-q">A patient develops diarrhoea on the ward. What do you do?<span class="iv-asked-model">Isolate first and investigate second: a single room with its own toilet if I can, contact precautions, and dedicated equipment, before I know what it is. Then send a sample if the protocol asks for it, and clean with the agent that kills spores rather than the routine one. I would also tell the ward so the next patient is not put in that bed without terminal cleaning.</span></li><li class="iv-asked-q">How do you assess and manage a pressure injury risk?<span class="iv-asked-model">Assess the risk on admission and again whenever the patient changes, then work through it: a written repositioning schedule that travels between shifts, skin inspection at every turn, a mattress that matches the risk, nutrition and hydration referred on rather than assumed, and keeping the patient dry. The step that gets missed is the handover, so the schedule has to be visible to whoever comes next.</span></li><li class="iv-asked-q">How would you decide whether a wound needs a dressing change today?<span class="iv-asked-model">By looking at it, not the chart alone: the amount and type of exudate, the state of the surrounding skin, pain, odour, and whether the dressing is still doing its job. Then I would change it only if there is a reason, because unnecessary changes disturb healing and cost the patient pain. What I record is what I saw, not just that it was done.</span></li><li class="iv-asked-q">A patient is not eating. How do you approach it?<span class="iv-asked-model">Screen the risk, then find the cause: pain, nausea, a sore mouth, teeth, swallowing, depression, or food they cannot eat for religious or cultural reasons. I would involve the dietitian early, fortify what they do eat, and record what was actually taken rather than what was served. Weight loss in hospital is usually a nursing problem before it is a dietetic one.</span></li><li class="iv-asked-q">How do you keep a patient&#x27;s mouth and skin clean when they are very unwell?<span class="iv-asked-model">As part of the routine, not as an extra: mouth care at set times with the products that suit the patient&#x27;s mouth, eyes cleaned, skin washed and dried properly with attention to the folds, and pressure areas inspected at the same time. These are the things patients remember and the things that cause harm when they are skipped: thrush, infection, breakdown.</span></li><li class="iv-asked-q">How do you move and handle a patient safely?<span class="iv-asked-model">With an assessment first: what the patient can do, what equipment is needed, how many people, and the route. I would use the hoist rather than my back, explain to the patient what is about to happen, and check the equipment before I use it. The injuries in this job are cumulative and they happen to the staff who were being helpful.</span></li><li class="iv-asked-q">What would you do if you saw a colleague breach infection control?<span class="iv-asked-model">I would say something to them at the time if it was safe and simple, because most breaches are habit rather than intent. If it continued, or if it was serious, I would raise it with the nurse in charge and record what I saw. Protecting a colleague from embarrassment is not worth a patient&#x27;s infection, and the honest way to do it is early and privately first.</span></li></ol></div><div class="iv-asked-g"><h3 class="iv-asked-h">Practice: Communication, consent and records</h3><ol class="iv-asked-list"><li class="iv-asked-q">How do you hand over at the end of a shift?<span class="iv-asked-model">Structured and at the bedside where the patient can take part: who they are, what brought them in, what changed during my shift, what I think is happening, what I would do next, and anything pending. I give the trend rather than the last number. The patient I am most worried about goes first, because the last one in a handover gets the least attention.</span></li><li class="iv-asked-q">What makes a good nursing record?<span class="iv-asked-model">Contemporaneous, factual, signed, and written as though the patient will read it. It records what I saw, what I did, what I told the patient and who I escalated to, not opinions about them. If it is not written down it did not happen, and that cuts both ways: a good shift with a poor record is indefensible.</span></li><li class="iv-asked-q">How do you obtain consent from a patient who is hard of hearing and anxious?<span class="iv-asked-model">By removing the barriers first: a quiet room, facing them, good light, an interpreter or a hearing loop, written information in large print, and enough time. Then I check understanding by asking them to tell me in their own words what they have agreed to. A signature on a form is not consent if the patient did not understand the conversation.</span></li><li class="iv-asked-q">A family demands information the patient has asked you not to share. What do you do?<span class="iv-asked-model">I would say that I cannot discuss the patient&#x27;s care with them, without saying why in a way that blames the patient, and I would offer to ask the patient what they want shared. Then I would actually ask, and record the answer. Confidentiality belongs to the patient, and a relative&#x27;s distress does not transfer it to them.</span></li><li class="iv-asked-q">How would you tell a patient something has gone wrong with their care?<span class="iv-asked-model">Straight away, honestly and without speculation about blame: what happened, what we know, what we are doing now, and who will come back to them with more. I would apologise that it happened without arguing about whether it was anyone&#x27;s fault, and I would record the conversation. Patients sue over being deceived far more often than over the error itself.</span></li><li class="iv-asked-q">How do you look after your own wellbeing on a run of nights?<span class="iv-asked-model">By protecting sleep as a fixed appointment, eating properly before the shift, and using the quiet hours deliberately rather than scrolling. I would also tell someone when a run of shifts is getting on top of me, because the alternative is that a patient finds out first. Fatigue is a safety issue, not a personal weakness.</span></li></ol></div><div class="iv-asked-g"><h3 class="iv-asked-h">Practice: Working in Riyadh</h3><ol class="iv-asked-list"><li class="iv-asked-q">Where are you in the classification process?<span class="iv-asked-model">I would give the exact stage and the dates: the Saudi Commission for Health Specialties classification applied for, under review, or granted. If I am at the start I would say so and ask whether the hospital supports the process and how long it usually takes for someone arriving from outside the Kingdom, because classification is the one step that can move a start date after everything else is agreed.</span></li></ol></div></div></section></div><footer class="foot"><div class="foot-in"><a class="foot-brand" href="/nursegulf/"><span class="foot-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572"></path><path d="M3 13h2l2 3l2 -6l1 3h3"></path></svg></span><span class="foot-name">NurseGulf</span></a><p class="foot-line">Nursing exam practice for the Gulf and NCLEX tracks.</p><p class="foot-founder">Abdullah Hassan — Founder &amp; CEO, NurseGulf</p><nav class="foot-links" aria-label="Site"><a href="/nursegulf/privacy.html">Privacy</a><a href="/nursegulf/credits/">Credits</a></nav></div></footer></div><script type="application/json" id="ng-bank-summary">{"counts":{"gulf":{"adult":638,"maternal_child":519,"fundamentals":338,"management":164},"nclex":{"physiological_adaptation":278,"pharm":280,"risk_potential":211,"safety_infection_control":221,"management_of_care":296,"health_promotion":146,"psychosocial":145,"basic_care":157}},"types":{"gulf":{"mcq":1498,"sata":71,"cloze":18,"highlight":18,"case_study":40,"matrix":14},"nclex":{"highlight":39,"case_study":202,"bowtie":15,"matrix":21,"cloze":44,"mcq":1220,"sata":193}},"totals":{"gulf":1659,"nclex":1734,"nclex_cases":35,"gulf_cases":8},"standalone":{"gulf":1619,"nclex":1524},"casesByTrack":{"nclex":{"count":35,"first":{"id":"nclex-case-001","screens":6}},"gulf":{"count":8,"first":{"id":"gulf-case-001","screens":4}}},"summary":{"items":3393,"cases":43,"files":24,"counted_from":"src/generated/bank (24 emitted group file(s))"}}</script></body>
+</html>
