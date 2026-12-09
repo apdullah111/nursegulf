@@ -125,11 +125,14 @@ The only Jordanian board that carried rows was let in on a copyright line on its
 
 ### United Kingdom (GB) - no board in the feed yet
 
-The national board, NHS Jobs, is out on its own words. Its acceptable use page (jobs.nhs.uk/candidate/acceptable-use,
+England has two routes and both are blocked today. The national board is out on its own words. Its acceptable use page (jobs.nhs.uk/candidate/acceptable-use,
 read 9 December 2026) says you agree not to "copy, reproduce, distribute, republish, download, display, post or
 transmit in any form or by any means any of the content on NHS Jobs except as permitted above", and not to use the
 site "for commercial purposes without obtaining our prior written agreement". England is being rebuilt from NHS
 trusts' own career sites; that work is in progress and nothing is listed from the national board.
+
+The trust-level route runs mostly on the Trac platform, and Trac's terms prohibit publishing any element of
+its sites, so those trusts yield nothing either. The trusts that do not run on Trac are the remaining route.
 
 ### Ireland (IE) - 44 postings
 
@@ -200,6 +203,12 @@ permission from SWDA". Singapore is being rebuilt from the hospital groups' own 
 
 ## Boards left out, and why
 
+- **Trac Jobs** (the platform behind several English NHS trust career sites) - out 9 December 2026. Its terms
+  define "Commercial Gain" to include "copying, reproducing, distributing, publishing, transferring, licensing,
+  selling, commercially exploiting or duplicating any element of this Site whatsoever", and permit extracts only
+  for personal use. Publishing is a prohibition on the material, so English trusts whose postings are served on
+  Trac yield nothing. Read from trac.jobs/about/terms on 9 December 2026 via the search index, because the site
+  answers 403 to a direct fetch.
 - **HMG (Dr Sulaiman Al Habib)** (9 postings, Saudi Arabia) - out 9 December 2026. Their terms allow a user to
   use information from the site only "for its own personal and non-commercial use", forbid selling, reselling,
   transmitting or disseminating it to third parties, and forbid reproducing or retransmitting it "without the
