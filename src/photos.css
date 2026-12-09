@@ -31,7 +31,12 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain; /* letterboxed, never cropped: a landscape cover keeps its whole frame */
+  /* The photograph fills the card and is cropped to it. Letterboxing was the earlier rule, on the
+     argument that a landscape frame keeps its whole width; on a phone it read as an empty band
+     above and below the picture, which is not a card. The card is the shape; the photograph fills
+     it, anchored slightly high so a building's roofline survives the crop. */
+  object-fit: cover;
+  object-position: center 42%;
   transition: filter var(--dur-2) var(--ease-out);
 }
 .ph-tile:hover .ph-img { filter: brightness(1.06); }

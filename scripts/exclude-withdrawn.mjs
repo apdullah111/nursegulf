@@ -10,7 +10,7 @@
    another size. What is not dropped: anything a record still carries, so a page that references an
    excluded file fails check-internal-links rather than shipping a broken image.
 */
-import { copyFileSync, existsSync, readFileSync, unlinkSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIST = 'dist';
@@ -76,4 +76,31 @@ for (const rel of [...wanted].sort()) {
   placed += 1;
 }
 
-console.log(`exclude-withdrawn: ${named.size} file(s) named by the ledger, ${removed} real file(s) removed, ${placed} path(s) carrying the withdrawn placeholder`);
+/* The deployed manifest is the other place a withdrawn photograph is described: each entry carries
+   its native pixel size, the widths produced, its source URL, its credit and its caption. The copy
+   in the repository stays as the record; the copy that ships drops every withdrawn base name, so
+   nothing in the deployed output describes a frame he withdrew. */
+const MANIFEST = join(DIST, 'interview/photos/manifest.json');
+let manifestStripped = 0;
+if (existsSync(MANIFEST)) {
+  const bases = new Set();
+  for (const rel of named) {
+    const m = rel.match(/([^/]+?)(?:-(?:320|640|960))?\.(?:webp|png|svg|jpg|jpeg)$/i);
+    if (m) bases.add(m[1]);
+  }
+  const man = JSON.parse(readFileSync(MANIFEST, 'utf8'));
+  const before = JSON.stringify(man);
+  for (const key of Object.keys(man)) {
+    if (bases.has(key.replace(/-(?:320|640|960)$/i, ''))) {
+      delete man[key];
+      manifestStripped += 1;
+    }
+  }
+  if (manifestStripped) {
+    const after = JSON.stringify(man, null, 2);
+    if (after === before) throw new Error('manifest strip removed a key but wrote the same bytes');
+    writeFileSync(MANIFEST, after);
+  }
+}
+
+console.log(`exclude-withdrawn: ${named.size} file(s) named by the ledger, ${removed} real file(s) removed, ${placed} path(s) carrying the withdrawn placeholder, ${manifestStripped} withdrawn record(s) stripped from the deployed manifest`);
