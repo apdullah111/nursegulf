@@ -60,7 +60,8 @@
     "level": "B2",
     "caveat": "Zertifikat Stufe B2 from Goethe-Institut, telc, TestDaF or an ECL-certified school, not older than 3 years; C2 for Logopädie. Kenntnisprüfung or Anpassungslehrgang where the training differs substantially and experience does not close the gap.",
     "source": "https://www.berlin.de/lageso/gesundheit/berufe-im-gesundheitswesen/ausbildung-ausserhalb-der-europaeischen-union-drittstaat/nichtakademische-berufe/",
-    "verified_at": "2026-12-09"
+    "verified_at": "2026-12-09",
+    "verified": true
    }
   },
   {
@@ -72,7 +73,8 @@
     "level": "B2",
     "caveat": "Certificate of at least B2 as a condition of the Erlaubnis.",
     "source": "https://www.hamburg.de/service/info/111160682/",
-    "verified_at": "2026-12-09"
+    "verified_at": "2026-12-09",
+    "verified": true
    }
   },
   {
@@ -84,7 +86,8 @@
     "level": "B2",
     "caveat": "B2 or B2 Pflege for the Berufsurkunde, all four skills, certificate from an ALTE full member such as Goethe, telc or ÖSD; C1 in Sozialpädagogik, C2 in Logopädie; exemptions exist, for example ten years at a German-speaking school.",
     "source": "https://rp.baden-wuerttemberg.de/themen/bildung/ausbildung/seiten/faq-pflege-gesundheitsfachberufe/sprachkenntnisse/",
-    "verified_at": "2026-12-09"
+    "verified_at": "2026-12-09",
+    "verified": true
    }
   },
   {
@@ -93,10 +96,11 @@
    "cite": "https://www.bezreg-muenster.de/themen/gesundheit-und-soziales/zentrale-anerkennungsstelle-fuer-gesundheitsberufe/anerkennung-1",
    "verified_at": "2026-12-09",
    "language": {
-    "level": "unverified",
+    "level": null,
     "caveat": "not read from this Land's own page, so no level is stated here",
     "source": null,
-    "verified_at": "2026-12-09"
+    "verified_at": "2026-12-09",
+    "verified": false
    }
   },
   {
@@ -105,10 +109,11 @@
    "cite": "https://www.lfp.bayern.de/anerkennung/pflegefachkraft/",
    "verified_at": null,
    "language": {
-    "level": "unverified",
+    "level": null,
     "caveat": "not read from this Land's own page, so no level is stated here",
     "source": null,
-    "verified_at": null
+    "verified_at": null,
+    "verified": false
    }
   },
   {
@@ -117,10 +122,11 @@
    "cite": null,
    "verified_at": null,
    "language": {
-    "level": "unverified",
+    "level": null,
     "caveat": "not read from this Land's own page, so no level is stated here",
     "source": null,
-    "verified_at": null
+    "verified_at": null,
+    "verified": false
    }
   },
   {
@@ -129,10 +135,11 @@
    "cite": null,
    "verified_at": null,
    "language": {
-    "level": "unverified",
+    "level": null,
     "caveat": "not read from this Land's own page, so no level is stated here",
     "source": null,
-    "verified_at": null
+    "verified_at": null,
+    "verified": false
    }
   },
   {
@@ -141,10 +148,11 @@
    "cite": null,
    "verified_at": null,
    "language": {
-    "level": "unverified",
+    "level": null,
     "caveat": "not read from this Land's own page, so no level is stated here",
     "source": null,
-    "verified_at": null
+    "verified_at": null,
+    "verified": false
    }
   },
   {
@@ -153,10 +161,11 @@
    "cite": null,
    "verified_at": null,
    "language": {
-    "level": "unverified",
+    "level": null,
     "caveat": "not read from this Land's own page, so no level is stated here",
     "source": null,
-    "verified_at": null
+    "verified_at": null,
+    "verified": false
    }
   },
   {
@@ -165,10 +174,11 @@
    "cite": null,
    "verified_at": null,
    "language": {
-    "level": "unverified",
+    "level": null,
     "caveat": "not read from this Land's own page, so no level is stated here",
     "source": null,
-    "verified_at": null
+    "verified_at": null,
+    "verified": false
    }
   },
   {
@@ -177,10 +187,11 @@
    "cite": null,
    "verified_at": null,
    "language": {
-    "level": "unverified",
+    "level": null,
     "caveat": "not read from this Land's own page, so no level is stated here",
     "source": null,
-    "verified_at": null
+    "verified_at": null,
+    "verified": false
    }
   },
   {
@@ -189,10 +200,11 @@
    "cite": null,
    "verified_at": null,
    "language": {
-    "level": "unverified",
+    "level": null,
     "caveat": "not read from this Land's own page, so no level is stated here",
     "source": null,
-    "verified_at": null
+    "verified_at": null,
+    "verified": false
    }
   }
  ],
@@ -216,7 +228,16 @@
    "note": "2.8 per cent state a level and 0.8 per cent name the route, so the advert layer is thin by nature and must never be presented as covering the country."
   },
   "readable": {
-   "definition": "a posting is readable when its advert page yields a profile block (Dein Profil / Ihr Profil / Das bringen Sie mit) in the text we can fetch",
+   "definitions": {
+    "readable": "the advert page yielded a profile block (Dein Profil / Ihr Profil / Das bringen Sie mit) in the text we fetched",
+    "no-block": "the page was fetched and read, and it carries no profile block: the advert itself does not state its requirements in that form",
+    "not-fetched": "the page renders its advert client-side and our fetch returned a shell, so we did not read it. This is our limit and must never be shown as a silent advert"
+   },
+   "counts": {
+    "readable": 525,
+    "no-block": 6,
+    "not-fetched": 77
+   },
    "readable_ids": [
     "de-asklepios-0044c23838",
     "de-asklepios-01db472402",
@@ -744,12 +765,15 @@
     "de-vivantes-ber-ff41e4b732",
     "de-vivantes-ber-ffe55c72ef"
    ],
-   "unreadable_ids": [
+   "no_block_ids": [
     "de-asklepios-54c4c939dd",
     "de-asklepios-898f2cf6d0",
     "de-asklepios-d816caadc8",
     "de-asklepios-ddb967be82",
     "de-asklepios-f0b31b9efc",
+    "de-vivantes-ber-622c70c349"
+   ],
+   "not_fetched_ids": [
     "de-charite-berl-15f8224761",
     "de-charite-berl-17f41b11c1",
     "de-charite-berl-4ca8f21402",
@@ -826,12 +850,138 @@
     "de-uniklinik-ko-f0a03dba53",
     "de-uniklinik-ko-f704db8166",
     "de-uniklinik-ko-f7388a3e55",
-    "de-uniklinik-ko-fd6fe7faca",
-    "de-vivantes-ber-622c70c349"
+    "de-uniklinik-ko-fd6fe7faca"
    ],
-   "readable": 525,
-   "unreadable": 83,
-   "rule": "rank only the readable ones; a posting in unreadable_ids is shown unranked with the sentence that its advert does not state requirements we can read, never scored as if it stated none"
+   "rule": "rank the readable ones; show no-block and not-fetched unranked with different sentences, because one is a fact about the advert and the other is a fact about us",
+   "by_board_not_fetched": {
+    "Uniklinik Koeln": 56,
+    "Charite Berlin": 21
+   }
+  },
+  "german_requirement": {
+   "count": 17,
+   "note": "the postings whose advert states a German requirement, so the page can override the country default for these and say the advert said it. No advert text is stored here; the evidence is that the advert states it, and the advert is one link away.",
+   "postings": [
+    {
+     "posting_id": "de-asklepios-644d0f8909",
+     "board": "Asklepios",
+     "level": null,
+     "stance": "stated-without-a-modal-word",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-asklepios-e424b3af20",
+     "board": "Asklepios",
+     "level": null,
+     "stance": "stated-without-a-modal-word",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-asklepios-2a9a2138db",
+     "board": "Asklepios",
+     "level": null,
+     "stance": "stated-without-a-modal-word",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-asklepios-82bd8c3486",
+     "board": "Asklepios",
+     "level": "B2",
+     "stance": "required",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-asklepios-e65b24db61",
+     "board": "Asklepios",
+     "level": "B2",
+     "stance": "required",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-asklepios-8305f9cede",
+     "board": "Asklepios",
+     "level": null,
+     "stance": "stated-without-a-modal-word",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-asklepios-b108e490b6",
+     "board": "Asklepios",
+     "level": "B2",
+     "stance": "required",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-charite-berl-a750dcd0cd",
+     "board": "Charite Berlin",
+     "level": "C1",
+     "stance": "stated-without-a-modal-word",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-asklepios-bd2e4f7059",
+     "board": "Asklepios",
+     "level": null,
+     "stance": "stated-without-a-modal-word",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-asklepios-12ccfec3e4",
+     "board": "Asklepios",
+     "level": null,
+     "stance": "stated-without-a-modal-word",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-asklepios-48d97bd459",
+     "board": "Asklepios",
+     "level": "B2",
+     "stance": "required",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-asklepios-fa5fec2b80",
+     "board": "Asklepios",
+     "level": "B2",
+     "stance": "required",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-asklepios-434b91f315",
+     "board": "Asklepios",
+     "level": "B2",
+     "stance": "required",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-asklepios-93def819d3",
+     "board": "Asklepios",
+     "level": null,
+     "stance": "stated-without-a-modal-word",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-asklepios-d2ea4677e9",
+     "board": "Asklepios",
+     "level": "B2",
+     "stance": "required",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-asklepios-98fa4d3892",
+     "board": "Asklepios",
+     "level": "B2",
+     "stance": "required",
+     "evidence": "stated in the advert"
+    },
+    {
+     "posting_id": "de-charite-berl-15f8224761",
+     "board": "Charite Berlin",
+     "level": "C1",
+     "stance": "required",
+     "evidence": "stated in the advert"
+    }
+   ]
   }
  },
  "fetch_limits": [
@@ -859,5 +1009,12 @@
  ],
  "claims_the_page_may_not_make": [
   "that a nurse matches a German job, without the recognition and language gates stated"
+ ],
+ "renderer_constraints": [
+  "The feed carries a city, not a Land. The page may state the Land rule and show the Land table; it may not say which Land a posting is in, or what applies to the posting in front of the reader.",
+  "A Land with verified false has level null. A renderer that prints a level must skip the row rather than print a placeholder, and no level may be inferred from a neighbouring Land.",
+  "no-block and not-fetched are different sentences: one says the advert does not state its requirements in that form, the other says we could not read the page. Never show the second as the first.",
+  "A posting in german_requirement overrides the country default for that posting and says the advert said so.",
+  "The three-to-four-month figure is the federal portal's typical figure, not a promise about a case."
  ]
 }
