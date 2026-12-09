@@ -4,6 +4,7 @@ import {
 } from '@tabler/icons-react';
 import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR } from './interview';
 import { HospitalHero } from './photos';
+import { PhotoGallery } from './gallery';
 import { setInterviewDescription } from './meta';
 import './interview.css';
 
@@ -387,24 +388,7 @@ const CollectionPage = ({ c, go, mode, find }: { c: Collection; go: (n: string, 
 
       {c.profile ? <p className="iv-lede">{c.profile}</p> : null}
 
-      {inside.length ? (
-        <div className={'ph-strip' + (inside.length === 1 ? ' ph-strip--single' : '')}>
-          {inside.map((p) => (
-            <span className="ph-strip-item" key={p.src}>
-              <img
-                className="ph-img"
-                src={photoFileHref(p.src, 320)}
-                srcSet={photoFileSrcSet(p.src) || undefined}
-                sizes={inside.length === 1 ? '(min-width: 1140px) 1064px, calc(100vw - 42px)' : '(min-width: 720px) 420px, 86vw'}
-                alt={p.alt ?? ''}
-                loading="lazy"
-                decoding="async"
-                style={inside.length === 1 ? { maxWidth: `${photoMaxWidth(p.src)}px`, marginInline: 'auto' } : undefined}
-              />
-            </span>
-          ))}
-        </div>
-      ) : null}
+      {inside.length ? <PhotoGallery photos={inside} name={c.name} /> : null}
 
       {c.note ? <p className="iv-note">{c.note}</p> : null}
       {n ? (

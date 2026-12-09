@@ -1,0 +1,26 @@
+/* The hospital gallery: one frame, many photographs, movement on the compositor only.
+   The frame's aspect ratio is fixed so nothing shifts while photographs arrive, and every
+   slide is painted inside it, so a late image cannot push the page around. */
+.gal{position:relative;margin:0 0 var(--sp-4);border:1px solid var(--line);border-radius:var(--r-3);
+  overflow:hidden;background:var(--surface-2);aspect-ratio:4/5}
+@media (min-width:720px){.gal{aspect-ratio:16/10}}
+.gal-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s var(--ease-out);
+  pointer-events:none}
+.gal-slide.on{opacity:1;pointer-events:auto}
+.gal-slide img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1);
+  transform-origin:50% 50%;will-change:opacity,transform}
+.gal-one img{display:block;width:100%;height:100%;object-fit:cover}
+.gal-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgb(255 255 255 / .18)}
+.gal-bar i{display:block;height:100%;background:var(--c-accent-bright);transform:scaleX(0);
+  transform-origin:0 50%;will-change:transform}
+.gal-ctl{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;
+  place-items:center;border:0;border-radius:50%;background:rgb(0 0 0 / .42);color:#fff;cursor:pointer;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gal-ctl:hover{background:rgb(0 0 0 / .6)}
+.gal-prev{left:10px}.gal-next{right:10px}
+.gal-dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px}
+.gal-dots button{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:rgb(255 255 255 / .45);cursor:pointer}
+.gal-dots button.on{background:#fff;transform:scale(1.25)}
+.gal-static{display:grid;gap:var(--sp-3)}
+.gal-static img{display:block;width:100%;height:auto;border-radius:var(--r-3);border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.gal-slide{transition:none}}
