@@ -17,11 +17,11 @@ export type Destination = {
 
 export const DESTINATIONS: Destination[] = [
   { code: 'SA', name: 'Saudi Arabia', route: 'SCFHS classification, then the SNLE', documented: true,
-    note: 'Scored against the SCFHS classification as this site documents it, and against what the postings we can read actually ask for.' },
+    note: 'Scored against the SCFHS classification, and against what the postings we can read actually ask for.' },
   { code: 'AE', name: 'United Arab Emirates', route: 'DHA or DOH licensing', documented: false,
-    note: 'DHA and DOH licensing is not documented on this site yet, so the licensing checks do not run. Everything else is scored against what the UAE postings we can read actually ask for.' },
+    note: 'This site has no guide to UAE licensing yet, so what DHA or DOH requires is not scored here. Everything else is scored against what the UAE postings we can read actually ask for.' },
   { code: 'QA', name: 'Qatar', route: 'QCHP registration', documented: false,
-    note: 'QCHP licensing is not documented on this site yet, so the licensing checks do not run.' },
+    note: 'This site has no guide to Qatar registration yet, so what QCHP requires is not scored here.' },
   { code: 'GB', name: 'United Kingdom', route: 'NMC registration', documented: false,
     note: 'This site has no guide to UK registration yet, so what the NMC requires is not scored here. Everything else is scored against what the UK postings in the feed actually ask for.' },
   { code: 'SG', name: 'Singapore', route: 'Singapore Nursing Board registration', documented: false,
