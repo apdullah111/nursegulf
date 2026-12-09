@@ -502,6 +502,22 @@ POSTED_MARK_AGE_DAYS=int(os.environ.get('POSTED_MARK_AGE_DAYS','180'))
 # Boards read on 2026-12-09 that publish no posting date anywhere. Only these may say so on the page;
 # every other row without a date says 'unread', which is a limit of ours and not the board's claim.
 POSTED_NONE_HOSTS=('careers.healthscope.com.au',)
+# first_seen (owner, 2026-12-09): where a board publishes no posting date, the row carries the day
+# we first observed it live instead, in its own field. A date we did not read is not the same thing
+# as a date the board does not publish, and the card must never show one as the other.
+FIRST_SEEN=os.path.join('/downloads/nursegulf','first_seen.json')
+_FIRST_SEEN=None
+def first_seen_for(u):
+    global _FIRST_SEEN
+    if _FIRST_SEEN is None:
+        try: _FIRST_SEEN=json.load(open(FIRST_SEEN))
+        except Exception: _FIRST_SEEN={}
+    if u not in _FIRST_SEEN: _FIRST_SEEN[u]=datetime.date.today().isoformat()
+    return _FIRST_SEEN[u]
+def save_first_seen():
+    if _FIRST_SEEN is not None:
+        try: json.dump(_FIRST_SEEN,open(FIRST_SEEN,'w'))
+        except Exception: pass
 MOBILE_UA={'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1','Accept':'application/json'}
 
 def _orc_json(u,tries=3):
@@ -1520,6 +1536,39 @@ def au():
     print('au rows',len(kept),file=sys.stderr)
     return kept
 
+# ---------------- CHUV, Lausanne (CH) ----------------
+# CHUV's recruitment site is HireServe running on CHUV's own host, and its job feed is one
+# unauthenticated GET that returns every vacancy with the employer's own publish and closing dates.
+# Read 9 Dec 2026: 108 vacancies, 11 with nursing titles. Terms checked the same day in five places -
+# home footer, careers footer, the legal path, the conditions path and the sitemap - and no
+# website-use terms page exists on chuv.ch; www.chuv.ch/robots.txt allows / apart from two fileadmin
+# directories, and recrutement.chuv.ch serves no robots.txt at all.
+CHUV_FEED=('https://recrutement.chuv.ch/utf8/ic_job_feeds.feed_engine?p_web_site_id=5352'
+           '&p_published_to=WWW&p_language=DEFAULT&p_direct=Y&p_format=MOBILE&p_search=&p_summary=Y&p_order=DATE_ON')
+CHUV_NURSE=re.compile(r'infirmi|soignant|sage-femme|puericult|IBODE|IADE',re.I)
+# Student placements are not vacancies: CHUV lists "Pre-stage en soins infirmiers" with a
+# publish date of 1 January, which is a placeholder rather than a posting date, and a pre-stage
+# is not a job a qualified nurse applies for. Out rather than in with a guessed date.
+CHUV_NOT_JOB=re.compile(r'pr[eé]-?\s?stage|\bstage\b|apprenti|stagiaire',re.I)
+def chuv():
+    j=json.loads(get(CHUV_FEED,hdr={'Accept':'application/json'}))
+    out=[]
+    for x in (j.get('jobs') or []):
+        t=(x.get('title') or '').strip()
+        if not CHUV_NURSE.search(t): continue
+        if CHUV_NOT_JOB.search(t):
+            print('chuv skip placement:',t,file=sys.stderr); continue
+        pub=((x.get('publication') or {}).get('internet') or {})
+        if (pub.get('live') or 'Y')!='Y': continue
+        posted=(pub.get('publish_date') or '')[:10] or None
+        end=(pub.get('closing_date') or '')[:10] or None
+        link=(x.get('weblink') or '').strip()
+        if not link or not posted: continue
+        out.append(dict(title=t,employer='CHUV - Centre hospitalier universitaire vaudois',city='Lausanne',
+            country='CH',url=link,posted=posted,deadline=end,source='CHUV',sector='hospital'))
+    print('chuv rows',len(out),'of',len(j.get('jobs') or []),file=sys.stderr)
+    return out
+
 # ---------------- Health New Zealand / Te Whatu Ora (NZ) ----------------
 # The careers portal fills its results list in JavaScript, but the page's own search endpoint
 # answers a plain GET with the same list as JSON: /jobtools/jn_search_xml.pr_get_jobad_search_filters.
@@ -1688,7 +1737,7 @@ COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates'
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
  ('CH','Switzerland','سويسرا'),('SG','Singapore','سنغافورة'),('EG','Egypt','مصر'),('IN','India','الهند'),('IT','Italy','إيطاليا'),('NZ','New Zealand','نيوزيلندا')]
 CODES={c[0] for c in COUNTRIES}
-PUBLISHED_NOTES={'GB':"English vacancies come from the employers' own boards, not from NHS Jobs or Trac, both of which forbid republishing. Spire Healthcare, Ramsay Health Care UK and HCA UK are in this list, each on its own tenant of a recruiting platform, with the posting date the board publishes and a link to the vacancy itself. None of the three groups publishes a website-use terms page, so nothing on their sites restricts a reader from listing the postings. None of the boards publishes a closing date for its vacancies, so these rows show the posting date only and no apply-by date.",'SG':"Singapore is empty because we took its boards out on their terms, not because the market is quiet. MyCareersFuture forbids reproducing or communicating its postings to the public without written permission from SWDA, and SingHealth, the group that matters there, makes its site personal and non-commercial only and requires its prior written consent to reproduce anything from it. Both are prohibitions on the material, so their postings came out rather than being reshaped. The groups that might still be readable: Raffles runs its own portal behind postbacks that has not been read; Thomson Medical routes to Jobstreet; Parkway Pantai does not answer; Farrer Park blocks a plain fetch. Singapore has nursing vacancies, and this feed does not carry them yet because of a decision we took, which is a different thing from an empty market.",'SG_old':"Singapore needs an offer from an eligible hospital before the Singapore Nursing Board will look at your application, and the hospital's HR applies for you; SNB does not deal with agents. See snb.gov.sg.",'NZ':'Registering in New Zealand means verifying your documents with TruMerit first, then the Nursing Council, with IELTS Academic 7 or OET 350 needed in English. See nursingcouncil.org.nz.','DE':'Recognition as a nurse in Germany needs German at B2, and the Land you apply in decides. Check yours at anerkennung-in-deutschland.de.','SA':'Nurses need SCFHS professional classification and must pass the Saudi Nursing Licensure Examination before they can practise. See scfhs.org.sa.','AU':"Australian nursing vacancies in this list come from the employers' own job boards. Queensland, NSW, South Australia and Western Australia are covered through their state health services. In Victoria, Monash Health, Eastern Health, Western Health, Alfred Health, the Royal Children's Hospital and Peter Mac are covered, and the Royal Women's, Peninsula Health, Barwon Health and Northern Health are not. Ramsay Health Care and Healthscope are covered nationally as private hospital groups. 1,019 of the 1,116 vacancies listed carry a closing date the employer published; the rest are rolling, or the employer publishes no closing date. Healthscope publishes no posting date for its vacancies, so those rows are shown without one rather than with an estimated date; SA Health and the WA Government Jobs board do publish one, and it is read from each posting.","CA":"Canada is empty for a reason that is partly our own limit, and it is worth saying which part is which. Vancouver Coastal Health allows its content for personal non-commercial use only and forbids reproduction without prior written approval; Ontario Health requires prior authorization in writing before anything on its site is used or reproduced. Those two are closed on their own terms. Alberta Health Services is not: its board at careers.albertahealthservices.ca carries 1,192 vacancies, of which 372 are Nursing - Nurses/Psych Nurses and 156 are Nursing - Practical Nurses, and it publishes no terms page at all. Its listings paginate through an AJAX endpoint that wants a session token we could not obtain, so we could not page the board past its first ten postings; that is a limit on our side, not a refusal by AHS, whose terms page does not exist and whose board is its own. Fraser Health blocks a plain fetch. Every board this feed has tried that resells or centrally operates access prohibits republication, and every employer that fills its own tenant does not; Alberta is the employer that does, and the obstacle there is pagination rather than permission.",'CH':'Switzerland has not been read yet: no Swiss employer board has been through the terms check, so Switzerland is empty rather than padded. Every board this feed has tried that resells or centrally operates access prohibits republication, and every employer that fills its own tenant does not.','JO':'The only Jordan board this feed carried required prior permission or was never read, so Jordan is empty today rather than padded. Rows return when a Jordanian board is read and passes.',
+PUBLISHED_NOTES={'GB':"English vacancies come from the employers' own boards, not from NHS Jobs or Trac, both of which forbid republishing. Spire Healthcare, Ramsay Health Care UK and HCA UK are in this list, each on its own tenant of a recruiting platform, with the posting date the board publishes and a link to the vacancy itself. None of the three groups publishes a website-use terms page, so nothing on their sites restricts a reader from listing the postings. None of the boards publishes a closing date for its vacancies, so these rows show the posting date only and no apply-by date.",'SG':"Singapore is empty because we took its boards out on their terms, not because the market is quiet. MyCareersFuture forbids reproducing or communicating its postings to the public without written permission from SWDA, and SingHealth, the group that matters there, makes its site personal and non-commercial only and requires its prior written consent to reproduce anything from it. Both are prohibitions on the material, so their postings came out rather than being reshaped. The groups that might still be readable: Raffles runs its own portal behind postbacks that has not been read; Thomson Medical routes to Jobstreet; Parkway Pantai does not answer; Farrer Park blocks a plain fetch. Singapore has nursing vacancies, and this feed does not carry them yet because of a decision we took, which is a different thing from an empty market.",'SG_old':"Singapore needs an offer from an eligible hospital before the Singapore Nursing Board will look at your application, and the hospital's HR applies for you; SNB does not deal with agents. See snb.gov.sg.",'NZ':'Registering in New Zealand means verifying your documents with TruMerit first, then the Nursing Council, with IELTS Academic 7 or OET 350 needed in English. See nursingcouncil.org.nz.','DE':'Recognition as a nurse in Germany needs German at B2, and the Land you apply in decides. Check yours at anerkennung-in-deutschland.de.','SA':'Nurses need SCFHS professional classification and must pass the Saudi Nursing Licensure Examination before they can practise. See scfhs.org.sa.','AU':"Australian nursing vacancies in this list come from the employers' own job boards. Queensland, NSW, South Australia and Western Australia are covered through their state health services. In Victoria, Monash Health, Eastern Health, Western Health, Alfred Health, the Royal Children's Hospital and Peter Mac are covered, and the Royal Women's, Peninsula Health, Barwon Health and Northern Health are not. Ramsay Health Care and Healthscope are covered nationally as private hospital groups. 1,019 of the 1,116 vacancies listed carry a closing date the employer published; the rest are rolling, or the employer publishes no closing date. Healthscope publishes no posting date for its vacancies, so those rows are shown without one rather than with an estimated date; SA Health and the WA Government Jobs board do publish one, and it is read from each posting.","CA":"Canada is empty for a reason that is partly our own limit, and it is worth saying which part is which. Vancouver Coastal Health allows its content for personal non-commercial use only and forbids reproduction without prior written approval; Ontario Health requires prior authorization in writing before anything on its site is used or reproduced. Those two are closed on their own terms. Alberta Health Services is not: its board at careers.albertahealthservices.ca carries 1,192 vacancies, of which 372 are Nursing - Nurses/Psych Nurses and 156 are Nursing - Practical Nurses, and it publishes no terms page at all. Its listings paginate through an AJAX endpoint that wants a session token we could not obtain, so we could not page the board past its first ten postings; that is a limit on our side, not a refusal by AHS, whose terms page does not exist and whose board is its own. Fraser Health blocks a plain fetch. Every board this feed has tried that resells or centrally operates access prohibits republication, and every employer that fills its own tenant does not; Alberta is the employer that does, and the obstacle there is pagination rather than permission.",'CH':"Switzerland carries CHUV's own vacancies today and nothing else yet. CHUV publishes them on its recruitment site at recrutement.chuv.ch, which is the hospital's own host, and the rows carry the employer's own publish and closing dates with a link to the vacancy itself. Two other Swiss boards were read and are not in the feed: USZ's career site is a JavaScript application that loads no job list a reader can follow, so no USZ vacancy could be taken honestly, and Insel Gruppe's postings open individually at jobs.inselgruppe.ch but the list that enumerates them could not be found, so nothing was enumerated. Both are unread, not empty, and the URLs tried are in the sources file. The rest of the Swiss market is still unread.",'JO':'The only Jordan board this feed carried required prior permission or was never read, so Jordan is empty today rather than padded. Rows return when a Jordanian board is read and passes.',
  'QA':"Qatar carries no rows today because the only postings we could find there were more than two years old. They came from Aster DM Healthcare's own Oracle recruiting portal, whose Qatar requisitions were dated February and June 2023 and January 2024 - adverts the employer never closed. A requisition that old is not a vacancy a nurse can act on, so it comes out rather than being served with a fresh look. Qatar has nursing vacancies; what it has not had in this feed is one we could prove was open on 9 December 2026. The employer's own portal is the route back in when it publishes a current requisition.",
  'OM':"Oman carries no rows today for the same reason as Qatar: the only postings we could find were from Aster DM Healthcare's own Oracle portal and dated between August 2022 and December 2023, none closed by the employer. Old requisitions are not vacancies, so they are out. Oman has nursing vacancies and this feed will carry them when a board publishes one that is current.",
  'EG':"Egypt carries no rows today, and the reason is our reading rather than the market. The one Egyptian board we had read was Forasna, a commercial job board: its four nursing adverts named Cairo Three A, an agri-commodity group, a company called Tibco that matches no healthcare employer, one advert with no employer named at all, and Mersal Foundation, a charity running home nursing. None was a hospital and none could be checked against an employer's own page, so all four came out. Egypt's hospital groups publish on their own sites and those have not been read yet; when they are, the rows come back.",'AE':"Nurses are licensed by the emirate's health authority - DHA in Dubai, DoH in Abu Dhabi, MOHAP in the northern emirates - each with DataFlow verification and its own exam. See doh.gov.ae/en/pqr."}
@@ -2139,6 +2188,12 @@ def emit(rows,probe=False):
             if p_:
                 try: age=(datetime.date.today()-datetime.date.fromisoformat(str(p_)[:10])).days
                 except Exception: age=None
+            else:
+                # No posting date: the row ages from the day we first saw it live, which is a fact
+                # we hold, rather than from a date we would have to invent.
+                r['first_seen']=first_seen_for(r.get('url') or '')
+                try: age=(datetime.date.today()-datetime.date.fromisoformat(r['first_seen'])).days
+                except Exception: age=None
             if age is not None and age>POSTED_MAX_AGE_DAYS:
                 _old.append((str(p_),r.get('employer'),(r.get('title') or '')[:40])); continue
             if age is not None and age>POSTED_MARK_AGE_DAYS:
@@ -2155,7 +2210,7 @@ def emit(rows,probe=False):
             print(f'stale rows dropped in {code}: {len(_old)} older than {POSTED_MAX_AGE_DAYS} days, '
                   f'oldest {min(x[0] for x in _old)}',file=sys.stderr)
         if _marked: print(f'possibly_closed marked in {code}: {_marked}',file=sys.stderr)
-        c={'code':code,'name':name,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','cities','country','url','posted','posted_state','possibly_closed','deadline','source','sector','level','salary','description','min_years','skills','employment_type','apply_email','listing_page','last_checked','search_term')} for r in js]}
+        c={'code':code,'name':name,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','cities','country','url','posted','posted_state','first_seen','possibly_closed','deadline','source','sector','level','salary','description','min_years','skills','employment_type','apply_email','listing_page','last_checked','search_term')} for r in js]}
         pass
         countries.append(c)
     seen_ids={}
@@ -2225,6 +2280,7 @@ def emit(rows,probe=False):
          'link_check':{'checked':len(_chk),'unchecked':_rows-len(_chk),'total':_rows,
                        'checked_through':max(_chk) if _chk else None,'counted_from':'last_checked'},
          'countries':countries}
+    save_first_seen()
     wjson(os.path.join(base,'index.json'),doc)
     # The manifest carries every country in the site's coverage, with count 0 where there
     # is nothing and no file to fetch (owner, 2026-12-08). The zeros come from COUNTRIES,
@@ -2292,7 +2348,7 @@ def emit(rows,probe=False):
 import os,time
 from throttle import pace
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mayo','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse','gulfinbound','au','nz','hmg','spire','ramsay_uk','hca_uk']
+STAGE_SOURCES=['jobbank','mayo','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse','gulfinbound','au','nz','chuv','hmg','spire','ramsay_uk','hca_uk']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):

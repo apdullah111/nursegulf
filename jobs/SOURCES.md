@@ -160,10 +160,21 @@ the reason in the exclusions below.
 
 - **HSE** - 44 postings - read from about.hse.ie - robots allowed, checked 9 Dec 2026.
 
-### Switzerland (CH) - no board in the feed yet
+### Switzerland (CH) - 10 postings
 
-No Swiss board has been sourced and read yet, so the country is empty rather than padded. A board
-goes in only after its terms are read and permit it.
+CHUV - Centre hospitalier universitaire vaudois, 10 postings, read from the hospital's own recruitment
+site at recrutement.chuv.ch. The site runs HireServe on CHUV's own host and answers one plain request
+with every vacancy: 108 on 9 December 2026, 11 with a nursing title, of which 10 are vacancies a
+qualified nurse can apply for (the eleventh is a student pre-stage, which is out). Each row carries the
+employer's own publish date and closing date and a link to the vacancy itself. Terms were looked for in
+five places on 9 December 2026 and no website-use terms page exists on chuv.ch: the home page footer
+(no terms or legal link), the careers page footer (only a page about social-insurance cover),
+/fr/conditions-d-utilisation and /fr/mentions-legales (both 404), and sitemap.xml (no terms, legal or
+conditions URL). www.chuv.ch/robots.txt allows / apart from two fileadmin directories, and
+recrutement.chuv.ch serves no robots.txt at all.
+
+The other two Swiss boards read are unread rather than empty, and the URLs tried are below. Nothing
+else in the Swiss market has been read yet.
 
 ### Canada (CA) - no board in the feed yet
 
@@ -343,7 +354,14 @@ rmg.applyourjobs.com, whose list sits behind postbacks and was not read.
 - **Universitaetsklinikum Freiburg (Germany)** - the vacancies list never appeared: the page loads with
   consent and chat scripts only, and the list call behind it was not found.
 - **Universitaetsspital Basel (Switzerland)** - not reachable at all from here; the request never got a
-  page back. Switzerland has no board in the feed yet, and this is why.
+  page back.
+- **USZ (Switzerland)** - career012.successfactors.eu and job.usz.ch are a script that loads no job list
+  a reader can follow: the job-search URL renders the homepage, /servlet/xmlJobSearch answers 404, and
+  the site's own "Offene Stellen" page at usz.ch/jobs/offene-stellen carries no vacancies. Unread, not
+  empty.
+- **Insel Gruppe (Switzerland)** - individual postings are server-rendered at
+  jobs.inselgruppe.ch/offene-stellen/<slug>/<uuid>, but the list that enumerates them was not found: the
+  list paths on that host answer 404 and the main site's list is filled by script. Unread, not empty.
 
 ## What each row carries
 
