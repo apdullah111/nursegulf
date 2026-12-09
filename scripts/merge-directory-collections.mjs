@@ -103,6 +103,34 @@ if (problems.length) fail(problems);
 
 /* ---- apply ---- */
 const at = (bank.collections || []).findIndex((col) => col && col.id === c.id);
+
+/* ---- guard: a fragment must not silently undo work that lives in the bank ---- */
+if (at >= 0) {
+  const old = bank.collections[at] || {};
+  const changed = [];
+  for (const f of ['name', 'short', 'city', 'country', 'profile', 'logo', 'hiring', 'photos', 'reported', 'items', 'rank', 'kind']) {
+    if (JSON.stringify(old[f] ?? null) !== JSON.stringify(c[f] ?? null)) changed.push(f);
+  }
+  if (changed.length) console.log(`${c.id}: fields this merge will change: ${changed.join(', ')}`);
+  const oldQ = new Map();
+  for (const g of old.reported || []) for (const q of g.questions || []) oldQ.set(q.text, q);
+  const lostSource = [], changedAnswers = [];
+  for (const g of c.reported || []) for (const q of g.questions || []) {
+    const o = oldQ.get(q.text);
+    if (!o) continue;
+    if (o.source && !q.source) lostSource.push(`the merge would delete the source object on "${String(q.text).slice(0, 70)}"`);
+    if ((o.answer || '') !== (q.answer || '')) changedAnswers.push(String(q.text).slice(0, 70));
+  }
+  if (old.profile && !c.profile) lostSource.push('the merge would delete the collection profile');
+  if (lostSource.length) fail(lostSource);
+  if (changedAnswers.length) {
+    console.log(`${c.id}: answers this merge will change: ${changedAnswers.length}`);
+    for (const t of changedAnswers) console.log(`  - ${t}`);
+    if (args.includes('--guard') && !args.includes('--force')) {
+      fail(changedAnswers.map((t) => `answer changed without --force: "${t}"`));
+    }
+  }
+}
 const before = at >= 0 ? (bank.collections[at].items || []).length : 0;
 if (at >= 0) bank.collections[at] = c;
 else bank.collections.push(c);
