@@ -590,3 +590,10 @@ await import('./check-browse-marks.mjs');
 /* Withdrawn images leave the artefact here, after every page is written and before the link
    check runs, so a page that still points at one fails the build instead of shipping a 404. */
 await import('./exclude-withdrawn.mjs');
+
+/* A retired card's photographs leave the artefact too. A static host cannot unpublish a file by
+   hiding the card that showed it, and a removed hospital's frames sitting at a guessable path is
+   the same problem one step further down. Unlike a withdrawal, a retired card gets a plain 404 and
+   no placeholder: he chose not to be associated with the hospital, so there is nothing to explain
+   at that URL. */
+await import('./exclude-retired.mjs');

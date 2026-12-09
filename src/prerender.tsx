@@ -262,7 +262,9 @@ export const PRERENDER_ROUTES: { id: string; path: string }[] = [
      plate when it has no cover. A record with neither gets no page, and routes.mjs applies the same
      rule to the sitemap. heroMode() in src/interview.ts is the one place that decides. */
   ...(INTERVIEW_BANK as any).collections
-    .filter((c: any) => c.kind !== 'hospital' || heroMode(c) !== 'none')
+    /* A retired record gets no page: see the same rule in scripts/routes.mjs, which keeps it out of
+       the sitemap. Both have to agree or the page and the sitemap disagree about the site. */
+    .filter((c: any) => !c.retired && (c.kind !== 'hospital' || heroMode(c) !== 'none'))
     .map((c: any) => ({ id: `interview/${c.id}`, path: `interview/${c.id}` })),
   ...Object.keys(FEED_PAGES).map((id) => ({ id, path: id })),
   ...PATHWAY_PAGES.map((p) => ({ id: p.id, path: `pathway/${p.id}` })),

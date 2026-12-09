@@ -32,6 +32,9 @@ const hasPeople = (p) => p.people === true;
 const chosen = [];
 for (const c of bank.collections || []) {
   if (c.kind === 'general') continue;
+  /* A retired card has no page, so a tile for it would link to a 404 and show a photograph of a
+     hospital the owner took off the site. The wall reads the same flag the page emitter does. */
+  if (c.retired) continue;
   const ps = c.photos || [];
   if (!ps.length || !isImage(c.photo_source)) continue;
   /* A hospital with no exterior cover is not on the site at all, so it is not on the wall either:

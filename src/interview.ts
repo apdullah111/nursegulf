@@ -132,7 +132,10 @@ export const heroMode = (c: Collection): HeroMode => {
   return 'none';
 };
 
-export const isPublished = (c: Collection): boolean => c.kind !== 'hospital' || heroMode(c) !== 'none';
+/* A retired record is not published anywhere: no card on the wall, no page, no sitemap entry, and
+   nothing in the artefact that points at its photographs. The flag is the one switch he pulls. */
+export const isPublished = (c: Collection): boolean =>
+  !c.retired && (c.kind !== 'hospital' || heroMode(c) !== 'none');
 
 export const sortedCollections = (bank: Bank): Collection[] =>
   (bank.collections || [])
