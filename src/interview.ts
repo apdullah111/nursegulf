@@ -110,7 +110,27 @@ export const logoHref = (c: Collection) =>
    sitemap entry. Its collection, its questions and its interview items stay in the bank, so the day
    the roster adds the cover the hospital comes back by itself. Do not "fix" this by publishing
    everything again: a hospital with no photograph of its own building is not shown. */
-export const isPublished = (c: Collection): boolean => c.kind !== 'hospital' || mainPhoto(c) !== null;
+export type HeroMode = 'photo' | 'mark' | 'none';
+
+/* A card declares its hero. `hero: 'mark'` says the hospital's own mark is the picture on its page
+   and on its tile; `hero: 'photo'` says the photograph is, even when a mark exists. A record that
+   declares nothing is read the obvious way: a cover photograph is the hero, and a mark with no
+   cover is the hero. The old rule refused such a card outright, which was right about the problem
+   (a mark dropped into a picture slot reads as a broken image) and wrong about the answer: the
+   mark gets a plate and the hospital's name, so the page says what it means. */
+export const heroMode = (c: Collection): HeroMode => {
+  const declared = (c as any).hero;
+  /* A cover photograph wins unless the record says otherwise, and saying otherwise is a deliberate
+     act on the record, not something the renderer infers from the presence of a logo: a photograph
+     of the building is the best thing a card can carry, and the mark is the honest fallback for a
+     hospital that publishes no photograph of its building. So nothing publishes on a mark until a
+     record declares one. */
+  if (declared === 'mark') return c.logo ? 'mark' : mainPhoto(c) !== null ? 'photo' : 'none';
+  if (mainPhoto(c) !== null) return 'photo';
+  return 'none';
+};
+
+export const isPublished = (c: Collection): boolean => c.kind !== 'hospital' || heroMode(c) !== 'none';
 
 export const sortedCollections = (bank: Bank): Collection[] =>
   (bank.collections || [])

@@ -21,6 +21,11 @@ import { injectCoursesTag } from './courses-inline.mjs';
 import { SIM_BOOT_CSS, SIM_BOOT_BODY } from './sim-boot.mjs';
 import { citedDocuments, documentsSectionHtml } from './credits-sources.mjs';
 
+/* The credits page explains itself in a paragraph that used to exist only after hydration. A
+   sentence that says why the site does what it does is the reason the page is worth indexing, so
+   it is read from the same file the page renders and written into the served HTML. */
+const CREDITS_NOTE = JSON.parse(fs.readFileSync('src/credits-note.json', 'utf8'));
+
 /* The graph is built inside the SSR loop; the app shells are written after it and carry the same
    nodes, so the last one built is kept here rather than duplicated. */
 let SITE_GRAPH_OUT = null;
@@ -347,7 +352,7 @@ for (const rel of APP_PATHS || []) {
      into the served HTML as well. It sits inside #root, so React replaces it on mount and a reader
      never sees it twice. */
   const license = rel === 'credits'
-    ? '<div class="wrap"><h1>Credits</h1><p>3D anatomy models: Bodyparts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Source: <a href="https://lifesciencedb.jp/bp3d/">Bodyparts3D</a>.</p>' + documentsSectionHtml(citedDocuments(INTERVIEW_BANK)) + '</div>'
+    ? '<div class="wrap"><h1>Credits</h1><p>3D anatomy models: Bodyparts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Source: <a href="https://lifesciencedb.jp/bp3d/">Bodyparts3D</a>.</p>' + '<p>' + esc(CREDITS_NOTE.thinCard) + '</p>' + documentsSectionHtml(citedDocuments(INTERVIEW_BANK)) + '</div>'
     : '';
   /* App routes get their block from scripts/app-blocks.mjs. It sits inside #root, so React replaces
      it on mount and nobody reads it twice. */

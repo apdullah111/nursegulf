@@ -76,14 +76,21 @@ export function HospitalTile({ href, name, meta, photo, logo, wide, onClick }: {
         {meta ? <span className="ph-city">{meta}</span> : null}
       </span>
     </>
+  ) : logo ? (
+    /* A mark card: the same 4:5 slot, composed rather than filled. The mark sits on a white plate
+       sized to the slot with the name and the city under it, so ten of these in a grid of
+       twenty-four read as cards that chose their mark, not as ten images that failed. */
+    <span className="ph-shot ph-shot--mark">
+      <span className="ph-mark-plate"><img className="ph-mark" src={logo} alt="" loading="lazy" decoding="async" /></span>
+      <span className="ph-mark-txt">
+        <span className="ph-name">{name}</span>
+        {meta ? <span className="ph-city">{meta}</span> : null}
+      </span>
+    </span>
   ) : (
-    <span className={'ph-shot' + (logo ? ' ph-shot--logo' : ' ph-shot--text')}>
-      {logo ? <span className="ph-logo-chip"><img className="ph-logo" src={logo} alt="" loading="lazy" decoding="async" /></span> : (
-        <>
-          <span className="ph-name">{name}</span>
-          {meta ? <span className="ph-city">{meta}</span> : null}
-        </>
-      )}
+    <span className="ph-shot ph-shot--text">
+      <span className="ph-name">{name}</span>
+      {meta ? <span className="ph-city">{meta}</span> : null}
     </span>
   );
   return (

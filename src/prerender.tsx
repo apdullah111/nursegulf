@@ -14,6 +14,7 @@ import { PathwayPage, PathwaysHub, PATHWAY_PAGES } from './pathways';
 import { Home } from './App';
 import { Documents } from './Documents';
 import { Interview } from './Interview';
+import { heroMode } from './interview';
 /* The bank is data, not code: the build reads the same file the app fetches, so the served HTML for
    /interview/ carries every hospital and every question without a second copy existing. */
 import INTERVIEW_BANK from '../public/interview/bank.json';
@@ -253,11 +254,11 @@ export const PRERENDER_ROUTES: { id: string; path: string }[] = [
      in the bank, so this list has to be every collection too - the filter here used to be
      kind === 'hospital', which left 'general' with 24 items, a tile on /interview/, and a 404
      behind it. A page that exists but is not in this list is a link that dies on reload. */
-  /* A hospital is published only when its record names its own exterior cover, photos/<id>.webp;
-     one without a cover gets no page at all, and routes.mjs drops the same ones from the sitemap.
-     The collection stays in the bank, so adding the cover brings the page back. */
+  /* A hospital is published when its hero exists: its own cover photograph, or its own mark on a
+     plate when it has no cover. A record with neither gets no page, and routes.mjs applies the same
+     rule to the sitemap. heroMode() in src/interview.ts is the one place that decides. */
   ...(INTERVIEW_BANK as any).collections
-    .filter((c: any) => c.kind !== 'hospital' || (c.photos || []).some((p: any) => p && p.src === `photos/${c.id}.webp`))
+    .filter((c: any) => c.kind !== 'hospital' || heroMode(c) !== 'none')
     .map((c: any) => ({ id: `interview/${c.id}`, path: `interview/${c.id}` })),
   ...Object.keys(FEED_PAGES).map((id) => ({ id, path: id })),
   ...PATHWAY_PAGES.map((p) => ({ id: p.id, path: `pathway/${p.id}` })),

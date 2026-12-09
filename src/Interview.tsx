@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   IconAlertTriangle, IconArrowLeft, IconBook, IconCheck, IconChevronRight, IconRefresh, IconTarget, IconX,
 } from '@tabler/icons-react';
-import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR } from './interview';
+import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, heroMode } from './interview';
 import { HospitalHero } from './photos';
 import { PhotoGallery } from './gallery';
 import { setInterviewDescription } from './meta';
@@ -71,6 +71,24 @@ const Tile = ({ c, big }: { c: Collection; big?: boolean }) => (
   </span>
 );
 
+
+/* A hospital whose hero is its own mark rather than a photograph. A mark dropped into a picture
+   slot reads as an image that failed to load, so it is not dropped anywhere: it sits on a white
+   plate sized to the frame, with the hospital's name under it and one line that says what the
+   visitor is looking at. That line is the whole difference between a deliberate page and a broken
+   one. */
+const HospitalMark = ({ c }: { c: Collection }) => (
+  <figure className="iv-mark">
+    <span className="iv-mark-plate">
+      <img src={logoHref(c)} alt={`The ${c.name} mark`} loading="eager" decoding="async" />
+    </span>
+    <figcaption>
+      <b>{c.name}</b>
+      <span>Its own mark: the hospital publishes no photograph of its building.</span>
+    </figcaption>
+  </figure>
+);
+
 /* A hospital on the hub: its own photograph at 4:5 with the name on a scrim, or - when it has
    no photograph of itself - the name and the city in the same 4:5 slot, in type. The slot is the
    same height either way, so a partial set of photographs never leaves a hole in the grid and
@@ -107,10 +125,20 @@ const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?
           </span>
         </>
       ) : null}
-      {/* No plate, no "No photograph" line and no fallback: a hospital is published only when its
-          record names its own exterior cover (isPublished), so a card without one cannot reach this
-          component. 0044's printed plate and 0045 were dead the moment that rule landed and are
-          removed rather than left unreachable; the plate markup is in history at 09066bb5. */}
+      {/* A card whose hero is its own mark: the same slot, composed. The mark sits on a white plate
+          sized to the slot with the name and the meta under it, so a grid holding both kinds reads
+          as a directory rather than as some cards whose photographs failed. */}
+      {shown ? null : heroMode(c) === 'mark' ? (
+        <>
+          <span className="ph-shot ph-shot--mark">
+            <span className="ph-mark-plate"><img className="ph-mark" src={logoHref(c)} alt="" loading="lazy" decoding="async" /></span>
+            <span className="ph-mark-txt">
+              <span className="ph-name">{c.name}</span>
+              <span className="ph-city">{meta}</span>
+            </span>
+          </span>
+        </>
+      ) : null}
     </button>
   );
 };
@@ -365,6 +393,8 @@ const CollectionPage = ({ c, go, mode, find }: { c: Collection; go: (n: string, 
           />
         </figure>
       ) : null}
+
+      {heroMode(c) === 'mark' ? <HospitalMark c={c} /> : null}
 
       {main ? (
         <HospitalHero

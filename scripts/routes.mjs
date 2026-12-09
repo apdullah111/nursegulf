@@ -27,7 +27,16 @@ const INTERVIEW_COLLECTIONS = JSON.parse(
 /* A hospital is published only when its record names its own exterior cover, photos/<id>.webp.
    One without a cover gets no page and no sitemap entry; its collection stays in the bank so that
    adding the cover publishes it again. src/prerender.tsx and src/interview.ts apply the same rule. */
-const isPublished = (c) => c.kind !== 'hospital' || (c.photos || []).some((p) => p && p.src === `photos/${c.id}.webp`);
+const heroMode = (c) => {
+  const cover = (c.photos || []).some((p) => p && p.src === `photos/${c.id}.webp`);
+  const declared = c.hero;
+  /* Same rule as src/interview.ts: a cover wins, and a mark is published only when the record
+     declares one. Nothing is inferred from the presence of a logo. */
+  if (declared === 'mark') return c.logo ? 'mark' : cover ? 'photo' : 'none';
+  if (cover) return 'photo';
+  return 'none';
+};
+const isPublished = (c) => c.kind !== 'hospital' || heroMode(c) !== 'none';
 
 const interviewRoutes = () =>
   INTERVIEW_COLLECTIONS.filter(isPublished).map((c) => ({
