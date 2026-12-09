@@ -50,11 +50,15 @@ export function coursesFeedTag(p = COURSES_FEED_PATH, rel = 'courses/index.json'
   return { tag, rows, bytes: Buffer.byteLength(tag) };
 }
 
-/** A page whose feed is not published yet says so in the page, so the served HTML and the client's
- *  first render both show "No events yet" instead of an empty catalogue that corrects itself. */
-export function missingTag(rel) {
-  const json = JSON.stringify({ [rel]: { __missing: true } }).replace(/</g, '\\u003c');
-  return { tag: `<script type="application/json" id="${INLINE_TAG_ID}">${json}</script>`, rows: 0, bytes: 0 };
+/** A page whose feed is not published yet ships an empty map, not a marker.
+ *
+ *  The marker was the bug: it recorded a fact about the build ("the file was absent when this page
+ *  was made") and the client trusted it forever, so a feed that arrived later was never asked for
+ *  and the tab stayed empty with no error. An empty map says nothing about the feed, so the client
+ *  goes to the network and finds out. The served HTML still carries the rendered empty state, which
+ *  is what a crawler and a no-JS reader get. */
+export function missingTag(_rel) {
+  return { tag: `<script type="application/json" id="${INLINE_TAG_ID}">{}</script>`, rows: 0, bytes: 0 };
 }
 
 /** Put the tag in one page, and only one. Called from prerender.mjs for the catalogue route. */

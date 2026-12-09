@@ -235,32 +235,32 @@ async function read<T>(path: string, normalise: (raw: any) => T[]): Promise<Load
   if (hit) return hit as Loaded<T>;
   const running = inflight.get(path);
   if (running) return running as Promise<Loaded<T>>;
+  /* The live file wins. The embedded copy is only the fallback.
+     It used to be the other way round: a page shipped the feed it was built with and the client
+     never asked the network, so a feed updated without rebuilding the pages was shadowed by old
+     rows with no error anywhere. The embed stays in the HTML because it is what a crawler and a
+     no-JS reader get, and because a fetch that fails should still leave the tab readable. */
   const seeded = inlineFeed(path);
-  if (seeded) {
-    /* The page said the feed is not published. Say the same thing on the refresh, or the first
-       paint says "no events yet" and the settle replaces it with "the list is empty" - two
-       different claims about one page. */
-    const value: Loaded<T> = seeded.__missing
-      ? { kind: 'missing' }
-      : { kind: 'ok', rows: normalise(seeded), generatedAt: str(seeded?.generated_at) || null };
-    cache.set(path, value);
-    return value;
-  }
+  const fallback = (): Loaded<T> | null => {
+    if (!seeded) return null;
+    if (seeded.__missing) return { kind: 'missing' };
+    return { kind: 'ok', rows: normalise(seeded), generatedAt: str(seeded?.generated_at) || null };
+  };
   const job = (async (): Promise<Loaded<T>> => {
-    if (!(await feedIsPublished(path))) return { kind: 'missing' };
+    if (!(await feedIsPublished(path))) return fallback() || { kind: 'missing' };
     let res: Response;
     try {
       res = await fetch(BASE + path, { cache: 'no-store' });
     } catch {
-      return { kind: 'missing' };
+      return fallback() || { kind: 'missing' };
     }
-    if (res.status === 404) return { kind: 'missing' };
+    if (res.status === 404) return fallback() || { kind: 'missing' };
     if (!res.ok) return { kind: 'error' };
     let raw: any;
     try {
       raw = await res.json();
     } catch {
-      return { kind: 'error' };
+      return fallback() || { kind: 'error' };
     }
     return { kind: 'ok', rows: normalise(raw), generatedAt: str(raw?.generated_at) || null };
   })();
