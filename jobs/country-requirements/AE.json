@@ -110,7 +110,34 @@
           "experience": "two years of experience post qualification as a Nurse Practitioner"
         }
       ],
-      "caveat": "section 15 of the same document lists the recognised specialty titles; it is not read here. The examination requirement, the primary source verification route and any English language requirement sit in other sections of the same document and are not recorded here."
+      "caveat": "the examination requirement, primary source verification and the English language requirement sit in other sections of the same document and are recorded under nursing_licensure_requirements.",
+      "specialty_titles": {
+        "verified": true,
+        "source_section": "section 15 Recognized Specialty Titles for Nursing Licensure, page 72",
+        "count": 19,
+        "titles": [
+          "Adult Health Care Nurse",
+          "Anesthesia Nurse",
+          "Cardiovascular Nurse",
+          "Clinical Informatics Nurse",
+          "Community Health Nurse",
+          "Critical Care Nurse",
+          "Diabetic Foot Nurse",
+          "Diabetic Health Nurse",
+          "Emergency Nurse",
+          "Infection Prevention Nurse",
+          "Maternal Health Nurse",
+          "Mental Health Nurse",
+          "Neonatal Nurse",
+          "Neonatology Critical Care Nurse",
+          "Oncology Nurse",
+          "Palliative Care Nurse",
+          "Pediatric Nurse",
+          "Pediatric Critical Care Nurse",
+          "Wound Care Nurse"
+        ],
+        "note": "the document adds that the Authorities can grant specialisation privileges approval on the licence of a Registered Nurse holding one of these titles"
+      }
     },
     "feed_title_mapping": {
       "verified": false,
@@ -155,12 +182,44 @@
           "Austria",
           "Australia",
           "Belgium",
+          "Canada",
+          "Denmark",
+          "Finland",
+          "France",
+          "Germany",
+          "Iceland",
+          "Ireland",
           "Luxembourg",
           "Netherlands",
-          "New Zealand"
+          "New Zealand",
+          "Norway",
+          "Singapore",
+          "South Africa",
+          "Sweden",
+          "Switzerland",
+          "United Kingdom",
+          "United States"
         ],
-        "caveat": "the country table was read in part only. The six names above are the ones visible in the text read; the full list is not transcribed here and no country outside it should be assumed absent."
+        "caveat": "the table was read in full: twenty countries, transcribed above in the document's order. The exemption is conditional and those conditions are recorded in the statement."
       }
+    },
+    "midwifery_table": {
+      "verified": true,
+      "source_section": "section 16 Qualification and Experience Requirements for Midwifery Licensure, page 73",
+      "cite": "https://www.doh.gov.ae/-/media/D112FF75EF0140439A733B16081292DF.ashx",
+      "categories": [
+        {
+          "category": "Registered Midwife",
+          "qualification": "Bachelor's degree in Midwifery or equivalent qualification in midwifery, minimum three years course duration; or a BSc in Nursing or equivalent (minimum three years) and a Midwifery Certificate (minimum one year)",
+          "experience": "two years of experience post qualification as a midwife in a maternity hospital or related setting"
+        },
+        {
+          "category": "Midwife Practitioner",
+          "qualification": "the Registered Midwife requirements and a postgraduate qualification: a Clinical Master in Midwife Practitioner of not less than one year including supervised clinical practice for advanced midwifery, or a Doctoral degree in Midwife Practitioner including supervised clinical practice",
+          "experience": "not stated in the row read"
+        }
+      ],
+      "note": "a Registered Midwife carries a two-year experience requirement where a Registered Nurse carries none. Two of the 87 UAE adverts are Registered Midwife postings."
     }
   },
   "regulated_states": {
