@@ -301,13 +301,15 @@ export function Cv() {
         <>
           <div className="card pad cv-verdict">
             <div className="cv-verdict-top">
-              <div className="cv-verdict-num">
-                <Ring pct={evaluation.percent} />
-                <div className="cv-verdict-mid">
-                  <strong className={`${evaluation.met}/${evaluation.total}`.length > 4 ? 'long' : ''}><Counter value={evaluation.met} /><span>/{evaluation.total}</span></strong>
-                  <em>checks</em>
+              {evaluation.total >= 2 && (
+                <div className="cv-verdict-num">
+                  <Ring pct={evaluation.percent} />
+                  <div className="cv-verdict-mid">
+                    <strong className={`${evaluation.met}/${evaluation.total}`.length > 4 ? 'long' : ''}><Counter value={evaluation.met} /><span>/{evaluation.total}</span></strong>
+                    <em>checks</em>
+                  </div>
                 </div>
-              </div>
+              )}
               <div className="cv-verdict-copy">
                 {/* The ring and this line are the same statement, in the same numbers, so they
                     cannot read as a contradiction at a glance. */}
