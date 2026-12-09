@@ -19,8 +19,9 @@ KFSHRC publishes an apply-by date, not a posted date, so `posted` stays null on 
 the `deadline` field carries the apply-by date for the UI.
 
 ## 2. Fetch sources - `python3 build.py`
-Sources: NHS Jobs (GB), HSE (IE), Job Bank (CA), MyCareersFuture (SG),
-NMC Healthcare (AE), Aster (AE), Sidra (QA), Michigan Medicine (US), KFSHRC (SA).
+Sources: every board listed in SOURCES.md. The largest are the Australian state boards, Canada's Job
+Bank, CHS and Mayo Clinic (United States), the Berlin employers (Germany), NMC Healthcare and Sheikh
+Shakhbout Medical City (United Arab Emirates). SOURCES.md is the only list; this file does not repeat it.
 - Each source is cached in ./cache for 4 hours, so a run can be split across several calls
   (each bash call has a ~120s cap). `python3 build.py <source>` runs one source and reuses
   fresh caches for the rest. `FORCE=1` ignores the cache.
@@ -43,7 +44,7 @@ Rows live in /downloads/nursegulf/egypt.json and are read by egypt() in build.py
 - Rewrite egypt.json in the feed row shape (id,title,employer,city,country,url,posted,deadline,source,sector).
 
 ## Link liveness in the daily run
-build.py probes links during emit: all Michigan Medicine rows every run, everything else on a rotating ~1/25 slice keyed to the day of year, skipping anything checked in the last 3 days. 404/410 rows are dropped; timeouts and 403/429/5xx are kept. Expect roughly 270 HTTP requests per daily run. If a run reports far more dead links than usual on one domain, stop and check that domain in a browser before trusting the drop.
+build.py probes links during emit: every row from the sources in CHECK_ALL every run, everything else on a rotating ~1/25 slice keyed to the day of year, skipping anything checked in the last 3 days. 404/410 rows are dropped; timeouts and 403/429/5xx are kept. Expect roughly 270 HTTP requests per daily run. If a run reports far more dead links than usual on one domain, stop and check that domain in a browser before trusting the drop.
 
 ## Staged daily run (no single step near the command cap)
 Run the stages one at a time; each writes its own file under cache/, so a stage that dies is simply re-run and nothing else has to be redone. A stage whose cache is under 4 hours old is skipped unless FORCE=1.

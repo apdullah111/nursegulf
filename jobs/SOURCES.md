@@ -25,11 +25,10 @@ the same day.
 
 Pacing. Three boards publish a crawl-delay, and the collector now keeps to it per host rather than per
 worker: the Western Australian board and Canada's Job Bank ask for 5 seconds, and the reader measures
-5.0 seconds between requests to them. Lifepoint Health asks for 10 seconds on its posting pages, and
-those pages are no longer opened at all: their rows come from their recruiting tenant's own record,
-which is where the title, employer, city and posting date come from, so the feed reads the record and
-stamps the row from it. Where a record lacks a field the row shows it empty; nothing is inherited from
-a neighbouring posting.
+5.0 seconds between requests to them. Where a board publishes its postings as a
+structured record - the Oracle recruiting tenants among them - the feed reads the record and stamps the
+row from it rather than opening every posting page, and where a record lacks a field the row shows it
+empty; nothing is inherited from a neighbouring posting.
 
 A note on Asklepios, because it is the one board that sits near a line. Its robots.txt names a list of
 scripted clients - python-requests, Scrapy and similar - and disallows everything for those, with no
@@ -109,10 +108,9 @@ objects, their rows come out the same day.
 - **careers.rch.org.au** - 6 postings - read from careers.rch.org.au - robots allowed, checked 9 Dec 2026.
 - **careers.petermac.org** - 1 postings - read from careers.petermac.org - robots allowed, checked 9 Dec 2026.
 
-### United States (US) - 1,357 postings
+### United States (US) - 1,355 postings
 
 - **CHS** - 998 postings - read from jobs.chs.net - robots allowed, checked 9 Dec 2026.
-- **Michigan Medicine** - 2 postings - read from careers.umich.edu - robots allowed, checked 9 Dec 2026; their terms have not been read yet.
 - **Mayo Clinic** - 357 postings - read from fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com, Mayo's own Oracle career site - robots allowed, checked 9 Dec 2026; terms read 9 Dec 2026, no prohibition on copying or republishing.
 
 ### Germany (DE) - 608 postings
@@ -146,6 +144,9 @@ objects, their rows come out the same day.
 
 ## Boards left out, and why
 
+- **Michigan Medicine** (2 postings, United States) - out 9 December 2026. Their terms had not been
+  read, and nothing sits in this feed on terms nobody has read. Back in as soon as the terms are read
+  and pass.
 - **SEHA** (18 postings, United Arab Emirates) - out 9 December 2026. Their terms say unauthorized
   reproduction of the site's content "in any form (partial or full) is not permitted without obtaining
   our written permission", and that "prior written permission from SEHA is required for any use".
