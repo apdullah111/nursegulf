@@ -293,3 +293,26 @@ An item is written only where the fetched text says it. A clinical area needs th
 two mentions in the body: one mention in a hospital's boilerplate is not a requirement of the post.
 Records ship to `src/public/cv/`, which is what the site build copies; the feed repo's `cv/` holds
 the same files and is the lane that generates them.
+
+## Finding a regulator's rules when the service page looks empty (added 2026-12-09)
+
+A regulator's eServices or licensing page often carries no rules at all. The documents sit in media
+files under the site's `/-/media/` path with hashed names (`...ashx`), and the page does not link them
+by name. DoH Abu Dhabi is the worked example: `doh.gov.ae/en/eservices` states nothing about nurse
+licensing, while `doh.gov.ae/en/pqr` points at the PQR, and the documents themselves are
+`/-/media/59C71DCFBE58464E9DBCE9463F05DA88.ashx` (nursing scope of practice) and
+`/-/media/D112FF75EF0140439A733B16081292DF.ashx` (the PQR, 150 pages, section 14 is the nursing
+qualification and experience table on page 71).
+
+Rules that follow, for every country after this:
+
+1. Before concluding a route is not published, search the regulator's own domain for the document
+   titles it uses, and read the `/-/media/` or download paths, not only the service page.
+2. `web_fetch` extracts a PDF's front matter and table of contents and drops the tables. Download the
+   file and run `pdftotext -layout` before concluding a table is absent. The PQR nursing table was
+   invisible to `web_fetch` and complete under `pdftotext`.
+3. `curl` needs `-k` on doh.gov.ae from this box: the certificate chain does not verify here.
+4. Quote the section number and PDF page in the requirement file, not just the URL, because the URL
+   is a hash and tells a reader nothing.
+5. A regulator's category names are not the adverts' title families. Record both and never map one to
+   the other without the advert saying so.
