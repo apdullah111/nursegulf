@@ -39,7 +39,7 @@ objects, their rows come out the same day.
 
 ## Verdicts, one per source
 
-Of 3119 rows, 2912 rest on a source that has been read (its terms permit, or it publishes none), and 207 sit on sources whose
+Of 2964 rows, 2883 rest on a source that has been read (its terms permit, or it publishes none), and 81 sit on sources whose
 terms have not been read yet. Those are named below with the reason. A source whose terms fail the
 test is not in the feed at all; the failures are listed under "Boards left out, and why".
 
@@ -52,9 +52,9 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 | careers.pageuppeople.com/532 (SA Health) | AU | 186 | **read, permissive** | Read in full: the conditions page publishes content under CC BY 4.0, which permits reuse with attribution, and every row links back to the posting. | 2026-12-09 |
 | Vivantes Berlin | DE | 135 | **read, permissive** | Read in full: the Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
 | Ramsay Health Care (SmartRecruiters) | AU | 132 | **read, permissive** | Terms read: the clauses on content concern material users submit, with no prohibition on listing postings. | before 2026-12-09 |
-| Queensland Health (SmartJobs) | AU | 108 | **read, permissive** | The board has no agreement of its own; the Queensland Government copyright page licenses the material under CC BY 4.0, a licence to copy with attribution. A row link opens the board search page with the advert listed rather than a standalone advert page. | 2026-12-09 |
 | DRK Kliniken Berlin | DE | 58 | **read, permissive** | Read in full: the Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
 | Uniklinik Koeln | DE | 56 | **read, permissive** | Read in full in the browser: nothing restricts the material; both copying clauses bind the subscribing employer, not a reader. | 2026-12-09 |
+| HSE | IE | 44 | **read, permissive** | Read in full: the career hub terms and the site disclaimer carry a copyright attribution line and no clause restricting copying, republication or automated access. | 2026-12-09 |
 | Aster DM Healthcare | AE/QA/OM | 40 | **read, permissive** | Read in full: "All rights reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
 | Charite Berlin | DE | 23 | **read, permissive** | Read in full: the Impressum carries a bare copyright notice, no prohibition found. | 2026-12-09 |
 | NMC Healthcare | AE | 19 | **read, permissive** | Read in full: a bare copyright notice ("All Rights Reserved"), no prohibition found. | 2026-12-09 |
@@ -64,11 +64,9 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 | Sheikh Shakhbout Medical City | AE | 68 | **no terms page** | No terms or usage page exists; the site publishes a privacy policy only, so there is no prohibition to fail. | 2026-12-09 |
 | search.jobs.wa.gov.au (WA Government Jobs) | AU | 59 | **no terms page** | No usage agreement published: the board carries a privacy-disclosure statement only. The wa.gov.au terms cover that website, not this board. robots.txt crawl-delay honoured (5 s). | 2026-12-09 |
 | careers.healthscope.com.au | AU | 56 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
+| inPA | IT | 35 | **no terms page** | No usage agreement for readers is published on the portal; it carries a privacy policy, and the ministerial decree on the portal governs how public bodies use it. | 2026-12-09 |
 | careers.easternhealth.org.au | AU | 17 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
 | careers.rch.org.au | AU | 6 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
-| Job Bank Canada | CA | 47 | *unread* | Terms page not reached: the site closes the connection on a plain fetch. | not read |
-| HSE | IE | 44 | *unread* | Terms page not read yet. | not read |
-| inPA | IT | 35 | *unread* | Terms page not read yet. | not read |
 | careers.monashhealth.org | AU | 22 | *unread* | The careers site links to monashhealth.org/disclaimer, which needs a proper read. | not read |
 | careers.wh.org.au | AU | 17 | *unread* | The careers site links to a terms of use page at westernhealth.org.au, which answers 403 to a plain fetch. | not read |
 | careers.alfredhealth.org.au | AU | 16 | *unread* | The careers site links to a disclaimer page at alfredhealth.org.au, which needs a proper read. | not read |
@@ -128,16 +126,14 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 
 - **HSE** - 44 postings - read from about.hse.ie - robots allowed, checked 9 Dec 2026.
 
-### Canada (CA) - 47 postings
+### Canada (CA) - no board in the feed yet
 
-- **Job Bank Canada** - 47 postings - read from www.jobbank.gc.ca (robots asks 5 s between requests; honoured) - robots allowed, checked 9 Dec 2026.
 
-### Australia (AU) - 620 postings
+### Australia (AU) - 512 postings
 
 - **I Work for NSW (NSW public sector)** - 493 postings - read from iworkfor.nsw.gov.au - robots allowed, checked 9 Dec 2026.
 - **careers.pageuppeople.com/532 (SA Health)** - 186 postings - read from careers.pageuppeople.com - robots allowed, checked 9 Dec 2026.
 - **Ramsay Health Care (SmartRecruiters)** - 132 postings - read from jobs.smartrecruiters.com - robots allowed, checked 9 Dec 2026.
-- **Queensland Health (SmartJobs)** - 108 postings - read from smartjobs.qld.gov.au - robots allowed, checked 9 Dec 2026.
 - **search.jobs.wa.gov.au (WA Government Jobs)** - 59 postings - read from search.jobs.wa.gov.au (robots asks 5 s between requests; honoured) - robots allowed, checked 9 Dec 2026.
 - **careers.healthscope.com.au** - 56 postings - read from careers.healthscope.com.au - robots allowed, checked 9 Dec 2026.
 - **careers.monashhealth.org** - 22 postings - read from careers.monashhealth.org - robots allowed, checked 9 Dec 2026.
@@ -182,6 +178,11 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 
 ## Boards left out, and why
 
+- **Queensland Health (SmartJobs)** (108 postings, Australia) - out 9 December 2026, on the link rule rather
+  than the licence: a row link opens the board's general search page and does not show the vacancy, so a nurse
+  who clicks a named job lands on a list without it. The licence itself (CC BY 4.0) would permit the rows.
+- **Job Bank Canada** (47 postings, Canada) - out 9 December 2026. Its seeker terms prohibit the use of any
+  script, robot, spider, web crawler, screen scraper or automated query program to access its services.
 - **I Work for NSW (NSW public sector)** (493 postings, Australia) - out 9 December 2026. The board sits
   behind a browser-verification wall that exists to stop automated clients. Passing it to harvest postings
   would mean circumventing a security control, so the rows are out. If the JobTools platform the board runs
