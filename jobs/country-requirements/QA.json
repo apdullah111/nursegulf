@@ -1,37 +1,46 @@
 {
- "country": "QA",
- "profession": "Registered nurse",
- "built_at": "2026-12-09T11:25:07.429174Z",
- "method": "Country facts are read from the regulator and cited. Where a regulator's page was not read, or was read only at the level of its title and headings, the fact is marked unverified in the same object. Nothing is carried from one jurisdiction to another.",
- "renderer_constraints": [
-  "A fact with verified false is not printed as a fact. The page says the requirement is not verified yet rather than implying there is none.",
-  "No jurisdiction's rule is applied to another. Where the answer is per emirate, per Land or per province, the file says so and the page must not name a rule for a posting it cannot place.",
-  "Registration and licensing are conditions of working at all, not things to score against a CV."
- ],
- "claims_the_page_may_make": [
-  "this post fits your qualification and clinical area"
- ],
- "claims_the_page_may_not_make": [
-  "that a nurse can be hired in this country without the licensing route stated, or that one emirate's rule covers the country"
- ],
- "country_layer": {
-  "regulated": {
-   "value": true,
-   "verified": true,
-   "statement": "Qatar licenses healthcare practitioners: the Department of Healthcare Professions publishes nursing guidelines that set out registration and evaluation, a temporary licence, licensing and renewal.",
-   "cite": "https://dhp.moph.gov.qa/en/Documents/Guidelines%20for%20Nurses.pdf",
-   "verified_at": "2026-12-09"
+  "country": "QA",
+  "profession": "Registered nurse",
+  "built_at": "2026-12-09T11:25:07.429174Z",
+  "method": "Country facts are read from the regulator and cited. Where a regulator's page was not read, or was read only at the level of its title and headings, the fact is marked unverified in the same object. Nothing is carried from one jurisdiction to another.",
+  "renderer_constraints": [
+    "A fact with verified false is not printed as a fact. The page says the requirement is not verified yet rather than implying there is none.",
+    "No jurisdiction's rule is applied to another. Where the answer is per emirate, per Land or per province, the file says so and the page must not name a rule for a posting it cannot place.",
+    "Registration and licensing are conditions of working at all, not things to score against a CV."
+  ],
+  "claims_the_page_may_make": [
+    "this post fits your qualification and clinical area"
+  ],
+  "claims_the_page_may_not_make": [
+    "that a nurse can be hired in this country without the licensing route stated, or that one emirate's rule covers the country"
+  ],
+  "country_layer": {
+    "regulated": {
+      "value": "regulated",
+      "verified": true,
+      "statement": "Qatar licenses healthcare practitioners: the Department of Healthcare Professions publishes nursing guidelines that set out registration and evaluation, a temporary licence, licensing and renewal.",
+      "cite": "https://dhp.moph.gov.qa/en/Documents/Guidelines%20for%20Nurses.pdf",
+      "verified_at": "2026-12-09"
+    },
+    "route": {
+      "verified": true,
+      "regulated": "regulated",
+      "statement": "a nurse applies through the registration and licensing electronic system on the Department of Healthcare Professions website, submits an application for evaluation and pays the fee, uploading a valid passport, a valid QID or national ID, a recent photograph to the stated criteria, an up to date CV, all academic certificates required for the scope of practice with official transcripts, recent work experience certificates with issue dates, valid registration or licences covering the required years of experience, a primary source verification report, and the qualifying exam passing certificate where one applies.",
+      "caveat": "read from the registration and evaluation section of the nursing guidelines. The scope-of-practice table that sets the required certificates and years of experience, the temporary licence and the renewal conditions are not read here.",
+      "cite": "https://dhp.moph.gov.qa/en/Documents/Guidelines%20for%20Nurses.pdf",
+      "verified_at": "2026-12-09"
+    },
+    "language": {
+      "verified": false,
+      "level": null,
+      "caveat": "not read"
+    }
   },
-  "route": {
-   "verified": false,
-   "statement": "the guidelines document was read at the level of its table of contents; the requirements inside it are not recorded here",
-   "caveat": "the page may say Qatar licenses nurses and may not describe the route until the document is read",
-   "cite": "https://dhp.moph.gov.qa/en/Documents/Guidelines%20for%20Nurses.pdf"
+  "regulated_states": {
+    "regulated": "a regulator for the profession exists and the licensing route is published and has been read",
+    "regulated_route_not_published": "a regulator exists, the route was sought on the authority's own pages and not found there; the urls tried are recorded so a reader can retry them",
+    "unregulated": "no regulator for the profession in that jurisdiction",
+    "unverified": "not yet read"
   },
-  "language": {
-   "verified": false,
-   "level": null,
-   "caveat": "not read"
-  }
- }
+  "regulated_states_note": "the regulated field takes one of these four values. 'regulated_route_not_published' is not the same as unregulated and not the same as unread: it is a finding, with the urls tried."
 }
