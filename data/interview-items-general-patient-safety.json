@@ -1,0 +1,1952 @@
+{
+  "collections": [
+    {
+      "id": "general",
+      "reported": [
+        {
+          "title": "Patient safety",
+          "questions": [
+            {
+              "text": "The International Patient Safety Goals reviewed in full",
+              "classification": "Expected",
+              "source": {
+                "label": "Joint Commission International, hospital standards 8th edition change pages: the International Patient Safety Goals chapter runs as IPSG.01.00 to IPSG.05.00 in the 8th edition, effective 1 January 2025, with the goals as identified, communication, high-alert medications, safe surgery and health-care associated infections; read 9 Dec 2026, and read with the JCI International Patient Safety Goals page (Joint Commission International, all rights reserved)",
+                "url": "https://digitalassets.jointcommission.org/api/public/content/assets/3/7/ebjcih24_sample_pages.pdf"
+              },
+              "no_source_note": null,
+              "answer": "Five goals in the 8th edition of the JCI hospital standards, effective 1 January 2025: identify patients correctly; improve effective communication; improve the safety of high-alert medications; ensure safe surgery; and reduce the risk of health-care associated infections. Falls is no longer one of them: the 8th edition renumbered that standard out of the goals chapter into the Assessment of Patients chapter as AOP.02.00, with its four measurable elements on fall risk. That is the detail that separates a current answer from a remembered one, and JCI notes the goals vary by setting and accreditation programme.",
+              "rationale": "Panels ask this to hear whether you know the current list or a remembered one, and the fifth goal is where candidates recite an older set.",
+              "arabic": "أهداف سلامة المريض الدولية مجمّعة",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Patient identification: verifying identity with the full name and the medical number",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Patient Safety Solutions, solution 2 on patient identification: use at least two identifiers, such as name and date of birth, to verify identity on admission, on transfer and before care is given, and neither identifier should be the patient's room number; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://cdn.who.int/media/docs/default-source/patient-safety/patient-safety-solutions/ps-solution2-patient-identification.pdf"
+              },
+              "no_source_note": null,
+              "answer": "Two identifiers, taken from the patient or the family rather than from the notes, and never the bed, the room or the diagnosis: the full name and the medical record number here, and name with date of birth is the common alternative. The check happens on admission, on transfer and before every intervention, drug, sample and procedure, with the identity band read rather than assumed, and a mismatch stops the task until it is resolved.",
+              "rationale": "The identity question is where wrong-patient events start, so the answer is judged on the two identifiers, on where they are read from, and on what you do when they disagree.",
+              "arabic": "التحقق من هوية المريض بالاسم الكامل والرقم الطبي",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Patient rights: what nursing owes a surgical patient",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Patient Safety Rights Charter (launched April 2024): ten patient safety rights, including the right to timely, effective and appropriate care, the right to safe health care processes and practices, the right to qualified and competent staff, and the right to patient and family engagement; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://www.who.int/news/item/18-04-2024-who-launches-first-ever-patient-safety-rights-charter"
+              },
+              "no_source_note": null,
+              "answer": "The safety charter WHO published in 2024 sets out ten rights, and the ones a surgical nurse can name are the right to timely, effective and appropriate care, the right to safe processes and practices, the right to qualified and competent staff, the right to information and to patient and family engagement, and the right to dignity. In practice those become consent taken properly, the site marked and confirmed, the patient told what will happen and what to expect afterwards, and privacy kept while they are anaesthetised and unconscious.",
+              "rationale": "It rewards an answer that turns rights into things done at the bedside, because a recital of a charter is not what the panel is testing.",
+              "arabic": "حقوق المريض: ما الذي تدين به الممرضة لمريض جراحي",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "The surgical safety checklist: the sign in, the time out and the sign out",
+              "classification": "Expected",
+              "source": {
+                "label": "World Health Organization, Implementation Manual for the WHO Surgical Safety Checklist (2009): three phases led by a named checklist coordinator, before induction of anaesthesia, before skin incision and before the patient leaves the operating room, with identity, site and consent confirmed at the first, team introductions and prophylactic antibiotics within the previous 60 minutes at the second, and counts, specimen labelling and equipment problems at the third; read 9 Dec 2026 (World Health Organization, all rights reserved)",
+                "url": "https://www.who.int/docs/default-source/patient-safety/9789241598590-eng.pdf"
+              },
+              "no_source_note": null,
+              "answer": "Three phases, and one person named as the coordinator, usually the circulating nurse. Sign in, before induction: identity, procedure and site confirmed with the patient where possible, consent checked, site marked, allergy, airway and blood-loss risk reviewed, and a functioning pulse oximeter on. Time out, before the incision: everyone introduces themselves by name and role, the team confirms the patient, the operation and the site out loud, and each member states the critical points of the plan, with prophylactic antibiotics confirmed as given in the previous 60 minutes and imaging on display. Sign out, before the patient leaves the room: the operation recorded, swab and instrument counts confirmed, specimens labelled, and equipment problems and the recovery plan discussed.",
+              "rationale": "This is the question that separates someone who has read the checklist from someone who has stood in a theatre while it was done, and the three phases with their contents are the whole answer.",
+              "arabic": "قائمة التحقق الجراحية الآمنة: التسجيل قبل التخدير، والتوقف قبل الشق، والتسجيل قبل الخروج",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Safe patient transfer with straps and a pat slide",
+              "classification": "Expected",
+              "source": {
+                "label": "NICE, Pressure ulcers: prevention and management (CG179), Recommendations: consider a high-specification foam theatre mattress or an equivalent pressure redistributing surface for all adults undergoing surgery, and discuss a heel offloading strategy with adults at high risk of a heel pressure ulcer; read 9 Dec 2026 (NICE copyright, all rights reserved)",
+                "url": "https://www.nice.org.uk/guidance/cg179/chapter/Recommendations"
+              },
+              "no_source_note": null,
+              "answer": "A planned transfer, not a lift: enough people for the patient's size, the trolley at the same height and braked, the patient told what is about to happen, a transfer board used so nobody drags, limbs supported rather than pulled, and the straps secured before the trolley moves with the rails up. For any adult having surgery the theatre mattress should be a high-specification foam or equivalent pressure redistributing surface, and that is the part of the transfer the evidence covers.",
+              "rationale": "The panel is listening for whether you plan the transfer or improvise it, and whether you know the pressure risk starts on the operating table rather than on the ward.",
+              "arabic": "النقل الآمن للمريض باستخدام الأحزمة ولوح النقل",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Positioning: the precautions for each position by type of operation, such as spine, orthopaedics, gynaecology and haemorrhoids",
+              "classification": "Expected",
+              "source": {
+                "label": "NICE, Pressure ulcers: prevention and management (CG179), Recommendations: consider a high-specification foam theatre mattress or an equivalent pressure redistributing surface for all adults undergoing surgery, and discuss a heel offloading strategy with adults at high risk of a heel pressure ulcer; read 9 Dec 2026 (NICE copyright, all rights reserved)",
+                "url": "https://www.nice.org.uk/guidance/cg179/chapter/Recommendations"
+              },
+              "no_source_note": null,
+              "answer": "Each position loads a different set of pressure points and stretches a different set of nerves, so the precautions are named per position and confirmed by the team before the incision: heels offloaded, arms not left hanging over the edge or abducted for long, the head and neck supported in the prone and sitting positions, and the eyes and ears protected when the face is down. The position is stated out loud at the time out, recorded, and checked again whenever the table is moved or tilted, and the surface underneath is a pressure redistributing theatre mattress.",
+              "rationale": "It tests whether you can describe positioning as a set of named risks rather than as 'we make them comfortable'.",
+              "arabic": "احتياطات التثبيت (الوضعية) حسب نوع العملية",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            }
+          ]
+        },
+        {
+          "title": "Sterilisation and infection control",
+          "questions": [
+            {
+              "text": "The 5 Moments of Hand Hygiene"
+            },
+            {
+              "text": "Hand rubbing against surgical hand washing, and the time each takes"
+            },
+            {
+              "text": "Scrubbing, gowning and gloving: the principles and the technique"
+            },
+            {
+              "text": "PPE: the types and when each is used, including ordinary and special masks and gowns"
+            },
+            {
+              "text": "Keeping the sterile field sterile and cutting contamination"
+            },
+            {
+              "text": "What to do the moment an unsterile or contaminated instrument or swab is found during an operation"
+            },
+            {
+              "text": "The SSI bundle for preventing surgical site infection"
+            },
+            {
+              "text": "Traffic zones in theatre: restricted, semi-restricted and unrestricted"
+            }
+          ]
+        },
+        {
+          "title": "Preparing the operating room",
+          "questions": [
+            {
+              "text": "General preparation of the room for any surgical case"
+            },
+            {
+              "text": "Preparing the patient physically and psychologically before they come in"
+            },
+            {
+              "text": "Standard theatre temperature and air pressure"
+            },
+            {
+              "text": "Why patients are fasted: preventing aspiration"
+            },
+            {
+              "text": "The policy for handling and storing surgical specimens"
+            }
+          ]
+        },
+        {
+          "title": "Equipment and instruments",
+          "questions": [
+            {
+              "text": "The basic equipment: operating table, diathermy, suction and anaesthetic machine"
+            },
+            {
+              "text": "Orthopaedic equipment: the surgical air pump and the tourniquet"
+            },
+            {
+              "text": "Safe settings for diathermy and tourniquet"
+            },
+            {
+              "text": "Dry sterilisation times with formaldehyde and Cidex"
+            },
+            {
+              "text": "Reading and checking the chemical and biological indicators"
+            }
+          ]
+        },
+        {
+          "title": "Counting and emergencies",
+          "questions": [
+            {
+              "text": "The three counts: instruments, swabs and needles, before starting, when opening new items and before skin closure"
+            },
+            {
+              "text": "The count is shared: the spoken coordination between the scrub nurse and the circulating nurse"
+            },
+            {
+              "text": "A miscount: tell the surgeon, search, X-ray, write the report"
+            },
+            {
+              "text": "Controlling bleeding: which materials and supplies are used, by type of operation"
+            }
+          ]
+        },
+        {
+          "title": "Experience-based questions",
+          "questions": [
+            {
+              "text": "The operations you have taken part in, and your role in each"
+            },
+            {
+              "text": "The special instruments for those operations, by name and use"
+            },
+            {
+              "text": "Quality indicators: how KPIs are applied and followed in the department"
+            },
+            {
+              "text": "High-alert drugs and look-alike, sound-alike drugs (LASA)"
+            },
+            {
+              "text": "The duties of the scrub nurse and the recovery nurse"
+            }
+          ]
+        },
+        {
+          "questions": [
+            {
+              "text": "Priority in an emergency: ABCDE. Airway: make sure it is open. Breathing: assess and give oxygen if needed. Circulation: check the pulse and blood pressure and control bleeding. Disability: assess consciousness with the GCS and check the glucose if needed. Exposure: examine the patient fully while keeping them warm."
+            },
+            {
+              "text": "Triage: level 1 immediate resuscitation (cardiac or respiratory arrest), level 2 very critical (MI, stroke, shock), level 3 needs rapid intervention, level 4 simple case, level 5 not urgent."
+            },
+            {
+              "text": "Common emergencies: chest pain, breathlessness (asthma, COPD, pulmonary oedema), stroke, acute coronary syndrome and MI, shock, seizures, trauma, bleeding, burns, poisoning, anaphylaxis, high and low blood sugar."
+            },
+            {
+              "text": "Types of shock: hypovolaemic, cardiogenic, septic, anaphylactic and neurogenic."
+            },
+            {
+              "text": "Important drugs: oxygen, aspirin, nitroglycerin, adrenaline, atropine, amiodarone, adenosine, dopamine, noradrenaline, furosemide and morphine, according to protocol."
+            },
+            {
+              "text": "Important tests: an ECG within 10 minutes for a patient with chest pain, ABG, CBC, electrolytes, cardiac enzymes, blood sugar and a coagulation profile."
+            },
+            {
+              "text": "Basic ECG reading: bradycardia, tachycardia, atrial fibrillation, ventricular tachycardia, ventricular fibrillation and STEMI."
+            },
+            {
+              "text": "CPR: compressions at 100 to 120 a minute, 5 to 6 cm deep, 30:2 without an advanced airway, and as little interruption of compressions as possible."
+            },
+            {
+              "text": "Practical skills: cannulation, taking blood samples, giving intravenous drugs, urinary catheterisation, wound care, vital signs and using the defibrillator."
+            },
+            {
+              "text": "The questions they ask: how do you deal with an unconscious patient, what is the first thing you do when a patient arrives in emergency, how do you deal with chest pain, what is triage, what do you do with a patient in shock, what is the difference between VT and VF, when do you defibrillate and when do you cardiovert, what are the signs of a stroke, and how do you deal with a patient who is hypoglycaemic."
+            },
+            {
+              "text": "What you are expected to know: infection control, patient safety, patient rights, giving medicines safely (right patient, right drug, right dose, right route, right time and the rest), correct documentation, communicating with the team using SBAR, the RRT and the code blue team, and, where there is a cath lab, how to prepare a patient for it. If a patient comes in with chest pain and the ECG shows a STEMI, what do you do, and how is the STEMI code activated?"
+            }
+          ]
+        },
+        {
+          "title": "ICU topics, education team sheet",
+          "questions": [
+            {
+              "text": "Patient right & Education"
+            },
+            {
+              "text": "Patient assessment"
+            },
+            {
+              "text": "BLS & ACLS"
+            },
+            {
+              "text": "Receiving & Endorsement ICU (SBAR)"
+            },
+            {
+              "text": "International patient safety goals"
+            },
+            {
+              "text": "Glasgow coma scale (GCS)"
+            },
+            {
+              "text": "Vital signs"
+            },
+            {
+              "text": "Wound dressing"
+            },
+            {
+              "text": "Braden scale"
+            },
+            {
+              "text": "Physical assessment"
+            },
+            {
+              "text": "ECG"
+            },
+            {
+              "text": "Ryle Insertions & Feeding"
+            },
+            {
+              "text": "Blood Transfusion"
+            },
+            {
+              "text": "Sampling (urine - sputum - Blood) Culture"
+            },
+            {
+              "text": "CVP measuring"
+            },
+            {
+              "text": "ABG procedure & values"
+            },
+            {
+              "text": "Allergy test"
+            },
+            {
+              "text": "Extravasation"
+            },
+            {
+              "text": "Pre & post-operative care"
+            },
+            {
+              "text": "ICU bundles (VAP - CLABSI - CAUTI - SSI)"
+            },
+            {
+              "text": "Mechanical ventilation"
+            },
+            {
+              "text": "RASS Score"
+            },
+            {
+              "text": "D.C & cardioversion"
+            },
+            {
+              "text": "High alert Medications"
+            },
+            {
+              "text": "Suction"
+            },
+            {
+              "text": "IV IG"
+            },
+            {
+              "text": "Albumin infusion"
+            },
+            {
+              "text": "Chest tube care"
+            },
+            {
+              "text": "Angina & MI & DKA & Shock & Stroke"
+            },
+            {
+              "text": "p. embolism - edema"
+            },
+            {
+              "text": "Colostomy Care"
+            },
+            {
+              "text": "Gastrostomy Care"
+            },
+            {
+              "text": "Pain Assessment (Pain Scale)"
+            },
+            {
+              "text": "Fall Risk Assessment"
+            },
+            {
+              "text": "Electrolyte Imbalance"
+            },
+            {
+              "text": "National Safety Requirement (NSR)"
+            },
+            {
+              "text": "IV Fluid"
+            },
+            {
+              "text": "OVR"
+            },
+            {
+              "text": "O2 Therapy"
+            },
+            {
+              "text": "5 moment of hand hygiene"
+            },
+            {
+              "text": "Post Mortem Care & Palliative Care"
+            },
+            {
+              "text": "Different Between RRT & Code Blue"
+            }
+          ]
+        },
+        {
+          "title": "Ward topics, education team sheet",
+          "questions": [
+            {
+              "text": "Patient education"
+            },
+            {
+              "text": "Patient right"
+            },
+            {
+              "text": "Documentation (N. Notes - N. Care Plane)"
+            },
+            {
+              "text": "Patient connections care"
+            },
+            {
+              "text": "Care For Bedridden patient"
+            },
+            {
+              "text": "Ryle feeding & N. management"
+            },
+            {
+              "text": "Sampling (urine - sputum)"
+            },
+            {
+              "text": "CVP measuring & complication"
+            },
+            {
+              "text": "TPN- PT. Monitoring"
+            },
+            {
+              "text": "High alert drugs - 10 rights of medications"
+            },
+            {
+              "text": "Chest tube care & complication"
+            },
+            {
+              "text": "DKA (S & S - management)"
+            },
+            {
+              "text": "5 moments of hand hygiene"
+            },
+            {
+              "text": "Urinary catheter care"
+            },
+            {
+              "text": "Tracheostomy care"
+            },
+            {
+              "text": "DVT N. Management"
+            },
+            {
+              "text": "SBAR"
+            }
+          ]
+        },
+        {
+          "title": "General HR interview questions",
+          "questions": [
+            {
+              "text": "Tell me about yourself.",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Sixty seconds, in this order: licensed nurse, where you trained and for how long, the post you hold now, the one thing you are known for on the unit, and why this job. Stop there and let them ask.",
+              "rationale": "It opens the interview and tests whether you can structure a short account of yourself and whether the experience you describe matches the post.",
+              "arabic": "حدّثني عن نفسك.",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Why did you choose nursing as your profession?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "A reason that is yours and specific: a person, a moment, or an interest in how the body works. End on what you still like about the work now, not only on why you started.",
+              "rationale": "Tests motivation, and whether the reason will survive a hard year on the rota.",
+              "arabic": "لماذا اخترت مهنة التمريض؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Why do you want to work in our hospital?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Name something true and specific about this hospital, such as a unit it is known for, its accreditation, or its patient population, and connect it to something you have done.",
+              "rationale": "Separates candidates who read about the hospital from candidates who are applying down a list.",
+              "arabic": "لماذا تريد العمل في مستشفانا؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What do you know about our hospital?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Its size and ownership, its accreditations, the services it is known for, and what nurses say about working there. If a fact is uncertain, say so rather than guessing.",
+              "rationale": "A preparation check: it shows whether you looked before you applied.",
+              "arabic": "ماذا تعرف عن مستشفانا؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Why should we hire you?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Take three things the post asks for and give evidence for each from your own practice, not adjectives about yourself.",
+              "rationale": "Tests whether you can read a job description and match yourself to it honestly.",
+              "arabic": "لماذا يجب أن نوظّفك؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are your greatest strengths?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Two strengths, each with a short example from a shift: what you noticed, what you did, what happened.",
+              "rationale": "Tests whether your self-description is backed by evidence.",
+              "arabic": "ما هي أهم نقاط قوتك؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are your weaknesses?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "A real limitation, the step you took about it, and what has changed. Not a strength dressed as a weakness.",
+              "rationale": "Tests honesty and whether you correct yourself.",
+              "arabic": "ما هي نقاط ضعفك؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Where do you see yourself in five years?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "A direction inside nursing, such as a specialty certification, charge nurse, or education, and the steps between here and there in this hospital.",
+              "rationale": "A retention question: they are asking whether the post is a step or a stop.",
+              "arabic": "أين ترى نفسك بعد خمس سنوات؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you handle stressful situations?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Name the method you actually use: prioritise by acuity, ask for help early, say out loud what you are doing, hand over clearly. Then give one short example.",
+              "rationale": "Tests whether your stress management is a system you can repeat or a mood.",
+              "arabic": "كيف تتعامل مع المواقف الضاغطة؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you manage conflicts with colleagues?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Talk to the person privately and about the facts, keep patient safety ahead of the disagreement, and take it to the charge nurse when it is affecting care.",
+              "rationale": "Teamwork, and whether you escalate rather than absorb.",
+              "arabic": "كيف تتعامل مع الخلافات مع زملائك؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Describe your ideal working environment.",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "A unit with clear written standards, a charge nurse you can escalate to, and a team that corrects each other without taking offence.",
+              "rationale": "Fit, and what you will expect of the unit you join.",
+              "arabic": "صف بيئة العمل المثالية بالنسبة لك.",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What does patient-centered care mean to you?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "The patient's own goals and preferences shape the plan: dignity, information they can use, and family involved as far as the patient wants them involved.",
+              "rationale": "A values question, and one that separates a slogan from practice.",
+              "arabic": "ماذا يعني لك تقديم الرعاية المتمحورة حول المريض؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the qualities of an excellent nurse?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Clinical judgement, observation that notices change early, communication, reliability, and the habit of asking when unsure.",
+              "rationale": "What standard you hold yourself to.",
+              "arabic": "ما هي صفات الممرض المتميز؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you maintain professional boundaries?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Warmth with a limit: no personal favours, no social contact that changes the relationship, nothing about another patient discussed, and the charge nurse told at once if a patient's behaviour crosses a line.",
+              "rationale": "Professional conduct, and how you handle a situation that is easy to get wrong.",
+              "arabic": "كيف تحافظ على الحدود المهنية؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you deal with difficult patients?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Treat the behaviour as a need that has not been met: pain, fear, or missing information. Acknowledge it, fix what you can now, document. Where behaviour is abusive, set the limit calmly and involve the charge nurse.",
+              "rationale": "De-escalation, and whether you look for the cause.",
+              "arabic": "كيف تتعامل مع المرضى الصعبين؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you handle an angry patient's family?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Move them somewhere private, let them finish, find the one thing you can put right now, give them a time for the rest, and escalate what you cannot answer.",
+              "rationale": "Family communication under pressure.",
+              "arabic": "كيف تتعامل مع عائلة مريض غاضبة؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Describe a situation where you demonstrated leadership.",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "A situation, what you decided, who you told, and what changed as a result. A quiet example is stronger than a dramatic one you cannot detail.",
+              "rationale": "Leadership evidence, and whether you can describe your own part precisely.",
+              "arabic": "صف موقفًا أظهرت فيه قدرات قيادية.",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Tell us about a mistake you made and what you learned.",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "A real error or near miss, what you did when you realised, what you reported, and the change you have kept since.",
+              "rationale": "Honesty, and whether the unit's safety culture will survive you.",
+              "arabic": "حدّثنا عن خطأ ارتكبته وماذا تعلمت منه.",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you prioritize multiple nursing responsibilities?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Acuity first, then time-critical medicines and observations, then the rest. Delegate what can be delegated, and tell the charge nurse when the load is no longer safe.",
+              "rationale": "Organisation, and whether you ask for help before something is missed.",
+              "arabic": "كيف تحدد أولوياتك بين مسؤوليات تمريضية متعددة؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Why do you want to work internationally?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "A reason that is yours, such as training, a standard of practice, family, or career, and what you have already done about it: licensing, language, documents.",
+              "rationale": "Commitment to the move, and whether you understand what it involves.",
+              "arabic": "لماذا تريد العمل خارج بلدك؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Are you comfortable working night shifts?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Yes, and say how you manage it: sleep pattern, what you eat, how you recover. If there is a real limit, state it now.",
+              "rationale": "A rostering question asked plainly, and answered plainly.",
+              "arabic": "هل أنت مرتاح للعمل في الورديات الليلية؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Are you willing to work rotating shifts?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Yes, and describe how you have worked a rotation before and what you did to keep your performance steady.",
+              "rationale": "The rota is the job; they are checking you know that.",
+              "arabic": "هل أنت مستعد للعمل بنظام الورديات المتغيرة؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you maintain your clinical knowledge?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Named habits: unit teaching, mandatory training, a journal or a guideline you follow, courses you have finished, and how you read a policy when it changes.",
+              "rationale": "Continuing education, and whether it is a habit or a claim.",
+              "arabic": "كيف تحافظ على تحديث معرفتك السريرية؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are your long-term career goals?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "A direction with steps: a specialty certification, then charge nurse or educator, and how this post is one of those steps.",
+              "rationale": "Retention, and whether your plan and the hospital's needs can meet.",
+              "arabic": "ما هي أهدافك المهنية على المدى الطويل؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you respond to constructive criticism?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: HR screening questions are not published by hospitals, and this one is recorded as expected rather than reported.",
+              "answer": "Listen without defending, ask for a specific example, change one thing, and go back later to check whether it worked.",
+              "rationale": "Coachability, which is what a new hire is judged on most.",
+              "arabic": "كيف تتعامل مع النقد البنّاء؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            }
+          ]
+        },
+        {
+          "title": "Fundamental nursing questions",
+          "questions": [
+            {
+              "text": "What are the normal adult vital signs?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Respiratory rate 12 to 20 a minute, pulse 60 to 100 and regular, blood pressure around 120/80 (a normal range of roughly 90/60 to 120/80), oxygen saturation 95 to 100% on room air, temperature 36.0 to 37.5C, pain score and level of consciousness recorded with them. A single reading inside the range is less useful than the trend, and the trend is what you escalate.",
+              "rationale": "Tests whether you know the ranges and, more importantly, whether you read them as a set and as a trend rather than as five separate numbers.",
+              "arabic": "ما هي العلامات الحيوية الطبيعية للبالغ؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you assess a patient's level of consciousness?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Start with AVPU: alert, responds to voice, responds to pain, unresponsive. Then the Glasgow Coma Scale with its three components, plus pupils, blood glucose and any change from the last observation. Record the trend, not only the number.",
+              "rationale": "Conscious level is the earliest sign of deterioration in many emergencies, so the interviewer is testing whether you assess it the same way each time.",
+              "arabic": "كيف تقيّم مستوى الوعي لدى المريض؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the Glasgow Coma Scale (GCS)?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Three components: eyes 1 to 4, verbal 1 to 5, motor 1 to 6, so the total runs 3 to 15. A score of 15 is fully alert; 8 or below is the point at which the airway is at risk and help is needed now. Record each component, because the total alone hides which part has changed.",
+              "rationale": "The score is used in every hospital and misused in most interviews: they are listening for the components and the meaning of 8.",
+              "arabic": "ما هو مقياس غلاسكو للغيبوبة؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the five rights of medication administration?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Right patient, right drug, right dose, right route, right time. Identity is checked against two identifiers at the bedside, not from memory or the bed label.",
+              "rationale": "The base line of medication safety, and the interviewer will follow it with a question about what happens when one is missed.",
+              "arabic": "ما هي الحقوق الخمسة لإعطاء الدواء؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the ten rights of medication administration?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "The five rights plus right documentation, right reason, right to refuse, right assessment before giving, and right evaluation of the response. Hospitals word the extra five differently, so say which set your unit uses rather than reciting a list you cannot place.",
+              "rationale": "Whether you know the extension of the five rights, and whether you can say honestly that practice varies between units.",
+              "arabic": "ما هي الحقوق العشرة لإعطاء الدواء؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the standard precautions?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Hand hygiene; gloves, gown, mask and eye protection according to the risk of exposure; safe handling and disposal of sharps; safe waste segregation; clean linen and safe handling of spills; and respiratory hygiene. They apply to every patient, whatever their diagnosis is believed to be.",
+              "rationale": "Standard precautions are the floor of infection control: the answer shows whether you apply them by task or by assumed diagnosis.",
+              "arabic": "ما هي الاحتياطات القياسية؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the difference between medical and surgical asepsis?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Medical asepsis, or clean technique, reduces the number of organisms: hand hygiene, clean gloves, a clean field. Surgical asepsis, or sterile technique, aims to keep an area free of all organisms: sterile gloves and instruments, a sterile field, and nothing non-sterile touching it.",
+              "rationale": "The distinction decides which technique a procedure needs, and getting it wrong is a real infection risk.",
+              "arabic": "ما الفرق بين التعقيم الطبي والجراحي (العقامة الطبية والجراحية)؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you prevent hospital-acquired infections?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Hand hygiene at the five moments; aseptic technique whenever a device or a wound is handled; the care bundles for central lines, ventilators and urinary catheters, with a daily review of whether the device is still needed; environmental cleaning; isolation according to policy; and antibiotics used only when indicated.",
+              "rationale": "It tests whether you know the bundles and the daily device review, which is where most of the preventable harm sits.",
+              "arabic": "كيف تمنع العدوى المكتسبة في المستشفى؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the correct procedure for hand hygiene?",
+              "classification": "Expected",
+              "source": {
+                "label": "GAHAR Handbook for Hospital Standards 2025, IPC.04 hand hygiene, whose policy must be built on the WHO five moments, read with the WHO hand hygiene guidance that states gloves do not replace hand hygiene; read 9 Dec 2026 (World Health Organization copyright, all rights reserved)",
+                "url": "https://www.who.int/teams/integrated-health-services/infection-prevention-control/hand-hygiene"
+              },
+              "no_source_note": null,
+              "answer": "The five moments: before touching a patient, before a clean or aseptic procedure, after body fluid exposure risk, after touching a patient, and after touching the patient's surroundings. Alcohol rub when the hands are not visibly soiled, soap and water when they are or when the patient has Clostridioides difficile; rub for the full time, cover every surface including thumbs, fingertips and wrists, and let the hands dry. Gloves do not replace it.",
+              "rationale": "The single most asked infection-control question, and the one where the details (duration, drying, gloves) separate a trained answer from a recited one.",
+              "arabic": "ما هي الطريقة الصحيحة لنظافة اليدين؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the signs of hypovolemic shock?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "A rising pulse, often with a narrowing pulse pressure before the systolic falls; cool, clammy peripheries with prolonged capillary refill; fast shallow breathing; thirst; urine output under 0.5 mL/kg an hour; anxiety that turns to confusion; and a falling level of consciousness. Blood pressure is a late sign, especially in a young patient.",
+              "rationale": "It tests whether you know that hypotension comes late, which is the difference between recognising shock and recognising an arrest.",
+              "arabic": "ما هي علامات الصدمة نقص حجم الدم؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the signs of respiratory distress?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "A rising respiratory rate is the earliest; then use of accessory muscles, tripod positioning, an inability to speak in full sentences, nasal flaring, recession, grunting, and a falling saturation. Cyanosis is late. A silent chest in a wheezing patient is an emergency, not an improvement.",
+              "rationale": "Whether you watch the work of breathing rather than the saturation number.",
+              "arabic": "ما هي علامات الضائقة التنفسية؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the difference between oxygen saturation and PaO2?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Saturation is the percentage of haemoglobin carrying oxygen, measured non-invasively by pulse oximetry. PaO2 is the partial pressure of oxygen dissolved in arterial blood, measured on an arterial blood gas. A saturation can look reassuring while ventilation is poor, and it is unreliable in poor perfusion, carbon monoxide poisoning and severe anaemia.",
+              "rationale": "It separates nurses who understand what the probe measures from those who treat the number as the whole picture.",
+              "arabic": "ما الفرق بين تشبع الأكسجين وضغط الأكسجين الشرياني (PaO2)؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the different oxygen delivery devices?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Nasal cannula at 1 to 6 litres a minute for low-flow oxygen; a simple face mask at 5 to 10 litres; a Venturi mask when a precise percentage matters, from about 24 to 60%; a non-rebreathe mask at 10 to 15 litres for high concentration; and high-flow nasal oxygen, CPAP or BiPAP when the patient needs flow, humidity or pressure. The target range is set by the condition, and in COPD it is usually 88 to 92%.",
+              "rationale": "It checks that you match the device to the need and know the target range rather than reaching for a mask every time.",
+              "arabic": "ما هي أجهزة إعطاء الأكسجين المختلفة؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the normal adult urine output?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "About 0.5 mL/kg an hour, which is roughly 30 to 40 mL an hour in a 70 kg adult. Output under that for two consecutive hours is oliguria and needs escalation, having first checked that the catheter is not blocked and that the patient is not simply dry.",
+              "rationale": "Urine output is the observation most often left off the chart, so the question tests both the number and the first thing to check when it falls.",
+              "arabic": "ما هو معدل إدرار البول الطبيعي للبالغ؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you assess pain?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Ask the patient to rate it, using a 0 to 10 scale or a faces scale they can use. Where they cannot self-report, use a behavioural tool such as PAINAD or CPOT. Assess at rest and on movement, before and after an intervention, and record what was given and whether it worked.",
+              "rationale": "It tests whether your pain assessment works for the patient who cannot tell you a number.",
+              "arabic": "كيف تقيّم الألم؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the Braden Scale?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "A pressure injury risk score built from six subscales: sensory perception, moisture, activity, mobility, nutrition, and friction and shear. It runs from 6 to 23, and the lower the score the higher the risk. It is repeated on admission and whenever the patient's condition changes, and it drives the prevention plan rather than being filed.",
+              "rationale": "Whether you use a risk tool to change care or to fill a form.",
+              "arabic": "ما هو مقياس برايدن؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you prevent pressure injuries?",
+              "classification": "Expected",
+              "source": {
+                "label": "GAHAR Handbook for Hospital Standards 2025, GSR.06 pressure ulcers prevention; read 9 Dec 2026 (no reuse terms stated)",
+                "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+              },
+              "no_source_note": null,
+              "answer": "Assess the risk on admission and when the condition changes; reposition on a documented schedule, commonly two to four hourly, on a pressure-redistributing surface; keep skin clean and dry and protect it from shear and friction; support nutrition and hydration; inspect the skin every shift, including heels, sacrum and under devices; and document what was done.",
+              "rationale": "Prevention is the part of pressure care that is entirely nursing, so the question is about the routine you actually keep.",
+              "arabic": "كيف تمنع قرح الضغط؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the stages of pressure injuries?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Stage 1 is intact skin with non-blanchable erythema. Stage 2 is partial-thickness loss of the dermis, a shallow open ulcer or a blister. Stage 3 is full-thickness loss into subcutaneous fat without exposed bone, tendon or muscle. Stage 4 is full-thickness loss with exposed bone, tendon or muscle. Unstageable is when slough or eschar hides the base, and a deep tissue injury is intact or damaged skin with persistent maroon or purple discolouration.",
+              "rationale": "Staging decides the dressing, the referral and the report, and the two categories that are not numbers are the ones people get wrong.",
+              "arabic": "ما هي مراحل قرح الضغط؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the difference between sterile and clean procedures?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "A sterile procedure enters a sterile body area or the bloodstream, such as urinary catheter insertion, central line care, surgery or a dressing over a sterile cavity, and needs sterile gloves, a sterile field and sterile equipment. A clean procedure touches intact skin or a non-sterile area, such as a simple dressing on a healing wound or giving an injection, and needs clean technique.",
+              "rationale": "It decides what you open and what you wear, and the interviewer is testing judgement rather than a list.",
+              "arabic": "ما الفرق بين الإجراء المعقّم والإجراء النظيف؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you perform a safe patient transfer?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Check what the patient can do and how much they weigh, explain the move, get the help the policy requires, use a hoist or slide sheet rather than lifting by hand, put the brakes on and align the surfaces, protect lines, drains and the catheter, have one person lead the move, and check the patient and the skin afterwards.",
+              "rationale": "Moving patients is where nurses are injured and patients fall, so the answer is about the mechanics and the help you ask for.",
+              "arabic": "كيف تنقل المريض بشكل آمن؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the nursing responsibilities before blood transfusion?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Confirm the order and that consent has been taken, do the bedside check with a second person against two identifiers and the unit's label (patient, unit number, blood group, expiry), take and record baseline observations, make sure the line is patent and the correct gauge, start the transfusion within the time the policy allows, and stay with the patient for the first fifteen minutes before the next set of observations.",
+              "rationale": "The bedside check and the first fifteen minutes are where transfusion deaths are prevented.",
+              "arabic": "ما هي مسؤوليات التمريض قبل نقل الدم؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What should you do if a patient develops a transfusion reaction?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Stop the transfusion at once and keep the line patent with saline through new tubing. Check and record the observations, assess the patient, call the doctor, and treat as directed. Return the unit and giving set to the blood bank with the reaction form and send the samples the policy asks for. Keep monitoring, and document everything, including the time you stopped.",
+              "rationale": "The first action is the whole question: nurses who pause instead of stopping cost the patient the safest window.",
+              "arabic": "ماذا تفعل إذا أصيب المريض بتفاعل نقل دم؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you prevent falls?",
+              "classification": "Expected",
+              "source": {
+                "label": "GAHAR Handbook for Hospital Standards 2025, GSR.05 fall assessment and prevention; read 9 Dec 2026 (no reuse terms stated)",
+                "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+              },
+              "no_source_note": null,
+              "answer": "Assess the risk on admission and whenever the condition or the medicines change; orientate the patient to the bed, the call bell and the toilet; keep the bed low with the brakes on and the floor clear; provide non-slip footwear and walking aids within reach; answer call bells promptly and assist to the toilet; review sedatives with the team; and check on the patient at the interval the policy sets.",
+              "rationale": "Falls are the commonest reported safety event, and the answer shows whether your prevention is a routine or a sticker on the chart.",
+              "arabic": "كيف تمنع السقوط؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the SBAR communication technique?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Situation, Background, Assessment, Recommendation. You say where the patient is and what is wrong now, what is relevant in the history, what you have found and what you think it means, and what you want the person you are calling to do. Then you read back what was agreed.",
+              "rationale": "It is the structure used to escalate, and the interviewer is listening for the recommendation, which is the part candidates leave out.",
+              "arabic": "ما هو أسلوب التواصل SBAR؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the importance of accurate nursing documentation?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a fundamentals question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "The record is the only account of the care that survives the shift. It has to be contemporaneous, factual and objective, signed and timed, and it has to say what was observed, what was done, what was said and to whom, and what the response was. It supports the next decision, protects the patient, and is the legal record of your practice.",
+              "rationale": "Documentation is where a good shift is either provable or lost, and it is the last question of many interviews for that reason.",
+              "arabic": "ما أهمية التوثيق التمريضي الدقيق؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            }
+          ]
+        },
+        {
+          "title": "Cardiac ICU and cardiology questions",
+          "questions": [
+            {
+              "text": "What is myocardial infarction?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Death of heart muscle from a sudden loss of blood supply, usually when an atherosclerotic plaque ruptures and a thrombus blocks a coronary artery. The diagnosis is made on the history, the ECG changes and the troponin, and the treatment is to restore flow as fast as possible.",
+              "rationale": "It separates the mechanism from the symptoms, which is what the next questions build on.",
+              "arabic": "ما هي جلطة القلب (احتشاء عضلة القلب)؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the common signs and symptoms of acute MI?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Central crushing chest pain that may radiate to the arm, jaw or back, lasting more than twenty minutes and not relieved by rest; sweating, nausea and vomiting, breathlessness, and a sense of impending doom. In women, older patients and people with diabetes it can present as breathlessness, fatigue, indigestion or confusion without classic pain, which is why the ECG is done on the presentation and not on the story alone.",
+              "rationale": "The atypical presentations are the point: they are the ones that get sent home.",
+              "arabic": "ما هي العلامات والأعراض الشائعة للجلطة الحادة؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the difference between STEMI and NSTEMI?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "A STEMI shows ST elevation in two contiguous leads, which usually means a complete occlusion, and it needs immediate reperfusion by primary PCI or thrombolysis. An NSTEMI shows ST depression, T wave inversion or a normal ECG with a raised troponin, which means partial occlusion, and it is managed with medication and an early invasive strategy rather than immediate lysis.",
+              "rationale": "The difference is the treatment, not the label, and the interviewer is testing that.",
+              "arabic": "ما الفرق بين STEMI وNSTEMI؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you recognize an abnormal ECG?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Work through the same list: rate, rhythm, P waves and their relation to the QRS, the PR interval, the width of the QRS, the axis, then ST elevation or depression, T wave changes and the QT. Compare with a previous tracing, and treat the patient rather than the paper: a rhythm that looks alarming on a monitor may be artefact, and a patient who looks unwell is abnormal whatever the trace says.",
+              "rationale": "It tests a system rather than pattern-spotting.",
+              "arabic": "كيف تتعرف على تخطيط قلب غير طبيعي؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the characteristics of ventricular tachycardia?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "A wide-complex tachycardia, usually regular, at a rate above about 120, with no clear relationship between P waves and QRS. A run of more than thirty seconds, or one that causes hypotension, chest pain or a reduced conscious level, is sustained and needs immediate treatment, cardioversion if there is a pulse and defibrillation if there is not.",
+              "rationale": "The distinction that matters is whether there is a pulse and whether the patient is stable.",
+              "arabic": "ما هي خصائص تسرع القلب البطيني؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is ventricular fibrillation?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Chaotic electrical activity in the ventricles with no coordinated contraction, so there is no cardiac output. On the monitor it is a disorganised wavy line, the patient is unresponsive with no pulse, and the treatment is immediate defibrillation with continuous compressions.",
+              "rationale": "It is the rhythm the whole arrest algorithm is built around.",
+              "arabic": "ما هو الرجفان البطيني؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is atrial fibrillation?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "An irregularly irregular rhythm with no clear P waves, caused by chaotic atrial activity. The heart rate can be fast, normal or slow, and the risks are a fast ventricular rate, heart failure and stroke from atrial thrombus, so the treatment is rate or rhythm control plus an assessment for anticoagulation.",
+              "rationale": "The stroke risk is the part candidates forget.",
+              "arabic": "ما هو الرجفان الأذيني؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the difference between SVT and VT?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "SVT is a narrow-complex tachycardia, usually regular, with QRS under 120 milliseconds, and a stable patient can often be converted with vagal manoeuvres or adenosine. VT is wide-complex, comes from the ventricle, and is more likely in a patient with structural heart disease; an unstable patient with either needs synchronised cardioversion, and a pulseless VT is defibrillated.",
+              "rationale": "The width of the complex and the stability of the patient decide the treatment.",
+              "arabic": "ما الفرق بين SVT وVT؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the indications for temporary pacemaker insertion?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Symptomatic bradycardia that does not respond to atropine, complete heart block, high-grade second-degree block, sick sinus syndrome with symptoms, and prophylaxis before surgery in a patient with a conduction defect. It is also used to override a tachyarrhythmia and, in some protocols, after an inferior infarct with heart block.",
+              "rationale": "It tests whether you know pacing is for symptomatic or high-risk block, not for any slow rate.",
+              "arabic": "ما هي دواعي تركيب منظم ضربات القلب المؤقت؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the nursing care for a patient with a pacemaker?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Monitor the rhythm and the rate, keep the insertion site and the limb still as the policy requires, and watch for the signs of failure to capture or to sense. Check the blood pressure and the perfusion, record the pacing mode and the settings set by the team, keep the patient away from strong magnetic fields, and make sure the wound is checked before discharge.",
+              "rationale": "It is the observations and the recognition of failure that a ward nurse owns.",
+              "arabic": "ما هي الرعاية التمريضية لمريض منظم ضربات القلب؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is cardiac output?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "The volume of blood the heart pumps in a minute: the stroke volume multiplied by the heart rate, normally about 4 to 8 litres a minute. It falls when the stroke volume falls (poor contractility, low filling, high afterload) or when the rate is too fast or too slow to fill.",
+              "rationale": "It is the number behind every perfusion question.",
+              "arabic": "ما هو النتاج القلبي؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is ejection fraction?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "The percentage of the blood in the left ventricle that is ejected with each beat, normally about 55 to 70%. A reduced ejection fraction means a weak pump, and it is the measurement that classifies heart failure and decides much of the treatment.",
+              "rationale": "It is how the team describes the pump, so a nurse should know what the number means.",
+              "arabic": "ما هو الكسر القذفي؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the signs of heart failure?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Breathlessness on exertion and lying flat, orthopnoea, paroxysmal nocturnal dyspnoea, fatigue, a raised jugular venous pressure, bibasal crackles, pitting oedema, weight gain over days, and a third heart sound. In a decompensation the patient is tachycardic, may be hypoxic and may be confused.",
+              "rationale": "The daily weight and the orthopnoea are what a nurse can catch before the crisis.",
+              "arabic": "ما هي علامات فشل القلب؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is cardiogenic shock?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "A state in which the heart cannot pump enough to perfuse the organs, usually after a large infarct: hypotension, cold clammy peripheries, oliguria, confusion, a raised venous pressure and pulmonary congestion. The treatment is oxygen, careful fluid only if the filling is low, inotropes or vasopressors, and urgent revascularisation of the cause.",
+              "rationale": "It is the shock where fluid can make things worse, which is the judgement being tested.",
+              "arabic": "ما هي الصدمة القلبية؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the nursing interventions for acute pulmonary edema?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Sit the patient upright, give oxygen to target and consider non-invasive ventilation, and give the diuretic and the nitrate the team prescribes; morphine only if it is prescribed for severe pain or distress, because routine opiates are no longer recommended in acute pulmonary oedema. Monitor the respiratory rate, the saturation, the blood pressure and the urine output closely, insert a catheter if one is needed to measure the response, and watch for the blood pressure falling as the diuresis takes effect.",
+              "rationale": "Position and oxygen first, then the drugs, then the measurement of whether they worked.",
+              "arabic": "ما هي التدخلات التمريضية في الوذمة الرئوية الحادة؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the signs of cardiac tamponade?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Falling blood pressure with a rising venous pressure, muffled heart sounds, tachycardia, pulseless electrical activity on the monitor, and a narrowing pulse pressure with pulsus paradoxus. It follows penetrating trauma, cardiac surgery or a pericardial effusion, and the treatment is immediate drainage, not fluid alone.",
+              "rationale": "It is the obstructive shock a nurse can recognise from the three signs and a falling pressure.",
+              "arabic": "ما هي علامات اندحاس القلب؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the purpose of an intra-aortic balloon pump?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "It inflates in diastole to improve coronary perfusion and deflates in systole to reduce afterload, so it increases cardiac output and reduces the work of the heart. It is used as a bridge in cardiogenic shock or before high-risk surgery, and the nurse watches the timing, the limb perfusion and the balloon position.",
+              "rationale": "It tests whether you know it is a bridge and what it does in each phase of the cycle.",
+              "arabic": "ما الغرض من بالون الأورطى المضاد للنبض؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is ECMO?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Extracorporeal membrane oxygenation: blood is taken out of the body, oxygenated outside it and returned, so the lungs, the heart or both can rest. It is used in severe respiratory or cardiac failure that has not responded to conventional treatment, and it needs a specialist team, anticoagulation and continuous observation.",
+              "rationale": "It is the ceiling of organ support, and the answer should say what it replaces.",
+              "arabic": "ما هو جهاز ECMO؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the difference between VA-ECMO and VV-ECMO?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "VV-ECMO takes blood from a vein and returns it to a vein, so it supports oxygenation only, and it is used in isolated respiratory failure. VA-ECMO takes blood from a vein and returns it to an artery, so it supports both oxygenation and the circulation, and it is used in cardiac failure or combined failure.",
+              "rationale": "The letters are the anatomy, and the anatomy is the answer.",
+              "arabic": "ما الفرق بين VA-ECMO وVV-ECMO؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the nursing responsibilities for a patient receiving ECMO?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Watch the circuit and the pressures continuously, check the cannula sites for bleeding, keep the anticoagulation within the range the team sets, and monitor the patient's own gas exchange, perfusion and organ function. Keep the patient sedated as the protocol requires, prevent pressure injury and infection, and never clamp or disconnect the circuit: call the perfusion team for any alarm or change.",
+              "rationale": "The circuit is the patient's circulation, so the rule is that nobody improvises with it.",
+              "arabic": "ما مسؤوليات التمريض لمريض على ECMO؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the complications of coronary angiography?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Bleeding or haematoma at the access site, a pseudoaneurysm or arteriovenous fistula, retroperitoneal bleeding with a femoral approach, contrast-induced kidney injury, an allergic reaction to contrast, arrhythmia, and, rarely, dissection or stroke. The nurse's part is watching the site, the limb and the urine output.",
+              "rationale": "It tests whether you watch the access site and the kidneys, which are the two that show up on the ward.",
+              "arabic": "ما هي مضاعفات قسطرة القلب التشخيصية؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the nursing responsibilities after cardiac catheterization?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Check the access site and the distal pulses, colour, warmth, sensation and movement of the limb every fifteen minutes for the first hour and then on the schedule, and keep the limb still for the time the policy sets. Monitor the blood pressure, the heart rate and the rhythm, push fluids as prescribed to clear the contrast, watch the urine output, and report any bleeding, expanding haematoma, back pain or a cold pale limb at once.",
+              "rationale": "The back pain and the cold limb are the two findings that must not wait.",
+              "arabic": "ما مسؤوليات التمريض بعد قسطرة القلب؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the signs of poor peripheral perfusion?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Cool, pale or mottled skin, a capillary refill longer than three seconds, weak or absent peripheral pulses, reduced urine output, a falling blood pressure, rising lactate and confusion. The knees and the fingers are where the mottling appears first.",
+              "rationale": "It is the bedside assessment that shows shock before the blood pressure does.",
+              "arabic": "ما هي علامات ضعف التروية الطرفية؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the purpose of troponin testing?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Troponin is released when heart muscle is damaged, so a rise with a compatible history and ECG supports a myocardial infarction, and a serial change over hours shows the damage evolving. A single normal value early does not exclude an infarct, and troponin also rises in other causes of strain such as pulmonary embolism, sepsis and renal failure.",
+              "rationale": "The serial change and the false positives are what the question is testing.",
+              "arabic": "ما الغرض من تحليل التروبونين؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you assess hemodynamic instability?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is a critical care question asked at interview, recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Put the numbers together: blood pressure and mean arterial pressure, heart rate and rhythm, the trend in both, capillary refill and mottling, urine output, the conscious level and the lactate. Add the filling pressures and the cardiac output where they are measured, and decide whether the problem is the pump, the volume or the vessels.",
+              "rationale": "It is a synthesis question, and the answer should show the order you think in.",
+              "arabic": "كيف تقيّم عدم الاستقرار الدموي؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            }
+          ]
+        },
+        {
+          "title": "Emergency and trauma questions",
+          "questions": [
+            {
+              "text": "What is triage?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Sorting patients by how urgently they need care rather than by when they arrived, using a primary survey and the unit's triage scale. The aim is to find the ones who will die without immediate treatment, get them seen first, and reassess everyone who waits because a triage category can change.",
+              "rationale": "It is the one skill the whole emergency department is organised around.",
+              "arabic": "ما هو الفرز (Triage)؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the principles of the ABCDE assessment?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Airway, breathing, circulation, disability and exposure, in that order, and you treat each problem before you move to the next. It is repeated after every intervention and whenever the patient changes, because a patient who was stable two minutes ago may not be now.",
+              "rationale": "The order and the reassessment are the two things being tested.",
+              "arabic": "ما هي مبادئ تقييم ABCDE؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you manage a patient with severe trauma?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Primary survey with cervical spine control and immediate control of external bleeding, then oxygen, two large-bore lines, fluids titrated to a palpable pulse rather than to a normal blood pressure, and prevention of hypothermia. Then the secondary survey head to toe with a log roll, and transfer to definitive care, usually surgery, without delay.",
+              "rationale": "Permissive hypotension and warmth are the parts that separate a good answer.",
+              "arabic": "كيف تدير مريض الرضح الشديد؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the first interventions for an unconscious patient?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Check for a response and call for help, open the airway with a head tilt and chin lift unless trauma is suspected, and look, listen and feel for breathing. If breathing, put them in the recovery position, give oxygen, attach the monitor, check the glucose, and never leave them alone while you find the cause.",
+              "rationale": "Airway and glucose are the two reversible causes a nurse can act on first.",
+              "arabic": "ما هي أولى التدخلات لمريض فاقد الوعي؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you manage an anaphylactic reaction?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Stop the trigger, call for help, and give adrenaline intramuscularly into the outer thigh at once, 0.5 mg of 1 in 1000 for an adult, repeated after five minutes if there is no improvement. Lay the patient flat with the legs raised, give high-flow oxygen, start a fluid bolus, monitor continuously, and add antihistamine and steroid only after adrenaline.",
+              "rationale": "Adrenaline first and intramuscular is the answer; everything else is second line.",
+              "arabic": "كيف تدير تفاعل التأق (Anaphylaxis)؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the initial interventions for stroke?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Note the exact time the symptoms started or the patient was last seen well, because it decides the treatment. Airway and oxygen if needed, check and correct the glucose, keep the patient nil by mouth, do not lower the blood pressure unless it is very high, and get an urgent CT to separate a clot from a bleed before any aspirin.",
+              "rationale": "The time of onset and the CT come before any drug.",
+              "arabic": "ما هي التدخلات الأولية للسكتة الدماغية؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the difference between ischemic and hemorrhagic stroke?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "An ischaemic stroke is a blocked vessel and accounts for most strokes; a haemorrhagic stroke is a bleed into or around the brain. The CT scan separates them, and the treatments are opposite: clot-busting and thrombectomy for the first, blood pressure control and reversal of anticoagulation for the second.",
+              "rationale": "It is why nobody gives aspirin before the scan.",
+              "arabic": "ما الفرق بين السكتة الإقفارية والنزفية؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the signs of hypoglycemia?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Sweating, tremor, palpitations, hunger and pallor from the adrenaline response, then confusion, irritability, slurred speech, drowsiness, seizures and coma as the brain is starved of glucose. A glucose below 70 mg/dL is low, and a patient with diabetes who is confused is hypoglycaemic until the meter says otherwise.",
+              "rationale": "The behavioural change is often the first sign anyone notices.",
+              "arabic": "ما هي علامات نقص سكر الدم؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you manage severe hypoglycemia?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "If the patient can swallow, give fast-acting oral carbohydrate and recheck in ten to fifteen minutes. If they cannot, give intravenous glucose (25 to 50 ml of 50% dextrose, or 150 to 200 ml of 10%), or glucagon intramuscularly if there is no access, then recheck, give longer-acting carbohydrate once they are awake, and look for why it happened.",
+              "rationale": "The route follows whether the airway is safe.",
+              "arabic": "كيف تدير نقص السكر الشديد؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the signs of diabetic ketoacidosis?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Polyuria, thirst and dehydration, nausea, vomiting and abdominal pain, deep sighing Kussmaul breathing, acetone on the breath, drowsiness and a high glucose with ketones in the blood or urine. The biochemistry shows a metabolic acidosis with a low bicarbonate, and the patient is often young and has been unwell for days.",
+              "rationale": "The breathing and the abdominal pain are what get mistaken for something else.",
+              "arabic": "ما هي علامات الحماض الكيتوني السكري؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the initial management of DKA?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Airway and oxygen if needed, IV access, and isotonic saline to restore the circulation before the insulin. Then a fixed-rate insulin infusion, potassium replacement once the level is known and below the ceiling the protocol sets, hourly glucose and ketone checks, and treatment of the precipitant, usually infection or missed insulin.",
+              "rationale": "Fluid before insulin and potassium in the first hour are the two classic errors.",
+              "arabic": "ما هو التدبير الأولي للحماض الكيتوني السكري؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you assess burn injuries?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Assess the airway first for soot, hoarseness or stridor, then the extent of the burn as a percentage of body surface, the depth, and whether there is a circumferential burn that threatens the limb or the chest. Add the age, any inhalation injury, and other trauma, because those change the prognosis more than the percentage does.",
+              "rationale": "The airway and the depth matter more than the number.",
+              "arabic": "كيف تقيّم إصابات الحروق؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the Rule of Nines?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "An adult estimate of burn surface: each arm 9%, the head 9%, the front of the trunk 18%, the back 18%, each leg 18%, and the perineum 1%. It is used with the patient's palm, about 1%, for small or patchy burns, and it is adjusted for children, whose heads are proportionally larger.",
+              "rationale": "It is used to calculate fluids, so an error in it becomes an error in resuscitation.",
+              "arabic": "ما هي قاعدة التسعات؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the signs of internal bleeding?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Tachycardia, falling blood pressure, cold clammy skin, a rising respiratory rate, restlessness or confusion, thirst, and a falling haemoglobin with a falling urine output. In the abdomen there is distension, tenderness and guarding; in the chest, dullness and reduced breath sounds; and a long bone fracture can hide a litre or more.",
+              "rationale": "Tachycardia comes before the blood pressure falls, and that is the point.",
+              "arabic": "ما هي علامات النزف الداخلي؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you manage a patient with seizures?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Protect the patient from injury, do not restrain them or put anything in the mouth, note the time and what the movements involved, give oxygen, and turn them into the recovery position once it stops. If it lasts more than five minutes or repeats without recovery, it is status epilepticus and needs a benzodiazepine and the medical team at once.",
+              "rationale": "Timing the seizure is the nursing action that changes the treatment.",
+              "arabic": "كيف تدير مريضاً يعاني من التشنجات؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the signs of tension pneumothorax?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Sudden severe breathlessness and chest pain, absent breath sounds and hyper-resonance on one side, distended neck veins, falling blood pressure, and the trachea deviated away from the affected side. It is a clinical diagnosis and needs immediate needle decompression, not a chest X-ray first.",
+              "rationale": "The instruction is that the treatment comes before the film.",
+              "arabic": "ما هي علامات استرواح الصدر الضاغط؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the management of severe asthma?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Sit the patient up, give oxygen to a target of 94 to 98%, and back-to-back nebulised salbutamol with ipratropium. Add systemic steroids early, consider intravenous magnesium, monitor the saturation, the rate and the peak flow, and call for senior help if the patient tires, stops speaking in sentences or the carbon dioxide starts to rise.",
+              "rationale": "A silent chest and exhaustion are the signs of a patient about to arrest.",
+              "arabic": "ما هو تدبير الربو الشديد؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you recognize pulmonary embolism?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Sudden breathlessness with pleuritic chest pain, tachycardia, hypoxia, and sometimes haemoptysis, syncope or a swollen painful leg. The risk factors are surgery, immobility, cancer, pregnancy, the contraceptive pill and previous clot, and a patient who is unstable with a raised right heart strain needs treatment before the scan.",
+              "rationale": "The leg and the risk factors are the clues candidates miss.",
+              "arabic": "كيف تتعرف على الانسداد الرئوي؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the management of anaphylactic shock?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Adrenaline intramuscularly first, into the outer thigh, repeated every five minutes as needed, with the trigger removed, the patient flat with the legs raised, high-flow oxygen and a rapid fluid bolus. Monitor continuously and call for the arrest team, because the airway can close within minutes.",
+              "rationale": "Same answer as the anaphylaxis question: adrenaline, intramuscular, immediately.",
+              "arabic": "ما هو تدبير الصدمة التحسسية؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you manage a patient with severe chest pain?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "ABCDE first, then oxygen if hypoxic, continuous monitoring, IV access and a 12-lead ECG within ten minutes of arrival, with a troponin. Give aspirin and the analgesia the protocol sets, treat the arrhythmia if there is one, and call for urgent cardiology; if the pain is tearing and the blood pressures differ between arms, think dissection and do not anticoagulate.",
+              "rationale": "The ten-minute ECG is the standard, and dissection is the trap.",
+              "arabic": "كيف تدير مريضاً بألم صدر شديد؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            }
+          ]
+        },
+        {
+          "title": "Medication safety and pharmacology questions",
+          "questions": [
+            {
+              "text": "What are high-alert medications?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Medicines that cause serious harm when used wrongly even when the error is small: insulin, heparin and anticoagulants, concentrated potassium, opioids, chemotherapy, sedatives and concentrated electrolytes. They are stored and labelled separately, and checked independently by a second nurse before they are given.",
+              "rationale": "It is the list behind every double-check policy.",
+              "arabic": "ما هي الأدوية عالية الخطورة؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the difference between side effects and adverse drug reactions?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "A side effect is a known, predictable, usually dose-related effect of the drug that is not the one wanted, such as constipation with morphine. An adverse drug reaction is any harmful and unintended response at a normal dose, and it can be unpredictable and serious, such as anaphylaxis or a severe skin reaction.",
+              "rationale": "Every side effect is not an adverse reaction, but every harmful unexpected response is.",
+              "arabic": "ما الفرق بين الآثار الجانبية والتفاعلات الدوائية الضارة؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What should you do after a medication error?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Assess the patient first and take the observations, call the doctor and treat as directed, and stay with the patient. Then document the facts, the drug, the dose, the route, the time and what you did, complete the incident report as the policy requires, keep the packaging and the giving set, and tell the patient and family as the policy directs.",
+              "rationale": "Patient first, honesty second, paperwork third, and never concealment.",
+              "arabic": "ماذا تفعل بعد حدوث خطأ دوائي؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the nursing considerations for insulin administration?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Confirm the type and the dose with a second nurse, use the right device and the right syringe or pen for that concentration, give it at the time the type requires in relation to food, and rotate injection sites. Monitor the glucose, watch for hypoglycaemia, never abbreviate units, never share a pen, and store it as the label requires.",
+              "rationale": "Wrong insulin and wrong concentration are the two errors that kill.",
+              "arabic": "ما هي الاعتبارات التمريضية لإعطاء الأنسولين؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the nursing considerations for heparin?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "It is a high-alert drug: weight-based dosing with an independent double check, given by infusion pump through its own line, with the aPTT or anti-Xa checked at the intervals the protocol sets. Watch for bleeding, check the platelet count for heparin-induced thrombocytopenia, avoid intramuscular injections, and keep protamine available.",
+              "rationale": "The monitoring interval and the platelet count are the nursing core.",
+              "arabic": "ما هي الاعتبارات التمريضية للهيبارين؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the difference between heparin and enoxaparin?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Unfractionated heparin is given intravenously or subcutaneously, has a short half-life, is monitored with the aPTT and is fully reversed by protamine. Enoxaparin is a low molecular weight heparin given subcutaneously at a fixed weight-based dose, has a longer and more predictable action, needs no routine monitoring, and is only partly reversed, with dose reduction in renal impairment.",
+              "rationale": "Predictability and reversibility are the practical difference.",
+              "arabic": "ما الفرق بين الهيبارين والإينوكسابارين؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the signs of bleeding in anticoagulated patients?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Bruising and haematoma, bleeding gums or nose, blood in the urine or stool, vomiting blood, prolonged bleeding from a puncture site, and a falling haemoglobin. A headache, confusion or a new back pain is a bleed until proven otherwise, and a falling blood pressure with tachycardia is the late sign.",
+              "rationale": "The headache is the one that must be escalated immediately.",
+              "arabic": "ما هي علامات النزف في المريض الذي يتناول مضادات التخثر؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the antidote for heparin?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Protamine sulphate, given slowly and in a dose based on how much heparin was given and how long ago. It reverses unfractionated heparin fully and low molecular weight heparin only partly, and it can itself cause hypotension and an allergic reaction.",
+              "rationale": "It tests the specific antidote and that it is not a full reversal for LMWH.",
+              "arabic": "ما هو مضاد الهيبارين؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the antidote for warfarin?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Vitamin K, given intravenously or orally depending on the urgency, and for major bleeding a prothrombin complex concentrate or fresh frozen plasma to replace the clotting factors at once. The INR is repeated to confirm the reversal worked.",
+              "rationale": "It tests that vitamin K alone is too slow for a major bleed.",
+              "arabic": "ما هو مضاد الوارفارين؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the nursing considerations for potassium chloride?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "It is a high-alert drug: dilute it, give it by pump at the maximum rate the policy sets, never as a bolus, and check the renal function and the urine output first. Use a cardiac monitor for anything above the routine replacement rate, watch the infusion site for phlebitis, and confirm the serum level before giving a second dose.",
+              "rationale": "The rate and the monitor are the safety net.",
+              "arabic": "ما هي الاعتبارات التمريضية لكلوريد البوتاسيوم؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "Why should potassium chloride never be administered as an IV push?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "A rapid bolus raises the serum potassium faster than the heart can tolerate and causes fatal arrhythmia and cardiac arrest. It must be diluted and infused at a controlled rate, with monitoring, which is why concentrated potassium is stored separately and checked by two nurses.",
+              "rationale": "It is the clearest example of a rate that is part of the prescription.",
+              "arabic": "لماذا لا يجوز إعطاء كلوريد البوتاسيوم دفعة وريدية؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the nursing considerations for morphine?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "It is a controlled drug: check and record it with a second nurse, and give it as prescribed. Monitor the respiratory rate, the sedation score, the blood pressure and the pain score, because respiratory depression and hypotension are the dangers, and keep naloxone available. Watch for nausea, itching, constipation and urinary retention, and withhold and report if the rate falls below the threshold the policy sets.",
+              "rationale": "The sedation score and the respiratory rate, not just the pain score.",
+              "arabic": "ما هي الاعتبارات التمريضية للمورفين؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the antidote for opioid overdose?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Naloxone, given intravenously, intramuscularly or intranasally, and repeated because its action is shorter than most opioids. The aim is to restore adequate breathing, not full wakefulness, and the patient must be monitored afterwards for renarcotisation.",
+              "rationale": "The repeat dose and the monitoring afterwards are the point.",
+              "arabic": "ما هو مضاد جرعة الأفيونيات الزائدة؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the nursing considerations for furosemide?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Give the intravenous dose slowly, at the rate the label sets, because a rapid push can cause ototoxicity and hypotension. Monitor the blood pressure, the urine output, the weight, the potassium and the renal function, give it in the morning where possible, and watch for dehydration and for a patient who cannot reach the toilet in time.",
+              "rationale": "The potassium and the rate of the push are the two examinable points.",
+              "arabic": "ما هي الاعتبارات التمريضية للفوروسيميد؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What are the complications of rapid IV medication administration?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Hypotension and arrhythmia from a rate the circulation cannot tolerate, extravasation and tissue damage, phlebitis, an anaphylactic reaction that is worse for the speed, and fluid overload in a patient who cannot take the volume. Some drugs have a specific ceiling rate, such as phenytoin and potassium, and that ceiling is part of the prescription.",
+              "rationale": "It asks for the general risk and the specific examples.",
+              "arabic": "ما هي مضاعفات إعطاء الأدوية الوريدية بسرعة؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you calculate an IV infusion rate?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "For a pump, divide the volume in millilitres by the time in hours to get millilitres per hour. For a gravity drip, multiply the volume by the drop factor and divide by the time in minutes to get drops per minute, and check the result against what the prescription asks for before you set it.",
+              "rationale": "The formula plus the habit of checking the answer.",
+              "arabic": "كيف تحسب معدل التسريب الوريدي؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you calculate a weight-based medication dose?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Convert the weight to the unit the order uses, multiply the dose per kilogram by the weight, then check the result against the maximum dose for that drug and patient. Have a second nurse check the calculation for anything high alert, and check the concentration on the vial before you draw it up.",
+              "rationale": "It is the check against the maximum that catches most errors.",
+              "arabic": "كيف تحسب جرعة دواء على أساس الوزن؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is medication reconciliation?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Comparing the medicines the patient is actually taking with the new prescriptions at admission, transfer and discharge, so that nothing is dropped, duplicated or given at the wrong dose. It starts with the best possible medication history from the patient, the family, the pharmacy and the previous notes.",
+              "rationale": "It is the process that prevents the omission error, which is the commonest one.",
+              "arabic": "ما هي مراجعة الأدوية (Medication Reconciliation)؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "How do you manage a patient with a suspected allergic reaction?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Stop the drug or the trigger and keep the line patent with saline through new tubing. Assess ABCDE, call for help, and treat by severity: an antihistamine for a mild rash, and adrenaline intramuscularly at once for any airway, breathing or circulation involvement. Record the reaction and the drug in the allergy record so nobody gives it again.",
+              "rationale": "Stopping the drug and recording the allergy are the nursing actions.",
+              "arabic": "كيف تدير مريضاً يشتبه في تفاعل تحسسي لديه؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "What is the importance of independent double-checking?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Two nurses check separately, each doing the calculation and the identification themselves, and then compare, so that one error is not confirmed by the other. It is used for high-alert drugs, blood and blood products, chemotherapy and paediatric doses, and it is the last barrier before the patient.",
+              "rationale": "The word is independent: a glance at someone else's work is not a double check.",
+              "arabic": "ما أهمية التحقق المزدوج المستقل؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            }
+          ]
+        },
+        {
+          "title": "Clinical scenario questions",
+          "questions": [
+            {
+              "text": "A patient suddenly becomes unconscious. What will you do?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Call for help and start the ABCDE: check the response, open the airway, and look, listen and feel for breathing while someone brings the monitor, the oxygen and the emergency trolley. If there is no normal breathing, start compressions and attach the defibrillator; if there is, give oxygen, check the glucose, put them in the recovery position and never leave them.",
+              "rationale": "It is the first scenario question, and it tests whether the order is automatic.",
+              "arabic": "مريض فقد الوعي فجأة. ماذا تفعل؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A patient develops severe shortness of breath. What are your immediate interventions?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Sit them upright, give oxygen to the target and call for help, then assess what kind of breathlessness it is: the rate, the saturation, the breath sounds, the effort, the venous pressure and the history. Prepare for the treatment that fits, whether that is nebulisers, non-invasive ventilation, diuresis or drainage, and stay with the patient while it is given.",
+              "rationale": "Position and oxygen first, then the assessment that decides which treatment.",
+              "arabic": "مريض يعاني من ضيق نفس شديد. ما هي تدخلاتك الفورية؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A patient has an oxygen saturation of 82%. What will you do?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Check that the probe is on properly and the trace is real before you act on the number, then look at the patient: the rate, the effort, the colour, the conscious level and the breath sounds. Give oxygen, sit them up, call for help, and treat the cause; a saturation that low with a normal-looking patient is usually artefact, and with a struggling patient it is an emergency.",
+              "rationale": "Checking the probe first is what a good nurse does and what candidates forget.",
+              "arabic": "مريض نسبة تشبعه 82%. ماذا تفعل؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A patient develops chest pain during your shift. What is your priority?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Treat it as cardiac until proven otherwise: stop what they are doing, sit them up, give oxygen if hypoxic, attach the monitor, take a full set of observations and get a 12-lead ECG and a troponin. Give the aspirin and analgesia per protocol, stay with the patient, and call the doctor immediately if the ECG is abnormal or the pain does not settle.",
+              "rationale": "The ECG within ten minutes is the priority, and the monitor is what catches the arrest.",
+              "arabic": "مريض يشكو من ألم صدر أثناء نوبتك. ما أولويتك؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A patient suddenly develops hypotension. What will you assess?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Look at the patient before the number: the conscious level, the skin temperature and colour, the capillary refill, the pulse volume, the respiratory rate and the urine output. Then check for bleeding, sepsis, anaphylaxis, a cardiac cause and a drug cause, look at the trend rather than one reading, and escalate while you are still assessing.",
+              "rationale": "The trend and the cause, not just the pressure.",
+              "arabic": "مريض انخفض ضغطه فجأة. ماذا تقيّم؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A patient develops ventricular fibrillation. What will you do?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Start chest compressions immediately, call the arrest team, and defibrillate as soon as the pads are on, following the algorithm's shocks and adrenaline. Continue compressions with minimal interruption, and look for the reversible causes, because the rhythm will not hold until the cause is treated.",
+              "rationale": "Compressions before anything else, and the shock as soon as it is ready.",
+              "arabic": "مريض أصيب بالرجفان البطيني. ماذا تفعل؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A patient develops a seizure. What are your nursing interventions?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Protect the head and clear the area, do not restrain or put anything in the mouth, note the time and the character of the movements, and give oxygen. Turn them into the recovery position when it stops, check the glucose and the observations, document what you saw, and call for help if it lasts beyond five minutes or repeats.",
+              "rationale": "Safety, timing, oxygen, then documentation.",
+              "arabic": "مريض أصيب بتشنج. ما هي تدخلاتك التمريضية؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A patient develops signs of sepsis. What will you do?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Recognise it early with the observations and the screening tool, and escalate at once, because the treatment is time-critical. Take cultures and lactate as ordered, give the broad-spectrum antibiotics and the fluids within the hour the bundle requires, and monitor the urine output, the pressure and the conscious level.",
+              "rationale": "The hour matters: antibiotics and fluids are the intervention.",
+              "arabic": "مريض ظهرت عليه علامات الإنتان. ماذا تفعل؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A patient develops an allergic reaction after medication administration. What will you do?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Stop the infusion and keep the line with saline through new tubing, then assess the severity. For a mild rash, give the antihistamine as prescribed and monitor; for any airway, breathing or circulation involvement, give adrenaline intramuscularly at once and call for help. Document the drug and the reaction in the allergy record.",
+              "rationale": "Severity decides the drug, and adrenaline is not withheld for a mild-looking reaction that is progressing.",
+              "arabic": "مريض ظهر عليه تفاعل تحسسي بعد إعطاء دواء. ماذا تفعل؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "You discover that the wrong medication was administered. What are your actions?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Tell the doctor and your senior nurse at once and assess the patient, taking the observations and watching for the effect of that particular drug. Document exactly what happened, complete the incident report, keep the packaging and the record, and be honest with the patient and the family as the policy directs.",
+              "rationale": "The patient and the honesty come before any fear about the report.",
+              "arabic": "اكتشفت أنك أعطيت دواءً خاطئاً. ما هي إجراءاتك؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A patient's family refuses a prescribed treatment. How will you respond?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Listen to the reason without arguing, and explain what the treatment is for and what happens without it, in words they can use. Tell the doctor so the conversation happens with the person who can answer the clinical questions, document the refusal and the discussion, and keep caring for the patient without a change in attitude.",
+              "rationale": "It tests respect for autonomy plus the escalation and the documentation.",
+              "arabic": "رفضت أسرة المريض علاجاً موصوفاً. كيف تتصرف؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "You notice that a colleague is not following infection-control procedures. What will you do?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Speak to them directly and privately at the time, in a way that assumes they may not have noticed, and offer the hand rub or the equipment. If it continues or the risk is serious, escalate it to the nurse in charge, because patient safety comes before the discomfort of the conversation.",
+              "rationale": "Direct, private, then escalate: the order is the answer.",
+              "arabic": "لاحظت أن زميلاً لا يلتزم بإجراءات مكافحة العدوى. ماذا تفعل؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "You have three patients requiring immediate attention. How will you prioritize?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Assess all three quickly against the ABCDE and treat the one whose airway, breathing or circulation is failing first, not the one who is calling loudest. Call for help and delegate what can be delegated, reassess the ones who are waiting, and document the decisions and the times.",
+              "rationale": "Triage by physiology, and get help rather than trying to do all three alone.",
+              "arabic": "لديك ثلاثة مرضى يحتاجون اهتماماً فورياً. كيف تحدد الأولويات؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A ventilated patient suddenly becomes desaturated. What will you assess first?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Check the patient and the circuit: the chest movement, the breath sounds, the airway for secretions or a displaced tube, and the ventilator for a high pressure alarm, a disconnection or a change in the settings. Suction if there are secretions, give oxygen manually with a bag if needed, and call for help, then look for a pneumothorax or a pulmonary embolism.",
+              "rationale": "Displacement, obstruction, pneumothorax, equipment, stacked breaths: run the list in that order.",
+              "arabic": "مريض على جهاز التنفس الصناعي انخفض تشبعه فجأة. ما أول ما تقيّمه؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A patient develops sudden cardiac arrest. Describe your response step by step.",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Shout for help and check the response, open the airway and check breathing for no more than ten seconds, then call the arrest team and start compressions at 100 to 120 a minute with a depth of 5 to 6 cm. Attach the defibrillator as soon as it arrives, shock if it advises, and continue the cycle of compressions and rhythm checks, with adrenaline and amiodarone as the algorithm directs, until the team arrives or there is a return of circulation.",
+              "rationale": "It is the one answer that must be in the right order and without hesitation.",
+              "arabic": "مريض أصيب بسكتة قلبية مفاجئة. صف استجابتك خطوة بخطوة.",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A patient has a blood glucose level of 45 mg/dL. What will you do?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Treat it: if the patient can swallow, give 15 to 20 g of fast-acting carbohydrate and recheck in fifteen minutes, repeating until the glucose is above the target. If they cannot swallow or are unconscious, give intravenous glucose or intramuscular glucagon, then a longer-acting carbohydrate and a meal, and find out why it dropped.",
+              "rationale": "Treat first, then recheck, then find the cause.",
+              "arabic": "مريض مستوى السكر لديه 45 ملغم/دل. ماذا تفعل؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A patient develops severe bleeding after surgery. What are your priorities?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Call for help and apply direct pressure to the wound, then assess the ABCDE and the signs of shock: the pulse, the pressure, the skin, the urine output and the conscious level. Start the fluid resuscitation as ordered, prepare for theatre, keep the patient warm, and send the bloods including a crossmatch.",
+              "rationale": "Pressure first, then the shock assessment and the escalation.",
+              "arabic": "مريض ينزف بشدة بعد الجراحة. ما أولوياتك؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A patient refuses medication. How will you manage the situation?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Find out why: they may be in pain, nauseated, afraid of a side effect, or they may not understand what the medicine is for. Explain it, involve the doctor if the reason is clinical, and document the refusal and the advice given; never force or conceal it in food, and never record it as given.",
+              "rationale": "The reason and the documentation, and never a false record.",
+              "arabic": "مريض يرفض تناول الدواء. كيف تدير الموقف؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "A patient falls while you are responsible for the unit. What will you do?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Do not move them: check for a response, assess the airway, breathing and circulation, and look for injury, especially to the head, the hip and the spine. Call for help and the doctor, take the observations including the glucose, keep them warm, and document the fall, the findings and the times. Then complete the incident report and review what caused it.",
+              "rationale": "Not moving the patient and the post-fall observations are the two priorities.",
+              "arabic": "سقط مريض أثناء مسؤوليتك عن القسم. ماذا تفعل؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            },
+            {
+              "text": "You receive an incomplete handover. How do you ensure patient safety?",
+              "classification": "Expected",
+              "source": null,
+              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "answer": "Ask the questions that matter before the handover ends: the diagnosis, the allergies, the medicines, the lines and devices, the outstanding results and what to watch for. Then go and assess the patient yourself against the notes, and read the chart for what is missing; where something is still unknown, record that it is unknown and follow it up rather than assuming.",
+              "rationale": "Assessing the patient is what closes an incomplete handover.",
+              "arabic": "تسلمت تسليم عمل ناقصاً. كيف تضمن سلامة المريض؟",
+              "verified_at": "2026-12-09",
+              "overlap": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

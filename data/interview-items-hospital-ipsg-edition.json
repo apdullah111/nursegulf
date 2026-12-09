@@ -1,0 +1,625 @@
+{
+  "collections": [
+    {
+      "id": "al-nas",
+      "reported": [
+        {
+          "title": "Cardiology and ECG",
+          "questions": [
+            {
+              "text": "ECG basics and reading the ECG",
+              "answer": "Read it in the same order every time: rate, rhythm, is there a P wave before every QRS, the PR interval, the width of the QRS, then the ST segment and the T wave. Check the leads are on the right places before you interpret anything, and compare with a previous tracing whenever there is one."
+            },
+            {
+              "text": "VF - ventricular fibrillation",
+              "answer": "Chaotic, irregular, wide complexes with no identifiable P waves and no cardiac output. It is a cardiac arrest: start compressions and defibrillate as soon as the machine is charged."
+            },
+            {
+              "text": "VT - ventricular tachycardia",
+              "answer": "A fast, wide-complex rhythm. With a pulse, assess the patient: unstable with hypotension, chest pain, heart failure or a reduced conscious level needs synchronised cardioversion; stable needs the drug the protocol names. Without a pulse it is treated as ventricular fibrillation and defibrillated."
+            },
+            {
+              "text": "Asystole",
+              "answer": "A flat line on the monitor. Confirm it is not a lead or a gain problem, then treat it as an arrest: continuous compressions, adrenaline, and a search for a reversible cause. It is not shockable."
+            },
+            {
+              "text": "AF - atrial fibrillation",
+              "answer": "Irregularly irregular with no clear P waves. The decisions are rate control for symptoms and anticoagulation for stroke risk, and the patient is watched for a fast ventricular rate and for hypotension."
+            },
+            {
+              "text": "Atrial flutter",
+              "answer": "A regular narrow-complex tachycardia with a sawtooth baseline, usually an atrial rate around 300 with a 2:1 block. Treat it like atrial fibrillation for rate and anticoagulation, and look for the precipitating cause."
+            },
+            {
+              "text": "SVT - supraventricular tachycardia",
+              "answer": "A fast, regular, narrow-complex tachycardia. A stable patient gets vagal manoeuvres then adenosine as prescribed; an unstable one needs synchronised cardioversion."
+            },
+            {
+              "text": "Cardioversion",
+              "answer": "A shock delivered in time with the R wave, for an unstable tachyarrhythmia that still has a pulse: fast atrial fibrillation with hypotension, SVT, or ventricular tachycardia with a pulse. Synchronising avoids shocking on the T wave."
+            },
+            {
+              "text": "Defibrillation / DC shock",
+              "answer": "An unsynchronised shock for ventricular fibrillation and pulseless ventricular tachycardia, delivered as early as possible. It is not used on asystole or pulseless electrical activity."
+            },
+            {
+              "text": "Cardiac medications: the main indications and side effects",
+              "answer": "Know each one by what it does rather than by its name: nitrates for ischaemic pain, beta-blockers and ACE inhibitors for rate, pressure and remodelling, diuretics for congestion, digoxin for rate and contractility, amiodarone for rhythm, anticoagulants for clot. For each, know the pressure and rate limits, the electrolyte to watch and the side effect that means stopping."
+            }
+          ]
+        },
+        {
+          "title": "Emergency and resuscitation",
+          "questions": [
+            {
+              "text": "BLS",
+              "answer": "Check safety, check the response, shout for help, open the airway, check breathing and pulse for no more than ten seconds, then 30 compressions to 2 ventilations at 100 to 120 a minute, 5 to 6 cm deep. Attach an AED or defibrillator as soon as it arrives and follow its prompts."
+            },
+            {
+              "text": "Management of cardiac arrest",
+              "answer": "Follow the algorithm: compressions, airway, defibrillation for a shockable rhythm, adrenaline and amiodarone as directed, and a search for the four Hs and four Ts. Someone records the rhythm, the shocks, the drugs and the times, and the team leader names the reversible cause being worked on."
+            },
+            {
+              "text": "Shock: types and management",
+              "answer": "Hypovolaemic, cardiogenic, distributive and obstructive. Airway, oxygen, access and monitoring first, then fluid for loss, vasopressors and antibiotics for sepsis, adrenaline for anaphylaxis, inotropes for pump failure, and decompression for tamponade or tension pneumothorax."
+            },
+            {
+              "text": "MI - myocardial infarction and its management",
+              "answer": "A 12-lead ECG within ten minutes, aspirin 300 mg chewed, and reperfusion decided at once: primary PCI within 90 minutes where it is available. Add the second antiplatelet and the anticoagulant as prescribed, oxygen only if hypoxic, and monitor continuously for arrhythmia."
+            },
+            {
+              "text": "Stroke and its initial management",
+              "answer": "Airway, oxygen and glucose, then an urgent CT to separate ischaemic from haemorrhagic stroke. Thrombolysis is time-limited, so the clock, the blood pressure and the glucose are what the nurse protects; then nil by mouth until a swallow screen, neurological observations on a schedule, and watching for deterioration."
+            }
+          ]
+        },
+        {
+          "title": "Infection control and patient safety",
+          "questions": [
+            {
+              "text": "Types of isolation",
+              "answer": "Standard precautions for everyone, then contact for organisms spread by touch, droplet for influenza and meningococcal disease, and airborne for tuberculosis, measles and varicella with a negative-pressure room and an FFP mask. Protective isolation protects a neutropenic patient from others."
+            },
+            {
+              "text": "Isolation precautions",
+              "answer": "Standard precautions apply to every patient: hand hygiene, gloves and apron for the task, eye protection for splash risk, safe sharps and waste segregation. Transmission-based precautions add the room, the mask and the signage the organism requires, and they stop when the policy says, not when the patient feels better."
+            },
+            {
+              "text": "IPSG - International Patient Safety Goals",
+              "answer": "Identify patients correctly, improve effective communication, improve the safety of high-alert medications, ensure safe surgery, reduce the risk of health-care-associated infection, and reduce the risk of harm from falls. Each is met by a practice you can name at the bedside. That is the 7th-edition set; the 8th edition, effective 1 January 2025, has five goals, and falls moved out of the goals into AOP.02.00 as a fall-risk standard, so quote the set your hospital is surveyed against."
+            },
+            {
+              "text": "Bundles",
+              "answer": "A small set of evidence-based steps done together, with compliance measured, because the bundle works as a whole rather than as separate good intentions. The VAP, CLABSI and CAUTI bundles are the three a nurse meets most often."
+            },
+            {
+              "text": "VAP bundle",
+              "answer": "Head of the bed at 30 to 45 degrees, daily sedation interruption with a spontaneous breathing trial, oral care, subglottic suction where the tube allows it, a closed suction system, and no routine circuit changes."
+            },
+            {
+              "text": "CLABSI bundle",
+              "answer": "Hand hygiene, full sterile barrier at insertion, chlorhexidine skin preparation, the best site for the patient, a daily review of whether the line is still needed, scrubbing the hub before every access, and a dressing changed to policy."
+            },
+            {
+              "text": "CAUTI bundle",
+              "answer": "Catheter only when there is an indication, aseptic insertion, a closed drainage system with the bag below the bladder and never on the floor, a daily review, and early removal."
+            }
+          ]
+        },
+        {
+          "title": "Critical care",
+          "questions": [
+            {
+              "text": "Mechanical ventilation",
+              "answer": "Indicated when the patient cannot oxygenate or ventilate, cannot protect the airway, or is exhausted. The nurse keeps the tube secure, knows the settings and the alarms, monitors the patient rather than the screen, and delivers the bundle that prevents the complications."
+            },
+            {
+              "text": "Modes",
+              "answer": "Volume control and pressure control where the machine delivers a set breath; SIMV, which mixes set breaths with the patient's own; pressure support, where every breath is the patient's with support added; and CPAP, spontaneous breathing against continuous pressure."
+            },
+            {
+              "text": "Alarms",
+              "answer": "High pressure means obstruction, low pressure means a leak or disconnection, and a low volume or apnoea alarm means the patient is not getting the breath. Look at the patient first, then the circuit, the tube and the settings, and never silence an alarm without finding out why it sounded."
+            },
+            {
+              "text": "Basic troubleshooting",
+              "answer": "Follow DOPE: Displacement of the tube, Obstruction, Pneumothorax, Equipment failure. Check the patient, then the tube position and the cuff, then suction, then the circuit, and call for help while you are doing it rather than after."
+            },
+            {
+              "text": "Vital signs",
+              "answer": "Respiratory rate 12 to 20, pulse 60 to 100, blood pressure around 120/80, saturation 95 to 100% on air, temperature 36.0 to 37.5C, with pain and conscious level. The trend matters more than the single set."
+            },
+            {
+              "text": "Blood transfusion",
+              "answer": "Packed red cells for anaemia and blood loss, fresh frozen plasma for clotting factor replacement, platelets for thrombocytopenia with bleeding or a procedure, and cryoprecipitate for fibrinogen. Each has its own indication, rate and reaction to watch for."
+            },
+            {
+              "text": "Before transfusion",
+              "answer": "Confirm the prescription, the consent and the group and screen, take baseline observations, and do the bedside identity and unit check with a second nurse: patient, unit number, blood group and expiry. Make sure the line is patent and the gauge correct, and know the time the unit left the fridge."
+            },
+            {
+              "text": "During transfusion",
+              "answer": "Start slowly and stay with the patient for the first fifteen minutes, which is when an acute haemolytic reaction shows. Take observations at fifteen minutes and then on the schedule, run at the prescribed rate, and complete the unit within four hours of leaving the fridge."
+            },
+            {
+              "text": "After transfusion",
+              "answer": "Take the post-transfusion observations, assess the response the transfusion was given for, and document the volume, the times, the observations and any reaction. Record the unit numbers, dispose of the bag as the policy requires, and hand over anything outstanding."
+            },
+            {
+              "text": "Complications and management",
+              "answer": "Febrile, allergic, acute haemolytic, anaphylactic, circulatory overload, transfusion-related acute lung injury and delayed haemolysis. Every one starts the same way: stop the transfusion, keep the line patent with saline, assess the patient, call the doctor, and return the unit to the blood bank with the reaction form."
+            }
+          ]
+        },
+        {
+          "title": "Communication and handover",
+          "questions": [
+            {
+              "text": "ISBAR / SBAR",
+              "answer": "Identify, Situation, Background, Assessment, Recommendation. It is used for a call to a doctor and for a shift handover, and the recommendation is what makes it useful: what you want the person to do next."
+            },
+            {
+              "text": "Handing over and receiving patients in an organised and safe way",
+              "answer": "Hand over in a fixed order, in front of the patient where possible, with the observations, the trend, the lines and devices, the outstanding results and the plan. The receiving nurse reads it back, asks questions, and sees the patient with you before you leave the ward."
+            }
+          ]
+        },
+        {
+          "title": "Medications",
+          "questions": [
+            {
+              "text": "Levophed / norepinephrine",
+              "answer": "Noradrenaline is an alpha-dominant vasoconstrictor: it raises systemic resistance and the mean arterial pressure and is the first-line vasopressor in septic shock. It goes through a central line on a dedicated pump, titrated to a mean arterial pressure of 65, with the site and the peripheries checked for extravasation and ischaemia."
+            },
+            {
+              "text": "Adrenaline / epinephrine",
+              "answer": "Adrenaline acts on alpha and beta receptors, so it raises the pressure and increases contractility and heart rate. In anaphylaxis it is given intramuscularly, 0.5 mg of the 1 in 1000 solution in the outer thigh; in cardiac arrest it is 1 mg of the 1 in 10 000 solution intravenously."
+            },
+            {
+              "text": "Sedatives and anaesthetic medications",
+              "answer": "Propofol, midazolam, fentanyl, morphine and ketamine are the ones you will meet. Each depresses the airway and the blood pressure, so the monitoring is the same: conscious level on a sedation scale, respiratory rate, saturation, blood pressure and pain, with naloxone or flumazenil available where the policy requires."
+            },
+            {
+              "text": "Antibiotics",
+              "answer": "Take cultures before the first dose where that does not delay it, give the dose on time, check the allergy history and the renal dose, and watch for the response and the specific harms: diarrhoea with Clostridioides difficile, rash, and renal or liver changes. Antibiotics are reviewed at 48 to 72 hours, and the narrowest effective one is the right one."
+            },
+            {
+              "text": "Main cardiac medications",
+              "answer": "Beta-blockers for rate and pressure, ACE inhibitors and ARBs for pressure and remodelling, diuretics for congestion, nitrates for ischaemic pain, digoxin for rate and contractility, amiodarone for rhythm, and anticoagulants for clot. For each, the nurse holds it or calls on a set of numbers, and those numbers are what the interviewer wants."
+            },
+            {
+              "text": "With medicines the point is not memorising the name: know the indication, the dose basics, the route, the major side effects, the nursing considerations and the monitoring.",
+              "answer": "The method matters more than the list: for any medicine, know the indication, the usual dose and the maximum, the route, the main side effects, the nursing considerations and what you monitor afterwards. If you do not know one of those, say so and say where you would look it up, which is what a safe nurse does."
+            }
+          ]
+        },
+        {
+          "title": "Second interview",
+          "questions": [
+            {
+              "text": "Introduce yourself",
+              "answer": "Give your name, your registration or training, where you have worked and for how long, and one thing about your practice you are known for. Thirty to sixty seconds, then stop and let them ask."
+            },
+            {
+              "text": "What soft skills do you have that make us want to hire you?",
+              "answer": "Communication with patients and with the team, staying calm when the ward is not, and following through on what you said you would do. Give one example of each from a real shift rather than a list of adjectives."
+            },
+            {
+              "text": "What are your strengths and weaknesses?",
+              "answer": "Two strengths, each with a short example from practice. One weakness that is real, with the step you took about it and what has changed since, rather than a strength dressed up as a weakness."
+            },
+            {
+              "text": "What would you like to learn with us and do with your own hands?",
+              "answer": "Name a skill the unit can actually teach you, such as a particular device, a specialty assessment or a procedure, and say why it matters to you and what you have already done towards it."
+            },
+            {
+              "text": "Have you worked before, and what is your experience?",
+              "answer": "Where you trained, how long you have been registered, the units you have worked in, and what you can do independently. Be precise about what you have not done yet, because the next question will find it."
+            },
+            {
+              "text": "What is your future plan?",
+              "answer": "A direction inside nursing with steps: a specialty certification, then charge nurse, educator or specialist nurse. Say how this post is one of those steps."
+            },
+            {
+              "text": "How did you hear about Al Nas Hospital?",
+              "answer": "Answer honestly, whether it was the hospital's reputation for charity work, a colleague, a family member treated there or a search. Then say what you learned about it, because the next question is usually what you know about the hospital."
+            },
+            {
+              "text": "What do you know about the hospital?",
+              "answer": "It is a non-profit charity hospital in Shubra El-Kheima where patients are treated free of charge, with cardiac and gastrointestinal surgery, burns, liver transplant and critical care. Say what that means for how you would work there, because that is what they are listening for."
+            },
+            {
+              "text": "If you are accepted, which department would you like to work in, and why?",
+              "answer": "Name one department, connect it to your experience, and say what you would want to learn there. Do not name a department you cannot say anything about."
+            },
+            {
+              "text": "If a patient is agitated and pulls at the equipment and you still need to give the medicine, what do you do?",
+              "answer": "Safety first for the patient and for you: call for help, and check the cause, because agitation is often pain, hypoxia, a full bladder, withdrawal or delirium, and treating that is the first intervention. Then de-escalate, use the least restrictive measure, involve the family and the doctor, and document what you found, what you did and what happened."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cleopatra",
+      "reported": [
+        {
+          "questions": [
+            {
+              "text": "What are the 6 International Patient Safety Goals (IPSG)?",
+              "answer": "Identify patients correctly; improve effective communication; improve the safety of high-alert medications; ensure safe surgery with the right patient, site and procedure; reduce the risk of health-care-associated infection; and reduce the risk of patient harm from falls. Each goal is met by a practice you can name, such as two identifiers at the bedside, a read-back on a telephone order, and a time-out before the incision. That is the 7th-edition set; the 8th edition, effective 1 January 2025, has five goals, and falls moved out of the goals into AOP.02.00 as a fall-risk standard, so quote the set your hospital is surveyed against."
+            },
+            {
+              "text": "What are the different types of isolation precautions?",
+              "answer": "Standard precautions for every patient, plus transmission-based precautions for some: contact for organisms spread by touch such as MRSA and Clostridioides difficile, droplet for influenza and meningococcal disease, and airborne for tuberculosis, measles and varicella, which needs a negative-pressure room and an FFP mask. Protective isolation is the reverse, for a neutropenic patient who needs protecting from others."
+            },
+            {
+              "text": "What are the 5 Moments of Hand Hygiene?",
+              "answer": "Before touching a patient, before a clean or aseptic procedure, after body fluid exposure risk, after touching a patient, and after touching the patient's surroundings. Alcohol rub when the hands are not visibly soiled, soap and water when they are or when the patient has C. difficile, and gloves never replace either."
+            },
+            {
+              "text": "What are the methods of sterilization and the concentration of Betadine used?",
+              "answer": "Sterilisation is steam under pressure in an autoclave at 121 or 134 degrees, dry heat, ethylene oxide for heat-sensitive items, hydrogen peroxide plasma, or a chemical such as glutaraldehyde for items that cannot be heated. Povidone-iodine is a skin antiseptic, not a sterilant: 10% povidone-iodine solution, which is about 1% available iodine, is used for skin preparation and needs to dry before the drape goes on. Follow the concentration your policy names rather than one from memory."
+            },
+            {
+              "text": "What is the protocol for a Needle Stick Injury?",
+              "answer": "Wash the wound with soap and running water and do not squeeze or scrub it; rinse splashes to the eyes or mouth with water or saline. Report it at once to the charge nurse and the infection control team, because HIV prophylaxis is most effective in the first hours. The source patient is tested with consent, you give baseline bloods, prophylaxis is started if indicated, and the incident is documented and followed up on the schedule the policy sets."
+            },
+            {
+              "text": "What are the types of shock and their management?",
+              "answer": "Hypovolaemic, cardiogenic, distributive (septic, anaphylactic and neurogenic) and obstructive (tamponade, tension pneumothorax and pulmonary embolism). Management is the same first step in all of them: airway, oxygen, monitoring, intravenous access, and treating the cause. Fluids and blood for loss, vasopressors and antibiotics for sepsis, adrenaline for anaphylaxis, inotropes for pump failure, and immediate decompression for the obstructive causes."
+            },
+            {
+              "text": "How is Insulin administered for a DKA patient?",
+              "answer": "As a continuous intravenous infusion of soluble insulin, commonly 0.1 units per kilogram per hour, started after fluid resuscitation and once the potassium is known to be above about 3.3 mmol/L. Glucose is checked hourly and potassium two-hourly, dextrose is added when the glucose falls to about 14 mmol/L, and the insulin continues until the ketones have cleared rather than until the glucose is normal."
+            },
+            {
+              "text": "What is the management protocol for an Acute Myocardial Infarction (MI)?",
+              "answer": "A 12-lead ECG within ten minutes of arrival, aspirin 300 mg chewed, and the reperfusion route decided at once: primary PCI with a door-to-balloon time of 90 minutes where it is available, or thrombolysis where it is not. Add a second antiplatelet and anticoagulation as prescribed, give oxygen only if the patient is hypoxic, nitrates for pain if there is no contraindication, and monitor continuously for arrhythmia, which is where most early deaths happen."
+            },
+            {
+              "text": "What is the nursing care for an Acute Stroke?",
+              "answer": "Airway, oxygen if hypoxic, and a blood glucose at once, because hypoglycaemia mimics stroke and is correctable. An urgent CT excludes haemorrhage before thrombolysis, which is time-limited, so the clock and the blood pressure are the two things the nurse protects. Then nil by mouth until a swallow screen, neurological observations on a fixed schedule, positioning, and watching for deterioration in consciousness, pupils or limb power."
+            },
+            {
+              "text": "What are the oxygen therapy precautions for a COPD patient?",
+              "answer": "Target a saturation of 88 to 92%, using controlled oxygen such as a 24 or 28% Venturi mask rather than a high-flow mask left on the face. Recheck the blood gas, and treat a rising carbon dioxide with drowsiness as an emergency rather than turning the oxygen off. Oxygen is still given to a hypoxic patient: the target is a range, not a refusal."
+            },
+            {
+              "text": "What is the nursing management for a Hepatic Patient?",
+              "answer": "Watch for encephalopathy with the level of consciousness, asterixis and the ammonia trend; measure the abdomen and weigh daily for ascites; keep a strict fluid balance with sodium and fluid limits as prescribed; and watch for bleeding, because clotting is impaired. Check the glucose, watch for infection such as spontaneous bacterial peritonitis, protect the skin from itching and oedema, and avoid sedatives and hepatotoxic drugs unless they are prescribed with a reason."
+            },
+            {
+              "text": "What is Triage in the Emergency Department?",
+              "answer": "Sorting patients by how urgent they are rather than by arrival order, so that the sickest are seen first. It starts with a rapid airway, breathing and circulation assessment, vital signs and a short history, and assigns a category on the department's scale, usually four or five levels. Triage is repeated: a patient who waited and got worse is re-triaged, not left in the queue."
+            },
+            {
+              "text": "What is the nursing care plan for a patient on a Mechanical Ventilator?",
+              "answer": "Secure the tube and check its position and cuff pressure, confirm the settings against the order and know what every alarm means, and monitor saturation, capnography and blood gases. Then the bundle: head of the bed at 30 to 45 degrees, oral care, sedation and pain assessed and kept as light as is safe, suction only when indicated, nutrition, eye care, pressure areas and a daily assessment of whether the patient can be weaned."
+            },
+            {
+              "text": "What are the main modes of Mechanical Ventilation?",
+              "answer": "Volume control and pressure control, where the machine delivers a set breath; SIMV, which mixes set breaths with the patient's own; pressure support, where every breath is the patient's and the machine adds support; and CPAP, where the patient breathes spontaneously against a continuous pressure. Describe a mode by what is set and who triggers the breath, because that is what the names mean."
+            },
+            {
+              "text": "What are the VAP, CLABSI, and CAUTI bundles?",
+              "answer": "VAP: head of the bed at 30 to 45 degrees, daily sedation interruption with a spontaneous breathing trial, oral care, subglottic suction, and no routine circuit changes. CLABSI: hand hygiene, full sterile barrier at insertion, chlorhexidine skin preparation, the best site, a daily review of whether the line is still needed, and scrubbing the hub before every access. CAUTI: catheter only when indicated, aseptic insertion, a closed system with the bag below the bladder, and daily review with early removal."
+            },
+            {
+              "text": "Is the insertion of a Central Venous Line (CVL) a clean or sterile procedure?",
+              "answer": "Sterile. It enters the central circulation, so it needs a full sterile barrier with cap, mask, sterile gown and gloves, a sterile full-body drape, chlorhexidine skin preparation that is allowed to dry, and ultrasound guidance where it is available. The same standard applies to every dressing change and every access afterwards."
+            },
+            {
+              "text": "What are the precautions for infusing Tricdil and Norepinephrine?",
+              "answer": "Both run on a dedicated infusion pump with the blood pressure monitored closely, continuously where an arterial line is in place. Nitroglycerin does not need a central line; a large peripheral cannula is routine. Noradrenaline is ideally given centrally, and where a central line is not yet in place a large peripheral vein is used for a short period with the site checked for extravasation. Nitroglycerin is titrated to pain and blood pressure, causes headache and hypotension, and needs non-absorbing tubing because it binds to ordinary PVC; it must not be given with a phosphodiesterase inhibitor such as sildenafil. Noradrenaline is titrated to a mean arterial pressure target, and the site and the peripheries are checked for extravasation and ischaemia."
+            },
+            {
+              "text": "How do you monitor a patient on Lasix?",
+              "answer": "Daily weight and a strict fluid balance, because the weight is the measurement that shows whether the diuresis is working. Check potassium, sodium, magnesium and renal function on the schedule ordered, watch the blood pressure for a fall and the patient for dehydration, and record urine output. Given intravenously it is pushed slowly, because a rapid push can cause ototoxicity."
+            },
+            {
+              "text": "What are the 10 Rights of Medication Administration?",
+              "answer": "The five rights: right patient, right drug, right dose, right route, right time. Then right documentation, right reason, right to refuse, right assessment before administration and right evaluation of the response. Hospitals word the second five differently, so use the set your own unit's policy names."
+            },
+            {
+              "text": "How do you report Medication Errors?",
+              "answer": "Treat the patient first: assess, monitor and inform the doctor and the charge nurse at once, and give whatever treatment is needed. Then record the facts in the notes, complete the incident report the same shift without blame or speculation, and hand over what happened so the next shift knows what to watch for. The report goes to the pharmacy and the safety committee, whose job is to find the system failure rather than the person."
+            },
+            {
+              "text": "What are the nursing steps for a Blood Transfusion?",
+              "answer": "Confirm the order and consent, take baseline observations, and do the bedside check with a second nurse against two identifiers and the unit's label: patient, unit number, blood group and expiry. Start slowly and stay with the patient for the first fifteen minutes, take observations at fifteen minutes and then on the schedule, complete the unit within four hours, and document every step including the times."
+            },
+            {
+              "text": "How do you prevent and manage Bed Sores?",
+              "answer": "Prevent them with a risk assessment on admission and whenever the condition changes, repositioning on a documented schedule, a pressure-redistributing surface, skin kept clean and dry, nutrition and hydration, and inspection of the heels, sacrum and skin under devices every shift. Once there is a wound, stage it, keep it clean with the dressing the team orders, keep the pressure off it, and escalate for specialist review."
+            },
+            {
+              "text": "What is the procedure when a patient requests DAMA?",
+              "answer": "A patient with capacity may refuse treatment and leave, and the nursing job is to make that an informed decision rather than a silent one. Tell the doctor at once, explain the risks and the alternatives in words the patient understands, check and record that they have capacity, ask them to sign the against-advice form, and document the discussion and who was present. If capacity is in doubt, or the patient is a danger to themselves, escalate before they leave."
+            },
+            {
+              "text": "How do you calculate the Glasgow Coma Scale (GCS)?",
+              "answer": "Score three components: eyes 1 to 4, verbal 1 to 5, motor 1 to 6, and add them for a total between 3 and 15. Record each component as well as the total, because a patient whose eyes have opened but whose motor response has fallen is deteriorating even when the total has not moved. A total of 8 or below means the airway is at risk and needs immediate review."
+            },
+            {
+              "text": "What are the Normal Ranges for vital signs and critical labs?",
+              "answer": "Vital signs: respiratory rate 12 to 20, pulse 60 to 100, blood pressure around 120/80, saturation 95 to 100% on air, temperature 36.0 to 37.5C. Critical laboratory values that need a call rather than a note: potassium below 2.5 or above 6.5, sodium below 120 or above 160, glucose below 2.5 or above 25, platelets below 50, a raised lactate, and an INR above 5 on warfarin. Use your own hospital's critical list, because the thresholds are set locally."
+            },
+            {
+              "text": "How do you use the ISBAR tool?",
+              "answer": "Identify yourself, the patient and the ward; state the Situation and what is wrong now; give the relevant Background; say your Assessment, including what you have found and what you think it means; and end with a Recommendation, which is what you want the person to do. Then read back what was agreed, so the loop is closed."
+            },
+            {
+              "text": "Describe the last case you managed and what you did.",
+              "answer": "Pick one case you can describe precisely: who the patient was, what was wrong, what you noticed, what you did in order, who you called, and what happened. Keep it to a minute, use the clinical words properly, and end with what you would do the same or differently. Choose a case where your own actions mattered rather than the most dramatic one, because the next questions will be about your part in it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baheya",
+      "reported": [
+        {
+          "questions": [
+            {
+              "text": "What are the indications for a blood transfusion?",
+              "answer": "Packed red cells for symptomatic anaemia or significant blood loss, fresh frozen plasma for clotting factor deficiency with bleeding or before a procedure, platelets for a low platelet count with bleeding or an invasive procedure, and cryoprecipitate for a low fibrinogen. Each has its own threshold, and the decision is the doctor's with the reason recorded."
+            },
+            {
+              "text": "What do you do before, during and after a blood transfusion?",
+              "answer": "Before: confirm the order and consent, take baseline observations, and do the bedside identity and unit check with a second nurse against two identifiers, the unit number, the blood group and the expiry. During: start slowly, stay with the patient for the first fifteen minutes, take observations at fifteen minutes and then on the schedule, and complete the unit within four hours. After: take the post-transfusion observations, assess the response, and document the volume, the times and any reaction."
+            },
+            {
+              "text": "If a reaction happens after a transfusion, how do you manage it?",
+              "answer": "Stop the transfusion immediately and keep the line patent with saline through new tubing. Check and record the observations, assess the patient, call the doctor and treat as directed, then return the unit and giving set to the blood bank with the reaction form and send the samples the policy asks for. Keep monitoring and document the time you stopped."
+            },
+            {
+              "text": "What are the types of shock?",
+              "answer": "Hypovolaemic, cardiogenic, distributive (septic, anaphylactic and neurogenic) and obstructive. The first steps are the same in all of them, airway, oxygen, access and monitoring, and then the treatment is directed at the cause."
+            },
+            {
+              "text": "What is the normal range for the white blood cell count?",
+              "answer": "About 4,000 to 11,000 white cells per microlitre, or 4 to 11 times 10 to the ninth per litre. A rise suggests infection or inflammation and a fall suggests a marrow problem, a viral illness or a drug effect, and the differential matters as much as the total."
+            },
+            {
+              "text": "What is the Glasgow Coma Scale?",
+              "answer": "Eyes 1 to 4, verbal 1 to 5, motor 1 to 6, total 3 to 15. Record the components as well as the total, and treat 8 or below as an airway that needs immediate review."
+            },
+            {
+              "text": "What are the rights of medication administration?",
+              "answer": "Right patient, right drug, right dose, right route, right time, and then right documentation, right reason, right to refuse, right assessment before giving and right evaluation afterwards. Hospitals word the second five differently, so use your unit's list."
+            },
+            {
+              "text": "What is the pain scale?",
+              "answer": "A 0 to 10 numeric scale where the patient can use it, a faces scale for children or for adults who prefer it, and a behavioural tool such as PAINAD or CPOT where the patient cannot self-report. Assess at rest and on movement, and reassess after every intervention."
+            },
+            {
+              "text": "What is the tool for falls, and how do you prevent falls?",
+              "answer": "The tool is the one your hospital uses, commonly the Morse Fall Scale, done on admission and whenever the condition or the medicines change. Prevention follows the score: bed low with the brakes on, call bell in reach, non-slip footwear, assistance to the toilet, a clear floor, a review of sedatives, and checks at the interval the policy sets."
+            },
+            {
+              "text": "Which tool is used to assess bed sores?",
+              "answer": "Risk is assessed with a validated scale such as the Braden Scale, which scores sensory perception, moisture, activity, mobility, nutrition and friction and shear, with a lower score meaning higher risk."
+            },
+            {
+              "text": "Introduce yourself.",
+              "answer": "Your name, your training and how long you have been qualified, the unit you work in and one thing you do well, then why you applied here. Thirty to sixty seconds, then stop and let them ask."
+            },
+            {
+              "text": "What are the International Patient Safety Goals?",
+              "answer": "Identify patients correctly, improve effective communication, improve the safety of high-alert medications, ensure safe surgery, reduce the risk of health-care-associated infection, and reduce the risk of harm from falls. Each is met by a practice you can name at the bedside. That is the 7th-edition set; the 8th edition, effective 1 January 2025, has five goals, and falls moved out of the goals into AOP.02.00 as a fall-risk standard, so quote the set your hospital is surveyed against."
+            },
+            {
+              "text": "What are the 5 Moments of Hand Hygiene?",
+              "answer": "Before touching a patient, before a clean or aseptic procedure, after body fluid exposure risk, after touching a patient, and after touching the patient's surroundings. Alcohol rub unless the hands are visibly soiled, and gloves never replace it."
+            },
+            {
+              "text": "What are the types of isolation?",
+              "answer": "Standard precautions for everyone, then contact for organisms spread by touch, droplet for influenza and meningococcal disease, and airborne for tuberculosis, measles and varicella with a negative-pressure room and an FFP mask. Protective isolation protects a neutropenic patient from others."
+            },
+            {
+              "text": "What are the modes of the ventilator?",
+              "answer": "Volume control and pressure control where the machine delivers a set breath, SIMV which mixes set breaths with the patient's own, pressure support where every breath is the patient's with support added, and CPAP where the patient breathes against a continuous pressure."
+            },
+            {
+              "text": "What are the grades of bed sores, and how do you prevent them?",
+              "answer": "Stage 1 is non-blanchable erythema on intact skin, stage 2 is partial-thickness loss, stage 3 is full-thickness loss into fat, stage 4 exposes bone, tendon or muscle, unstageable is hidden by slough or eschar, and a deep tissue injury is persistent maroon or purple skin. Prevention is a risk assessment, repositioning on a documented schedule, a pressure-redistributing surface, skin kept clean and dry, nutrition, and inspection every shift of the heels, sacrum and skin under devices."
+            },
+            {
+              "text": "What is hypokalaemia and what is hyperkalaemia?",
+              "answer": "Hypokalaemia is a serum potassium below about 3.5 mmol/L: weakness, fatigue, constipation, ileus, and on the ECG flat T waves, ST depression and a U wave, with arrhythmia at the low end. Hyperkalaemia is above about 5.0 mmol/L: weakness, paraesthesia, and on the ECG tall tented T waves widening into a sine wave, which is a cardiac arrest risk. Both are treated by finding the cause and correcting it on a monitor, and never by a rapid intravenous bolus of potassium."
+            },
+            {
+              "text": "What are the vital signs and their normal ranges?",
+              "answer": "Respiratory rate 12 to 20, pulse 60 to 100 and regular, blood pressure around 120/80, oxygen saturation 95 to 100% on room air, temperature 36.0 to 37.5C, with pain and conscious level recorded. Read them as a set and as a trend rather than as five separate numbers."
+            },
+            {
+              "text": "What does high-alert medication mean, and give examples.",
+              "answer": "Medicines that carry a raised risk of serious harm when used wrongly, even when the error is small: insulin, heparin and other anticoagulants, concentrated potassium, opioids, chemotherapy and sedatives. They are stored separately, labelled clearly, and independently checked by a second nurse before they are given."
+            },
+            {
+              "text": "How do you prepare a patient before surgery?",
+              "answer": "Confirm the consent, the fasting, the site marking, the allergy band and the results, complete the checklist, stop or adjust the medicines the team listed, and send the notes and imaging with the patient. Record the baseline observations, and explain what will happen."
+            },
+            {
+              "text": "If a patient is wearing jewellery before surgery, what do you do?",
+              "answer": "Ask the patient to remove it, and record what was removed and who has it, because metal conducts diathermy current and a ring or a piercing can burn. If a ring will not come off, it is taped and the team is told rather than forced; a wedding ring is never cut without the patient's agreement where the policy allows taping."
+            },
+            {
+              "text": "When is consent taken?",
+              "answer": "Consent is taken before the procedure, by the person doing it or by a doctor who can explain it, once the patient has the information and the capacity to decide, and before any sedation that would remove that capacity. The nurse checks that it was taken, that it is signed, and that the patient understands what they signed, and escalates when any of those is missing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "al-salam",
+      "reported": [
+        {
+          "title": "Basic topics",
+          "questions": [
+            {
+              "text": "Vital signs",
+              "answer": "Respiratory rate 12 to 20, pulse 60 to 100 and regular, blood pressure around 120/80, oxygen saturation 95 to 100% on room air and temperature 36.0 to 37.5C, with pain and conscious level recorded alongside them. Read them as a set and as a trend, because a single set inside the range can hide a patient who is moving."
+            },
+            {
+              "text": "Glasgow Coma Scale (GCS)",
+              "answer": "Eyes 1 to 4, verbal 1 to 5, motor 1 to 6, total 3 to 15. Record the three components as well as the total, and treat 8 or below as an airway that needs immediate review."
+            },
+            {
+              "text": "Pain assessment",
+              "answer": "Ask the patient to rate it on a 0 to 10 scale, or a faces scale where that works better. Where they cannot self-report, use a behavioural tool such as PAINAD or CPOT, and reassess after every intervention to see whether it worked."
+            },
+            {
+              "text": "Fall risk assessment",
+              "answer": "Assess on admission and whenever the condition or the medicines change, using the tool the hospital uses, such as the Morse scale. The assessment is only worth the interventions that follow it: bed low with brakes on, call bell in reach, non-slip footwear, assistance to the toilet, and a review of sedatives."
+            },
+            {
+              "text": "Ten rights of medication administration",
+              "answer": "Right patient, right drug, right dose, right route, right time, right documentation, right reason, right to refuse, right assessment before giving, and right evaluation afterwards. Hospitals word the second five differently, so use your unit's list."
+            },
+            {
+              "text": "Five moments of hand hygiene",
+              "answer": "Before touching a patient, before a clean or aseptic procedure, after body fluid exposure risk, after touching a patient, and after touching the patient's surroundings. Alcohol rub unless the hands are visibly soiled or the patient has C. difficile, and gloves never replace it."
+            },
+            {
+              "text": "Deep vein thrombosis (DVT)",
+              "answer": "Assess the risk on admission: surgery, immobility, cancer, pregnancy, previous clot, oestrogen, obesity. Prophylaxis is mechanical (compression stockings, intermittent pneumatic compression) and pharmacological (low molecular weight heparin) as prescribed, plus early mobilisation and hydration. Watch for a unilateral swollen painful calf, and for breathlessness or chest pain, which mean the clot may already be in the lung."
+            },
+            {
+              "text": "Types of diabetes",
+              "answer": "Type 1, an autoimmune loss of insulin production; type 2, insulin resistance with a progressive loss of production; gestational diabetes in pregnancy; and the secondary forms from pancreatic disease, steroids or other endocrine causes. The type decides the treatment, and a patient on insulin needs to know what to do when they cannot eat."
+            },
+            {
+              "text": "Ventilation: modes and alarms",
+              "answer": "Modes are described by what is set and who triggers the breath: volume or pressure control, SIMV, pressure support and CPAP. A high-pressure alarm means something is obstructing: secretions, biting, bronchospasm, a kinked tube or a pneumothorax. A low-pressure or low-volume alarm means a leak or a disconnection. Look at the patient before the screen, then suction, reposition, check the circuit, and call for help if the patient is deteriorating."
+            },
+            {
+              "text": "Types of stroke",
+              "answer": "Ischaemic, from a thrombus or an embolus, which is most of them; haemorrhagic, either into the brain tissue or into the subarachnoid space; and a transient ischaemic attack, which resolves but is a warning. The distinction is made on the scan, and it decides whether thrombolysis is safe."
+            },
+            {
+              "text": "Central venous pressure (CVP)",
+              "answer": "The pressure in the vena cava and right atrium, reflecting right heart filling, normally about 2 to 8 mmHg. Read it as a trend alongside the urine output, the lactate and the clinical picture, never as a measurement of how much volume the patient has."
+            },
+            {
+              "text": "Total parenteral nutrition (TPN)",
+              "answer": "Given through a central line when the gut cannot be used. Monitor the glucose, electrolytes, renal and liver function and triglycerides on the schedule the team sets, keep the line dedicated and the dressing per policy, and never stop it abruptly, because a sudden withdrawal can cause hypoglycaemia."
+            },
+            {
+              "text": "Chronic obstructive pulmonary disease and pneumonia",
+              "answer": "In COPD the oxygen target is 88 to 92%, with bronchodilators, steroids and non-invasive ventilation if the pH is falling; a drowsy patient on oxygen needs a blood gas, not less oxygen. In pneumonia the priorities are cultures then antibiotics quickly, oxygen to target, fluids, analgesia and watching for sepsis."
+            },
+            {
+              "text": "High-alert medication and look-alike, sound-alike medicines (LASA)",
+              "answer": "High-alert medicines carry a raised risk of serious harm when used wrongly: insulin, heparin, concentrated potassium, opioids, chemotherapy and sedatives. They are stored separately, labelled clearly, checked independently by a second nurse and never left unattended. LASA pairs are separated on the shelf and flagged with tall-man lettering, so that two names that look alike cannot be picked up in a hurry."
+            },
+            {
+              "text": "Bed sores",
+              "answer": "Prevent them with a risk assessment, repositioning on a documented schedule, a pressure-redistributing surface, skin kept clean and dry, nutrition and hydration, and inspection every shift of the heels, sacrum and skin under devices. Once there is a wound, stage it, offload the pressure, dress it as the team orders and escalate for specialist review."
+            },
+            {
+              "text": "Types of intravenous fluids",
+              "answer": "Crystalloids first: 0.9% sodium chloride, Ringer's lactate or Hartmann's, and glucose solutions. They are isotonic, hypotonic or hypertonic to plasma, which decides where the fluid goes and what it does. Colloids are used in specific situations rather than as a default, and every fluid has a rate, an indication and a review time."
+            },
+            {
+              "text": "AVPU scale",
+              "answer": "Alert, responds to Voice, responds to Pain, Unresponsive. It is the quick first pass in an emergency; the Glasgow Coma Scale follows it when there is time to be precise."
+            },
+            {
+              "text": "Bundles of care",
+              "answer": "A small set of evidence-based steps, done together, that produces a better result than any one of them alone, with the compliance measured. The VAP, CLABSI and CAUTI bundles are the three a nurse meets most often."
+            },
+            {
+              "text": "Types of isolation",
+              "answer": "Standard precautions for everyone, then contact for organisms spread by touch, droplet for influenza and meningococcal disease, and airborne for tuberculosis, measles and varicella with a negative-pressure room and an FFP mask. Protective isolation is for a neutropenic patient who needs protecting from others."
+            },
+            {
+              "text": "Arterial blood gases (ABG)",
+              "answer": "Look at the pH first: below 7.35 is acid, above 7.45 is alkaline. Then the carbon dioxide, which is respiratory, and the bicarbonate or base excess, which is metabolic, and decide which of them explains the pH. Then the oxygen, the lactate, and whether the body has compensated."
+            },
+            {
+              "text": "Diabetic ketoacidosis (DKA)",
+              "answer": "Fluids first with 0.9% saline, then an insulin infusion once the potassium is known to be above about 3.3, with hourly glucose and two-hourly potassium. Add dextrose when the glucose falls to about 14 mmol/L, continue the insulin until the ketones clear, and look for the precipitating cause, which is often infection or missed insulin."
+            },
+            {
+              "text": "ISBAR handover tool",
+              "answer": "Identify yourself, the patient and the ward; the Situation and what is wrong now; the Background that matters; your Assessment; and a Recommendation, which is what you want the person to do. Read back what was agreed."
+            },
+            {
+              "text": "International Patient Safety Goals (IPSG)",
+              "answer": "Identify patients correctly, improve effective communication, improve the safety of high-alert medications, ensure safe surgery, reduce the risk of health-care-associated infection, and reduce the risk of harm from falls. Each is met by a practice you can name at the bedside. That is the 7th-edition set; the 8th edition, effective 1 January 2025, has five goals, and falls moved out of the goals into AOP.02.00 as a fall-risk standard, so quote the set your hospital is surveyed against."
+            },
+            {
+              "text": "Blood transfusion and its complications",
+              "answer": "Check the order, consent and baseline observations, then do the bedside identity and unit check with a second nurse and stay with the patient for the first fifteen minutes. Complications include an acute haemolytic reaction, febrile non-haemolytic reactions, allergic reactions and anaphylaxis, transfusion-related acute lung injury, circulatory overload and delayed haemolysis. Any of them starts the same way: stop the transfusion, keep the line patent with saline, assess, call the doctor, and return the unit to the blood bank."
+            },
+            {
+              "text": "Types of shock",
+              "answer": "Hypovolaemic, cardiogenic, distributive (septic, anaphylactic and neurogenic) and obstructive. The treatment differs but the first steps do not: airway, oxygen, monitoring, access, and treating the cause."
+            },
+            {
+              "text": "Cardiopulmonary resuscitation (CPR)",
+              "answer": "Check the response and the breathing, call for help, and start compressions at 100 to 120 a minute, 5 to 6 cm deep, with 30 compressions to 2 ventilations. Attach the defibrillator as soon as it arrives, shock a shockable rhythm, and give adrenaline and look for reversible causes on the algorithm your hospital uses."
+            },
+            {
+              "text": "Emergency codes",
+              "answer": "Hospitals use colour codes for a cardiac arrest, fire, a missing or abducted infant, a violent person, a bomb threat or a hazardous spill. The colours differ between hospitals and countries, so the answer that matters is knowing your own hospital's list and where the policy is kept."
+            },
+            {
+              "text": "Myocardial infarction, atrial fibrillation and ventricular fibrillation",
+              "answer": "In infarction, an ECG within ten minutes, aspirin, and reperfusion by PCI within 90 minutes. In atrial fibrillation, rate or rhythm control and an assessment of stroke risk for anticoagulation. Ventricular fibrillation is a cardiac arrest and needs immediate defibrillation."
+            },
+            {
+              "text": "Pre-operative and post-operative nursing care",
+              "answer": "Before: confirm the consent, the fasting, the site marking, the allergy band, the results and the checklist, and send the notes and imaging with the patient. After: airway and breathing first, then observations, pain, wound and drains, fluid balance, early mobilisation, and prophylaxis against clots and pressure injury."
+            },
+            {
+              "text": "Allergy testing",
+              "answer": "Skin prick testing for immediate allergy, intradermal testing for drugs and venoms, patch testing for delayed contact allergy, and specific IgE blood tests where skin testing is unsafe. Testing carries a risk of anaphylaxis, so it happens where resuscitation equipment and adrenaline are immediately available."
+            }
+          ]
+        },
+        {
+          "title": "What they said to focus on",
+          "questions": [
+            {
+              "text": "All the care bundles, especially the VAP, CLABSI and CAUTI bundles.",
+              "answer": "VAP: head up 30 to 45 degrees, daily sedation interruption and a breathing trial, oral care, subglottic suction, no routine circuit changes. CLABSI: hand hygiene, full sterile barrier, chlorhexidine, best site, daily review, scrub the hub. CAUTI: catheter only when indicated, aseptic insertion, closed drainage with the bag below the bladder, daily review and early removal."
+            },
+            {
+              "text": "Arrhythmias: how to read the rhythm and what to do about it.",
+              "answer": "Read the rate, whether the rhythm is regular, whether there is a P wave before every QRS, the PR interval and the width of the QRS. Then look at the patient: a pulse, a blood pressure, chest pain, consciousness. A patient with a fast rhythm and no output is an arrest; an unstable patient with a pulse needs synchronised cardioversion; a stable one needs the drug and the review the protocol names."
+            },
+            {
+              "text": "How to deal with the patient and how to give medicines by the right and safe route.",
+              "answer": "Explain what you are giving and why, check the identity and the allergy band at the bedside, and confirm the route against the prescription rather than assuming it. Different routes need different preparations: a drug made for oral use cannot be given intravenously, and an intravenous drug is given at the rate the label states, with the line flushed between incompatible medicines."
+            },
+            {
+              "text": "ABG questions and worked exercises.",
+              "answer": "Work in the same order every time: pH, then carbon dioxide, then bicarbonate or base excess, then oxygen and lactate, then compensation. For example, a pH of 7.25 with a carbon dioxide of 8.0 kPa and a bicarbonate of 28 is a respiratory acidosis with partial metabolic compensation, and it points at a patient who is not ventilating."
+            },
+            {
+              "text": "The International Patient Safety Goals in detail.",
+              "answer": "Each goal has a practice attached: two identifiers at the bedside for identification; a read-back for verbal and telephone orders; independent double checks and clear labelling for high-alert medicines; a time-out with the site marked for surgery; hand hygiene and aseptic technique for infection; and a falls risk assessment with the interventions that follow it. That is the 7th-edition set; the 8th edition, effective 1 January 2025, has five goals, and falls moved out of the goals into AOP.02.00 as a fall-risk standard, so quote the set your hospital is surveyed against."
+            },
+            {
+              "text": "Infection control and standard precautions.",
+              "answer": "Hand hygiene, gloves, gown, mask and eye protection according to the risk, safe sharps handling and disposal, waste segregation, spill management and clean linen, applied to every patient whatever their diagnosis is believed to be. Transmission-based precautions are added on top when the organism is known."
+            },
+            {
+              "text": "Pressure sore grades, and the care and treatment protocol for each grade.",
+              "answer": "Stage 1 is non-blanchable erythema on intact skin: offload and inspect. Stage 2 is partial-thickness loss: a dressing that keeps the wound moist and the pressure off. Stage 3 and 4 are full-thickness, with stage 4 exposing bone, tendon or muscle: specialist wound care, debridement as ordered and a pressure-redistributing surface. Unstageable wounds need the slough or eschar removed before they can be graded, and a deep tissue injury is watched closely because it may deteriorate."
+            },
+            {
+              "text": "Oral care, especially for patients on a ventilator.",
+              "answer": "Brush the teeth and clean the mouth on the schedule the policy sets, commonly every four to six hours, with the antiseptic solution the unit uses, suctioning as needed and keeping the head of the bed up. Oral care is part of the ventilator bundle because the mouth is where the organisms that cause ventilator-associated pneumonia collect."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
