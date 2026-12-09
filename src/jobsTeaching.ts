@@ -24,6 +24,11 @@ export type TeachingRow = {
   deadline: string;
   source: string;
   sector: string;
+  /* the academic track carries four more fields than the teaching one */
+  level?: string;
+  department?: string;
+  eligibility?: string;
+  qualification?: string;
 };
 
 export type TeachingDoc = {
@@ -104,6 +109,10 @@ export function normaliseTeaching(raw: any): { doc: TeachingDoc; skipped: number
       deadline: str(j?.deadline),
       source: str(j?.source),
       sector: str(j?.sector),
+      level: str(j?.level),
+      department: str(j?.department),
+      eligibility: str(j?.eligibility),
+      qualification: str(j?.qualification),
     });
   }
 
@@ -128,10 +137,16 @@ export function normaliseTeaching(raw: any): { doc: TeachingDoc; skipped: number
   };
 }
 
-export async function loadTeaching(): Promise<TeachingState> {
+/** a row whose eligibility names a nationality is closed to most readers; `Open` is not */
+export const isRestricted = (row: TeachingRow) => {
+  const e = (row.eligibility || '').trim();
+  return e !== '' && !/^open$/i.test(e);
+};
+
+export async function loadTeaching(path = 'jobs/teaching/index.json'): Promise<TeachingState> {
   let res: Response;
   try {
-    res = await fetch(`${BASE}jobs/teaching/index.json`, { cache: 'no-cache' });
+    res = await fetch(`${BASE}${path}`, { cache: 'no-cache' });
   } catch (e: any) {
     return { kind: 'error', detail: String(e?.message || e) };
   }
