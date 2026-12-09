@@ -44,6 +44,19 @@
   'use strict';
   var B = location.pathname.replace(/redeem\/.*$/, '');
   var line = document.getElementById('line');
+
+  /* This page loads the accounts module, so it needs the accounts stylesheet. It used to ask for
+     neither: signed out, the module opened its sign-in box with no CSS at all, and the only thing
+     that showed was raw headings and a heart icon at its natural width. Linked here, before the
+     modules run, so the box is dressed the first time it paints. */
+  function linkCss(href) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = href;
+    document.head.appendChild(l);
+  }
+  linkCss(B + 'auth/ng-auth.css');
+  linkCss(B + 'auth/ng-redeem.css');
   var tries = 0;
 
   function codeFromUrl() {
