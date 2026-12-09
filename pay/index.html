@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pay by transfer · NurseGulf</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<!--
+  NurseGulf - paying for a term by transfer.
+
+  THE SHAPE OF THIS. The money moves outside the site. This page shows where to send it, gives the
+  order a reference the owner can match to a bank statement, and records that the buyer says they
+  have sent it. It does not take money and it does not grant access: the account is upgraded when
+  the owner confirms the transfer arrived, at /admin/orders.
+
+  NO CARD DATA. There is no card field on this page, no card number, no CVV, no expiry, and no
+  token. That is not a gap to fill later: the site will never hold card data, so nothing here is
+  shaped to receive it. The build check scripts/no-card-form-test.mjs fails on a card-shaped input
+  anywhere in src/ or public/.
+
+  ONE CONSTANT. TRANSFER below is the only place the transfer details live. It ships empty on
+  purpose: an invented account number is a payment that goes to a stranger. Fill it in once, from
+  his own message, and the page is live.
+-->
+<style>
+  :root {
+    --c-bg: #070d10;
+    --c-bg-2: #0a1418;
+    --c-surface: rgba(220, 238, 242, .045);
+    --c-surface-2: rgba(220, 238, 242, .07);
+    --c-line: rgba(220, 238, 242, .10);
+    --c-line-strong: rgba(220, 238, 242, .18);
+    --c-ink: #dceef2;
+    --c-ink-2: #aac4c8;
+    --c-ink-3: #7f979b;
+    --c-accent: #139487;
+    --c-accent-bright: #2dd4bf;
+    --c-accent-soft: rgba(19, 148, 135, .16);
+    --c-warn: #f5b761;
+    --c-warn-soft: rgba(245, 183, 97, .10);
+    --c-ok: #34d399;
+    --r-3: 14px; --r-4: 18px; --r-5: 24px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; background: radial-gradient(900px 420px at 50% -160px, rgba(45, 212, 191, .09), transparent 70%), var(--c-bg);
+    color: var(--c-ink);
+    font: 16px/1.6 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 28px 18px 64px; }
+  h1 { font: 800 30px/1.15 'Plus Jakarta Sans Variable', system-ui, sans-serif; letter-spacing: -.03em; margin: 0 0 10px; }
+  .lede { color: var(--c-ink-2); margin: 0 0 24px; }
+  .kicker { display: inline-block; margin: 0 0 10px; font: 700 11px/1 inherit; letter-spacing: .1em; text-transform: uppercase; color: var(--c-accent-bright); }
+  .card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-4); padding: 18px; margin: 0 0 16px; }
+  h2 { font: 800 20px/1.3 'Plus Jakarta Sans Variable', system-ui, sans-serif; letter-spacing: -.02em; margin: 0 0 12px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--c-ink-3); font-size: 14px; }
+  .plans { display: grid; gap: 10px; }
+  @media (min-width: 620px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+  .plan {
+    display: grid; gap: 2px; text-align: left; cursor: pointer; font: inherit; color: inherit;
+    background: var(--c-surface-2); border: 1px solid var(--c-line); border-radius: var(--r-3); padding: 14px;
+    transition: border-color .18s cubic-bezier(.4,0,.2,1), background .18s cubic-bezier(.4,0,.2,1);
+  }
+  .plan:hover { border-color: var(--c-line-strong); }
+  .plan[aria-pressed="true"] { border-color: var(--c-accent-bright); background: var(--c-accent-soft); }
+  .plan b { font: 700 17px/1.3 inherit; }
+  .plan span { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .plan em { font-style: normal; font-size: 13px; color: var(--c-ink-3); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: 700 15px/1 inherit; height: 50px; padding: 0 22px; border-radius: var(--r-3); cursor: pointer;
+    background: var(--c-accent); color: #eafcf9; border: 1px solid var(--c-accent);
+    transition: background .18s cubic-bezier(.4,0,.2,1), border-color .18s;
+  }
+  .btn:hover { background: #17a596; border-color: #17a596; }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--c-ink-2); border-color: var(--c-line-strong); }
+  .ref {
+    display: block; margin: 6px 0 14px; padding: 14px 16px; border-radius: var(--r-3);
+    background: var(--c-surface-2); border: 1px dashed var(--c-accent-bright);
+    font: 700 22px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+    letter-spacing: .06em; color: var(--c-ink); white-space: nowrap; direction: ltr; unicode-bidi: isolate;
+  }
+  .label { font: 700 11px/1 inherit; letter-spacing: .1em; text-transform: uppercase; color: var(--c-ink-3); display: block; margin: 0 0 6px; }
+  .kv { display: grid; gap: 10px; margin: 0 0 4px; }
+  .kv div { display: grid; gap: 2px; }
+  .kv dt { font: 700 11px/1 inherit; letter-spacing: .1em; text-transform: uppercase; color: var(--c-ink-3); }
+  .kv dd { margin: 0; font: 600 16px/1.5 inherit; word-break: break-word; }
+  .notice { border-radius: var(--r-3); padding: 14px 16px; background: var(--c-warn-soft); border: 1px solid rgba(245,183,97,.3); color: #f7d3a3; font-size: 14px; }
+  .ok { border-radius: var(--r-3); padding: 14px 16px; background: rgba(52,211,153,.10); border: 1px solid rgba(52,211,153,.3); color: #6ee7b7; font-size: 14px; }
+  .orders { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .orders li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--c-line); font-size: 14px; }
+  .orders li:first-child { border-top: 0; padding-top: 0; }
+  .orders b { font: 700 15px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; }
+  .hide { display: none !important; }
+  .foot { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--c-line); color: var(--c-ink-3); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="kicker">NurseGulf</span>
+  <h1>Pay by transfer</h1>
+  <p class="lede" id="lede">Send the amount from your bank or InstaPay, press the button, and your account opens as soon as the transfer is confirmed. Normally within a day.</p>
+
+  <div id="gate" class="card hide">
+    <h2>Sign in first</h2>
+    <p>An order belongs to an account, so this page needs you signed in. <a href="../" style="color:var(--c-accent-bright)">Go to the site</a>, sign in, then come back.</p>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="card hide" id="closed">
+      <h2>Payments open shortly</h2>
+      <p>The transfer details are being finalised, so nothing can be sent yet and nothing is due. No order can be placed until they are published.</p>
+      <p class="muted">Everything else on the site is unaffected. If you have already written to us about a term, that still stands.</p>
+    </div>
+    <div class="card" id="choose">
+      <h2>Choose the term</h2>
+      <div class="plans" id="plans" role="group" aria-label="Term"></div>
+      <p class="muted" style="margin:12px 0 0">One payment. No renewal, no card on file, nothing taken automatically.</p>
+    </div>
+
+    <div class="card" id="send">
+      <h2>Send it here</h2>
+      <dl class="kv" id="transfer"></dl>
+      <p id="transferNote" class="notice hide"></p>
+    </div>
+
+    <div class="card" id="press">
+      <h2>Then press this</h2>
+      <p>Pressing it records your order and gives you a reference. It does not take any money and it does not open the account by itself.</p>
+      <button class="btn" id="paid" type="button">I have paid</button>
+    </div>
+
+    <div class="card hide" id="done">
+      <h2>Your order is recorded</h2>
+      <span class="label">Your reference</span>
+      <span class="ref" id="ref" dir="ltr"></span>
+      <p id="doneWhat"></p>
+      <p class="muted" id="doneWhen"></p>
+      <p class="muted" id="doneExpiry"></p>
+      <p class="ok">Put the reference in the transfer description if your bank allows it. It is how the payment is matched to you rather than to a screenshot.</p>
+    </div>
+
+    <div class="card">
+      <h2>Your orders</h2>
+      <ul class="orders" id="orders"><li class="muted">Loading…</li></ul>
+    </div>
+  </div>
+
+  <p class="foot">Team NurseGulf</p>
+</div>
+
+<script src="../auth/vendor/supabase.js"></script>
+<script src="../auth/config.js"></script>
+<script>
+(function () {
+  /* ------------------------------------------------------------------ the one constant
+     Fill these four from his own message. Empty is deliberate: a made-up account number is a
+     payment that lands in a stranger's account. While they are empty the page says so and still
+     records the order, because the order is what holds the queue in the right shape. */
+  var TRANSFER = {
+    vodafone: '01042204019', /* Vodafone Cash, given by the owner on 9 December 2026 */
+    instapay: '',        /* e.g. 'nursegulf@instapay' */
+    iban: '',            /* e.g. 'EG38 0019 0005 0000 0000 2631 8' */
+    accountName: '',     /* the name on the account, as the bank shows it */
+    bank: ''             /* optional: which bank or wallet */
+  };
+
+  var PLANS = [
+    { id: 'quarterly',   label: 'Quarterly',  amount: 400,  months: 3,  per: 'three months' },
+    { id: 'semi_annual', label: 'Six months', amount: 700,  months: 6,  per: 'six months' },
+    { id: 'annual',      label: 'Annual',     amount: 1200, months: 12, per: 'twelve months' }
+  ];
+
+  var CFG = window.NURSEGULF_AUTH || {};
+  var chosen = PLANS[0];
+  var $ = function (id) { return document.getElementById(id); };
+
+  if (!window.supabase || typeof window.supabase.createClient !== 'function' || !CFG.supabaseUrl) {
+    $('gate').classList.remove('hide');
+    $('gate').querySelector('h2').textContent = 'The page did not load';
+    return;
+  }
+
+  var client = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: 'pkce', storageKey: 'nursegulf-auth' }
+  });
+
+  var money = function (n, cur) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' ' + cur; };
+  var when = function (iso) { return String(iso || '').slice(0, 16).replace('T', ' '); };
+
+  function renderPlans() {
+    var box = $('plans');
+    box.innerHTML = '';
+    PLANS.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'plan';
+      b.setAttribute('aria-pressed', String(p.id === chosen.id));
+      var t = document.createElement('b'); t.textContent = p.label;
+      var a = document.createElement('span'); a.textContent = money(p.amount, 'EGP');
+      var e = document.createElement('em'); e.textContent = p.per;
+      b.appendChild(t); b.appendChild(a); b.appendChild(e);
+      b.addEventListener('click', function () { chosen = p; renderPlans(); });
+      box.appendChild(b);
+    });
+  }
+
+  /* The page does not take orders while there is nowhere to send the money. A live pay page with an
+     empty transfer box tells a paying customer the account does not exist, which is worse than a
+     page that says it opens shortly. Filling TRANSFER is the only thing that opens it. */
+  function openForBusiness() {
+    var filled = !!(TRANSFER.vodafone || TRANSFER.instapay || TRANSFER.iban);
+    $('closed').classList.toggle('hide', filled);
+    $('choose').classList.toggle('hide', !filled);
+    $('send').classList.toggle('hide', !filled);
+    $('press').classList.toggle('hide', !filled);
+    $('lede').textContent = filled
+      ? 'Send the amount by Vodafone Cash, InstaPay or bank transfer, press the button, and your account opens as soon as the transfer is confirmed. Normally within a day.'
+      : 'Payments are not open yet. Nothing is due, no order can be placed, and everything else on the site is unaffected.';
+    return filled;
+  }
+
+  function renderTransfer() {
+    var dl = $('transfer');
+    dl.innerHTML = '';
+    if (!openForBusiness()) return;
+    var pairs = [
+      ['Vodafone Cash', TRANSFER.vodafone],
+      ['InstaPay', TRANSFER.instapay],
+      ['IBAN', TRANSFER.iban],
+      ['Account name', TRANSFER.accountName],
+      ['Bank', TRANSFER.bank]
+    ];
+    pairs.forEach(function (pair) {
+      if (!pair[1]) return;
+      var d = document.createElement('div');
+      var dt = document.createElement('dt'); dt.textContent = pair[0];
+      var dd = document.createElement('dd'); dd.textContent = pair[1];
+      d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
+    });
+  }
+
+  function renderOrders(rows) {
+    var ul = $('orders');
+    ul.innerHTML = '';
+    if (!rows || !rows.length) {
+      ul.innerHTML = '<li class="muted">No orders yet.</li>';
+      return;
+    }
+    rows.forEach(function (r) {
+      var li = document.createElement('li');
+      var ref = document.createElement('b'); ref.textContent = r.reference;
+      var what = document.createElement('span');
+      what.textContent = money(r.amount, r.currency) + ' · ' + String(r.plan).replace('_', ' ') + ' · ' + when(r.created_at);
+      var state = document.createElement('span');
+      state.className = 'muted';
+      state.textContent = r.status === 'confirmed'
+        ? 'Confirmed' + (r.confirmed_at ? ' ' + when(r.confirmed_at) : '') + '. Your account is open.'
+        : r.status === 'pending'
+          ? 'Waiting for the transfer to be confirmed.' + (r.expires_at ? ' Lapses on ' + when(r.expires_at) + ' if it has not arrived.' : '')
+        : r.status === 'rejected' ? 'Closed' + (r.close_reason ? ': ' + r.close_reason : '.')
+        : 'Expired before it arrived.';
+      li.appendChild(ref); li.appendChild(what); li.appendChild(state);
+      ul.appendChild(li);
+    });
+  }
+
+  function loadOrders() {
+    client.rpc('ng_my_orders').then(function (res) {
+      if (res.error) { $('orders').innerHTML = '<li class="muted">Your orders could not be read just now.</li>'; return; }
+      var rows = res.data;
+      if (typeof rows === 'string') { try { rows = JSON.parse(rows); } catch (e) { rows = []; } }
+      renderOrders(rows || []);
+    });
+  }
+
+  $('paid').addEventListener('click', function () {
+    var btn = $('paid');
+    btn.disabled = true;
+    btn.textContent = 'Recording…';
+    client.rpc('ng_place_order', { p_plan: chosen.id }).then(function (res) {
+      btn.disabled = false;
+      btn.textContent = 'I have paid';
+      if (res.error) {
+        var p = document.createElement('p');
+        p.className = 'notice';
+        p.textContent = 'The order did not go through. Nothing has been recorded and nothing is due. Try again, or write to nursegulf.eg@gmail.com.';
+        $('done').classList.remove('hide');
+        $('done').parentNode.insertBefore(p, $('done'));
+        return;
+      }
+      var o = res.data;
+      if (typeof o === 'string') { try { o = JSON.parse(o); } catch (e) { o = {}; } }
+      $('done').classList.remove('hide');
+      $('ref').textContent = o.reference || '';
+      $('doneWhat').textContent = 'You are recorded for ' + money(o.amount, o.currency) + ', ' + String(o.plan || chosen.id).replace('_', ' ') + '.';
+      $('doneWhen').textContent = 'Send the transfer with that reference, then wait: the account opens the moment it is confirmed, and the promise is within 24 hours. Nothing else is needed from you.';
+      $('doneExpiry').textContent = o.expires_at
+        ? 'If nothing arrives by ' + when(o.expires_at) + ' this order lapses by itself. You will not be charged, nothing is owed, and you can place another then.'
+        : '';
+      loadOrders();
+      $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  renderPlans();
+  renderTransfer();
+
+  client.auth.getSession().then(function (res) {
+    var session = res && res.data ? res.data.session : null;
+    if (!session || !session.user) { $('gate').classList.remove('hide'); return; }
+    $('app').classList.remove('hide');
+    loadOrders();
+  });
+})();
+</script>
+</body>
+</html>
