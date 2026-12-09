@@ -141,6 +141,16 @@ export function Credits() {
       </ul>
 
       <h2 className="credit-sec">Hospital images on the interview pages</h2>
+      <p className="ui-note">
+        A thin card is usually a decision. Where a hospital publishes its own patients, as a
+        children's hospital or a burns hospital does, those photographs stay off this site: the
+        people in them never agreed to be here. The card then shows what the hospital does publish
+        of its buildings, wards and rooms, and where it publishes no photograph of its building at
+        all, its own mark stands in that space. Six hospitals in this collection publish mostly
+        patients, so their pages carry fewer photographs than the rest: Hospital 57357, Al Nas,
+        Ahl Masr and Baheya in Egypt, Royale Hayat in Kuwait, and King Abdullah Medical City in
+        Riyadh.
+      </p>
       {BY_HOST.map((g) => (
         <section key={g.host} className="credit-src">
           <h3 className="credit-host">{g.host}</h3>
