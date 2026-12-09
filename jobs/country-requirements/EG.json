@@ -1,0 +1,29 @@
+{
+  "rules": "see RULES.md in this directory, seven rules that apply to every country file here",
+  "rule_no_country_level_figures": "no country-level figure where the country sets the figure per category: every figure in this file carries the category it belongs to. See RULES.md rule 1.",
+  "country": "EG",
+  "profession": "nursing",
+  "built_at": "2026-12-09",
+  "country_layer": {
+    "regulated": {
+      "value": "regulated",
+      "verified": true,
+      "statement": "Egypt regulates the nursing professions through a syndicate created by Law 155 of 1976, published in the Official Gazette on 9 November 1976, alongside the Ministry of Health and Population.",
+      "cite": "https://nazra.org/sites/nazra/files/attachments/q_a_law_on-_nursing_professions_syndicate_en.pdf",
+      "verified_at": "2026-12-09"
+    },
+    "route": {
+      "verified": false,
+      "regulated": "regulated",
+      "statement": "the syndicate exists by law and its stated purpose is to organize members of the profession and advance its standards",
+      "cite": "https://nazra.org/sites/nazra/files/attachments/q_a_law_on-_nursing_professions_syndicate_en.pdf",
+      "caveat": "the licence route itself was not read: neither the Ministry's licensing requirement nor the syndicate's membership conditions were read on an official page, so no degree, experience, exam or language figure is claimed. The source read is a civil-society Q&A on the law, not a regulator's page, and is cited as such."
+    },
+    "language": {
+      "verified": false,
+      "level": null,
+      "caveat": "not read"
+    },
+    "postings_note": "4 postings in the feed"
+  }
+}

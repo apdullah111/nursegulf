@@ -1,0 +1,30 @@
+{
+  "rules": "see RULES.md in this directory, seven rules that apply to every country file here",
+  "rule_no_country_level_figures": "no country-level figure where the country sets the figure per category: every figure in this file carries the category it belongs to. See RULES.md rule 1.",
+  "country": "LB",
+  "profession": "nursing",
+  "built_at": "2026-12-09",
+  "country_layer": {
+    "regulated": {
+      "value": "regulated",
+      "verified": true,
+      "statement": "Lebanon licenses nursing through the Ministry of Public Health, with a permit to practise (izn muzawalat al-mihna) and the Order of Nurses publishing the required documents.",
+      "cite": "http://orderofnurses.org.lb/PDF/III.6.d%20-%20PDF%20_%20%D8%A7%D8%B0%D9%86%20%D9%85%D8%B2%D8%A7%D9%88%D9%84%D8%A9%20%D9%85%D9%87%D9%86%D8%A9%20%D8%A7%D9%84%D8%AA%D9%85%D8%B1%D9%8A%D8%B6.pdf",
+      "verified_at": "2026-12-09"
+    },
+    "route": {
+      "verified": true,
+      "regulated": "regulated",
+      "statement": "applications for the permit to practise are submitted to the Ministry of Public Health with supporting documents. For holders of a university degree in the nursing sciences the list includes evidence of passing the Colloquium examination and a certified copy of the qualification.",
+      "cite": "http://orderofnurses.org.lb/PDF/III.6.d%20-%20PDF%20_%20%D8%A7%D8%B0%D9%86%20%D9%85%D8%B2%D8%A7%D9%88%D9%84%D8%A9%20%D9%85%D9%87%D9%86%D8%A9%20%D8%A7%D9%84%D8%AA%D9%85%D8%B1%D9%8A%D8%B6.pdf",
+      "verified_at": "2026-12-09",
+      "caveat": "the document lists documents for more than one qualification level and the extraction read only the university-degree section, so the requirement for other levels is not recorded, and no experience or language figure is claimed."
+    },
+    "language": {
+      "verified": false,
+      "level": null,
+      "caveat": "not read"
+    },
+    "postings_note": "4 postings in the feed"
+  }
+}

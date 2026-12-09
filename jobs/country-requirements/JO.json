@@ -1,0 +1,29 @@
+{
+  "rules": "see RULES.md in this directory, seven rules that apply to every country file here",
+  "rule_no_country_level_figures": "no country-level figure where the country sets the figure per category: every figure in this file carries the category it belongs to. See RULES.md rule 1.",
+  "country": "JO",
+  "profession": "nursing",
+  "built_at": "2026-12-09",
+  "country_layer": {
+    "regulated": {
+      "value": "regulated",
+      "verified": true,
+      "statement": "Jordan regulates nursing through the Jordanian Nursing Council, which publishes licensure examinations and their content blueprints.",
+      "cite": "https://jnc.gov.jo/EN/Pages/Licensure_Exams",
+      "verified_at": "2026-12-09"
+    },
+    "route": {
+      "verified": false,
+      "regulated": "regulated",
+      "statement": "a licensure examination is published by the Council, with a page for exam content and blueprint",
+      "cite": "https://jnc.gov.jo/EN/Pages/Licensure_Exams",
+      "caveat": "the exam page itself states no eligibility, degree or experience requirement; the Council's requirement pages for each nursing category were not read, so no route, degree or years figure is claimed."
+    },
+    "language": {
+      "verified": false,
+      "level": null,
+      "caveat": "not read"
+    },
+    "postings_note": "4 postings in the feed"
+  }
+}
