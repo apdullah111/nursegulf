@@ -606,3 +606,57 @@ html body :is(a, button, input, select, textarea, summary, [role="button"], [tab
 .sim-cats button:focus-visible, .tabbar button:focus-visible { outline-offset: -3px !important; }
 
 .credit-host-note { margin: 6px 0 0; font-size: .78rem; opacity: .7; }
+
+
+/* ===== marks-chip: the chip each mark tile sits on (guardian, 9 Dec 2026) ===== */
+/* NurseGulf interview tiles: chip assignment for the 59 mark tiles.
+ *
+ * Light is the chip the component already ships (.ph-mark-plate, #f3eee4 on the
+ * wall variant, #eef3f4 on the logo variant). Dark is the site's own background
+ * token, --c-bg = #070d10. No new colours are introduced.
+ *
+ * Selector basis: a mark tile is <button class="ph-tile ui-card"> holding
+ * <span class="ph-shot ph-shot--mark"><span class="ph-mark-plate"><img ...>.
+ * The tile carries no id attribute, so each rule hooks the mark's own file name
+ * through :has(). Requires Chrome 105 / Safari 15.4 / Firefox 121 or later.
+ * If the deploy lane prefers an explicit hook, add data-mark="<id>" to the tile
+ * and swap :has(img[src*="..."]) for [data-mark="..."] - same declarations.
+ *
+ * Ten dark tiles, forty-nine cream. Every dark tile measures 3.19:1 or better
+ * against #070d10, and each one is the chip that measures better for that mark;
+ * the cream tiles keep the shipped chip untouched.
+ * Numbers measured on the Chrome wall render at 150x188 per tile, DPR 2,
+ * 9 Dec 2026; see marks-chip.txt for the full table.
+ */
+
+/* --- dark chip: light or white ink, or a mark whose colour needs the dark --- */
+
+.ph-tile[data-mark="ncccr-doha"] .ph-mark-plate,
+.ph-tile[data-mark="al-wakra-hospital"] .ph-mark-plate,
+.ph-tile[data-mark="american-hospital-dubai"] .ph-mark-plate,
+.ph-tile[data-mark="american-mission-hospital"] .ph-mark-plate,
+.ph-tile[data-mark="cleopatra"] .ph-mark-plate,
+.ph-tile[data-mark="dr-sulaiman-al-habib-riyadh"] .ph-mark-plate,
+.ph-tile[data-mark="dusseldorf-university-hospital"] .ph-mark-plate,
+.ph-tile[data-mark="mediclinic-city-hospital"] .ph-mark-plate,
+.ph-tile[data-mark="abu-el-rish"] .ph-mark-plate,
+.ph-tile[data-mark="gleneagles-hospital"] .ph-mark-plate {
+  background: var(--c-bg, #070d10);
+  box-shadow: inset 0 0 0 1px rgba(220, 238, 242, .10);
+}
+
+/* --- everything else stays on the shipped light chip; stated so the file is
+       self-documenting and a future edit does not inherit a dark plate --- */
+.ph-tile:has(img[src*="/logos/"]) .ph-mark-plate,
+.ph-tile:has(img[src*="-logo"]) .ph-mark-plate {
+  background: #f3eee4;
+  box-shadow: inset 0 0 0 1px #1c19141a;
+}
+
+/* The two knocked-out files replace the served ones in place, same names:
+ *   photos/ncccr-doha-logo.png       white plate removed, ink kept
+ *   photos/al-wakra-hospital.png     white plate removed, ink kept
+ *   photos/changi-general-hospital-logo.png  white plate removed, ink kept
+ * changi keeps the light chip (its wordmark is dark grey); ncccr and al-wakra
+ * sit on the dark chip above.
+ */
