@@ -78,6 +78,10 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 | LAU MC | LB | 4 | *unread* | Site sits behind a WAF; the terms page has not been reached. | not read |
 | Bahrain Specialist Hospital | BH | 3 | *unread* | Site does not answer at all; passed to the deploy line as a dead domain. | not read |
 
+A country with no rows we can carry does not appear in the country filter. Its absence is a statement,
+not a hole: the reason for every one of them is in the lists above - a prohibition, a wall, or a terms page
+nobody has read yet - and the country comes back the moment it has a row we can stand behind.
+
 ## Boards in the feed
 
 ### Saudi Arabia (SA) - 36 postings
