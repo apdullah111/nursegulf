@@ -128,10 +128,10 @@
   "notes": "notes.json",
   "counts": {
     "gulf": {
-      "adult": 638,
-      "maternal_child": 519,
+      "adult": 555,
+      "maternal_child": 511,
       "fundamentals": 338,
-      "management": 164
+      "management": 162
     },
     "nclex": {
       "physiological_adaptation": 278,
@@ -155,7 +155,7 @@
         "gastrointestinal": 20,
         "critical_care": 1,
         "oncology": 9,
-        "psychiatric": 89,
+        "psychiatric": 6,
         "musculoskeletal": 11,
         "haematology": 2,
         "infectious_disease": 1,
@@ -761,7 +761,7 @@
         "newborn_infection_findings": 1,
         "newborn_findings_matrix": 1,
         "paediatric_surgical": 72,
-        "gynecology": 40,
+        "gynecology": 32,
         "paediatric_medical": 23,
         "immunisation": 4,
         "neonatal_surgical_conditions": 6
@@ -1062,7 +1062,7 @@
         "handover_content": 1,
         "responding_to_complaint": 1,
         "nursing_informatics": 24,
-        "research_ebp": 14
+        "research_ebp": 12
       }
     },
     "nclex": {
@@ -2379,7 +2379,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1498,
+      "mcq": 1405,
       "sata": 71,
       "cloze": 18,
       "highlight": 18,
@@ -2397,19 +2397,19 @@
     }
   },
   "totals": {
-    "gulf": 1659,
+    "gulf": 1566,
     "nclex": 1734,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3393,
+    "items": 3300,
     "cases": 43,
     "files": 24,
     "counted_from": "src/generated/bank (24 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1619,
+    "gulf": 1526,
     "nclex": 1524
   },
   "casesByTrack": {
