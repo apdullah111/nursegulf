@@ -2,8 +2,12 @@
    The frame's aspect ratio is fixed so nothing shifts while photographs arrive, and every
    slide is painted inside it, so a late image cannot push the page around. */
 .gal{position:relative;margin:0 0 var(--sp-4);border:1px solid var(--line);border-radius:var(--r-3);
-  overflow:hidden;background:var(--surface-2);aspect-ratio:4/5}
-@media (min-width:720px){.gal{aspect-ratio:16/10}}
+  overflow:hidden;background:var(--surface-2);aspect-ratio:16/10}
+/* One shape on every viewport. The frame used to be 4:5 on a phone, which cropped a landscape
+   photograph to its height and threw away its width: a 549x341 frame became 273 usable pixels and
+   then read as "too small" when it was only being cut to the wrong shape. Most hospital
+   photography in the Gulf is landscape, so the strip takes a landscape frame everywhere and the
+   cover keeps its portrait 4:5 tile where that shape belongs. */
 .gal-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s var(--ease-out);
   pointer-events:none}
 .gal-slide.on{opacity:1;pointer-events:auto}

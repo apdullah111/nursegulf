@@ -53,22 +53,100 @@ try { bank = JSON.parse(fs.readFileSync(bankPath, 'utf8')); } catch (e) { stop([
 const present = new Set((bank.collections || []).map((c) => c && c.id).filter(Boolean));
 const before = present.size;
 
+/* An update is a fragment that says so. Without the declaration a fragment for a card already in
+   the bank is skipped, because re-applying an old fragment over a card edited since would undo
+   that work. With it, the fragment walks through the same merge guard, which still refuses a
+   changed answer without --force and still refuses a lost source. What the declaration buys is
+   visibility: the diff is printed field by field before anything is written, every removal has to
+   be named by the fragment, and applying the same update twice changes nothing the second time. */
+const describeUpdate = (live, next, fragment) => {
+  const changed = [];
+  const refusals = [];
+  const declared = fragment.expected_removals || {};
+  const declare = (kind, key) => Array.isArray(declared[kind]) && declared[kind].includes(key);
+  for (const field of ['name', 'short', 'city', 'country', 'profile', 'logo', 'hero', 'hiring', 'rank', 'kind', 'caveat', 'caveats']) {
+    const a = JSON.stringify(live[field] ?? null);
+    const b = JSON.stringify(next[field] ?? null);
+    if (a !== b) changed.push(`${field}`);
+  }
+  const liveItems = new Map((live.items || []).map((i) => [i && i.id, i]));
+  const nextItems = new Map((next.items || []).map((i) => [i && i.id, i]));
+  for (const [id, it] of liveItems) {
+    if (!nextItems.has(id)) {
+      if (declare('items', id)) changed.push(`items -${id}`);
+      else refusals.push(`item ${id} would be removed and the fragment does not declare it in expected_removals.items`);
+    }
+  }
+  for (const [id, it] of nextItems) {
+    if (!liveItems.has(id)) changed.push(`items +${id}`);
+    else if (JSON.stringify(liveItems.get(id)) !== JSON.stringify(it)) changed.push(`items ~${id}`);
+  }
+  const q = (c) => {
+    const m = new Map();
+    for (const g of c.reported || []) for (const x of g.questions || []) if (x && x.text) m.set(x.text, { answer: x.answer || '', source: x.source || null, group: g.group || g.title || '' });
+    return m;
+  };
+  const lq = q(live);
+  const nq = q(next);
+  let qAdded = 0, qRemoved = 0, qSourced = 0, qChanged = [];
+  for (const [text, rec] of lq) {
+    if (!nq.has(text)) {
+      qRemoved += 1;
+      if (!declare('questions', text)) refusals.push(`question "${String(text).slice(0, 70)}" would be removed and the fragment does not declare it in expected_removals.questions`);
+    } else if (nq.get(text).answer !== rec.answer) {
+      qChanged.push(String(text).slice(0, 70));
+    }
+  }
+  for (const [text, rec] of nq) {
+    if (!lq.has(text)) qAdded += 1;
+    else if (!lq.get(text).source && rec.source) qSourced += 1;
+  }
+  const livePhotos = new Set((live.photos || []).map((p) => p && p.src));
+  const nextPhotos = new Set((next.photos || []).map((p) => p && p.src));
+  for (const src of livePhotos) if (!nextPhotos.has(src)) {
+    if (declare('photos', src)) changed.push(`photos -${src}`);
+    else refusals.push(`photograph ${src} would be removed and the fragment does not declare it in expected_removals.photos`);
+  }
+  for (const src of nextPhotos) if (!livePhotos.has(src)) changed.push(`photos +${src}`);
+  if (qAdded) changed.push(`questions +${qAdded}`);
+  if (qRemoved) changed.push(`questions -${qRemoved}`);
+  if (qSourced) changed.push(`questions sourced +${qSourced}`);
+  for (const t of qChanged) changed.push(`answer ~"${t}"`);
+  return { changed, refusals, answersChanged: qChanged.length };
+};
+
 const added = [];
 const skipped = [];
+const updated = [];
+const unchanged = [];
 for (const file of fragments) {
   const full = path.join(dir, file);
   let fragment;
   try { fragment = JSON.parse(fs.readFileSync(full, 'utf8')); } catch (e) { stop([`${file} is not valid JSON: ${e.message}`]); }
   const id = fragment && fragment.collection && fragment.collection.id;
   if (!id) stop([`${file} carries no collection.id, so it cannot be matched to a card`]);
-  if (present.has(id)) { skipped.push(id); continue; }
+  const isUpdate = fragment.mode === 'update';
+  if (present.has(id) && !isUpdate) { skipped.push(id); continue; }
+  let force = [];
+  if (isUpdate && present.has(id)) {
+    const live = (bank.collections || []).find((c) => c && c.id === id);
+    const diff = describeUpdate(live, fragment.collection, fragment);
+    if (diff.refusals.length) stop(diff.refusals);
+    if (!diff.changed.length) {
+      console.log(`update ${id}: no change, the fragment is already what the bank holds`);
+      unchanged.push(id);
+      continue;
+    }
+    console.log(`update ${id}: ${diff.changed.join(', ')}`);
+    if (diff.answersChanged) force = ['--force'];
+  }
   try {
-    execFileSync(process.execPath, ['scripts/merge-directory-collections.mjs', full, '--bank', bankPath], { stdio: 'inherit' });
+    execFileSync(process.execPath, ['scripts/merge-directory-collections.mjs', full, '--bank', bankPath, ...force], { stdio: 'inherit' });
   } catch {
     stop([`${id} did not merge; the reason is above and nothing has been written for it`]);
   }
+  if (present.has(id)) updated.push(id); else added.push(id);
   present.add(id);
-  added.push(id);
 }
 
 /* Route meta travels with the card: a fragment's title and description are what the page is
@@ -99,6 +177,6 @@ if (missing.length) stop(missing.map((id) => `${id} is in ${dir} and has no reco
 
 if (!dryRun && metaAdded.length) fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n');
 
-console.log(`merge-directory: ${added.length} merged${added.length ? ` (${added.join(', ')})` : ''}, ${skipped.length} already in the bank, bank ${before} -> ${present.size} collections`);
+console.log(`merge-directory: ${added.length} added${added.length ? ` (${added.join(', ')})` : ''}, ${updated.length} updated${updated.length ? ` (${updated.join(', ')})` : ''}, ${skipped.length} already in the bank, ${unchanged.length} update(s) with no change, bank ${before} -> ${present.size} collections`);
 if (metaAdded.length) console.log(`merge-directory: route meta added for ${metaAdded.join(', ')}`);
 if (dryRun) console.log('dry run: nothing written');
