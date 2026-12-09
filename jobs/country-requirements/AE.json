@@ -7,7 +7,8 @@
     "A fact with verified false is not printed as a fact. The page says the requirement is not verified yet rather than implying there is none.",
     "No jurisdiction's rule is applied to another. Where the answer is per emirate, per Land or per province, the file says so and the page must not name a rule for a posting it cannot place.",
     "Registration and licensing are conditions of working at all, not things to score against a CV.",
-    "The UAE is presented as one national qualification document applied by four authorities, each assessing within its own jurisdiction, with the deciding authority named per emirate where it is verified. The page must not say the UAE has six independent rules, nor that it has a single rule with no per-authority assessment."
+    "The UAE is presented as one national qualification document applied by four authorities, each assessing within its own jurisdiction, with the deciding authority named per emirate where it is verified. The page must not say the UAE has six independent rules, nor that it has a single rule with no per-authority assessment.",
+    "No posting is shown as being in a regulator category its advert does not name. Where the advert's title family is not one of the regulator's categories, the page shows the advert's title and the country note, not an inferred category."
   ],
   "claims_the_page_may_make": [
     "this post fits your qualification and clinical area"
@@ -80,7 +81,50 @@
       "statement": "the DoH nursing scope document sets four nursing levels: Assistant Nurse, Registered Nurse, Specialty Nurse (oncology, community, critical care, dialysis, emergency, home care, infection control, mental health, neonatal, pediatric, school) and Advanced Practice Nurse (for example Certified Anesthesia Nurse and Nurse Practitioner). A DoH licensed Registered Nurse is one who completed a nursing science degree from an accredited nursing programme as per the PQR.",
       "cite": "https://www.doh.gov.ae/-/media/59C71DCFBE58464E9DBCE9463F05DA88.ashx",
       "verified_at": "2026-12-09",
-      "caveat": "this is the scope-of-practice document, which describes what each level does. The qualification, experience and examination table that says what each level must hold is a separate PQR document: this one cites it as 'Unified-Healthcare-Professional-Qualification (15).pdf' and it is not read, so no threshold is claimed."
+      "caveat": "this is the scope-of-practice document, which describes what each level does. The qualification table is in the PQR document itself and is recorded separately under nursing_qualification_table."
+    },
+    "nursing_qualification_table": {
+      "verified": true,
+      "source_document": "Unified Healthcare Professional Qualification Requirements, section 14 'Qualification and Experience Requirements for Nursing Licensure', page 71 of the 150-page PDF served at the DoH media URL below",
+      "cite": "https://www.doh.gov.ae/-/media/D112FF75EF0140439A733B16081292DF.ashx",
+      "verified_at": "2026-12-09",
+      "categories": [
+        {
+          "category": "Registered Nurse",
+          "qualification": "Bachelor's degree in nursing",
+          "experience": "no experience required, subject to the Discontinuity of Practice (Gap of Practice) criteria"
+        },
+        {
+          "category": "Assistant Nurse",
+          "qualification": "Diploma of Nursing, course duration not less than eighteen (18) months",
+          "experience": "no experience required, subject to the Discontinuity of Practice (Gap of Practice) criteria"
+        },
+        {
+          "category": "Specialty Nurse",
+          "qualification": "qualification as a Registered Nurse and a clinical Master's degree or post-graduate clinical nursing specialty qualification in one of the nursing specialties (minimum one year course duration); or a Bachelor's degree in one of the nursing specialties (minimum three years course duration)",
+          "experience": "one year post qualification in the related specialty field on the Master's or post-graduate route; two years post qualification in the related field on the Bachelor's route"
+        },
+        {
+          "category": "Nurse Practitioner",
+          "qualification": "the Registered Nurse requirements and a clinical Master's or Doctoral degree in nursing or equivalent covering pharmacology for prescribing as a nurse practitioner, differential diagnosis and ordering and interpreting diagnostic tests, and advanced health assessment; or the Registered Nurse requirements and a national certification or licence as a Nurse Practitioner",
+          "experience": "two years of experience post qualification as a Nurse Practitioner"
+        }
+      ],
+      "caveat": "section 15 of the same document lists the recognised specialty titles; it is not read here. The examination requirement, the primary source verification route and any English language requirement sit in other sections of the same document and are not recorded here."
+    },
+    "feed_title_mapping": {
+      "verified": false,
+      "observed": {
+        "Staff Nurse": 38,
+        "Practical Nurse": 11,
+        "Registered Nurse": 11,
+        "Registered Midwife": 2,
+        "managerial nursing titles": 2,
+        "other": 23
+      },
+      "statement": "the UAE adverts in the feed use Staff Nurse, Practical Nurse and Registered Nurse as title families, and Registered Midwife. The regulator's nursing categories are Assistant Nurse, Registered Nurse, Specialty Nurse and Nurse Practitioner, and midwifery has its own chapter. Only Registered Nurse and Nurse Practitioner appear in both lists as written.",
+      "note": "so the page must not label a posting with a regulator category the advert does not use. A mapping from Staff Nurse or Practical Nurse to a category would be our inference, not the advert's word, and it is not made here.",
+      "cite": "https://www.doh.gov.ae/-/media/D112FF75EF0140439A733B16081292DF.ashx"
     }
   },
   "regulated_states": {
