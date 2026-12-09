@@ -23,7 +23,6 @@
     "finding",
     "founder",
     "framing",
-    "hero",
     "hiring",
     "id",
     "items",
@@ -31,7 +30,6 @@
     "listed",
     "logo",
     "logo_source",
-    "mark_reason",
     "name",
     "note",
     "notes",
@@ -119,6 +117,8 @@
     "city",
     "country",
     "finding",
+    "hero",
+    "hero_note",
     "hiring",
     "id",
     "items",
@@ -126,6 +126,7 @@
     "listed",
     "logo",
     "logo_source",
+    "mark_reason",
     "name",
     "note",
     "notes",
@@ -161,6 +162,8 @@
     "profile",
     "profile_source",
     "rank",
+    "retired",
+    "retired_reason",
     "short",
     "vacancies",
     "wards",
@@ -238,6 +241,8 @@
     "profile",
     "profile_source",
     "rank",
+    "retired",
+    "retired_reason",
     "short",
     "slogan"
   ],
@@ -262,6 +267,8 @@
     "profile_source",
     "rank",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "al-salam-international-hospital": [
@@ -271,6 +278,7 @@
     "country",
     "finding",
     "framing",
+    "hero",
     "hiring",
     "id",
     "items",
@@ -348,6 +356,8 @@
     "profile",
     "profile_source",
     "rank",
+    "retired",
+    "retired_reason",
     "short",
     "vacancies",
     "wards",
@@ -406,6 +416,8 @@
     "profile",
     "profile_source",
     "rank",
+    "retired",
+    "retired_reason",
     "short",
     "vacancies",
     "wards",
@@ -460,6 +472,8 @@
     "profile",
     "profile_source",
     "rank",
+    "retired",
+    "retired_reason",
     "short",
     "vacancies",
     "wards",
@@ -484,6 +498,8 @@
     "profile",
     "profile_source",
     "rank",
+    "retired",
+    "retired_reason",
     "short",
     "vacancies",
     "wards",
@@ -508,6 +524,8 @@
     "profile",
     "profile_source",
     "rank",
+    "retired",
+    "retired_reason",
     "short",
     "vacancies",
     "wards",
@@ -569,6 +587,8 @@
     "profile",
     "profile_source",
     "rank",
+    "retired",
+    "retired_reason",
     "short",
     "vacancies",
     "wards",
@@ -588,6 +608,7 @@
     "kind",
     "listed",
     "logo",
+    "logo_source",
     "name",
     "note",
     "notes",
@@ -658,6 +679,8 @@
     "profile",
     "profile_source",
     "rank",
+    "retired",
+    "retired_reason",
     "short",
     "vacancies",
     "wards",
@@ -670,11 +693,16 @@
     "country",
     "finding",
     "framing",
+    "hero",
     "hiring",
+    "hiring_checked_at",
     "id",
     "items",
     "kind",
     "listed",
+    "logo",
+    "logo_source",
+    "mark_reason",
     "name",
     "note",
     "notes",
@@ -750,6 +778,8 @@
     "profile",
     "profile_source",
     "rank",
+    "retired",
+    "retired_reason",
     "short",
     "vacancies",
     "wards",
@@ -886,7 +916,9 @@
     "profile",
     "profile_source",
     "rank",
-    "reported"
+    "reported",
+    "retired",
+    "retired_reason"
   ],
   "dsfh-jeddah": [
     "city",
@@ -943,6 +975,8 @@
     "rank",
     "reported",
     "reported_title",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "johns-hopkins-aramco-healthcare": [
@@ -977,6 +1011,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "doha-clinic-hospital": [
@@ -992,6 +1028,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "nci-cairo": [
@@ -1007,6 +1045,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "ain-shams": [
@@ -1022,6 +1062,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "alexandria-university-hospitals": [
@@ -1039,6 +1081,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "nasser-institute": [
@@ -1054,6 +1098,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "hospital-57357": [
@@ -1102,7 +1148,10 @@
     "note",
     "photos",
     "profile",
+    "profile_source",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "addenbrookes-hospital": [
@@ -1189,6 +1238,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "changi-general-hospital": [
@@ -1240,6 +1291,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "frankfurt-university-hospital": [
@@ -1343,6 +1396,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "md-anderson": [
@@ -1377,6 +1432,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "montreal-general-hospital": [
@@ -1446,6 +1503,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "royal-bahrain-hospital": [
@@ -1480,6 +1539,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "salmaniya-medical-complex": [
@@ -1597,6 +1658,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "ucsf-medical-center": [
@@ -1614,6 +1677,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "uke-hamburg": [
@@ -1801,6 +1866,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "royal-brompton-hospital": [
@@ -1835,6 +1902,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "royal-liverpool-university-hospital": [
@@ -1852,6 +1921,8 @@
     "photos",
     "profile",
     "reported",
+    "retired",
+    "retired_reason",
     "short"
   ],
   "singapore-general-hospital": [
