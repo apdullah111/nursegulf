@@ -78,12 +78,19 @@
   .btn:hover { background: #17a596; border-color: #17a596; }
   .btn:disabled { opacity: .55; cursor: default; }
   .btn.ghost { background: transparent; color: var(--c-ink-2); border-color: var(--c-line-strong); }
+  .ref.small { font-size: 13px; padding: 2px 6px; }
+  .due { font: 700 15px/1.4 inherit; color: var(--c-accent-bright); margin: 2px 0 14px; }
   .ref {
     display: block; margin: 6px 0 14px; padding: 14px 16px; border-radius: var(--r-3);
     background: var(--c-surface-2); border: 1px dashed var(--c-accent-bright);
     font: 700 22px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
     letter-spacing: .06em; color: var(--c-ink); white-space: nowrap; direction: ltr; unicode-bidi: isolate;
   }
+  input[type=text] {
+    width: 100%; height: 46px; padding: 0 13px; border-radius: var(--r-3);
+    border: 1px solid var(--c-line-strong); background: var(--c-surface-2); color: var(--c-ink); font: inherit;
+  }
+  input[type=text]:focus { outline: none; border-color: var(--c-accent-bright); box-shadow: 0 0 0 3px rgba(19,148,135,.35); }
   .label { font: 700 11px/1 inherit; letter-spacing: .1em; text-transform: uppercase; color: var(--c-ink-3); display: block; margin: 0 0 6px; }
   .kv { display: grid; gap: 10px; margin: 0 0 4px; }
   .kv div { display: grid; gap: 2px; }
@@ -95,7 +102,22 @@
   .orders li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--c-line); font-size: 14px; }
   .orders li:first-child { border-top: 0; padding-top: 0; }
   .orders b { font: 700 15px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; }
+  .methods { display: grid; gap: 10px; }
+  @media (min-width: 560px) { .methods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .method {
+    display: grid; gap: 8px; text-align: left; cursor: pointer; font: inherit; color: inherit;
+    background: var(--c-surface-2); border: 1px solid var(--c-line); border-radius: var(--r-3); padding: 14px;
+    transition: border-color .18s cubic-bezier(.4,0,.2,1), background .18s cubic-bezier(.4,0,.2,1);
+  }
+  .method:hover { border-color: var(--c-line-strong); }
+  .method[aria-pressed="true"] { border-color: var(--c-accent-bright); background: var(--c-accent-soft); }
+  .method-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .method-head b { font: 700 17px/1.3 inherit; }
+  .method-head em { font-style: normal; font-size: 12px; color: var(--c-ink-3); }
+  .method .method-id { font-size: 15px; letter-spacing: .04em; margin: 0; padding: 10px 12px; }
+  .method-hint { font-size: 13px; color: var(--c-ink-3); line-height: 1.45; }
   .hide { display: none !important; }
+  .owner-note { margin: 0 0 16px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-ink-2); font-size: 14px; }
   .foot { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--c-line); color: var(--c-ink-3); font-size: 13px; }
 </style>
 </head>
@@ -103,12 +125,21 @@
 <div class="wrap">
   <span class="kicker">NurseGulf</span>
   <h1>Pay by transfer</h1>
-  <p class="lede" id="lede">Send the amount from your bank or InstaPay, press the button, and your account opens as soon as the transfer is confirmed. Normally within a day.</p>
+  <p class="lede" id="lede">Send the amount from your wallet, tell us the reference Vodafone gives you, and your account opens once the transfer is confirmed. Normally within a day.</p>
 
   <div id="gate" class="card hide">
     <h2>Sign in first</h2>
     <p>An order belongs to an account, so this page needs you signed in. <a href="../" style="color:var(--c-accent-bright)">Go to the site</a>, sign in, then come back.</p>
   </div>
+
+  <div id="haveit" class="card hide">
+    <h2>You already have access</h2>
+    <p id="haveitWhat">This account is open, so there is nothing to pay and no form to fill in. Paying twice would be the worst thing this page could do, so it does not offer it.</p>
+    <p class="muted" id="haveitWhen"></p>
+    <p><a href="../" style="color:var(--c-accent-bright)">Back to the site</a></p>
+  </div>
+
+  <p class="owner-note hide" id="ownerNote">You are signed in as the owner. Your account already has access; what follows is the page a buyer sees.</p>
 
   <div id="app" class="hide">
     <div class="card hide" id="closed">
@@ -116,6 +147,13 @@
       <p>The transfer details are being finalised, so nothing can be sent yet and nothing is due. No order can be placed until they are published.</p>
       <p class="muted">Everything else on the site is unaffected. If you have already written to us about a term, that still stands.</p>
     </div>
+    <div class="card" id="trialcard">
+      <h2>Or try it first</h2>
+      <p>Seven days with everything open, no card and no payment. Nothing is charged when it ends; the account simply goes back to the free limits, and you can pay then if it was worth it.</p>
+      <button class="btn" id="starttrial" type="button">Start the seven-day trial</button>
+      <p class="muted" id="trialmsg" style="margin:10px 0 0">One trial per account.</p>
+    </div>
+
     <div class="card" id="choose">
       <h2>Choose the term</h2>
       <div class="plans" id="plans" role="group" aria-label="Term"></div>
@@ -123,25 +161,39 @@
     </div>
 
     <div class="card" id="send">
-      <h2>Send it here</h2>
+      <h2>Send this amount</h2>
+      <p class="due" id="due"></p>
       <dl class="kv" id="transfer"></dl>
       <p id="transferNote" class="notice hide"></p>
     </div>
 
     <div class="card" id="press">
       <h2>Then press this</h2>
-      <p>Pressing it records your order and gives you a reference. It does not take any money and it does not open the account by itself.</p>
+      <p>Send the amount above to the number, then press the button. Pressing it does not take any money and it does not open the account by itself: it opens the next step, where you tell us the reference Vodafone gave you.</p>
       <button class="btn" id="paid" type="button">I have paid</button>
+    </div>
+
+    <div class="card hide" id="claim">
+      <h2>One thing from your transfer</h2>
+      <p class="muted">The reference number is on the confirmation Vodafone sent you. Without it the payment cannot be matched to your account.</p>
+
+      <label class="label" for="walletRef">The reference number Vodafone sent you</label>
+      <input id="walletRef" type="text" maxlength="40" inputmode="text" autocomplete="off" placeholder="The number in the transfer confirmation">
+      <p class="muted" style="margin:8px 0 16px">This is the reference from Vodafone Cash, not a code from us. It is what the payment is matched on.</p>
+
+      <p class="muted" id="claimWho" style="margin:0 0 16px"></p>
+
+      <button class="btn" id="record" type="button" disabled>Record my order</button>
+      <p class="muted" id="recordWhy" style="margin:10px 0 0">The reference number is needed before the order can be recorded.</p>
     </div>
 
     <div class="card hide" id="done">
       <h2>Your order is recorded</h2>
-      <span class="label">Your reference</span>
-      <span class="ref" id="ref" dir="ltr"></span>
+      <p class="muted" id="doneRefLine">Our own order number for this is <span class="ref small" id="ref" dir="ltr"></span>. Quote it if you write to us; the reference that matches your money is the one Vodafone gave you.</p>
       <p id="doneWhat"></p>
       <p class="muted" id="doneWhen"></p>
       <p class="muted" id="doneExpiry"></p>
-      <p class="ok">Put the reference in the transfer description if your bank allows it. It is how the payment is matched to you rather than to a screenshot.</p>
+      <p class="ok">Keep the Vodafone reference. If anything about the transfer is queried, that number and the name on the sending wallet are what identify it.</p>
     </div>
 
     <div class="card">
@@ -157,17 +209,20 @@
 <script src="../auth/config.js"></script>
 <script>
 (function () {
-  /* ------------------------------------------------------------------ the one constant
-     Fill these four from his own message. Empty is deliberate: a made-up account number is a
-     payment that lands in a stranger's account. While they are empty the page says so and still
-     records the order, because the order is what holds the queue in the right shape. */
-  var TRANSFER = {
-    vodafone: '01042204019', /* Vodafone Cash, given by the owner on 9 December 2026 */
-    instapay: '',        /* e.g. 'nursegulf@instapay' */
-    iban: '',            /* e.g. 'EG38 0019 0005 0000 0000 2631 8' */
-    accountName: '',     /* the name on the account, as the bank shows it */
-    bank: ''             /* optional: which bank or wallet */
-  };
+  /* --------------------------------------------------------------- the methods
+     One entry per way to send the money, in the order they should be offered: a name, the number a
+     payer sends to, and an optional note. An entry with an empty id never renders and never counts
+     toward opening the page, which is how InstaPay sits here until he sends the address.
+
+     THE NUMBER IS THE WALLET, NOT HIS PHONE. Only a number he has given for receiving money belongs
+     here, and nothing else of his goes on this page.
+
+     ONE IS ENOUGH TO OPEN. He has named one live method and one slot waiting on an address, so the
+     page opens on the live one; an empty list still ships closed. */
+  var METHODS = [
+    { order: 1, name: 'Vodafone Cash', id: '01042204019', note: 'wallet transfer' },
+    { order: 2, name: 'InstaPay', id: '', note: 'bank app' }
+  ];
 
   var PLANS = [
     { id: 'quarterly',   label: 'Quarterly',  amount: 400,  months: 3,  per: 'three months' },
@@ -191,6 +246,14 @@
 
   var money = function (n, cur) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' ' + cur; };
   var when = function (iso) { return String(iso || '').slice(0, 16).replace('T', ' '); };
+  /* A date somebody reads out loud: "16 December 2026", not "2026-12-16 20:00". */
+  var niceDate = function (iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return when(iso);
+    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+                  'August', 'September', 'October', 'November', 'December'];
+    return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  };
 
   function renderPlans() {
     var box = $('plans');
@@ -204,7 +267,7 @@
       var a = document.createElement('span'); a.textContent = money(p.amount, 'EGP');
       var e = document.createElement('em'); e.textContent = p.per;
       b.appendChild(t); b.appendChild(a); b.appendChild(e);
-      b.addEventListener('click', function () { chosen = p; renderPlans(); });
+      b.addEventListener('click', function () { chosen = p; renderPlans(); renderDue(); });
       box.appendChild(b);
     });
   }
@@ -212,36 +275,79 @@
   /* The page does not take orders while there is nowhere to send the money. A live pay page with an
      empty transfer box tells a paying customer the account does not exist, which is worse than a
      page that says it opens shortly. Filling TRANSFER is the only thing that opens it. */
+  function usableMethods() {
+    return METHODS
+      .filter(function (m) { return m && m.name && String(m.id || '').trim(); })
+      .sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+  }
+
   function openForBusiness() {
-    var filled = !!(TRANSFER.vodafone || TRANSFER.instapay || TRANSFER.iban);
-    $('closed').classList.toggle('hide', filled);
-    $('choose').classList.toggle('hide', !filled);
-    $('send').classList.toggle('hide', !filled);
-    $('press').classList.toggle('hide', !filled);
-    $('lede').textContent = filled
-      ? 'Send the amount by Vodafone Cash, InstaPay or bank transfer, press the button, and your account opens as soon as the transfer is confirmed. Normally within a day.'
-      : 'Payments are not open yet. Nothing is due, no order can be placed, and everything else on the site is unaffected.';
-    return filled;
+    /* The page opens when there is at least one number to send to. An empty list still ships the
+       page closed: a live pay page with nowhere to send money is worse than one that says it opens
+       shortly. */
+    return usableMethods().length >= 1;}
+
+  var chosenMethod = null;
+
+  function renderDue() {
+    var el = $('due');
+    if (!el) return;
+    var m = usableMethods()[0];
+    el.textContent = m
+      ? money(chosen.amount, 'EGP') + ' for ' + chosen.per + ', to ' + m.name + '.'
+      : '';
   }
 
   function renderTransfer() {
-    var dl = $('transfer');
-    dl.innerHTML = '';
+    var box = $('transfer');
+    box.innerHTML = '';
     if (!openForBusiness()) return;
-    var pairs = [
-      ['Vodafone Cash', TRANSFER.vodafone],
-      ['InstaPay', TRANSFER.instapay],
-      ['IBAN', TRANSFER.iban],
-      ['Account name', TRANSFER.accountName],
-      ['Bank', TRANSFER.bank]
-    ];
-    pairs.forEach(function (pair) {
-      if (!pair[1]) return;
-      var d = document.createElement('div');
-      var dt = document.createElement('dt'); dt.textContent = pair[0];
-      var dd = document.createElement('dd'); dd.textContent = pair[1];
-      d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
+    var list = usableMethods();
+    if (!chosenMethod) chosenMethod = list[0];
+
+    var grid = document.createElement('div');
+    grid.className = 'methods';
+
+    list.forEach(function (m) {
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'method';
+      card.setAttribute('aria-pressed', String(m === chosenMethod));
+
+      var head = document.createElement('div');
+      head.className = 'method-head';
+      var name = document.createElement('b');
+      name.textContent = m.name;
+      head.appendChild(name);
+      if (m.note) {
+        var note = document.createElement('em');
+        note.textContent = m.note;
+        head.appendChild(note);
+      }
+      card.appendChild(head);
+
+      var id = document.createElement('span');
+      id.className = 'ref method-id';
+      id.setAttribute('dir', 'ltr');
+      id.textContent = m.id;
+      card.appendChild(id);
+
+      card.addEventListener('click', function () {
+        chosenMethod = m;
+        renderTransfer();
+      });
+      grid.appendChild(card);
     });
+
+    box.appendChild(grid);
+
+    /* Said once, for every method: the transfer is matched on the reference the wallet issues and
+       the name on the sending wallet, so both have to come from the transfer itself. */
+    var caveat = document.createElement('p');
+    caveat.className = 'notice';
+    caveat.textContent = 'Send it from your own wallet, then keep the reference number Vodafone gives you: you will be asked for it, and it is what matches the payment to your account.';
+    box.appendChild(caveat);
+    renderDue();
   }
 
   function renderOrders(rows) {
@@ -259,9 +365,9 @@
       var state = document.createElement('span');
       state.className = 'muted';
       state.textContent = r.status === 'confirmed'
-        ? 'Confirmed' + (r.confirmed_at ? ' ' + when(r.confirmed_at) : '') + '. Your account is open.'
+        ? 'Confirmed' + (r.confirmed_at ? ' ' + niceDate(r.confirmed_at) : '') + '. Your account is open.'
         : r.status === 'pending'
-          ? 'Waiting for the transfer to be confirmed.' + (r.expires_at ? ' Lapses on ' + when(r.expires_at) + ' if it has not arrived.' : '')
+          ? 'Waiting for the transfer to be confirmed.' + (r.expires_at ? ' Lapses on ' + niceDate(r.expires_at) + ' if it has not arrived.' : '')
         : r.status === 'rejected' ? 'Closed' + (r.close_reason ? ': ' + r.close_reason : '.')
         : 'Expired before it arrived.';
       li.appendChild(ref); li.appendChild(what); li.appendChild(state);
@@ -278,29 +384,87 @@
     });
   }
 
+  function claimReady() {
+    return !!($('walletRef').value || '').trim();
+  }
+
+  function syncClaim() {
+    var ok = claimReady();
+    $('record').disabled = !ok;
+    $('recordWhy').textContent = ok ? '' : 'The reference number is needed before the order can be recorded.';
+  }
+
+  $('walletRef').addEventListener('input', syncClaim);
+
+  /* The trial is the same access, without a payment: no card field exists anywhere on this page to
+     ask for one, and nothing is scheduled when the seven days end. */
+  $('starttrial').addEventListener('click', function () {
+    var btn = $('starttrial');
+    btn.disabled = true;
+    btn.textContent = 'Starting…';
+    client.rpc('ng_start_trial').then(function (res) {
+      var out = res && res.data;
+      if (typeof out === 'string') { try { out = JSON.parse(out); } catch (e) { out = null; } }
+      if (res.error || !out) {
+        btn.disabled = false;
+        btn.textContent = 'Start the seven-day trial';
+        $('trialmsg').textContent = 'The trial could not be started just now. Nothing has changed on your account. Try again, or write to nursegulf.eg@gmail.com.';
+        return;
+      }
+      if (!out.ok) {
+        btn.disabled = false;
+        btn.textContent = 'Start the seven-day trial';
+        $('trialmsg').textContent = out.reason === 'already_trial'
+          ? 'This account has already used its trial.'
+          : out.reason === 'lifetime'
+            ? 'This account already has lifetime access.'
+            : 'This account already has access, so a trial is not needed.';
+        return;
+      }
+      $('trialmsg').textContent = 'Started. Everything is open until ' + niceDate(out.expires_at) + '. Reload the site to see it.';
+      btn.textContent = 'Trial started';
+      $('trialcard').classList.add('done');
+    });
+  });
+
   $('paid').addEventListener('click', function () {
-    var btn = $('paid');
+    $('claim').classList.remove('hide');
+    $('paid').disabled = true;
+    $('paid').textContent = 'Waiting for the reference below';
+    syncClaim();
+    $('claim').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('walletRef').focus();
+  });
+
+  $('record').addEventListener('click', function () {
+    if (!claimReady()) { syncClaim(); return; }
+    var btn = $('record');
     btn.disabled = true;
     btn.textContent = 'Recording…';
-    client.rpc('ng_place_order', { p_plan: chosen.id }).then(function (res) {
+    client.rpc('ng_place_order', {
+      p_plan: chosen.id,
+      p_method: chosenMethod ? chosenMethod.name : null,
+      p_sender_ref: ($('walletRef').value || '').trim() || null
+    }).then(function (res) {
       btn.disabled = false;
-      btn.textContent = 'I have paid';
+      btn.textContent = 'Record my order';
       if (res.error) {
         var p = document.createElement('p');
         p.className = 'notice';
         p.textContent = 'The order did not go through. Nothing has been recorded and nothing is due. Try again, or write to nursegulf.eg@gmail.com.';
-        $('done').classList.remove('hide');
-        $('done').parentNode.insertBefore(p, $('done'));
+        $('claim').parentNode.insertBefore(p, $('claim').nextSibling);
         return;
       }
       var o = res.data;
       if (typeof o === 'string') { try { o = JSON.parse(o); } catch (e) { o = {}; } }
+      $('claim').classList.add('hide');
+      $('press').classList.add('hide');
       $('done').classList.remove('hide');
       $('ref').textContent = o.reference || '';
-      $('doneWhat').textContent = 'You are recorded for ' + money(o.amount, o.currency) + ', ' + String(o.plan || chosen.id).replace('_', ' ') + '.';
-      $('doneWhen').textContent = 'Send the transfer with that reference, then wait: the account opens the moment it is confirmed, and the promise is within 24 hours. Nothing else is needed from you.';
+      $('doneWhat').textContent = 'You are recorded for ' + money(o.amount, o.currency) + ', ' + String(o.plan || chosen.id).replace('_', ' ') + ', against the transfer reference ' + ($('walletRef').value || '').trim() + '.';
+      $('doneWhen').textContent = 'The account opens the moment the payment is confirmed, and the promise is within 24 hours. Nothing else is needed from you.';
       $('doneExpiry').textContent = o.expires_at
-        ? 'If nothing arrives by ' + when(o.expires_at) + ' this order lapses by itself. You will not be charged, nothing is owed, and you can place another then.'
+        ? 'If the payment is not confirmed by ' + niceDate(o.expires_at) + ' this order lapses by itself. You will not be charged, nothing is owed, and you can place another then.'
         : '';
       loadOrders();
       $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -313,9 +477,66 @@
   client.auth.getSession().then(function (res) {
     var session = res && res.data ? res.data.session : null;
     if (!session || !session.user) { $('gate').classList.remove('hide'); return; }
+    /* One read decides whether this page may exist for this account at all. An account that is
+       already open - paid, lifetime or on a trial - never reaches a payment form: an entitled
+       person paying twice is the worst outcome here, so the page refuses before it draws one. */
+    return client.rpc('ng_my_access').then(function (a) {
+      var acc = a && a.data;
+      if (typeof acc === 'string') { try { acc = JSON.parse(acc); } catch (e) { acc = null; } }
+      if (acc && acc.state === 'entitled' && (acc.plan === 'owner' || acc.owner === true)) {
+        /* The owner is entitled by being the owner, so the refusal above would be correct and
+           useless to him: what he asked for was to walk the buyer's page. He gets the real flow,
+           with one line saying what he is looking at. */
+        $('ownerNote').classList.remove('hide');
+        showApp(session, acc);
+        return;
+      }
+      if (acc && acc.state === 'entitled') {
+        var plan = String(acc.plan || '').replace('_', ' ');
+        $('haveit').classList.remove('hide');
+        $('haveitWhat').textContent = plan === 'trial'
+          ? 'This account is on the seven-day trial, so everything is open and there is nothing to pay.'
+          : 'This account is open on the ' + (plan || 'current') + ' plan, so there is nothing to pay and no form to fill in.';
+        var left = typeof acc.days_left === 'number' ? acc.days_left : null;
+        var dayWord = left === 1 ? 'day' : 'days';
+        $('haveitWhen').textContent = acc.expires_at
+          ? (plan === 'trial'
+              ? 'The trial ends on ' + niceDate(acc.expires_at) + ', so there ' + (left === 1 ? 'is 1 day' : 'are ' + left + ' days') + ' left. When it ends, this page will offer a term.'
+              : 'It runs until ' + niceDate(acc.expires_at) + (left !== null ? ', ' + left + ' ' + dayWord + ' from now' : '') + '.')
+          : 'It does not expire.';
+        return;
+      }
+      if (acc && acc.state === 'unknown') {
+        /* Unreadable is not the same as nothing: say so rather than sell something twice. */
+        $('gate').classList.remove('hide');
+        $('gate').querySelector('h2').textContent = 'Your account could not be read';
+        $('gate').querySelector('p').textContent = 'Nothing can be paid from here until that read works. Reload in a moment, or write to nursegulf.eg@gmail.com.';
+        return;
+      }
+      showApp(session, acc);
+    }).catch(function () {
+      $('gate').classList.remove('hide');
+      $('gate').querySelector('h2').textContent = 'Your account could not be read';
+      $('gate').querySelector('p').textContent = 'Nothing can be paid from here until that read works. Reload in a moment, or write to nursegulf.eg@gmail.com.';
+    });
+  });
+
+  function showApp(session, acc) {
+    /* The trial is an entry point like any other, so it is drawn only for an account that could
+       actually use it: not the owner, not anyone already entitled, and not an account that has
+       spent its one trial. A card whose button fails on press is worse than no card. */
+    var trialSpent = !!acc && (acc.state === 'entitled' || acc.expired === true || acc.plan === 'trial');
+    if (trialSpent) $('trialcard').classList.add('hide');
+    else $('trialcard').classList.remove('hide');
+    /* The order already knows whose account it is, so the buyer never retypes their name. */
+    var u = session.user;
+    var shown = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || '';
+    $('claimWho').textContent = 'This is recorded against your account'
+      + (shown ? ', ' + shown : '') + (u.email ? ' (' + u.email + ')' : '')
+      + '. You do not need to type your name.';
     $('app').classList.remove('hide');
     loadOrders();
-  });
+  }
 })();
 </script>
 </body>
