@@ -3035,8 +3035,11 @@
             {
               "text": "A patient suddenly becomes unconscious. What will you do?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "Resuscitation Council UK, The ABCDE Approach: the assessment starts with the response, then the airway, breathing, circulation, disability and exposure, help is called early, and compressions start when there is no normal breathing; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+                "url": "https://www.resus.org.uk/library/abcde-approach"
+              },
+              "no_source_note": null,
               "answer": "Call for help and start the ABCDE: check the response, open the airway, and look, listen and feel for breathing while someone brings the monitor, the oxygen and the emergency trolley. If there is no normal breathing, start compressions and attach the defibrillator; if there is, give oxygen, check the glucose, put them in the recovery position and never leave them.",
               "rationale": "It is the first scenario question, and it tests whether the order is automatic.",
               "arabic": "مريض فقد الوعي فجأة. ماذا تفعل؟",
@@ -3068,8 +3071,11 @@
             {
               "text": "A patient develops chest pain during your shift. What is your priority?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "NICE, Acute coronary syndromes (NG185), Recommendations: a resting 12-lead ECG and blood tests including troponin I or T are part of the assessment of suspected acute coronary syndrome, and a single loading dose of 300 mg aspirin is offered as soon as possible unless there is clear evidence of allergy; read 9 Dec 2026 (NICE copyright, all rights reserved)",
+                "url": "https://www.nice.org.uk/guidance/ng185/chapter/Recommendations"
+              },
+              "no_source_note": null,
               "answer": "Treat it as cardiac until proven otherwise: stop what they are doing, sit them up, give oxygen if hypoxic, attach the monitor, take a full set of observations and get a 12-lead ECG and a troponin. Give the aspirin and analgesia per protocol, stay with the patient, and call the doctor immediately if the ECG is abnormal or the pain does not settle.",
               "rationale": "The ECG within ten minutes is the priority, and the monitor is what catches the arrest.",
               "arabic": "مريض يشكو من ألم صدر أثناء نوبتك. ما أولويتك؟",
@@ -3090,8 +3096,11 @@
             {
               "text": "A patient develops ventricular fibrillation. What will you do?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "Resuscitation Council UK, 2021 Resuscitation Guidelines, Adult advanced life support: ventricular fibrillation and pulseless ventricular tachycardia are treated with immediate defibrillation, with chest compressions continued while the defibrillator is readied and resumed at once after the shock, and reversible causes are sought; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+                "url": "https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-advanced-life-support-guidelines"
+              },
+              "no_source_note": null,
               "answer": "Start chest compressions immediately, call the arrest team, and defibrillate as soon as the pads are on, following the algorithm's shocks and adrenaline. Continue compressions with minimal interruption, and look for the reversible causes, because the rhythm will not hold until the cause is treated.",
               "rationale": "Compressions before anything else, and the shock as soon as it is ready.",
               "arabic": "مريض أصيب بالرجفان البطيني. ماذا تفعل؟",
@@ -3123,8 +3132,11 @@
             {
               "text": "A patient develops an allergic reaction after medication administration. What will you do?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "Resuscitation Council UK, Emergency treatment of anaphylaxis: guidelines for healthcare providers (May 2021): intramuscular adrenaline is the first-line treatment as soon as airway, breathing or circulation problems are present, antihistamines are not a treatment for the anaphylactic reaction itself, and the reaction and its trigger are recorded; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+                "url": "https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf"
+              },
+              "no_source_note": null,
               "answer": "Stop the infusion and keep the line with saline through new tubing, then assess the severity. For a mild rash, give the antihistamine as prescribed and monitor; for any airway, breathing or circulation involvement, give adrenaline intramuscularly at once and call for help. Document the drug and the reaction in the allergy record.",
               "rationale": "Severity decides the drug, and adrenaline is not withheld for a mild-looking reaction that is progressing.",
               "arabic": "مريض ظهر عليه تفاعل تحسسي بعد إعطاء دواء. ماذا تفعل؟",
@@ -3189,8 +3201,11 @@
             {
               "text": "A patient develops sudden cardiac arrest. Describe your response step by step.",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "Resuscitation Council UK, 2021 Resuscitation Guidelines, Adult basic life support: chest compressions are given at a rate of 100 to 120 per minute, with as few interruptions as possible, to a depth of at least 5 cm but not more than 6 cm; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+                "url": "https://www.resus.org.uk/library/2021-resuscitation-guidelines/adult-basic-life-support-guidelines"
+              },
+              "no_source_note": null,
               "answer": "Shout for help and check the response, open the airway and check breathing for no more than ten seconds, then call the arrest team and start compressions at 100 to 120 a minute with a depth of 5 to 6 cm. Attach the defibrillator as soon as it arrives, shock if it advises, and continue the cycle of compressions and rhythm checks, with adrenaline and amiodarone as the algorithm directs, until the team arrives or there is a return of circulation.",
               "rationale": "It is the one answer that must be in the right order and without hesitation.",
               "arabic": "مريض أصيب بسكتة قلبية مفاجئة. صف استجابتك خطوة بخطوة.",
@@ -3200,8 +3215,11 @@
             {
               "text": "A patient has a blood glucose level of 45 mg/dL. What will you do?",
               "classification": "Expected",
-              "source": null,
-              "no_source_note": "No published source for the question itself: it is an interview question recorded as expected rather than reported. The answer follows standard practice; no single document is cited for it.",
+              "source": {
+                "label": "Joint British Diabetes Societies for Inpatient Care, The Hospital Management of Hypoglycaemia in Adults with Diabetes Mellitus (JBDS 01, revised January 2023): in a person who is conscious and able to swallow, 15 to 20 g of rapid-acting carbohydrate is given and the capillary blood glucose repeated 10 to 15 minutes later, while a person who cannot swallow is treated with intravenous glucose or intramuscular glucagon; read 9 Dec 2026 (CC BY-NC 4.0)",
+                "url": "https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_01_Hypo_Guideline_with_QR_code_January_2023.pdf"
+              },
+              "no_source_note": null,
               "answer": "Treat it: if the patient can swallow, give 15 to 20 g of fast-acting carbohydrate and recheck in fifteen minutes, repeating until the glucose is above the target. If they cannot swallow or are unconscious, give intravenous glucose or intramuscular glucagon, then a longer-acting carbohydrate and a meal, and find out why it dropped.",
               "rationale": "Treat first, then recheck, then find the cause.",
               "arabic": "مريض مستوى السكر لديه 45 ملغم/دل. ماذا تفعل؟",
