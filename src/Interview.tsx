@@ -419,6 +419,10 @@ const CollectionPage = ({ c, go, mode, find }: { c: Collection; go: (n: string, 
   const wide = (p: PhotoRec, floor: number) => photoMaxWidth(p.src) >= floor;
   const main = (() => { const p = mainPhoto(c); return p && wide(p, PHOTO_FLOOR) ? p : null; })();
   const inside = otherPhotos(c).filter((p) => wide(p, GALLERY_FLOOR));
+  /* A record with exactly one usable photograph used to get no gallery at all: the photograph was
+     spent on the hero and there was nothing left for the frame. It now goes into the frame and the
+     frame takes the hero's place, so the page opens on the photograph and never shows it twice. */
+  const single = main && inside.length === 0 ? main : null;
   return (
     <div className="iv-wrap">
       <button className="iv-back" onClick={() => go('interview')}>
@@ -442,7 +446,9 @@ const CollectionPage = ({ c, go, mode, find }: { c: Collection; go: (n: string, 
 
       {heroMode(c) === 'mark' ? <HospitalMark c={c} /> : null}
 
-      {main ? (
+      {single ? <PhotoGallery photos={[single]} name={c.name} /> : null}
+
+      {main && !single ? (
         <HospitalHero
           src={photoFileHref(main.src, 640)}
           srcSet={photoFileSrcSet(main.src)}
