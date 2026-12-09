@@ -586,3 +586,7 @@ console.log(`prerender: coverage ok - ${coverage.served} page(s) served, ${cover
    here rather than as another step on the build line. */
 await import('./check-browse-marks.mjs');
 
+
+/* Withdrawn images leave the artefact here, after every page is written and before the link
+   check runs, so a page that still points at one fails the build instead of shipping a 404. */
+await import('./exclude-withdrawn.mjs');
