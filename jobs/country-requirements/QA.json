@@ -30,7 +30,7 @@
       "verified": true,
       "regulated": "regulated",
       "statement": "a nurse applies through the registration and licensing electronic system on the Department of Healthcare Professions website, submits an application for evaluation and pays the fee, uploading a valid passport, a valid QID or national ID, a recent photograph to the stated criteria, an up to date CV, all academic certificates required for the scope of practice with official transcripts, recent work experience certificates with issue dates, valid registration or licences covering the required years of experience, a primary source verification report, and the qualifying exam passing certificate where one applies.",
-      "caveat": "read from the registration and evaluation section and from Table 1 of the nursing guidelines. The temporary licence and the renewal conditions are not read here.",
+      "caveat": "read from the registration and evaluation section and from Table 1 of the nursing guidelines, including the Nurse Practitioner and Nurse Trainee rows. The temporary licence and the renewal conditions are not read here.",
       "cite": "https://dhp.moph.gov.qa/en/Documents/Guidelines%20for%20Nurses.pdf",
       "verified_at": "2026-12-09"
     },
@@ -80,10 +80,27 @@
           "education": "an accredited licensed practical nurse training programme or certification of two years after high school, or a Diploma in Practical Nursing",
           "experience": "not captured in what was read",
           "qualifying_exam": "not captured in what was read"
+        },
+        {
+          "scope_of_practice": "Nurse Practitioner",
+          "education": "the requirements for a Registered General Nurse and a Master's degree in nursing, or a PhD in nursing",
+          "experience": "three years of clinical experience after registration and licensing as a Registered General Nurse, and two years of experience in the same specialisation after obtaining the Master's degree or PhD",
+          "qualifying_exam": "not required",
+          "note": "the Nurse Practitioner should hold a licence in the same scope of practice after the post-graduate degree"
+        },
+        {
+          "scope_of_practice": "Nurse Trainee",
+          "education": "Bachelor's degree in nursing (four years); or a Diploma in nursing (three years after graduation from 12 years of high school); or an Associate degree in nursing if the applicant was licensed as a Registered General Nurse in the country of origin or the country of graduation",
+          "experience": "no experience required",
+          "qualifying_exam": "not required"
         }
       ],
-      "exam_exemption": "holders of the National Council Licensure Examination (NCLEX) are exempted from the qualifying examination (Prometric) provided the condition stated in the table is met; the sentence continues beyond the part read, so the condition is not recorded here",
-      "caveat": "the table was read from the document's text extraction, which interleaves the columns. Every cell recorded above is legible in the extraction. The Nurse Practitioner row is not transcribed because its experience cell was not legible in the extraction, and the overseas midwife route (seven years of clinical experience after registration plus two years in a stated setting) is noted as read in part only. Nothing was inferred to fill a cell."
+      "exam_exemption": "holders of the National Council Licensure Examination (NCLEX) are exempted from the qualifying examination (Prometric) provided the applicant successfully completed the NCLEX within the previous five years (Circular No. 15/2022 and No. 14/2023)",
+      "caveat": "read from the PDF layout text of the Guidelines for Nurses, page 7 of 21, so every cell above is legible in the document itself rather than inferred from a web extraction. The overseas midwife route (seven years of clinical experience after registration plus two years in a stated setting) is recorded in the midwife row only as far as the row read; the document's remaining pages on the temporary licence and renewal are not read.",
+      "further_notes": [
+        "nursing is a clinical practice discipline, so online and distance-learning programmes are not accepted",
+        "evaluation requests with a lack of experience are evaluated on a case-by-case basis"
+      ]
     }
   },
   "regulated_states": {
