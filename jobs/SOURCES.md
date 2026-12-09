@@ -39,7 +39,7 @@ objects, their rows come out the same day.
 
 ## Verdicts, one per source
 
-Of 3612 rows, 2572 rest on a source that has been read (its terms permit, or it publishes none), and 1040 sit on sources whose
+Of 3119 rows, 2912 rest on a source that has been read (its terms permit, or it publishes none), and 207 sit on sources whose
 terms have not been read yet. Those are named below with the reason. A source whose terms fail the
 test is not in the feed at all; the failures are listed under "Boards left out, and why".
 
@@ -48,9 +48,11 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 | CHS | US | 998 | **read, permissive** | Read in full: a copyright assertion, and no clause forbidding copying or republishing. | 2026-12-09 |
 | Mayo Clinic | US | 357 | **read, permissive** | One clause on sales ("prohibit sales to dealers or resellers"); nothing on copying or republishing. | 2026-12-09 |
 | Asklepios | DE | 336 | **read, permissive** | Read in full: the careers Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
+| Te Whatu Ora | NZ | 232 | **read, permissive** | Health New Zealand licenses the material under CC BY 4.0, images excluded: a licence to copy with attribution. A posting page opens without an account, checked 9 Dec 2026. | 2026-12-09 |
 | careers.pageuppeople.com/532 (SA Health) | AU | 186 | **read, permissive** | Read in full: the conditions page publishes content under CC BY 4.0, which permits reuse with attribution, and every row links back to the posting. | 2026-12-09 |
 | Vivantes Berlin | DE | 135 | **read, permissive** | Read in full: the Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
 | Ramsay Health Care (SmartRecruiters) | AU | 132 | **read, permissive** | Terms read: the clauses on content concern material users submit, with no prohibition on listing postings. | before 2026-12-09 |
+| Queensland Health (SmartJobs) | AU | 108 | **read, permissive** | The board has no agreement of its own; the Queensland Government copyright page licenses the material under CC BY 4.0, a licence to copy with attribution. A row link opens the board search page with the advert listed rather than a standalone advert page. | 2026-12-09 |
 | DRK Kliniken Berlin | DE | 58 | **read, permissive** | Read in full: the Impressum is a bare legal notice, no prohibition found. | 2026-12-09 |
 | Uniklinik Koeln | DE | 56 | **read, permissive** | Read in full in the browser: nothing restricts the material; both copying clauses bind the subscribing employer, not a reader. | 2026-12-09 |
 | Aster DM Healthcare | AE/QA/OM | 40 | **read, permissive** | Read in full: "All rights reserved" and no clause prohibiting copying or republishing. | 2026-12-09 |
@@ -64,9 +66,6 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 | careers.healthscope.com.au | AU | 56 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
 | careers.easternhealth.org.au | AU | 17 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
 | careers.rch.org.au | AU | 6 | **no terms page** | No usage agreement published: the careers site carries a copyright line only. | 2026-12-09 |
-| I Work for NSW (NSW public sector) | AU | 493 | *unread* | Terms page not read yet. | not read |
-| Te Whatu Ora | NZ | 232 | *unread* | Terms page not read yet. | not read |
-| Queensland Health (SmartJobs) | AU | 108 | *unread* | Terms page not read yet. | not read |
 | Job Bank Canada | CA | 47 | *unread* | Terms page not reached: the site closes the connection on a plain fetch. | not read |
 | HSE | IE | 44 | *unread* | Terms page not read yet. | not read |
 | inPA | IT | 35 | *unread* | Terms page not read yet. | not read |
@@ -133,7 +132,7 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 
 - **Job Bank Canada** - 47 postings - read from www.jobbank.gc.ca (robots asks 5 s between requests; honoured) - robots allowed, checked 9 Dec 2026.
 
-### Australia (AU) - 1113 postings
+### Australia (AU) - 620 postings
 
 - **I Work for NSW (NSW public sector)** - 493 postings - read from iworkfor.nsw.gov.au - robots allowed, checked 9 Dec 2026.
 - **careers.pageuppeople.com/532 (SA Health)** - 186 postings - read from careers.pageuppeople.com - robots allowed, checked 9 Dec 2026.
@@ -183,6 +182,10 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 
 ## Boards left out, and why
 
+- **I Work for NSW (NSW public sector)** (493 postings, Australia) - out 9 December 2026. The board sits
+  behind a browser-verification wall that exists to stop automated clients. Passing it to harvest postings
+  would mean circumventing a security control, so the rows are out. If the JobTools platform the board runs
+  on publishes terms that cover it, that is a fresh question and would be read fresh.
 - **Wuzzuf** (6 postings, Egypt) - out 9 December 2026. Their terms ban reproducing, republishing or
   publicly displaying the material and limit use to personal and non-commercial purposes: a restriction
   on the material itself, which catches facts and a link as surely as it catches a copy.
