@@ -217,6 +217,13 @@ export const photoFileSrcSet = (src?: string | null): string => {
     the page or the tile is type only: a stretched picture reads as a broken one. */
 export const PHOTO_FLOOR = 480;
 
+/* Two floors, because the number was doing two jobs. A cover fills a hero several hundred pixels
+   wide and a 4:5 tile, so it needs real pixels: 480. A gallery item is drawn in a strip at around
+   a hundred and sixty CSS pixels, where a 384-wide source is already more than twice the drawn
+   size. Holding gallery items to the cover's floor threw away real photographs of the hospital for
+   no visible gain. Nothing below 320 is used anywhere. */
+export const GALLERY_FLOOR = 320;
+
 export const photoMaxWidth = (src?: string | null): number => {
   if (!src) return 0;
   const offers = PHOTO_WIDTHS_BY_PHOTO[String(src).replace(/^\.?\//, '')] || [];

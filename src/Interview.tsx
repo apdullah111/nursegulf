@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   IconAlertTriangle, IconArrowLeft, IconBook, IconCheck, IconChevronRight, IconRefresh, IconTarget, IconX,
 } from '@tabler/icons-react';
-import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, heroMode } from './interview';
+import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode } from './interview';
 import { HospitalHero } from './photos';
 import { PhotoGallery } from './gallery';
 import { setInterviewDescription } from './meta';
@@ -373,9 +373,9 @@ const CollectionPage = ({ c, go, mode, find }: { c: Collection; go: (n: string, 
   }, [c]);
   /* A photograph is used only when the file on disk is wide enough to fill the slot without
      stretching. Below that the page is type only, with no hero and no strip. */
-  const wide = (p: PhotoRec) => photoMaxWidth(p.src) >= PHOTO_FLOOR;
-  const main = (() => { const p = mainPhoto(c); return p && wide(p) ? p : null; })();
-  const inside = otherPhotos(c).filter(wide);
+  const wide = (p: PhotoRec, floor: number) => photoMaxWidth(p.src) >= floor;
+  const main = (() => { const p = mainPhoto(c); return p && wide(p, PHOTO_FLOOR) ? p : null; })();
+  const inside = otherPhotos(c).filter((p) => wide(p, GALLERY_FLOOR));
   return (
     <div className="iv-wrap">
       <button className="iv-back" onClick={() => go('interview')}>
