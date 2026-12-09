@@ -121,7 +121,7 @@ const APP: Record<string, Meta> = {
   },
   cv: {
     title: 'CV check: what your CV already proves · NurseGulf',
-    desc: 'Your CV read against what the postings in this feed actually ask for, and against the SCFHS classification file, with every gap named and sourced.',
+    desc: 'Your CV read against what the postings in this feed actually ask for, and against the SCFHS classification, with every gap named and sourced.',
   },
   interview: {
     title: 'Hospital interview questions, with the answer explained · NurseGulf',

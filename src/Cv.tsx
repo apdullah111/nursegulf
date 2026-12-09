@@ -314,7 +314,7 @@ export function Cv() {
                 <h2>
                   {cleared
                     ? `All ${evaluation.total} checks pass.`
-                    : `${evaluation.met} of ${evaluation.total} checks pass. ${evaluation.findings.length} open, worst first.`}
+                    : `${evaluation.met} of ${evaluation.total} checks pass. ${evaluation.findings.length} open.`}
                 </h2>
                 <p>{destInfo?.note}</p>
                 <p className="cv-verdict-fine">
