@@ -18,6 +18,11 @@ Every row in this feed carries only facts an employer published - title, employe
 closing dates, salary where the employer states one - plus a link to that employer's own posting. The
 advert's own text is never published, here or anywhere else in the feed, whatever the source.
 
+One pattern is worth stating plainly, because it explains the empty countries better than a list of
+exclusions does: every board this feed has tried that resells or centrally operates access prohibits
+republication, and every employer that fills its own tenant does not. That is why Germany has 608 rows and
+Singapore and Canada have none.
+
 What was checked: every board's robots.txt was read on 9 December 2026. No board in this feed blocks
 the crawl of the pages we read. Reading each board's terms page is in progress; where it has been read,
 the line says so and what it said. A board whose terms turn out to forbid republication leaves the feed
