@@ -124,7 +124,7 @@ const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?
           ? widest
           : null;
   return (
-    <button className="ph-tile ui-card" onClick={() => go('interview', c.id)}>
+    <button className="ph-tile ui-card" data-mark={c.id} onClick={() => go('interview', c.id)}>
       {shown ? (
         <>
           <span className="ph-shot">
