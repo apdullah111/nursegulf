@@ -239,18 +239,21 @@ try {
   softNote('sitemap unreadable', `${e.message}; the targets are the route lists only`);
 }
 
+/* A publish lands in two phases, assets then pages, so for a few seconds a path can answer 404
+   while its own deployment is still arriving. The canary runs from CI on every push, which is
+   exactly when that happens: on 9 December it failed one path, and the identical run passed ninety
+   seconds later. So a path that is not there gets one more ask after a wait before it is called a
+   broken link. Nothing else is retried, the wait is bounded, and the second answer is the one that
+   counts - a page that is really gone answers 404 twice and still fails the build. */
+const DEPLOY_GRACE_MS = 8000;
+
 const seen = new Set();
 async function checkLive(path) {
   const url = new URL(path, LIVE).href;
   if (seen.has(url)) return;
   seen.add(url);
-  let r;
-  try {
-    r = await fetchText(url);
-  } catch (e) {
-    hardFail('link unreachable', `${url}: ${e.message}`);
-    return;
-  }
+  let r = await ask(url, false);
+  if (r === null) return;
   if (r.status === 404 || r.status === 410) {
     hardFail('link has no page', `${url}: status ${r.status} (linked from ${targets.get(path)})`);
     return;
@@ -280,6 +283,26 @@ async function checkLive(path) {
   for (const found of INTERNAL(r.body, path)) {
     if (!targets.has(found)) add(found, url);
   }
+}
+
+/* One fetch, with a single second ask when the answer is "not here" - the shape a deploy in
+   flight leaves behind. A network error and a 5xx keep their own retry inside fetchText. */
+async function ask(url, retried) {
+  let r;
+  try {
+    r = await fetchText(url);
+  } catch (e) {
+    hardFail('link unreachable', `${url}: ${e.message}`);
+    return null;
+  }
+  const absent = r.status === 404 || r.status === 410
+    || (r.status === 200 && notFoundBody && normalise(r.body) === notFoundBody);
+  if (absent && !retried) {
+    console.log(`  grace: ${url} answered ${r.status}${r.status === 200 ? ' with the 404 page' : ''} - asking once more in ${DEPLOY_GRACE_MS / 1000}s, in case a deploy is still landing`);
+    await sleep(DEPLOY_GRACE_MS);
+    return ask(url, true);
+  }
+  return r;
 }
 
 function fileFor(dir, path) {
