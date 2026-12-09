@@ -6,7 +6,7 @@ import {
   Country, JobsState, Job, byBestForYou, byHighestPay, feedAgeHours, fmtDate, fmtSalary, fmtStamp, groupRequisitions,
   loadJobs,
 } from './jobs';
-import { TeachingState, isOpen, loadTeaching } from './jobsTeaching';
+import { TeachingState, byApplyBy, isOpen, isRestricted, loadTeaching } from './jobsTeaching';
 import { parseFeedCheck } from './linkhealth';
 import { Empty } from './Empty';
 import { LinkCheck } from './LinkCheck';
@@ -268,31 +268,29 @@ function JobsTabs({ track, onPick }: { track: Track; onPick: (t: Track) => void 
   );
 }
 
-/* Academic appointments are not published on the boards this site reads, so the track has no
-   verified rows. It says so in one line and shows no list, no count and no placeholder card. */
-function AcademicTrack() {
-  return (
-    <>
-      <div className="ui-head">
-        <h1 className="ui-title">المعيدين</h1>
-        <p className="ui-lede">Teaching assistant and demonstrator posts at universities, nursing colleges and university hospitals.</p>
-      </div>
-      <Empty
-        kind="list"
-        title="This track is being filled"
-        body="Academic appointments go out on a university's own faculty pages rather than on the job boards this site reads, so there is no verified post to show yet. The track opens with the first one; until then this page says that plainly rather than listing nothing under a heading."
-      />
-    </>
-  );
-}
 
-function TeachingTrack() {
+
+function TeachingTrack({
+  path = 'jobs/teaching/index.json',
+  title = 'المدرسين',
+  lede = "Teaching posts in English-medium schools, from the Department for Education's own vacancy service.",
+  academic = false,
+  emptyTitle = 'This track is being filled',
+  emptyBody = "Academic appointments go out on a university's own faculty pages rather than on the job boards this site reads, so there is no verified post to show yet.",
+}: {
+  path?: string;
+  title?: string;
+  lede?: string;
+  academic?: boolean;
+  emptyTitle?: string;
+  emptyBody?: string;
+}) {
   const [state, setState] = useState<TeachingState>({ kind: 'loading' });
 
   const load = useCallback(() => {
     setState({ kind: 'loading' });
-    loadTeaching().then(setState);
-  }, []);
+    loadTeaching(path).then(setState);
+  }, [path]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -303,7 +301,7 @@ function TeachingTrack() {
           <h1 className="ui-title">المدرسين</h1>
           <p className="ui-lede">Teaching posts in English-medium schools, from the Department for Education's own vacancy service.</p>
         </div>
-        <p className="ui-note" role="status">Reading today&rsquo;s teaching file.</p>
+        <p className="ui-note" role="status">Reading today&rsquo;s file.</p>
       </>
     );
   }
@@ -313,7 +311,7 @@ function TeachingTrack() {
     return (
       <>
         <div className="ui-head">
-          <h1 className="ui-title">المدرسين</h1>
+          <h1 className="ui-title">{title}</h1>
         </div>
         <Empty
           kind="down"
@@ -331,7 +329,13 @@ function TeachingTrack() {
 
   const doc = state.doc;
   const now = Date.now();
-  const open = doc.jobs.filter((r) => isOpen(r, now));
+  const openRaw = doc.jobs.filter((r) => isOpen(r, now));
+  /* A tab that leads with posts the reader cannot take is worse than a short tab: on the academic
+     track the rows open to everyone come first, and a nationality restriction stays visible on the
+     rows that carry one rather than being hidden. */
+  const open = academic
+    ? [...openRaw].sort((a, b) => Number(isRestricted(a)) - Number(isRestricted(b)) || byApplyBy(a, b))
+    : openRaw;
   const employers = new Set(doc.jobs.map((r) => r.employer)).size;
   const stamp = doc.generatedAt ? fmtStamp(doc.generatedAt) : '';
   const age = doc.generatedAt ? feedAgeHours(doc.generatedAt) : null;
@@ -355,8 +359,8 @@ function TeachingTrack() {
   return (
     <>
       <div className="ui-head">
-        <h1 className="ui-title">المدرسين</h1>
-        <p className="ui-lede">Teaching posts in English-medium schools, from the Department for Education's own vacancy service.</p>
+        <h1 className="ui-title">{title}</h1>
+        <p className="ui-lede">{lede}</p>
       </div>
 
       <div className="jobs-meta">
@@ -376,6 +380,10 @@ function TeachingTrack() {
         </p>
       )}
 
+      {open.length === 0 && doc.jobs.length === 0 && (
+        <Empty kind="list" title={emptyTitle} body={emptyBody} />
+      )}
+
       {open.length === 0 && doc.jobs.length > 0 && (
         <p className="jobs-warn">
           <IconAlertTriangle size={15} stroke={2} />
@@ -391,6 +399,8 @@ function TeachingTrack() {
               <span className="jobs-teach-emp">{r.employer}</span>
               <span className="jobs-teach-meta">
                 {r.city && <><IconMapPin size={13} stroke={2} />{r.city}</>}
+                {r.level && <span>{r.level}</span>}
+                {r.eligibility && <span className={isRestricted(r) ? 'jobs-elig-warn' : 'jobs-elig'}>{r.eligibility}</span>}
                 {r.deadline && <span>Apply by {fmtDate(r.deadline)}</span>}
                 {r.posted && <span>Posted {fmtDate(r.posted)}</span>}
               </span>
@@ -449,7 +459,12 @@ export function Jobs() {
     return (
       <>
         <JobsTabs track={track} onPick={setTrack} />
-        <AcademicTrack />
+        <TeachingTrack
+          path="jobs/demonstrator/index.json"
+          title="المعيدين"
+          lede="Teaching assistant, demonstrator and lecturer posts at nursing colleges and university hospitals."
+          academic
+        />
       </>
     );
   }
