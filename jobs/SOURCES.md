@@ -88,6 +88,25 @@ test is not in the feed at all; the failures are listed under "Boards left out, 
 | AMH | BH | 1 | **no terms page** | No usage agreement published: the site carries a privacy policy and no terms page. | 2026-12-09 |
 | Ibn Al-Nafees | BH | 1 | **no terms page** | No usage agreement published: no terms page exists on the site. | 2026-12-09 |
 
+## Teaching track - England, `jobs/teaching/index.json`
+
+A separate file, not part of index.json, so the nursing feed's shape and counts stay as they are.
+
+- Source: the Department for Education's Teaching Vacancies service, read through
+  `https://teaching-vacancies.service.gov.uk/api/v1/jobs?page=N&per_page=100` (58 pages, 5,747 records,
+  5,063 distinct adverts on 10 December 2026).
+- Terms read 10 December 2026 at `https://teaching-vacancies.service.gov.uk/pages/terms-and-conditions`:
+  "You are free to reuse job listing data under the terms of the Open Government Licence for public sector
+  information", on the condition that no fee or commission is charged for contacting, interviewing or hiring
+  an applicant. Verdict: **read, permissive (OGL v3.0)**, with attribution.
+- The attribution line and `"licence": "Open Government Licence v3.0"` sit in the file itself, so the credit
+  travels with the rows wherever they are shown.
+- Hard rule on this track: nothing from this file sits behind the paid tier or any other paid surface.
+  `"paid_surface_forbidden": true` in the file says so.
+- 110 English-teaching posts on 10 December 2026, drawn from all 5,063 adverts by subject and role.
+  Fields per row: id, track, subject, title, employer, city, country, url, posted, deadline, source, sector.
+- Rebuild: `python3 jobs/teaching_build.py` (58 page requests). Every row links to the advert's own page.
+
 ## Boards in the feed
 
 ### Saudi Arabia (SA) - 36 postings

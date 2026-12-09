@@ -28,6 +28,12 @@ NMC Healthcare (AE), Aster (AE), Sidra (QA), Michigan Medicine (US), KFSHRC (SA)
 - Rules: dedupe by posting URL (URL-only, so distinct requisitions with the same title all show),
   60-day window on `posted`, no per-country cap, every country present even at zero.
 
+## 2b. Teaching track (England) - `python3 teaching_build.py`
+Writes `teaching/index.json` (110 rows, England only, `track: "teaching"`, `subject: "english"`), separate from the nursing feed.
+- Reads the DfE Teaching Vacancies API, 58 pages, one pass. Cache is not kept: it refetches each run.
+- Reuse is under the Open Government Licence v3.0, so the attribution line and licence field must stay in the file, and nothing from this track may sit behind the paid tier or any paid surface.
+- Rows past their apply-by date are dropped at build time, so a week without a run leaves the track thin.
+
 ## 3. Publish
 git pull --rebase origin main (the site build agent also pushes), copy index.json, build.py,
 kfshrc.json into jobs/, commit, push with the nursegulf-jobs-bot deploy key.
