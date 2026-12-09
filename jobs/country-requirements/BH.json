@@ -1,0 +1,30 @@
+{
+  "rules": "see RULES.md in this directory, seven rules that apply to every country file here",
+  "rule_no_country_level_figures": "no country-level figure where the country sets the figure per category: every figure in this file carries the category it belongs to. See RULES.md rule 1.",
+  "country": "BH",
+  "profession": "nursing",
+  "built_at": "2026-12-09",
+  "country_layer": {
+    "regulated": {
+      "value": "regulated",
+      "verified": true,
+      "statement": "Bahrain licenses nurses through the National Health Regulatory Authority (NHRA), which publishes Nursing Professional Qualification Requirements and a Healthcare Professional Licensing Standard for Nurses, and sets a Bahrain Nursing Licensing Examination (BNLE).",
+      "cite": "https://www.nhra.bh/Departments/HCP/MediaHandler/GenericHandler/documents/departments/HCP/Qualifications_Requirements/Nursing%20Professional%20Qualification%20Requirements%202020%20(edited)-%20April%2022.pdf",
+      "verified_at": "2026-12-09"
+    },
+    "route": {
+      "verified": true,
+      "regulated": "regulated",
+      "statement": "the NHRA Nursing Professional Qualification Requirements (2020, edition of April 2022) state that all applicants must fulfil all of its requirements to qualify for licensure; a non-Bahraini nurse applying for a licence must be no more than 65 years of age; the applicant must show evidence of meeting the minimum required experience for the title applied for, and that experience must be relevant to the category and gained in a setting licensed by the NHRA or by a professional regulatory and licensing body; Bahraini nationals who are new graduates are exempt from the experience requirement at the basic entry level. Section 1.5 sets the Bahrain Nursing Licensing Examination (BNLE).",
+      "cite": "https://www.nhra.bh/Departments/HCP/MediaHandler/GenericHandler/documents/departments/HCP/Qualifications_Requirements/Nursing%20Professional%20Qualification%20Requirements%202020%20(edited)-%20April%2022.pdf",
+      "verified_at": "2026-12-09",
+      "caveat": "the per-title qualification and experience table inside that document was not read, so no degree or years figure is claimed for any title. The 2017 Healthcare Professional Licensing Standard for Nurses was not read either."
+    },
+    "language": {
+      "verified": false,
+      "level": null,
+      "caveat": "not read"
+    },
+    "postings_note": "5 postings in the feed"
+  }
+}

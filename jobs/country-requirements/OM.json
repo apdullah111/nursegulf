@@ -1,0 +1,30 @@
+{
+  "rules": "see RULES.md in this directory, seven rules that apply to every country file here",
+  "rule_no_country_level_figures": "no country-level figure where the country sets the figure per category: every figure in this file carries the category it belongs to. See RULES.md rule 1.",
+  "country": "OM",
+  "profession": "nursing",
+  "built_at": "2026-12-09",
+  "country_layer": {
+    "regulated": {
+      "value": "regulated",
+      "verified": true,
+      "statement": "Oman licenses nursing categories through the Ministry of Health, which publishes a standard operating procedure for licensing and assessing nursing categories.",
+      "cite": "https://www.moh.gov.om/media/kf4nwtvx/sop-of-licensing-and-assessing-nursing-categories.pdf",
+      "verified_at": "2026-12-09"
+    },
+    "route": {
+      "verified": true,
+      "regulated": "regulated",
+      "statement": "the Ministry of Health's SOP for licensing and assessing nursing categories lists among the documents a nursing degree (diploma or bachelor) and an experience certificate, with the experience figures printed in the document as diploma minimum four years and bachelor minimum three years; verification of the applicant's certificates, degrees and experience is part of the process, with Dataflow named among the verification routes; the process includes an interview and an examination, including a viva examination, with rules for a second and further attempt and for applicants whose absence from the country exceeds two years.",
+      "cite": "https://www.moh.gov.om/media/kf4nwtvx/sop-of-licensing-and-assessing-nursing-categories.pdf",
+      "verified_at": "2026-12-09",
+      "caveat": "read from a text extraction that interleaves the procedure's steps and its document list. The four-year and three-year figures appear in the document's list of documents to submit, printed as the experience requirement beside each qualification level, but the table layout did not survive extraction, so which title each figure attaches to is not recorded. No per-category table is claimed."
+    },
+    "language": {
+      "verified": false,
+      "level": null,
+      "caveat": "not read"
+    },
+    "postings_note": "8 postings in the feed"
+  }
+}

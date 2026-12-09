@@ -177,7 +177,14 @@
           }
         },
         "what_it_settles": "for the 62 adverts that require a Bachelor's degree in nursing, the advert's own words already match the PQR's education requirement for a Registered Nurse, so no inference is needed on the education side. The title family does not change that: an advert titled Staff Nurse that requires a Bachelor's in nursing is stating the RN education requirement in its own words.",
-        "what_it_does_not_settle": "which regulator category an advert belongs to when it states no degree requirement (25 adverts), and whether the 20 adverts that state a minimum number of years are stating the regulator's requirement or the employer's preference. Both stay unverified."
+        "what_it_does_not_settle": "which regulator category an advert belongs to when it states no degree requirement (25 adverts), and whether the 20 adverts that state a minimum number of years are stating the regulator's requirement or the employer's preference. Both stay unverified.",
+        "patterns": {
+          "states_a_bachelors_degree_in_nursing": "bachelor[^.\\n]{0,60}nurs (case-insensitive, word-adjacent, per advert)",
+          "names_a_uae_health_authority": "\\bdha\\b, \\bdoh\\b, \\bhaad\\b, \\bmoh\\b (case-insensitive, word boundaries; a substring match overstates DHA by 80 because 'Dhabi' contains it)",
+          "requires_BLS_or_basic_life_support": "\\bbls\\b|basic life support (case-insensitive)",
+          "states_a_minimum_number_of_years": "(minimum( of)?|at least|min\\.?) \\(?(\\d+(-\\d+)?)\\)? year (case-insensitive)"
+        },
+        "note_on_patterns": "these are the patterns, not the concepts. The degree count measures adverts that write a Bachelor's in nursing requirement, not adverts whose role needs one."
       }
     },
     "nursing_licensure_requirements": {

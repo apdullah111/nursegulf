@@ -18,3 +18,8 @@ These apply to every country file here, and to the page that renders them.
 6. **Licensing conditions are gate, never score.** Registration, the qualifying examination, primary
    source verification and any language proof are conditions of being licensed at all. They sit beside
    registration in the gate and are never scored against a CV.
+7. **A figure from a text match carries the pattern, not the concept.** If a count came from
+   searching advert text, the record states the pattern that produced it, so a reader can see whether
+   the instrument measured the thing. On 9 Dec "82 adverts name DHA" was a case-insensitive substring
+   match, and 80 of the 82 were the letters d-h-a inside "Abu Dhabi"; on word boundaries the figure was
+   2. A count of a pattern presented as a count of a concept is the defect this rule exists for.
