@@ -2006,23 +2006,21 @@ def emit(rows,probe=False):
     now=datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
     base='/downloads/nursegulf'
     os.makedirs(os.path.join(base,'countries'),exist_ok=True)
-    os.makedirs(os.path.join(base,'desc'),exist_ok=True)
     def summarise(t,n=180):
         t=re.sub(r'\s+',' ',(t or '')).strip()
         if len(t)<=n: return t
         cut=t[:n]; p=max(cut.rfind('. '),cut.rfind('; '),cut.rfind(', '))
         return (cut[:p+1] if p>n*0.55 else cut.rsplit(' ',1)[0])+'\u2026'
-    desc_out={}
     for c in countries:
         d={}
         for r in c['jobs']:
-            full=r.pop('description',None)
-            sm=summarise(full)
-            if sm: r['summary']=sm
+            # Facts only (owner, 2026-12-09): a row is employer, title, city, dates, salary and a
+            # link to the employer's own posting. The advert's prose is never shipped, not even as
+            # an excerpt, because prose is the part that turns a listing into a copy of their page.
+            r.pop('description',None); r.pop('summary',None)
             if isinstance(r.get('skills'),list): r['skills']=r['skills'][:4]
             for k in ('deadline','min_years','skills','employment_type','summary','apply_email','listing_page'):
                 if r.get(k) in (None,'',[],{}): r.pop(k,None)
-            if full: d[r['id']]=full
         if d: desc_out[c['code']]=d
     def wjson(path,obj):
         tmp=path+'.tmp'
@@ -2079,20 +2077,12 @@ def emit(rows,probe=False):
         e={'code':c['code'],'name':c['name'],'count':c['count'],'file':cf}
         if PUBLISHED_NOTES.get(c['code']): e['note']=PUBLISHED_NOTES[c['code']]
         if PUBLISHED_SOURCE_NOTES.get(c['code']): e['source_note']=PUBLISHED_SOURCE_NOTES[c['code']]
-        if c['code'] in desc_out:
-            dd=desc_out[c['code']]; ids=[r['id'] for r in c['jobs'] if r['id'] in dd]
-            CH=250; parts=[]; biggest=0
-            for i in range(0,len(ids),CH):
-                chunk={k:dd[k] for k in ids[i:i+CH]}
-                df=f"desc/{c['code']}-{i//CH+1}.json"
-                wjson(os.path.join(base,df),chunk)
-                parts.append(df); biggest=max(biggest,gzsize(os.path.join(base,df)))
-            e['desc_parts']=parts; e['desc_chunk']=CH; e['desc_gz_kb']=round(biggest/1024)
         e['file_gz_kb']=round(gzsize(os.path.join(base,cf))/1024)
         man['countries'].append(e)
     # a country that dropped to zero must not keep serving its old file
     written={e['file'] for e in man['countries'] if e.get('file')}|empty_files|{p for e in man['countries'] for p in e.get('desc_parts',[])}
-    for sub in ('countries','desc'):
+    for sub in ('countries',):
+        if not os.path.isdir(os.path.join(base,sub)): continue
         for fn in os.listdir(os.path.join(base,sub)):
             rel=f'{sub}/{fn}'
             if rel not in written:
