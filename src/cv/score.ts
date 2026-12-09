@@ -220,7 +220,12 @@ export type Ranked = {
 
 export type Ranking = {
   ranked: Ranked[];
-  unrankable: number;
+  /** postings in the feed with no requirement record at all: our records are behind the feed */
+  noRecord: number;
+  /** postings with a record that states fewer than two requirements: a real gap in the advert */
+  thin: number;
+  /** postings in the feed for this country, whether or not a record exists for them */
+  feedTotal: number;
   /** roles below the qualification the CV shows, kept out of the list and counted instead */
   belowLevel: number;
   country: string;
@@ -236,7 +241,8 @@ export function rankPostings(parsed: ParsedCV, jobs: Job[], req: ReqFile | null,
   const cvClusters = parsed.experience.clusters;
   const records = new Map((req?.postings || []).map((r) => [r.id, r]));
   const ranked: Ranked[] = [];
-  let unrankable = 0;
+  let noRecord = 0;
+  let thin = 0;
   let belowLevel = 0;
   const hasDegree = parsed.items.includes('edu_bsn') || parsed.items.includes('edu_masters');
   const AIDE = /\b(aide|assistant|attendant|helper|orderly|caregiver)\b/i;
@@ -247,7 +253,8 @@ export function rankPostings(parsed: ParsedCV, jobs: Job[], req: ReqFile | null,
     // counted and reported rather than listed as good matches.
     if (hasDegree && AIDE.test(job.title)) { belowLevel += 1; continue; }
     const rec = records.get(job.id);
-    if (!rec || rec.items.length < 2) { unrankable += 1; continue; }
+    if (!rec) { noRecord += 1; continue; }
+    if (rec.items.length < 2) { thin += 1; continue; }
     let got = 0;
     let all = 0;
     const missing: string[] = [];
@@ -259,7 +266,7 @@ export function rankPostings(parsed: ParsedCV, jobs: Job[], req: ReqFile | null,
       if (cvItems.has(id)) got += w;
       else missing.push(item.label);
     }
-    if (!all) { unrankable += 1; continue; }
+    if (!all) { thin += 1; continue; }
     const yearsOk = rec.years === null ? null : cvYears + 0.01 >= rec.years;
     const specMatch = rec.spec !== 'general' && cvClusters.includes(rec.spec);
     // A posting that states two requirements must not beat one that states twelve just because
@@ -287,7 +294,7 @@ export function rankPostings(parsed: ParsedCV, jobs: Job[], req: ReqFile | null,
   });
 
   return {
-    ranked, unrankable, belowLevel, country: destCode,
+    ranked, noRecord, thin, feedTotal: jobs.length, belowLevel, country: destCode,
     source: req?.source || null, builtAt: req?.built_at || null,
     cvYears, cvClusters,
   };

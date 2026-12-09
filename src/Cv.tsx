@@ -411,15 +411,18 @@ export function Cv() {
                     <p>
                       {reqState === 'missing'
                         ? `The requirement file for ${destInfo?.name} has not been built yet, so its postings cannot be ranked here.`
-                        : ranking.unrankable
-                          ? `None of the ${ranking.unrankable} postings in the feed for ${destInfo?.name} says what it requires in text that can be read, so none of them can be ranked. That is a gap in the postings, not in your CV.`
-                          : `No postings in ${destInfo?.name} are in the feed today.`}
+                        : ranking.noRecord > 0
+                          ? `No requirement record exists for ${ranking.noRecord} of the ${ranking.feedTotal} postings in the feed for ${destInfo?.name}, so they cannot be ranked here.`
+                          : ranking.thin > 0
+                            ? `None of the ${ranking.thin} postings in the feed for ${destInfo?.name} states two requirements in text that can be read, so none of them can be ranked. That is a gap in the postings, not in your CV.`
+                            : `No postings in ${destInfo?.name} are in the feed today.`}
                     </p>
                   </div>
                 )}
-                {top.length > 0 && ranking.unrankable > 0 && (
+                {top.length > 0 && (ranking.noRecord > 0 || ranking.thin > 0 || ranking.belowLevel > 0) && (
                   <p className="cv-h-sub cv-unranked">
-                    {ranking.unrankable} more postings in {destInfo?.name} are left out because nothing readable says what they require.
+                    {ranking.thin > 0 ? `${ranking.thin} more postings in ${destInfo?.name} are left out because the requirement text we hold states fewer than two requirements.` : ''}
+                    {ranking.noRecord > 0 ? `${ranking.thin > 0 ? ' ' : ''}${ranking.noRecord} more have no requirement record yet.` : ''}
                     {ranking.belowLevel > 0 ? ` Another ${ranking.belowLevel} are aide or assistant posts, below the qualification on this CV.` : ''}
                     {ranking.source ? ` Requirement text came from ${ranking.source}.` : ''}
                   </p>
