@@ -155,7 +155,30 @@
       },
       "statement": "the UAE adverts in the feed use Staff Nurse, Practical Nurse and Registered Nurse as title families, and Registered Midwife. The regulator's nursing categories are Assistant Nurse, Registered Nurse, Specialty Nurse and Nurse Practitioner, and midwifery has its own chapter. Only Registered Nurse and Nurse Practitioner appear in both lists as written.",
       "note": "so the page must not label a posting with a regulator category the advert does not use. A mapping from Staff Nurse or Practical Nurse to a category would be our inference, not the advert's word, and it is not made here.",
-      "cite": "https://www.doh.gov.ae/-/media/D112FF75EF0140439A733B16081292DF.ashx"
+      "cite": "https://www.doh.gov.ae/-/media/D112FF75EF0140439A733B16081292DF.ashx",
+      "advert_words": {
+        "verified": true,
+        "method": "all 87 UAE adverts fetched in full from the boards' own Oracle requisition API on 2026-12-09 (Sheikh Shakhbout Medical City 68, NMC Healthcare 19), text searched with word boundaries so 'Dhabi' cannot be read as 'DHA'. Texts kept outside the repo at /downloads/nursegulf/cvtext/AE/ with a .src file holding each URL.",
+        "counts": {
+          "total_adverts": 87,
+          "states_a_bachelors_degree_in_nursing": 62,
+          "names_a_uae_health_authority": {
+            "DoH": 19,
+            "DHA": 2,
+            "HAAD": 1,
+            "MOH": 2
+          },
+          "mentions_a_licence_in_any_form": 87,
+          "requires_BLS_or_basic_life_support": 86,
+          "states_a_minimum_number_of_years": 20,
+          "minimum_years_stated": {
+            "1": 11,
+            "2": 9
+          }
+        },
+        "what_it_settles": "for the 62 adverts that require a Bachelor's degree in nursing, the advert's own words already match the PQR's education requirement for a Registered Nurse, so no inference is needed on the education side. The title family does not change that: an advert titled Staff Nurse that requires a Bachelor's in nursing is stating the RN education requirement in its own words.",
+        "what_it_does_not_settle": "which regulator category an advert belongs to when it states no degree requirement (25 adverts), and whether the 20 adverts that state a minimum number of years are stating the regulator's requirement or the employer's preference. Both stay unverified."
+      }
     },
     "nursing_licensure_requirements": {
       "verified": true,
