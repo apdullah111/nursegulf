@@ -106,10 +106,23 @@ With both switches on:
 
 1. **Create account.** Name, email, phone with the country picker, password, privacy line.
 2. **Check your email.** The dialog says which address the code went to. One large field, a
-   Confirm button, and "Nothing yet? Send a new code", which sends again after a 45-second wait so
-   a reload loop cannot fill the mail queue. The field takes six to eight digits and sends nothing
-   until Confirm is pressed: the code length is a project setting (it was 8 and is being set to 6),
-   and a box that took only six would lock everyone out the day that setting drifted back.
+   Confirm button, and one quiet line of status that reads "Code sent" and then "Code resent". The
+   field takes six to eight digits and sends nothing until Confirm is pressed: the code length is a
+   project setting (it was 8 and is being set to 6), and a box that took only six would lock
+   everyone out the day that setting drifted back.
+
+   **The code keeps itself coming, without ever cancelling the one already sent.** Three automatic
+   sends at 60, 120 and 180 seconds after the screen opens, then it stops. The rule that matters
+   more than the count: an automatic send never fires while the person is typing or has just tried
+   a code, because a new code makes the old one dead, and the old one is the one they are reading
+   out of their inbox. Typing pauses the clock; the minute starts again a minute after the last
+   keystroke. A wrong code is the exception and earns a fresh one straight away, since the one they
+   have is known to be wrong. Nothing at all is sent while the tab is hidden, so an abandoned tab
+   cannot spend the sending quota real signups need. After 24 hours without a signup the three
+   come back. "Nothing yet? Send a new code" stays as a quiet fallback with its own three, for the
+   person whose first email went to spam and who has nothing to lose by asking again. Two tabs on
+   the same address share one counter through `localStorage`, so neither can cancel the other's
+   code.
 3. **You are in.** The usual welcome screen, then the practice item they were trying to reach
    opens by itself.
 4. **Sign in.** Email and password. A wrong password says the two do not match; an account that
@@ -123,6 +136,23 @@ With both switches on:
 With the switches off, which is today: step 1 creates the account and signs the person in on the
 spot; there is no step 2; "Forgot your password?" is hidden and the reset screen still says to
 write to the support address.
+
+### How fast the code arrives
+
+The number that matters is from pressing Create account to the code landing in the inbox. Only part
+of that is ours, and only part of it can be measured before the sender is live:
+
+| Leg | Where it is spent | Measured? |
+| --- | --- | --- |
+| Press Create account → the code screen | the browser, one request to Supabase | yes: under 300 ms against the stubbed client in `tests/auth-harness/` |
+| Supabase accepting the signup and handing the message to SMTP | the Supabase project | no: needs the live project |
+| SMTP to the inbox | the mailbox lane's sender | no: needs a real send |
+
+The harness runs a stubbed auth client with no mail server in it, so the last two legs cannot be
+timed there, and no number is claimed for them. The one honest way to get the whole figure is to
+create an account on the live site with the confirmation switch on and time it at the inbox. If
+that figure is slow, the fix is on the sending side: SPF, DKIM and DMARC on the sending domain, and
+a warm-up period for a new mailbox. That is the mailbox lane's, not this patch's.
 
 ## 4. What the Supabase project has to say
 
@@ -163,3 +193,8 @@ signup goes straight through, exactly as it does now.
 - The code path is built and tested against a stubbed auth client, not against the live project:
   the confirmation switch cannot be honestly tested until the sender is live, and flipping it
   before then would take signup down for everyone.
+- Time to inbox is not measured. Only the browser half is (see above); the sending half needs the
+  live sender.
+- The screen says "Six-digit code" while the field takes six to eight. That matches the project
+  setting the mailbox lane is applying; if the setting ever goes back to eight, the words are the
+  part that would need changing, not the box.

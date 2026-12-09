@@ -1,0 +1,158 @@
+name: Courses refresh
+
+# Daily provenance pass over courses/index.json, plus the build-time embed in
+# courses/index.html, in one run. A feed that only moves when someone remembers
+# is how the served courses file sat at 2026-12-08T20:11:53+02:00 while the page
+# kept showing it as current.
+#
+# What it keeps true:
+#   * every row's source URL is re-resolved each day and the result recorded in a
+#     `verification` block, so "did the refresh run" has an answer that does not
+#     depend on a human;
+#   * `generated_at` is the build date, and a row's own `last_checked` is left
+#     alone, because only a person re-reading a page can move the date its facts
+#     were read. The two are not the same claim and are not allowed to look alike;
+#   * a host that refuses an automated request (403/406/429) has not said the
+#     course is gone: those rows keep their state;
+#   * a page that answers 404/410 is flagged in `needs_review` and turns the job
+#     red, but is never deleted. A provider moving a URL is not a course ending,
+#     and quietly dropping a row changes what a nurse is offered;
+#   * a sweep that reaches almost nothing commits nothing and fails, so a bad
+#     network day cannot look like a fresh feed;
+#   * the feed is carried to the source branch as public/courses/index.json,
+#     because the build copies public/ over the served tree. Without that step the
+#     next rebuild puts the old feed back, which is how the served file and the
+#     build drifted apart on 7-8 December.
+#
+# A workflow added to main often misses its FIRST scheduled fire. Dispatch this
+# one by hand once (Actions -> Courses refresh -> Run workflow) and the schedule
+# takes over from there.
+
+on:
+  schedule:
+    # 02:40 UTC: 04:40 Cairo in winter, 05:40 under summer time. The feed is
+    # fresh before the working day in either season.
+    - cron: '40 2 * * *'
+  workflow_dispatch:
+  # Adding the script or this file runs the job once, which proves the path end
+  # to end today rather than at 02:40Z. The job's own commit touches
+  # courses/index.json and courses/index.html, which are not in this list, so a
+  # run cannot trigger itself.
+  push:
+    paths:
+      - 'scripts/courses_refresh.py'
+      - 'scripts/patch_courses_embed.py'
+      - '.github/workflows/courses-refresh.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: courses-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: re-resolve every course source
+        run: python3 scripts/courses_refresh.py --file courses/index.json | tee /tmp/sweep.txt
+
+      - name: re-embed the feed in the page
+        run: python3 scripts/patch_courses_embed.py
+
+      - name: commit main when a reader would see a difference
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "nursegulf courses bot"
+          git config user.email "courses-bot@users.noreply.github.com"
+          git add courses/index.json courses/index.html
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing changed; nothing committed."
+            exit 0
+          fi
+          python3 - > /tmp/msg.txt <<'EOF'
+          import json
+          f = json.load(open('courses/index.json'))
+          v = f['verification']
+          print('courses: daily refresh, %d rows, %d links answered, %d refused, %d gone, %d unreachable'
+                % (v['rows'], v['ok'], v['blocked'], v['gone'], v['unreachable']))
+          print('')
+          print('Built %s. generated_at is the build date; each row keeps the date its own facts were read.' % f['generated_at'])
+          if v['gone'] or v['unreachable']:
+              print('')
+              print('Needs review: %d' % (len(f.get('needs_review', {}).get('gone', [])) + len(f.get('needs_review', {}).get('unreachable', []))))
+          EOF
+          cat /tmp/msg.txt
+          git commit -F /tmp/msg.txt
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Attempt $attempt did not push; retrying."
+            sleep $((attempt * 10))
+          done
+          echo "Could not push after three attempts." >&2
+          exit 1
+
+      - name: keep the build's copy in step
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git fetch origin source:refs/remotes/origin/source
+          rm -rf /tmp/source && git worktree add --detach /tmp/source origin/source
+          mkdir -p /tmp/source/public/courses
+          cp courses/index.json /tmp/source/public/courses/index.json
+          cd /tmp/source
+          git config user.name "nursegulf courses bot"
+          git config user.email "courses-bot@users.noreply.github.com"
+          git add public/courses/index.json
+          if git diff --cached --quiet; then
+            echo "The source branch already carries this feed."
+            exit 0
+          fi
+          git commit -m "courses: carry the feed the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
+          git push origin HEAD:source
+
+      - name: does the served file carry this build yet
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          want=$(python3 -c "import json;print(json.load(open('courses/index.json'))['generated_at'])")
+          echo "committed build: $want"
+          for i in $(seq 1 10); do
+            got=$(curl -fsS "https://apdullah111.github.io/nursegulf/courses/index.json?cb=$RANDOM" | python3 -c "import json,sys;print(json.load(sys.stdin).get('generated_at',''))" || true)
+            echo "served build:    ${got:-<none>}"
+            [ "$got" = "$want" ] && { echo "The served feed carries this build."; exit 0; }
+            sleep 30
+          done
+          echo "::warning::The served feed does not carry this build yet. Pages can lag; check the live JSON before believing the deploy."
+
+      - name: fail loudly when a course page needs a person
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          f = json.load(open('courses/index.json'))
+          nr = f.get('needs_review') or {}
+          bad = (nr.get('gone') or []) + (nr.get('unreachable') or [])
+          if not bad:
+              print('No course page needs review.')
+              sys.exit(0)
+          for r in bad:
+              print('::error::%s answered %s at %s' % (r['id'], r['status'], r['url']))
+          sys.exit('%d course page(s) need a person to re-read them. The rows are still in the feed, '
+                   'with their original last_checked, until someone confirms what happened.' % len(bad))
+          EOF

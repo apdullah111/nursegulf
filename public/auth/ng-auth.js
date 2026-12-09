@@ -57,8 +57,15 @@
     pending: null,        /* the element whose click opened the dialog */
     replay: false,
     resendAt: 0,
-    resetSent: false     /* the reset link has been asked for, so the screen says so */
+    resetSent: false,    /* the reset link has been asked for, so the screen says so */
+    tries: 0,            /* wrong codes entered against the code on screen */
+    dirty: false,        /* something was typed or tried since the last code went out */
+    sentLabel: '',       /* "Code sent" or "Code resent", shown under the button */
+    codeUI: null         /* the code screen's own nodes, so a send can repaint it in place */
   };
+
+  /* The code screen's timer, and the numbers that bound it. */
+  var auto = { timer: null };
 
   /* What this module knows, and what the page is allowed to say.
 
@@ -312,6 +319,10 @@
   /* Both flows end here: a new account and a returning one go straight in.
      There is no code step and no waiting state to send anyone to. */
   async function afterAuth() {
+    stopAuto();
+    state.codeUI = null;
+    state.sentLabel = '';
+    forgetPending();
     await loadProfile();
     await afterSignIn();
   }
@@ -459,7 +470,9 @@
     state.view = view;
     if (opts && opts.purpose) state.purpose = opts.purpose;
     if (opts && opts.email) state.email = opts.email;
+    if (view !== 'code') { stopAuto(); state.codeUI = null; }
     render();
+    if (state.view === 'code') startAuto();
     var first = ui.card.querySelector('input:not([type=hidden]), .ng-submit');
     if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }, 30);
   }
@@ -540,9 +553,7 @@
 
     /* The consent line scrolls with the fields. Pinned with the button it sat on
        top of the last field on a phone and hid the field's own helper text. */
-    var foot = h('div', { class: 'ng-foot' }, [error, btn]);
-    var fields = h('div', { class: 'ng-fields' }, [name.node, email.node, phone.node, pw.node, consentWrap]);
-    var form = h('form', { novalidate: true, autocomplete: 'on', class: 'ng-signup-form' }, [fields, foot]);
+    var form = formShell([name.node, email.node, phone.node, pw.node, consentWrap], [error, btn], 'on');
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -621,18 +632,33 @@
     return form;
   }
 
+  /* ------------------------------------------------------------- one shell
+     Every form on these four screens is built here: the fields scroll in their own box, the error
+     and the button sit in a foot below it, and the spacing, the type scale and the error treatment
+     are the same on all of them. A screen that lays itself out differently is how four screens
+     stop reading as one product. */
+  function formShell(fields, foot, autocomplete) {
+    return h('form', { class: 'ng-form', novalidate: true, autocomplete: autocomplete || 'on' }, [
+      h('div', { class: 'ng-fields' }, fields),
+      h('div', { class: 'ng-foot' }, foot)
+    ]);
+  }
+
   function signinForm() {
     var email = field({ id: 'ng-email', name: 'email', label: 'Email', type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'you@example.com', value: state.email });
     var pw = field({ id: 'ng-password', name: 'password', label: 'Password', type: 'password', autocomplete: 'current-password', placeholder: 'Your password' });
     var error = formError();
     var btn = submitBtn('Sign in');
-
-    var forgot = h('p', { class: 'ng-alt' }, [
-      h('button', { class: 'ng-link', type: 'button', text: 'Forgot your password?', onclick: function () { setView('recover', { email: email.input.value.trim().toLowerCase() }); } })
-    ]);
-
-    var form = h('form', { novalidate: true }, [email.node, pw.node, error, btn]);
-    if (RECOVERY) form.appendChild(forgot);
+    var foot = [error, btn];
+    if (RECOVERY) {
+      foot.push(h('p', { class: 'ng-alt' }, [
+        h('button', {
+          class: 'ng-link', type: 'button', text: 'Forgot your password?',
+          onclick: function () { setView('recover', { email: email.input.value.trim().toLowerCase() }); }
+        })
+      ]));
+    }
+    var form = formShell([email.node, pw.node], foot);
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -682,17 +708,15 @@
         class: 'ng-submit', type: 'button', text: 'Email ' + SUPPORT,
         onclick: function () { window.location.href = 'mailto:' + SUPPORT + '?subject=Password%20reset'; }
       });
-      return h('form', { novalidate: true }, [
-        h('p', { class: 'ng-alt' }, [
-          document.createTextNode('Nobody can reset it from this page yet.')
-        ]),
+      return formShell([], [
+        h('p', { class: 'ng-alt' }, [document.createTextNode('Nobody can reset it from this page yet.')]),
         mailBtn,
         altLine('Remembered it?', 'Sign in', function () { setView('signin'); })
       ]);
     }
 
     if (state.resetSent) {
-      return h('div', {}, [
+      return formShell([], [
         h('p', { class: 'ng-alt' }, [
           document.createTextNode('The link works once and expires in one hour. If it is not there in a minute, look in spam.')
         ]),
@@ -706,7 +730,7 @@
     var email = field({ id: 'ng-email', name: 'email', label: 'Email', type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'you@example.com', value: state.email });
     var error = formError();
     var btn = submitBtn('Send the link');
-    var form = h('form', { novalidate: true }, [email.node, error, btn]);
+    var form = formShell([email.node], [error, btn, altLine('Remembered it?', 'Sign in', function () { setView('signin'); })]);
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -733,89 +757,230 @@
     return form;
   }
 
-  /* The code step. It is only reachable when emailConfirmationEnabled is on: with the flag off
-     nothing sends a code, so a signup still finishes with no email at all. */
+  /* ------------------------------------------------------------ the code screen
+     The code keeps itself coming while the person is on this screen: one every minute, five at
+     most, nothing at all while the tab is hidden. The counter is shared through localStorage so
+     two tabs on the same address cannot each send and cancel the other's code out, and the quiet
+     "Send a new code" line spends from the same five. It is only reachable when
+     emailConfirmationEnabled is on: with the flag off nothing sends a code and no signup waits
+     for one. */
   function codeForm() {
-    /* Six to eight digits, and nothing is sent until Confirm email is pressed: the length of the
-       code is a project setting, and a box that only accepts six would lock everyone out the day
-       that setting drifts to eight. The copy still says six because the setting is six. */
     var code = field({ id: 'ng-code', name: 'code', label: 'Six-digit code', type: 'text', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: '8', placeholder: '123456' });
     code.input.className += ' ng-code-input';
     var error = formError();
     var btn = submitBtn('Confirm email');
+    var status = h('p', { class: 'ng-sent' });
     var resend = h('button', { class: 'ng-link', type: 'button', text: 'Send a new code' });
     var note = h('p', { class: 'ng-alt' }, [document.createTextNode('Nothing yet? '), resend]);
-    var ticker = null;
+    var form = formShell([code.node], [error, btn, status, note]);
 
-    function cooldown(seconds) {
-      var left = seconds;
-      resend.disabled = true;
-      resend.textContent = 'Sent. Another in ' + left + 's';
-      clearInterval(ticker);
-      ticker = setInterval(function () {
-        left -= 1;
-        if (left <= 0) {
-          clearInterval(ticker); ticker = null;
-          resend.disabled = false;
-          resend.textContent = 'Send a new code';
-          return;
-        }
-        resend.textContent = 'Sent. Another in ' + left + 's';
-      }, 1000);
-    }
+    state.codeUI = { code: code, error: error, btn: btn, resend: resend, note: note, status: status };
+    state.tries = 0;
+    state.dirty = false;
+    var already = readSends(state.email);
+    state.sentLabel = (already.auto + already.manual) > 0 ? 'Code resent' : 'Code sent';
+    rememberPending(state.email);
+    paintCode();
 
-    resend.addEventListener('click', async function () {
-      if (state.busy || resend.disabled) return;
+    /* Anything typed pauses the automatic sends until the minute after they stop typing, and
+       clears the last complaint: they are answering it. */
+    code.input.addEventListener('input', function () {
+      state.dirty = true;
+      error.textContent = '';
       error.hidden = true;
-      resend.disabled = true;
-      try {
-        var res = await client.auth.resend({ type: 'signup', email: state.email });
-        if (res.error) { resend.disabled = false; error.textContent = mapError(res.error); error.hidden = false; return; }
-        cooldown(45);
-      } catch (err) {
-        resend.disabled = false;
-        error.textContent = mapError(err);
-        error.hidden = false;
-      }
     });
 
-    var form = h('form', { novalidate: true }, [code.node, error, btn, note]);
+    resend.addEventListener('click', function () {
+      if (state.busy || resend.disabled) return;
+      sendCode('manual');
+    });
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
-      if (state.busy) return;
+      if (state.busy || state.tries >= TRIES_MAX) return;
       clearErrs({ code: code });
       error.hidden = true;
       var digits = code.input.value.replace(/\D/g, '');
       if (digits.length < 6 || digits.length > 8) { setErr(code, 'The code is six digits.'); return; }
+      /* Trying a code is activity: nothing is sent under their fingers while they wait. */
+      state.dirty = true;
       btn.setBusy(true); state.busy = true;
       try {
         /* 'email' is Supabase's catch-all for a six-digit code sent to an address. */
         var res = await client.auth.verifyOtp({ email: state.email, token: digits, type: 'email' });
         if (res.error) {
-          /* On this screen every failure is about the code, so the message is written here rather
-             than borrowed from the sign-in vocabulary ("that sign-in did not work" would be
-             nonsense to someone looking at a code box). */
           var raw = String(res.error.message || '').toLowerCase();
-          error.textContent = raw.indexOf('rate limit') !== -1
-            ? mapError(res.error)
+          if (raw.indexOf('rate limit') !== -1 || raw.indexOf('too many') !== -1 || raw.indexOf('429') !== -1) {
+            state.tries = TRIES_MAX;
+            paintCode('Too many tries. Ask for a new code.');
+            return;
+          }
+          state.tries += 1;
+          paintCode(state.tries >= TRIES_MAX
+            ? 'Too many tries. Ask for a new code.'
             : raw.indexOf('expired') !== -1
               ? 'That code has expired. Ask for a new one.'
-              : 'That code is not right. Check the six digits and try again.';
-          error.hidden = false;
+              : 'That code is not right. Check the digits and try again.');
+          /* A failed attempt is the one thing that earns an immediate fresh code, because the
+             code they hold may be the stale one. The fifth failure is where it stops: the box
+             closes and a new code has to be asked for by hand. */
+          if (state.tries < TRIES_MAX && autoLeft() > 0) sendCode('auto');
           return;
         }
         state.session = res.data.session;
+        forgetPending();
         await afterAuth();
       } catch (err) {
         error.textContent = mapError(err);
         error.hidden = false;
       } finally {
         btn.setBusy(false); state.busy = false;
+        /* setBusy(false) hands the button back; paintCode decides whether it may be pressed. */
+        paintCode();
       }
     });
 
     return form;
+  }
+
+  /* The line under the button and the state of the two controls, in one place, so the screen can
+     be repainted after a send without rebuilding the form under the person's fingers. */
+  function paintCode(message) {
+    var ui = state.codeUI;
+    if (!ui) return;
+    var left = manualLeft();
+    ui.resend.disabled = left <= 0;
+    ui.resend.hidden = left <= 0;
+    ui.note.firstChild.nodeValue = left > 0 ? 'Nothing yet? ' : 'No more codes for now. ';
+    ui.status.textContent = state.sentLabel || 'Code sent';
+    if (state.tries >= TRIES_MAX) {
+      ui.btn.disabled = true;
+      ui.btn.setAttribute('aria-disabled', 'true');
+    } else {
+      ui.btn.disabled = false;
+      ui.btn.removeAttribute('aria-disabled');
+    }
+    if (message) {
+      ui.error.textContent = message;
+      ui.error.hidden = false;
+    }
+  }
+
+  /* ------------------------------------------------------------ sending the code
+     The first code goes out with the signup itself, inside the same request, so the person is
+     waiting on the mail server and not on anything here. After that the screen keeps the code
+     alive on its own: a fresh one at one, two and three minutes, three in total, and nothing
+     after that until a day has passed. Nothing is sent while the person is typing or has just
+     tried a code, because a new code invalidates the one already in their inbox and a person
+     typing the older one would be rejected with attempts burned. A failed attempt is the one
+     case that earns an immediate resend. The counter is shared through localStorage so two tabs
+     on one address cannot each send and cancel the other's code out. */
+  var SEND_KEY = 'nursegulf-code-sends';
+  var PENDING_KEY = 'nursegulf-code-pending';
+  var SEND_EVERY_MS = 60 * 1000;              /* one fresh code a minute */
+  var AUTO_MAX = 3;                           /* at 60, 120 and 180 seconds, then stop */
+  var MANUAL_MAX = 3;                         /* the quiet fallback, counted on its own */
+  var SEND_WINDOW_MS = 24 * 60 * 60 * 1000;   /* a day after the first send, the three come back */
+  var TRIES_MAX = 5;                          /* wrong codes against one code before the box closes */
+
+  function readSends(email) {
+    var rec = null;
+    try { rec = JSON.parse(localStorage.getItem(SEND_KEY) || 'null'); } catch (e) { rec = null; }
+    if (!rec || rec.email !== email || !(Date.now() - rec.windowStart < SEND_WINDOW_MS)) {
+      return { email: email, windowStart: Date.now(), auto: 0, manual: 0, lastAt: 0 };
+    }
+    return rec;
+  }
+
+  function writeSends(rec) {
+    try { localStorage.setItem(SEND_KEY, JSON.stringify(rec)); } catch (e) { /* private mode */ }
+  }
+
+  function autoLeft() { return Math.max(0, AUTO_MAX - readSends(state.email).auto); }
+  function manualLeft() { return Math.max(0, MANUAL_MAX - readSends(state.email).manual); }
+
+  function startAuto() {
+    stopAuto();
+    if (state.view !== 'code' || !state.email) return;
+    var rec = readSends(state.email);
+    /* The signup's own code is the one on its way; the first automatic one is a minute from now. */
+    if (!rec.lastAt) { rec.lastAt = Date.now(); writeSends(rec); }
+    auto.timer = setInterval(autoTick, 1000);
+  }
+
+  function stopAuto() {
+    if (auto.timer) { clearInterval(auto.timer); auto.timer = null; }
+  }
+
+  function autoTick() {
+    if (state.view !== 'code' || !state.email) { stopAuto(); return; }
+    /* A hidden tab sends nothing: one abandoned tab must not eat the quota real signups need. */
+    if (document.visibilityState === 'hidden') return;
+    var rec = readSends(state.email);
+    if (rec.auto >= AUTO_MAX) { stopAuto(); paintCode(); return; }
+    if (Date.now() - rec.lastAt < SEND_EVERY_MS) return;
+    /* Typed anything, or tried a code, since the last one went out: this minute is theirs. The
+       clock moves on without sending, so the next look is a minute from now, and by then the
+       typing is a minute old and a fresh code is welcome again. */
+    if (state.dirty) { rec.lastAt = Date.now(); writeSends(rec); state.dirty = false; return; }
+    sendCode('auto');
+  }
+
+  async function sendCode(why) {
+    if (!state.email) return false;
+    var rec = readSends(state.email);
+    var key = why === 'manual' ? 'manual' : 'auto';
+    if (rec[key] >= (key === 'manual' ? MANUAL_MAX : AUTO_MAX)) { paintCode(); return false; }
+    /* Claim the send before the request, so a second tab reading the same record does not send a
+       second code for the same minute and cancel the first one out. */
+    rec[key] += 1;
+    rec.lastAt = Date.now();
+    writeSends(rec);
+    state.dirty = false;
+    paintCode();
+    try {
+      var res = await client.auth.resend({ type: 'signup', email: state.email });
+      if (res.error) {
+        var back = readSends(state.email);
+        back[key] = Math.max(0, back[key] - 1);
+        writeSends(back);
+        paintCode(why === 'manual' ? mapError(res.error) : '');
+        return false;
+      }
+      /* A code the person asked for by hand reopens the box; one the site sends on its own does
+         not, or five wrong tries could never close it. */
+      if (key === 'manual') {
+        state.tries = 0;
+        var ui = state.codeUI;
+        if (ui) { ui.error.textContent = ''; ui.error.hidden = true; }
+      }
+      state.sentLabel = 'Code resent';
+      paintCode();
+      return true;
+    } catch (err) {
+      var back2 = readSends(state.email);
+      back2[key] = Math.max(0, back2[key] - 1);
+      writeSends(back2);
+      paintCode(why === 'manual' ? mapError(err) : '');
+      return false;
+    }
+  }
+
+  /* A refresh in the middle of the code step comes back to the code step, in this tab only, for a
+     day. Closing the dialog forgets it. */
+  function rememberPending(email) {
+    try { sessionStorage.setItem(PENDING_KEY, JSON.stringify({ email: email, at: Date.now() })); } catch (e) {}
+  }
+
+  function forgetPending() {
+    try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
+  }
+
+  function pendingEmail() {
+    var p = null;
+    try { p = JSON.parse(sessionStorage.getItem(PENDING_KEY) || 'null'); } catch (e) { p = null; }
+    if (!p || !p.email || !(Date.now() - p.at < SEND_WINDOW_MS)) return '';
+    return p.email;
   }
 
   function newPasswordForm() {
@@ -823,7 +988,7 @@
     var pw2 = field({ id: 'ng-password2', name: 'password2', label: 'Repeat it', type: 'password', autocomplete: 'new-password', placeholder: 'Same again' });
     var error = formError();
     var btn = submitBtn('Save password');
-    var form = h('form', { novalidate: true }, [pw.node, pw2.node, error, btn]);
+    var form = formShell([pw.node, pw2.node], [error, btn]);
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -909,6 +1074,11 @@
     ui.overlay.removeAttribute('data-open');
     document.documentElement.style.overflow = '';
     state.pending = null;
+    /* Closing is leaving the step: the timer stops and a refresh does not come back to it. */
+    stopAuto();
+    state.codeUI = null;
+    state.sentLabel = '';
+    forgetPending();
     setTimeout(function () {
       if (!ui.overlay.getAttribute('data-open')) ui.overlay.hidden = true;
       var back = state.lastFocus;
@@ -1564,6 +1734,15 @@
     paintAllowance();
   });
 
+  /* Hidden means paused, not queued: back in view, the minute starts again from now. */
+  document.addEventListener('visibilitychange', function () {
+    if (state.view !== 'code' || !state.email) return;
+    if (document.visibilityState === 'hidden') { stopAuto(); return; }
+    var rec = readSends(state.email);
+    if (rec.auto < AUTO_MAX) { rec.lastAt = Date.now(); writeSends(rec); }
+    startAuto();
+  });
+
   takeRecoveryLink();
   client.auth.getSession().then(function (res) {
     var session = res && res.data && res.data.session;
@@ -1573,6 +1752,10 @@
     if (!session) {
       try { console.info('[ng-auth] no session (expected for a signed-out visitor; a 401 here is this call)'); } catch (e) {}
       setPhase('out');
+      /* A refresh in the middle of the code step comes back to it, rather than to a site that
+         has forgotten the person was signing up. */
+      var waiting = pendingEmail();
+      if (CONFIRM && waiting) { state.email = waiting; openDialog('code'); return; }
       if (deepLink()) openDialog('signup');
       return;
     }

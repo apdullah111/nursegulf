@@ -209,6 +209,7 @@ export function Scholarships() {
   // list below it will not show
   const levelCounts = useMemo(() => ({
     all: searched.filter((e) => funding === 'all' || e.funding === funding).length,
+    bachelor: searched.filter((e) => e.level === 'bachelor' && (funding === 'all' || e.funding === funding)).length,
     masters: searched.filter((e) => e.level === 'masters' && (funding === 'all' || e.funding === funding)).length,
     phd: searched.filter((e) => e.level === 'phd' && (funding === 'all' || e.funding === funding)).length,
   }), [searched, funding]);

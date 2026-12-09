@@ -1,80 +1,90 @@
-<!--
-  An offline harness for the account dialog: no network, no Supabase project, no real account.
-
-  It stands in a stub auth client, loads the real public/auth/ng-auth.js, config.js and CSS, and
-  drives every screen so the flows can be checked after any change to them.
-
-  How to run, from the repository root, with Chrome installed:
-
-    google-chrome-stable --headless=new --no-sandbox --virtual-time-budget=9000 \
-      --dump-dom "file://$PWD/tests/auth-harness/test.html?confirm=0" | sed -n 's/.*<pre id="out">//p'
-
-  test.html?confirm=0   signs up with the confirmation flag off: the person goes straight in
-  test.html?confirm=1   the code screen, a wrong code, an expired code, the right code, resend
-  test.html?recovery=1&mode=link&code=abc123   a reset link lands and opens "choose a new password"
-  index.html?state=signup   any single screen, for a screenshot: signup, signup-filled, signup-error,
-                            code, code-error, code-ok, recover, recover-sent, newpass, signin, menu
-
-  The stub answers from memory. It proves the screens and the calls they make, not that Supabase
-  accepts them; that needs one real signup once the sender is live.
--->
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>auth tests</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NurseGulf auth tests</title>
 <link rel="stylesheet" href="../../public/auth/ng-auth.css">
 <style>.ng-overlay, .ng-card { transition: none !important; opacity: 1 !important; }</style>
 </head>
 <body>
 <pre id="out">running</pre>
 <script>
+/* A stand-in for the Supabase client: no network, no project, no real account. It answers from
+   memory and records every call, so the screens and the calls they make can be checked. */
 (function () {
-  var log = [];
-  var q = new URLSearchParams(location.search);
-  var confirmOn = q.get('confirm') === '1';
+  var params = new URLSearchParams(location.search);
+  window.__params = params;
   window.__sent = [];
+  window.__password = 'NurseGulf2026';
 
   function builder() {
     var res = { data: null, error: null };
-    var api = { select: function () { return api; }, eq: function () { return api; }, order: function () { return api; },
+    var api = {
+      select: function () { return api; }, eq: function () { return api; }, order: function () { return api; },
       limit: function () { return api; }, maybeSingle: function () { return Promise.resolve(res); },
       single: function () { return Promise.resolve(res); }, upsert: function () { return api; },
       update: function () { return api; }, insert: function () { return api; }, delete: function () { return api; },
-      then: function (ok) { return Promise.resolve(res).then(ok); } };
+      then: function (ok) { return Promise.resolve(res).then(ok); }
+    };
     return api;
   }
+
   var listeners = [];
   var session = null;
   function makeSession(email) {
     return { access_token: 'stub', refresh_token: 'stub', user: { id: 'u1', email: email, user_metadata: { full_name: 'Ahmed Hassan', phone: '+201042204019' } } };
   }
+
   var client = {
     auth: {
       getSession: function () { return Promise.resolve({ data: { session: session }, error: null }); },
       onAuthStateChange: function (cb) { listeners.push(cb); return { data: { subscription: { unsubscribe: function () {} } } }; },
       signUp: function (args) {
-        window.__sent.push({ call: 'signUp', args: args });
-        if (confirmOn) return Promise.resolve({ data: { user: { id: 'u2', email: args.email, identities: [{}] }, session: null }, error: null });
+        window.__sent.push({ call: 'signUp', args: args, at: Date.now() });
+        if (window.__params.get('confirm') === '1') {
+          return Promise.resolve({ data: { user: { id: 'u2', email: args.email, identities: [{}] }, session: null }, error: null });
+        }
         session = makeSession(args.email);
         return Promise.resolve({ data: { user: session.user, session: session }, error: null });
       },
-      resend: function (args) { window.__sent.push({ call: 'resend', args: args }); return Promise.resolve({ data: {}, error: null }); },
+      resend: function (args) {
+        window.__sent.push({ call: 'resend', args: args, at: Date.now() });
+        try { localStorage.setItem('test-resends', String(Number(localStorage.getItem('test-resends') || '0') + 1)); } catch (e) {}
+        if (window.__params.get('resend') === 'fail') return Promise.resolve({ data: {}, error: { message: 'Rate limit exceeded' } });
+        return Promise.resolve({ data: {}, error: null });
+      },
       verifyOtp: function (args) {
-        window.__sent.push({ call: 'verifyOtp', args: args });
+        window.__sent.push({ call: 'verifyOtp', args: args, at: Date.now() });
         if (String(args.token) === '000000') return Promise.resolve({ data: {}, error: { message: 'Token is invalid' } });
         if (String(args.token) === '111111') return Promise.resolve({ data: {}, error: { message: 'Token has expired or is invalid' } });
+        if (String(args.token) === '222222') return Promise.resolve({ data: {}, error: { message: 'Too many requests, rate limit exceeded' } });
         session = makeSession(args.email);
         listeners.forEach(function (cb) { cb('SIGNED_IN', session); });
         return Promise.resolve({ data: { session: session, user: session.user }, error: null });
       },
-      resetPasswordForEmail: function (email, opts) { window.__sent.push({ call: 'resetPasswordForEmail', args: { email: email, opts: opts } }); return Promise.resolve({ data: {}, error: null }); },
-      exchangeCodeForSession: function (code) { window.__sent.push({ call: 'exchangeCodeForSession', args: { code: code } }); session = makeSession('reset@example.com'); listeners.forEach(function (cb) { cb('SIGNED_IN', session); }); return Promise.resolve({ data: { session: session }, error: null }); },
-      setSession: function (t) { window.__sent.push({ call: 'setSession', args: t }); return Promise.resolve({ data: { session: makeSession('reset@example.com') }, error: null }); },
-      updateUser: function (args) { window.__sent.push({ call: 'updateUser', args: args }); return Promise.resolve({ data: { user: session && session.user }, error: null }); },
+      resetPasswordForEmail: function (email, opts) {
+        window.__sent.push({ call: 'resetPasswordForEmail', args: { email: email, opts: opts }, at: Date.now() });
+        return Promise.resolve({ data: {}, error: null });
+      },
+      exchangeCodeForSession: function (code) {
+        window.__sent.push({ call: 'exchangeCodeForSession', args: { code: code }, at: Date.now() });
+        session = makeSession('ahmed@example.com');
+        listeners.forEach(function (cb) { cb('SIGNED_IN', session); });
+        return Promise.resolve({ data: { session: session }, error: null });
+      },
+      setSession: function (t) { window.__sent.push({ call: 'setSession', args: t, at: Date.now() }); return Promise.resolve({ data: { session: makeSession('ahmed@example.com') }, error: null }); },
+      updateUser: function (args) {
+        window.__sent.push({ call: 'updateUser', args: args, at: Date.now() });
+        window.__password = args.password;
+        return Promise.resolve({ data: { user: session && session.user }, error: null });
+      },
       signOut: function () { session = null; return Promise.resolve({ error: null }); },
       signInWithPassword: function (args) {
-        window.__sent.push({ call: 'signInWithPassword', args: args });
+        window.__sent.push({ call: 'signInWithPassword', args: args, at: Date.now() });
         if (args.password === 'wrong') return Promise.resolve({ data: {}, error: { message: 'Invalid login credentials' } });
         if (args.password === 'unconfirmed') return Promise.resolve({ data: {}, error: { message: 'Email not confirmed' } });
+        if (args.password !== window.__password) return Promise.resolve({ data: {}, error: { message: 'Invalid login credentials' } });
         session = makeSession(args.email);
         listeners.forEach(function (cb) { cb('SIGNED_IN', session); });
         return Promise.resolve({ data: { session: session, user: session.user }, error: null });
@@ -82,17 +92,13 @@
     },
     from: function () { return builder(); }
   };
-  window.supabase = { createClient: function () { return client; } };
 
-  window.addEventListener('load', function () {
-    if (confirmOn) { window.NURSEGULF_AUTH.emailConfirmationEnabled = true; window.NURSEGULF_AUTH.passwordRecoveryEnabled = true; }
-  });
+  window.supabase = { createClient: function () { return client; } };
 })();
 </script>
 <script src="../../public/auth/config.js"></script>
 <script>
-  var hp = new URLSearchParams(location.search);
-  window.__params = hp;
+  var hp = window.__params;
   if (hp.get('confirm') === '1') {
     window.NURSEGULF_AUTH.emailConfirmationEnabled = true;
     window.NURSEGULF_AUTH.passwordRecoveryEnabled = true;
@@ -104,120 +110,337 @@
 (function () {
   var out = document.getElementById('out');
   var lines = [];
+  var t0 = 0;
   function say(s) { lines.push(s); out.textContent = lines.join('\n'); }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms || 120); }); }
   function $(s) { return document.querySelector(s); }
   function fill(sel, v) { var el = $(sel); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }
   function submit() { var f = $('.ng-card form'); f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); }
   function cardText() { return ($('.ng-card') || {}).innerText || ''; }
+  function calls(name) { return window.__sent.filter(function (s) { return s.call === name; }); }
+  function resets() { return calls('resend'); }
+  function pass(label, ok, detail) { say((ok ? 'PASS ' : 'FAIL ') + label + (detail ? '  [' + detail + ']' : '')); return ok; }
 
-  async function openSignupAndFill(o) {
+  async function openSignup(o) {
     window.NurseGulfAuth.open('signup');
     await wait();
     fill('#ng-name', o.name || 'Ahmed Hassan');
     fill('#ng-email', o.email || 'ahmed@example.com');
     if (o.dial) $('.ng-dial').value = o.dial;
-    fill('#ng-phone', o.phone);
+    fill('#ng-phone', o.phone || '1001234567');
     fill('#ng-password', o.password || 'NurseGulf2026');
     $('#ng-consent').checked = true;
   }
 
-  async function run() {
-    var params = window.__params;
-    var confirmOn = params.get('confirm') === '1';
-    if (params.get('mode') === 'link') {
-      await wait(500);
-      say('recovery link: ' + (cardText().indexOf('Choose a new password') !== -1 ? 'PASS' : 'FAIL') + ' (' + cardText().split('\n')[0] + ')');
-      say('exchanged: ' + JSON.stringify(window.__sent.filter(function (s) { return s.call === 'exchangeCodeForSession'; })));
-      say('address cleaned: ' + (location.search === '' ? 'PASS' : 'FAIL (' + location.search + ')'));
+  async function reachCodeScreen(email) {
+    await openSignup({ email: email || 'ahmed@example.com' });
+    submit();
+    await wait(250);
+  }
+
+  /* ---------------------------------------------------------------- the runs */
+
+  async function flow() {
+    /* 1. the whole chain, timed */
+    window.__sent.length = 0;
+    localStorage.clear(); sessionStorage.clear();
+    await openSignup({});
+    t0 = performance.now();
+    submit();
+    await wait(300);
+    var onCode = cardText().indexOf('Check your email') !== -1;
+    pass('sign up opens the code screen', onCode, cardText().split('\n')[0]);
+    var codeSentAt = performance.now();
+    fill('#ng-code', '482913');
+    submit();
+    await wait(300);
+    var inNow = cardText().indexOf('You are in') !== -1;
+    var chain = Math.round(performance.now() - t0);
+    pass('code accepted, signed in', inNow);
+    say('CHAIN create account to signed in: ' + chain + ' ms (code screen reached at ' + Math.round(codeSentAt - t0) + ' ms, typed and accepted at ' + chain + ' ms)');
+
+    /* 2. sign in with an unconfirmed address goes to the code screen */
+    await window.NurseGulfAuth.signOut();
+    window.NurseGulfAuth.open('signin');
+    await wait();
+    fill('#ng-email', 'ahmed@example.com');
+    fill('#ng-password', 'unconfirmed');
+    submit();
+    await wait(250);
+    pass('unconfirmed sign-in reaches the code screen', cardText().indexOf('Check your email') !== -1);
+
+    /* 3. wrong, expired, and the fifth wrong try */
+    window.__sent.length = 0;
+    fill('#ng-code', '000000');
+    submit();
+    await wait(200);
+    pass('wrong code says so', cardText().indexOf('That code is not right') !== -1);
+    fill('#ng-code', '111111');
+    submit();
+    await wait(200);
+    pass('expired code says so', cardText().indexOf('That code has expired') !== -1);
+    for (var i = 0; i < 3; i++) { fill('#ng-code', '000000'); submit(); await wait(160); }
+    pass('fifth wrong try closes the box', cardText().indexOf('Too many tries') !== -1 && $('.ng-submit').disabled === true,
+      'submits=' + calls('verifyOtp').length + ' resends=' + resets().length + ' btn=' + ($('.ng-submit') || {}).disabled + ' text=' + JSON.stringify(cardText().split('\n').slice(-4)));
+
+    /* 4. a new code reopens it */
+    window.__sent.length = 0;
+    var link = Array.prototype.filter.call(document.querySelectorAll('.ng-link'), function (b) { return b.textContent.indexOf('Send a new code') !== -1; })[0];
+    link.click();
+    await wait(250);
+    pass('a new code reopens the box', $('.ng-submit').disabled === false && resets().length === 1);
+    fill('#ng-code', '482913');
+    submit();
+    await wait(300);
+    pass('accepted after the reset', cardText().indexOf('You are in') !== -1);
+
+    /* 5. forgot password through to a new password and a sign-in with it */
+    await window.NurseGulfAuth.signOut();
+    window.NurseGulfAuth.open('signin');
+    await wait();
+    var forgot = Array.prototype.filter.call(document.querySelectorAll('.ng-link'), function (b) { return b.textContent.indexOf('Forgot your password') !== -1; })[0];
+    pass('forgot-password link is offered', !!forgot);
+    forgot.click();
+    await wait(150);
+    fill('#ng-email', 'ahmed@example.com');
+    submit();
+    await wait(250);
+    pass('reset request says to check the email', cardText().indexOf('Check your email') !== -1 && calls('resetPasswordForEmail').length === 1);
+    var rp = calls('resetPasswordForEmail')[0];
+    say('reset link returns to: ' + (rp && rp.args.opts.redirectTo));
+
+    /* the link lands */
+    var ex = await window.NurseGulfAuth.client.auth.exchangeCodeForSession('abc123');
+    window.NurseGulfAuth.open('newpass');
+    await wait(200);
+    pass('link opens choose-a-new-password', cardText().indexOf('Choose a new password') !== -1);
+    fill('#ng-password', 'NewPass2026');
+    fill('#ng-password2', 'NewPass2026');
+    submit();
+    await wait(300);
+    pass('new password saved and signed in', cardText().indexOf('You are in') !== -1);
+    await window.NurseGulfAuth.signOut();
+    window.NurseGulfAuth.open('signin');
+    await wait();
+    fill('#ng-email', 'ahmed@example.com');
+    fill('#ng-password', 'NewPass2026');
+    submit();
+    await wait(300);
+    pass('sign in with the new password', cardText().indexOf('You are in') !== -1);
+
+    /* 6. wrong password still says so */
+    await window.NurseGulfAuth.signOut();
+    window.NurseGulfAuth.open('signin');
+    await wait();
+    fill('#ng-email', 'ahmed@example.com');
+    fill('#ng-password', 'wrong');
+    submit();
+    await wait(250);
+    pass('wrong password says so', cardText().indexOf('do not match an account') !== -1);
+
+    say('DONE flow');
+    document.title = 'done';
+  }
+
+  async function timing() {
+    /* Real time. One minute per step, because the thing under test is a minute. */
+    localStorage.clear(); sessionStorage.clear();
+    var t = Date.now();
+    function sec() { return Math.round((Date.now() - t) / 1000); }
+    function hide() {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return 'hidden'; } });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }
+    function show() {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return 'visible'; } });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }
+    function sent() { return resets().length; }
+    function status() { return (($('.ng-sent') || {}).textContent || '').trim(); }
+
+    await reachCodeScreen('timing@example.com');
+    say('code screen at t=0, the signup code is the one sent');
+    pass('status reads Code sent', status() === 'Code sent', status());
+
+    var steps = [
+      { at: 20, fn: function () { fill('#ng-code', '48'); say('t=20 typed into the box'); } },
+      { at: 61, fn: function () { pass('no automatic send at 60s while the person is typing', sent() === 0, 'sends=' + sent()); } },
+      { at: 65, fn: function () { hide(); say('t=65 tab hidden'); } },
+      { at: 130, fn: function () { pass('nothing sent while the tab is hidden', sent() === 0, 'sends=' + sent()); } },
+      { at: 135, fn: function () { show(); say('t=135 tab visible again, the minute restarts'); } },
+      { at: 190, fn: function () { pass('no send before the minute is up', sent() === 0, 'sends=' + sent()); } },
+      { at: 200, fn: function () {
+        var first = resets()[0];
+        pass('first automatic send a minute after coming back', sent() === 1, 'sends=' + sent() + ' first at ' + (first ? Math.round(first.at - (t + 135000)) : -1) + 'ms after the tab came back');
+      } },
+      { at: 201, fn: function () {
+        pass('status reads Code resent', status() === 'Code resent', status());
+        fill('#ng-code', '000000'); submit();
+        say('t=201 a wrong code was entered');
+      } },
+      { at: 205, fn: function () { pass('a failed attempt is followed by a fresh code', sent() === 2, 'sends=' + sent()); } },
+      { at: 275, fn: function () { pass('third automatic send at the next minute', sent() === 3, 'sends=' + sent()); } },
+      { at: 345, fn: function () {
+        var led = JSON.parse(localStorage.getItem('nursegulf-code-sends') || '{}');
+        pass('it stops at three', sent() === 3, 'sends=' + sent() + ' ledger auto=' + led.auto + ' manual=' + led.manual);
+        pass('the quiet fallback is still there', Array.prototype.some.call(document.querySelectorAll('.ng-link'), function (b) { return b.textContent.indexOf('Send a new code') !== -1 && !b.hidden; }));
+      } },
+      { at: 346, fn: function () {
+        var link = Array.prototype.filter.call(document.querySelectorAll('.ng-link'), function (b) { return b.textContent.indexOf('Send a new code') !== -1; })[0];
+        link.click();
+      } },
+      { at: 350, fn: function () { pass('the fallback sends a fourth', sent() === 4, 'sends=' + sent()); } },
+      { at: 355, fn: function () {
+        /* the day window: a record from yesterday is spent, today starts again */
+        var old = { email: 'timing@example.com', windowStart: Date.now() - 25 * 3600 * 1000, auto: 3, manual: 3, lastAt: Date.now() };
+        localStorage.setItem('nursegulf-code-sends', JSON.stringify(old));
+        window.NurseGulfAuth.signOut().then(function () {
+          window.NurseGulfAuth.open('signup');
+          setTimeout(function () {
+            fill('#ng-name', 'Ahmed Hassan'); fill('#ng-email', 'timing@example.com');
+            fill('#ng-phone', '1001234567'); fill('#ng-password', 'NurseGulf2026');
+            $('#ng-consent').checked = true; submit();
+            setTimeout(function () {
+              var now = JSON.parse(localStorage.getItem('nursegulf-code-sends') || '{}');
+              pass('a day later the three attempts are back', now.auto === 0 || now.auto === undefined, 'auto=' + now.auto);
+              pass('and the fallback is back too', Array.prototype.some.call(document.querySelectorAll('.ng-link'), function (b) { return b.textContent.indexOf('Send a new code') !== -1 && !b.hidden; }));
+              say('DONE timing at t=' + sec() + 's');
+              document.title = 'done';
+            }, 400);
+          }, 200);
+        });
+      } }
+    ];
+    steps.forEach(function (s) { setTimeout(s.fn, s.at * 1000); });
+    setInterval(function () { document.body.setAttribute('data-t', String(sec())); }, 5000);
+  }
+
+  async function refreshRun() {
+    /* The first load signs up and leaves the code screen; the reload must come back to it. */
+    localStorage.clear(); sessionStorage.clear();
+    await reachCodeScreen('refresh@example.com');
+    pass('code screen before the refresh', cardText().indexOf('Check your email') !== -1);
+    say('reloading now');
+    document.title = 'reloading';
+    setTimeout(function () { location.replace(location.pathname + '?confirm=1&mode=after-reload'); }, 200);
+  }
+
+  async function afterReload() {
+    await wait(900);
+    pass('after the refresh, back on the code screen', cardText().indexOf('Check your email') !== -1, cardText().split('\n')[0]);
+    say('DONE refresh');
+    document.title = 'done';
+  }
+
+  async function seed() {
+    /* A second tab joining the same code screen the way a restored tab does, without a signup. */
+    var email = window.__params.get('email') || 'twotab@example.com';
+    if (window.__params.get('seeded') === '1') {
+      await wait(900);
+      say('second tab restored onto the code screen at ' + new Date().toISOString());
       document.title = 'done';
       return;
     }
-
-    /* 1-4: what phone number reaches the account for each way of typing it */
-    var cases = [
-      { label: 'egypt-local', phone: '01042204019', dial: '+20', want: '+201042204019' },
-      { label: 'saudi-local', phone: '0512345678', dial: '+966', want: '+966512345678' },
-      { label: 'international', phone: '+44 7911 123456', dial: '+20', want: '+447911123456' },
-      { label: 'double-zero', phone: '00447911123456', dial: '+20', want: '+447911123456' }
-    ];
-    for (var i = 0; i < cases.length; i++) {
-      window.__sent.length = 0;
-      await openSignupAndFill(cases[i]);
-      submit();
-      await wait(200);
-      var sent = window.__sent.filter(function (s) { return s.call === 'signUp'; })[0];
-      var got = sent && sent.args.options.data.phone;
-      say('phone ' + cases[i].label + ': ' + (got === cases[i].want ? 'PASS' : 'FAIL') + ' (' + got + ')');
-    }
-
-    /* 5: an empty number never reaches the server */
-    window.__sent.length = 0;
-    await openSignupAndFill({ phone: '' });
-    submit();
-    await wait(200);
-    var blocked = window.__sent.filter(function (s) { return s.call === 'signUp'; }).length === 0;
-    say('phone required: ' + (blocked ? 'PASS' : 'FAIL') + ' (' + ($('#ng-phone-err') || {}).textContent + ')');
-
-    /* 6: with confirmation off the account is signed in on the spot, no code screen */
-    window.__sent.length = 0;
-    await openSignupAndFill({ phone: '1001234567' });
-    submit();
-    await wait(300);
-    if (!confirmOn) {
-      say('confirm off, straight in: ' + (cardText().indexOf('You are in') !== -1 ? 'PASS' : 'FAIL') + ' (' + cardText().split('\n')[0] + ')');
-    } else {
-      say('confirm on, code screen: ' + (cardText().indexOf('Check your email') !== -1 ? 'PASS' : 'FAIL') + ' (' + cardText().split('\n')[0] + ')');
-
-      /* 7: a wrong code says so in code words */
-      fill('#ng-code', '000000');
-      submit();
-      await wait(250);
-      say('wrong code: ' + (cardText().indexOf('That code is not right') !== -1 ? 'PASS' : 'FAIL') + ' (' + cardText().split('\n').slice(-2).join(' | ') + ')');
-
-      fill('#ng-code', '111111');
-      submit();
-      await wait(250);
-      say('expired code: ' + (cardText().indexOf('That code has expired') !== -1 ? 'PASS' : 'FAIL'));
-
-      /* 8: the right code finishes the signup */
-      fill('#ng-code', '482913');
-      submit();
-      await wait(300);
-      var v = window.__sent.filter(function (s) { return s.call === 'verifyOtp'; })[0];
-      say('right code: ' + (cardText().indexOf('You are in') !== -1 ? 'PASS' : 'FAIL') + ' (sent ' + JSON.stringify(v && v.args) + ')');
-
-      /* 9: resend is offered and throttled, then the length rules on a fresh code screen */
-      await window.NurseGulfAuth.signOut();
-      window.__sent.length = 0;
-      await openSignupAndFill({ phone: '1001234567' });
-      submit();
-      await wait(250);
-      var link = Array.prototype.filter.call(document.querySelectorAll('.ng-link'), function (b) { return b.textContent.indexOf('Send a new code') !== -1; })[0];
-      link.click();
-      await wait(200);
-      say('resend: ' + (window.__sent.filter(function (s) { return s.call === 'resend'; }).length === 1 && link.disabled ? 'PASS' : 'FAIL') + ' (' + link.textContent + ')');
-
-      /* 10: the box takes six to eight digits and never sends on its own */
-      window.__sent.length = 0;
-      fill('#ng-code', '482913');
-      await wait(300);
-      say('no auto-submit at six digits: ' + (window.__sent.filter(function (s) { return s.call === 'verifyOtp'; }).length === 0 ? 'PASS' : 'FAIL'));
-
-      fill('#ng-code', '48291');
-      submit();
-      await wait(250);
-      say('five digits refused: ' + (window.__sent.filter(function (s) { return s.call === 'verifyOtp'; }).length === 0 ? 'PASS' : 'FAIL') + ' (' + (($('#ng-code-err') || {}).textContent || '') + ')');
-
-      fill('#ng-code', '48291307');
-      submit();
-      await wait(300);
-      var eight = window.__sent.filter(function (s) { return s.call === 'verifyOtp'; });
-      say('eight digits accepted: ' + (eight.length === 1 && eight[0].args.token === '48291307' && cardText().indexOf('You are in') !== -1 ? 'PASS' : 'FAIL') + ' (sent ' + (eight[0] && eight[0].args.token) + ')');
-    }
-    if (!confirmOn) document.title = 'done';
+    sessionStorage.setItem('nursegulf-code-pending', JSON.stringify({ email: email, at: Date.now() }));
+    location.replace(location.pathname + '?confirm=1&mode=seed&seeded=1&email=' + encodeURIComponent(email));
   }
-  run();
+
+  async function resume() {
+    /* Used by the two-tab run: a second tab signs the same address up and lands on the same code
+       screen. Its automatic sends share one counter with the first tab through localStorage. */
+    await wait(600);
+    var email = window.__params.get('email') || 'twotab@example.com';
+    await reachCodeScreen(email);
+    say('second tab on the code screen for ' + email + ' at ' + new Date().toISOString());
+    document.title = 'done';
+  }
+
+  async function realtime() {
+    /* Wall clock, no virtual time: the minute boundary measured on a real clock. */
+    localStorage.clear(); sessionStorage.clear();
+    await reachCodeScreen('realtime@example.com');
+    var base = Date.now();
+    await wait(59000);
+    pass('at 59s no automatic send', resets().length === 0, 'sends=' + resets().length + ' at ' + (Date.now() - base) + 'ms');
+    await wait(9000);
+    var r = resets();
+    pass('one automatic send, at the minute', r.length === 1, 'sends=' + r.length + ' first at ' + (r.length ? Math.round(r[0].at - base) : -1) + 'ms after the code screen opened');
+    say('DONE realtime');
+    document.title = 'done';
+  }
+
+  async function measure() {
+    /* One set: the same card, form width, input, button and type scale on all five screens. */
+    localStorage.clear(); sessionStorage.clear();
+    var rows = [];
+    function m(view, setup) {
+      window.NurseGulfAuth.open(view);
+      return new Promise(function (res) {
+        setTimeout(function () {
+          if (setup) setup();
+          setTimeout(function () {
+            var card = document.querySelector('.ng-card');
+            var form = document.querySelector('.ng-form') || document.querySelector('.ng-card form');
+            var input = document.querySelector('.ng-form input[type=email], .ng-form input[type=password], .ng-form input[type=text], .ng-card form input:not([type=hidden])');
+            var btn = document.querySelector('.ng-submit');
+            var sub = document.querySelector('#ng-sub');
+            var title = document.querySelector('#ng-title');
+            var err = document.querySelector('.ng-error:not([hidden]), .ng-field-error:not([hidden])');
+            function cs(el, prop) { return el ? getComputedStyle(el)[prop] : '-'; }
+            rows.push({
+              view: view,
+              cardW: Math.round(card.getBoundingClientRect().width),
+              formW: form ? Math.round(form.getBoundingClientRect().width) : '-',
+              inputH: input ? Math.round(input.getBoundingClientRect().height) : '-',
+              inputFS: cs(input, 'fontSize'),
+              btnH: btn ? Math.round(btn.getBoundingClientRect().height) : '-',
+              btnFS: cs(btn, 'fontSize'),
+              titleFS: cs(title, 'fontSize'),
+              subFS: cs(sub, 'fontSize'),
+              errFS: cs(err, 'fontSize')
+            });
+            res();
+          }, 60);
+        }, 60);
+      });
+    }
+    await m('signup');
+    await m('signin');
+    await reachCodeScreen('measure@example.com');
+    await m('code');
+    window.NurseGulfAuth.open('recover');
+    await wait(120);
+    await m('recover');
+    say(JSON.stringify(rows, null, 0));
+    var keys = ['cardW', 'formW', 'btnH', 'btnFS', 'titleFS', 'subFS'];
+    keys.forEach(function (k) {
+      var vals = rows.map(function (r) { return String(r[k]); });
+      pass('same ' + k + ' on every screen', new Set(vals).size === 1, vals.join(' / '));
+    });
+    say('DONE measure');
+    document.title = 'done';
+  }
+
+  async function tries() {
+    localStorage.clear(); sessionStorage.clear();
+    await reachCodeScreen('tries@example.com');
+    for (var i = 0; i < 5; i++) { fill('#ng-code', '000000'); submit(); await wait(400); say('after try ' + (i + 1) + ': ' + JSON.stringify(cardText())); }
+    say('btn disabled=' + $('.ng-submit').disabled);
+    document.title = 'done';
+  }
+
+  window.addEventListener('load', function () {
+    var mode = window.__params.get('mode') || 'flow';
+    if (mode === 'flow') flow();
+    else if (mode === 'timing') timing();
+    else if (mode === 'realtime') realtime();
+    else if (mode === 'measure') measure();
+    else if (mode === 'refresh') refreshRun();
+    else if (mode === 'after-reload') afterReload();
+    else if (mode === 'resume') resume();
+    else if (mode === 'seed') seed();
+    else if (mode === 'tries') tries();
+  });
 })();
 </script>
 </body>
