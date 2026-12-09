@@ -6,8 +6,8 @@
  * ('/nursegulf/') is separate and lives in vite.config.ts and prerender.mjs, because that one is a
  * build path, not a public address.
  */
-export const SITE_ORIGIN = 'https://apdullah111.github.io';
-export const SITE_PATH = '/nursegulf/';
+export const SITE_ORIGIN = 'https://nursegulf.pages.dev';
+export const SITE_PATH = '/';
 export const SITE_URL = SITE_ORIGIN + SITE_PATH;
 
 export const ORG_ID = `${SITE_URL}#organization`;
