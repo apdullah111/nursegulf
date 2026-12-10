@@ -154,17 +154,14 @@ export const itemsOf = (c: Collection): Item[] =>
 /** An item the test mode can ask: options to pick from, and a correct index to mark the pick
  *  against.
  *
- *  This was briefly relaxed to options alone, because the served bank carries no correct index and
- *  the test looked dead. It is not the predicate that is missing: ng_reveal's payload for an
- *  interview item carries `j` (the judgment) and `w` (why the others are wrong) and no correct
- *  index at all, so a test built on options alone renders questions nothing can mark. The index
- *  has to reach the client from the key before this predicate can be loosened again. */
-export const answerable = (i: Item) =>
-  Array.isArray(i.options) &&
-  i.options.length >= 2 &&
-  typeof i.correct === 'number' &&
-  i.correct >= 0 &&
-  i.correct < i.options.length;
+ *  The predicate asks for what the bank carries: a question with at least two options. It used to
+ *  also require a numeric `correct`, which emptied the list on every set, because the served bank
+ *  carries no answer key by design - id, options, origin, prompt and source are the whole item. The
+ *  key arrives per item from ng_reveal (see ensureInterviewKey) carrying `c`, `w` and `j`, so the
+ *  correct index is present by the time a reader can answer; the test prefetches the key for the
+ *  question it is showing. When a key does not arrive, the component does not mark the answer at
+ *  all - it says so - because a verdict nobody checked is worse than no verdict. */
+export const answerable = (i: Item) => Array.isArray(i.options) && i.options.length >= 2;
 
 export const testable = (c: Collection): Item[] => itemsOf(c).filter(answerable);
 
