@@ -1,52 +1,25 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { reducedMotion } from './motion';
 import { detectTier } from './scene/quality';
-const Heart3D = React.lazy(() => {
-  try { performance.mark('ng:import-start'); } catch (e) {}
-  return import('./Heart3D').then((m) => { try { performance.mark('ng:import-done'); } catch (e) {} return { default: m.Heart3D }; });
-});
 
-/** Anatomical hero: the Human Reference Atlas heart in natural tissue colour,
-    with pointer parallax. Nothing is drawn in its place before it arrives. */
+/** The hero: a still of a real practice card, with pointer parallax. Nothing is drawn
+    behind it and nothing is loaded to replace it. */
 const BASE = (import.meta as any).env?.BASE_URL || '/';
 
 export function Heart() {
   const ref = useRef<HTMLDivElement | null>(null);
-  /* A still of the frame the canvas draws first. It lives here, not inside Heart3D,
-     because Heart3D mounts a frame after load and this has to be on screen from the
-     hero's first paint. It fades out on the canvas's first painted frame. */
+  /* The hero picture. Held as a ref so the element that is on screen from the first paint
+     stays addressable. */
   const posterRef = useRef<HTMLImageElement | null>(null);
-  // the model and its loader are their own chunks: mount after first paint
-  const [mount3d, setMount3d] = useState(false);
-  /* tier 2 is a coarse pointer without the cores or the memory to draw this: the same
-     poster the model itself paints while it loads, and no WebGL context at all. Mounting
-     the scene there cost the landing page 1 frame per second for its first eight seconds
-     on a 4x-throttled mobile profile, so the hero never appeared to respond. */
+  /* tier 2 is a coarse pointer without the cores or the memory to run the halo animation
+     behind the card. The scene used to mount there and cost the landing page 1 frame per
+     second for its first eight seconds on a 4x-throttled mobile profile, so the hero never
+     appeared to respond. The still is the same picture at every tier; only the motion goes. */
   const [posterOnly, setPosterOnly] = useState(false);
   useEffect(() => {
-    /* ?lite=1 leaves the page without any 3D: the escape hatch for a slow device */
-    if (/(?:^|[?&])lite=1/.test(window.location.hash || window.location.search)) return;
-    if (detectTier() === 2) { setPosterOnly(true); return; }
-    /* The model is the heaviest thing on the page. It mounts once the page has loaded and one
-       frame has been painted, so its download and its first frame never sit in front of the text.
-       Deliberately NOT requestIdleCallback: the field's own animation loop means the browser never
-       reports an idle period, so every visitor paid the full 4s timeout before the heart appeared
-       (measured on the live site at 360: idle fired by didTimeout at 4,008ms). One frame after load
-       is the same "after first paint" guarantee without the deadline. */
-    let id = 0;
-    let done = false;
-    const start = () => {
-      if (done) return;
-      id = requestAnimationFrame(() => { if (!done) setMount3d(true); });
-    };
-    const onLoad = () => start();
-    if (document.readyState === 'complete') start();
-    else window.addEventListener('load', onLoad, { once: true });
-    return () => {
-      done = true;
-      window.removeEventListener('load', onLoad);
-      cancelAnimationFrame(id);
-    };
+    /* tier 2 is a coarse pointer without the cores or the memory for the halo animation: the
+       still is the same picture, but nothing moves behind it. */
+    if (detectTier() === 2) setPosterOnly(true);
   }, []);
 
   useEffect(() => {
@@ -78,37 +51,22 @@ export function Heart() {
     <div className="heart-stage" ref={ref} aria-hidden>
       <div className="heart-halo" style={posterOnly ? { animation: 'none' } : undefined} />
       <div className="heart-3d">
-        {/* nothing stands in for the model: the hero stays empty until the
-            anatomical heart itself is on screen, so no other heart is ever seen */}
-        {/* One still per fill the hero uses. The canvas sizes the specimen from --heart-fill, and a
-            still that is a different size from the canvas it fades into is a visible twitch on the
-            first element on the page. Each source is the hero's own frame at that breakpoint, so
-            the two agree at every width the site serves; only the one the browser picks is
-            downloaded. The order matters: <picture> takes the first source that matches, while the
-            stylesheet takes the last rule that matches, so the most specific query comes first.
-            The plain src is the widest-tier still and the fallback for a browser without picture. */}
+        {/* One still, drawn at the card's own 4:5, WebP where the browser takes it and PNG behind
+            it, 2x for a retina display. Nothing is loaded to replace it: the hero is this picture. */}
         <picture>
-          <source media="(max-width: 600px) and (max-height: 660px)" srcSet={BASE + 'models/heart-poster-55.webp'} />
-          <source media="(max-width: 600px) and (max-height: 740px)" srcSet={BASE + 'models/heart-poster-60.webp'} />
-          <source media="(max-width: 600px)" srcSet={BASE + 'models/heart-poster-70.webp'} />
-          <source media="(min-width: 1120px)" srcSet={BASE + 'models/heart-poster-62.webp'} />
-          <source media="(min-width: 920px) and (max-width: 1119px)" srcSet={BASE + 'models/heart-poster-70.webp'} />
-          <source media="(max-width: 919px)" srcSet={BASE + 'models/heart-poster.webp'} />
+          <source type="image/webp" srcSet={BASE + 'models/practice-card.webp 1x, ' + BASE + 'models/practice-card@2x.webp 2x'} />
           <img
             ref={posterRef}
             className="heart-poster"
-            src={BASE + 'models/heart-poster.webp'}
+            src={BASE + 'models/practice-card.png'}
+            srcSet={BASE + 'models/practice-card.png 1x, ' + BASE + 'models/practice-card@2x.png 2x'}
+            width={320}
+            height={400}
             alt=""
             decoding="async"
           />
         </picture>
-        {mount3d && <React.Suspense fallback={null}><Heart3D onFirstFrame={() => posterRef.current?.classList.add('is-gone')} /></React.Suspense>}
       </div>
-      {!posterOnly && (
-        <div className="heart-sparks">
-          {Array.from({ length: 9 }).map((_, i) => <i key={i} style={{ ['--i' as any]: i }} />)}
-        </div>
-      )}
     </div>
   );
 }
