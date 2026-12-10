@@ -203,8 +203,26 @@ if (existsSync(manPath)) {
   const statePath = join(ROOT, 'forms/state.json');
   const state = existsSync(statePath) ? JSON.parse(readFileSync(statePath, 'utf8')) : { documents: {} };
   const docs = man.documents || [];
+  /* The page is what a candidate clicks, so the page is what decides whether this deploy goes
+     out. The manifest is the collector's record of what it believes; on 10 December the record
+     said files/<hash>.pdf while the page and the disk both said ../documents/files/<hash>.pdf,
+     and a check aimed at the record refused a tree that would have served correctly. The
+     record check stays below as a note, because two checks that can disagree are worth more
+     than one, but it can no longer stop a deploy on its own. */
+  const pagePath = join(ROOT, 'forms/index.html');
+  if (existsSync(pagePath)) {
+    const pageHtml = readFileSync(pagePath, 'utf8');
+    const hrefs = [...pageHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*\bdownload\b/g)].map((m) => m[1]);
+    const broken = hrefs.filter((h) => {
+      if (/^[a-z]+:/i.test(h) || h.startsWith('#')) return false;
+      const clean = h.split('#')[0].split('?')[0];
+      return !existsSync(join(ROOT, 'forms', decodeURIComponent(clean)));
+    });
+    if (broken.length) hardFail('forms page links a file that is not served', broken.slice(0, 5).join(', '));
+    if (!hrefs.length) hardFail('forms page offers no download at all', '0 download links on forms/index.html');
+  }
   const noFile = docs.filter((d) => d.download && !existsSync(join(ROOT, 'forms', d.download)));
-  if (noFile.length) hardFail('forms document has no mirrored file', noFile.map((d) => d.id).slice(0, 5).join(', '));
+  if (noFile.length) softNote('forms manifest download path does not resolve (record stale, page checked above)', `${noFile.length} of ${docs.length}`);
   const noState = docs.filter((d) => d.url && !state.documents[d.url]);
   if (noState.length) softNote('forms document not present in state.json (emit without a probe)', `${noState.length} of ${docs.length}`);
   const probes = docs.map((d) => state.documents[d.url] && state.documents[d.url].last_probe).filter(Boolean).sort();
