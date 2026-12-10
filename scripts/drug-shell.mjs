@@ -67,6 +67,19 @@ const NAV = [
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/* The app's logo mark, inlined. A static page cannot import the icon set the app bundles, and a
+   library page whose wordmark is bare text while every app page carries the mark is the first
+   thing that reads as a different website. The path is Tabler's heartbeat, the same glyph the app
+   uses, drawn in currentColor so the tile's gradient supplies the ink. */
+const MARK = '<svg class="logo-ic" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 13.572l-7.5 7.428l-2.896-2.868m-6.117-8.104a5 5 0 0 1 9.013-3.022a5 5 0 1 1 7.5 6.572"/><path d="M3 13h2l2 3l2-6l1 3h3"/></svg>';
+
+/* The app's backdrop, as markup. It is the same three teal washes, dot field and veil the app
+   paints behind every route, emitted here because a static document cannot mount the shell that
+   normally owns them. Nothing in it is content: it is aria-hidden and pointer-events:none. */
+const BACKDROP = '<div class="bg" aria-hidden="true">'
+  + '<span class="aurora a1"></span><span class="aurora a2"></span><span class="aurora a3"></span>'
+  + '<span class="grid"></span><span class="veil"></span></div>';
+
 export function header(current) {
   /* Every page under /drugs/ is the Drugs section, not just its index: a drug page marked as no
      section at all is a page the bar cannot answer for. */
@@ -76,7 +89,7 @@ export function header(current) {
     return `<a href="..${href}"${here}>${esc(label)}</a>`;
   }).join('');
   return `<header class="top"><div class="top-in">`
-    + `<a class="wordmark" href="../">NurseGulf</a>`
+    + `<a class="logo" href="../" aria-label="NurseGulf home"><span class="logo-mark">${MARK}</span><span class="logo-word">NurseGulf</span></a>`
     + `<nav class="nav-d" aria-label="Main">${links}</nav>`
     + `</div></header>`;
 }
@@ -151,6 +164,7 @@ export function foldGuidelineCitations(html) {
 
 export function document({ body, headData }) {
   return `<!doctype html><html lang="en"><head>${head(headData)}</head><body>`
+    + BACKDROP
     + header(headData.canonicalPath)
     + body
     + footer()
@@ -287,7 +301,8 @@ export function buildIndex({ root = '.', css }) {
     : [];
   const body = `<main class="ng-idx">`
     + `<div class="idx-hero">`
-    + `<h1>ICU drug library</h1>`
+    + `<p class="idx-eyebrow"><span class="dot"></span>${recs.length} records \u00b7 every dose cited</p>`
+    + `<h1>ICU <em>drug library</em></h1>`
     + `<p class="idx-lede">${recs.length} drugs, each with the labelled starting dose, the ceiling on how fast it may go in, and the harm that follows a wrong rate. Every dose is traced to the section of the label it came from.</p>`
     + `<p class="idx-scope">Adult ICU \u00b7 the same records drive <a href="../sim/">the ICU simulator</a> \u00b7 educational use only</p>`
     + `</div>`
