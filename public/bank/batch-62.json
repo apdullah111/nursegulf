@@ -54,8 +54,8 @@
    "explanation_correct": "A falling level of consciousness after an opioid suggests over-sedation, which threatens the airway and needs immediate assessment.",
    "explanations_wrong": {
     "0": "Feeling cold is uncomfortable but carries no immediate threat.",
-    "2": "A finished infusion can be addressed after the airway risk.",
-    "1": "Toileting needs can wait a few minutes or be delegated."
+    "1": "Toileting needs can wait a few minutes or be delegated.",
+    "2": "A finished infusion can be addressed after the airway risk."
    },
    "key_point": "Assess the airway risk before routine needs.",
    "id": "nclex-0980"
@@ -69,9 +69,9 @@
    "stem": "When should discharge teaching for a client with a new stoma start?",
    "options": [
     "Early in the stay, in short sessions repeated over several days",
-    "After he signs the discharge papers",
-    "Only by the stoma specialist after discharge",
-    "In the last ten minutes before he leaves"
+    "After he signs the discharge papers at the nurses' desk",
+    "Only by the stoma specialist after he has been discharged home again",
+    "In the last ten minutes before he leaves the ward"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -79,9 +79,9 @@
    ],
    "explanation_correct": "Teaching spread over the stay with repetition lets him practise and keep the information.",
    "explanations_wrong": {
-    "3": "A rushed session at the door does not allow learning.",
     "1": "Teaching after the papers leaves no time to correct errors.",
-    "2": "Waiting until after discharge delays essential learning."
+    "2": "Waiting until after discharge delays essential learning.",
+    "3": "A rushed session at the door does not allow learning."
    },
    "key_point": "Start teaching early and repeat it.",
    "id": "nclex-0981"
@@ -94,10 +94,10 @@
    "item_type": "mcq",
    "stem": "A nurse is asked to work a fourth consecutive night shift and is very tired. What should she do?",
    "options": [
-    "Work it and rely on caffeine to stay awake",
-    "Ask a colleague to cover her medicines while she rests",
+    "Work it and rely on caffeine to stay awake for the whole of the night shift",
+    "Ask a colleague to cover her medicines while she takes a rest break now",
     "Tell the charge nurse she is too tired to work safely and negotiate cover",
-    "Work it but double check every medicine"
+    "Work it but double check every single medicine"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -121,9 +121,9 @@
    "stem": "A client given metoclopramide for nausea develops neck stiffness and involuntary eye movements. What should the nurse do?",
    "options": [
     "Withhold the next dose and report the reaction promptly",
-    "Give the next dose on time and observe",
-    "Increase the dose to stop the vomiting",
-    "Tell the client to look straight ahead"
+    "Give the next dose on time and observe him closely today",
+    "Increase the dose to stop the vomiting at once today",
+    "Tell the client to look straight ahead of him"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -146,10 +146,10 @@
    "item_type": "mcq",
    "stem": "Why does the nurse give a morning dose of furosemide to a client with heart failure?",
    "options": [
-    "Because it works faster in the morning",
-    "Because it must be taken with breakfast",
-    "Because the evening dose is less effective",
-    "So the diuresis happens during the day and sleep is not broken"
+    "Because it works faster in the morning hours for him",
+    "Because it must be taken with breakfast each day at home now",
+    "Because the evening dose is much less effective",
+    "So the diuresis happens in the day and sleep is not broken"
    ],
    "correct_index": 3,
    "correct_indices": [
@@ -224,10 +224,10 @@
    "item_type": "mcq",
    "stem": "Four hours after surgery a client's dressing is saturated, his pulse is 122/min and his blood pressure has fallen from 128/76 to 96/58 mmHg. What should the nurse do first?",
    "options": [
-    "Reinforce the dressing, check for bleeding under the client and call the provider",
-    "Give the prescribed analgesic and reassess in an hour",
-    "Raise the head of the bed and encourage fluids by mouth",
-    "Change the dressing and record the amount"
+    "Reinforce the dressing, check for bleeding under the client and call",
+    "Give the prescribed analgesic and reassess him again in an hour",
+    "Raise the head of the bed and encourage fluids by mouth only at first",
+    "Change the dressing and record the amount of blood"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -250,9 +250,9 @@
    "item_type": "mcq",
    "stem": "Which client has the highest risk of falling?",
    "options": [
-    "A client who had a mole removed this morning",
-    "A client with a fractured wrist waiting for discharge",
-    "A client asking for help with a crossword",
+    "A client who had a mole removed this morning in the clinic",
+    "A client with a fractured wrist waiting for discharge home this evening",
+    "A client asking for help with a crossword puzzle",
     "An older client on two antihypertensives who got up twice last night"
    ],
    "correct_index": 3,
@@ -304,8 +304,8 @@
    "options": [
     "Potassium given at once because the total body store is low",
     "Insulin and fluids first, with potassium checked as the glucose falls",
-    "Insulin withheld until the potassium falls below normal",
-    "No treatment, because the value is high"
+    "Insulin withheld until the potassium falls below the normal range today",
+    "No treatment at all, because the value is high"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -328,10 +328,10 @@
    "item_type": "mcq",
    "stem": "Which findings fit a client with untreated hypothyroidism?",
    "options": [
-    "Tremor, sweating and a rapid pulse",
-    "Weight loss, diarrhoea and heat intolerance",
+    "Tremor, sweating and a rapid, bounding pulse",
+    "Weight loss, diarrhoea and a marked intolerance of heat and sun",
     "Weight gain, constipation, cold intolerance and slowed speech",
-    "Bulging eyes and a staring gaze"
+    "Bulging eyes and a fixed staring gaze"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -339,8 +339,8 @@
    ],
    "explanation_correct": "A slow metabolism produces weight gain, constipation, cold intolerance and slowed thinking and speech.",
    "explanations_wrong": {
-    "1": "These findings suggest an overactive thyroid.",
     "0": "Tremor and sweating also suggest an overactive thyroid.",
+    "1": "These findings suggest an overactive thyroid.",
     "3": "Eye changes of this kind belong to Graves disease."
    },
    "key_point": "Hypothyroidism: slow, cold, constipated, weight gain.",
@@ -406,9 +406,9 @@
    "item_type": "mcq",
    "stem": "A client in hospital cannot sleep and asks for a sleeping tablet. What should the nurse try first?",
    "options": [
-    "A long nap in the afternoon to catch up",
+    "A long nap in the afternoon in order to catch up on all of his sleep",
     "A quiet environment, a warm drink and a consistent bedtime routine",
-    "Lying in bed awake for the whole night",
+    "Lying in bed awake for the whole of the night",
     "A sedative from the ward stock"
    ],
    "correct_index": 1,
@@ -459,9 +459,9 @@
    "stem": "A client becomes loud and agitated in the day room. What should the nurse do first?",
    "options": [
     "Speak calmly, keep a safe distance and offer him a quieter space",
-    "Call security before speaking to him",
+    "Call security to come before anyone speaks to him",
     "Ignore him until he settles on his own",
-    "Stand close and tell him to calm down"
+    "Stand close to him and tell him firmly that he must calm down at once"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -510,10 +510,10 @@
    "item_type": "mcq",
    "stem": "Which screening does the nurse discuss with an average risk adult at the age when colorectal screening begins?",
    "options": [
-    "No screening until symptoms appear",
+    "No screening at all until symptoms of bowel cancer have appeared",
     "Stool testing or colonoscopy, according to the local programme",
-    "A urine test every month",
-    "A chest radiograph every year"
+    "A urine test every month at the clinic",
+    "A chest radiograph every year at the hospital"
    ],
    "correct_index": 1,
    "correct_indices": [

@@ -69,9 +69,9 @@
    "stem": "Which task is appropriate to delegate to an unlicensed assistive person?",
    "options": [
     "Measuring vital signs on a client who is stable after surgery",
-    "Teaching a client to use a glucometer",
-    "Deciding whether to call the provider about a change",
-    "Interpreting a new abnormal heart rhythm"
+    "Teaching a client to use a glucometer at home",
+    "Deciding whether to call the provider about a change in him today",
+    "Interpreting a new and abnormal heart rhythm"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -95,9 +95,9 @@
    "stem": "A client says he does not want a student nurse involved in his care. What should the nurse do?",
    "options": [
     "Respect the request, thank him for telling you and arrange care by staff",
-    "Tell him students must practise on someone",
-    "Ask the student to continue without telling the client",
-    "Persuade him to change his mind before agreeing"
+    "Tell him that students must practise on someone in the end",
+    "Ask the student to continue without telling the client about any of it at all",
+    "Persuade him to change his mind before agreeing to it at all"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -120,10 +120,10 @@
    "item_type": "mcq",
    "stem": "Two nurses verify a high-alert medication before administration. What is the purpose?",
    "options": [
-    "To satisfy a documentation requirement only",
-    "To speed up the medication round",
-    "To catch calculation and selection errors before the drug reaches the client",
-    "To share responsibility if something goes wrong"
+    "To satisfy a documentation requirement only on the chart for audit",
+    "To speed up the medication round on the ward",
+    "To catch calculation and selection errors before the drug is given",
+    "To share the responsibility if something goes wrong"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -131,9 +131,9 @@
    ],
    "explanation_correct": "An independent second check catches errors in dose, drug and rate that a single nurse might miss.",
    "explanations_wrong": {
-    "3": "The purpose is prevention, not shared blame.",
+    "0": "The safety benefit is the reason, not the paperwork.",
     "1": "A double check takes longer, not less.",
-    "0": "The safety benefit is the reason, not the paperwork."
+    "3": "The purpose is prevention, not shared blame."
    },
    "key_point": "High-alert drugs: independent double check.",
    "id": "nclex-0930"
@@ -146,9 +146,9 @@
    "item_type": "mcq",
    "stem": "A nurse is assigned seven acutely ill clients with no aide. What should she do first?",
    "options": [
-    "Document the concern and continue without telling anyone",
-    "Ask clients' families to help with care",
-    "Accept it and work faster to cover the load",
+    "Document the concern and continue without telling anyone else about it",
+    "Ask the clients' families to help with their care",
+    "Accept it and work faster to cover the whole of the load",
     "Report the assignment as unsafe and ask for help or reprioritisation"
    ],
    "correct_index": 3,
@@ -328,8 +328,8 @@
    "item_type": "mcq",
    "stem": "A fire starts in a client's room. What is the nurse's first action?",
    "options": [
-    "Open all windows to clear the smoke",
-    "Call the switchboard before doing anything else",
+    "Open all the windows to clear the smoke",
+    "Call the switchboard before doing anything else at all",
     "Extinguish the fire before moving anyone",
     "Remove clients in immediate danger from the area"
    ],
@@ -354,10 +354,10 @@
    "item_type": "mcq",
    "stem": "A client is found on the floor after a fall. What should the nurse do first?",
    "options": [
-    "Assess for injury and check the level of consciousness before moving him",
+    "Assess for injury and check his consciousness before moving him",
     "Help him up immediately and put him back to bed",
-    "Ask him why he got up without help",
-    "Document the fall and continue the round"
+    "Ask him why he got up without any help at all",
+    "Document the fall in the notes and then continue with the round"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -380,10 +380,10 @@
    "item_type": "mcq",
    "stem": "Before using a piece of electrical equipment at the bedside, what does the nurse check?",
    "options": [
-    "That it is plugged into an extension lead",
-    "That the cord and plug are undamaged and it has a current safety check",
-    "That another client has used it without problems",
-    "That the equipment is the newest model"
+    "That it is plugged into a long extension lead",
+    "That the cord and plug are undamaged and it has a safety check",
+    "That another client has used it without any problems at all today",
+    "That the equipment is the newest model available"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -406,10 +406,10 @@
    "item_type": "mcq",
    "stem": "A client becomes acutely breathless after a central line insertion. Breath sounds are absent on the right. What should the nurse do first?",
    "options": [
-    "Lay the client flat and apply oxygen by nasal cannula",
-    "Give a nebulised bronchodilator and document the finding",
+    "Lay the client flat and apply oxygen by nasal cannula now",
+    "Give a nebulised bronchodilator and document the finding straight away today",
     "Call for urgent help, sit the client up and prepare for chest decompression",
-    "Ask the client to cough and reassess in ten minutes"
+    "Ask the client to cough and reassess him in ten minutes"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -432,10 +432,10 @@
    "item_type": "mcq",
    "stem": "Which finding is the earliest sign of increasing intracranial pressure?",
    "options": [
-    "A fixed dilated pupil",
+    "A fixed and dilated pupil",
     "A change in the level of consciousness",
-    "A widened pulse pressure",
-    "Irregular breathing"
+    "A widened pulse pressure on the monitor",
+    "Irregular breathing pattern"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -458,10 +458,10 @@
    "item_type": "mcq",
    "stem": "A client's pulse is irregular with a rate of 118/min. Which action does the nurse take?",
    "options": [
-    "Ask the client to walk to see whether the rate settles",
+    "Ask the client to walk down the corridor to see whether the rate settles",
     "Count the apical rate for a full minute and report the irregularity",
-    "Assume the irregularity is normal for the client's age",
-    "Record the radial rate taken over 15 seconds"
+    "Assume the irregularity is normal for a client of his age",
+    "Record the radial rate taken over only 15 seconds"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -484,10 +484,10 @@
    "item_type": "mcq",
    "stem": "A client with hypertension asks about diet. Which eating pattern does the nurse recommend?",
    "options": [
-    "A diet of one large meal a day",
-    "A diet rich in fruits, vegetables and low-fat dairy with reduced salt",
-    "A diet with added salt to improve taste",
-    "A diet high in processed meats and canned soups"
+    "A diet of one large meal a day, eaten in the evening",
+    "A diet rich in fruits, vegetables and low-fat dairy, less salt",
+    "A diet with added salt to improve the taste of the food at meals",
+    "A diet high in processed meats and canned soups for most meals"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -536,10 +536,10 @@
    "item_type": "mcq",
    "stem": "A client is recovering from a myocardial infarction. What is the purpose of cardiac rehabilitation?",
    "options": [
-    "Keeping the client on bed rest for a year",
-    "Replacing the prescribed cardiac medicines",
-    "Supervised exercise, education and support to reduce further cardiac risk",
-    "Assessing whether the client can return to work only"
+    "Keeping the client on bed rest at home for a whole year",
+    "Replacing the prescribed cardiac medicines with herbal ones",
+    "Supervised exercise, education and support to reduce cardiac risk",
+    "Assessing only whether the client can return to work afterwards at all"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -562,10 +562,10 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a family about hand hygiene when visiting?",
    "options": [
-    "Clean hands on entering and leaving the room and before touching the client",
-    "Clean hands once at the start of the visit",
-    "Use hand gel only when the hands look dirty",
-    "Wear gloves instead of cleaning hands"
+    "Clean hands on entering and leaving the room, before touching",
+    "Clean hands once at the start of the visit and then no more at all",
+    "Use hand gel only when the hands look or feel dirty",
+    "Wear gloves instead of cleaning the hands at all"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -588,10 +588,10 @@
    "item_type": "mcq",
    "stem": "How does the nurse care for a client's dentures?",
    "options": [
-    "Store them wrapped in tissue on the bedside table",
-    "Clean them with hot water to sterilise them",
-    "Leave them in the mouth for the whole admission",
-    "Remove and clean them after meals, and store them in a labelled container"
+    "Store them wrapped in tissue on the bedside table between meals",
+    "Clean them with hot water to sterilise them each morning",
+    "Leave them in the mouth for the whole of the admission",
+    "Remove and clean them after meals, store them in a labelled box"
    ],
    "correct_index": 3,
    "correct_indices": [
@@ -614,10 +614,10 @@
    "item_type": "mcq",
    "stem": "Why does the nurse perform range of motion exercises for an immobile client?",
    "options": [
-    "To maintain joint movement and reduce stiffness and contractures",
-    "To increase the client's blood glucose",
-    "To replace the need for repositioning",
-    "To test whether the client can walk"
+    "To maintain joint movement and reduce stiffness",
+    "To increase the client's blood glucose level",
+    "To replace the need for any repositioning",
+    "To test whether the client can walk on his own to the door"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -641,9 +641,9 @@
    "stem": "How does the nurse position a client to relieve pressure on the sacrum?",
    "options": [
     "Turn the client onto the side at an angle, with pillows supporting the body",
-    "Place a rubber ring under the sacrum",
-    "Keep the client flat on the back with the head raised",
-    "Sit the client upright in bed for the whole shift"
+    "Place a rubber ring under the sacrum for comfort",
+    "Keep the client flat on the back with the head of the bed raised up quite high",
+    "Sit the client upright in bed for the whole of the night shift on the ward"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -666,10 +666,10 @@
    "item_type": "mcq",
    "stem": "A client is scheduled for surgery in the morning. Which instruction does the nurse confirm?",
    "options": [
-    "That the client has removed no jewellery",
-    "That the client will take all his usual medicines with water",
+    "That the client has removed all of his jewellery",
+    "That the client will take all his usual medicines with a sip of water",
     "The prescribed fasting instructions and that the consent is signed",
-    "That the client has eaten a light breakfast"
+    "That the client has not eaten a light breakfast"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -693,9 +693,9 @@
    "stem": "A client is two hours after surgery. Which finding needs immediate reporting?",
    "options": [
     "A dressing that is soaked with fresh blood with a rising pulse",
-    "A temperature of 37.4 C",
-    "Mild incisional pain relieved by analgesia",
-    "A dry intact dressing with stable vital signs"
+    "A temperature of 37.4 C this morning after breakfast",
+    "Mild incisional pain that is well relieved by analgesia",
+    "A dry intact dressing with stable vital signs this morning at 8"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -718,10 +718,10 @@
    "item_type": "mcq",
    "stem": "A client due for surgery has a haemoglobin of 7.8 g/dL. What should the nurse do?",
    "options": [
-    "Proceed because the surgery is already scheduled",
+    "Proceed because the surgery is already scheduled for today",
     "Report the result to the provider before the procedure",
-    "Record it and check it after surgery",
-    "Give a dose of iron and continue"
+    "Record it and check it again after the surgery",
+    "Give a dose of iron and continue with the list"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -770,7 +770,7 @@
    "item_type": "mcq",
    "stem": "A client in a manic phase is pacing and talking loudly. What should the nurse do?",
    "options": [
-    "Join in the conversation to keep him engaged",
+    "Join in the conversation in order to keep him engaged with the staff",
     "Move him to a busy communal area",
     "Speak loudly to be heard over him",
     "Reduce stimulation, use short sentences and set clear limits calmly"

@@ -42,10 +42,10 @@
    "item_type": "mcq",
    "stem": "A nurse is about to start the medication round when a new client arrives breathless. What should she do?",
    "options": [
-    "Ask an unlicensed assistant to assess the new client",
-    "Finish the whole medication round first",
+    "Ask an unlicensed assistant to assess the new client first of all",
+    "Finish the whole medication round first of all",
     "Assess the new client and arrange cover for the medication round",
-    "Send the new client to the waiting room"
+    "Send the new client back to the waiting room"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -68,10 +68,10 @@
    "item_type": "mcq",
    "stem": "Which client can be delegated to an unlicensed assistive person for ambulation?",
    "options": [
-    "A client who is dizzy on standing",
+    "A client who is dizzy on standing up",
     "A client who walked independently yesterday and feels steady",
-    "A client with a new below-knee cast",
-    "A client two hours after spinal anaesthesia"
+    "A client with a new below-knee cast and crutches",
+    "A client two hours after a spinal anaesthetic has been given today"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -94,10 +94,10 @@
    "item_type": "mcq",
    "stem": "A provider gives an order the nurse believes is unsafe. What should the nurse do?",
    "options": [
-    "Ask another nurse to give it instead",
+    "Ask another nurse to give it instead of her",
     "Clarify with the provider and escalate to the supervisor if unresolved",
-    "Alter the order to a safer dose and give it",
-    "Carry out the order because the provider wrote it"
+    "Alter the order to a safer dose and then give it anyway",
+    "Carry out the order because the provider has written it down for her today"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -105,9 +105,9 @@
    ],
    "explanation_correct": "An unsafe order is clarified and, if unresolved, escalated through the chain of command before anything is given.",
    "explanations_wrong": {
-    "3": "A signature does not make an unsafe order safe.",
+    "0": "Passing it to a colleague does not remove the risk.",
     "2": "Changing an order without authority is not permitted.",
-    "0": "Passing it to a colleague does not remove the risk."
+    "3": "A signature does not make an unsafe order safe."
    },
    "key_point": "Unsafe order: clarify, then escalate.",
    "id": "nclex-0806"
@@ -120,10 +120,10 @@
    "item_type": "mcq",
    "stem": "A nurse teaches a client about a new medicine. Which entry shows the teaching was effective?",
    "options": [
-    "The teaching was completed on admission",
-    "The client nodded during the explanation",
+    "The teaching was completed on admission to the ward that same morning",
+    "The client nodded during the whole of the explanation",
     "The client states the dose, timing and one side effect to report",
-    "The nurse gave the client a leaflet"
+    "The nurse gave the client a leaflet to read"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -172,7 +172,7 @@
    "item_type": "mcq",
    "stem": "A client starting a new antihypertensive is being taught. Which instruction is correct?",
    "options": [
-    "Stand up quickly to get used to the medicine",
+    "Stand up quickly so as to get used to the medicine now today",
     "Take the medicine only when the pressure is high",
     "Rise slowly from lying or sitting and report dizziness",
     "Stop the medicine if you feel light headed once"
@@ -198,10 +198,10 @@
    "item_type": "mcq",
    "stem": "Which instruction does the nurse give a client starting an anticoagulant?",
    "options": [
-    "Stop the drug before any dental work without advice",
-    "Use a soft toothbrush and an electric razor and report unusual bruising",
-    "Take aspirin for headaches without asking",
-    "Double the dose if one is missed"
+    "Stop the drug before any dental work without any advice at all",
+    "Use a soft toothbrush and electric razor and report bruising",
+    "Take aspirin for headaches without asking anyone",
+    "Double the dose if one dose is missed"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -224,10 +224,10 @@
    "item_type": "mcq",
    "stem": "Before giving a prescribed opioid the nurse finds the client drowsy with a respiratory rate of 9/min. What should she do?",
    "options": [
-    "Withhold the dose, stimulate the client and notify the prescriber",
-    "Give the dose because it is prescribed",
-    "Give the dose and start oxygen without reporting",
-    "Give half the dose and reassess later"
+    "Withhold the dose, stimulate him and notify the prescriber",
+    "Give the dose because it has been prescribed",
+    "Give the dose and start oxygen without reporting it to anyone",
+    "Give half the dose and reassess him later tonight"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -250,10 +250,10 @@
    "item_type": "mcq",
    "stem": "A client on a diuretic reports dizziness on standing. What should the nurse do?",
    "options": [
-    "Increase the dose to improve the effect",
-    "Check lying and standing blood pressures and report the finding",
-    "Tell the client to drink less fluid",
-    "Reassure him that dizziness is harmless"
+    "Increase the dose to improve the effect on him now today",
+    "Check lying and standing blood pressures and report it",
+    "Tell the client to drink less fluid each day",
+    "Reassure him that the dizziness is harmless"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -276,10 +276,10 @@
    "item_type": "mcq",
    "stem": "Two nurses check a unit of blood before transfusion. What must they verify?",
    "options": [
-    "That the unit was ordered by the nurse",
-    "That the bag is warm to the touch",
-    "The client's identity and the unit number against the order and the compatibility label",
-    "That the client has no fever today"
+    "That the unit was ordered by the nurse on duty for this client",
+    "That the bag feels warm to the touch",
+    "The client's identity and unit number against the order",
+    "That the client has no fever at all today"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -302,10 +302,10 @@
    "item_type": "mcq",
    "stem": "Which measure reduces fall risk for a client who walks with a frame?",
    "options": [
-    "Keeping the frame across the room",
+    "Keeping the frame across the room from the bed",
     "Well-fitting non-slip footwear with the frame within reach",
-    "Walking in socks on a polished floor",
-    "Wearing loose slippers that can slip off"
+    "Walking in socks on a polished floor beside the bed at night",
+    "Wearing loose slippers that can slip off at the heel"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -328,10 +328,10 @@
    "item_type": "mcq",
    "stem": "How are controlled drugs stored on a ward?",
    "options": [
-    "In the general medication trolley with the other drugs",
+    "In the general medication trolley along with the other drugs",
     "In a locked cupboard with a record of each dose and a second signature",
-    "In the treatment room drawer with a note of the count",
-    "At the bedside of the client receiving them"
+    "In the treatment room drawer with a note of the running count each shift",
+    "At the bedside of the client who is receiving them"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -355,9 +355,9 @@
    "stem": "A client with asthma has audible wheeze and uses accessory muscles to breathe. What should the nurse do first?",
    "options": [
     "Give the prescribed reliever and sit the client upright",
-    "Wait for the next scheduled nebuliser",
-    "Lay the client flat and encourage sleep",
-    "Give a cough suppressant"
+    "Wait for the next scheduled nebuliser to be due this morning",
+    "Lay the client flat and encourage him to sleep",
+    "Give a prescribed cough suppressant"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -380,10 +380,10 @@
    "item_type": "mcq",
    "stem": "A client with melena reports dizziness on standing and has a pulse of 112/min. What does this suggest?",
    "options": [
-    "Iron therapy causing the dark stools",
+    "Iron therapy causing the dark, tarry stools he describes",
     "Ongoing gastrointestinal bleeding with hypovolaemia",
-    "Constipation from the dark stools",
-    "A normal response to standing"
+    "Constipation caused by the dark stools",
+    "A normal response to standing up quickly"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -406,10 +406,10 @@
    "item_type": "mcq",
    "stem": "Which findings suggest a urinary tract infection in an adult client?",
    "options": [
-    "Nocturia with ankle swelling",
-    "Haematuria with flank pain only",
+    "Nocturia with swelling of the ankles",
+    "Haematuria with flank pain only at night and on waking",
     "Dysuria, frequency and lower abdominal discomfort",
-    "Polyuria with weight loss"
+    "Polyuria with marked weight loss lately"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -435,7 +435,7 @@
     "No amount of alcohol is known to be safe in pregnancy",
     "Only spirits should be avoided",
     "Alcohol is safe once the baby is growing well",
-    "One glass a week is safe after the first trimester"
+    "One glass a week is safe after the first three months"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -458,10 +458,10 @@
    "item_type": "mcq",
    "stem": "Why is blood pressure measured at a routine adult health visit?",
    "options": [
-    "Because it replaces cholesterol testing",
-    "Raised pressure usually has no symptoms and is a major treatable risk",
-    "To assess the client's fitness for exercise only",
-    "To decide whether the client needs a blood test"
+    "Because it replaces the need for a cholesterol blood test entirely",
+    "Raised pressure usually has no symptoms and is a treatable risk",
+    "To assess only the client's fitness to take part in exercise",
+    "To decide whether the client needs a blood test as well"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -484,9 +484,9 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a family about bicycle helmets for children?",
    "options": [
-    "A helmet lasts forever once bought",
-    "A helmet should be worn over a thick hat",
-    "A helmet is needed only on busy roads",
+    "A helmet lasts forever once bought, so it never needs replacing",
+    "A helmet should be worn over a thick woollen hat in cold weather",
+    "A helmet is needed only when riding on busy roads in traffic",
     "A helmet that fits and is worn every ride reduces head injury"
    ],
    "correct_index": 3,
@@ -563,9 +563,9 @@
    "stem": "Why does the nurse help a client with hair care during admission?",
    "options": [
     "It supports comfort, self-esteem and a sense of normality",
-    "It prevents pressure injuries",
-    "It replaces the need for a bath",
-    "It reduces the risk of infection"
+    "It prevents pressure injuries from forming on the pressure points",
+    "It replaces the need for a daily bath",
+    "It reduces the risk of infection spreading on the ward"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -588,9 +588,9 @@
    "item_type": "mcq",
    "stem": "Which action reduces the risk of atelectasis after abdominal surgery?",
    "options": [
-    "Staying flat in bed for two days",
-    "Using a cough suppressant regularly",
-    "Restricting fluids to reduce secretions",
+    "Staying flat in bed for the first two days",
+    "Using a cough suppressant every four hours",
+    "Restricting fluids in order to reduce the secretions",
     "Deep breathing and coughing with early mobilisation"
    ],
    "correct_index": 3,
@@ -641,9 +641,9 @@
    "stem": "How does the nurse care for a client with acute confusion in hospital?",
    "options": [
     "Reorient gently, keep a routine and involve familiar people and aids",
-    "Correct every mistaken statement firmly",
+    "Correct every mistaken statement that he makes firmly and straight away today",
     "Use restraints to keep him in bed",
-    "Keep the room dark and quiet all day"
+    "Keep the room dark and quiet for the whole of the day and night"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -668,7 +668,7 @@
    "options": [
     "Stay quietly present and allow time before continuing",
     "Leave the room immediately",
-    "Repeat the question more loudly",
+    "Repeat the question more loudly and more slowly than before",
     "Fill the silence with advice"
    ],
    "correct_index": 0,

@@ -42,10 +42,10 @@
    "item_type": "mcq",
    "stem": "The infusion pump fails in the middle of a prescribed infusion. What should the nurse do first?",
    "options": [
-    "Increase the rate to catch up the lost time",
-    "Continue by counting drops and say nothing",
+    "Increase the rate in order to catch up with the lost time",
+    "Continue by counting the drops and say nothing",
     "Stop the infusion safely, keep the line patent and get a replacement pump",
-    "Restart the infusion later without telling anyone"
+    "Restart the infusion later without telling anyone at all about what happened"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -95,9 +95,9 @@
    "stem": "The nurse gives a client advice by telephone about a minor problem. What should she do afterwards?",
    "options": [
     "Record the call, the advice given and that the client understood it",
-    "Ask the client to write it down for the file",
-    "Nothing, because no care was given",
-    "Record only that a call took place"
+    "Ask the client to write down what was said for the file himself now",
+    "Nothing at all, because no care was given",
+    "Record only that a call took place that day"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -121,9 +121,9 @@
    "stem": "A client asks about getting a second opinion. What should the nurse do?",
    "options": [
     "Support the request and help him raise it with his provider",
-    "Discourage it to protect the team's reputation",
-    "Arrange the referral herself without telling anyone",
-    "Tell him it will delay his treatment"
+    "Discourage it in order to protect the team's reputation",
+    "Arrange the referral herself without telling anyone else at all",
+    "Tell him that it will delay his treatment"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -131,9 +131,9 @@
    ],
    "explanation_correct": "Seeking a second opinion is the client's right, and the nurse supports him in raising it openly.",
    "explanations_wrong": {
-    "3": "Delay is not a reason to discourage him.",
     "1": "Protecting reputation is not a reason to limit his choice.",
-    "2": "Arranging it secretly undermines the team."
+    "2": "Arranging it secretly undermines the team.",
+    "3": "Delay is not a reason to discourage him."
    },
    "key_point": "Second opinion: support the request through the provider.",
    "id": "nclex-1244"
@@ -158,8 +158,8 @@
    "explanation_correct": "A fresh needle keeps the dose accurate and the injection sterile, and leaving it on allows air in.",
    "explanations_wrong": {
     "0": "Reusing a needle blunts it and risks infection.",
-    "3": "A needle left on lets air into the cartridge.",
-    "2": "Rinsing does not make a needle reusable."
+    "2": "Rinsing does not make a needle reusable.",
+    "3": "A needle left on lets air into the cartridge."
    },
    "key_point": "Insulin pen: new needle each time, remove after use.",
    "id": "nclex-1245"
@@ -357,7 +357,7 @@
     "It prevents any infection in the wound",
     "It stops him needing to cough at all",
     "It reduces pain and the strain on the healing tissue",
-    "It makes the cough less effective"
+    "It makes the cough less effective at clearing the mucus"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -380,9 +380,9 @@
    "item_type": "mcq",
    "stem": "A client is having bowel preparation before a procedure. What should the nurse watch for?",
    "options": [
-    "A rise in temperature with sweating",
-    "An increase in blood pressure with a full bladder",
-    "Weight gain over the day",
+    "A rise in temperature with sweating at night and chills",
+    "An increase in blood pressure with a very full bladder at rest today",
+    "Weight gain over the course of the day",
     "Dizziness, a dry mouth and reduced urine output from fluid loss"
    ],
    "correct_index": 3,
@@ -484,10 +484,10 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a client about fruit and vegetables?",
    "options": [
-    "Juice counts as all the portions he needs",
-    "Fresh only, because frozen vegetables lose their value",
-    "Aim for several portions a day, fresh, frozen or tinned without added salt or sugar",
-    "One portion a day is enough for an adult"
+    "Juice counts as all of the portions he needs each day",
+    "Fresh only, because frozen vegetables lose all their value",
+    "Aim for several portions a day, fresh, frozen or tinned",
+    "One portion a day is enough for an adult of his age"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -562,10 +562,10 @@
    "item_type": "mcq",
    "stem": "A client is being discharged from a mental health unit next week. What should the nurse do?",
    "options": [
-    "Promise to keep in touch personally after discharge",
+    "Promise to keep in touch with him personally after he has been discharged home",
     "Talk about the ending, what he has learned and what support he has afterwards",
     "Stop meeting him so he gets used to it",
-    "Avoid the subject so he does not get upset"
+    "Avoid the subject so that he does not get upset about it"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -640,9 +640,9 @@
    "item_type": "mcq",
    "stem": "Why does the nurse place padding between a client's toes?",
    "options": [
-    "It straightens the toes permanently",
-    "It prevents the nails growing",
-    "It keeps the feet warm",
+    "It straightens the toes out permanently over a long period of time",
+    "It prevents the nails from growing properly again",
+    "It keeps the feet warm during the night",
     "It stops the toes pressing on each other and breaking the skin"
    ],
    "correct_index": 3,

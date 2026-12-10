@@ -125,12 +125,13 @@
     "batch-123.json",
     "batch-124.json",
     "batch-125.json",
-    "batch-126.json"
+    "batch-126.json",
+    "batch-129.json"
   ],
   "notes": "notes.json",
   "counts": {
     "gulf": {
-      "adult": 559,
+      "adult": 569,
       "maternal_child": 511,
       "fundamentals": 338,
       "management": 165
@@ -540,7 +541,7 @@
         "nasogastric_feed_care": 1,
         "new_pacemaker_discharge": 1,
         "tablet_count_calculation": 1,
-        "community_health": 20
+        "community_health": 30
       },
       "maternal_child": {
         "maternity": 39,
@@ -2381,7 +2382,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1412,
+      "mcq": 1422,
       "sata": 71,
       "cloze": 18,
       "highlight": 18,
@@ -2399,19 +2400,19 @@
     }
   },
   "totals": {
-    "gulf": 1573,
+    "gulf": 1583,
     "nclex": 1734,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3307,
+    "items": 3317,
     "cases": 43,
     "files": 24,
     "counted_from": "src/generated/bank (24 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1533,
+    "gulf": 1543,
     "nclex": 1524
   },
   "casesByTrack": {

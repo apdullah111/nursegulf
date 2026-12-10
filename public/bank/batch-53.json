@@ -43,9 +43,9 @@
    "stem": "A nurse is working with a licensed practical nurse. Which client should the nurse assess herself rather than delegate?",
    "options": [
     "A client who became short of breath after a new antibiotic",
-    "A client asking for a blanket",
-    "A client requesting help to the bathroom",
-    "A client due for a scheduled dressing change"
+    "A client asking for another blanket",
+    "A client requesting help to get to the bathroom now",
+    "A client who is due for a scheduled dressing change this morning"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -131,9 +131,9 @@
    ],
    "explanation_correct": "A competent client may refuse treatment, and the nurse confirms the decision is informed, documents it and continues to provide care.",
    "explanations_wrong": {
-    "2": "Proceeding without consent is unlawful.",
     "0": "The family cannot override a competent adult's decision.",
-    "1": "Giving treatment covertly is a serious breach of consent."
+    "1": "Giving treatment covertly is a serious breach of consent.",
+    "2": "Proceeding without consent is unlawful."
    },
    "key_point": "Competent refusal: explore, confirm understanding, document.",
    "id": "nclex-0754"
@@ -146,10 +146,10 @@
    "item_type": "mcq",
    "stem": "A client's employer calls asking for the client's test results. What should the nurse do?",
    "options": [
-    "Decline to give information and refer the caller to the release-of-information process",
-    "Give the results because the employer arranged the tests",
-    "Read the results to the caller if they are normal",
-    "Ask the client's roommate to confirm the caller's identity"
+    "Decline to give information and refer the caller to the release process",
+    "Give the results because the employer arranged and paid for all of the tests for him",
+    "Read the results to the caller if they are all normal",
+    "Ask the client's roommate to confirm the identity of the caller"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -172,10 +172,10 @@
    "item_type": "mcq",
    "stem": "A client is admitted with a new stroke and needs help at home. When does discharge planning begin?",
    "options": [
-    "When the family requests it",
-    "Only after the client can walk",
+    "When the family requests it from the team on the ward at any time",
+    "Only after the client can walk on his own without help",
     "On admission, with the family and the multidisciplinary team",
-    "On the day of discharge"
+    "On the day of discharge home from the ward"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -278,7 +278,7 @@
    "options": [
     "Take the rest only if symptoms return",
     "Stop the antibiotic when the fever goes",
-    "Save the remaining doses for the next illness",
+    "Save the remaining doses for the next illness he gets",
     "Complete the full course even when feeling better"
    ],
    "correct_index": 3,
@@ -337,10 +337,10 @@
    "item_type": "mcq",
    "stem": "A client at high risk of falling keeps getting up unassisted. Which action is most appropriate?",
    "options": [
-    "Ask another client to watch him",
-    "Keep the bed low with the call bell in reach and use the prescribed bed alarm",
-    "Apply restraints so the client cannot get up",
-    "Raise all four side rails at all times"
+    "Ask another client in the bay to watch him",
+    "Keep the bed low, the call bell in reach and use the bed alarm",
+    "Apply restraints to both wrists so the client cannot get up at all",
+    "Raise all four side rails at all times on the bed"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -363,10 +363,10 @@
    "item_type": "mcq",
    "stem": "A client has an ordered restraint in place. What does the nurse do at regular intervals?",
    "options": [
-    "Document once at the start of the shift",
-    "Remove the restraint only at the end of the shift",
+    "Document the restraint once at the start of the shift",
+    "Remove the restraint only at the end of the shift when handing over care",
     "Assess circulation, skin and comfort and offer fluids and toileting",
-    "Tighten the restraint to keep the client still"
+    "Tighten the restraint to keep the client quite still"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -389,10 +389,10 @@
    "item_type": "mcq",
    "stem": "During a sterile dressing change the nurse's sleeve touches the sterile field. What should the nurse do?",
    "options": [
-    "Continue because only the sleeve touched the field",
-    "Cover the touched area with a new dressing",
+    "Continue because only the sleeve touched the sterile field",
+    "Cover the touched area with a new sterile dressing",
     "Stop, discard the contaminated items and set up a new sterile field",
-    "Wipe the sleeve with an alcohol swab and continue"
+    "Wipe the sleeve with an alcohol swab and continue with the procedure"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -415,10 +415,10 @@
    "item_type": "mcq",
    "stem": "Which action is part of seizure precautions for a client at risk?",
    "options": [
-    "Keep the room brightly lit at all times",
-    "Keep the bed low with padded side rails and suction available at the bedside",
-    "Place a tongue blade at the bedside for use during a seizure",
-    "Restrain the client during any seizure activity"
+    "Keep the room brightly lit at all times of day",
+    "Keep the bed low with padded rails and suction at the bedside",
+    "Place a tongue blade at the bedside for use during a seizure at once",
+    "Restrain the client during any seizure activity at all"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -468,9 +468,9 @@
    "stem": "Which findings suggest fluid volume excess in a client receiving intravenous fluids?",
    "options": [
     "Crackles at the lung bases with a bounding pulse and weight gain",
-    "Dry mucous membranes with a weak pulse",
-    "Reduced urine output with sunken eyes",
-    "Poor skin turgor with a falling blood pressure"
+    "Dry mucous membranes with a weak, thready pulse",
+    "Reduced urine output with sunken eyes and skin",
+    "Poor skin turgor with a falling blood pressure and cool peripheries"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -520,7 +520,7 @@
    "stem": "A new parent asks how to secure a newborn in the car. What does the nurse teach?",
    "options": [
     "In a rear-facing seat on the front passenger seat",
-    "In a forward-facing seat in the front passenger seat",
+    "In a forward-facing seat in the front passenger seat of the car",
     "In a rear-facing seat in the back seat, with the harness snug",
     "Held in an adult's arms on the back seat"
    ],
@@ -546,8 +546,8 @@
    "stem": "Which advice prevents accidental poisoning in a toddler's home?",
    "options": [
     "Keep cleaning products under the sink without a lock",
-    "Transfer medicines into drinks so they are easier to take",
-    "Store medicines and cleaning products in locked cupboards out of reach",
+    "Transfer medicines into drinks so that they are easier to take",
+    "Store medicines and cleaning products in a locked cupboard",
     "Leave medicines on the bedside table for convenience"
    ],
    "correct_index": 2,
@@ -571,10 +571,10 @@
    "item_type": "mcq",
    "stem": "Which sunscreen advice does the nurse give to a family?",
    "options": [
-    "Use a tanning oil instead of sunscreen",
-    "Use sunscreen only when the skin feels hot",
-    "Apply once in the morning and it lasts all day",
-    "Apply broad spectrum sunscreen generously and reapply after swimming or sweating"
+    "Use a tanning oil instead of a sunscreen on the beach",
+    "Use sunscreen only when the skin feels hot in the sun",
+    "Apply once in the morning and it will last the whole day long outside",
+    "Apply broad spectrum sunscreen generously and reapply after swimming"
    ],
    "correct_index": 3,
    "correct_indices": [
@@ -597,10 +597,10 @@
    "item_type": "mcq",
    "stem": "An adolescent reports falling asleep in class. Which advice is most useful?",
    "options": [
-    "Aim for a consistent sleep schedule with enough hours and limit late screen use",
-    "Study through the night before tests",
-    "Drink energy drinks in the afternoon",
-    "Sleep later on school days to catch up"
+    "Aim for a consistent sleep schedule and limit late screen use",
+    "Study through the night before the tests at school",
+    "Drink energy drinks in the afternoon to stay awake",
+    "Sleep later on school days to catch up on all of the lost sleep"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -624,9 +624,9 @@
    "stem": "A client is short of breath. Which position does the nurse use?",
    "options": [
     "High Fowler position with the head of the bed raised",
-    "Trendelenburg position",
-    "Flat with the legs elevated",
-    "Prone with the head turned"
+    "Trendelenburg position with the bed tilted head down",
+    "Flat with the legs elevated on two pillows",
+    "Prone with the head turned to one side on the bed"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -702,9 +702,9 @@
    "stem": "A client reports itching and swelling after contact with balloons. Which precaution does the nurse take?",
    "options": [
     "Use latex-free gloves and equipment and check for cross-reacting foods",
-    "No precautions are needed unless a reaction occurs in hospital",
-    "Avoid only powdered latex gloves",
-    "Use latex gloves but wash hands afterwards"
+    "No precautions are needed unless a reaction occurs while in the hospital",
+    "Avoid only the powdered latex gloves in the box",
+    "Use latex gloves but wash the hands afterwards well"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -728,9 +728,9 @@
    "stem": "A client is three days after surgery. Which finding suggests a wound infection?",
    "options": [
     "Increasing pain with redness, warmth and a temperature of 38.2 C",
-    "A clean dry incision line",
-    "Mild tenderness that is improving each day",
-    "A small bruise at the wound edge"
+    "A clean and dry incision line with no discharge",
+    "Mild tenderness that is improving each day since the operation date",
+    "A small bruise at the edge of the wound site"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -753,10 +753,10 @@
    "item_type": "mcq",
    "stem": "Why does the nurse complete medication reconciliation on admission?",
    "options": [
-    "To reduce the number of medicines the client takes",
-    "To compare the client's home medicines with the new orders and catch discrepancies",
-    "To order refills for the client's pharmacy",
-    "To replace the prescriber's medication review"
+    "To reduce the number of medicines that the client takes each day",
+    "To compare the client's home medicines with the new orders",
+    "To order the refills for the client's pharmacy each month",
+    "To replace the prescriber's own medication review"
    ],
    "correct_index": 1,
    "correct_indices": [

@@ -68,10 +68,10 @@
    "item_type": "mcq",
    "stem": "A client follows a religious practice that affects his diet. What should the nurse do?",
    "options": [
-    "Tell him the hospital diet cannot be changed",
-    "Assume his preferences from his religion",
+    "Tell him that the hospital diet cannot be changed",
+    "Assume his preferences from his religion alone without asking",
     "Ask about his preferences and involve the dietitian to accommodate them",
-    "Ask the family to bring all his food without discussion"
+    "Ask the family to bring in all of his food without any discussion at all"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -94,10 +94,10 @@
    "item_type": "mcq",
    "stem": "A client is unresponsive and has a documented advance directive refusing intubation. What should the nurse do?",
    "options": [
-    "Intubate because it may save his life",
+    "Intubate him because it may save his life",
     "Follow the documented directive and inform the team and family",
-    "Ignore the document until a court order arrives",
-    "Wait for the family to decide at the bedside"
+    "Ignore the document until a court order arrives at the hospital",
+    "Wait for the family to decide at the bedside later tonight"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -121,9 +121,9 @@
    "stem": "A nurse notices a colleague repeatedly omitting hand hygiene before wound care. What should she do?",
    "options": [
     "Speak to the colleague and report the concern through the proper channel",
-    "Do the wound care herself and say nothing",
-    "Ignore it to avoid conflict on the unit",
-    "Mention it to other staff but not to a manager"
+    "Do the wound care herself and say nothing to anyone about what she has seen",
+    "Ignore it in order to avoid conflict on the unit",
+    "Mention it to the other staff on the unit but not to a manager at all"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -131,9 +131,9 @@
    ],
    "explanation_correct": "Client safety requires the concern to be raised directly and then formally if the practice continues.",
    "explanations_wrong": {
+    "1": "Taking over the task hides the problem.",
     "2": "Silence leaves clients exposed to infection.",
-    "3": "Discussing it with others does not correct the practice.",
-    "1": "Taking over the task hides the problem."
+    "3": "Discussing it with others does not correct the practice."
    },
    "key_point": "Unsafe practice: raise it, then report it.",
    "id": "nclex-0784"
@@ -157,8 +157,8 @@
    ],
    "explanation_correct": "The hold parameter is met, so the dose is withheld and the prescriber informed.",
    "explanations_wrong": {
-    "1": "Giving the drug against the parameter risks symptomatic bradycardia.",
     "0": "Halving the dose is not what the prescription says.",
+    "1": "Giving the drug against the parameter risks symptomatic bradycardia.",
     "2": "Food does not change the effect on the heart rate."
    },
    "key_point": "Hold parameter met: withhold and notify.",
@@ -173,8 +173,8 @@
    "stem": "A client reports a rash and swelling after penicillin in the past. Which action is required before giving a cephalosporin?",
    "options": [
     "Give a test dose and observe for ten minutes",
-    "Record the allergy after the dose is given",
-    "Check the documented allergy and clarify with the prescriber before giving it",
+    "Record the allergy after the dose has been given",
+    "Check the documented allergy and clarify before giving it",
     "Give the drug because the allergy is to a different class"
    ],
    "correct_index": 2,
@@ -199,9 +199,9 @@
    "stem": "A client starting an opioid for cancer pain is prescribed a stool softener and a laxative. Why?",
    "options": [
     "The laxative prevents dependence on the opioid",
-    "The laxative replaces the need for fluids",
-    "Opioids cause constipation, so bowel care is started preventively",
-    "The laxative increases the pain relief"
+    "The laxative replaces the need for drinking enough fluids",
+    "Opioids cause constipation, so bowel care starts early",
+    "The laxative increases the pain relief he gets"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -224,10 +224,10 @@
    "item_type": "mcq",
    "stem": "A client on insulin is sweating and shaky with a glucose of 58 mg/dL and can swallow. What should the nurse give first?",
    "options": [
-    "Nothing, and recheck in an hour",
-    "The next scheduled insulin dose",
-    "A high-protein snack only",
-    "About 15 g of fast-acting carbohydrate and recheck in 15 minutes"
+    "Nothing at all to eat or drink, and recheck in an hour's time",
+    "The next scheduled insulin dose early tonight",
+    "A high-protein snack only and nothing else",
+    "About 15 g of fast carbohydrate and recheck in 15 minutes"
    ],
    "correct_index": 3,
    "correct_indices": [
@@ -250,10 +250,10 @@
    "item_type": "mcq",
    "stem": "What does the nurse keep outside the room of a client on contact precautions?",
    "options": [
-    "The medication trolley inside the room",
-    "The client's personal clothing in the corridor",
-    "Shared equipment for all clients",
-    "A cart with gloves, gowns and hand hygiene supplies at the door"
+    "The medication trolley left inside the room",
+    "The client's personal clothing left out in the corridor",
+    "Shared equipment used for all the clients",
+    "A cart with gloves, gowns and hand hygiene at the door"
    ],
    "correct_index": 3,
    "correct_indices": [
@@ -277,9 +277,9 @@
    "stem": "Which check is part of safe medication administration?",
    "options": [
     "Confirming the client, drug, dose, route and time against the order",
-    "Preparing medicines in advance for the whole shift",
-    "Asking a colleague to confirm from memory",
-    "Leaving medicines at the bedside for later"
+    "Preparing all the medicines in advance for the whole shift",
+    "Asking a colleague to confirm the dose from memory at the trolley today",
+    "Leaving the medicines at the bedside for later in the medicine round"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -354,10 +354,10 @@
    "item_type": "mcq",
    "stem": "Which findings suggest dehydration in an older client?",
    "options": [
-    "Dry mucous membranes, concentrated urine and a rising urea",
-    "Raised jugular venous pressure",
-    "Bounding pulse with crackles",
-    "Weight gain with oedema"
+    "Dry mucous membranes, concentrated urine and rising urea",
+    "Raised jugular venous pressure visible at the neck when sitting",
+    "Bounding pulse with crackles at the bases",
+    "Weight gain with oedema of both ankles"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -459,7 +459,7 @@
    "stem": "A client has a dry mouth from oxygen therapy. Which action helps?",
    "options": [
     "Give a strong antiseptic mouthwash hourly",
-    "Suction the mouth every hour",
+    "Suction the mouth every hour with a soft catheter",
     "Restrict all fluids to reduce the dryness",
     "Offer frequent sips of water and mouth care"
    ],
@@ -563,9 +563,9 @@
    "stem": "A client with a known latex allergy is admitted. What should the nurse arrange?",
    "options": [
     "A latex-free room with latex-free supplies and clear signage",
-    "Standard supplies with gloves used only briefly",
-    "No special arrangements if the allergy is mild",
-    "Powdered gloves to reduce friction"
+    "Standard supplies with latex gloves used only briefly at first",
+    "No special arrangements because the allergy is only mild",
+    "Powdered gloves to reduce friction on the skin"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -599,9 +599,9 @@
    ],
    "explanation_correct": "Presence and acknowledgement allow the client to express feelings without being shut down.",
    "explanations_wrong": {
+    "0": "Telling him to be grateful dismisses his grief.",
     "1": "False reassurance closes the conversation.",
-    "2": "Redirecting avoids the client's feelings.",
-    "0": "Telling him to be grateful dismisses his grief."
+    "2": "Redirecting avoids the client's feelings."
    },
    "key_point": "Grief: sit, listen, do not offer false reassurance.",
    "id": "nclex-0802"
