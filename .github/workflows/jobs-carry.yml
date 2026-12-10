@@ -16,7 +16,6 @@ on:
     paths:
       - 'jobs/index.json'
       - 'jobs/manifest.json'
-      - 'jobs/teaching/index.json'
       - 'jobs/demonstrator/index.json'
       - 'jobs/countries/**'
   workflow_dispatch:
@@ -50,7 +49,36 @@ jobs:
           git config user.name "nursegulf jobs bot"
           git config user.email "jobs-bot@users.noreply.github.com"
 
-          FILES="jobs/index.json jobs/manifest.json jobs/teaching/index.json jobs/demonstrator/index.json $(ls jobs/countries/*.json 2>/dev/null | tr '\n' ' ')"
+          # The site is nursing and nothing else, and the academic list is nursing posts at
+          # universities whose working language is English or Arabic. The collector reads every entry
+          # grade in a college of nursing and some grades from a college of medicine; the faculty is
+          # what decides here, so the feed is filtered before it is carried and the source branch only
+          # ever holds rows that belong on the page. The count is printed on every carry.
+          if [ -f jobs/demonstrator/index.json ]; then
+            python3 - <<'PY'
+import json
+p = 'jobs/demonstrator/index.json'
+d = json.load(open(p))
+rows = d.get('jobs', [])
+DEPTS = {'adult health & critical care', 'community & mental health',
+         'fundamentals & administration', 'maternal & child health'}
+EN_AR = {'US', 'GB', 'IE', 'AU', 'NZ', 'CA', 'AE', 'SA', 'QA', 'KW', 'BH', 'OM', 'JO', 'LB',
+         'EG', 'MA', 'DZ', 'TN', 'LY', 'SD', 'IQ', 'SY', 'YE', 'PS', 'MR', 'DJ', 'SO', 'KM'}
+def nursing(j):
+    hay = ' '.join(str(j.get(k) or '') for k in ('sector', 'department', 'title')).lower()
+    if 'nurs' in hay or 'midwifery' in hay:
+        return True
+    return str(j.get('sector') or '').strip().lower() in DEPTS
+kept = [j for j in rows if nursing(j) and str(j.get('country') or '').upper() in EN_AR]
+print('jobs-carry: demonstrator feed %d of %d row(s) kept (nursing faculty, English or Arabic working language), %d dropped'
+      % (len(kept), len(rows), len(rows) - len(kept)))
+d['jobs'] = kept
+d['count'] = len(kept)
+json.dump(d, open(p, 'w'), indent=1, ensure_ascii=False)
+PY
+          fi
+
+          FILES="jobs/index.json jobs/manifest.json jobs/demonstrator/index.json $(ls jobs/countries/*.json 2>/dev/null | tr '\n' ' ')"
           stamp() { python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('generated_at','') or '')" "$1"; }
 
           carried=0
