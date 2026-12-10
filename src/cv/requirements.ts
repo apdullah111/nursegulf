@@ -63,6 +63,14 @@ export const DESTINATIONS: Destination[] = [
   // the file rather than promising one.
   { code: 'DE', name: 'Germany', route: 'Anerkennung of the nursing qualification', documented: false,
     note: 'This site has no guide to German recognition yet, so what the Anerkennung requires is not scored here.' },
+  // Australia and the United States have requirement sets in cv/ too (475 and 1,366 records, built
+  // from the employers' own adverts). Without a chip the sets are unreachable: the picker is
+  // DESTINATIONS filtered by the countries the feed carries. Egypt, New Zealand and Ireland are
+  // added in the same commit; these two are kept separate because they landed after it.
+  { code: 'AU', name: 'Australia', route: 'Australian nursing registration', documented: false,
+    note: 'This site has no guide to Australian registration yet, so what the regulator requires is not scored here. Everything else is scored against what the Australian postings in the feed actually ask for.' },
+  { code: 'US', name: 'United States', route: 'state board of nursing licence', documented: false,
+    note: 'This site has no guide to US licensure yet, so what a state board requires is not scored here. Everything else is scored against what the US postings in the feed actually ask for.' },
 ];
 
 export type Requirement = {
