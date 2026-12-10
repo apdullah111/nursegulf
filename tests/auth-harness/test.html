@@ -175,6 +175,7 @@
     submit();
     await wait(200);
     pass('wrong code says so', cardText().indexOf('That code is not right') !== -1);
+    pass('the wrong-code line points at the newest code', cardText().indexOf('use that one') !== -1);
     fill('#ng-code', '111111');
     submit();
     await wait(200);
@@ -274,7 +275,7 @@
         pass('first automatic send a minute after coming back', sent() === 1, 'sends=' + sent() + ' first at ' + (first ? Math.round(first.at - (t + 135000)) : -1) + 'ms after the tab came back');
       } },
       { at: 201, fn: function () {
-        pass('status reads Code resent', status() === 'Code resent', status());
+        pass('status says a new code went out and the older one no longer works', status().indexOf('New code sent') === 0 && status().indexOf('older one no longer works') !== -1, status());
         fill('#ng-code', '000000'); submit();
         say('t=201 a wrong code was entered');
       } },
