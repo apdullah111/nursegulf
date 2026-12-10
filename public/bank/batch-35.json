@@ -374,10 +374,10 @@
     "Needs help to stand from a chair",
     "Oriented to time, place and person",
     "Fell twice at home in the past month",
-    "Walks with a stick",
+    "Temperature 36.8 C",
     "Blood pressure 126/78 mmHg"
    ],
-   "explanation_correct": "Previous falls, a sedative and needing help to stand are the three strongest fall risk factors here. Using a stick and normal pressure and orientation are not risk factors in themselves.",
+   "explanation_correct": "Previous falls, a sedative at night and needing help to stand are the three strongest fall risk factors here: the chapter lists sedatives, mobility problems and a recent history of falls. A normal temperature is not on that list, and a normal pressure and full orientation do not raise the risk either.",
    "explanations_wrong": {
     "2": "Being oriented to time, place and person reduces fall risk rather than increasing it.",
     "4": "Walking with a stick is an aid that may reduce risk rather than raise it.",
@@ -397,7 +397,7 @@
     "licence": "CC BY 4.0",
     "noncommercial": false,
     "grounds": "The chapter's list of fall risk factors includes sedatives and antidepressants, vision problems, foot pain or poor footwear, and mobility problems or the use of an assistive device, and its assessment questions ask whether the person has fallen in the past year, how many times and whether they were injured.",
-    "adaptation": "Nothing is quoted. Checked by me, not by the build: both passages read as described in the fetched page. All three keyed findings are named - the sedative from the risk-factor list, the need for help to stand from the mobility line, and the previous falls from the assessment questions. One difference of scope: the chapter asks about falls in the past year, and the item narrows the window to the past month; that is the item being more specific, not the source disagreeing. The build does not fetch cited URLs, so the match is not machine-checked."
+    "adaptation": "Nothing is quoted. Checked by me, not by the build: both passages read as described in the fetched page. Option 4 was replaced on the parent’s ruling because the chapter names the old finding as a risk factor, which made the item contradict its own source. The replacement, a normal temperature, was checked against both lists in the same chapter - the conditions listed under risk factors for falls and the key risk factors for falls in hospitalized clients (history of falls; mobility problems and use of assistive devices; medications; mental status; continence; equipment; impaired vision; orthostatic hypotension) - and against the three screening questions (unsteadiness when standing or walking, worries about falling, fallen in the past year). A normal temperature appears on none of them. The three keyed findings are unchanged, and the why now says why the new finding is not a risk in the same way as the other reasons. The build does not fetch cited URLs, so the match is not machine-checked."
    },
    "id": "gulf-0542"
   }
