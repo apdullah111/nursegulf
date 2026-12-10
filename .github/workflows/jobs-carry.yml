@@ -18,6 +18,7 @@ on:
       - 'jobs/manifest.json'
       - 'jobs/teaching/index.json'
       - 'jobs/demonstrator/index.json'
+      - 'jobs/countries/**'
   workflow_dispatch:
 
 permissions:
@@ -49,7 +50,7 @@ jobs:
           git config user.name "nursegulf jobs bot"
           git config user.email "jobs-bot@users.noreply.github.com"
 
-          FILES="jobs/index.json jobs/manifest.json jobs/teaching/index.json jobs/demonstrator/index.json"
+          FILES="jobs/index.json jobs/manifest.json jobs/teaching/index.json jobs/demonstrator/index.json $(ls jobs/countries/*.json 2>/dev/null | tr '\n' ' ')"
           stamp() { python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('generated_at','') or '')" "$1"; }
 
           carried=0
@@ -110,4 +111,43 @@ jobs:
               done
             done
           done
+          # The collector writes country files into cf-root on its own push, and this carry used to
+          # ignore them, so main's country files aged while main's index was carried: on 10 December
+          # github.io served an index saying 574 German listings against a country file holding 608.
+          # A country file is carried whichever way it is newer, so the index and the files it counts
+          # cannot disagree on either origin.
+          git fetch -q origin cf-root
+          git worktree add -q --detach /tmp/cfc origin/cf-root
+          changed_main=0
+          for cf in /tmp/cfc/jobs/countries/*.json; do
+            [ -f "$cf" ] || continue
+            base=$(basename "$cf")
+            ours_file="jobs/countries/$base"
+            ours=$(stamp "$ours_file" 2>/dev/null || true)
+            theirs=$(stamp "$cf" 2>/dev/null || true)
+            [ -n "$theirs" ] || continue
+            if [ -z "$ours" ] || [ "$theirs" \> "$ours" ]; then
+              mkdir -p jobs/countries
+              cp "$cf" "$ours_file"
+              changed_main=$((changed_main + 1))
+              echo "::notice::$base on cf-root is newer (${theirs} > ${ours:-none}); carrying it to main."
+            fi
+          done
+          git worktree remove --force /tmp/cfc
+          if [ "$changed_main" -gt 0 ]; then
+            git add jobs/countries
+            git commit -q -m "jobs: carry the country files cf-root holds, which the index already describes"
+            for attempt in 1 2 3; do
+              git fetch -q origin main
+              if git rebase -q origin/main && git push -q origin HEAD:main; then
+                echo "Carried $changed_main country file(s) to main."
+                break
+              fi
+              sleep $((attempt * 5))
+              if [ "$attempt" = "3" ]; then
+                echo "::error::could not carry the country files to main after three attempts."
+                exit 1
+              fi
+            done
+          fi
           echo "Carried $carried file(s) across branches."
