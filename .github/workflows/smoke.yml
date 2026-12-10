@@ -82,6 +82,14 @@ jobs:
       # The two guards that decide whether a page is thin, and whether every served page is in the
       # sitemap or excluded with a reason, both run only inside a build. These prove they can fail,
       # on a synthetic tree, in milliseconds - so neither can rot into a check that always passes.
+      # The two bank gates that used to run only when a person remembered to run them. Both
+      # shipped defects in data: an explanation printed under the wrong option, and reasons that
+      # did not belong to their option. They also run inside build:site; they run here on their
+      # own so a red run names them instead of the build.
+      - name: bank explanations and reasons
+        run: |
+          node scripts/check-bank-explanations.mjs
+          node scripts/check-reasons.mjs
       - name: prove the coverage, content, word and inline-summary guards can fail
         run: |
           node scripts/coverage-test.mjs
