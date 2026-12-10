@@ -40,6 +40,7 @@
 .cv-head .sub{margin:0}
 
 .cv-dest{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cv-dest-note{font-size:14px;color:var(--cv-ink-3)}
 .cv-dest-label{font:600 var(--fs-micro) 'Inter Variable';letter-spacing:.1em;text-transform:uppercase;color:var(--cv-ink-3);margin-right:4px}
 .cv-chip{border:1px solid var(--cv-line);background:var(--cv-surface);color:var(--cv-ink-2);font:600 var(--fs-small) 'Inter Variable';
   padding:9px 14px;border-radius:999px;cursor:pointer;transition:color .18s,background .18s,border-color .18s,transform .12s}
