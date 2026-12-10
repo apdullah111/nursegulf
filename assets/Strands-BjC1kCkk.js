@@ -1,4 +1,4 @@
-import{r as I,j as N}from"./react-vendor-BriE5KIz.js";import{ah as P,ac as _,Y as j,V as q,an as z,ao as U,E as V,ap as W}from"./three.module-CDQmuygu.js";import{ai as G,aj as O,ak as H}from"./index-DM_7kWlr.js";const B=6.4,D=`
+import{r as I,j as N}from"./react-vendor-BriE5KIz.js";import{ah as P,ac as _,Y as j,V as q,an as z,ao as U,E as V,ap as W}from"./three.module-CDQmuygu.js";import{aj as G,ak as O,al as H}from"./index-CfXWRiNC.js";const B=6.4,D=`
 varying vec2 vUv;
 void main() {
   vUv = uv;
