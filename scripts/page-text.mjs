@@ -43,11 +43,12 @@ export function rootOwnText(html) {
     .trim();
 }
 
-/* One page does not answer to this measurement and must not be "fixed" to satisfy it: /team/ is a
-   static file whose lede and heading are in the served HTML, but the ten names come from roster.js
-   at runtime, and the lede sits outside the block this counter measures, so contentWords() reads
-   that page as 0. The whole-body fallback counter, which does not strip comments, reads it as 30
-   and that is the true number. Left alone deliberately. */
+/* One page did not answer to this measurement and was not "fixed" to satisfy it: /team/ is a static
+   file whose lede and heading are in the served HTML, but the ten names used to come from roster.js
+   at runtime, and the lede sits outside the block this counter measures, so contentWords() read that
+   page as 0. The roster is gone - the page carries one card and no names beyond the founder's - so
+   the page now says only what its own HTML says. The note stays because the reason the page is
+   exempt from the counter predates the roster and outlives it. */
 
 /** The page's own text with the navigation stripped as well: the footer is one sentence on every
  *  page, and a list of links to sibling pages is not the page saying anything about itself. Used by

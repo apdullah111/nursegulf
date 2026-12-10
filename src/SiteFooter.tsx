@@ -32,7 +32,6 @@ export function SiteFooter() {
         <nav className="foot-links" aria-label="Site">
           <a href={`${BASE}privacy.html`}>Privacy</a>
           <a href={`${BASE}credits/`}>Credits</a>
-          <a href={`${BASE}team/`}>Team</a>
         </nav>
       </div>
     </footer>

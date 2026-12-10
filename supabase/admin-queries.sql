@@ -11,16 +11,16 @@
 --    row is reported separately in owner_account so it is never a mystery.
 select
   (select count(*) from public.profiles
-     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test'))                                        as signups,
+     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test','ngcanary2288c3@euploading.com'))                                        as signups,
   (select count(*) from public.profiles
-     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test') and verified_at is not null)            as verified,
+     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test','ngcanary2288c3@euploading.com') and verified_at is not null)            as verified,
   (select count(*) from public.profiles
-     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test') and verified_at is null)                as waiting,
+     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test','ngcanary2288c3@euploading.com') and verified_at is null)                as waiting,
   (select count(*) from public.profiles
-     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test')
+     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test','ngcanary2288c3@euploading.com')
        and created_at >= now() - interval '1 day')                                      as last_24h,
   (select count(*) from public.profiles
-     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test')
+     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test','ngcanary2288c3@euploading.com')
        and created_at >= now() - interval '7 days')                                     as last_7d,
   (select count(*) from public.profiles
      where email = 'apdullahhassan8@gmail.com')                                         as owner_account,
@@ -67,7 +67,7 @@ order by p.created_at desc;
 select date_trunc('day', created_at)::date as day, count(*) as signups
 from public.profiles
 where created_at >= now() - interval '30 days'
-  and email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test')
+  and email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test','ngcanary2288c3@euploading.com')
 group by 1
 order by 1 desc;
 

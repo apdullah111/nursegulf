@@ -99,6 +99,44 @@ function grainTexture(): THREE.DataTexture {
    rim that stands in for light carried through the wall, and one virtual light circling in
    front of the specimen so the highlight travels as it beats. The model is an atlas scan with
    baked per-structure colours, so none of this can come from a texture. */
+/* The rebuilt tubes and the coronary branches are new geometry with their own materials. Without
+   this they would be the one part of the specimen lit like plastic: the atlas meshes get the shader
+   below from paletteMaterial, and this is the same shader, applied to any material that has to sit
+   in the same surface language. The microrelief is left out on purpose: these are narrow tubes, the
+   perturbation reads as noise on them, and the patched chunk does the same. */
+function heartSurface<T extends THREE.Material>(mat: T): T {
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = U_TIME;
+    shader.uniforms.uPulse = U_PULSE;
+    shader.uniforms.uGrain = { value: grainTexture() };
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vObjPos;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vObjPos = position;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>
+          uniform float uTime;
+          uniform float uPulse;
+          uniform sampler2D uGrain;
+          varying vec3 vObjPos;
+          float ngGrain(vec3 p){
+            float a = texture2D(uGrain, p.xy * 190.0).r;
+            float b = texture2D(uGrain, p.zy * 190.0 + vec2(0.37, 0.11)).r;
+            return mix(a, b, 0.5);
+          }`)
+      .replace('#include <opaque_fragment>', `
+          vec3 nW = normalize(vNormal);
+          vec3 vW = normalize(vViewPosition);
+          float g1 = ngGrain(vObjPos);
+          float g2 = ngGrain(vObjPos * 0.33);
+          float grain = 0.68 * g1 + 0.32 * g2;
+          float wrap = clamp(dot(nW, vW) * 0.5 + 0.5, 0.0, 1.0);
+          outgoingLight += vec3(0.34, 0.05, 0.038) * pow(1.0 - wrap, 2.1) * (0.30 + 0.80 * uPulse);
+          outgoingLight *= (0.80 + 0.40 * grain) * (0.97 + 0.14 * uPulse);
+          #include <opaque_fragment>`);
+  };
+  return mat;
+}
+
 function paletteMaterial(name: string, dim: number, cheap = false) {
   /* the microrelief costs two more texture fetches on every fragment and it is worth both of them
      on every device: what gives way when a frame runs long is the render scale, measured, not the
@@ -323,7 +361,7 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
     (window as any).__ngHeart = state;
 
     let specimen: THREE.Object3D | null = null;
-    let ventricles: { pivot: THREE.Group; lv: boolean; rest: THREE.Quaternion }[] = [];
+    let ventricles: { pivot: THREE.Group; lv: boolean; rest: THREE.Quaternion; coro?: boolean }[] = [];
     const vessels: { pivot: THREE.Group; k: number }[] = [];
     let atria: Rig['atria'] = [];
     /* bounding sphere radius, for a camera distance that stays put */
@@ -478,19 +516,19 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
           axis?: number[],
           k?: number,
         ) => {
-          const m = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({
+          const m = new THREE.Mesh(geom, heartSurface(new THREE.MeshStandardMaterial({
             color: colour.clone(),
             roughness: ride === 'vessel' ? 0.44 : 0.56,
             metalness: 0.03,
             emissive: colour.clone().multiplyScalar(0.05),
             side: THREE.DoubleSide,
-          }));
+          })));
           m.name = name;
           model.add(m);
           state.tris += (geom.index ? geom.index.count : geom.attributes.position.count) / 3;
           if (ride === 'muscle') {
             const p = pivotFor(m, lvBase, lvAxis);
-            if (p) ventricles.push({ pivot: p, lv: false, rest: p.quaternion.clone() });
+            if (p) ventricles.push({ pivot: p, lv: false, rest: p.quaternion.clone(), coro: name.startsWith('coronary-') });
           } else if (ride === 'atrium') {
             const p = pivotFor(m, new THREE.Vector3(-3.93, -0.95, 1.44).multiplyScalar(CM), UP);
             if (p) atria.push({ pivot: p, rest: p.quaternion.clone() });
@@ -555,12 +593,16 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
        the ventricles shorten along their long axis and thicken across it, the apex travels
        toward the base, and the whole specimen gives a little with the ejection. */
     const BEAT = 0.84;
-    const AV = 0.13;
+    const AV = 0.10;
     const pulse = (p: number, a: number, b: number) => {
       if (p <= a || p >= b) return 0;
       const u = (p - a) / (b - a);
-      /* a fast squeeze and a slower release, which is what a contraction looks like */
-      return Math.pow(Math.sin(Math.PI * Math.pow(u, 0.72)), 2);
+      /* A fast attack and a slow release: the squeeze takes the first three tenths of the window
+         and the letting go takes the rest, which is the shape a contraction has. The old symmetric
+         sine was a breath with a beat's timing. */
+      return u < 0.3
+        ? Math.pow(Math.sin(Math.PI * 0.5 * u / 0.3), 2)
+        : Math.pow(Math.cos(Math.PI * 0.5 * (u - 0.3) / 0.7), 2);
     };
     /* sinus rhythm is not metronomic: the interval wanders by a few percent, deterministically */
     const phaseOf = (seconds: number) => {
@@ -576,29 +618,36 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
     function draw(seconds: number) {
       const p = phaseOf(seconds);
       const atrial = pulse(p, 0.0, 0.13);
-      const vent = pulse(p, AV, 0.52);
+      const vent = pulse(p, AV, 0.58);
       const late = pulse(p, 0.30, 0.72);
       state.contract = Number(vent.toFixed(3));
 
+      /* The whole specimen breathes through the beat rather than each part doing its own thing:
+         one transform on the root group means every mesh is a descendant of it, so no joint can
+         open at any amplitude, however far the beat is pushed. The local amplitudes below are
+         smaller than they were, because the root now carries the size of the movement. */
+      root.scale.set(1 + 0.055 * vent, 1 - 0.085 * vent, 1 + 0.055 * vent);
       for (const v of ventricles) {
+        /* the coronary branches sit in the wall rather than proud of it: 0.99 about the muscle
+           anchor sinks them without moving their attachments */
+        const k = v.coro ? 0.99 : 1;
         /* base to apex: the pivot's local Y is the long axis, so a shorter Y with a wider X/Z is
-           the wall thickening as the chamber empties. Ten per cent of the long axis is a beat you
-           can see across a room; it was five before, which read as a breath. */
-        v.pivot.scale.set(1 + 0.058 * vent, 1 - 0.105 * vent, 1 + 0.058 * vent);
-        TORSION.setFromAxisAngle(AXIS_Y, 0.10 * vent);
+           the wall thickening as the chamber empties. */
+        v.pivot.scale.set(k * (1 + 0.032 * vent), k * (1 - 0.055 * vent), k * (1 + 0.032 * vent));
+        TORSION.setFromAxisAngle(AXIS_Y, 0.07 * vent);
         v.pivot.quaternion.copy(v.rest).multiply(TORSION);
       }
       for (const a of atria) {
         /* the atrial kick, then the atrium fills while the ventricle empties */
-        a.pivot.scale.setScalar(1 - 0.075 * atrial + 0.024 * vent);
+        a.pivot.scale.setScalar(1 - 0.05 * atrial + 0.03 * vent);
       }
       for (const g of vessels) {
         /* across the axis only: the length of a vessel is not a function of the cardiac cycle */
-        const d = 1 + g.k * late;
-        g.pivot.scale.set(d, 1, d);
+        const d = 1 + g.k * late + 0.022 * vent;
+        g.pivot.scale.set(d, 1 - 0.03 * vent, d);
       }
-      /* the specimen gives toward the apex with each ejection, about a millimetre */
-      root.position.set(restPos.x, restPos.y - 0.0014 * vent, restPos.z);
+      /* the specimen gives toward the apex with each ejection */
+      root.position.set(restPos.x, restPos.y - 0.004 * vent, restPos.z);
 
       /* the specimen has a cut face: a full revolution would show the chambers
          from inside, so the hero sways within the exterior arc instead */

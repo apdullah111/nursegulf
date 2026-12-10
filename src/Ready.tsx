@@ -242,7 +242,6 @@ export function Ready({ bank, result, go }: { bank: Bank | null; result: ExamRes
       </section>
 
       <footer className="rp-foot">
-        <p>Team NurseGulf</p>
         <button className="rp-btn" type="button" onClick={onPrint}>Print or save as PDF</button>
       </footer>
     </main>

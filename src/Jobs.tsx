@@ -233,20 +233,20 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
   );
 }
 
-/* Three tracks, three different kinds of job, switched at the top of the page:
+/* Two tracks, two kinds of nursing job, switched at the top of the page:
 
      بكالوريوس  the nursing feed, exactly as it was, every country and the picker intact
-     المعيدين   academic appointments at universities and university hospitals
-     المدرسين   teaching posts, England tonight, from the Department for Education feed
+     المعيدين   nursing posts at universities: demonstrator, lecturer, teaching assistant and
+                clinical instructor, in a college of nursing or a nursing department
 
-   They are three sets, not three slices of one list: a nurse in England and an English teacher
-   in England are two different searches, so the teaching rows never enter the country picker. */
-type Track = 'bsc' | 'academic' | 'teaching';
+   There was a third tab, المدرسين, for school teaching posts in England. It is gone: the site is
+   nursing and nothing else, so a school teaching vacancy has no business here, and its feed is
+   no longer published. */
+type Track = 'bsc' | 'academic';
 
 const TRACKS: { key: Track; ar: string; en: string }[] = [
   { key: 'bsc', ar: 'بكالوريوس', en: 'Nursing' },
   { key: 'academic', ar: 'المعيدين', en: 'Academic' },
-  { key: 'teaching', ar: 'المدرسين', en: 'Teaching' },
 ];
 
 function JobsTabs({ track, onPick }: { track: Track; onPick: (t: Track) => void }) {
@@ -271,14 +271,16 @@ function JobsTabs({ track, onPick }: { track: Track; onPick: (t: Track) => void 
 
 
 function TeachingTrack({
-  path = 'jobs/teaching/index.json',
+  path = 'jobs/demonstrator/index.json',
+  countryNames = {},
   title = 'المدرسين',
-  lede = "Teaching posts in English-medium schools, from the Department for Education's own vacancy service.",
+  lede = "Nursing posts at universities, in a college of nursing or a nursing department.",
   academic = false,
   emptyTitle = 'This track is being filled',
   emptyBody = "Academic appointments go out on a university's own faculty pages rather than on the job boards this site reads, so there is no verified post to show yet.",
 }: {
   path?: string;
+  countryNames?: Record<string, string>;
   title?: string;
   lede?: string;
   academic?: boolean;
@@ -298,8 +300,8 @@ function TeachingTrack({
     return (
       <>
         <div className="ui-head">
-          <h1 className="ui-title">المدرسين</h1>
-          <p className="ui-lede">Teaching posts in English-medium schools, from the Department for Education's own vacancy service.</p>
+          <h1 className="ui-title">{title}</h1>
+          <p className="ui-lede">{lede}</p>
         </div>
         <p className="ui-note" role="status">Reading today&rsquo;s file.</p>
       </>
@@ -315,11 +317,11 @@ function TeachingTrack({
         </div>
         <Empty
           kind="down"
-          title={missing ? 'The teaching list is not published yet' : 'The teaching list could not be read'}
+          title={missing ? 'This list is not published yet' : 'This list could not be read'}
           body={
             missing
-              ? 'The file the teaching track reads has not been published. Nothing that should be here is missing; there is nothing to list yet.'
-              : 'The teaching file is there but it did not load. One retry is worth trying; if it fails again the feed needs a fix on our side.'
+              ? 'The file this track reads has not been published. Nothing that should be here is missing; there is nothing to list yet.'
+              : 'The file is there but it did not load. One retry is worth trying; if it fails again the feed needs a fix on our side.'
           }
           actions={<button className="btn s" onClick={load}><IconRefresh size={16} stroke={2} />Try again</button>}
         />
@@ -343,7 +345,9 @@ function TeachingTrack({
   /* The file is rebuilt daily and its earliest apply-by date is the day after it was built, so a
      list that has stopped being rebuilt is not current. The page keeps the date it was built and
      says so instead of presenting old posts as open. */
-  const attribution = (
+  /* Some feeds carry no attribution at all - the demonstrator feed is read from each university's
+     own careers page - and an empty paragraph at the foot of the page is a line of nothing. */
+  const attribution = (doc.attribution || doc.source || doc.licence || doc.sourceUrl) ? (
     <p className="jobs-attrib">
       {doc.attribution || (doc.source ? `Source: ${doc.source}.` : '')}
       {doc.sourceUrl && (
@@ -354,7 +358,7 @@ function TeachingTrack({
       )}
       {doc.licence && <span className="jobs-attrib-lic">{doc.licence}</span>}
     </p>
-  );
+  ) : null;
 
   return (
     <>
@@ -374,7 +378,7 @@ function TeachingTrack({
       {age !== null && age > STALE_HOURS && (
         <p className="jobs-warn">
           <IconAlertTriangle size={15} stroke={2} />
-          This teaching file was last rebuilt {Math.floor(age / 24)} {Math.floor(age / 24) === 1 ? 'day' : 'days'} ago, so the
+          This file was last rebuilt {Math.floor(age / 24)} {Math.floor(age / 24) === 1 ? 'day' : 'days'} ago, so the
           apply-by dates below may already have passed. It is rebuilt every day; if that stops, the page keeps the date it was
           built rather than calling old posts current.
         </p>
@@ -397,13 +401,25 @@ function TeachingTrack({
             <a key={r.id} className="jobs-teach-row" href={r.url} target="_blank" rel="noreferrer">
               <span className="jobs-teach-title">{r.title}</span>
               <span className="jobs-teach-emp">{r.employer}</span>
-              <span className="jobs-teach-meta">
-                {r.city && <><IconMapPin size={13} stroke={2} />{r.city}</>}
-                {r.level && <span>{r.level}</span>}
-                {r.eligibility && <span className={isRestricted(r) ? 'jobs-elig-warn' : 'jobs-elig'}>{r.eligibility}</span>}
-                {r.deadline && <span>Apply by {fmtDate(r.deadline)}</span>}
-                {r.posted && <span>Posted {fmtDate(r.posted)}</span>}
-              </span>
+              {academic ? (
+                /* four things and nothing else: the post, the university, the country, the city.
+                   No pay, no grade, no contract detail, no faculty (owner, 2026-12-10). */
+                <span className="jobs-teach-meta">
+                  <span>{countryNames[String(r.country ?? '').toUpperCase()] || r.country}</span>
+                  {r.city && <><IconMapPin size={13} stroke={2} />{r.city}</>}
+                  {/* A post a reader cannot take has to say so on the row: two rows can read
+                      identically and only one of them be open to them. */}
+                  {isRestricted(r) && <span className="jobs-elig-warn">{r.eligibility}</span>}
+                </span>
+              ) : (
+                <span className="jobs-teach-meta">
+                  {r.city && <><IconMapPin size={13} stroke={2} />{r.city}</>}
+                  {r.level && <span>{r.level}</span>}
+                  {r.eligibility && <span className={isRestricted(r) ? 'jobs-elig-warn' : 'jobs-elig'}>{r.eligibility}</span>}
+                  {r.deadline && <span>Apply by {fmtDate(r.deadline)}</span>}
+                  {r.posted && <span>Posted {fmtDate(r.posted)}</span>}
+                </span>
+              )}
             </a>
           ))}
         </div>
@@ -456,23 +472,15 @@ export function Jobs() {
   /* The track switch sits after every hook in this component. Put it above the useMemo and the
      number of hooks changes between renders, which React refuses, and the first time this shipped
      it took the whole page down on the first click. */
-  if (track === 'teaching') {
-    return (
-      <>
-        <JobsTabs track={track} onPick={setTrack} />
-        <TeachingTrack />
-      </>
-    );
-  }
-
   if (track === 'academic') {
     return (
       <>
         <JobsTabs track={track} onPick={setTrack} />
         <TeachingTrack
           path="jobs/demonstrator/index.json"
+          countryNames={Object.fromEntries(countries.map((c: any) => [c.code, c.name]))}
           title="المعيدين"
-          lede="Teaching assistant, demonstrator and lecturer posts at nursing colleges and university hospitals."
+          lede="Nursing posts at universities: demonstrator, teaching assistant, lecturer and clinical instructor, in a college of nursing or a nursing department, in a country whose working language is English or Arabic."
           academic
         />
       </>

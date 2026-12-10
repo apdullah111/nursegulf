@@ -89,3 +89,45 @@ export function shuffleCollection(items) {
   dealt.forEach((i, k) => { out[i] = placeKey(list[i], (start + k) % m); });
   return out;
 }
+
+/** The order each item's options are DISPLAYED in, from the item ids and a collection salt.
+ *
+ *  The served bank carries no key, so nothing here may depend on which option is right. The
+ *  display order is fixed once, when the bank loads: each item's options are turned by a seeded
+ *  number of places and read forwards or backwards by a seeded flip, so where the right answer
+ *  lands varies from item to item whatever positions the author keyed. It does not change when a
+ *  key arrives, so a card never rearranges under a reader, and a grade is read from the option's
+ *  text, never from a position.
+ *
+ *  `salt` is per collection (src/interview-deal-salts.json). A seeded draw over a small set can
+ *  leave a position unused or over-used; scripts/find-deal-salts.mjs picks the first salt whose
+ *  draw spreads that collection's real keys, and scripts/check-option-dealing.mjs fails the build
+ *  when a collection's keys stop being spread, so new items get a new salt instead of a lower bar.
+ *
+ *  Returns Map(item id -> order), where displayed[i] = original[order[i]].
+ */
+/* FNV leaves the low bits of near-identical ids almost the same, and these are taken mod 2 and 4:
+   finish the hash so every bit of the id reaches them. */
+const mixed = (text) => {
+  let h = seedOf(text);
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return h >>> 0;
+};
+
+export function dealOrders(items, salt = 0) {
+  const list = Array.isArray(items) ? items : [];
+  const out = new Map();
+  for (const it of list) {
+    if (!it || !it.id || !Array.isArray(it.options) || it.options.length < 2) continue;
+    const m = it.options.length;
+    const turn = mixed(`${salt}:${it.id}:turn`) % m;
+    const flip = mixed(`${salt}:${it.id}:flip`) % 2 === 1;
+    const seq = Array.from({ length: m }, (_, j) => (flip ? m - 1 - j : j));
+    const order = new Array(m);
+    for (let j = 0; j < m; j += 1) order[(j + turn) % m] = seq[j];
+    out.set(it.id, order);
+  }
+  return out;
+}

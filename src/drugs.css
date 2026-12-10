@@ -33,18 +33,59 @@ body {
 /* headings are the site's heading face, at the site's tracking */
 .ng-idx h1, .idx-group h2, .dcard h3, .ng-drug h1 { font-family: var(--ff-head); letter-spacing: -.015em; }
 
+/* ------------------------------------------------------------------ backdrop
+   The app's own ground, so a reader who steps from the app into the library does not land on a
+   different website: the same three teal washes, the same dot field, the same veil. It is emitted
+   here rather than imported because a static document cannot mount the shell that owns it there.
+
+   Only transform animates, and only on the washes, so the whole layer lives on the compositor: the
+   index is 22,783px tall and any of these that repainted would show up as scroll jank on exactly
+   the page with the most to scroll. The dot field is static for the same reason, and the whole
+   thing is switched off under prefers-reduced-motion.
+
+   No filter: blur() on the washes, which is the one place this deliberately differs from the app's
+   copy of the same layer. A fixed layer carrying a 70px blur was re-rastered on every scroll frame:
+   measured on this page at 1440 it ran at 75ms a frame against 16.7 without the backdrop at all,
+   and 16.7 with the blur removed and nothing else changed. A radial gradient that ends at
+   transparent is already soft, so the blur was buying a slightly rounder edge for a third of the
+   frame budget. The stops are widened to keep the falloff. */
+.bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% -10%, #0d1a1c 0%, #060b0c 55%, #04090a 100%); }
+.bg .aurora { position: absolute; border-radius: 50%; opacity: .55; will-change: transform; }
+.bg .a1 { width: 60vw; height: 60vw; max-width: 760px; max-height: 760px; left: -12vw; top: -18vw; background: radial-gradient(circle at 30% 30%, rgba(15,118,110,.9), rgba(15,118,110,0) 68%); animation: dg-drift1 46s ease-in-out infinite; }
+.bg .a2 { width: 52vw; height: 52vw; max-width: 660px; max-height: 660px; right: -10vw; top: 6vh; background: radial-gradient(circle at 60% 40%, rgba(17,94,89,.9), rgba(17,94,89,0) 66%); animation: dg-drift2 58s ease-in-out infinite; }
+.bg .a3 { width: 46vw; height: 46vw; max-width: 560px; max-height: 560px; left: 22vw; bottom: -16vw; background: radial-gradient(circle at 50% 50%, rgba(19,78,74,.9), rgba(19,78,74,0) 64%); animation: dg-drift3 72s ease-in-out infinite; }
+.bg .grid { position: absolute; inset: -20%; background-image: radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px); background-size: 38px 38px; opacity: .2; }
+.bg .veil { position: absolute; inset: 0; background: radial-gradient(80% 60% at 50% 0%, transparent 40%, rgba(4,9,10,.75) 100%); }
+@keyframes dg-drift1 { 0%,100% { transform: translate3d(0,0,0) scale(1) } 50% { transform: translate3d(6vw,4vh,0) scale(1.12) } }
+@keyframes dg-drift2 { 0%,100% { transform: translate3d(0,0,0) scale(1.05) } 50% { transform: translate3d(-5vw,6vh,0) scale(.95) } }
+@keyframes dg-drift3 { 0%,100% { transform: translate3d(0,0,0) scale(1) } 50% { transform: translate3d(4vw,-5vh,0) scale(1.15) } }
+@media (prefers-reduced-motion: reduce) { .bg .aurora { animation: none; } }
+/* the backdrop is a fixed layer at z-index 0, so the three things that are the page have to say
+   they sit above it */
+.top, .ng-idx, .ng-drug, .foot { position: relative; z-index: 1; }
+
 /* ------------------------------------------------------------------ header */
+/* Solid, not translucent, and no backdrop blur: the app's header is solid for a reason it states -
+   nothing scrolling under the bar should read through the logo - and matching it also removes a
+   backdrop-filter from every one of the 139 pages, which is the single most expensive thing a
+   sticky bar can ask a long page to do. */
 .top {
   position: sticky; top: 0; z-index: 20;
-  background: rgba(7, 13, 16, .88);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  background: #080e0f;
   border-bottom: 1px solid var(--c-line);
+  box-shadow: 0 16px 36px -24px rgba(0, 0, 0, .95);
 }
 .top-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 12px 18px; }
-.wordmark { color: var(--c-ink); font-weight: 700; text-decoration: none; letter-spacing: .01em; }
-.nav-d { display: flex; gap: 16px; margin-left: auto; flex-wrap: wrap; }
-.nav-d a { color: var(--c-ink-2); text-decoration: none; font-size: 14px; }
-.nav-d a:hover, .nav-d a[aria-current="page"] { color: var(--c-accent-ink); }
+/* the app's lockup: the gradient tile with the heartbeat on it, then the word in the heading face */
+.logo { display: flex; align-items: center; gap: 10px; color: var(--c-ink); text-decoration: none; font-family: var(--ff-head); font-weight: 800; font-size: var(--fs-card); letter-spacing: -.02em; }
+.logo-mark { width: 32px; height: 32px; flex: none; border-radius: var(--r-2); display: grid; place-items: center; color: #04100f; background: linear-gradient(140deg, #5eead4, #2dd4bf 45%, #0f766e); box-shadow: 0 6px 18px -8px rgba(45, 212, 191, .9); }
+.logo-word { white-space: nowrap; }
+.nav-d { display: flex; gap: 2px; margin-left: auto; flex-wrap: wrap; }
+.nav-d a { color: var(--c-ink-2); text-decoration: none; font-size: var(--fs-small); font-weight: 500; padding: 9px 8px; border-radius: var(--r-2); transition: color var(--dur-2) var(--ease-soft), background var(--dur-2) var(--ease-soft); }
+.nav-d a:hover { color: var(--c-ink); background: var(--c-surface-2); }
+/* the current section is a chip, the way the app marks the route you are on */
+.nav-d a[aria-current="page"] { color: var(--c-ink); background: var(--c-surface-2); box-shadow: inset 0 0 0 1px var(--c-line); }
 /* On a phone the bar is one row that scrolls rather than a bar that wraps: seven links wrapping put
    one of them alone on a line under the others, which reads as broken before anyone has read a
    word. The app has the same problem solved its own way, with a bar at the bottom; a static page
@@ -56,7 +97,7 @@ body {
   .nav-d a { font-size: 13px; }
   /* the row ends at the screen edge, and the fade says the row continues rather than that a link
      was cut off */
-  .nav-d { mask-image: linear-gradient(to right, #000 88%, transparent); -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); }
+  .nav-d { mask-image: linear-gradient(to right, #000 78%, transparent); -webkit-mask-image: linear-gradient(to right, #000 78%, transparent); padding-right: 22px; }
 }
 
 /* ------------------------------------------------------------------ the page */
@@ -153,7 +194,19 @@ body {
    the --r-* corners and the --dur-* times are the site's, not this section's. */
 .ng-idx { max-width: 1080px; margin: 0 auto; padding: var(--sp-7) var(--sp-4) var(--sp-9); }
 .idx-hero { margin: 0 0 var(--sp-5); }
+/* the app's eyebrow, with the breathing dot: one static dot and one glow layer the compositor can
+   animate on its own, which is how the app does it and why it does not repaint */
+.idx-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 var(--sp-4);
+  border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-ink-2);
+  font-size: var(--fs-micro); font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  padding: 7px 12px; border-radius: var(--r-pill); }
+.idx-eyebrow .dot { position: relative; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--c-accent); box-shadow: 0 0 0 4px rgba(45, 212, 191, .16); }
+.idx-eyebrow .dot::after { content: ''; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: radial-gradient(closest-side, rgba(45,212,191,.22), rgba(45,212,191,0) 72%); animation: idx-pulse 2.6s ease-in-out infinite; pointer-events: none; }
+@keyframes idx-pulse { 0%,100% { transform: scale(.72); opacity: .75 } 50% { transform: scale(1.25); opacity: .28 } }
+@media (prefers-reduced-motion: reduce) { .idx-eyebrow .dot::after { animation: none; } }
 .idx-hero h1 { font-size: var(--fs-page-l); line-height: 1.1; letter-spacing: -.015em; margin: 0 0 var(--sp-3); }
+/* the one accent phrase in the title, in the same gradient the app's hero uses for its emphasis */
+.idx-hero h1 em { font-style: normal; background: linear-gradient(96deg, #9adfd8, #2fae9f 42%, #2f8fa6 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .idx-lede { font-size: var(--fs-lead); line-height: 1.6; color: var(--c-ink-2); margin: 0 0 var(--sp-2); max-width: 68ch; }
 .idx-scope { font-size: var(--fs-small); color: var(--c-ink-3); margin: 0; }
 .idx-scope a { color: var(--c-accent-ink); text-decoration: none; border-bottom: 1px solid var(--c-accent-line); }
@@ -167,8 +220,19 @@ body {
    meets it on a card */
 .dkey { list-style: none; margin: 0 0 var(--sp-6); padding: var(--sp-3) var(--sp-4); display: grid; gap: var(--sp-2); border: 1px solid var(--c-line); border-radius: var(--r-3); background: var(--c-surface); }
 .dkey li { display: flex; align-items: baseline; gap: var(--sp-3); font-size: var(--fs-small); color: var(--c-ink-2); margin: 0; }
+/* three record types, three columns, once there is room for them: the legend is a key, and a key
+   read as three parallel definitions is read once instead of scanned twice. Each entry is its own
+   column so the three definitions start on the same line and end on their own. */
+@media (min-width: 820px) {
+  .dkey { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); padding: var(--sp-4); }
+  .dkey li { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: var(--sp-3); }
+  .dkey .dpill { margin-top: 1px; }
+}
 
 .dpill { flex: none; display: inline-block; font-size: var(--fs-micro); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); padding: 2px 9px; color: var(--c-ink-3); white-space: nowrap; }
+/* One width for the three labels, so the three definitions in the key start on the same line
+   instead of stepping in and out with the length of the word above them. */
+.dkey .dpill { min-width: 116px; text-align: center; }
 .dpill.deep { color: var(--c-accent-ink); border-color: var(--c-accent-line); background: var(--c-accent-soft); }
 .dpill.thin { color: var(--c-warn-ink); border-color: var(--c-warn-line); background: var(--c-warn-soft); }
 .dpill.rate { color: var(--c-ok-ink); border-color: var(--c-ok-line); background: var(--c-ok-soft); }
@@ -177,15 +241,32 @@ body {
 .idx-jump a { font-size: var(--fs-small); color: var(--c-ink-2); text-decoration: none; border: 1px solid var(--c-line); border-radius: var(--r-pill); padding: 5px 11px; transition: color var(--dur-2) var(--ease-soft), border-color var(--dur-2) var(--ease-soft), background var(--dur-2) var(--ease-soft); }
 .idx-jump a:hover { color: var(--c-accent-ink); border-color: var(--c-accent-line); background: var(--c-accent-soft); }
 .idx-jump b { color: var(--c-ink-3); font-weight: 700; margin-left: 6px; }
+/* On a phone fourteen group chips wrap into seven rows and push the first drug two screens down,
+   which is the one thing a front door must not do. One row that scrolls, with the fade that says it
+   continues, is the pattern the header already uses at this width, so it is not a new idiom. */
+@media (max-width: 640px) {
+  .idx-jump { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 88%, transparent); -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); }
+  .idx-jump::-webkit-scrollbar { display: none; }
+  .idx-jump a { flex: none; }
+}
 
 .idx-group { margin: 0 0 var(--sp-7); }
+/* Above the phone breakpoint the group label sticks under the bar while its cards scroll past, so a
+   reader eight hundred cards deep can still name the group they are in without scrolling back to a
+   heading they passed. It is not on a phone: fifty pixels of a 844px screen is a quarter of what a
+   card needs to be readable. */
+@media (min-width: 820px) {
+  .idx-group h2 { position: sticky; top: 57px; z-index: 2; background: #080e0f; padding-top: var(--sp-2); }
+}
 .idx-group h2 { display: flex; align-items: baseline; gap: var(--sp-3); font-size: var(--fs-sec); color: var(--c-ink); margin: 0 0 var(--sp-4); padding: 0 0 var(--sp-2); border-bottom: 1px solid var(--c-line); scroll-margin-top: 84px; }
 .idx-group .gid { font-size: var(--fs-micro); letter-spacing: .1em; text-transform: uppercase; color: var(--c-ink-3); }
-.idx-group .gcount { margin-left: auto; font-size: var(--fs-meta); color: var(--c-ink-3); font-weight: 400; }
+.idx-group .gcount { margin-left: auto; font-size: var(--fs-micro); color: var(--c-ink-3); font-weight: 600; border: 1px solid var(--c-line); border-radius: var(--r-pill); padding: 2px 9px; line-height: 1.5; }
 
 .idx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--sp-3); }
-.dcard { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-4); background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-4); color: inherit; text-decoration: none; transition: border-color var(--dur-2) var(--ease-soft), background var(--dur-2) var(--ease-soft), transform var(--dur-3) var(--ease-spring); }
-.dcard:hover { border-color: var(--c-line-strong); background: var(--c-surface-2); transform: translateY(-2px); }
+.dcard { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-4); background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-4); color: inherit; text-decoration: none; box-shadow: var(--sh-inset); transition: border-color var(--dur-2) var(--ease-soft), background var(--dur-2) var(--ease-soft), transform var(--dur-3) var(--ease-spring), box-shadow var(--dur-3) var(--ease-soft); }
+/* the app's card lift, glow included: one card at a time, so the shadow costs nothing at rest */
+.dcard:hover { border-color: var(--c-line-strong); background: var(--c-surface-2); transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 30px 80px -50px rgba(45,212,191,.55); }
 .dcard:focus-visible { outline: var(--ring-w) solid var(--ring-c); outline-offset: 2px; }
 .dcard-top { display: flex; align-items: baseline; gap: var(--sp-2); justify-content: space-between; }
 .dcard h3 { font-size: var(--fs-card); margin: 0; color: var(--c-ink); letter-spacing: -.01em; }

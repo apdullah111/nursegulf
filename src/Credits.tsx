@@ -1,11 +1,12 @@
 /* ==========================================================================
    Credits  ·  Credits.tsx
 
-   The one page on the site that carries attribution. Everywhere else is clean,
-   because the licence on the 3D models asks for credit in a reasonable manner
-   for the medium, and a linked page that names the work, the author and the
-   licence is that. The alternative - a credit line under every page - is what
-   the site had, and it is exactly what he asked not to have.
+   The page that carries attribution in full. The licence on the 3D models asks for credit in a
+   reasonable manner for the medium, and a linked page that names the work, the author and the
+   licence is that. The CC-licensed practice questions are the exception to "nothing elsewhere":
+   CC BY requires the credit where the reader meets the material, so each such question prints one
+   line (practiceCredit.tsx) that links to its entry in the Practice question sources section below.
+   Everything else is credited here only, not under every page.
 
    The only way in is the footer (SiteFooter.tsx), on every page. A licence
    line that must be reproduced word for word goes in `line`, and it is written
@@ -114,8 +115,18 @@ import { citedDocuments, hostNoteFor } from '../scripts/credits-sources.mjs';
 const CITED = citedDocuments(BANK) as { label: string; url: string; licence: string; sets: string[] }[];
 
 import note from './credits-note.json';
+import { PracticeSources } from './practiceCredit';
+import { useEffect } from 'react';
 
 export function Credits() {
+  /* A credit link from a question lands on its entry: the page is rendered by the app after load, so
+     the browser's own jump to the fragment has nothing to find yet. */
+  useEffect(() => {
+    const id = decodeURIComponent((window.location.hash || '').replace(/^#/, ''));
+    if (!id) return;
+    const t = window.setTimeout(() => { document.getElementById(id)?.scrollIntoView({ block: 'start' }); }, 60);
+    return () => window.clearTimeout(t);
+  }, []);
   return (
     <>
       <div className="ui-head">
@@ -164,6 +175,8 @@ export function Credits() {
           </ul>
         </section>
       ))}
+
+      <PracticeSources />
 
       <h2 className="credit-sec">Documents cited on the interview pages</h2>
       <p className="ui-note">

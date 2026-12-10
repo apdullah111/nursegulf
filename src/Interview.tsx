@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } 
 import {
   IconAlertTriangle, IconArrowLeft, IconBook, IconCheck, IconChevronRight, IconRefresh, IconTarget, IconX,
 } from '@tabler/icons-react';
-import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode , ensureInterviewKey, onInterviewKeyReady, interviewKeyOf, hydrateInterviewKey } from './interview';
+import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode , ensureInterviewKey, onInterviewKeyReady, interviewKeyOf, hydrateInterviewKey, hasInterviewKey, correctIndexOf, gradesRight } from './interview';
 import { writeStore, type Store } from './progress';
 import { HospitalHero } from './photos';
 import { PhotoGallery } from './gallery';
@@ -391,7 +391,7 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
   const item = items[at];
   hydrateInterviewKey(item);
   const answered = picked !== null;
-  const ok = answered && picked === item.correct;
+  const ok = answered && gradesRight(item, picked as number);
 
   return (
     <section className="iv-test" ref={top}>
@@ -404,7 +404,7 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
 
       <div className="iv-options">
         {(item.options || []).map((opt, i) => {
-          const state = !answered ? '' : i === item.correct ? ' is-right' : i === picked ? ' is-wrong' : ' is-dim';
+          const state = !answered ? '' : i === correctIndexOf(item) ? ' is-right' : i === picked ? ' is-wrong' : ' is-dim';
           return (
             <button
               key={opt}
@@ -418,9 +418,9 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
                    progress did not exist. The key is the collection-qualified id, the same id the
                    answer for this item is served under. */
                 await ensureInterviewKey(item);
-                if (typeof item.correct !== 'number') { setNoKey(true); return; }
+                if (!hasInterviewKey(item)) { setNoKey(true); return; }
                 setNoKey(false);
-                const right = i === item.correct;
+                const right = gradesRight(item, i);
                 const at = Date.now();
                 const next: Store = {
                   ...store,
@@ -437,7 +437,7 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
               }}
             >
               <span className="iv-opt-mark">
-                {answered && i === item.correct ? <IconCheck size={15} stroke={2.4} /> : answered && i === picked ? <IconX size={15} stroke={2.4} /> : String.fromCharCode(65 + i)}
+                {answered && i === correctIndexOf(item) ? <IconCheck size={15} stroke={2.4} /> : answered && i === picked ? <IconX size={15} stroke={2.4} /> : String.fromCharCode(65 + i)}
               </span>
               <span>{opt}</span>
             </button>

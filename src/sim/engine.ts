@@ -698,6 +698,22 @@ export class Sim {
 
   get nibpRunning() { return this.nibpStartedAt > 0 && this.t < this.nibpDoneAt; }
 
+  /** Take a cuff reading now, from the model as it stands at this second.
+      The scenario's own readings go through here instead of being written into the sentence,
+      so the number on the NIBP cell is the engine's number at the second the line is
+      announced. The alternative is what shipped this morning: a line that announced a
+      re-measurement while the cell held a reading taken at 0:00, because a scripted event
+      has no way to reach the cuff. A reading is a snapshot, so it stays on the cell until
+      the next one, which is what a cuff does. No reading is taken in VF: a cuff on a patient
+      with no output measures the hand on the chest, not a pressure. */
+  takeCuffReading() {
+    if (this.st.rhythm === 'vf') return null;
+    const sbp = Math.round(this.v.sbp), dbp = Math.round(this.v.dbp);
+    this.lastNibp = { sbp, dbp, at: this.t };
+    this.push('note', 'NIBP ' + sbp + '/' + dbp + ' mmHg');
+    return this.lastNibp;
+  }
+
   /** MAP alarm state, with hysteresis: on below 65 held for 8 s, off at 67. The pair is this
       simulation's choice, not a published monitoring standard, and the guide says so. */
   private mapAlarmOn = false;

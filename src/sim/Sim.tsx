@@ -901,7 +901,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
             <span className="sim-vent-name">Ventilator</span>
             {vent.on && <span className="sim-vent-press">peak {Math.round(snap.v?.peak || 0)} · plateau {Math.round(snap.v?.plateau || 0)}</span>}
             <button className={'sim-vent-go' + (vent.on ? ' stop' : '')} onClick={() => setVent({ on: !vent.on })}>
-              {vent.on ? 'Stop' : 'Start'}
+              {vent.on ? 'Stop ventilation' : 'Start ventilation'}
             </button>
           </div>
           {vent.on ? (
@@ -1363,7 +1363,7 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
               </details>
             </div>
             <div className="sim-mfoot">
-              <button className="sim-begin" onClick={() => setPrebrief(false)}>Begin</button>
+              <button className="sim-begin" onClick={() => setPrebrief(false)}>Begin scenario</button>
             </div>
           </div>
         </div>,

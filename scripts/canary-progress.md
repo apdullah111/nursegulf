@@ -13,11 +13,17 @@ behind.
 
 ## The account
 
-`canary@nursegulf.test`, marked verified, excluded from every signup count in
+`ngcanary2288c3@euploading.com`, excluded from every signup count in
 `admin-queries.sql` the same way the owner's own account is. Its password is in
-the vault as "NurseGulf canary account". It is a test account: it holds no
+the vault as "NurseGulf canary account 2". It is a test account: it holds no
 questions, no answers and no personal data, and its `progress` row is created
 and deleted inside the same run.
+
+Made on 10 December 2026 through the live signup form and confirmed with the
+code that actually arrived, because the earlier canary, `canary@nursegulf.test`,
+was created straight in the database and could no longer sign in. The address is
+a throwaway mailbox, so if this account ever needs a password reset the answer is
+to make a new canary, not to recover this one: signing in never needs the mailbox.
 
 ## Steps
 

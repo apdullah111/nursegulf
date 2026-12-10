@@ -9,14 +9,10 @@
   Four things are substituted and nothing else:
     {{ .Name }}          the person's name as he would address them ("Dr. Ahmed", "Mariam")
     {{ .Code }}          the sixteen-character code, on its own line, exactly as minted
-    {{ .Signatory }}     the woman signing this week, from roster.js
-    {{ .SignatoryRole }} her role, exactly as roster.js carries it
 
-  THE SIGNATURE IS ONE PERSON, NOT A LIST, and it is stable for a week: two letters written in the
-  same week carry the same name, so a doctor writing twice in a week does not get two different
-  people. Change the week and the name may change; that is the rotation, and it is deliberate. The
-  name must come from roster.js and nowhere else, so the letter and the team page cannot disagree.
-  Role only - no credentials, no degrees, no years of experience, no clinical titles.
+  THE SIGNATURE IS THE TEAM. Owner's decision, 10 December 2026: the roster of invented names and
+  roles is retired. No letter carries a person's name or a role again; every NurseGulf letter ends
+  "Team NurseGulf" and nothing else.
 
   THE CODE NEVER WRAPS AND NEVER REORDERS. It sits in its own block, in a monospace face, with
   white-space:nowrap and dir/unicode-bidi isolate. This is not decoration: the first version put
@@ -50,9 +46,7 @@
 
     <p style="margin:0 0 16px;">Enter it once there. It is single use, it binds permanently to your account, and it cannot be transferred to another account or another device.</p>
     <p style="margin:0 0 22px;">Welcome to NurseGulf. It is a pleasure to have you with us.</p>
-    <p style="margin:0 0 6px;">Team NurseGulf</p>
-    <p style="margin:0;font-weight:600;">{{ .Signatory }}</p>
-    <p style="margin:0 0 20px;font-size:13px;color:#6b7280;">{{ .SignatoryRole }}</p>
+    <p style="margin:0 0 6px;font-weight:600;">Team NurseGulf</p>
     <p style="margin:0;font-size:13px;color:#6b7280;">You are getting this because someone at NurseGulf set your account up. If that was not expected, reply to this email and we will take it off.</p>
   </div>
 </body>

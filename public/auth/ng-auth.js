@@ -622,7 +622,11 @@
 
       if (fullName.length < 2) { setErr(name, 'Please write your name as it should appear.'); bad = true; }
       if (!validEmail(mail)) { setErr(email, 'Enter a valid email address.'); bad = true; }
-      if (!validPhone(tel)) { setErr(phone, 'That number does not look right. Check the country code and the digits.'); bad = true; }
+      /* An empty field is not a wrong number. Ask for one, and keep the "does not look right" line
+         for a number that is actually there and malformed: it is the first error a new account can
+         meet, and telling somebody their number is bad when they have not typed one is nonsense. */
+      if (!phone.input.value.trim()) { setErr(phone, 'Enter your phone number.'); bad = true; }
+      else if (!validPhone(tel)) { setErr(phone, 'That number does not look right. Check the country code and the digits.'); bad = true; }
       if (pass.length < 8) { setErr(pw, 'Use at least 8 characters.'); bad = true; }
       if (!consent.checked) { error.textContent = 'Please accept the privacy note to continue.'; error.hidden = false; bad = true; }
       if (bad) { var firstBad = ui.card.querySelector('[aria-invalid="true"]'); if (firstBad) firstBad.focus(); return; }
@@ -1696,7 +1700,7 @@
      country grid: a vacancy whose requisitions only open behind a sign-up is a section that
      does not work for the nurse reading it. Nothing in the list writes to an account - its
      only write-shaped control is the dead-link report, which is a mailto link. */
-  var BROWSING = 'header.top, nav.tabbar, nav.nav-d, .foot, a[href], .jobs-grid, .job-list, .sec-tabs, .fund-row, .jobs-filters, .sch-card, .sch-list, .sch-detail, .books-filters, .ui-empty-actions, [data-browse]';
+  var BROWSING = 'header.top, nav.tabbar, nav.nav-d, .foot, a[href], .jobs-grid, .job-list, .sec-tabs, .fund-row, .jobs-filters, .sch-card, .sch-list, .sch-detail, .books-filters, .ui-empty-actions, [data-browse], .jobs-tracks, button.jobs-track';
 
 
   function gate(e) {

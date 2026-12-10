@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { PracticeCredit, practiceCreditOf } from './practiceCredit';
 import { Answer, Item, bowtieBuckets, bowtieColumns, highlightAsked, isCorrect, matrixColumns, matrixRows } from './bank';
 import { useItemKeys } from './keys';
 
@@ -367,6 +368,11 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
   if (type === 'matrix') {
     const cols = matrixColumns(item);
     const rows = matrixRows(item);
+    /* The key for a matrix item comes from the account database, one row per statement. If it does
+       not arrive there is nothing to grade against, so the screen says so instead of marking rows
+       green or red: a missing key used to fall back to column 0 and call a right answer wrong. */
+    const keyMissing = rows.some((r) => !Number.isFinite(r.correct));
+    const showKey = reveal && !keyMissing;
     const ask = splitAsk(item.stem);
     const picks = Array.isArray(answer) ? (answer as number[]) : rows.map(() => -1);
     const set = (row: number, col: number) => {
@@ -389,7 +395,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
             </thead>
             <tbody>
               {rows.map((r, ri) => (
-                <tr key={ri} className={reveal ? (picks[ri] === r.correct ? 'ok' : 'bad') : ''}>
+                <tr key={ri} className={showKey ? (picks[ri] === r.correct ? 'ok' : 'bad') : ''}>
                   <th scope="row">{r.label}</th>
                   {cols.map((_, ci) => (
                     <td key={ci}>
@@ -401,7 +407,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
                           disabled={disabled}
                           onChange={() => set(ri, ci)}
                         />
-                        {reveal && r.correct === ci && <span className="iv-cell-mark" aria-hidden>✓</span>}
+                        {showKey && r.correct === ci && <span className="iv-cell-mark" aria-hidden>✓</span>}
                         <span className="iv-cell-label">{cols[ci]}</span>
                       </label>
                     </td>
@@ -411,7 +417,11 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
             </tbody>
           </table>
         </div>
-        <p className="iv-note">Note: each row must have 1 response option selected.</p>
+        {keyMissing && reveal ? (
+          <p className="iv-note" role="status">This answer could not be checked: the key for this item did not arrive, so nothing here is marked right or wrong. Check your connection and answer it again.</p>
+        ) : (
+          <p className="iv-note">Note: each row must have 1 response option selected.</p>
+        )}
       </div>
     );
   }
@@ -570,7 +580,8 @@ export function Explanations({ item }: { item: Item }) {
   /* Only a real source is printed: one with a url, or a policy that has no document behind it. A
      label with neither is a placeholder, and the rule is the same one the interview pages use - it
      renders nothing rather than a citation-shaped line with nothing behind it. */
-  const realSources = (item.sources || []).filter((s) => (s.url || '').trim() !== '' || s.kind === 'policy');
+  const credited = practiceCreditOf(item.id) !== null;
+  const realSources = credited ? [] : (item.sources || []).filter((s) => (s.url || '').trim() !== '' || s.kind === 'policy');
   return (
     <div className="expl">
       <section className="expl-block expl-right">
@@ -611,6 +622,7 @@ export function Explanations({ item }: { item: Item }) {
           with no source renders nothing here at all - no empty line, no placeholder - since a gap
           printed on every unsourced item would announce an unfinished bank on every question.
           The shape and the licence rule live in scripts/source-line.mjs. */}
+      {credited ? <PracticeCredit id={item.id} /> : null}
       {realSources.map((s, i) => (
         <p className="note expl-src" key={i}>
           {s.kind === 'policy' ? 'Local policy \u00b7 ' : realSources.length > 1 ? `Source ${i + 1}: ` : 'Source: '}
