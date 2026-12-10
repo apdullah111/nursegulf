@@ -756,7 +756,7 @@ export function App() {
          for the seconds before the whole bank landed, which reads as a site with no cases. Ask
          for the whole bank here and skip the second pass it would otherwise need. */
       ? ((practiceItem || route.name === 'cases') ? loadBank() : loadBankFirstPass(store.track)).then((full) => {
-          setBank({ ...full, counts: bank.counts, topics: bank.topics, types: bank.types, totals: bank.totals, summary: bank.summary });
+          setBank({ ...full, counts: bank.counts, topics: bank.topics, types: bank.types, totals: bank.totals, collections: bank.collections, summary: bank.summary });
           setLoadedFor(loadKey);
           if (practiceItem || route.name === 'cases') setBankWhole(true);
           if (route.name === 'cases') return;
@@ -771,7 +771,7 @@ export function App() {
             preloadBank()
               .then(() => loadBank())
               .then((whole) => {
-                setBank((prev: any) => ({ ...whole, counts: prev.counts, topics: prev.topics, types: prev.types, totals: prev.totals, summary: prev.summary }));
+                setBank((prev: any) => ({ ...whole, counts: prev.counts, topics: prev.topics, types: prev.types, totals: prev.totals, collections: prev.collections, summary: prev.summary }));
                 setBankWhole(true);
               })
               .catch(() => {});
@@ -1519,7 +1519,13 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
 function Learn({ bank, track, go, counts }: any) {
   const sections = trackSections(track);
   const collections = trackCollections(track);
-  const cases = bank.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
+  /* Study is a manifest screen: it reads the counts the build published and never loads the item
+     pool. Counting the case card from `bank.cases` therefore read the pool it never fills, and the
+     card said "0 CASES" against a bank that holds eight sets. The set count is the same manifest
+     field the mock reads; a visit that does hold the pool still reports what it can see. */
+  const cases = (bank.cases || []).filter((c: any) => c.items.some((i: Item) => i.track === track));
+  const caseSets = typeof bank.totals?.[`${track}_cases`] === 'number' ? bank.totals[`${track}_cases`]
+    : bank.casesByTrack?.[track]?.count ?? 0;
   return (
     <>
       <div style={{ marginBottom: 18 }}>
@@ -1541,7 +1547,12 @@ function Learn({ bank, track, go, counts }: any) {
           <p className="sub">Sets that cut across the categories.</p>
           <div className="grid-t">
             {collections.map((c: any) => {
-              const n = c.cases ? cases.length : bank.items.filter((i: Item) => i.track === track && !i.caseId && c.match(i)).length;
+              /* Every number on this screen comes from the manifest the build wrote, because this
+                 screen never loads the pool it is describing. The pool is the fallback for an older
+                 manifest, not the source: counting it here is what read zero on every visit. */
+              const n = c.cases
+                ? (caseSets || cases.length)
+                : (bank.collections?.[track]?.[c.id] ?? bank.items.filter((i: Item) => i.track === track && !i.caseId && c.match(i)).length);
               return (
                 <button key={c.id} className="topic" onClick={() => (c.cases ? go('cases') : go('practice', 'c:' + c.id))}>
                   <div className="top"><div className="ic"><Icon name={c.icon} /></div><span className="tag">{n} {c.cases ? 'cases' : 'items'}</span></div>

@@ -34,7 +34,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const SITE = 'https://apdullah111.github.io/nursegulf';
+import { SITE_URL } from './site.mjs';
+
+/* The address comes from scripts/site.mjs, the one place it lives, so a drug page cannot
+   canonicalise to the other host. Trailing slash stripped because every use below appends
+   its own path ('/favicon.ico', '/drugs/', '/#website'). */
+export const SITE = SITE_URL.replace(/\/+$/, '');
 export const FRAGMENTS = 'public/drugs/fragments';
 export const OUT = 'dist/drugs';
 

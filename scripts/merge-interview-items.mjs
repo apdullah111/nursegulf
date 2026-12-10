@@ -31,6 +31,13 @@
  * merged bank; an item is not answerable (four options, a correct index inside them, a why); or a
  * source is neither null nor an object with a label string. Every refusal names the collection and
  * the item, and nothing is written unless the whole fragment passes.
+ *
+ * FORMATTING WARNING (measured 10 Dec 2026): this script writes the bank as JSON.stringify(bank,
+ * null, 2) plus a trailing newline, but public/interview/bank.json is stored at indent 1 with no
+ * trailing newline. Running it on the bank therefore reflows the whole file: 1,741,379 bytes in and
+ * 1,867,272 bytes out that day, which buries a one-item change in a whole-file diff. Until the two
+ * are aligned, a targeted edit of the named items is the smaller change, and anyone running this
+ * script against bank.json should expect the reflow and say so in the commit message.
  */
 import fs from 'node:fs';
 import path from 'node:path';
