@@ -47,7 +47,7 @@ const answerable = (it) =>
   Number.isInteger(it.correct) && it.correct >= 0 && it.correct < it.options.length;
 
 /** One item with its key at `target` and the other options drawn from the item id. */
-function placeKey(item, target) {
+export function placeKey(item, target) {
   const m = item.options.length;
   const rest = [];
   for (let i = 0; i < m; i += 1) if (i !== item.correct) rest.push(i);
@@ -87,5 +87,38 @@ export function shuffleCollection(items) {
   const start = seedOf(list[dealt[0]].id) % m;
   const out = list.slice();
   dealt.forEach((i, k) => { out[i] = placeKey(list[i], (start + k) % m); });
+  return out;
+}
+
+/** Where each item's key goes, from the item ids alone.
+ *
+ *  The served bank carries no answer key, so shuffleCollection above cannot deal: it needs
+ *  `correct` to know which option to move. The key arrives later, one item at a time, from
+ *  ng_reveal. This is the same dealing drawn from the same ids, so a set can place its keys as
+ *  they land and still be balanced across the whole collection: every position gets its share
+ *  within one, and the assignment does not depend on which keys have arrived yet.
+ */
+export function dealTargets(items) {
+  const list = Array.isArray(items) ? items : [];
+  const at = [];
+  for (let i = 0; i < list.length; i += 1) {
+    const it = list[i];
+    if (it && it.id && Array.isArray(it.options) && it.options.length >= 2) at.push(i);
+  }
+  const out = new Map();
+  if (!at.length) return out;
+  const sizes = new Set(at.map((i) => list[i].options.length));
+  if (sizes.size > 1) {
+    for (const i of at) out.set(list[i].id, orderOf(list[i].id, list[i].options.length)[0]);
+    return out;
+  }
+  const m = list[at[0]].options.length;
+  const dealt = at.slice().sort((a, b) => {
+    const d = seedOf(list[a].id) - seedOf(list[b].id);
+    if (d) return d;
+    return String(list[a].id) < String(list[b].id) ? -1 : 1;
+  });
+  const start = seedOf(list[dealt[0]].id) % m;
+  dealt.forEach((i, k) => out.set(list[i].id, (start + k) % m));
   return out;
 }
