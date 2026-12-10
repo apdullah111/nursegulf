@@ -13,9 +13,17 @@ TEXT=os.environ.get('NG_CVTEXT','/downloads/nursegulf/cvtext')
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
 
 def get(u,as_json=False):
+    # A URL carrying a non-ASCII character (Irish and French titles, and any board that keeps the
+    # accent in the slug) answers 400 when the bytes go out raw and 200 when they are percent-encoded.
+    # Four HSE postings were unreadable for exactly this. Existing escapes are left alone so an
+    # already-encoded URL is not encoded twice.
+    u=urllib.parse.quote(u,safe=':/?&=#%+~!$,;@()*[]')
     cmd=['curl','-sSL','-m','30','-A',UA]
     if as_json: cmd+=['-H','Accept: application/json']
-    p=subprocess.run(cmd+['-w','\n@@%{http_code}',u],capture_output=True,text=True)
+    # errors='replace': a page served in ISO-8859-1 (CHUV, and any other Francophone board) killed the
+    # whole run on a UnicodeDecodeError inside subprocess. One unreadable byte in one advert must not
+    # cost a country its build.
+    p=subprocess.run(cmd+['-w','\n@@%{http_code}',u],capture_output=True,text=True,errors='replace')
     b=p.stdout or ''
     code=b.rsplit('@@',1)[-1].strip() if '@@' in b else '000'
     return code, b.rsplit('@@',1)[0]
@@ -290,6 +298,13 @@ def header_for(recs, cc=None):
         source = "advert pages on the employers' own boards"
     if stale:
         source += '; %d of %d read earlier and not re-read in this build' % (len(stale), n)
+    # A small set must say it is small (owner, 2026-12-11). Four postings from one employer's own
+    # board are four adverts, not a national standard, and the file is the only place that can say
+    # so before a reader treats a line as the country's requirement.
+    if n and n < MIN_SAMPLE:
+        note += (' %d %s a small sample: this file describes %s, not a national standard, and it states no '
+                 'frequency for any requirement.' % (n, 'posting is' if n == 1 else 'postings are',
+                                                    'that advert' if n == 1 else 'those adverts'))
     h = {'source': source, 'full_text': full, 'note': note,
          'postings_with_items': len(with_items), 'title_only': len(title_only),
          # The vocabulary this file was built with, so a page whose own vocabulary differs can
@@ -315,6 +330,33 @@ def refresh_headers(dirs):
                 changed.append((f, before.get('full_text'), doc['full_text']))
     return changed
 
+
+
+def write_sets(dirs):
+    """cv/sets.json is the list the page reads to decide which countries have a requirement set.
+
+    It was written by hand, so it could describe a directory that had moved on: a country could
+    have a file and no entry, or an entry and no file. Written here from the files in the tree, it
+    cannot disagree with them.
+    """
+    for d in dirs:
+        sets = []
+        for f in sorted(glob.glob(os.path.join(d, 'req-*.json'))):
+            try:
+                doc = json.load(open(f))
+            except Exception:
+                continue
+            recs = doc.get('postings') or []
+            sets.append({'code': doc.get('country') or os.path.basename(f)[4:6],
+                         'file': os.path.basename(f),
+                         'full_text': bool(doc.get('full_text')),
+                         'records_with_items': sum(1 for r in recs if r.get('items'))})
+        out = {'built_at': datetime.datetime.utcnow().isoformat() + 'Z',
+               'note': ('Countries with a requirement set in cv/. A country not listed here has postings and '
+                        'no set, and the page says so without asking for a file.'),
+               'sets': sets}
+        json.dump(out, open(os.path.join(d, 'sets.json'), 'w'), ensure_ascii=False, indent=1)
+        print('sets.json written for', len(sets), 'countries')
 
 
 def main():
@@ -422,6 +464,8 @@ if __name__=='__main__':
     main()
     dirs=sys.argv[1:] or [OUT]
     prune(dirs)
+    if os.environ.get('NG_WRITE_SETS') == '1':
+        write_sets(dirs)
     # profile.json is NOT written here (owner, 2026-12-10). It is the page's file, built by
     # scripts/cv/build-profile.mjs from these records, and two writers meant two shapes: this one
     # wrote entries without years or specialties and the page's checker stopped the build over it.
