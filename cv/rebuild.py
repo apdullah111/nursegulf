@@ -205,18 +205,22 @@ def header_for(recs, cc=None):
         note = ('Requirement records for %d postings, each read from its own advert text, each carrying the '
                 'requirement items that advert states. A posting with no record here cannot be ranked.' % n)
     else:
-        bits = ['%d postings recorded for this country.' % n]
+        bits = ['%d %s recorded for this country.' % (n, 'posting' if n == 1 else 'postings')]
         if body_read and with_items:
-            bits.append('%d were read from their own advert text and %d of those carry requirement items.'
-                        % (len(body_read), len(with_items)))
+            bits.append('%d %s read from %s own advert text and %d of those %s requirement items.'
+                        % (len(body_read), 'was' if len(body_read) == 1 else 'were',
+                           'its' if len(body_read) == 1 else 'their',
+                           len(with_items), 'carries' if len(with_items) == 1 else 'carry'))
         # No separate sentence when the read produced no items: the clause below already says it.
         if read_no_items:
-            bits.append('%d were read and the advert stated no requirement we could assign, so they carry no items.'
-                        % len(read_no_items))
+            bits.append('%d %s read and the advert stated no requirement we could assign, so %s carry no items.'
+                        % (len(read_no_items), 'was' if len(read_no_items) == 1 else 'were',
+                           'it does' if len(read_no_items) == 1 else 'they'))
         if title_only:
-            bits.append('%d are title-only: the employer publishes no advert body, so no items are assigned and '
-                        'they are not indexed for ranking. Their titles come from the employer\'s own requisition list.'
-                        % len(title_only))
+            bits.append('%d %s title-only: the employer publishes no advert body, so no items are assigned and '
+                        '%s not indexed for ranking. The titles come from the employer\'s own requisition list.'
+                        % (len(title_only), 'is' if len(title_only) == 1 else 'are',
+                           'it is' if len(title_only) == 1 else 'they are'))
         bits.append('A posting with no record here cannot be ranked.')
         note = ' '.join(bits)
     sources = sorted({str(r.get('text_source', '')).split(' (')[0] for r in recs if r.get('text_source')})
