@@ -15,8 +15,24 @@ export function problemsOf({ credits, bankIds, component, sources }) {
   const anchors = new Set(credits.pages.map((p) => p.anchor));
   if (anchors.size !== credits.pages.length) out.push('duplicate anchors in the credit pages');
   for (const p of credits.pages) {
-    for (const f of ['title', 'creator', 'licence', 'licence_url', 'source_url']) if (!String(p[f] || '').trim()) out.push(`${p.anchor}: ${f} is empty`);
-    if (!/^https:\/\/creativecommons\.org\/licenses\//.test(p.licence_url)) out.push(`${p.anchor}: licence_url is not a creativecommons.org deed`);
+    /* A public-domain source has no deed to link, so the deed rule cannot apply to it. What replaces
+       the deed is the claim's provenance: the record has to carry a credit_line that names where the
+       public-domain claim comes from, and a source_url to the page itself. Every other licence still
+       has to link its creativecommons.org deed. Owner's decision, 10 December 2026. */
+    const publicDomain = /^public domain$/i.test(String(p.licence || '').trim());
+    const required = publicDomain
+      ? ['title', 'creator', 'licence', 'source_url', 'credit_line']
+      : ['title', 'creator', 'licence', 'licence_url', 'source_url'];
+    for (const f of required) if (!String(p[f] || '').trim()) out.push(`${p.anchor}: ${f} is empty`);
+    if (publicDomain) {
+      const line = String(p.credit_line || '');
+      const creator = String(p.creator || '').trim();
+      if (creator && line && !line.toLowerCase().includes(creator.toLowerCase())) {
+        out.push(`${p.anchor}: the public-domain credit_line does not name the source of the claim (${creator})`);
+      }
+    } else if (!/^https:\/\/creativecommons\.org\/licenses\//.test(p.licence_url)) {
+      out.push(`${p.anchor}: licence_url is not a creativecommons.org deed`);
+    }
   }
   const used = new Set();
   for (const [id, at] of Object.entries(credits.by_item)) {
@@ -51,6 +67,11 @@ function main() {
       ['the sentence changed', { ...args, component: 'x' }],
       ['the forbidden sentence', { ...args, sources: { f: 'Adapted and rewritten for NurseGulf.' } }],
       ['a held-out item credited', { ...args, credits: { ...credits, held_out: { ...credits.held_out, items: [Object.keys(credits.by_item)[0]] } } }],
+      /* The public-domain allowance is narrow on purpose: no deed is allowed, but the claim still has
+         to say where it comes from. Both planted faults below must be refused. */
+      ['a public-domain page with no credit_line', { ...args, credits: { ...credits, pages: credits.pages.map((p, i) => (i === 0 ? { ...p, licence: 'Public domain', licence_url: '', credit_line: '' } : p)) } }],
+      ['a public-domain credit_line that names nobody', { ...args, credits: { ...credits, pages: credits.pages.map((p, i) => (i === 0 ? { ...p, licence: 'Public domain', licence_url: '', credit_line: 'Public domain, no source recorded.' } : p)) } }],
+      ['a CC BY page with no deed URL', { ...args, credits: { ...credits, pages: credits.pages.map((p, i) => (i === 0 ? { ...p, licence: 'CC BY 4.0', licence_url: '' } : p)) } }],
     ];
     let ok = true;
     for (const [name, a] of bad) { const n = problemsOf(a).length; console.log(`selftest ${name}: ${n ? 'refused' : 'NOT REFUSED'}`); if (!n) ok = false; }
