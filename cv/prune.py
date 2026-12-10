@@ -10,7 +10,22 @@ carry a file the feed does not back.
 Usage: python3 cv/prune.py <checkout-root> [<checkout-root> ...]
 Exits 0 always; prints one line per file it looked at. Run it before the publish, not after.
 """
-import glob, json, os, sys
+import glob, importlib.util, json, os, sys
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_spec = importlib.util.spec_from_file_location('rb', os.path.join(_HERE, 'rebuild.py'))
+_rb = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_rb)
+header_for = _rb.header_for
+
+
+def rehead(doc, cc):
+    """After the records change the header has to be rebuilt from them, or the file repeats the
+    fault it was fixed for: a sentence about a set of records that no longer exists."""
+    for k in ('note', 'full_text', 'source', 'header'):
+        doc.pop(k, None)
+    doc.update(header_for(doc.get('postings') or [], cc))
+    return doc
 
 
 def prune(root):
@@ -35,6 +50,7 @@ def prune(root):
         elif len(keep) < len(recs):
             doc['postings'] = keep
             doc['pruned_at'] = __import__('datetime').datetime.utcnow().isoformat() + 'Z'
+            rehead(doc, cc)
             json.dump(doc, open(f, 'w'), ensure_ascii=False, indent=1)
             changed.append(cc)
             print('%s: %d of %d record(s) kept' % (cc, len(keep), len(recs)))
