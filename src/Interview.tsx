@@ -336,6 +336,10 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
   const [picked, setPicked] = useState<number | null>(null);
   const [right, setRight] = useState(0);
   const [done, setDone] = useState(false);
+  /* Set when the item's key did not arrive, which is the only way this test cannot grade: the
+     correct option lives in the account database, not in the served bank. The answer is not marked
+     in that case, so a signed-out reader is never told they were wrong when nobody checked. */
+  const [noKey, setNoKey] = useState(false);
   const top = useRef<HTMLDivElement>(null);
   /* Only the question on screen is asked for, so a test costs one request per question. */
   const [, refresh] = useReducer((n: number) => n + 1, 0);
@@ -399,6 +403,8 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
                    progress did not exist. The key is the collection-qualified id, the same id the
                    answer for this item is served under. */
                 await ensureInterviewKey(item);
+                if (typeof item.correct !== 'number') { setNoKey(true); return; }
+                setNoKey(false);
                 const right = i === item.correct;
                 const at = Date.now();
                 const next: Store = {
@@ -423,6 +429,9 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
           );
         })}
       </div>
+      {noKey ? (
+        <p className="iv-plain">The answer key did not arrive, so this one was not marked. Sign in, then answer it again.</p>
+      ) : null}
 
       {answered ? (
         <div className={ok ? 'iv-feedback is-ok' : 'iv-feedback is-no'} aria-live="polite">
