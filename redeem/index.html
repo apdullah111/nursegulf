@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Activate lifetime access · NurseGulf</title>
+<title>Your activation code · NurseGulf</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <!--
   NurseGulf - the address the activation letter names: /redeem/.
@@ -34,7 +34,8 @@
 </head>
 <body>
   <main class="card">
-    <h1>Activate lifetime access</h1>
+    <h1>Your activation code</h1>
+    <p class="small" id="free">NurseGulf is free. Every account opens everything, so a code adds nothing extra. If you were sent one, it is still yours and you can record it on your account here.</p>
     <p id="line">Opening the activation box...</p>
     <p class="small" id="back"><a href="../">Back to NurseGulf</a></p>
   </main>
@@ -87,14 +88,14 @@
     }
     var s = session();
     if (!s) {
-      line.textContent = 'Sign in to NurseGulf first, then come back to this page and enter your code.';
+      line.textContent = 'Sign in to NurseGulf first, then come back to this page and enter your code. The site is free with an account either way.';
       var p = document.createElement('p');
       p.className = 'small';
       p.innerHTML = 'Open the <a href="../">NurseGulf home page</a> to sign in.';
       document.querySelector('main').insertBefore(p, document.getElementById('back'));
       return;
     }
-    line.textContent = 'Paste your code below. It works once and locks to this account.';
+    line.textContent = 'Paste your code below. It works once and locks to this account. Everything on NurseGulf is free with an account, so nothing extra is unlocked.';
     r.open(codeFromUrl());
   }
 
