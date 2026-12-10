@@ -2511,16 +2511,38 @@ def emit(rows,probe=False):
     # is nothing and no file to fetch (owner, 2026-12-08). The zeros come from COUNTRIES,
     # never from the scrape, so a source failing one morning cannot make a country vanish
     # from the page. A country going from some rows to none prints a line in the run log.
-    prev_counts={}
+    prev_counts={}; prev_gen=None
     try:
         _pm=json.load(open(os.path.join(base,'manifest.json')))
         prev_counts={e.get('code'):e.get('count',0) for e in _pm.get('countries',[])}
+        prev_gen=_pm.get('generated_at')
     except Exception:
         prev_counts={}
     man={'generated_at':now,'total':sum(c['count'] for c in countries),'countries':[]}
     empty_files=set()
+    prev_entries={}
+    try:
+        prev_entries={e.get('code'):e for e in _pm.get('countries',[])}
+    except Exception:
+        prev_entries={}
+    # A country that had rows and has none this run keeps yesterday's file (owner, 2026-12-10).
+    # The old behaviour wrote an empty file over it, so a source that failed at 04:00 emptied the
+    # country for the day and the page said "no vacancies" about a market nobody had read. A
+    # country that never had rows still gets its empty file, because there the emptiness is the
+    # answer; a country that had 34 yesterday and 0 today is a collector failure until proven
+    # otherwise, and a failure is not an empty market.
+    held=[]
     for c in countries:
         cf=f"countries/{c['code']}.json"
+        if not c['count'] and prev_counts.get(c['code'],0)>0:
+            _p=prev_entries.get(c['code']) or {'code':c['code'],'name':c['name'],'count':prev_counts[c['code']],'file':cf}
+            _p=dict(_p)
+            _p['stale_since']=prev_gen
+            _p['stale_reason']='its sources returned no rows this run, so this is the last file they backed'
+            man['countries'].append(_p)
+            held.append(c['code'])
+            print(f'country_held {c["code"]} {prev_counts[c["code"]]} rows kept, sources returned 0 this run',file=sys.stderr)
+            continue
         # Every code in the coverage gets a file, empty jobs array and all (owner,
         # 2026-12-08): a 404 and an empty country look identical to a client, and only
         # one of them is a bug.
@@ -2543,6 +2565,7 @@ def emit(rows,probe=False):
         man['countries'].append(e)
     # a country that dropped to zero must not keep serving its old file
     written={e['file'] for e in man['countries'] if e.get('file')}|empty_files|{p for e in man['countries'] for p in e.get('desc_parts',[])}
+    for code in held: written.add(f'countries/{code}.json')
     for sub in ('countries',):
         if not os.path.isdir(os.path.join(base,sub)): continue
         for fn in os.listdir(os.path.join(base,sub)):
