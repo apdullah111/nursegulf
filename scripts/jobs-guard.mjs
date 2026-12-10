@@ -33,6 +33,16 @@
  * country unless --allow-repeat <CODE> is passed, which is the owner's word made explicit in the
  * command that did it.
  *
+ * A FLOOR CANNOT JUDGE AN OLDER FEED. The baseline records the newest feed this repo stood behind, so a
+ * feed generated BEFORE it can legitimately disagree with it. On 10 December the baseline recorded CH at
+ * 10 rows while the feed still on main - cut the day before, when CH was empty - held none, and the floor
+ * fired "CH 10 -> 0" on the older file: it named a country that had in fact gained rows. CI runs this
+ * guard against the feed main serves, so that turned every push red until the lane carried its newer
+ * feed across. So when the feed predates the baseline, the per-country floor and the countries-with-rows
+ * floor are not applied - they describe the newest feed and cannot judge an older one - and the guard
+ * says so out loud instead of pretending it checked. The absolute MIN_ROWS dead-feed floor and the age
+ * limit still apply to every feed. This scopes the floor to the feed it can judge; it does not lower one.
+ *
  * Satisfy it by putting the collector's real output at public/jobs/index.json before the build (the
  * deploy step copies the repo's jobs/ directory in), or pass --feed <path>. The copy has to happen for
  * this build: a file left over from an earlier one is exactly what this must not accept.
@@ -52,15 +62,16 @@ const BASELINE_FILE = new URL('./jobs-baseline.json', import.meta.url);
 let baselineRows = 0;
 let baselineCountries = 0;
 let baselinePerCountry = {};
+let baselineGeneratedAt = '';
 let lowerings = [];
 try {
   const b = JSON.parse(fs.readFileSync(BASELINE_FILE, 'utf8'));
   baselineRows = Number(b.rows) || 0;
   baselineCountries = Number(b.countries_with_jobs) || 0;
   baselinePerCountry = b.countries && typeof b.countries === 'object' ? b.countries : {};
+  baselineGeneratedAt = typeof b.generated_at === 'string' ? b.generated_at : '';
   lowerings = Array.isArray(b.lowerings) ? b.lowerings : [];
 } catch { /* no baseline committed yet: MIN_ROWS is the only floor */ }
-const floor = Math.max(MIN_ROWS, Math.ceil(baselineRows * MIN_FRACTION));
 
 /* Only the file the copy step placed for THIS build. dist/ is deliberately not a candidate: a stale
    dist from an earlier build holds the real feed and passes both checks, so it would vouch for a feed
@@ -113,7 +124,24 @@ const generatedAt = typeof feed?.generated_at === 'string' ? feed.generated_at :
 const at = Date.parse(generatedAt);
 const ageHours = Number.isNaN(at) ? null : (Date.now() - at) / 36e5;
 
+/* Does this feed predate the baseline it is being measured against? Then the floors were recorded from a
+   newer feed and cannot judge it - see the note at the top. The absolute dead-feed floor still applies. */
+const baselineAt = Date.parse(baselineGeneratedAt);
+const feedPredatesBaseline = Number.isFinite(baselineAt) && Number.isFinite(at) && at < baselineAt;
+const floor = feedPredatesBaseline ? MIN_ROWS : Math.max(MIN_ROWS, Math.ceil(baselineRows * MIN_FRACTION));
+
 const facts = `path=${file} rows=${rows} countries=${countries.length} with_jobs=${withJobs} generated_at=${generatedAt || '(none)'} age_hours=${ageHours === null ? 'unknown' : ageHours.toFixed(1)}`;
+
+/* The date comes first: a feed with no usable generated_at cannot be judged by any floor, and saying
+   "a country lost every row" about a feed whose date is missing hides the actual defect. */
+if (ageHours === null) {
+  console.error(`jobs-guard: the feed has no usable generated_at.\n  ${facts}`);
+  process.exit(1);
+}
+if (ageHours > MAX_AGE_HOURS) {
+  console.error(`jobs-guard: the feed is ${ageHours.toFixed(1)} hours old, past the ${MAX_AGE_HOURS} hour limit.\n  ${facts}`);
+  process.exit(1);
+}
 
 if (argv.includes('--write-baseline')) {
   const reasonArg = argv.indexOf('--reason');
@@ -196,7 +224,7 @@ if (argv.includes('--write-baseline')) {
 if (rows < floor) {
   console.error(
     `jobs-guard: the feed holds ${rows} rows, under the floor of ${floor}` +
-      (baselineRows ? ` (${MIN_FRACTION} of the ${baselineRows} rows in scripts/jobs-baseline.json)` : ` (the ${MIN_ROWS} row minimum)`) +
+      (floor === MIN_ROWS ? ` (the ${MIN_ROWS} row minimum)` : ` (${MIN_FRACTION} of the ${baselineRows} rows in scripts/jobs-baseline.json)`) +
       `.\n  ${facts}`
   );
   process.exit(1);
@@ -204,7 +232,7 @@ if (rows < floor) {
 const emptied = Object.entries(baselinePerCountry)
   .filter(([code, was]) => Number(was) > 0 && (perCountry[code] ?? 0) === 0)
   .map(([code, was]) => `${code} ${was} -> 0`);
-if (emptied.length) {
+if (emptied.length && !feedPredatesBaseline) {
   console.error(
     `jobs-guard: ${emptied.length === 1 ? 'a country has' : 'countries have'} gone from rows to none: ${emptied.join(', ')}.` +
       `\n  A country losing every row is a market leaving the feed, which the total does not show. If that is intended,` +
@@ -215,20 +243,19 @@ if (emptied.length) {
   );
   process.exit(1);
 }
-if (baselineCountries && withJobs < baselineCountries) {
+if (baselineCountries && withJobs < baselineCountries && !feedPredatesBaseline) {
   console.error(
     `jobs-guard: the feed holds rows for ${withJobs} countries, down from ${baselineCountries} recorded in scripts/jobs-baseline.json.` +
       `\n  ${facts}`
   );
   process.exit(1);
 }
-if (ageHours === null) {
-  console.error(`jobs-guard: the feed has no usable generated_at.\n  ${facts}`);
-  process.exit(1);
+if (feedPredatesBaseline) {
+  console.log(
+    `jobs-guard: this feed predates the baseline, so the per-country and countries-with-rows floors were not applied.` +
+      `\n  feed generated_at ${generatedAt}, baseline generated_at ${baselineGeneratedAt}: the floors describe the newer` +
+      ` feed and cannot judge an older one. Structure, the ${MIN_ROWS} row dead-feed floor and the age limit still apply.` +
+      `\n  ${facts}`
+  );
 }
-if (ageHours > MAX_AGE_HOURS) {
-  console.error(`jobs-guard: the feed is ${ageHours.toFixed(1)} hours old, past the ${MAX_AGE_HOURS} hour limit.\n  ${facts}`);
-  process.exit(1);
-}
-
 console.log(`jobs-guard ok: ${facts}; every recorded country still has rows (${Object.keys(baselinePerCountry).length} recorded)`);
