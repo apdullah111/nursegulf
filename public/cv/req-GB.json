@@ -1,9 +1,9 @@
 {
- "built_at": "2026-12-09T11:15:08.745802Z",
+ "built_at": "2026-12-09T12:33:10.885655Z",
  "country": "GB",
- "source": "advert pages on the employers' own boards, fetched today",
- "full_text": true,
- "note": "Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.",
+ "source": "advert pages on the employers' own boards",
+ "full_text": false,
+ "note": "156 postings recorded for this country. 156 were read from their own advert text and 153 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
  "postings": [
   {
    "key": "GB|spire healthcare|nursing manager wards|ilford",
@@ -46,6 +46,27 @@
    "cv_indexable": true
   },
   {
+   "key": "GB|hca uk|staff nurse general surgery|the harley street clinic",
+   "posting_id": "gb-hca-uk-344b3ad21b",
+   "id": "gb-hca-uk-344b3ad21b",
+   "title": "Staff Nurse - General Surgery",
+   "employer": "HCA UK",
+   "city": "The Harley Street Clinic",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse---General-Surgery_0054920-1",
+   "posted": "2026-12-09",
+   "spec": "ed",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_medication",
+    "cl_midwifery"
+   ],
+   "chars": 5145,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "GB|spire healthcare|bank registered nurse wards|cambridge",
    "posting_id": "gb-spire-health-a7a07248fa",
    "id": "gb-spire-health-a7a07248fa",
@@ -76,7 +97,7 @@
    "posted": "2026-12-08",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift",
@@ -97,7 +118,7 @@
    "posted": "2026-12-08",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "cl_theatre"
    ],
@@ -116,7 +137,7 @@
    "posted": "2026-12-08",
    "spec": "maternity",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -138,7 +159,7 @@
    "posted": "2026-12-08",
    "spec": "maternity",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -160,7 +181,7 @@
    "posted": "2026-12-08",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -181,7 +202,7 @@
    "posted": "2026-12-08",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -202,7 +223,7 @@
    "posted": "2026-12-08",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -327,7 +348,7 @@
    "posted": "2026-12-07",
    "spec": "theatre",
    "level": "entry",
-   "years": 60,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift",
@@ -348,7 +369,7 @@
    "posted": "2026-12-07",
    "spec": "oncology",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift",
@@ -369,7 +390,7 @@
    "posted": "2026-12-07",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -389,7 +410,7 @@
    "posted": "2026-12-07",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -409,7 +430,7 @@
    "posted": "2026-12-07",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -429,7 +450,7 @@
    "posted": "2026-12-07",
    "spec": "maternity",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -473,7 +494,7 @@
    "posted": "2026-12-07",
    "spec": "maternity",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cert_iv",
@@ -496,7 +517,7 @@
    "posted": "2026-12-07",
    "spec": "maternity",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -538,7 +559,7 @@
    "posted": "2026-12-04",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk"
    ],
@@ -557,7 +578,7 @@
    "posted": "2026-12-04",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -577,7 +598,7 @@
    "posted": "2026-12-04",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -598,7 +619,7 @@
    "posted": "2026-12-04",
    "spec": "ed",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -620,7 +641,7 @@
    "posted": "2026-12-04",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -642,7 +663,7 @@
    "posted": "2026-12-04",
    "spec": "maternity",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -723,7 +744,7 @@
    "posted": "2026-12-03",
    "spec": "general",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -743,7 +764,7 @@
    "posted": "2026-12-03",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -785,7 +806,7 @@
    "posted": "2026-12-03",
    "spec": "maternity",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -826,7 +847,7 @@
    "posted": "2026-12-02",
    "spec": "paeds",
    "level": "specialist",
-   "years": 18,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cert_ils",
@@ -847,7 +868,7 @@
    "posted": "2026-12-02",
    "spec": "theatre",
    "level": "entry",
-   "years": 60,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift",
@@ -869,7 +890,7 @@
    "posted": "2026-12-02",
    "spec": "general",
    "level": "specialist",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk"
    ],
@@ -888,7 +909,7 @@
    "posted": "2026-12-02",
    "spec": "theatre",
    "level": "entry",
-   "years": 60,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift",
@@ -910,7 +931,7 @@
    "posted": "2026-12-02",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -930,7 +951,7 @@
    "posted": "2026-12-02",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cl_theatre",
@@ -951,7 +972,7 @@
    "posted": "2026-12-02",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -971,7 +992,7 @@
    "posted": "2026-12-02",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk"
    ],
@@ -997,7 +1018,7 @@
    "posted": "2026-12-02",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -1017,7 +1038,7 @@
    "posted": "2026-12-02",
    "spec": "general",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -1037,7 +1058,7 @@
    "posted": "2026-12-02",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -1057,7 +1078,7 @@
    "posted": "2026-12-02",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cl_theatre",
@@ -1078,7 +1099,7 @@
    "posted": "2026-12-02",
    "spec": "maternity",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cert_acls",
@@ -1100,7 +1121,7 @@
    "posted": "2026-12-02",
    "spec": "icu",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -1131,7 +1152,7 @@
    "posted": "2026-12-02",
    "spec": "icu",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -1222,7 +1243,7 @@
    "posted": "2026-12-01",
    "spec": "paeds",
    "level": "advanced",
-   "years": 16,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cert_ils",
@@ -1243,7 +1264,7 @@
    "posted": "2026-12-01",
    "spec": "theatre",
    "level": "entry",
-   "years": 60,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift",
@@ -1265,7 +1286,7 @@
    "posted": "2026-12-01",
    "spec": "maternity",
    "level": "specialist",
-   "years": 50,
+   "years": null,
    "items": [
     "sk_medication",
     "sk_emr",
@@ -1286,7 +1307,7 @@
    "posted": "2026-12-01",
    "spec": "icu",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -1474,7 +1495,7 @@
    "posted": "2026-11-30",
    "spec": "periop_other",
    "level": "specialist",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "edu_postbasic",
@@ -1610,7 +1631,7 @@
    "posted": "2026-11-27",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk"
    ],
@@ -1629,7 +1650,7 @@
    "posted": "2026-11-27",
    "spec": "maternity",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -1651,7 +1672,7 @@
    "posted": "2026-11-27",
    "spec": "periop_other",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -1672,7 +1693,7 @@
    "posted": "2026-11-27",
    "spec": "maternity",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cert_infection",
@@ -1790,23 +1811,6 @@
    "cv_indexable": true
   },
   {
-   "key": "GB|ramsay health care uk|bank staff nurse outpatients|ormskirk",
-   "posting_id": "gb-ramsay-healt-b4c3d4d08f",
-   "id": "gb-ramsay-healt-b4c3d4d08f",
-   "title": "Bank Staff Nurse - Outpatients",
-   "employer": "Ramsay Health Care UK",
-   "city": "Ormskirk",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Ormskirk/Bank-Staff-Nurse---Outpatients_JR16376",
-   "posted": "2026-11-26",
-   "spec": "general",
-   "level": "entry",
-   "years": 50,
-   "items": [],
-   "chars": 4351,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "GB|ramsay health care uk|staff nurse nights|sawbridgeworth",
    "posting_id": "gb-ramsay-healt-6ea7038d11",
    "id": "gb-ramsay-healt-6ea7038d11",
@@ -1817,7 +1821,7 @@
    "posted": "2026-11-26",
    "spec": "general",
    "level": "entry",
-   "years": 60,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -1837,7 +1841,7 @@
    "posted": "2026-11-26",
    "spec": "theatre",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cert_iv",
@@ -1860,7 +1864,7 @@
    "posted": "2026-11-26",
    "spec": "theatre",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cert_iv",
@@ -1883,7 +1887,7 @@
    "posted": "2026-11-26",
    "spec": "maternity",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -1944,7 +1948,7 @@
    "posted": "2026-11-25",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -1964,7 +1968,7 @@
    "posted": "2026-11-25",
    "spec": "periop_other",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -2049,7 +2053,7 @@
    "posted": "2026-11-24",
    "spec": "general",
    "level": "entry",
-   "years": 60,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -2069,7 +2073,7 @@
    "posted": "2026-11-24",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk"
    ],
@@ -2156,7 +2160,7 @@
    "posted": "2026-11-23",
    "spec": "theatre",
    "level": "entry",
-   "years": 60,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift",
@@ -2185,7 +2189,7 @@
    "posted": "2026-11-23",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -2205,7 +2209,7 @@
    "posted": "2026-11-23",
    "spec": "maternity",
    "level": "specialist",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "edu_masters",
@@ -2228,7 +2232,7 @@
    "posted": "2026-11-20",
    "spec": "general",
    "level": "advanced",
-   "years": 40,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cert_infection"
@@ -2328,7 +2332,7 @@
    "posted": "2026-11-20",
    "spec": "theatre",
    "level": "entry",
-   "years": 60,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift",
@@ -2349,7 +2353,7 @@
    "posted": "2026-11-20",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cl_theatre"
@@ -2369,7 +2373,7 @@
    "posted": "2026-11-20",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cl_theatre"
@@ -2389,7 +2393,7 @@
    "posted": "2026-11-20",
    "spec": "theatre",
    "level": "entry",
-   "years": 60,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift",
@@ -2410,7 +2414,7 @@
    "posted": "2026-11-20",
    "spec": "ed",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "cert_iv",
     "sk_medication",
@@ -2419,26 +2423,6 @@
     "cl_midwifery"
    ],
    "chars": 4366,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|senior staff nurse oncology|the wellington hospital",
-   "posting_id": "gb-hca-uk-78c447791d",
-   "id": "gb-hca-uk-78c447791d",
-   "title": "Senior Staff Nurse - Oncology",
-   "employer": "HCA UK",
-   "city": "The Wellington Hospital",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Wellington-Hospital/Senior-Staff-Nurse---Oncology_0054932-3",
-   "posted": "2026-11-20",
-   "spec": "oncology",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_oncology"
-   ],
-   "chars": 4507,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2494,7 +2478,7 @@
    "posted": "2026-11-19",
    "spec": "maternity",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_medication",
@@ -2516,7 +2500,7 @@
    "posted": "2026-11-18",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift",
@@ -2578,29 +2562,9 @@
    "posted": "2026-11-17",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [],
    "chars": 5167,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|ramsay health care uk|staff nurse pre assessment|stafford",
-   "posting_id": "gb-ramsay-healt-8cccbf8de9",
-   "id": "gb-ramsay-healt-8cccbf8de9",
-   "title": "Staff Nurse - Pre-Assessment",
-   "employer": "Ramsay Health Care UK",
-   "city": "Stafford",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Stafford/Staff-Nurse---Pre-Assessment_JR17883",
-   "posted": "2026-11-17",
-   "spec": "general",
-   "level": "entry",
-   "years": 50,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 4288,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2615,7 +2579,7 @@
    "posted": "2026-11-17",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cl_theatre"
@@ -2635,7 +2599,7 @@
    "posted": "2026-11-17",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cl_theatre"
@@ -2655,7 +2619,7 @@
    "posted": "2026-11-17",
    "spec": "general",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cert_iv",
@@ -2696,7 +2660,7 @@
    "posted": "2026-11-16",
    "spec": "maternity",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cert_infection",
@@ -2740,7 +2704,7 @@
    "posted": "2026-11-13",
    "spec": "theatre",
    "level": "entry",
-   "years": 16,
+   "years": 2,
    "items": [
     "reg_nmc_uk",
     "cl_paeds",
@@ -2762,7 +2726,7 @@
    "posted": "2026-11-13",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -2782,7 +2746,7 @@
    "posted": "2026-11-13",
    "spec": "theatre",
    "level": "advanced",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "sk_wound",
@@ -2803,7 +2767,7 @@
    "posted": "2026-11-13",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [],
    "chars": 4232,
    "text_source": "advert body",
@@ -2820,7 +2784,7 @@
    "posted": "2026-11-13",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -2840,7 +2804,7 @@
    "posted": "2026-11-13",
    "spec": "theatre",
    "level": "entry",
-   "years": 60,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift",
@@ -2869,7 +2833,7 @@
    "posted": "2026-11-13",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cl_theatre",
@@ -2914,7 +2878,7 @@
    "posted": "2026-11-13",
    "spec": "theatre",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cl_theatre",
@@ -2955,7 +2919,7 @@
    "posted": "2026-11-12",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -2975,7 +2939,7 @@
    "posted": "2026-11-11",
    "spec": "general",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift"
@@ -2995,7 +2959,7 @@
    "posted": "2026-11-11",
    "spec": "ed",
    "level": "entry",
-   "years": 50,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "cert_iv",
@@ -3019,7 +2983,7 @@
    "posted": "2026-11-10",
    "spec": "theatre",
    "level": "entry",
-   "years": 60,
+   "years": null,
    "items": [
     "reg_nmc_uk",
     "soft_shift",
@@ -3031,24 +2995,233 @@
    "cv_indexable": true
   },
   {
-   "key": "GB|spire healthcare|specialist breast care nurse outpatients|gatwick",
-   "posting_id": "gb-spire-health-7b2ef1b90c",
-   "id": "gb-spire-health-7b2ef1b90c",
-   "title": "Specialist Breast Care Nurse - Outpatients",
-   "employer": "Spire Healthcare",
-   "city": "GATWICK",
-   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/26838",
+   "key": "GB|hca uk|car t apheresis clinical nurse specialist|private care at guys",
+   "posting_id": "gb-hca-uk-824fbc5845",
+   "id": "gb-hca-uk-824fbc5845",
+   "title": "CAR-T / Apheresis - Clinical Nurse Specialist",
+   "employer": "HCA UK",
+   "city": "Private Care at Guys",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Private-Care-at-Guys/CNS---Apheresis---Stem-Cell-Transplant_0053782",
    "posted": "2026-11-09",
-   "spec": "theatre",
+   "spec": "maternity",
    "level": "specialist",
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "edu_bsn",
-    "sk_wound",
-    "cl_theatre"
+    "sk_medication",
+    "cl_midwifery"
    ],
-   "chars": 4769,
+   "chars": 5067,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|staff nurse|the harley street clinic",
+   "posting_id": "gb-hca-uk-a4c4b60e23",
+   "id": "gb-hca-uk-a4c4b60e23",
+   "title": "Staff Nurse",
+   "employer": "HCA UK",
+   "city": "The Harley Street Clinic",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0052993",
+   "posted": "2026-11-09",
+   "spec": "maternity",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "sk_medication",
+    "cl_midwifery"
+   ],
+   "chars": 4774,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "gb-hca-uk-55fbe3c154",
+     "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0051551-1",
+     "posted": "2026-11-09"
+    }
+   ]
+  },
+  {
+   "key": "GB|hca uk|senior staff nurse oncology haematology|private care at guys",
+   "posting_id": "gb-hca-uk-b7189b3d90",
+   "id": "gb-hca-uk-b7189b3d90",
+   "title": "Senior Staff Nurse – Oncology/Haematology",
+   "employer": "HCA UK",
+   "city": "Private Care at Guys",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Private-Care-at-Guys/Senior-Staff-Nurse_0050422-3",
+   "posted": "2026-11-09",
+   "spec": "theatre",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "sk_medication",
+    "cl_midwifery",
+    "cl_oncology"
+   ],
+   "chars": 5579,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|staff nurse haematology|hca at uch",
+   "posting_id": "gb-hca-uk-3e8e43e14e",
+   "id": "gb-hca-uk-3e8e43e14e",
+   "title": "Staff Nurse – Haematology",
+   "employer": "HCA UK",
+   "city": "HCA at UCH",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/HCA-at-UCH/Staff-Nurse---Haematology_0054189",
+   "posted": "2026-11-09",
+   "spec": "maternity",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_medication",
+    "cl_midwifery",
+    "cl_oncology"
+   ],
+   "chars": 4951,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|staff nurse itu|london bridge hospital",
+   "posting_id": "gb-hca-uk-ea3f20931c",
+   "id": "gb-hca-uk-ea3f20931c",
+   "title": "Staff Nurse - ITU",
+   "employer": "HCA UK",
+   "city": "London Bridge Hospital",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/London-Bridge-Hospital/Staff-Nurse---ITU_0053901",
+   "posted": "2026-11-09",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_midwifery",
+    "cl_icu"
+   ],
+   "chars": 5778,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|staff nurse spinal and thoracic|the princess grace hospital",
+   "posting_id": "gb-hca-uk-8db368fb09",
+   "id": "gb-hca-uk-8db368fb09",
+   "title": "Staff Nurse - Spinal and Thoracic",
+   "employer": "HCA UK",
+   "city": "The Princess Grace Hospital",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Princess-Grace-Hospital/Staff-Nurse---Orthopaedics_0053808-2",
+   "posted": "2026-11-09",
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_medication",
+    "cl_midwifery"
+   ],
+   "chars": 4831,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|nursing associate oncology haematology|the harley street clinic",
+   "posting_id": "gb-hca-uk-fcef8b2c82",
+   "id": "gb-hca-uk-fcef8b2c82",
+   "title": "Nursing Associate – Oncology & Haematology",
+   "employer": "HCA UK",
+   "city": "The Harley Street Clinic",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Nursing-Associate---Oncology---Haematology_0053537",
+   "posted": "2026-11-09",
+   "spec": "maternity",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_medication",
+    "cl_midwifery",
+    "cl_oncology"
+   ],
+   "chars": 5822,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|staff nurse|the harley street clinic",
+   "posting_id": "gb-hca-uk-55fbe3c154",
+   "id": "gb-hca-uk-55fbe3c154",
+   "title": "Staff Nurse",
+   "employer": "HCA UK",
+   "city": "The Harley Street Clinic",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0051551-1",
+   "posted": "2026-11-09",
+   "spec": "maternity",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "sk_medication",
+    "cl_midwifery"
+   ],
+   "chars": 4774,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "gb-hca-uk-a4c4b60e23",
+     "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0052993",
+     "posted": "2026-11-09"
+    }
+   ]
+  },
+  {
+   "key": "GB|hca uk|bank staff nurse chemotherapy day unit|the christie private care",
+   "posting_id": "gb-hca-uk-56d153f898",
+   "id": "gb-hca-uk-56d153f898",
+   "title": "Bank Staff Nurse – Chemotherapy Day Unit",
+   "employer": "HCA UK",
+   "city": "The Christie Private Care",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Christie-Private-Care/Staff-Nurse---Bank_0053742",
+   "posted": "2026-11-09",
+   "spec": "oncology",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_medication",
+    "cl_oncology"
+   ],
+   "chars": 5577,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|nursing associate neuro rehabilitation|the wellington hospital",
+   "posting_id": "gb-hca-uk-bbc67d4d9e",
+   "id": "gb-hca-uk-bbc67d4d9e",
+   "title": "Nursing Associate – Neuro Rehabilitation",
+   "employer": "HCA UK",
+   "city": "The Wellington Hospital",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Wellington-Hospital/Nursing-Associate---Neuro-Rehabilitation_0052244-1",
+   "posted": "2026-11-09",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_wound",
+    "sk_medication",
+    "cl_midwifery"
+   ],
+   "chars": 5021,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3169,238 +3342,9 @@
    "chars": 5230,
    "text_source": "advert body",
    "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|car t apheresis clinical nurse specialist|private care at guys",
-   "posting_id": "gb-hca-uk-824fbc5845",
-   "id": "gb-hca-uk-824fbc5845",
-   "title": "CAR-T / Apheresis - Clinical Nurse Specialist",
-   "employer": "HCA UK",
-   "city": "Private Care at Guys",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Private-Care-at-Guys/CNS---Apheresis---Stem-Cell-Transplant_0053782",
-   "posted": null,
-   "spec": "maternity",
-   "level": "specialist",
-   "years": 50,
-   "items": [
-    "reg_nmc_uk",
-    "sk_medication",
-    "cl_midwifery"
-   ],
-   "chars": 5067,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|staff nurse|the harley street clinic",
-   "posting_id": "gb-hca-uk-a4c4b60e23",
-   "id": "gb-hca-uk-a4c4b60e23",
-   "title": "Staff Nurse",
-   "employer": "HCA UK",
-   "city": "The Harley Street Clinic",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0052993",
-   "posted": null,
-   "spec": "maternity",
-   "level": "entry",
-   "years": 50,
-   "items": [
-    "reg_nmc_uk",
-    "cert_iv",
-    "sk_medication",
-    "cl_midwifery"
-   ],
-   "chars": 4774,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "gb-hca-uk-55fbe3c154",
-     "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0051551-1",
-     "posted": null
-    }
-   ]
-  },
-  {
-   "key": "GB|hca uk|senior staff nurse oncology haematology|private care at guys",
-   "posting_id": "gb-hca-uk-b7189b3d90",
-   "id": "gb-hca-uk-b7189b3d90",
-   "title": "Senior Staff Nurse – Oncology/Haematology",
-   "employer": "HCA UK",
-   "city": "Private Care at Guys",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Private-Care-at-Guys/Senior-Staff-Nurse_0050422-3",
-   "posted": null,
-   "spec": "theatre",
-   "level": "advanced",
-   "years": 50,
-   "items": [
-    "reg_nmc_uk",
-    "cert_iv",
-    "sk_medication",
-    "cl_midwifery",
-    "cl_oncology"
-   ],
-   "chars": 5579,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|staff nurse haematology|hca at uch",
-   "posting_id": "gb-hca-uk-3e8e43e14e",
-   "id": "gb-hca-uk-3e8e43e14e",
-   "title": "Staff Nurse – Haematology",
-   "employer": "HCA UK",
-   "city": "HCA at UCH",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/HCA-at-UCH/Staff-Nurse---Haematology_0054189",
-   "posted": null,
-   "spec": "maternity",
-   "level": "entry",
-   "years": 50,
-   "items": [
-    "reg_nmc_uk",
-    "sk_medication",
-    "cl_midwifery",
-    "cl_oncology"
-   ],
-   "chars": 4951,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|staff nurse itu|london bridge hospital",
-   "posting_id": "gb-hca-uk-ea3f20931c",
-   "id": "gb-hca-uk-ea3f20931c",
-   "title": "Staff Nurse - ITU",
-   "employer": "HCA UK",
-   "city": "London Bridge Hospital",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/London-Bridge-Hospital/Staff-Nurse---ITU_0053901",
-   "posted": null,
-   "spec": "icu",
-   "level": "entry",
-   "years": 50,
-   "items": [
-    "reg_nmc_uk",
-    "cl_midwifery",
-    "cl_icu"
-   ],
-   "chars": 5778,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|staff nurse spinal and thoracic|the princess grace hospital",
-   "posting_id": "gb-hca-uk-8db368fb09",
-   "id": "gb-hca-uk-8db368fb09",
-   "title": "Staff Nurse - Spinal and Thoracic",
-   "employer": "HCA UK",
-   "city": "The Princess Grace Hospital",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Princess-Grace-Hospital/Staff-Nurse---Orthopaedics_0053808-2",
-   "posted": null,
-   "spec": "periop_other",
-   "level": "entry",
-   "years": 50,
-   "items": [
-    "reg_nmc_uk",
-    "sk_medication",
-    "cl_midwifery"
-   ],
-   "chars": 4831,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|nursing associate oncology haematology|the harley street clinic",
-   "posting_id": "gb-hca-uk-fcef8b2c82",
-   "id": "gb-hca-uk-fcef8b2c82",
-   "title": "Nursing Associate – Oncology & Haematology",
-   "employer": "HCA UK",
-   "city": "The Harley Street Clinic",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Nursing-Associate---Oncology---Haematology_0053537",
-   "posted": null,
-   "spec": "maternity",
-   "level": "entry",
-   "years": 50,
-   "items": [
-    "reg_nmc_uk",
-    "sk_medication",
-    "cl_midwifery",
-    "cl_oncology"
-   ],
-   "chars": 5822,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|staff nurse|the harley street clinic",
-   "posting_id": "gb-hca-uk-55fbe3c154",
-   "id": "gb-hca-uk-55fbe3c154",
-   "title": "Staff Nurse",
-   "employer": "HCA UK",
-   "city": "The Harley Street Clinic",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0051551-1",
-   "posted": null,
-   "spec": "maternity",
-   "level": "entry",
-   "years": 50,
-   "items": [
-    "reg_nmc_uk",
-    "cert_iv",
-    "sk_medication",
-    "cl_midwifery"
-   ],
-   "chars": 4774,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "gb-hca-uk-a4c4b60e23",
-     "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0052993",
-     "posted": null
-    }
-   ]
-  },
-  {
-   "key": "GB|hca uk|bank staff nurse chemotherapy day unit|the christie private care",
-   "posting_id": "gb-hca-uk-56d153f898",
-   "id": "gb-hca-uk-56d153f898",
-   "title": "Bank Staff Nurse – Chemotherapy Day Unit",
-   "employer": "HCA UK",
-   "city": "The Christie Private Care",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Christie-Private-Care/Staff-Nurse---Bank_0053742",
-   "posted": null,
-   "spec": "oncology",
-   "level": "entry",
-   "years": 50,
-   "items": [
-    "reg_nmc_uk",
-    "sk_medication",
-    "cl_oncology"
-   ],
-   "chars": 5577,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|nursing associate neuro rehabilitation|the wellington hospital",
-   "posting_id": "gb-hca-uk-bbc67d4d9e",
-   "id": "gb-hca-uk-bbc67d4d9e",
-   "title": "Nursing Associate – Neuro Rehabilitation",
-   "employer": "HCA UK",
-   "city": "The Wellington Hospital",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Wellington-Hospital/Nursing-Associate---Neuro-Rehabilitation_0052244-1",
-   "posted": null,
-   "spec": "icu",
-   "level": "entry",
-   "years": 50,
-   "items": [
-    "reg_nmc_uk",
-    "sk_wound",
-    "sk_medication",
-    "cl_midwifery"
-   ],
-   "chars": 5021,
-   "text_source": "advert body",
-   "cv_indexable": true
   }
  ],
- "records_with_items": 155
+ "postings_with_items": 153,
+ "title_only": 0,
+ "pruned_at": "2026-12-10T09:36:52.525862Z"
 }

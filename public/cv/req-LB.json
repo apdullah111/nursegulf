@@ -1,51 +1,79 @@
 {
- "built_at": "2026-12-08T11:24:08.288Z",
+ "built_at": "2026-12-09T12:33:41.777717Z",
  "country": "LB",
- "source": "each posting's own page, read at build time (3 of 7 readable)",
+ "source": "advert pages on the employers' own boards",
  "full_text": false,
- "note": "Requirement records extracted from the summary the feed publishes, which is truncated. Good enough to rank a posting, not good enough to count postings against.",
+ "note": "4 postings recorded for this country. 4 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
  "postings": [
   {
+   "key": "LB|lau medical center rizk hospital|registered nurse intensive care unit|beirut",
+   "posting_id": "lb-lau-mc-94701693b1",
    "id": "lb-lau-mc-94701693b1",
    "title": "Registered Nurse ( Intensive Care Unit)",
+   "employer": "LAU Medical Center - Rizk Hospital",
+   "city": "Beirut",
+   "url": "https://www.laumcrh.com/careers/apply?id=4117",
+   "posted": "2026-10-06",
    "spec": "icu",
-   "level": "advanced",
+   "level": "entry",
    "years": null,
-   "items": [
-    "cl_icu"
-   ]
+   "items": [],
+   "chars": 7614,
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
+   "key": "LB|lau medical center rizk hospital|registered nurse medical surgical unit|beirut",
+   "posting_id": "lb-lau-mc-6877c843ae",
    "id": "lb-lau-mc-6877c843ae",
    "title": "Registered Nurse ( Medical Surgical Unit",
+   "employer": "LAU Medical Center - Rizk Hospital",
+   "city": "Beirut",
+   "url": "https://www.laumcrh.com/careers/apply?id=1930",
+   "posted": "2026-10-06",
    "spec": "general",
    "level": "entry",
    "years": null,
-   "items": []
+   "items": [],
+   "chars": 7614,
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
+   "key": "LB|lau medical center rizk hospital|registered nurse nicu picu|beirut",
+   "posting_id": "lb-lau-mc-402051f923",
    "id": "lb-lau-mc-402051f923",
    "title": "Registered Nurse (NICU/PICU)",
-   "spec": "paeds",
-   "level": "advanced",
+   "employer": "LAU Medical Center - Rizk Hospital",
+   "city": "Beirut",
+   "url": "https://www.laumcrh.com/careers/apply?id=4119",
+   "posted": "2026-10-06",
+   "spec": "general",
+   "level": "entry",
    "years": null,
-   "items": [
-    "cl_icu",
-    "cl_nicu"
-   ]
+   "items": [],
+   "chars": 7614,
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
+   "key": "LB|lau medical center rizk hospital|registered nurse emergency room|beirut",
+   "posting_id": "lb-lau-mc-c4fcff53d9",
    "id": "lb-lau-mc-c4fcff53d9",
    "title": "Registered Nurse ( Emergency Room)",
-   "spec": "ed",
-   "level": "advanced",
+   "employer": "LAU Medical Center - Rizk Hospital",
+   "city": "Beirut",
+   "url": "https://www.laumcrh.com/careers/apply?id=4120",
+   "posted": "2026-10-06",
+   "spec": "general",
+   "level": "entry",
    "years": null,
-   "items": [
-    "cl_icu",
-    "cl_ed"
-   ]
+   "items": [],
+   "chars": 7614,
+   "text_source": "advert body",
+   "cv_indexable": true
   }
  ],
- "pruned_at": "2026-12-09T11:16:01.834676Z",
- "records_with_items": 3
+ "postings_with_items": 0,
+ "title_only": 0
 }
