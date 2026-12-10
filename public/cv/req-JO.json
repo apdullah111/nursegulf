@@ -1,9 +1,12 @@
 {
- "built_at": "2026-12-09T12:33:41.743721Z",
+ "built_at": "2026-12-10T14:03:21.433315Z",
  "country": "JO",
  "source": "advert pages on the employers' own boards",
  "full_text": true,
- "note": "Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.",
+ "note": "Requirement records for 4 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
+ "postings_with_items": 4,
+ "title_only": 0,
+ "vocabulary_md5": "61d40bd235a3656f0ddb050ccc44de6c",
  "postings": [
   {
    "key": "JO|saudi hospital|cath lab head nurse|amman",
@@ -14,17 +17,20 @@
    "city": "Amman",
    "url": "https://www.alsaudihospital.com/en/careers/msool-ksm-alkstrh-cath-lab-head-nurse",
    "posted": "2026-12-02",
-   "spec": "periop_other",
+   "spec": "icu",
    "level": "entry",
    "years": 8,
    "items": [
+    "cert_infection",
     "edu_bsn",
     "edu_masters",
-    "cert_infection",
-    "cl_midwifery",
     "cl_icu",
+    "cl_ed",
+    "cl_paeds",
+    "cl_midwifery",
     "cl_cardiac",
-    "cl_ortho"
+    "cl_ortho",
+    "lang_arabic"
    ],
    "chars": 6440,
    "text_source": "advert body",
@@ -39,17 +45,19 @@
    "city": "Amman",
    "url": "https://www.alsaudihospital.com/en/careers/icu-nurse",
    "posted": "2026-07-14",
-   "spec": "periop_other",
+   "spec": "icu",
    "level": "entry",
    "years": 3,
    "items": [
+    "cert_infection",
     "edu_bsn",
     "edu_masters",
-    "cert_infection",
-    "cl_midwifery",
     "cl_icu",
+    "cl_paeds",
+    "cl_midwifery",
     "cl_cardiac",
-    "cl_ortho"
+    "cl_ortho",
+    "lang_arabic"
    ],
    "chars": 4421,
    "text_source": "advert body",
@@ -64,17 +72,19 @@
    "city": "Amman",
    "url": "https://www.alsaudihospital.com/en/careers/kabl-kanony-registered-midwife",
    "posted": "2026-07-14",
-   "spec": "periop_other",
+   "spec": "maternity",
    "level": "entry",
    "years": 5,
    "items": [
-    "edu_masters",
     "cert_infection",
-    "soft_shift",
-    "cl_midwifery",
+    "edu_masters",
     "cl_icu",
+    "cl_paeds",
+    "cl_midwifery",
     "cl_cardiac",
-    "cl_ortho"
+    "cl_ortho",
+    "lang_arabic",
+    "soft_shift"
    ],
    "chars": 4203,
    "text_source": "advert body",
@@ -89,27 +99,26 @@
    "city": "Amman",
    "url": "https://www.alsaudihospital.com/en/careers/registered-nurse-emergency-department-mmrd-kanony-ksm-altoary",
    "posted": "2026-07-14",
-   "spec": "periop_other",
+   "spec": "ed",
    "level": "entry",
    "years": 3,
    "items": [
-    "edu_masters",
     "cert_infection",
-    "sk_medication",
-    "sk_triage",
-    "soft_shift",
-    "cl_ed",
-    "cl_midwifery",
+    "edu_masters",
     "cl_icu",
+    "cl_ed",
+    "cl_paeds",
+    "cl_midwifery",
     "cl_cardiac",
-    "cl_ortho"
+    "cl_ortho",
+    "sk_triage",
+    "sk_medication",
+    "lang_arabic",
+    "soft_shift"
    ],
    "chars": 4423,
    "text_source": "advert body",
    "cv_indexable": true
   }
- ],
- "postings_with_items": 4,
- "title_only": 0,
- "records_with_items": 4
+ ]
 }

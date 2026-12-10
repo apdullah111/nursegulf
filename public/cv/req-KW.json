@@ -1,9 +1,12 @@
 {
- "built_at": "2026-12-09T12:33:41.725104Z",
+ "built_at": "2026-12-10T14:03:21.467983Z",
  "country": "KW",
  "source": "advert pages on the employers' own boards",
  "full_text": true,
- "note": "Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.",
+ "note": "Requirement records for 2 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
+ "postings_with_items": 2,
+ "title_only": 0,
+ "vocabulary_md5": "61d40bd235a3656f0ddb050ccc44de6c",
  "postings": [
   {
    "key": "KW|taiba hospital|registered nurse|sabah al salem",
@@ -14,19 +17,19 @@
    "city": "Sabah Al Salem",
    "url": "https://careers.taibahospital.com/jobs/8567958-registered-nurse",
    "posted": null,
-   "spec": "general",
+   "spec": "ed",
    "level": "entry",
    "years": 3,
    "items": [
-    "lang_english",
-    "lang_arabic",
-    "edu_bsn",
-    "cert_iv",
     "cert_bls",
     "cert_acls",
     "cert_pals",
+    "cert_iv",
+    "edu_bsn",
+    "sk_emr",
     "sk_medication",
-    "sk_emr"
+    "lang_arabic",
+    "lang_english"
    ],
    "chars": 5147,
    "text_source": "advert body",
@@ -47,15 +50,12 @@
    "items": [
     "cert_bls",
     "cert_acls",
-    "sk_medication",
-    "sk_emr"
+    "sk_emr",
+    "sk_medication"
    ],
    "chars": 5430,
    "text_source": "advert body",
    "cv_indexable": true
   }
- ],
- "postings_with_items": 2,
- "title_only": 0,
- "records_with_items": 2
+ ]
 }
