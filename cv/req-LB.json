@@ -1,9 +1,9 @@
 {
  "built_at": "2026-12-09T12:33:41.777717Z",
  "country": "LB",
- "source": "advert pages on the employers' own boards, fetched today",
- "full_text": true,
- "note": "Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.",
+ "source": "advert pages on the employers' own boards",
+ "full_text": false,
+ "note": "4 postings recorded for this country. 4 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
  "postings": [
   {
    "key": "LB|lau medical center rizk hospital|registered nurse intensive care unit|beirut",
@@ -73,5 +73,7 @@
    "text_source": "advert body",
    "cv_indexable": true
   }
- ]
+ ],
+ "postings_with_items": 0,
+ "title_only": 0
 }

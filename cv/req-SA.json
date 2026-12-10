@@ -1,9 +1,9 @@
 {
  "built_at": "2026-12-09T12:33:41.675941Z",
  "country": "SA",
- "source": "advert pages on the employers' own boards, fetched today",
- "full_text": true,
- "note": "Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.",
+ "source": "advert pages on the employers' own boards; 13 of 27 read earlier and not re-read in this build",
+ "full_text": false,
+ "note": "27 postings recorded for this country. 27 were read from their own advert text and 17 of those carry requirement items. 10 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
  "postings": [
   {
    "key": "SA|johns hopkins aramco healthcare|cardiac care nurse 2 coronary care|dhahran",
@@ -837,5 +837,7 @@
    "items": [],
    "text_source": "advert read 8 December, not re-read today"
   }
- ]
+ ],
+ "postings_with_items": 17,
+ "title_only": 0
 }

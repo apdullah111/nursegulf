@@ -181,6 +181,73 @@ def prune(dirs):
 
 MIN_SAMPLE=15
 
+def header_for(recs, cc=None):
+    """The file's own account of itself, computed from its records (owner, 2026-12-10).
+
+    A header written by hand said "extracted from the posting read in full" over files whose
+    postings were title-only, and over files where the advert was read but stated no requirement
+    we could assign. Both are the same fault: a claim about work the file does not show. So the
+    sentence is built from the records, and the strongest sentence is unreachable unless every
+    record actually carries the advert text and at least one requirement item.
+    """
+    n = len(recs)
+    title_only = [r for r in recs if str(r.get('text_source', '')).startswith('title-only')]
+    read = [r for r in recs if r not in title_only]
+    with_items = [r for r in recs if r.get('items')]
+    read_no_items = [r for r in read if not r.get('items')]
+    stale = [r for r in recs if 'not re-read' in str(r.get('text_source', ''))]
+    body_read = [r for r in read if r.get('cv_indexable', True)]
+    full = n > 0 and not title_only and len(with_items) == n
+    if n == 0:
+        note = ('No postings are recorded for this country, so there is nothing to rank against. '
+                'The file exists because the country is covered; its emptiness is the feed\'s, not this file\'s.')
+    elif full:
+        note = ('Requirement records for %d postings, each read from its own advert text, each carrying the '
+                'requirement items that advert states. A posting with no record here cannot be ranked.' % n)
+    else:
+        bits = ['%d postings recorded for this country.' % n]
+        if body_read and with_items:
+            bits.append('%d were read from their own advert text and %d of those carry requirement items.'
+                        % (len(body_read), len(with_items)))
+        # No separate sentence when the read produced no items: the clause below already says it.
+        if read_no_items:
+            bits.append('%d were read and the advert stated no requirement we could assign, so they carry no items.'
+                        % len(read_no_items))
+        if title_only:
+            bits.append('%d are title-only: the employer publishes no advert body, so no items are assigned and '
+                        'they are not indexed for ranking. Their titles come from the employer\'s own requisition list.'
+                        % len(title_only))
+        bits.append('A posting with no record here cannot be ranked.')
+        note = ' '.join(bits)
+    sources = sorted({str(r.get('text_source', '')).split(' (')[0] for r in recs if r.get('text_source')})
+    if title_only and len(title_only) == n:
+        source = "the employer's own requisition list; no advert body is published for these postings"
+    else:
+        source = "advert pages on the employers' own boards"
+    if stale:
+        source += '; %d of %d read earlier and not re-read in this build' % (len(stale), n)
+    h = {'source': source, 'full_text': full, 'note': note,
+         'postings_with_items': len(with_items), 'title_only': len(title_only)}
+    # The guard: the strong sentence may only sit on a file where every record supports it.
+    if 'read from its own advert text, each carrying' in note and not full:
+        raise SystemExit('header_for: strong sentence on a file that does not support it')
+    return h
+
+def refresh_headers(dirs):
+    """Rewrite every req-*.json header from its own records, without touching the records."""
+    changed = []
+    for d in dirs:
+        for f in sorted(glob.glob(os.path.join(d, 'req-*.json'))):
+            doc = json.load(open(f))
+            recs = doc.get('postings') or []
+            h = header_for(recs, doc.get('country'))
+            before = {k: doc.get(k) for k in ('source', 'full_text', 'note')}
+            doc.update(h)
+            json.dump(doc, open(f, 'w'), ensure_ascii=False, indent=1)
+            if before != {k: doc.get(k) for k in ('source', 'full_text', 'note')}:
+                changed.append((f, before.get('full_text'), doc['full_text']))
+    return changed
+
 def write_profile(dirs):
     """profile.json is the frequency table the CV page quotes: how many postings in a country ask
     for each requirement. It is derived from the same records, so it is rebuilt with them, and a
@@ -252,10 +319,9 @@ def main():
         made[cc]=recs
         print(cc,'feed',len(rows),'records',len(recs),'no_text',len(miss),miss[:5])
         os.makedirs(OUT,exist_ok=True)
+        head=header_for(recs,cc)
         json.dump({'built_at':datetime.datetime.utcnow().isoformat()+'Z','country':cc,
-          'source':"advert pages on the employers' own boards, fetched today",
-          'full_text':True,
-          'note':'Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.',
+          **head,
           'postings':recs},open(os.path.join(OUT,f'req-{cc}.json'),'w'),ensure_ascii=False,indent=1)
     for cc,recs in made.items():
         feed=[r for r in json.load(open(os.path.join(ROOT,'countries',cc+'.json')))['jobs']]

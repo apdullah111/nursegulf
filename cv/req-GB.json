@@ -1,9 +1,9 @@
 {
  "built_at": "2026-12-09T12:33:10.885655Z",
  "country": "GB",
- "source": "advert pages on the employers' own boards, fetched today",
- "full_text": true,
- "note": "Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.",
+ "source": "advert pages on the employers' own boards",
+ "full_text": false,
+ "note": "160 postings recorded for this country. 160 were read from their own advert text and 156 of those carry requirement items. 4 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
  "postings": [
   {
    "key": "GB|spire healthcare|nursing manager wards|ilford",
@@ -3422,5 +3422,7 @@
    "text_source": "advert body",
    "cv_indexable": true
   }
- ]
+ ],
+ "postings_with_items": 156,
+ "title_only": 0
 }
