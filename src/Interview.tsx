@@ -3,6 +3,7 @@ import {
   IconAlertTriangle, IconArrowLeft, IconBook, IconCheck, IconChevronRight, IconRefresh, IconTarget, IconX,
 } from '@tabler/icons-react';
 import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode , ensureInterviewKey, onInterviewKeyReady, interviewKeyOf } from './interview';
+import { writeStore, type Store } from './progress';
 import { HospitalHero } from './photos';
 import { PhotoGallery } from './gallery';
 import { setInterviewDescription } from './meta';
@@ -329,7 +330,7 @@ const Read = ({ c, find }: { c: Collection; find: (id: string) => Item | undefin
 
 /* ------------------------------------------------------------------ test */
 
-const Test = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string) => void }) => {
+const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: string, m?: string) => void; store: Store; setStore: (s: Store) => void }) => {
   const items = useMemo(() => testable(c), [c]);
   const [at, setAt] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -391,10 +392,27 @@ const Test = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
               className={'iv-opt' + state}
               disabled={answered}
               onClick={async () => {
-                /* The answer comes back from the account database, so the verdict waits for it. */
+                /* The correct option is not in the served bank - it comes back from the account
+                   database, so the verdict waits for it. Then the answer is written into the same
+                   store, and pushed through the same sync path, that the practice items use: before
+                   this, an interview answer was never recorded anywhere, so a reader's interview
+                   progress did not exist. The key is the collection-qualified id, the same id the
+                   answer for this item is served under. */
                 await ensureInterviewKey(item);
+                const right = i === item.correct;
+                const at = Date.now();
+                const next: Store = {
+                  ...store,
+                  answers: { ...store.answers, [interviewKeyOf(item)]: { ok: right, at, pick: i } },
+                };
+                writeStore(next);
+                setStore(next);
+                const auth = (typeof window !== 'undefined' && (window as any).NurseGulfAuth) || null;
+                if (auth && typeof auth.pushNow === 'function') {
+                  try { await auth.pushNow(); } catch (e) { /* the next answer retries the save */ }
+                }
                 setPicked(i);
-                if (i === item.correct) setRight((n) => n + 1);
+                if (right) setRight((n) => n + 1);
               }}
             >
               <span className="iv-opt-mark">
@@ -420,7 +438,7 @@ const Test = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
 
 /* ------------------------------------------------------------------ page */
 
-const CollectionPage = ({ c, go, mode, find }: { c: Collection; go: (n: string, a?: string, m?: string) => void; mode?: string; find: (id: string) => Item | undefined }) => {
+const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection; go: (n: string, a?: string, m?: string) => void; mode?: string; find: (id: string) => Item | undefined; store: Store; setStore: (s: Store) => void }) => {
   const tab = mode === 'test' ? 'test' : 'read';
   const n = itemsOf(c).length;
   /* The head a visitor ends up with carries the same numbers the page renders: the count comes from
@@ -510,20 +528,27 @@ const CollectionPage = ({ c, go, mode, find }: { c: Collection; go: (n: string, 
         </div>
       ) : null}
 
-      {tab === 'test' && n ? <Test c={c} go={go} /> : <Read c={c} find={find} />}
+      {tab === 'test' && n ? <Test c={c} go={go} store={store} setStore={setStore} /> : <Read c={c} find={find} />}
     </div>
   );
 };
 
 /* ------------------------------------------------------------------ hub */
 
+/* The store is passed in by the app so an interview answer lands in the same saved progress the
+   practice items use. The prerendered pages have no store of their own, so it defaults to an empty
+   one there rather than being required. */
+const EMPTY_STORE: Store = { track: 'nclex' as any, answers: {}, mocks: [], mistakes: {} };
+
 export const Interview = ({
-  initial, go, id, mode,
+  initial, go, id, mode, store = EMPTY_STORE, setStore = () => {},
 }: {
   initial?: Bank;
   go: (n: string, a?: string, m?: string) => void;
   id?: string;
   mode?: string;
+  store?: Store;
+  setStore?: (s: Store) => void;
 }) => {
   const [state, setState] = useState<BankState>(initial ? { kind: 'ok', bank: initial } : { kind: 'loading' });
 
@@ -560,7 +585,7 @@ export const Interview = ({
     );
   }
 
-  if (current) return <CollectionPage c={current} go={go} mode={mode} find={find} />;
+  if (current) return <CollectionPage c={current} go={go} mode={mode} find={find} store={store} setStore={setStore} />;
 
   if (state.kind === 'loading') {
     return <div className="iv-wrap"><p className="iv-plain">Loading the bank…</p></div>;

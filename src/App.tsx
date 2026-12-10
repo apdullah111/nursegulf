@@ -1074,7 +1074,7 @@ export function App() {
       case 'documents':
         return <Documents />;
       case 'interview':
-        return <Interview go={go} id={route.arg} mode={route.mode} />;
+        return <Interview go={go} id={route.arg} mode={route.mode} store={store} setStore={setStore} />;
       case 'cv':
         return <Cv />;
       case 'scholarships':
@@ -1668,6 +1668,10 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
      case: a marked answer with an empty rationale reads as a wrong answer, and a session that has
      ended must be named rather than shown as a blank panel. */
   const [keyProblem, setKeyProblem] = useState(false);
+  /* The check now saves the answer to the account before it asks for the explanation, so there is a
+     real wait between the press and the marked answer. The card says so on the button rather than
+     leaving the reader pressing a button that looks ignored. */
+  const [checking, setChecking] = useState(false);
   const [rule, setRule] = useState<SataRule>(() => getSataRule());
   const pickRule = (r: SataRule) => { setSataRule(r); setRule(r); };
 
@@ -1816,21 +1820,44 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
   const setPick = (p: Answer) => setGiven((g) => ({ ...g, [i]: { pick: p, checked: false } }));
 
   const check = async () => {
-    /* The key for this question comes from the account database, and this is the only moment it is
-       asked for: the answer is in, so the key has a reason to leave the server. Signed out, the
-       button opens the account card instead of reaching here. */
-    const gotKey = await ensureKey(q);
-    if (!gotKey) {
-      /* Nothing is marked and nothing is counted: the reader is told the key did not arrive, and
-         told to sign in again, rather than shown an empty rationale under a marked answer. */
-      setKeyProblem(true);
-      return;
+    if (checking) return;
+    setChecking(true);
+    try {
+      /* The order here is the whole point. The key is served only to a reader whose account already
+         holds an answer for this item, so the answer is recorded and saved to the account first and
+         the key is asked for afterwards. Asking first is asking for a refusal: the server has no
+         answer to check against, it answers null, and the reader is shown an empty rationale under
+         a marked answer. Signed out, the button opens the account card instead of reaching here. */
+      const ok = isCorrect(q, pick);
+      const at = Date.now();
+      const nextStore: Store = {
+        ...store,
+        last: { track, section: sectionId },
+        answers: { ...store.answers, [q.id]: { ok, at, pick } },
+        mistakes: trackAnswer(store.mistakes || {}, q, ok, at),
+      };
+      /* Written straight to storage rather than waiting for the effect that mirrors React state, so
+         the save that the key depends on has already happened when it is asked for. */
+      writeStore(nextStore);
+      setStore(nextStore);
+      const auth = (typeof window !== 'undefined' && (window as any).NurseGulfAuth) || null;
+      if (auth && typeof auth.pushNow === 'function') {
+        try { await auth.pushNow(); } catch (e) { /* the key fetch below reports a save that failed */ }
+      }
+      const gotKey = await ensureKey(q);
+      if (!gotKey) {
+        /* The answer is saved but the rationale did not arrive: nothing is marked and nothing is
+           counted, and the reader is told, rather than shown an empty rationale under a marked
+           answer. */
+        setKeyProblem(true);
+        return;
+      }
+      setKeyProblem(false);
+      setGiven((g) => ({ ...g, [i]: { pick, checked: true } }));
+      setCorrectCount((c) => c + (ok ? 1 : 0));
+    } finally {
+      setChecking(false);
     }
-    setKeyProblem(false);
-    const ok = isCorrect(q, pick);
-    setGiven((g) => ({ ...g, [i]: { pick, checked: true } }));
-    setCorrectCount((c) => c + (ok ? 1 : 0));
-    setStore((s: Store) => ({ ...s, last: { track, section: sectionId }, answers: { ...s.answers, [q.id]: { ok, at: Date.now(), pick } }, mistakes: trackAnswer(s.mistakes || {}, q, ok, Date.now()) }));
   };
 
   const advance = () => {
@@ -1892,7 +1919,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
         <div className="actions">
           <button className="btn s" onClick={back} disabled={i === 0}>Previous</button>
           {!checked
-            ? <button className="btn p" data-gate="" data-auth-open="" disabled={signedOut ? false : pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0)) || short} onClick={signedOut ? () => openAccountCard('signin') : check}><LockedLabel lockedText="Sign in to answer">{short && need !== null ? `Select ${need - pickedN} more` : pick === null ? 'Choose an answer' : 'Check answer'}</LockedLabel></button>
+            ? <button className="btn p" data-gate="" data-auth-open="" aria-busy={checking} disabled={checking || (signedOut ? false : pick === null || (Array.isArray(pick) && !pick.some((x) => x >= 0)) || short)} onClick={signedOut ? () => openAccountCard('signin') : check}><LockedLabel lockedText="Sign in to answer">{checking ? 'Saving your answer…' : short && need !== null ? `Select ${need - pickedN} more` : pick === null ? 'Choose an answer' : 'Check answer'}</LockedLabel></button>
             : <button className="btn p" onClick={advance}>{i + 1 === set.length ? 'See result' : 'Next question'} <IconArrowRight size={18} /></button>}
         </div>
       </div>
