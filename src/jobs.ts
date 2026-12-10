@@ -32,6 +32,9 @@ export type Job = {
   deadline: string;
   /** every requisition this card stands for, when one board published the same job more than once */
   requisitions?: Job[];
+  /** the feed's own warning that the board may have taken this requisition down. A fact about the
+      sweep, and it decides nothing except that this row never becomes the card for its group. */
+  possiblyClosed?: boolean;
   /** the date the link sweep last probed this posting's URL, from the feed's own record.
       A fact about the check, not a claim that the posting is still open. */
   last_checked: string;
@@ -138,6 +141,7 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
         url,
         posted: str(j?.posted),
         deadline: str(j?.deadline),
+        possiblyClosed: j?.possibly_closed === true,
         last_checked: str(j?.last_checked),
         source: str(j?.source),
         sector: str(j?.sector),
@@ -241,6 +245,14 @@ const closingValue = (j: Job) => {
 };
 
 /** soonest closing date first; a row with no closing date sorts after every dated one */
+/** The card for a group of requisitions: one the sweep did not flag comes before one it did, then
+    the newest posted date, then the URL so the order is stable. A row with no posted date sorts
+    behind any row that has one, because "unknown" is not "recent". */
+export const byCardOrder = (a: Job, b: Job) =>
+  Number(!!a.possiblyClosed) - Number(!!b.possiblyClosed)
+  || (b.posted || '').localeCompare(a.posted || '')
+  || a.url.localeCompare(b.url);
+
 export const byClosingSoonest = (a: Job, b: Job) =>
   (closingValue(a) === closingValue(b) ? 0 : closingValue(a) < closingValue(b) ? -1 : 1) || a.url.localeCompare(b.url);
 
@@ -287,7 +299,13 @@ export function groupRequisitions(jobs: Job[]): Job[] {
   for (const key of order) {
     const g = groups.get(key) as Job[];
     if (g.length === 1) { out.push(g[0]); continue; }
-    const sorted = [...g].sort(byClosingSoonest);
+    /* Which requisition speaks for the group. It used to be byClosingSoonest, which compares
+       closing dates and then URLs - so a group with no closing dates anywhere fell through to the
+       URL and the survivor was arbitrary. That is how the Vivantes Pflegefachassistenz card came to
+       read "posted 5 Jun 2026" with a link the sweep had flagged possibly_closed, while the same role
+       re-advertised on 7 Dec sat inside the expander. The card is now the newest posted row, and a
+       row the sweep flagged possibly_closed never wins over one it did not. */
+    const sorted = [...g].sort(byCardOrder);
     out.push({ ...sorted[0], requisitions: sorted });
   }
   return out;
