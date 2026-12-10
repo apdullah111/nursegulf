@@ -42,9 +42,9 @@
    "stem": "A nurse receives handover on four patients. Which finding should be assessed first?",
    "options": [
     "A patient with a new blood pressure of 84/50 mmHg and cool skin",
-    "A patient wanting help to write a letter",
-    "A patient requesting a different meal",
-    "A patient asking for a sleeping tablet"
+    "A patient wanting help to write a long letter home",
+    "A patient requesting a different meal from the hospital menu today",
+    "A patient asking for a sleeping tablet tonight"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -120,9 +120,9 @@
    "stem": "Which factor most affects the safety of a nurse's patient allocation?",
    "options": [
     "The acuity of the patients matched to the nurse's competence",
-    "The nurse's length of service only",
-    "The number of beds on the ward",
-    "The distance from the nurses' station"
+    "The nurse's length of service only, in years on the ward",
+    "The number of beds on the ward that day",
+    "The distance from the nurses' station to the bed in question"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -171,10 +171,10 @@
    "item_type": "mcq",
    "stem": "A ward has repeated delays in giving time-critical antibiotics. What should the nurse manager do first?",
    "options": [
-    "Wait for the next accreditation visit",
-    "Add another signature to the order",
+    "Wait for the next accreditation visit to fix it",
+    "Add another signature to the order form",
     "Map the process to find where the delay occurs",
-    "Ask staff to try harder"
+    "Ask the staff to try harder next time"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -197,10 +197,10 @@
    "item_type": "mcq",
    "stem": "A patient's family asks the nurse not to discuss the diagnosis with the patient, who is competent. What should the nurse do?",
    "options": [
-    "Tell the patient the family's exact words",
-    "Explore the family's concern and support the patient's right to information",
-    "Refuse to speak to the family at all",
-    "Agree to keep the diagnosis secret"
+    "Tell the patient the family's exact words to him, word for word today",
+    "Explore the family's concern and support the patient's rights",
+    "Refuse to speak to the family at all about it",
+    "Agree to keep the diagnosis a secret from him for now"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -224,9 +224,9 @@
    "stem": "Which record entry reflects correct practice after a patient fall?",
    "options": [
     "Time found, position, injuries, observations, who was informed and actions taken",
-    "Patient was careless and fell again",
-    "Patient fell, no harm, nothing else to add",
-    "The fall was the assistant's fault"
+    "Patient was careless and fell again on the ward last night again",
+    "Patient fell, no harm done at all, nothing else to add to the incident report today",
+    "The fall was the assistant's fault entirely and nothing else"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -275,10 +275,10 @@
    "item_type": "mcq",
    "stem": "A patient is prescribed regular paracetamol and a codeine combination. Why should the nurse check the combined dose?",
    "options": [
-    "The combination is always unsafe",
-    "Paracetamol has no maximum dose",
-    "Codeine cancels the paracetamol",
-    "Paracetamol is present in both and the total must stay within the safe limit"
+    "The combination is always unsafe to take together",
+    "Paracetamol has no maximum dose at all for adults today",
+    "Codeine cancels out the paracetamol entirely",
+    "Paracetamol is in both and the total must be watched"
    ],
    "correct_index": 3,
    "correct_indices": [
@@ -302,9 +302,9 @@
    "stem": "A patient on an ACE inhibitor develops a persistent dry cough. What should the nurse do?",
    "options": [
     "Report it so the prescriber can consider an alternative",
-    "Double the dose to settle the cough",
-    "Stop the medicine permanently without advice",
-    "Reassure that the cough will always resolve"
+    "Double the dose yourself to settle the cough very quickly",
+    "Stop the medicine permanently without any advice",
+    "Reassure him that the cough will always resolve"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -327,10 +327,10 @@
    "item_type": "mcq",
    "stem": "A patient with type 2 diabetes on insulin has a glucose of 52 mg/dL and is drowsy but able to swallow. What should the nurse do first?",
    "options": [
-    "Give a dose of long-acting insulin",
-    "Give the next insulin dose",
-    "Give 15 g of fast-acting carbohydrate and recheck in fifteen minutes",
-    "Wait for the next scheduled glucose check"
+    "Give a dose of the long-acting insulin now",
+    "Give the next insulin dose early tonight",
+    "Give 15 g of fast carbohydrate and recheck in 15 minutes",
+    "Wait for the next scheduled glucose check at the desk now"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -363,9 +363,9 @@
    "stem": "Which finding should the nurse report before giving a prescribed antibiotic?",
    "options": [
     "A mild rash from a different drug class last year",
-    "A dislike of tablets",
-    "A documented anaphylactic reaction to a related antibiotic",
-    "A preference for liquid medicine"
+    "A dislike of taking tablets",
+    "A documented anaphylaxis to a related antibiotic",
+    "A preference for liquid medicine only"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -388,10 +388,10 @@
    "item_type": "mcq",
    "stem": "A patient is starting amiodarone. Which monitoring should the nurse expect?",
    "options": [
-    "Only blood glucose",
-    "Only a weekly weight",
+    "Only the blood glucose each morning",
+    "Only a weekly weight check and nothing else",
     "Thyroid, liver and lung function checks",
-    "Only a urine culture"
+    "Only a urine culture each week"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -414,10 +414,10 @@
    "item_type": "mcq",
    "stem": "A patient with reduced kidney function is prescribed a medicine cleared by the kidneys. What should the nurse expect?",
    "options": [
-    "Dosing only when symptoms appear",
-    "The usual dose unchanged",
+    "Dosing only when the symptoms appear",
+    "The usual dose left completely unchanged for him",
     "A reduced dose or longer interval as prescribed",
-    "A doubled dose"
+    "A doubled dose each time for him"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -442,8 +442,8 @@
    "options": [
     "A prescribed bowel regimen alongside the opioid",
     "No treatment until the patient complains of pain",
-    "A fluid restriction",
-    "A higher opioid dose"
+    "A strict fluid restriction",
+    "A higher opioid dose than he has now"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -466,9 +466,9 @@
    "item_type": "mcq",
    "stem": "A patient with an ST elevation myocardial infarction develops crackles and breathlessness. What should the nurse do first?",
    "options": [
-    "Encourage the patient to drink fluids",
+    "Encourage the patient to drink more fluids",
     "Lay the patient flat to improve perfusion",
-    "Give a prescribed diuretic without assessment",
+    "Give a prescribed diuretic without any assessment of the patient",
     "Sit the patient upright, give prescribed oxygen and report"
    ],
    "correct_index": 3,
@@ -492,10 +492,10 @@
    "item_type": "mcq",
    "stem": "A patient with a pituitary tumour has a urine output of 500 mL/hour and a rising sodium. What should the nurse do first?",
    "options": [
-    "Encourage the patient to drink more water",
-    "Restrict all fluids",
+    "Encourage the patient to drink more water than usual",
+    "Restrict all his fluids to a litre a day",
     "Give a prescribed diuretic",
-    "Report immediately and monitor fluid balance closely"
+    "Report immediately and monitor his fluid balance"
    ],
    "correct_index": 3,
    "correct_indices": [
@@ -520,8 +520,8 @@
    "options": [
     "Give a prescribed iron tablet with tea",
     "Pace activities and report worsening breathlessness",
-    "Restrict fluids",
-    "Encourage vigorous exercise to build stamina"
+    "Restrict his fluids strictly each day",
+    "Encourage vigorous exercise to build up his stamina again"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -544,10 +544,10 @@
    "item_type": "mcq",
    "stem": "A patient with a tracheostomy has thick secretions and difficulty clearing them. What should the nurse do first?",
    "options": [
-    "Humidify the airway and encourage coughing, suctioning as needed",
-    "Reduce fluid intake to dry the secretions",
-    "Suction every fifteen minutes regardless",
-    "Remove the inner cannula permanently"
+    "Humidify the airway, encourage coughing and suction as needed",
+    "Reduce his fluid intake so that all the secretions dry up completely",
+    "Suction him every fifteen minutes regardless",
+    "Remove the inner cannula permanently and observe"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -570,10 +570,10 @@
    "item_type": "mcq",
    "stem": "A surgical wound is red, warm and has purulent discharge with a fever. What should the nurse do first?",
    "options": [
-    "Report for suspected wound infection and obtain the prescribed culture",
-    "Reassure that this is normal healing",
-    "Irrigate with alcohol",
-    "Apply a tight dressing and observe"
+    "Report for a suspected infection and obtain the culture",
+    "Reassure him that this is just normal healing",
+    "Irrigate the wound with alcohol and redress it every day",
+    "Apply a tight dressing and observe it closely"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -598,8 +598,8 @@
    "options": [
     "Sleep as little as possible to avoid seizures",
     "Take showers rather than baths and avoid swimming alone",
-    "Stop the medicine once a month is seizure free",
-    "Drive as normal without any review"
+    "Stop the medicine once a whole month has been seizure free",
+    "Drive as normal without any review at all"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -622,10 +622,10 @@
    "item_type": "mcq",
    "stem": "Which finding suggests a patient is at risk of a fall from orthostatic hypotension?",
    "options": [
-    "A lying blood pressure of 150/90 mmHg",
+    "A lying blood pressure of 150/90 mmHg taken while he is at rest in bed",
     "A drop in systolic pressure of 20 mmHg on standing with dizziness",
-    "A weight gain of 1 kg in a week",
-    "A pulse of 70/min while resting"
+    "A weight gain of 1 kg in a week while at home",
+    "A pulse of 70 beats a minute while resting"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -648,10 +648,10 @@
    "item_type": "mcq",
    "stem": "A patient has an indwelling catheter and develops a fever with flank pain. What should the nurse do first?",
    "options": [
-    "Document the fever and recheck in four hours",
+    "Document the fever and recheck it again in four hours from now",
     "Report and obtain the prescribed urine culture and antibiotics",
-    "Encourage cranberry juice only",
-    "Remove the catheter and observe"
+    "Encourage cranberry juice only and nothing else at all",
+    "Remove the catheter and observe the urine output"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -674,9 +674,9 @@
    "item_type": "mcq",
    "stem": "A patient scheduled for surgery has had nothing by mouth since midnight and has a glucose of 58 mg/dL. What should the nurse do first?",
    "options": [
-    "Give a full breakfast",
-    "Send the patient to theatre as scheduled",
-    "Ignore it because fasting is expected",
+    "Give him a full breakfast before theatre",
+    "Send the patient to theatre as scheduled this morning anyway",
+    "Ignore it because fasting is expected before surgery",
     "Report to the team and treat the hypoglycaemia as prescribed"
    ],
    "correct_index": 3,
@@ -700,10 +700,10 @@
    "item_type": "mcq",
    "stem": "A patient with a new tracheostomy is being discharged. Which finding must be reported before discharge?",
    "options": [
-    "A stable oxygen saturation on room air",
-    "A cough that clears secretions",
+    "A stable oxygen saturation on room air at rest for the whole day",
+    "A cough that clears the secretions well",
     "Increasing breathlessness with new bleeding around the stoma",
-    "A healed stoma site with no redness"
+    "A healed stoma site with no redness around the edge of it"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -726,10 +726,10 @@
    "item_type": "mcq",
    "stem": "A patient is prescribed two medicines that both lower blood pressure. What should the nurse monitor?",
    "options": [
-    "Only the blood glucose",
+    "Only the blood glucose before breakfast each morning",
     "Blood pressure and symptoms of dizziness on standing",
-    "Only the temperature",
-    "Only the respiratory rate"
+    "Only the temperature in the morning",
+    "Only the respiratory rate at rest"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -752,10 +752,10 @@
    "item_type": "mcq",
    "stem": "At which point in a procedure should the nurse remove gloves?",
    "options": [
-    "After seeing two more patients",
-    "Immediately after the task and before touching other surfaces",
-    "At the end of the shift",
-    "Only when visibly soiled"
+    "After seeing two more patients on the ward round today there",
+    "Immediately after the task and before touching anything",
+    "At the end of the shift at the desk",
+    "Only when the gloves are visibly soiled"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -779,9 +779,9 @@
    "stem": "Which action is correct for a patient found on the floor after an unwitnessed fall?",
    "options": [
     "Do not move them, assess for injury and call for help",
-    "Leave them to fetch the hoist alone",
-    "Lift them straight back into bed",
-    "Ask them to stand and walk"
+    "Leave them on the floor and go to fetch the hoist on your own",
+    "Lift them straight back into bed by the arms",
+    "Ask them to stand and walk back to bed"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -804,10 +804,10 @@
    "item_type": "mcq",
    "stem": "Which patient requires the most urgent review of oxygen therapy?",
    "options": [
-    "A patient on 2 L/min who is comfortable",
+    "A patient on 2 L/min who is comfortable at rest",
     "A patient whose saturation is 96% on 1 L/min",
-    "A patient asking for the nasal prongs to be adjusted",
-    "A patient with COPD whose oxygen has been increased to 6 L/min and who is now drowsy"
+    "A patient asking for the nasal prongs to be adjusted a little bit",
+    "A patient with COPD whose oxygen is at 6 L/min and who is drowsy"
    ],
    "correct_index": 3,
    "correct_indices": [
@@ -830,10 +830,10 @@
    "item_type": "mcq",
    "stem": "Which patient needs a hoist rather than a manual transfer?",
    "options": [
-    "A patient who walks with a stick",
-    "A patient who cannot bear weight and cannot follow instructions",
-    "A patient who can stand with a frame",
-    "A patient who can pivot with one assistant"
+    "A patient who walks with a stick at home on his own",
+    "A patient who cannot bear weight or follow instructions",
+    "A patient who can stand with a frame beside the bed",
+    "A patient who can pivot with one assistant helping him to stand"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -883,7 +883,7 @@
    "stem": "A patient whose partner died last month says she cannot stop thinking about it. What should the nurse do?",
    "options": [
     "Suggest she stop talking about it",
-    "Change the subject to something happier",
+    "Change the subject to something happier for her sake",
     "Listen and explore how she is coping and sleeping",
     "Tell her to move on"
    ],
@@ -935,8 +935,8 @@
    "stem": "A patient with anxiety has hyperventilated and reports tingling in the hands. What should the nurse do first?",
    "options": [
     "Calmly coach slow breathing and stay with the patient",
-    "Give oxygen at high flow",
-    "Tell the patient to breathe faster",
+    "Give oxygen at high flow through a mask",
+    "Tell the patient that she needs to breathe much faster now",
     "Leave the patient alone to settle"
    ],
    "correct_index": 0,
@@ -963,7 +963,7 @@
     "Support ventilation and give the prescribed naloxone",
     "Give another opioid dose",
     "Encourage the patient to walk",
-    "Leave the patient to sleep it off"
+    "Leave the patient alone in the bed to sleep the effects off"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -989,7 +989,7 @@
     "Let us talk about something else",
     "Tell me more about what makes you feel that way",
     "You should not feel like that",
-    "Your family loves you so it is not true"
+    "Your family loves you so it cannot possibly be true"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -1064,10 +1064,10 @@
    "item_type": "mcq",
    "stem": "Which patient is at highest risk of a moisture-associated skin injury?",
    "options": [
-    "A patient with a dry surgical wound",
-    "A patient who is mobile and continent",
+    "A patient with a dry surgical wound on the abdomen with no drains",
+    "A patient who is mobile and fully continent",
     "A patient with diarrhoea and urinary incontinence who is immobile",
-    "A patient using a walking frame"
+    "A patient using a walking frame to get about the ward"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -1090,9 +1090,9 @@
    "item_type": "mcq",
    "stem": "How often should mouth care be given to a patient who is nil by mouth?",
    "options": [
-    "Once a day",
-    "Only when the patient asks",
-    "Twice a week",
+    "Once a day at the same time each morning",
+    "Only when the patient asks for it",
+    "Twice a week on a Monday and a Thursday",
     "At least every two to four hours"
    ],
    "correct_index": 3,
@@ -1168,10 +1168,10 @@
    "item_type": "mcq",
    "stem": "Which patient should be screened for depression in primary care?",
    "options": [
-    "An adult attending for a sprain",
+    "An adult attending the clinic for a sprain",
     "An adult with fatigue and loss of interest for several weeks",
-    "A child with a cough",
-    "An adult requesting a travel vaccine"
+    "A child with a cough for three days",
+    "An adult requesting a travel vaccine before a holiday abroad"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -1194,9 +1194,9 @@
    "item_type": "mcq",
    "stem": "Which advice best supports a healthy diet in an older adult living alone?",
    "options": [
-    "Skip meals to save money",
-    "Avoid all protein to protect the kidneys",
-    "Rely only on tea and toast",
+    "Skip meals in order to save money for the other things he needs",
+    "Avoid all protein in order to protect the kidneys",
+    "Rely only on tea and toast for most of the week",
     "Plan simple meals with protein at each meal and keep hydrated"
    ],
    "correct_index": 3,
@@ -1246,7 +1246,7 @@
    "item_type": "mcq",
    "stem": "A patient's home blood pressure readings are consistently 150/95 mmHg. What should the nurse advise?",
    "options": [
-    "Change the medicine without advice",
+    "Change the dose of the medicine without asking anyone",
     "Stop measuring because the readings are consistent",
     "Reduce salt only and ignore the readings",
     "Book a review for assessment and possible treatment"
@@ -1272,10 +1272,10 @@
    "item_type": "mcq",
    "stem": "Which advice about condom use is correct?",
    "options": [
-    "Condoms are only needed for one partner",
-    "Use a condom consistently and correctly to reduce infection and pregnancy risk",
-    "Use two condoms at once for extra protection",
-    "Use oil-based lubricant with latex condoms"
+    "Condoms are only needed with one partner at a time, not every time",
+    "Use condoms correctly and consistently to reduce infection and pregnancy",
+    "Use two condoms at once to give extra protection against infection every time",
+    "Use an oil-based lubricant with latex condoms for comfort"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -1298,9 +1298,9 @@
    "item_type": "mcq",
    "stem": "Which group should receive the annual influenza vaccine?",
    "options": [
-    "Only people who work in offices",
-    "Only people who have never had flu",
-    "Only children under five",
+    "Only the people who work in large open-plan offices",
+    "Only the people who have never had flu before in their life",
+    "Only the children who are under five years of age",
     "Adults aged 65 and over and those with chronic conditions"
    ],
    "correct_index": 3,

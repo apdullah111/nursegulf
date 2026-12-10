@@ -42,10 +42,10 @@
    "item_type": "mcq",
    "stem": "A colleague wants to photograph a client's wound for the teaching file. What should the nurse check first?",
    "options": [
-    "That the client has agreed to the photograph and that the ward policy is followed",
-    "That the client's face is not in the picture",
-    "That the camera belongs to the hospital",
-    "That the wound looks impressive enough to teach from"
+    "That the client has agreed to the photograph and ward policy is followed",
+    "That the client's face is not in the picture at all",
+    "That the camera actually belongs to the hospital",
+    "That the wound looks impressive enough to teach from in a teaching session later"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -94,10 +94,10 @@
    "item_type": "mcq",
    "stem": "What does the nurse do when preparing a client's body after death?",
    "options": [
-    "Leave the body for the mortuary staff to prepare",
-    "Discuss the death with other clients to prepare them",
+    "Leave the body for the mortuary staff to prepare later on",
+    "Discuss the death with the other clients on the ward in order to prepare them",
     "Follow policy and local custom, treat him with dignity and support the family",
-    "Remove all his belongings before the family arrive"
+    "Remove all of his belongings from the bed before the family arrive"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -120,10 +120,10 @@
    "item_type": "mcq",
    "stem": "The laboratory telephones a critically low potassium result at night. What should the nurse do?",
    "options": [
-    "Wait for the result to appear on the computer",
-    "Ask the laboratory to repeat it before telling anyone",
+    "Wait for the result to appear on the computer screen",
+    "Ask the laboratory to repeat the test before telling anyone else at all",
     "Write the value, read it back, and escalate to the provider at once",
-    "Note it on the chart for the morning round"
+    "Note it on the chart for the morning ward round"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -235,9 +235,9 @@
    ],
    "explanation_correct": "These antibiotics make the skin burn more easily, so covering up and sunscreen prevent a reaction.",
    "explanations_wrong": {
-    "3": "Sun does not improve the drug's effect.",
     "0": "A sunbed causes the same reaction.",
-    "1": "Everyday sun exposure also matters."
+    "1": "Everyday sun exposure also matters.",
+    "3": "Sun does not improve the drug's effect."
    },
    "key_point": "Photosensitive antibiotic: cover up and use sunscreen.",
    "id": "nclex-1128"
@@ -276,10 +276,10 @@
    "item_type": "mcq",
    "stem": "What does the nurse do with a shared stethoscope between clients?",
    "options": [
-    "Use it only on clients without infection",
+    "Use it only on clients who have no infection",
     "Clean it with the prescribed wipe before each use",
-    "Hang it around the neck between clients",
-    "Wipe it at the end of the shift"
+    "Hang it around the neck between clients on the round",
+    "Wipe it with a dry cloth at the end of the shift"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -302,10 +302,10 @@
    "item_type": "mcq",
    "stem": "Which site does the nurse choose for an adult's routine intramuscular vaccination?",
    "options": [
-    "The abdominal wall",
-    "The buttock",
+    "The outer aspect of the abdominal wall",
+    "The upper outer quadrant of the buttock",
     "The deltoid muscle of the upper arm",
-    "The front of the thigh"
+    "The front of the thigh, midway down"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -328,9 +328,9 @@
    "item_type": "mcq",
    "stem": "Six hours after surgery the nurse finds the wound site swollen, tense and oozing blood. What should the nurse do?",
    "options": [
-    "Remove the dressing and squeeze out the collection",
-    "Reassure him that swelling is normal at this stage",
-    "Apply heat to the area to disperse it",
+    "Remove the dressing and squeeze out the collection of blood immediately",
+    "Reassure him that the swelling is normal at this stage of healing",
+    "Apply heat to the area to disperse the collection",
     "Apply pressure as prescribed, check the vital signs and report at once"
    ],
    "correct_index": 3,
@@ -354,10 +354,10 @@
    "item_type": "mcq",
    "stem": "A client receiving chemotherapy has a temperature of 38.1 C. What should the nurse do?",
    "options": [
-    "Apply cool compresses and record the result",
-    "Wait for the next scheduled blood test",
+    "Apply cool compresses and record the result each time",
+    "Wait for the next scheduled blood test in the morning at about eight o'clock",
     "Report it immediately as a possible infection needing urgent treatment",
-    "Give paracetamol and reassess in four hours"
+    "Give paracetamol and reassess him again in four hours"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -381,9 +381,9 @@
    "stem": "What does the nurse teach a client who uses a wheelchair all day?",
    "options": [
     "Lift himself off the seat for a few seconds every fifteen minutes",
-    "Use a soft cushion and stay in one position",
-    "Sit still to keep the skin from shearing",
-    "Lean forward once every four hours"
+    "Use a soft cushion and stay in one position for the whole of the day",
+    "Sit still to keep the skin from shearing on the seat",
+    "Lean forward once every four hours in the chair"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -406,7 +406,7 @@
    "item_type": "mcq",
    "stem": "A young man has sudden severe testicular pain with nausea and a high riding testis. What should the nurse do?",
    "options": [
-    "Apply a warm compress and reassess in an hour",
+    "Apply a warm compress and reassess him in an hour",
     "Give an analgesic and send him home",
     "Ask him to walk around to see if the pain eases",
     "Report it immediately for urgent surgical review"
@@ -432,9 +432,9 @@
    "item_type": "mcq",
    "stem": "A client with a high spinal cord injury has a low blood pressure with a pulse of 48/min and warm dry skin. What does this suggest?",
    "options": [
-    "Hypovolaemic shock from bleeding",
-    "Septic shock from infection",
-    "Anaphylactic shock from a drug",
+    "Hypovolaemic shock from internal bleeding he has had",
+    "Septic shock from a severe infection",
+    "Anaphylactic shock from a drug reaction",
     "Neurogenic shock from loss of sympathetic tone"
    ],
    "correct_index": 3,
@@ -459,8 +459,8 @@
    "stem": "A client reports sudden severe eye pain with blurred vision and halos around lights. What should the nurse do?",
    "options": [
     "Report it immediately as an emergency needing urgent eye review",
-    "Give the prescribed analgesic and dim the lights",
-    "Reassure him that halos are a normal ageing change",
+    "Give the prescribed analgesic and dim the ward lights",
+    "Reassure him that halos are just a normal ageing change in the eye",
     "Apply a warm compress and reassess in the morning"
    ],
    "correct_index": 0,
@@ -484,10 +484,10 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a woman who has received an invitation for breast screening?",
    "options": [
-    "Screening is only for women with a family history",
+    "Screening is only for the women with a strong family history of breast cancer",
     "Attend the appointment her local programme offers, even without symptoms",
-    "Attend only if she has found a lump",
-    "A mammogram prevents breast cancer"
+    "Attend only if she has found a lump in her breast",
+    "A mammogram prevents breast cancer from ever developing in women"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -521,8 +521,8 @@
    ],
    "explanation_correct": "Daytime sleepiness with loud snoring points to sleep apnoea, which affects the heart and driving safety if untreated.",
    "explanations_wrong": {
-    "1": "Extra sleep does not treat the cause.",
     "0": "Untreated apnoea carries real risks.",
+    "1": "Extra sleep does not treat the cause.",
     "3": "Sleeping on the back usually worsens it."
    },
    "key_point": "Snoring with daytime sleepiness: assess for apnoea.",
@@ -536,10 +536,10 @@
    "item_type": "mcq",
    "stem": "A woman eight days after birth says she feels hopeless and cannot stop crying. What should the nurse do?",
    "options": [
-    "Tell her to get more sleep and it will pass",
+    "Tell her to get more sleep and that it will pass on its own",
     "Take her seriously, ask about thoughts of harm and refer her for assessment",
     "Wait until her six week review to mention it",
-    "Reassure her that all new mothers feel like this"
+    "Reassure her that all new mothers feel exactly like this at first and that it settles"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -563,9 +563,9 @@
    "stem": "A client mentions he has lost his wages gambling again. What is the best response?",
    "options": [
     "Tell him gambling is a waste of money",
-    "Advise him to gamble only what he can afford",
+    "Advise him to gamble only with the money that he can afford to lose each week",
     "Explore how it is affecting him and offer referral to specialist support",
-    "Change the subject to keep the mood light"
+    "Change the subject to something else to keep the mood light"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -614,10 +614,10 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a client about cleaning his ears?",
    "options": [
-    "Syringe the ear at home whenever it feels blocked",
-    "Use a cotton bud to remove wax each week",
+    "Syringe the ear at home whenever it feels blocked or full of wax",
+    "Use a cotton bud to remove the wax each week",
     "Clean the outer ear only and never put objects into the canal",
-    "Insert a hair grip to clear the canal"
+    "Insert a hair grip into the canal to clear the wax"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -640,10 +640,10 @@
    "item_type": "mcq",
    "stem": "How does the nurse change the linen under a client who cannot get out of bed?",
    "options": [
-    "Pull the sheet from under him without moving him",
-    "Leave the bottom sheet until he can get up",
-    "Ask him to lift himself while she pulls the sheet quickly",
-    "Roll him to one side, change that half, then roll him to the other side and finish"
+    "Pull the sheet from under him without moving him at all first",
+    "Leave the bottom sheet until he can get up out of bed",
+    "Ask him to lift himself up off the bed while she pulls the sheet out quickly",
+    "Roll him to one side, change that half, then roll him and finish"
    ],
    "correct_index": 3,
    "correct_indices": [
