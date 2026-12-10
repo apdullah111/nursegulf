@@ -12,48 +12,45 @@ export type Destination = {
   name: string;
   route: string;
   documented: boolean;
-  /** whether cv/req-<code>.json is published for this destination. False means the page does not
-      ask for a file that does not exist: it says so instead, and the console stays clean. */
-  requirementSet: boolean;
   note: string;
 };
 
 export const DESTINATIONS: Destination[] = [
   { code: 'SA', name: 'Saudi Arabia', route: 'SCFHS classification, then the SNLE', documented: true,
-    requirementSet: true, note: 'Scored against the SCFHS classification, and against what the postings we can read actually ask for.' },
+    note: 'Scored against the SCFHS classification, and against what the postings we can read actually ask for.' },
   { code: 'AE', name: 'United Arab Emirates', route: 'DHA or DOH licensing', documented: false,
-    requirementSet: true, note: 'This site has no guide to UAE licensing yet, so what DHA or DOH requires is not scored here. Everything else is scored against what the UAE postings we can read actually ask for.' },
+    note: 'This site has no guide to UAE licensing yet, so what DHA or DOH requires is not scored here. Everything else is scored against what the UAE postings we can read actually ask for.' },
   { code: 'QA', name: 'Qatar', route: 'QCHP registration', documented: false,
-    requirementSet: false, note: 'This site has no guide to Qatar registration yet, so what QCHP requires is not scored here.' },
+    note: 'This site has no guide to Qatar registration yet, so what QCHP requires is not scored here.' },
   // The five destinations below have a requirement file published in cv/ and had no chip, so
   // nothing on the page could ask for them: content a reader could not reach. Their notes do not
   // name a regulator, because the site has no guide for these countries yet and a wrong regulator
   // is worse than an unnamed one. Naming them is a separate pass, from primary sources.
   { code: 'KW', name: 'Kuwait', route: 'Ministry of Health licence', documented: false,
-    requirementSet: true, note: 'This site has no guide to Kuwait registration yet, so what the Ministry of Health requires is not scored here. Everything else is scored against what the Kuwait postings in the feed actually ask for.' },
+    note: 'This site has no guide to Kuwait registration yet, so what the Ministry of Health requires is not scored here. Everything else is scored against what the Kuwait postings in the feed actually ask for.' },
   // The NHRA licensing procedure page this note rests on is the same page the interview bank's
   // three nursing items cite. If it moves, both break: the note here and those citations.
   { code: 'BH', name: 'Bahrain', route: 'NHRA licence', documented: false,
-    requirementSet: true, note: 'This site has no guide to Bahrain registration yet, so what the NHRA requires is not scored here. Everything else is scored against what the Bahrain postings in the feed actually ask for.' },
+    note: 'This site has no guide to Bahrain registration yet, so what the NHRA requires is not scored here. Everything else is scored against what the Bahrain postings in the feed actually ask for.' },
   { code: 'OM', name: 'Oman', route: 'Ministry of Health licence', documented: false,
-    requirementSet: true, note: 'This site has no guide to Oman registration yet, so what the Ministry of Health requires is not scored here. Everything else is scored against what the Oman postings in the feed actually ask for.' },
+    note: 'This site has no guide to Oman registration yet, so what the Ministry of Health requires is not scored here. Everything else is scored against what the Oman postings in the feed actually ask for.' },
   { code: 'JO', name: 'Jordan', route: 'Jordanian Nursing Council registration', documented: false,
-    requirementSet: true, note: 'This site has no guide to Jordan registration yet, so what the Jordanian Nursing Council requires is not scored here. Everything else is scored against what the Jordan postings in the feed actually ask for.' },
+    note: 'This site has no guide to Jordan registration yet, so what the Jordanian Nursing Council requires is not scored here. Everything else is scored against what the Jordan postings in the feed actually ask for.' },
   { code: 'LB', name: 'Lebanon', route: 'Ministry of Public Health licence', documented: false,
-    requirementSet: true, note: 'This site has no guide to Lebanon registration yet, so what the Ministry of Public Health requires is not scored here. Licensed nurses belong to the Order of Nurses in Lebanon. Everything else is scored against what the Lebanon postings in the feed actually ask for.' },
+    note: 'This site has no guide to Lebanon registration yet, so what the Ministry of Public Health requires is not scored here. Licensed nurses belong to the Order of Nurses in Lebanon. Everything else is scored against what the Lebanon postings in the feed actually ask for.' },
   { code: 'GB', name: 'United Kingdom', route: 'NMC registration', documented: false,
-    requirementSet: true, note: 'This site has no guide to UK registration yet, so what the NMC requires is not scored here. Everything else is scored against what the UK postings in the feed actually ask for.' },
+    note: 'This site has no guide to UK registration yet, so what the NMC requires is not scored here. Everything else is scored against what the UK postings in the feed actually ask for.' },
   { code: 'SG', name: 'Singapore', route: 'Singapore Nursing Board registration', documented: false,
-    requirementSet: true, note: 'This site has no guide to Singapore registration yet, so what the Singapore Nursing Board requires is not scored here. Everything else is scored against what the Singapore postings in the feed actually ask for.' },
+    note: 'This site has no guide to Singapore registration yet, so what the Singapore Nursing Board requires is not scored here. Everything else is scored against what the Singapore postings in the feed actually ask for.' },
   // Germany has the most postings of any country outside the Gulf, and it has no requirement set
   // because the data for one does not exist in our own feed. The German rows we hold are the
   // duties paragraph and nothing else (about 158 characters, Vivantes' "Ihre Aufgaben"), and
   // today's feed rows carry no advert prose at all. A German set needs the advert's own
   // "Ihr Profil" block, where the language level and the Anerkennung route are stated, and that
   // has to be fetched from each posting page: a crawl, not a read of data we already have.
-  // Until that exists the chip says what Qatar's says, and no file is asked for.
+  // Until that exists the country has no requirement set, and its panel says so after asking for
+  // the file rather than promising one.
   { code: 'DE', name: 'Germany', route: 'Anerkennung of the nursing qualification', documented: false,
-    requirementSet: false,
     note: 'This site has no guide to German recognition yet, so what the Anerkennung requires is not scored here.' },
 ];
 

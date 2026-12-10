@@ -7,7 +7,7 @@ import { parseCV, type ParsedCV } from './cv/parse';
 import { CANNOT_KNOW, evaluate, rankPostings, type CvProfile, type Evaluation, type Ranking, type ReqFile } from './cv/score';
 import { readGeneral } from './cv/general';
 import { DESTINATIONS } from './cv/requirements';
-import { loadJobs, type Job } from './jobs';
+import { loadJobs, loadManifest, type Job } from './jobs';
 import './cv.css';
 
 const BASE = (import.meta as any).env?.BASE_URL || '/';
@@ -102,6 +102,14 @@ export function Cv() {
   const [reqState, setReqState] = useState<'idle' | 'loading' | 'missing' | 'ok'>('idle');
   const [jobs, setJobs] = useState<Job[] | null>(null);
   const [feedState, setFeedState] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle');
+  /** Which countries the picker offers is a fact about the served jobs feed, not a list written
+      into the page: a country appears only when the feed carries a posting for it today. */
+  const [offered, setOffered] = useState<Set<string> | null>(null);
+  /** Which countries have a requirement set, read from cv/sets.json - written at build time from the
+      files that are in the tree. The page never learns this by asking for cv/req-<CC>.json and
+      seeing what answers: a pruned file can still answer 200 from a CDN edge, and a page that
+      probes would then show a country a set built from a file that no longer exists. */
+  const [sets, setSets] = useState<Set<string> | null>(null);
   const outRef = useRef<HTMLDivElement | null>(null);
 
   // The profile is what turns a missing line into a counted claim. No profile, no frequency lines.
@@ -114,10 +122,43 @@ export function Cv() {
     return () => { live = false; };
   }, []);
 
+  useEffect(() => {
+    let live = true;
+    loadManifest()
+      .then((s) => {
+        if (!live) return;
+        if (s.kind === 'ok') {
+          setOffered(new Set(
+            s.feed.countries
+              .filter((c) => Number((c as { count?: number }).count ?? c.jobs.length) > 0)
+              .map((c) => c.code),
+          ));
+        } else { setOffered(new Set()); }
+      })
+      .catch(() => { if (live) setOffered(new Set()); });
+    return () => { live = false; };
+  }, []);
+
+  useEffect(() => {
+    let live = true;
+    fetch(BASE + 'cv/sets.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!live) return;
+        const list = d && Array.isArray(d.sets) ? d.sets.map((s: { code?: string }) => String(s.code || '')).filter(Boolean) : [];
+        setSets(new Set(list));
+      })
+      .catch(() => { if (live) setSets(new Set()); });
+    return () => { live = false; };
+  }, []);
+
   const destInfo = DESTINATIONS.find((d) => d.code === dest) || null;
 
   useEffect(() => {
-    if (!parsed || !dest || !destInfo?.requirementSet) { setReq(null); setReqState('idle'); return; }
+    if (!parsed || !dest) { setReq(null); setReqState('idle'); return; }
+    // No set for this country: say so from the list, without asking for a file that is not there.
+    if (sets && !sets.has(dest)) { setReq(null); setReqState('missing'); return; }
+    if (!sets) { setReq(null); setReqState('loading'); return; }
     let live = true;
     setReqState('loading');
     fetch(`${BASE}cv/req-${dest}.json`, { cache: 'no-store' })
@@ -129,7 +170,7 @@ export function Cv() {
       })
       .catch(() => { if (live) { setReq(null); setReqState('missing'); } });
     return () => { live = false; };
-  }, [dest, !!parsed]);
+  }, [dest, !!parsed, sets]);
 
   useEffect(() => {
     if (!parsed || !dest) return;
@@ -151,8 +192,8 @@ export function Cv() {
   const general = useMemo(() => (parsed ? readGeneral(parsed) : null), [parsed]);
   const evaluation = useMemo(() => (parsed && dest ? evaluate(parsed, dest, profile) : null), [parsed, dest, profile]);
   const ranking: Ranking | null = useMemo(
-    () => (parsed && jobs && dest && destInfo?.requirementSet ? rankPostings(parsed, jobs, req, dest) : null),
-    [parsed, jobs, req, dest],
+    () => (parsed && jobs && dest && reqState === 'ok' && req ? rankPostings(parsed, jobs, req, dest) : null),
+    [parsed, jobs, req, dest, reqState],
   );
 
   const run = useCallback((raw: string) => {
@@ -298,7 +339,8 @@ export function Cv() {
 
         <div className="cv-dest" role="group" aria-label="Where you are applying">
           <span className="cv-dest-label">Applying to</span>
-          {DESTINATIONS.map((d) => (
+          {offered === null && <span className="cv-dest-note">Reading the country list…</span>}
+          {offered !== null && DESTINATIONS.filter((d) => offered.has(d.code)).map((d) => (
             <button
               key={d.code}
               className={'cv-chip' + (d.code === dest ? ' on' : '')}
@@ -367,10 +409,20 @@ export function Cv() {
               It is not a chance of being hired, and nobody can know that before you apply.
             </p>
 
-            {dest && !destInfo?.requirementSet && (
+            {dest && reqState === 'loading' && (
               <div className="card pad cv-empty">
                 <IconInfoCircle size={18} stroke={1.8} />
-                <p>No requirement file is built for {destInfo?.name} yet, so its postings cannot be ranked here.</p>
+                <p>Reading what the {destInfo?.name} postings ask for…</p>
+              </div>
+            )}
+
+            {dest && reqState === 'missing' && (
+              <div className="card pad cv-empty">
+                <IconInfoCircle size={18} stroke={1.8} />
+                <p>
+                  We have postings for {destInfo?.name} but no requirement set yet, so they cannot be
+                  ranked here.
+                </p>
               </div>
             )}
 
