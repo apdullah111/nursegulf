@@ -91,7 +91,7 @@
     border: 1px solid var(--c-line-strong); background: var(--c-surface-2); color: var(--c-ink); font: inherit;
   }
   input[type=text]:focus { outline: none; border-color: var(--c-accent-bright); box-shadow: 0 0 0 3px rgba(19,148,135,.35); }
-  .label { font: 700 11px/1 inherit; letter-spacing: .1em; text-transform: uppercase; color: var(--c-ink-3); display: block; margin: 0 0 6px; }
+  .label { font: 700 11px/1 inherit; letter-spacing: 0; text-transform: none; color: var(--c-ink-3); display: block; margin: 0 0 6px; }
   .kv { display: grid; gap: 10px; margin: 0 0 4px; }
   .kv div { display: grid; gap: 2px; }
   .kv dt { font: 700 11px/1 inherit; letter-spacing: .1em; text-transform: uppercase; color: var(--c-ink-3); }
@@ -183,8 +183,8 @@
 
       <p class="muted" id="claimWho" style="margin:0 0 16px"></p>
 
-      <button class="btn" id="record" type="button" disabled>Record my order</button>
-      <p class="muted" id="recordWhy" style="margin:10px 0 0">The reference number is needed before the order can be recorded.</p>
+      <button class="btn" id="record" type="button">Record my order</button>
+      <p class="muted" id="recordWhy" style="margin:10px 0 0"></p>
     </div>
 
     <div class="card hide" id="done">
@@ -384,14 +384,16 @@
     });
   }
 
+  /* Two characters is the shortest reference the server will accept, so the page asks for the same
+     thing it will send rather than letting a one-letter reference travel and come back refused. */
   function claimReady() {
-    return !!($('walletRef').value || '').trim();
+    return ($('walletRef').value || '').trim().length >= 2;
   }
 
+  /* The line under the button is an answer to a press, not a label on the field. It stays empty on
+     load and while the buyer is typing, and clears itself as soon as the reference is long enough. */
   function syncClaim() {
-    var ok = claimReady();
-    $('record').disabled = !ok;
-    $('recordWhy').textContent = ok ? '' : 'The reference number is needed before the order can be recorded.';
+    if (claimReady()) $('recordWhy').textContent = '';
   }
 
   $('walletRef').addEventListener('input', syncClaim);
@@ -437,7 +439,11 @@
   });
 
   $('record').addEventListener('click', function () {
-    if (!claimReady()) { syncClaim(); return; }
+    if (!claimReady()) {
+      $('recordWhy').textContent = 'The reference number is needed before the order can be recorded.';
+      $('walletRef').focus();
+      return;
+    }
     var btn = $('record');
     btn.disabled = true;
     btn.textContent = 'Recording…';
