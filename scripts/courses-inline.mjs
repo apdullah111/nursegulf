@@ -9,8 +9,11 @@
  * Only the catalogue page gets it. The file is ~134 KB and every other page would be carrying a
  * catalogue it never shows.
  *
- * The tag is the feed exactly as the collector wrote it, not a re-shape of it: the client parses it
- * with the same function it uses on the fetched file, so the two paths cannot drift.
+ * The tag carries the feed's rows with the long prose fields the catalogue never reads left out
+ * (INLINE_OMIT below). The served file /courses/index.json keeps every field; the client parses the
+ * tag with the same function it uses on the fetched file, so the two paths cannot drift in shape.
+ * A field may only be omitted while no source file mentions it, which is checked on every build:
+ * the omit list cannot silently hide something a card renders.
  *
  * Two failures this refuses to pass on, both learned the hard way:
  *   - an empty or missing feed is an error, not an empty page, because a page that ships with no
@@ -27,6 +30,55 @@ export const INLINE_TAG_ID = 'ng-courses-feed';
    course descriptions fails the build instead of shipping a two-megabyte catalogue page. */
 export const COURSES_TAG_CEILING = 200 * 1024;
 
+/* Fields kept in the served feed but left out of the in-page copy. On 2026-12-10 the feed reached
+   233 KB minified against a 200 KB ceiling and failed the build; the bulk is prose the catalogue
+   does not render (accreditation_note alone is 66 KB over 100 rows). The ceiling stays where it is
+   and the tag gets smaller by carrying only what a page can show. */
+export const INLINE_OMIT = [
+  'accreditation_note',
+  'prestige_basis',
+  'credit_expires',
+  'credit_expires_note',
+  'snle_note',
+  'snle_domain',
+  'direct_link_status',
+  'direct_link_content_type',
+  'link_status',
+  'link_content_type',
+  'free_statement',
+  'free_evidence',
+];
+
+/** Refuse an omit list that names something src/ reads: the tag would then be missing a field a
+ *  card renders, and only the fallback path would show it. */
+export function assertOmitIsUnread(omit = INLINE_OMIT, dir = 'src') {
+  if (!fs.existsSync(dir)) return;
+  const files = [];
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.(ts|tsx|js|jsx|mjs|json)$/.test(e.name)) files.push(p);
+    }
+  })(dir);
+  const src = files.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+  for (const k of omit) {
+    if (src.includes(k)) throw new Error(`courses-inline: ${k} is on the omit list but src/ reads it - keep it in the tag`);
+  }
+}
+
+function trimRows(parsed, key) {
+  const rows = Array.isArray(parsed?.[key]) ? parsed[key] : [];
+  const out = { ...parsed };
+  out[key] = rows.map((r) => {
+    if (!r || typeof r !== 'object') return r;
+    const c = { ...r };
+    for (const k of INLINE_OMIT) delete c[k];
+    return c;
+  });
+  return out;
+}
+
 export function readCoursesFeed(p = COURSES_FEED_PATH, key = 'courses') {
   if (!fs.existsSync(p)) {
     throw new Error(`courses-inline: ${p} is missing - the catalogue page would ship with no rows`);
@@ -42,7 +94,8 @@ export function readCoursesFeed(p = COURSES_FEED_PATH, key = 'courses') {
 
 export function coursesFeedTag(p = COURSES_FEED_PATH, rel = 'courses/index.json', key = 'courses') {
   const { raw, rows } = readCoursesFeed(p, key);
-  const json = JSON.stringify({ [rel]: JSON.parse(raw) }).replace(/</g, '\\u003c');
+  assertOmitIsUnread();
+  const json = JSON.stringify({ [rel]: trimRows(JSON.parse(raw), key) }).replace(/</g, '\\u003c');
   const tag = `<script type="application/json" id="${INLINE_TAG_ID}">${json}</script>`;
   if (Buffer.byteLength(tag) > COURSES_TAG_CEILING) {
     throw new Error(`courses-inline: the tag is ${Buffer.byteLength(tag)} bytes, over the ${COURSES_TAG_CEILING} ceiling`);
