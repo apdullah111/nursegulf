@@ -876,19 +876,23 @@
     "rows": [
      {
       "text": "A bisphosphonate taken with water before breakfast",
-      "correct_column": "On an empty stomach"
+      "correct_column": "On an empty stomach",
+      "correct": 0
      },
      {
       "text": "Metformin with the evening meal",
-      "correct_column": "With food"
+      "correct_column": "With food",
+      "correct": 1
      },
      {
       "text": "Ibuprofen for joint pain",
-      "correct_column": "With food"
+      "correct_column": "With food",
+      "correct": 1
      },
      {
       "text": "Levothyroxine for hypothyroidism",
-      "correct_column": "On an empty stomach"
+      "correct_column": "On an empty stomach",
+      "correct": 0
      }
     ]
    },

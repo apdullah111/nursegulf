@@ -843,15 +843,18 @@
     "rows": [
      {
       "text": "A glucose falling from 480 to 300 mg/dL in two hours",
-      "correct_column": "Continue and recheck as planned"
+      "correct_column": "Continue and recheck as planned",
+      "correct": 1
      },
      {
       "text": "A potassium of 3.0 mEq/L after insulin has started",
-      "correct_column": "Act at once"
+      "correct_column": "Act at once",
+      "correct": 0
      },
      {
       "text": "A bicarbonate that has risen from 8 to 14 mEq/L",
-      "correct_column": "Continue and recheck as planned"
+      "correct_column": "Continue and recheck as planned",
+      "correct": 1
      }
     ]
    },

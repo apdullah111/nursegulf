@@ -906,15 +906,18 @@
     "rows": [
      {
       "text": "A dose written in an abbreviation that is on the do not use list",
-      "correct_column": "Clarify with the prescriber first"
+      "correct_column": "Clarify with the prescriber first",
+      "correct": 1
      },
      {
       "text": "A dose that is twice the usual amount for this client",
-      "correct_column": "Clarify with the prescriber first"
+      "correct_column": "Clarify with the prescriber first",
+      "correct": 1
      },
      {
       "text": "A routine vitamin dose that is due now",
-      "correct_column": "Give now as ordered"
+      "correct_column": "Give now as ordered",
+      "correct": 0
      }
     ]
    },

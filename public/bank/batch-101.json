@@ -1040,15 +1040,18 @@
     "rows": [
      {
       "text": "A temperature rise of 1 C with no other change",
-      "correct_column": "Stop the transfusion and report"
+      "correct_column": "Stop the transfusion and report",
+      "correct": 0
      },
      {
       "text": "A mild itch with no rash and stable observations",
-      "correct_column": "Continue and keep monitoring"
+      "correct_column": "Continue and keep monitoring",
+      "correct": 1
      },
      {
       "text": "Chills with a rise in temperature and lower back pain",
-      "correct_column": "Stop the transfusion and report"
+      "correct_column": "Stop the transfusion and report",
+      "correct": 0
      }
     ]
    },

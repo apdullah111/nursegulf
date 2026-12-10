@@ -589,19 +589,23 @@
     "rows": [
      {
       "text": "Grunting with a respiratory rate of 70/min",
-      "correct_column": "Needs reporting"
+      "correct_column": "Needs reporting",
+      "correct": 0
      },
      {
       "text": "Mild jaundice on the face on day two",
-      "correct_column": "Expected finding"
+      "correct_column": "Expected finding",
+      "correct": 1
      },
      {
       "text": "Passing meconium in the first day",
-      "correct_column": "Expected finding"
+      "correct_column": "Expected finding",
+      "correct": 1
      },
      {
       "text": "A temperature of 36.2 C with cool feet and poor feeding",
-      "correct_column": "Needs reporting"
+      "correct_column": "Needs reporting",
+      "correct": 0
      }
     ]
    },

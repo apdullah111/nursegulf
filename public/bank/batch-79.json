@@ -758,19 +758,23 @@
     "rows": [
      {
       "text": "A sputum sample for culture from a client about to start antibiotics",
-      "correct_column": "Before treatment"
+      "correct_column": "Before treatment",
+      "correct": 0
      },
      {
       "text": "A urine sample for a routine dipstick from a client with no symptoms",
-      "correct_column": "Either time is acceptable"
+      "correct_column": "Either time is acceptable",
+      "correct": 2
      },
      {
       "text": "A blood glucose reading before the next insulin dose",
-      "correct_column": "Before treatment"
+      "correct_column": "Before treatment",
+      "correct": 0
      },
      {
       "text": "A repeat haemoglobin after two units of blood have been given",
-      "correct_column": "After treatment starts"
+      "correct_column": "After treatment starts",
+      "correct": 1
      }
     ]
    },

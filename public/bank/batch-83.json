@@ -701,19 +701,23 @@
     "rows": [
      {
       "text": "Cleaning a shared blood pressure cuff between clients",
-      "correct_column": "Prevents infection"
+      "correct_column": "Prevents infection",
+      "correct": 0
      },
      {
       "text": "Wearing gloves for one client and then the next without changing them",
-      "correct_column": "Does not prevent infection"
+      "correct_column": "Does not prevent infection",
+      "correct": 1
      },
      {
       "text": "Cleaning hands with alcohol gel before touching a client",
-      "correct_column": "Prevents infection"
+      "correct_column": "Prevents infection",
+      "correct": 0
      },
      {
       "text": "Leaving a wound dressing open to the air on a busy ward",
-      "correct_column": "Does not prevent infection"
+      "correct_column": "Does not prevent infection",
+      "correct": 1
      }
     ]
    },

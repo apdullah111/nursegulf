@@ -125,10 +125,12 @@ With both switches on:
    keystroke. A wrong code is the exception and earns a fresh one straight away, since the one they
    have is known to be wrong. Nothing at all is sent while the tab is hidden, so an abandoned tab
    cannot spend the sending quota real signups need. After 24 hours without a signup the three
-   come back. "Nothing yet? Send a new code" stays as a quiet fallback with its own three, for the
-   person whose first email went to spam and who has nothing to lose by asking again. Two tabs on
-   the same address share one counter through `localStorage`, so neither can cancel the other's
-   code.
+   come back. "Nothing yet? Check your spam folder, or Send a new code" stays as a quiet fallback
+   with its own three, for the person whose first email went to spam and who has nothing to lose by
+   asking again. The spam line is there because a mailbox provider sending on the site's behalf
+   lands in spam often enough that a person who never looks has no way to know a code exists. Two
+   tabs on the same address share one counter through `localStorage`, so neither can cancel the
+   other's code.
 3. **You are in.** The usual welcome screen, then the practice item they were trying to reach
    opens by itself.
 4. **Sign in.** Email and password. A wrong password says the two do not match; an account that

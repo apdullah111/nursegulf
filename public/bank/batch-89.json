@@ -709,19 +709,23 @@
     "rows": [
      {
       "text": "A client who needs help with a shower",
-      "correct_column": "Any trained member of staff"
+      "correct_column": "Any trained member of staff",
+      "correct": 1
      },
      {
       "text": "A client with new chest pain and a changing early warning score",
-      "correct_column": "Needs the more experienced nurse"
+      "correct_column": "Needs the more experienced nurse",
+      "correct": 0
      },
      {
       "text": "A client who is due a routine dressing change on a clean wound",
-      "correct_column": "Any trained member of staff"
+      "correct_column": "Any trained member of staff",
+      "correct": 1
      },
      {
       "text": "A client whose tracheostomy tube has just been changed and who is coughing",
-      "correct_column": "Needs the more experienced nurse"
+      "correct_column": "Needs the more experienced nurse",
+      "correct": 0
      }
     ]
    },
