@@ -109,7 +109,6 @@ export const EXCLUDED_FROM_SITEMAP = {
   exam: 'Utility screen: the timed shell an attempt runs in, reached from the mock page or from a sitting in progress. It is not thin - it carries 196 words of its own in the served HTML - and it is unlisted because it is not a destination, which is a product decision rather than a content gate.',
   'google85fec6de9fe1ed19.html': 'Search Console verification file, not a page.',
   '404.html': 'The GitHub Pages not-found document, which must never be indexed.',
-  team: 'A static file, not a route: names and roles only, no account state and no bank, served like privacy.html. Linked from the site footer.',
   redeem: 'Noindex state page: the address the activation letter names, so a code can be entered from a link. Its content is the account dialog.',
   admin: 'The owner activation-code desk. Noindex, disallowed in robots.txt, not linked from the site, and refused by the database to anyone but the owner.',
   pay: 'The free page: what used to be the transfer page now says nothing is sold and an account opens everything. Noindex on purpose - it is reached from a saved link or the account, not from a search result.',
