@@ -1,1 +1,55 @@
-{"built_at":"2026-12-08T11:24:06.928Z","country":"JO","source":"each posting's own page, read at build time (4 of 4 readable)","full_text":true,"note":"Requirement records read from the posting itself. A posting that could not be read has no record here and cannot be ranked.","postings":[{"id":"jo-saudi-hospit-824dd83563","title":"مسؤول قسم القسطره / Cath Lab Head Nurse","spec":"general","level":"advanced","years":8,"items":["cert_infection","cl_cardiac"]},{"id":"jo-saudi-hospit-df0ae2af47","title":"ICU Nurse (Male/Female)","spec":"icu","level":"advanced","years":3,"items":["cert_infection","cl_icu"]},{"id":"jo-saudi-hospit-6dd96dad9a","title":"قابلة قانونية / Registered Midwife","spec":"maternity","level":"entry","years":5,"items":["cl_midwifery","soft_shift"]},{"id":"jo-saudi-hospit-ea50620588","title":"Registered Nurse (Emergency Department) - ممرض/ة قانوني (قسم الطوارئ)","spec":"ed","level":"advanced","years":3,"items":["cl_ed","sk_triage","soft_shift"]}]}
+{
+ "built_at": "2026-12-08T11:24:06.928Z",
+ "country": "JO",
+ "source": "each posting's own page, read at build time (4 of 4 readable)",
+ "full_text": true,
+ "note": "Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.",
+ "postings": [
+  {
+   "id": "jo-saudi-hospit-824dd83563",
+   "title": "مسؤول قسم القسطره / Cath Lab Head Nurse",
+   "spec": "general",
+   "level": "advanced",
+   "years": 8,
+   "items": [
+    "cert_infection",
+    "cl_cardiac"
+   ]
+  },
+  {
+   "id": "jo-saudi-hospit-df0ae2af47",
+   "title": "ICU Nurse (Male/Female)",
+   "spec": "icu",
+   "level": "advanced",
+   "years": 3,
+   "items": [
+    "cert_infection",
+    "cl_icu"
+   ]
+  },
+  {
+   "id": "jo-saudi-hospit-6dd96dad9a",
+   "title": "قابلة قانونية / Registered Midwife",
+   "spec": "maternity",
+   "level": "entry",
+   "years": 5,
+   "items": [
+    "cl_midwifery",
+    "soft_shift"
+   ]
+  },
+  {
+   "id": "jo-saudi-hospit-ea50620588",
+   "title": "Registered Nurse (Emergency Department) - ممرض/ة قانوني (قسم الطوارئ)",
+   "spec": "ed",
+   "level": "advanced",
+   "years": 3,
+   "items": [
+    "cl_ed",
+    "sk_triage",
+    "soft_shift"
+   ]
+  }
+ ],
+ "records_with_items": 4
+}
