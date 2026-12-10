@@ -18,7 +18,7 @@ function BookCard({ b }: { b: Book }) {
     <article className="books-card">
       <h3 className="books-title">{b.title}</h3>
       <p className="books-pub">{b.publisher}</p>
-      <p className="books-meta">Edition {b.edition} · {b.year} · {b.pages.toLocaleString('en-GB')} pages</p>
+      <p className="books-meta">Edition {b.edition}{b.year ? ` · ${b.year}` : ''} · {b.pages.toLocaleString('en-GB')} pages</p>
       <p className="books-authors">{b.authors}</p>
       <p className="books-purpose">{b.purpose}</p>
       <div className="books-facts">
