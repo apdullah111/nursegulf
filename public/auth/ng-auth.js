@@ -482,67 +482,6 @@
     return btn;
   }
 
-  /* The optional Key ID on both forms.
-
-     The field is deliberately dumb: it does not normalise the code and it does not judge it. The one
-     place that knows what an activation code looks like is the redeem module (auth/ng-redeem.js), so
-     the text typed here is handed to that module after the account exists, and a code typed at sign-up
-     or sign-in travels exactly the road a code typed at /redeem/ travels: same normalising, same
-     completeness check, same database function, same sentences. A second copy of that logic here is
-     how two paths start disagreeing about who owns what. */
-  function keyIdField() {
-    var f = field({
-      id: 'ng-keyid',
-      name: 'keyid',
-      label: 'Key ID (optional)',
-      placeholder: 'XXXX-XXXX-XXXX-XXXX',
-      maxlength: '19',
-      value: state.keyId,
-      hint: 'NurseGulf is free now, so an activation code adds nothing extra. Leave this empty unless somebody asked you for one.'
-    });
-    f.input.setAttribute('autocapitalize', 'characters');
-    f.input.setAttribute('autocorrect', 'off');
-    /* carried across the two tabs, so a person who typed it on one does not lose it on the other */
-    f.input.addEventListener('input', function () { state.keyId = f.input.value; });
-    return f;
-  }
-
-  /* Hand the typed Key ID to the redeem module and return its answer.
-
-     Never throws, and never decides anything about the account: by the time this runs the account
-     exists or the session is live. A code that cannot be applied is reported and the person carries
-     on, because a wrong code must never cost anyone the account they just made. If the module is not
-     on this page, the text is kept under the key that module reads on its next visit. */
-  function applyKeyId(raw) {
-    var v = String(raw || '').trim();
-    if (!v) return Promise.resolve(null);
-    var r = window.NurseGulfRedeem;
-    if (r && typeof r.redeem === 'function') {
-      return Promise.resolve(r.redeem(v)).then(function (out) {
-        if (out && out.ok) { state.keyId = ''; loadAccess(); }
-        return out || null;
-      }, function () {
-        return { ok: false, reason: 'error', message: 'Something went wrong. Try again in a moment.' };
-      });
-    }
-    try { localStorage.setItem('ng.keyid', v); } catch (e) {}
-    return Promise.resolve({
-      ok: false, reason: 'saved',
-      message: 'NurseGulf is free now, so an activation code adds nothing extra and there is nothing to unlock.'
-    });
-  }
-
-  /* The answer on the screen the person lands on: one line under the welcome, in the field's own
-     type, and nothing that asks them to start over. */
-  function showKeyIdNote(out) {
-    if (!out || !out.message) return;
-    var note = document.getElementById('ng-keyid-note');
-    if (!note) return;
-    note.textContent = out.message;
-    note.className = out.ok ? 'ng-hint' : 'ng-err';
-    note.hidden = false;
-  }
-
   function altLine(text, linkText, onclick) {
     return h('p', { class: 'ng-alt' }, [
       document.createTextNode(text + ' '),
@@ -636,7 +575,6 @@
       strength.setAttribute('data-score', String(passwordScore(pw.input.value)));
     });
 
-    var key = keyIdField();
 
     var consent = h('input', { type: 'checkbox', id: 'ng-consent', name: 'consent' });
     var consentWrap = h('label', { class: 'ng-consent', for: 'ng-consent' }, [
@@ -653,7 +591,7 @@
 
     /* The consent line scrolls with the fields. Pinned with the button it sat on
        top of the last field on a phone and hid the field's own helper text. */
-    var form = formShell([name.node, email.node, phone.node, pw.node, key.node, consentWrap], [error, btn], 'on');
+    var form = formShell([name.node, email.node, phone.node, pw.node, consentWrap], [error, btn], 'on');
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -665,7 +603,6 @@
       var mail = email.input.value.trim().toLowerCase();
       var tel = cleanPhone(phone.input.value, dial.value);
       var pass = pw.input.value;
-      var keyValue = key.input.value.trim();
       var bad = false;
 
       if (fullName.length < 2) { setErr(name, 'Please write your name as it should appear.'); bad = true; }
@@ -711,7 +648,6 @@
           await afterAuth();
           /* The account exists and the session is live, so the code is spent or refused from here on.
              Either answer is one line on the welcome screen, never a reason to start again. */
-          if (keyValue) applyKeyId(keyValue).then(showKeyIdNote);
           return;
         }
         /* No session means the project asked for the emailed code before the account can be used.
@@ -720,11 +656,9 @@
            person sees, and it is only reachable if confirmation were switched on in the dashboard
            without the flag: the code screen is then the honest next step, not a note to sign in. */
         if (CONFIRM) {
-          if (keyValue) applyKeyId(keyValue);
           setView('code', { email: mail });
           return;
         }
-        if (keyValue) applyKeyId(keyValue);
         error.textContent = 'Account created. Check your email to confirm it, then sign in.';
         error.hidden = false;
       } catch (err) {
@@ -753,7 +687,6 @@
   function signinForm() {
     var email = field({ id: 'ng-email', name: 'email', label: 'Email', type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'you@example.com', value: state.email });
     var pw = field({ id: 'ng-password', name: 'password', label: 'Password', type: 'password', autocomplete: 'current-password', placeholder: 'Your password' });
-    var key = keyIdField();
     var error = formError();
     var btn = submitBtn('Sign in');
     var foot = [error, btn];
@@ -765,7 +698,7 @@
         })
       ]));
     }
-    var form = formShell([email.node, pw.node, key.node], foot);
+    var form = formShell([email.node, pw.node], foot);
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -777,7 +710,6 @@
       if (!pw.input.value) { setErr(pw, 'Enter your password.'); return; }
       state.email = mail;
       btn.setBusy(true); state.busy = true;
-      var keyValue = key.input.value.trim();
       try {
         var res = await client.auth.signInWithPassword({ email: mail, password: pw.input.value });
         if (res.error) {
@@ -798,7 +730,6 @@
         await afterAuth();
         /* Same road as sign-up: the code is handed to the redeem module once the session is live,
            and its answer is one line on the welcome screen. */
-        if (keyValue) applyKeyId(keyValue).then(showKeyIdNote);
       } catch (err) {
         error.textContent = mapError(err);
         error.hidden = false;
@@ -1186,7 +1117,6 @@
       h('div', { class: 'ng-badge', html: ICON_CHECK }),
       h('h3', { text: name ? 'Welcome, ' + name : 'Welcome' }),
       h('p', { text: 'Your account is ready. You stay signed in on this device, so you will not be asked again.' }),
-      h('p', { class: 'ng-hint', id: 'ng-keyid-note', hidden: true, 'aria-live': 'polite' }),
       h('button', { class: 'ng-submit', type: 'button', text: 'Start practising', onclick: function () { finishDialog(); } })
     ]);
   }
