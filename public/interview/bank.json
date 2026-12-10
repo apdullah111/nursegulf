@@ -8778,7 +8778,7 @@
      "prompt": "You have just given a treatment for a life-threatening problem. When do you reassess?",
      "options": [
       "Immediately, within seconds, and keep repeating until something changes",
-      "After a short wait, because treatments take a few minutes to work",
+      "After a short wait, because a treatment needs time to take effect",
       "At the next scheduled observation round",
       "Only when the doctor asks for new observations"
      ],
@@ -8786,7 +8786,7 @@
      "why": "Treatments take a few minutes to act, so the guidance is to wait a short while and then reassess rather than to keep repeating the observation second by second. The reassessment is what tells you whether to move on or escalate.",
      "source": {
       "kind": "document",
-      "label": "Resuscitation Council UK, The ABCDE Approach (updated July 2024): it can take a few minutes for treatments to work, so wait a short while before reassessing; read 9 Dec 2026 (Resuscitation Council UK copyright)",
+      "label": "Resuscitation Council UK, The ABCDE Approach (updated July 2024): after giving a treatment, give it a short while to take effect and then look at the patient again; read 9 Dec 2026 (Resuscitation Council UK copyright; non-commercial study use only, reuse by written permission)",
       "url": "https://www.resus.org.uk/library/abcde-approach"
      },
      "basis": "hospital"
@@ -8911,7 +8911,7 @@
      "prompt": "A patient with STEMI is two hours from a hospital that can do primary PCI. What does the guidance allow?",
      "options": [
       "Transfer for primary PCI regardless of the delay",
-      "Fibrinolysis if primary PCI cannot be delivered within 120 minutes of when fibrinolysis could have been given",
+      "Fibrinolysis, when primary PCI would arrive more than 120 minutes after fibrinolysis could have started",
       "No reperfusion treatment until arrival",
       "Wait for the troponin result before any treatment"
      ],
@@ -8919,7 +8919,7 @@
      "why": "Where primary PCI cannot be delivered within 120 minutes, fibrinolysis is the recommended alternative for a STEMI presenting within 12 hours. Time to reperfusion is what the decision turns on, not the preference for the catheter laboratory.",
      "source": {
       "kind": "document",
-      "label": "NICE NG185 Acute coronary syndromes (2020, updated 2023), Recommendations: fibrinolysis for STEMI presenting within 12 hours if primary PCI cannot be delivered within 120 minutes; read 9 Dec 2026 (NICE copyright, all rights reserved; download for private research, study or in-house use only)",
+      "label": "NICE NG185 Acute coronary syndromes (2020, updated 2023), Recommendations: for STEMI inside 12 hours, fibrinolysis is offered when primary PCI would take longer than 120 minutes from the point fibrinolysis could begin; read 9 Dec 2026 (NICE copyright, all rights reserved; private research, study or in-house use only)",
       "url": "https://www.nice.org.uk/guidance/ng185/chapter/Recommendations"
      },
      "basis": "hospital"
