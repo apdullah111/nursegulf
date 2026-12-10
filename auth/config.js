@@ -21,9 +21,9 @@ window.NURSEGULF_AUTH = {
    * sender exists. No page asks for one while this is false. See
    * supabase/admin-queries.sql for the administrator's side, kept for that day.
    *
-   * This is NOT the lifetime activation code. That one is sixteen characters,
-   * is minted by the owner at /admin/, and needs no mailbox: the redeem module
-   * (auth/ng-redeem.js) is loaded by index.html and always live. */
+   * This is NOT the lifetime activation code. That one is sixteen characters and was minted by the
+   * owner at /admin/. Since 10 December 2026 it unlocks nothing: the site is free and its module,
+   * auth/ng-redeem.js, is no longer loaded by any page. */
   emailCodesEnabled: false,
   /* Email confirmation. OFF in this publish, and turned on by a second one-line change only
    * after the bundle is live AND the project's "Confirm email" switch is on. The two have to
