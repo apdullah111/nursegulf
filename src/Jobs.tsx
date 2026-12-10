@@ -439,6 +439,16 @@ export function Jobs() {
   const match = (c: Country) => !needle || c.name.toLowerCase().includes(needle) || c.nameAr.includes(q.trim()) || c.code.toLowerCase() === needle;
   const shownWith = withJobs.filter(match);
 
+  /* A covered country with no rows this week is still a country the feed covers. Listing it only
+     when it has vacancies made a nurse who typed Qatar read "No country matches", which says the
+     site never heard of Qatar rather than that Qatar is covered and empty today (owner, 2026-12-10).
+     These open like any other country: the detail view carries the reason from the manifest. */
+  const withNone = useMemo(
+    () => countries.filter((c: any) => !((c.count ?? c.jobs.length) > 0)).sort((a: any, b: any) => a.name.localeCompare(b.name)),
+    [countries],
+  );
+  const shownNone = withNone.filter(match);
+
   const selected = picked ? countries.find((c) => c.code === picked) || null : null;
   const stamp = feed ? fmtStamp(feed.generatedAt) || 'an undated feed' : '';
   const age = feed ? feedAgeHours(feed.generatedAt) : null;
@@ -577,7 +587,24 @@ export function Jobs() {
         </>
       )}
 
-      {shownWith.length === 0 && needle && (
+      {shownNone.length > 0 && (
+        <>
+          <h2 className="jobs-group-h">Covered, no vacancies this week <span>{shownNone.length}</span></h2>
+          <div className="jobs-grid">
+            {shownNone.map((c) => (
+              <button key={c.code} className="jobs-country" onClick={() => setPicked(c.code)}>
+                <span className="jobs-country-name">
+                  {c.name}
+                  {c.nameAr && <em>{c.nameAr}</em>}
+                </span>
+                <span className="jobs-country-count">0</span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
+      {shownWith.length === 0 && shownNone.length === 0 && needle && (
         <Empty
           inline
           level={3}
