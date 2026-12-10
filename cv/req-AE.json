@@ -3,7 +3,7 @@
  "country": "AE",
  "source": "each posting's own page, read at build time (84 of 102 readable)",
  "full_text": true,
- "note": "Requirement records read from the posting itself. A posting that could not be read has no record here and cannot be ranked.",
+ "note": "Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.",
  "postings": [
   {
    "id": "ae-nmc-healthca-6757e4d093",
@@ -1076,5 +1076,6 @@
    ]
   }
  ],
- "pruned_at": "2026-12-09T11:16:01.832513Z"
+ "pruned_at": "2026-12-09T11:16:01.832513Z",
+ "records_with_items": 73
 }
