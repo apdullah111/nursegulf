@@ -236,13 +236,13 @@
    "options": [
     "Giving the next dose of ceftriaxone early",
     "Escalating to the provider immediately for further resuscitation",
-    "Documenting the findings and waiting for the next round",
+    "Documenting the findings and reviewing them at the next round",
     "Continuing the same infusion and reassessing in two hours"
    ],
    "explanation_correct": "A pressure that falls further despite fluids, with worsening drowsiness and oliguria, means the client is not responding and needs immediate escalation for vasopressors and further resuscitation. Waiting, or adjusting the antibiotic timing, does not treat the shock.",
    "explanations_wrong": {
     "0": "Giving the antibiotic early does not address the falling pressure and reduced perfusion.",
-    "2": "Documenting and waiting leaves the client in untreated shock.",
+    "2": "Documenting and reviewing at the next round delays the resuscitation she needs now.",
     "3": "Reassessing in two hours in a client who is deteriorating risks cardiac arrest."
    },
    "key_point": "No response to fluids in sepsis: escalate now.",
@@ -544,14 +544,14 @@
    "options": [
     "Place the client in a Trendelenburg position and give oral fluids",
     "Give a prescribed analgesic and reassess in 30 minutes",
-    "Wait for the provider to arrive before doing anything",
+    "Wait for the provider to arrive before starting any treatment",
     "Massage the fundus, give the ordered uterotonic and start the ordered fluid bolus"
    ],
    "explanation_correct": "Fundal massage, the ordered uterotonic and volume replacement are the immediate steps that stop the bleeding and support perfusion while the provider is called. An analgesic does nothing for the bleeding, waiting wastes the minutes that matter, and oral fluids cannot restore volume in shock.",
    "explanations_wrong": {
     "0": "Oral fluids are useless in shock, and the position alone does not stop uterine bleeding.",
     "1": "An analgesic does not treat haemorrhage and delays the measures that stop the bleeding.",
-    "2": "Waiting for the provider leaves the client bleeding when the nurse can begin massage and uterotonics."
+    "2": "Waiting for the provider delays the fundal massage and uterotonic that control the bleeding."
    },
    "key_point": "Atony: massage, uterotonic, fluids, call for help.",
    "case_id": "nclex-case-043",

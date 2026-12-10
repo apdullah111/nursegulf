@@ -168,10 +168,10 @@
    "item_type": "mcq",
    "stem": "A patient with untreated hyperthyroidism has a temperature of 40.1 C, a pulse of 150/min and agitation. What is the priority?",
    "options": [
-    "Give a sedative and reassess in two hours",
-    "Wait for the morning thyroid function results",
+    "Give a prescribed sedative and review him once the agitation has settled",
+    "Wait for the morning thyroid function results before starting any treatment at all",
     "Report at once, cool the patient and prepare the prescribed antithyroid treatment",
-    "Give a hot drink and cover him with extra blankets"
+    "Give a hot drink and cover him with extra blankets until the results are back"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -179,7 +179,7 @@
    ],
    "explanation_correct": "High fever with extreme tachycardia and agitation indicates thyroid storm, which is life threatening and needs urgent treatment with cooling and antithyroid drugs.",
    "explanations_wrong": {
-    "0": "Sedation alone does not control the storm.",
+    "0": "This is thyroid storm: cooling and antithyroid treatment are urgent, and a sedative treats nothing.",
     "1": "Waiting for results delays treatment of a life-threatening crisis.",
     "3": "Warming him increases the already dangerous temperature."
    },
@@ -223,7 +223,7 @@
     "Report the output and assess for fluid overload and causes of low perfusion",
     "Give a large oral fluid load in order to increase the urine output quickly today",
     "Restrict all fluids without reporting it to anyone",
-    "Record the output and reassess him again at the end of the night shift"
+    "Record the output and give a fluid challenge without reporting it"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -233,7 +233,7 @@
    "explanations_wrong": {
     "1": "A large oral load can cause overload in a patient who cannot excrete it.",
     "2": "Restricting fluids without reporting or assessment is unsafe.",
-    "3": "Waiting until the end of the shift delays recognition of worsening injury."
+    "3": "Fifteen millilitres in four hours is oliguria; the cause is assessed and the output reported."
    },
    "key_point": "Oliguria: report it and look for the cause.",
    "id": "gulf-0630"
@@ -246,7 +246,7 @@
    "item_type": "mcq",
    "stem": "A patient with a spinal cord injury at T4 suddenly has a blood pressure of 210/120 mmHg and a pounding headache. What should the nurse do first?",
    "options": [
-    "Give him a hot drink and wait for the headache to settle",
+    "Give him a prescribed analgesic and wait for the pressure to settle",
     "Recheck the blood pressure again after 30 minutes of complete rest in bed",
     "Sit him upright and check for bladder distension or a full bowel",
     "Lay him flat and give a prescribed antihypertensive"
@@ -257,7 +257,7 @@
    ],
    "explanation_correct": "Autonomic dysreflexia is triggered by a noxious stimulus below the injury, most often a full bladder, so sitting the patient up lowers the pressure while the cause is found.",
    "explanations_wrong": {
-    "0": "A hot drink does not address the trigger and delays relief.",
+    "0": "This is autonomic dysreflexia; sitting him up and finding the trigger is what lowers the pressure.",
     "1": "Waiting risks a seizure or stroke from the high pressure.",
     "3": "Lying flat raises the pressure further."
    },
@@ -428,7 +428,7 @@
    "item_type": "mcq",
    "stem": "A breastfeeding woman has a red, painful wedge-shaped area on one breast and a temperature of 38.5 C. What should the nurse advise?",
    "options": [
-    "Wait a whole week to see whether it settles by itself",
+    "Apply warm compresses and see whether it settles over the next few days",
     "Keep feeding on both breasts and see the doctor for antibiotics",
     "Stop feeding on that breast and bind it up tightly with a binder",
     "Apply ice packs for 20 minutes before each feed"
@@ -439,7 +439,7 @@
    ],
    "explanation_correct": "Mastitis needs continued milk removal and antibiotics, because stopping feeds allows the infection and the engorgement to worsen.",
    "explanations_wrong": {
-    "0": "Waiting allows the infection to progress to an abscess.",
+    "0": "Seeing whether it settles allows the infection to progress to an abscess.",
     "2": "Stopping feeds and binding increases stasis and the risk of an abscess.",
     "3": "Ice before feeds does not treat the infection and may reduce let-down."
    },
@@ -663,7 +663,7 @@
    "stem": "A nurse has just given an injection. What is the correct disposal of the needle?",
    "options": [
     "Recap it with two hands and place it in a bin bag",
-    "Leave it on the trolley until the round is finished",
+    "Leave it on the trolley until the round is finished, then discard it",
     "Place it in the general waste with the packaging",
     "Drop it into the sharps container without recapping"
    ],
@@ -717,7 +717,7 @@
     "Wash the wound with soap and water and report it at once",
     "Squeeze the site hard and apply a tight bandage",
     "Cover the site and finish the shift before reporting",
-    "Wait for the patient's blood results to come back before reporting it to anyone"
+    "Wait for the patient's blood results before reporting it, as the risk is low"
    ],
    "correct_index": 0,
    "correct_indices": [

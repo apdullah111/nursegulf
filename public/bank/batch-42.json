@@ -99,7 +99,7 @@
    "item_type": "mcq",
    "stem": "A patient describes a sudden severe headache that reached maximum intensity within seconds. What should the nurse do?",
    "options": [
-    "Give a simple analgesic and reassess in four hours",
+    "Give a simple analgesic and review him after the next drug round",
     "Report at once and keep him quiet with neurological observations",
     "Wait for the headache to settle before reporting",
     "Encourage him to walk to reduce the stiffness"
@@ -110,7 +110,7 @@
    ],
    "explanation_correct": "A thunderclap headache suggests a subarachnoid haemorrhage, which needs urgent assessment and close neurological observation rather than routine analgesia.",
    "explanations_wrong": {
-    "0": "A simple analgesic delays diagnosis of a serious bleed.",
+    "0": "A sudden maximal headache is a possible subarachnoid haemorrhage and is reported at once.",
     "2": "Waiting allows deterioration without monitoring.",
     "3": "Walking and activity may worsen a bleed."
    },
@@ -255,9 +255,9 @@
    "item_type": "mcq",
    "stem": "Six hours after surgery a patient's drain contains 250 mL of fresh blood and the dressing is soaked. What should the nurse do?",
    "options": [
-    "Empty the drain and record the volume only, then wait",
+    "Empty the drain and record the volume before calling anyone",
     "Remove the drain altogether to stop the bleeding",
-    "Reinforce the dressing and reassess in the morning",
+    "Reinforce the dressing and review the drain output in the morning round",
     "Report at once and check the vital signs for signs of hypovolaemia"
    ],
    "correct_index": 3,
@@ -266,9 +266,9 @@
    ],
    "explanation_correct": "Fresh blood in the drain with a soaked dressing suggests active bleeding, so the nurse reports, monitors vital signs and prepares for fluid or blood replacement.",
    "explanations_wrong": {
-    "0": "Recording without reporting misses a developing haemorrhage.",
+    "0": "Recording the volume without reporting delays the recognition of postoperative bleeding.",
     "1": "Removing the drain does not stop the bleeding and loses monitoring.",
-    "2": "Reinforcing and waiting allows continued bleeding."
+    "2": "250 mL of fresh blood with a soaked dressing after surgery means bleeding; the vital signs are checked and it is reported now."
    },
    "key_point": "Post-operative bleeding: report, check vital signs, prepare replacement.",
    "id": "gulf-0690"
@@ -413,7 +413,7 @@
    "options": [
     "Give her a sedative so that she can rest",
     "Report the lack of progress and continue monitoring mother and fetus",
-    "Stop all monitoring until the next shift comes on duty",
+    "Reduce monitoring to hourly until the next shift takes over",
     "Tell her to push hard with every contraction to speed up the labour for her"
    ],
    "correct_index": 1,
@@ -423,7 +423,7 @@
    "explanation_correct": "A labour that is not progressing needs review for obstruction, position or contraction strength, so the finding is reported while monitoring continues.",
    "explanations_wrong": {
     "0": "Sedation does not address poor progress and can mask problems.",
-    "2": "Stopping monitoring misses fetal compromise.",
+    "2": "Reducing monitoring in an abnormal labour risks missing fetal compromise.",
     "3": "Pushing before full dilatation risks cervical injury."
    },
    "key_point": "No progress in labour: report it, keep monitoring.",

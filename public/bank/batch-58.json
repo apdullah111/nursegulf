@@ -44,7 +44,7 @@
    "options": [
     "Assess the client herself and decide whether to escalate",
     "Tell the assistive person to give the client a stimulant drink",
-    "Ask the assistive person to check again next shift",
+    "Ask the assistive person to check again next shift, as it may pass",
     "Record the comment without seeing the client"
    ],
    "correct_index": 0,
@@ -122,8 +122,8 @@
    "options": [
     "Sending the policy by email without any discussion at all",
     "Training with practice and feedback in the first weeks",
-    "Waiting to see who adopts it on the ward",
-    "Applying it to the new staff only"
+    "Waiting to see who adopts it on the ward before training anyone",
+    "Applying it only to the staff who are newly appointed"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -304,7 +304,7 @@
    "options": [
     "Describe the layout and keep the call bell and items in the same place",
     "Place the call bell on the far side of the bedside locker, out of reach",
-    "Leave him to find his things by touch alone each day",
+    "Keep the room tidy and let him find his own things by touch as he goes",
     "Move the furniture around the room each day for variety"
    ],
    "correct_index": 0,
@@ -589,7 +589,7 @@
    "stem": "How does the nurse support a client who needs help toileting?",
    "options": [
     "Leave the client alone for long periods of the shift without checks",
-    "Ask the client to wait until the next ward round",
+    "Ask the client to wait until the next ward round for help",
     "Keep the door open for observation by the staff",
     "Provide privacy, assist safely and answer the call bell promptly"
    ],
@@ -615,7 +615,7 @@
    "stem": "A client has not passed urine for eight hours after surgery. What should the nurse do?",
    "options": [
     "Catheterise him without reporting it first",
-    "Wait until the next shift to see whether he can void on his own at all then",
+    "See whether he can pass urine on his own before the next shift takes over",
     "Assess the bladder, encourage voiding and report if he cannot pass urine",
     "Restrict fluids until he passes urine on his own again"
    ],
@@ -626,7 +626,7 @@
    "explanation_correct": "Retention after surgery needs assessment and simple measures, with reporting and catheterisation if he cannot void.",
    "explanations_wrong": {
     "0": "Catheterisation follows assessment and reporting.",
-    "1": "Waiting increases distension and discomfort.",
+    "1": "Waiting for the shift change increases distension and discomfort.",
     "3": "Restricting fluids does not relieve retention."
    },
    "key_point": "Post-op retention: assess, help him void, report.",

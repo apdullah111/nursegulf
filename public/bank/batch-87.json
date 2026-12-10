@@ -329,9 +329,9 @@
    "stem": "A nurse is splashed in the eye with a client's blood. What should she do first?",
    "options": [
     "Rinse the eye with water or saline and report it at once",
-    "Apply an eye patch and report at the end of the shift today",
+    "Apply an eye patch and report it at the end of the shift today",
     "Wipe the eye with a tissue and continue the shift",
-    "Wait to see whether she becomes unwell"
+    "Wait to see whether she becomes unwell later in the shift"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -339,9 +339,9 @@
    ],
    "explanation_correct": "Immediate rinsing and prompt reporting start the risk assessment and any preventive treatment within the window that matters.",
    "explanations_wrong": {
-    "1": "A patch without rinsing and reporting delays care.",
+    "1": "An eye patch and an end of shift report delay treatment of a chemical splash.",
     "2": "Wiping without rinsing leaves the exposure in place.",
-    "3": "Waiting for symptoms is far too late."
+    "3": "Waiting for symptoms delays treatment of an exposure that needs irrigation now."
    },
    "key_point": "Eye splash: rinse at once, report immediately.",
    "id": "nclex-1341"
@@ -383,7 +383,7 @@
     "Give oxygen at a high flow without assessment at all",
     "Tell him to stop being dramatic about it",
     "Stay calm, stay with him and guide slow breathing",
-    "Leave him alone to calm down"
+    "Leave him alone to calm down for a while"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -393,7 +393,7 @@
    "explanations_wrong": {
     "0": "High flow oxygen without assessment does not treat a panic attack.",
     "1": "Dismissing the fear increases the panic.",
-    "3": "Leaving him alone removes the support that helps."
+    "3": "Leaving him alone prolongs the hyperventilation."
    },
    "key_point": "Panic attack: stay calm, stay with him, slow the breathing.",
    "id": "nclex-1343"
@@ -406,7 +406,7 @@
    "item_type": "mcq",
    "stem": "A woman eight weeks after birth says she feels worthless and cannot enjoy her baby. What should the nurse do?",
    "options": [
-    "Wait to see whether it settles by the time of the next visit",
+    "Wait to see whether it settles by the next visit",
     "Tell her that every new mother feels like this at first and it passes",
     "Change the subject to her baby's feeding",
     "Ask directly about her mood and thoughts of harm, and follow up"
@@ -417,7 +417,7 @@
    ],
    "explanation_correct": "Asking directly about mood and safety, then arranging follow-up, is what identifies postnatal depression and any risk of harm.",
    "explanations_wrong": {
-    "0": "Waiting leaves a treatable illness to worsen.",
+    "0": "Waiting for the next visit leaves a treatable depression untreated.",
     "1": "Dismissing the feelings can leave serious depression untreated.",
     "2": "Changing the subject closes the conversation she has just opened."
    },

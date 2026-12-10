@@ -178,14 +178,14 @@
    "options": [
     "Give an extra dose of analgesia and let him rest",
     "Escalate to the team at once for a higher level of respiratory support while continuing the oxygen",
-    "Record the findings and continue the current plan",
+    "Record the findings and continue with the current plan",
     "Increase the oxygen and reassess in thirty minutes"
    ],
    "correct_index": 1,
    "explanation_correct": "Rising respiratory effort with a saturation that is falling despite oxygen is a respiratory emergency that needs immediate escalation.",
    "explanations_wrong": {
     "0": "More analgesia does not treat failing oxygenation.",
-    "2": "Recording alone leaves a deteriorating airway unmanaged.",
+    "2": "Recording and continuing leaves a rising oxygen need untreated.",
     "3": "A thirty minute reassessment is too long for this deterioration."
    },
    "key_point": "Falling saturation despite oxygen with rising effort: escalate immediately.",
@@ -258,7 +258,7 @@
    "item_type": "mcq",
    "stem": "A client with chronic obstructive pulmonary disease is breathless with an oxygen saturation of 86%. Which action is correct?",
    "options": [
-    "Tell him to breathe more slowly and reassess in an hour",
+    "Tell him to slow his breathing down and reassess him again in about an hour",
     "Start oxygen and titrate to a target saturation ordered for this client",
     "Withhold oxygen because it will stop his drive to breathe",
     "Give the highest flow available through a mask"
@@ -269,7 +269,7 @@
    ],
    "explanation_correct": "Hypoxaemia is treated with oxygen titrated to a prescribed target range, and the old fear of removing the hypoxic drive does not justify leaving a client hypoxic.",
    "explanations_wrong": {
-    "0": "Coaching without oxygen leaves the saturation low.",
+    "0": "Slowing his breathing and reassessing in an hour leaves the hypoxia untreated.",
     "2": "Untreated hypoxaemia is more dangerous than the theoretical drive effect.",
     "3": "Uncontrolled high flow risks carbon dioxide retention."
    },
@@ -284,8 +284,8 @@
    "item_type": "mcq",
    "stem": "A client with a head injury has a blood pressure of 168/58 mmHg, pulse 52/min and irregular respirations. What should the nurse do?",
    "options": [
-    "Record them as normal for a head injury and recheck in an hour",
-    "Raise the head of the bed and wait for the next set of observations",
+    "Record the signs as normal for a head injury and recheck them again in an hour",
+    "Raise the head of the bed and wait for the next full set of observations to be done",
     "Report these signs at once as a pressure pattern that needs urgent review",
     "Give an antihypertensive as needed and reassess"
    ],
@@ -295,8 +295,8 @@
    ],
    "explanation_correct": "A widening pulse pressure with bradycardia and irregular breathing is the pressure pattern of rising intracranial pressure and needs urgent escalation.",
    "explanations_wrong": {
-    "0": "These values are not normal and an hour is too long to wait.",
-    "1": "Positioning helps but does not replace immediate reporting.",
+    "0": "Recording these signs as normal delays recognising raised intracranial pressure.",
+    "1": "Waiting for the next observations leaves a rising pressure untreated.",
     "3": "Lowering the pressure without addressing the cause can reduce brain perfusion."
    },
    "key_point": "Wide pulse pressure, slow pulse, irregular breathing: escalate for raised ICP.",

@@ -193,7 +193,7 @@
    "item_type": "mcq",
    "stem": "Twelve hours after a total thyroidectomy, a 40-year-old woman reports tingling around her mouth and in her fingertips. She is restless and her hand spasms when the blood pressure cuff inflates. What should the nurse do?",
    "options": [
-    "Document the finding and continue routine postoperative observations",
+    "Explain that tingling after neck surgery is normal and should settle by itself",
     "Notify the provider and prepare intravenous calcium gluconate",
     "Encourage her to breathe into a paper bag",
     "Give a dose of the prescribed opioid for the discomfort"
@@ -204,7 +204,7 @@
    ],
    "explanation_correct": "Perioral and acral tingling with carpopedal spasm after thyroid surgery indicate hypocalcemia from parathyroid manipulation. Treatment is intravenous calcium, so the nurse reports and prepares it.",
    "explanations_wrong": {
-    "0": "The finding is a medical emergency, not a routine observation.",
+    "0": "Tingling round the mouth with a spasm when the cuff inflates is hypocalcaemia, not a normal after-effect, and it can progress to tetany.",
     "2": "Rebreathing addresses hyperventilation, not hypocalcemia, and delays treatment.",
     "3": "An opioid does not treat tetany and masks the deterioration."
    },
@@ -297,7 +297,7 @@
    "item_type": "mcq",
    "stem": "A 70-year-old woman arrives 45 minutes after the sudden onset of right-sided weakness and slurred speech. Blood pressure is 186/104 mmHg and glucose is 118 mg/dL. What is the priority action?",
    "options": [
-    "Place her in a darkened room and reassess in one hour",
+    "Ask her to wait for the medical team to finish the round before any imaging",
     "Activate the stroke pathway and prepare her for urgent brain imaging",
     "Give aspirin 300 mg immediately by mouth",
     "Give a prescribed antihypertensive to lower the pressure below 140/90"
@@ -308,7 +308,7 @@
    ],
    "explanation_correct": "She is within the thrombolysis window, so the priority is rapid imaging to distinguish ischaemic from haemorrhagic stroke before any reperfusion decision. Blood pressure is not lowered aggressively before imaging.",
    "explanations_wrong": {
-    "0": "A darkened room and reassessment in an hour loses the treatment window in a woman who arrived 45 minutes after symptom onset.",
+    "0": "Thrombolysis is time-limited, so imaging and the stroke pathway start at once; waiting for a round can lose the window.",
     "2": "Antiplatelet therapy is withheld until haemorrhage is excluded and is not given before imaging.",
     "3": "Aggressive lowering before imaging can reduce perfusion to the ischaemic penumbra."
    },
@@ -428,7 +428,7 @@
    "stem": "A 72-year-old man with a small bowel obstruction has a nasogastric tube on low suction. Six hours later he reports sudden severe abdominal pain and his abdomen is rigid. What should the nurse do?",
    "options": [
     "Irrigate the nasogastric tube and continue to monitor",
-    "Reposition him comfortably and reassess the pain again in about one hour's time",
+    "Give the prescribed analgesia and review the pain score at the next ward round",
     "Give the prescribed enema to relieve the obstruction",
     "Stop the suction, notify the provider immediately and prepare for surgery"
    ],
@@ -439,7 +439,7 @@
    "explanation_correct": "Sudden severe pain with a rigid abdomen in obstruction suggests perforation, a surgical emergency. The nurse reports at once and prepares for definitive management.",
    "explanations_wrong": {
     "0": "Irrigation does not address a perforation and delays surgery.",
-    "1": "Repositioning and reassessing in an hour risks peritonitis and shock in a patient with sudden severe pain and a small bowel obstruction.",
+    "1": "Sudden severe pain with a rigid abdomen suggests perforation, so analgesia alone delays the report and the surgery.",
     "2": "An enema is contraindicated when perforation is suspected because it can worsen the spill of bowel contents into the peritoneum."
    },
    "key_point": "Rigid abdomen with sudden severe pain in obstruction means perforation: escalate immediately.",
@@ -455,7 +455,7 @@
    "options": [
     "Wait for the urine output to improve before giving antibiotics at all",
     "Restrict fluids because the blood pressure is low and the lungs may already be wet from the infection",
-    "Give an antipyretic and reassess the vital signs in two hours",
+    "Give an antipyretic and review the lactate when it is repeated in the morning",
     "Draw blood cultures and give the prescribed broad-spectrum antibiotics and fluid bolus promptly"
    ],
    "correct_index": 3,
@@ -466,7 +466,7 @@
    "explanations_wrong": {
     "0": "Waiting for the urine output to improve before giving antibiotics delays treatment of septic shock and worsens the hypotension.",
     "1": "Fluid restriction is wrong in hypovolaemic septic shock without evidence of fluid overload.",
-    "2": "Treating only the fever delays antibiotics in a time-critical condition."
+    "2": "Septic shock needs cultures, antibiotics and fluid within the hour; the lactate is a trigger to act, not a result to follow up."
    },
    "key_point": "Septic shock: cultures then antibiotics and fluids within the hour.",
    "id": "gulf-0017"
@@ -480,9 +480,9 @@
    "stem": "A 51-year-old woman receiving chemotherapy for leukaemia has a temperature of 38.4 C. Her absolute neutrophil count is 400 cells/mm3 and she feels mildly tired but has no other symptoms. What should the nurse do?",
    "options": [
     "Wait for the next scheduled blood count before doing anything at all about the fever",
-    "Give paracetamol and reassess the temperature in four hours",
+    "Give paracetamol and review the temperature after the next blood count is back",
     "Obtain cultures and start the prescribed broad-spectrum antibiotic without delay",
-    "Place her in a private room and monitor without treatment"
+    "Place her in a private room and observe her for now"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -491,8 +491,8 @@
    "explanation_correct": "Febrile neutropenia is an emergency: infection can progress to shock within hours. Cultures are drawn and antibiotics started immediately, generally within one hour, along with neutropenic precautions.",
    "explanations_wrong": {
     "0": "Waiting for the next count delays antibiotics in a patient who can deteriorate fast.",
-    "1": "Antipyretics mask the only sign of infection and delay treatment.",
-    "3": "A private room with monitoring but no treatment leaves the neutropenic sepsis untreated and risks rapid deterioration."
+    "1": "A neutropenic fever is an emergency: the antipyretic masks the sign and the count is not awaited before antibiotics.",
+    "3": "A neutropenic fever needs cultures and antibiotics without delay; observation alone is not treatment."
    },
    "key_point": "Febrile neutropenia: cultures then antibiotics within the hour.",
    "id": "gulf-0018"
@@ -532,7 +532,7 @@
    "stem": "A 25-year-old man has a short leg cast after a tibial fracture. He reports pain that is not relieved by the prescribed opioid. The foot is pale, cool and numb, and pain increases when the toes are stretched. What should the nurse do?",
    "options": [
     "Apply a warm compress to the toes and encourage movement",
-    "Elevate the leg above the level of the heart and reassess in one hour",
+    "Elevate the leg and loosen the cast edges to see whether the pain eases",
     "Give a second dose of opioid and document the response",
     "Notify the provider immediately and prepare to have the cast removed"
    ],
@@ -543,7 +543,7 @@
    "explanation_correct": "Pain out of proportion, pallor, coolness, paraesthesia and pain on passive stretch indicate compartment syndrome, which threatens the limb and needs urgent cast release and provider review.",
    "explanations_wrong": {
     "0": "A warm compress and movement do not relieve the pressure inside the compartment and delay the fasciotomy he needs.",
-    "1": "Elevation and delay allow muscle and nerve ischaemia to progress.",
+    "1": "Pain on stretching the toes with a pale numb foot is compartment syndrome; the cast comes off and the provider is told, not adjusted at the bedside.",
     "2": "Escalating analgesia masks the warning sign without treating the cause."
    },
    "key_point": "Compartment syndrome: pain on passive stretch plus the six Ps means urgent cast release.",
@@ -610,7 +610,7 @@
    "stem": "Thirty minutes after a vaginal delivery, a woman has heavy vaginal bleeding. Her uterus is boggy and displaced to the right of the umbilicus, and her bladder is distended. What should the nurse do first?",
    "options": [
     "Perform a sterile vaginal examination to look for tears",
-    "Give the prescribed oxytocin and wait for the uterus to contract",
+    "Give the prescribed oxytocin, which is the treatment for a uterus that will not contract",
     "Place her in Trendelenburg position and call for surgery",
     "Massage the fundus, empty the bladder and reassess the bleeding"
    ],
@@ -621,7 +621,7 @@
    "explanation_correct": "Uterine atony with a full bladder is the commonest cause of early postpartum haemorrhage. Fundal massage plus bladder emptying restores contraction before uterotonics are added.",
    "explanations_wrong": {
     "0": "A vaginal examination does not treat atony and delays the essential action.",
-    "1": "Waiting for the drug to work wastes time when massage is immediately effective.",
+    "1": "The uterotonic alone leaves the full bladder unemptied and the fundus unmassaged, which is what is keeping the uterus atonic.",
     "2": "Calling for surgery before treating the atony skips the uterine massage and uterotonics that would stop this bleeding."
    },
    "key_point": "Boggy uterus plus full bladder: massage the fundus and empty the bladder first.",
@@ -976,7 +976,7 @@
     "Give intravenous calcium gluconate to correct the flattened T waves on the monitor",
     "Withhold the potassium because the level is already far too low",
     "Give the prescribed potassium replacement and monitor the cardiac rhythm",
-    "Encourage a low-salt diet and reassess the potassium level tomorrow"
+    "Reassess the potassium tomorrow, since a level of 3.0 is only mildly low"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -1234,9 +1234,9 @@
    "stem": "A nurse realises she has given a patient another patient's oral medication. The patient is asymptomatic. What should the nurse do first?",
    "options": [
     "Assess the patient and notify the provider",
-    "Record the medication as given and monitor quietly",
+    "Record it as given and monitor him quietly",
     "Complete the incident report before anything else",
-    "Wait to see whether any symptoms develop"
+    "Wait to see whether any symptoms develop before saying anything"
    ],
    "correct_index": 0,
    "correct_indices": [

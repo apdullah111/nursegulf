@@ -169,7 +169,7 @@
    "stem": "A patient is three days after hip surgery and suddenly has pleuritic chest pain and breathlessness. What should the nurse do first?",
    "options": [
     "Ask him to walk to see whether the pain eases",
-    "Give a strong analgesic and reassess in an hour",
+    "Give analgesia and see whether the pain then eases",
     "Massage his legs to improve the circulation",
     "Sit him up, give oxygen and report immediately"
    ],
@@ -404,7 +404,7 @@
    "options": [
     "Give oxygen by mask straight away before drying the baby",
     "Begin chest compressions immediately after birth",
-    "Wait a minute to see whether he breathes on his own before doing anything",
+    "Give him a few seconds to breathe on his own before starting any support",
     "Dry and stimulate the baby while keeping him warm, then assess breathing"
    ],
    "correct_index": 3,
@@ -415,7 +415,7 @@
    "explanations_wrong": {
     "0": "Drying and stimulation come before any oxygen.",
     "1": "Compressions come after airway and breathing measures in the algorithm.",
-    "2": "Waiting delays the stimulation the baby needs at once."
+    "2": "Waiting for him to breathe delays the stimulation he needs at once."
    },
    "key_point": "Newborn: dry, warm, stimulate, then assess.",
    "id": "gulf-0726"
@@ -665,7 +665,7 @@
     "Record it and check again at the routine time",
     "Report the change and complete a full set of observations",
     "Give oxygen without reporting the change to anyone",
-    "Wait to see whether it settles by itself over the next hour"
+    "Wait to see whether it settles by itself over the next hour or so"
    ],
    "correct_index": 1,
    "correct_indices": [

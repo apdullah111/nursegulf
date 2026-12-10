@@ -170,7 +170,7 @@
    "options": [
     "Eat plenty of soft cheese and unwashed salad",
     "Avoid fresh flowers and report a temperature of 38 C at once",
-    "Wait until the next clinic visit to report a fever to the team",
+    "Report a fever only if it lasts until the next clinic visit is due",
     "Use a shared bathroom without extra cleaning"
    ],
    "correct_index": 1,
@@ -180,7 +180,7 @@
    "explanation_correct": "A very low neutrophil count means a fever can be the first sign of life-threatening infection, so it is reported immediately and sources of environmental organisms are avoided.",
    "explanations_wrong": {
     "0": "Soft cheese and unwashed salad carry a high risk of infection.",
-    "2": "Waiting for a clinic visit can allow sepsis to develop.",
+    "2": "With a neutrophil count of 0.4 a fever is an emergency and is reported at once.",
     "3": "Shared facilities need cleaning to reduce exposure."
    },
    "key_point": "Neutropenia: no fresh flowers, report fever immediately.",
@@ -194,7 +194,7 @@
    "item_type": "mcq",
    "stem": "During an intravenous chemotherapy infusion the patient reports burning at the cannula site. What should the nurse do first?",
    "options": [
-    "Slow the infusion right down and continue to monitor the site closely",
+    "Slow the infusion and apply a warm pack while monitoring the site",
     "Stop the infusion and leave the cannula in place while reporting",
     "Flush the cannula to check that it is still working",
     "Remove the cannula at once and apply a warm pack"
@@ -205,7 +205,7 @@
    ],
    "explanation_correct": "Burning at the site suggests extravasation, so the infusion is stopped, the cannula left in place so the drug can be aspirated or an antidote given, and the protocol followed.",
    "explanations_wrong": {
-    "0": "Continuing the infusion increases tissue damage.",
+    "0": "Burning at the cannula during a vesicant infusion is extravasation; the infusion stops and the cannula stays for the protocol.",
     "2": "Flushing pushes more drug into the tissues.",
     "3": "Removing the cannula may lose the route for aspiration and antidote."
    },
@@ -301,7 +301,7 @@
     "Clamp off the catheter for a while so as to reduce the urine output entirely",
     "Report the findings and review whether the catheter is still needed",
     "Routine change of the catheter bag without reporting",
-    "Give cranberry juice and reassess in 24 hours"
+    "Give cranberry juice and review the urine at the next shift"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -311,7 +311,7 @@
    "explanations_wrong": {
     "0": "Clamping the catheter retains infected urine.",
     "2": "Changing the bag alone does not treat infection.",
-    "3": "Cranberry juice does not treat a catheter-associated infection."
+    "3": "Fever with cloudy urine on a catheter suggests infection and is reported, and the need for the catheter is reviewed."
    },
    "key_point": "Catheter infection: report and remove the catheter if not needed.",
    "id": "gulf-0662"
@@ -506,7 +506,7 @@
    "item_type": "mcq",
    "stem": "Three days after birth a woman is elated, has not slept and says the baby is in danger from the neighbours. What should the nurse do?",
    "options": [
-    "Leave her alone with the baby at home in order to encourage bonding",
+    "Arrange a home visit in a few days so she can settle in with the baby",
     "Report at once and stay with her while urgent psychiatric assessment is arranged",
     "Advise her to rest at home and review her in a week",
     "Reassure the family that this is normal baby blues and that it will pass in a few days"
@@ -517,7 +517,7 @@
    ],
    "explanation_correct": "Acute onset of elation, sleeplessness and persecutory beliefs soon after birth suggests puerperal psychosis, which is a psychiatric emergency with a risk of harm to mother and baby.",
    "explanations_wrong": {
-    "0": "Leaving her alone with the baby is unsafe.",
+    "0": "Leaving her at home with the baby is unsafe while she is this unwell.",
     "2": "A week's delay is dangerous in puerperal psychosis.",
     "3": "Baby blues is mild and does not include delusions."
    },

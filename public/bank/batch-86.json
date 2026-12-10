@@ -376,7 +376,7 @@
    "explanations_wrong": {
     "0": "Telling the next shift leaves the client unwatched now.",
     "1": "Altering the record is dishonest and dangerous.",
-    "2": "Waiting for effects delays treatment."
+    "2": "Waiting for an effect delays treatment the error may already need."
    },
    "key_point": "Medicine error: assess the client, report at once.",
    "id": "nclex-1310"
@@ -391,7 +391,7 @@
    "options": [
     "See the client with chest pain first and arrange help for the other client",
     "Send an assistant to assess the chest pain for her first of all",
-    "Ask both of them to wait until the round is finished",
+    "Ask both of them to wait until the ward round is finished",
     "Help the client to the toilet first because it is much quicker to do it now"
    ],
    "correct_index": 0,
@@ -401,7 +401,7 @@
    "explanation_correct": "Chest pain may be cardiac ischaemia and is assessed first, while help is arranged for the other client so both needs are met.",
    "explanations_wrong": {
     "1": "Assessment of chest pain cannot be delegated to an assistant.",
-    "2": "Waiting for the round is unsafe for chest pain.",
+    "2": "Making both wait leaves the chest pain unassessed.",
     "3": "A quick task first delays assessment of a potentially life threatening symptom."
    },
    "key_point": "Priority: the potentially life threatening symptom first.",
@@ -495,7 +495,7 @@
    "options": [
     "Arrange a feeding tube",
     "Ask about appetite, preferences and any pain or difficulty with eating",
-    "Record the intake and wait for the dietitian",
+    "Record the intake and wait for the dietitian to review him",
     "Order a high calorie supplement without asking"
    ],
    "correct_index": 1,
@@ -752,13 +752,13 @@
     "Document the concern, the discussion and the outcome",
     "Alter the prescription herself to a safer dose",
     "Clarify the concern directly with the prescriber",
-    "Say nothing and let the next shift deal with it"
+    "Say nothing and leave it for the next shift to deal with"
    ],
    "explanation_correct": "Clarifying with the prescriber, escalating if the concern remains and documenting the discussion are the steps that protect the client. Giving a medicine believed unsafe, altering a prescription and passing the problem on are all wrong.",
    "explanations_wrong": {
     "0": "Giving a medicine she believes is unsafe exposes the client to harm.",
     "3": "A nurse does not alter a prescription herself.",
-    "5": "Leaving it to the next shift leaves the client at risk now."
+    "5": "Leaving it to the next shift hands over a concern nobody has acted on."
    },
    "key_point": "Unsafe prescription: clarify, escalate, document.",
    "correct_index": 4,

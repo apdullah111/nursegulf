@@ -459,8 +459,8 @@
    "stem": "A client with a contact transmitted infection is in a single room. What does the nurse do before leaving the room?",
    "options": [
     "Keep the gloves on to carry equipment down the corridor",
-    "Remove the protective equipment and clean the hands before leaving, following the unit policy",
-    "Clean the hands only at the end of the shift",
+    "Remove the equipment and clean your hands before leaving",
+    "Clean your hands only at the end of the shift before going home",
     "Leave the door open with the equipment inside the room"
    ],
    "correct_index": 1,
@@ -470,7 +470,7 @@
    "explanation_correct": "Protective equipment is removed inside the room and hands cleaned before leaving, which is what stops the organism travelling out with the nurse.",
    "explanations_wrong": {
     "0": "Wearing gloves outside the room spreads contamination.",
-    "2": "Hand hygiene at the end of the shift leaves hours of transmission.",
+    "2": "Cleaning at the end of the shift spreads organisms round the unit all day.",
     "3": "Equipment leaving the room must be handled as policy directs."
    },
    "key_point": "Leave the room clean: remove equipment inside, clean hands before leaving.",
@@ -642,8 +642,8 @@
    "options": [
     "Ask him what arrangements he is making",
     "Explain that it was for the best",
-    "Leave him alone so he can process it privately",
-    "Sit quietly with him, acknowledge the loss simply and offer to stay or to call someone"
+    "Leave him alone to process it in private for a while",
+    "Sit with him and acknowledge the loss simply"
    ],
    "correct_index": 3,
    "correct_indices": [
@@ -653,7 +653,7 @@
    "explanations_wrong": {
     "0": "Telling him it was for the best dismisses his loss.",
     "1": "Practical questions come later, when he is ready.",
-    "2": "Leaving without an offer of presence removes support."
+    "2": "Leaving him alone leaves a newly bereaved man without support."
    },
    "key_point": "Grief: quiet presence, simple acknowledgement, offer of support.",
    "id": "nclex-1288"
@@ -669,7 +669,7 @@
    "stem": "A client is on a fixed insulin regimen and has been eating poorly for two days. Which actions should the nurse take? Select all that apply.",
    "options": [
     "Encourage the client to skip all carbohydrates",
-    "Wait for the next scheduled glucose check if he feels shaky",
+    "Wait for the next scheduled glucose check when he feels shaky",
     "Report the poor intake so the regimen can be reviewed",
     "Check the capillary glucose before meals and at bedtime",
     "Keep a fast acting carbohydrate at the bedside and teach the client to use it",
@@ -678,7 +678,7 @@
    "explanation_correct": "Checking the glucose, reporting the intake change for a regimen review and having fast carbohydrate available are the measures that prevent a low glucose during poor intake. Fixed doses without checks, carbohydrate restriction and waiting while symptomatic are unsafe.",
    "explanations_wrong": {
     "0": "Skipping all carbohydrate raises the risk of a low glucose.",
-    "1": "A symptomatic client is treated at once rather than waiting for a scheduled check.",
+    "1": "Waiting for the scheduled check lets a hypoglycaemia go untreated.",
     "5": "Giving the usual doses without checking risks hypoglycaemia."
    },
    "key_point": "Poor intake on insulin: check glucose, report, keep fast carbohydrate ready.",

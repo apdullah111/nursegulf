@@ -117,7 +117,7 @@
    "stem": "The deteriorating client has a lactate of 4.1 mmol/L and a pressure of 98/58 mmHg. What does this mean for how the charge nurse uses the team?",
    "options": [
     "The charge nurse takes this client or assigns her to the most experienced nurse, and calls for help",
-    "The client can wait until the admissions are settled",
+    "The client can wait until the admissions are settled on the unit",
     "The assistive person can manage this client with instructions",
     "The new nurse should take this client to build her experience"
    ],
@@ -235,9 +235,9 @@
    ],
    "explanation_correct": "Matching acuity to competence, escalating early and supporting the novice produced a safe shift, and recording what worked helps the next shift. The unit was not quiet, the new nurse still needs support, and a stable client does not need transfer for its own sake.",
    "explanations_wrong": {
-    "3": "The shift was busy with four admissions and a deteriorating client, so it was not quiet.",
     "0": "A nurse in her second week still needs support even after one safe shift.",
-    "2": "Transfer is decided on clinical need, and this client stabilised on the unit."
+    "2": "Transfer is decided on clinical need, and this client stabilised on the unit.",
+    "3": "The shift was busy with four admissions and a deteriorating client, so it was not quiet."
    },
    "key_point": "Record what worked so the next shift can repeat it.",
    "case_id": "nclex-case-059",
@@ -343,13 +343,13 @@
     "Give vitamin K as the antidote",
     "Stop the infusion, give the ordered protamine, monitor for bleeding hourly and repeat the aPTT as ordered",
     "Reduce the rate by half and continue the infusion",
-    "Wait for the next scheduled aPTT before acting"
+    "Wait for the next scheduled aPTT before changing anything"
    ],
    "explanation_correct": "Stopping the infusion, giving protamine to reverse heparin, monitoring for bleeding and repeating the aPTT are the response to this overdose. Halving the rate continues the overdose, vitamin K reverses warfarin, and waiting allows further bleeding.",
    "explanations_wrong": {
     "0": "Vitamin K reverses warfarin and has no effect on heparin, which is reversed with protamine.",
     "2": "Halving the rate continues to deliver an overdose of a drug that is already causing bleeding.",
-    "3": "Waiting for the next aPTT leaves the client over-anticoagulated with active bleeding."
+    "3": "Waiting for the next aPTT leaves a bleeding client without protamine."
    },
    "key_point": "Heparin overdose: stop, protamine, monitor, repeat aPTT.",
    "case_id": "nclex-case-060",

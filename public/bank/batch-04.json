@@ -64,7 +64,7 @@
    "stem": "A patient with an exacerbation of COPD has a pH of 7.32, PaCO2 of 62 mmHg and is becoming drowsy despite controlled oxygen. What should the nurse do?",
    "options": [
     "Give him a sedative to help him rest quietly",
-    "Leave him to sleep and recheck the gas in four hours",
+    "Reduce the oxygen slightly and repeat the blood gas in the morning",
     "Increase the oxygen to 15 L/min by mask straight away",
     "Report the rising CO2 and prepare for non-invasive ventilation"
    ],
@@ -75,7 +75,7 @@
    "explanation_correct": "Rising CO2 with acidosis and drowsiness means ventilatory failure. Non-invasive ventilation supports breathing while the exacerbation is treated.",
    "explanations_wrong": {
     "0": "Sedation depresses respiration further in a patient retaining CO2.",
-    "1": "Leaving him to sleep and rechecking the gas in four hours allows respiratory failure to progress.",
+    "1": "Drowsiness with a rising CO2 is hypercapnic respiratory failure needing non-invasive ventilation, and cutting oxygen further risks hypoxia.",
     "2": "Increasing to 15 L/min by mask can worsen the hypercapnia in a patient already drowsy with a PaCO2 of 62 mmHg."
    },
    "key_point": "COPD with rising CO2 and drowsiness: non-invasive ventilation, not more oxygen.",
@@ -246,9 +246,9 @@
    "stem": "Twelve hours after pituitary surgery, a patient passes 400 mL of very dilute urine in one hour and reports intense thirst. What should the nurse do?",
    "options": [
     "Report suspected diabetes insipidus and monitor urine output and specific gravity",
-    "Document the output and reassess at the end of the shift",
-    "Give a dose of desmopressin without an order",
-    "Restrict fluids to reduce the urine output"
+    "Record the hourly urine output and encourage him to drink more water to replace the loss",
+    "Give a dose of desmopressin from the ward stock without waiting for an order",
+    "Restrict his fluids to reduce the urine output until the thirst settles"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -256,7 +256,7 @@
    ],
    "explanation_correct": "Large volumes of dilute urine with thirst after pituitary surgery suggest diabetes insipidus from lack of antidiuretic hormone, needing accurate fluid balance and prescribed desmopressin.",
    "explanations_wrong": {
-    "1": "Delayed reporting risks severe dehydration and hypernatraemia.",
+    "1": "Dilute urine at 400 mL an hour with intense thirst is diabetes insipidus; free water does not treat it and the loss must be reported.",
     "2": "Desmopressin needs a prescriber's order and a confirmed diagnosis; giving it unadvised risks water retention and hyponatraemia.",
     "3": "Restricting fluids in diabetes insipidus worsens the hypernatraemia and is dangerous."
    },
@@ -274,7 +274,7 @@
     "Isolate him and report immediately for urgent assessment and antibiotics",
     "Give a prescribed analgesic and dim the lights in the room",
     "Perform a lumbar puncture without waiting for an order",
-    "Encourage oral fluids and reassess him again in two hours"
+    "Ask him to return to the student health service if the headache gets worse"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -284,7 +284,7 @@
    "explanations_wrong": {
     "1": "An analgesic and dimmed lights delays the antibiotics needed for suspected meningococcal sepsis.",
     "2": "Lumbar puncture is a medical procedure and is not the first action.",
-    "3": "Oral fluids and reassessment in two hours risks rapid deterioration with a non-blanching rash."
+    "3": "Fever, neck stiffness and a non-blanching rash is meningococcal sepsis; he needs isolation and antibiotics immediately, not a later review."
    },
    "key_point": "Non-blanching rash with meningitis signs: isolate and escalate at once.",
    "id": "gulf-0110"
@@ -378,7 +378,7 @@
     "Document the reaction and continue the infusion",
     "Slow the infusion and give an oral antihistamine",
     "Stop the infusion, call for help and give intramuscular adrenaline",
-    "Give intravenous fluids and wait for the provider to come and review"
+    "Stop the infusion and give the prescribed intravenous antihistamine only"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -388,7 +388,7 @@
    "explanations_wrong": {
     "0": "Continuing an infusion during anaphylaxis keeps delivering the allergen and can be fatal.",
     "1": "Slowing the infusion still exposes the patient to the allergen.",
-    "3": "Intravenous fluids and waiting for the provider wastes the minutes that matter in anaphylaxis."
+    "3": "Anaphylaxis needs intramuscular adrenaline first; an antihistamine alone does not reverse the airway swelling or the hypotension."
    },
    "key_point": "Anaphylaxis: stop the drug, call for help, IM adrenaline.",
    "id": "gulf-0114"
@@ -401,10 +401,10 @@
    "item_type": "mcq",
    "stem": "An 82-year-old woman with a urinary catheter has new confusion, a temperature of 38.2 C and cloudy urine. What should the nurse do?",
    "options": [
-    "Change the catheter and reassess tomorrow",
+    "Change the catheter and review her confusion at the next shift",
     "Report for assessment of possible urosepsis and obtain a urine specimen as ordered",
-    "Assume the confusion is due to dementia",
-    "Encourage fluids and give a prescribed antipyretic only"
+    "Assume the confusion is simply her dementia getting worse and record it for the ward round",
+    "Encourage fluids and give a prescribed antipyretic and nothing else for now"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -412,7 +412,7 @@
    ],
    "explanation_correct": "New confusion with fever in an older catheterised patient suggests urinary sepsis, which needs assessment, a proper specimen and prompt treatment.",
    "explanations_wrong": {
-    "0": "Changing the catheter and reassessing tomorrow does not treat the urinary sepsis causing her confusion.",
+    "0": "New confusion with fever and cloudy urine suggests urosepsis, so the specimen and the assessment come before any catheter change.",
     "2": "New confusion in an older adult is a sign of illness, not automatically dementia.",
     "3": "Fluids and an antipyretic alone treat the fever but delay the antibiotics she needs for urosepsis."
    },
@@ -583,7 +583,7 @@
    "item_type": "mcq",
    "stem": "Thirty minutes after an epidural is sited, a woman's blood pressure falls to 88/50 mmHg and she feels faint. What should the nurse do first?",
    "options": [
-    "Leave her to sleep and recheck in an hour",
+    "Recheck the blood pressure once she has rested for an hour",
     "Give the next epidural bolus",
     "Turn her onto her side, give oxygen and increase the rate of the intravenous fluids",
     "Sit her upright to improve breathing"
@@ -594,7 +594,7 @@
    ],
    "explanation_correct": "Epidural anaesthesia causes vasodilation and hypotension, which reduces placental perfusion. Lateral positioning, fluids and oxygen correct it quickly.",
    "explanations_wrong": {
-    "0": "Leaving a hypotensive woman unmonitored risks fetal compromise.",
+    "0": "Rechecking after an hour of rest leaves the hypotension unmonitored and placental perfusion low.",
     "1": "The next epidural bolus deepens the sympathetic block that has dropped her pressure to 88/50 mmHg.",
     "3": "Sitting her upright worsens the hypotension after the epidural and increases the risk of collapse."
    },
@@ -688,7 +688,7 @@
    "stem": "A 5-day-old baby is feeding poorly, has a temperature of 38.0 C and is unusually sleepy. What should the nurse advise the parents?",
    "options": [
     "Switch to formula feeding to improve intake",
-    "Wait until the next day and offer extra feeds",
+    "Offer extra feeds and check the temperature again in the morning",
     "Give paracetamol and see how the baby is in the morning",
     "Take the baby for urgent assessment now"
    ],
@@ -699,7 +699,7 @@
    "explanation_correct": "Fever with poor feeding and lethargy in a neonate can indicate sepsis, which deteriorates quickly. Urgent assessment is needed.",
    "explanations_wrong": {
     "0": "Switching to formula does not address the possible infection behind the poor feeding and fever.",
-    "1": "Waiting until the next day and offering extra feeds risks rapid deterioration in a febrile newborn.",
+    "1": "Extra feeds with a temperature check in the morning leave a possibly septic newborn untreated overnight.",
     "2": "Paracetamol masks the fever and delays the assessment a 5-day-old with a temperature of 38.0 C needs."
    },
    "key_point": "Newborn fever with poor feeding: urgent assessment.",
@@ -1132,7 +1132,7 @@
     "Stop the infusion and remove the cannula, then restart elsewhere as prescribed",
     "Slow the infusion and apply warmth",
     "Flush the cannula to check patency",
-    "Continue the infusion and reassess in an hour"
+    "Continue the infusion and reassess the site in an hour, since the rate is slow"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1207,7 +1207,7 @@
    "item_type": "mcq",
    "stem": "A nurse notices that a medication is stored in the wrong place, which could lead to a mix-up, but no error has happened. What should she do?",
    "options": [
-    "Wait until an error happens and then report it at once",
+    "Wait until an error happens and then report it, since a risk is not an error",
     "Report the near miss so the risk can be fixed before harm occurs",
     "Move the medication quietly and say nothing about it to anyone here at all",
     "Mention it to one colleague only and move on"

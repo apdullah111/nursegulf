@@ -78,13 +78,13 @@
     "Starting the ordered fluids and antibiotics without delay",
     "Monitoring urine output and mental state hourly",
     "Escalating to the provider immediately with the observations",
-    "Waiting until the next ward round to report the confusion",
+    "Withholding antibiotics until the blood cultures have grown",
     "Taking blood cultures as ordered before antibiotics"
    ],
    "explanation_correct": "New confusion with fever, tachypnoea and hypotension in a client with a wound is sepsis and needs immediate escalation, cultures, prompt fluids and antibiotics, and hourly monitoring. Waiting for the ward round or treating only the fever delays treatment of a client who can deteriorate quickly.",
    "explanations_wrong": {
     "0": "Treating the fever alone and rechecking in four hours leaves the hypotension and hypoperfusion untreated.",
-    "4": "Waiting for the ward round delays antibiotics and fluids in a client who already meets sepsis criteria."
+    "4": "Antibiotics are not delayed for culture results in sepsis; the cultures are taken and the drugs start."
    },
    "key_point": "Wound plus confusion plus hypotension: sepsis, escalate now.",
    "correct_index": 3,
