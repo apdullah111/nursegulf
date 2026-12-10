@@ -1,0 +1,113 @@
+name: jobs feed carry
+
+# The jobs feed is written to main by the jobs lane, and github.io serves main. pages.dev serves
+# cf-root and the next deploy builds from source, and nothing carried the jobs files to either: on
+# 10 December the two origins served two different builds of jobs/index.json with the same byte
+# count (main 11:01:54, cf-root 10:30:48). This workflow carries every jobs feed a commit puts on
+# main to cf-root and source, and never writes over a branch that already holds a newer feed.
+#
+# It is the same rule the scholarships sweep follows, applied to the jobs path. If the carry cannot
+# land after three attempts the run fails, so a feed on main that pages.dev never received shows up
+# as a red run rather than as two origins quietly disagreeing.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'jobs/index.json'
+      - 'jobs/manifest.json'
+      - 'jobs/teaching/index.json'
+      - 'jobs/demonstrator/index.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jobs-carry
+  cancel-in-progress: false
+
+jobs:
+  carry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: carry the feed to cf-root and source
+        env:
+          GITHUB_WORKSPACE: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          # The jobs feed is written to main by the jobs lane, and main is what github.io serves. cf-root is
+          # what pages.dev serves and source is what the next deploy builds from. Nothing carried the jobs
+          # files to either, so on 10 December the two origins served two different builds of one file with
+          # the same byte count (main 11:01:54, cf-root 10:30:48). This step closes that: every jobs feed a
+          # commit puts on main is carried to cf-root and source, and a branch that already holds a NEWER
+          # feed is never overwritten - the same rule the scholarships sweep follows.
+          git config user.name "nursegulf jobs bot"
+          git config user.email "jobs-bot@users.noreply.github.com"
+
+          FILES="jobs/index.json jobs/manifest.json jobs/teaching/index.json jobs/demonstrator/index.json"
+          stamp() { python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('generated_at','') or '')" "$1"; }
+
+          carried=0
+          for f in $FILES; do
+            if [ ! -f "$f" ]; then
+              echo "::notice::$f is not in this commit; skipped."
+              continue
+            fi
+            ours=$(stamp "$f" 2>/dev/null || true)
+            if [ -z "$ours" ]; then
+              echo "::warning::$f carries no generated_at, so no ordering can be checked; skipped."
+              continue
+            fi
+            for target in cf-root source; do
+              tpath="public/$f"
+              for attempt in 1 2 3; do
+                git fetch -q origin "$target"
+                theirs=""
+                if git show "origin/$target:$tpath" > /tmp/theirs.json 2>/dev/null; then
+                  theirs=$(stamp /tmp/theirs.json 2>/dev/null || true)
+                fi
+                if [ -n "$theirs" ] && [ "$theirs" \> "$ours" ]; then
+                  echo "::notice::$target already carries a newer $f (${theirs} > ${ours}); not overwritten."
+                  break
+                fi
+                if [ -n "$theirs" ] && [ "$theirs" = "$ours" ]; then
+                  echo "::notice::$target already carries $f at ${ours}."
+                  break
+                fi
+                wt=$(mktemp -d)
+                git worktree add -q --detach "$wt" "origin/$target"
+                mkdir -p "$wt/$(dirname "$tpath")"
+                cp "$f" "$wt/$tpath"
+                if [ -d "$wt/dist/jobs" ]; then
+                  mkdir -p "$wt/dist/$(dirname "$f")"
+                  cp "$f" "$wt/dist/$f"
+                fi
+                if [ -z "$(git -C "$wt" status --porcelain)" ]; then
+                  echo "::notice::$target has nothing to change for $f."
+                  git worktree remove --force "$wt"
+                  break
+                fi
+                git -C "$wt" add -A
+                git -C "$wt" commit -q -m "jobs: carry the feed the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
+                if git -C "$wt" push -q origin "HEAD:$target"; then
+                  echo "Carried $f (${ours}) to $target on attempt $attempt."
+                  carried=$((carried + 1))
+                  git worktree remove --force "$wt"
+                  break
+                fi
+                git worktree remove --force "$wt"
+                echo "Attempt $attempt to push $f to $target did not land; refetching and retrying."
+                sleep $((attempt * 5))
+                if [ "$attempt" = "3" ]; then
+                  echo "::error::could not carry $f to $target after three attempts."
+                  exit 1
+                fi
+              done
+            done
+          done
+          echo "Carried $carried file(s) across branches."
