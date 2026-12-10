@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 // assets from /nursegulf/assets, not from a path relative to itself. Changing this one string to
 // '/' is the whole custom-domain switch (see BASE_URL in scripts/sitemap.mjs and scripts/prerender.mjs).
 export default defineConfig({
-  base: '/nursegulf/',
+  base: '/',
   plugins: [react()],
   build: {
     rollupOptions: {

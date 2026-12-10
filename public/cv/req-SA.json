@@ -3,7 +3,7 @@
  "country": "SA",
  "source": "advert pages on the employers' own boards; 13 of 28 read earlier and not re-read in this build",
  "full_text": false,
- "note": "Requirement records extracted from the summary the feed publishes, which is truncated. Good enough to rank a posting, not good enough to count postings against.",
+ "note": "28 postings recorded for this country. 15 were read from their own advert text and 15 of those carry requirement items. 13 of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read. A posting with no record here cannot be ranked.",
  "postings_with_items": 18,
  "title_only": 0,
  "vocabulary_md5": "61d40bd235a3656f0ddb050ccc44de6c",
@@ -904,6 +904,5 @@
    "not_reread": "2026-12-10",
    "key": "SA|fakeeh care|obgyn nursing manager|"
   }
- ],
- "records_with_items": 18
+ ]
 }

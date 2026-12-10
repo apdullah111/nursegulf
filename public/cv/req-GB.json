@@ -3,7 +3,7 @@
  "country": "GB",
  "source": "advert pages on the employers' own boards",
  "full_text": false,
- "note": "Requirement records extracted from the summary the feed publishes, which is truncated. Good enough to rank a posting, not good enough to count postings against.",
+ "note": "162 postings recorded for this country. 162 were read from their own advert text and 160 of those carry requirement items. 2 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
  "postings_with_items": 160,
  "title_only": 0,
  "vocabulary_md5": "61d40bd235a3656f0ddb050ccc44de6c",
@@ -3523,6 +3523,5 @@
    "text_source": "advert body",
    "cv_indexable": true
   }
- ],
- "records_with_items": 160
+ ]
 }
