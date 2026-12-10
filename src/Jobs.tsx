@@ -274,7 +274,7 @@ function TeachingTrack({
   path = 'jobs/demonstrator/index.json',
   countryNames = {},
   title = 'المدرسين',
-  lede = "Teaching posts in English-medium schools, from the Department for Education's own vacancy service.",
+  lede = "Nursing posts at universities, in a college of nursing or a nursing department.",
   academic = false,
   emptyTitle = 'This track is being filled',
   emptyBody = "Academic appointments go out on a university's own faculty pages rather than on the job boards this site reads, so there is no verified post to show yet.",
@@ -300,8 +300,8 @@ function TeachingTrack({
     return (
       <>
         <div className="ui-head">
-          <h1 className="ui-title">المدرسين</h1>
-          <p className="ui-lede">Teaching posts in English-medium schools, from the Department for Education's own vacancy service.</p>
+          <h1 className="ui-title">{title}</h1>
+          <p className="ui-lede">{lede}</p>
         </div>
         <p className="ui-note" role="status">Reading today&rsquo;s file.</p>
       </>
@@ -345,7 +345,9 @@ function TeachingTrack({
   /* The file is rebuilt daily and its earliest apply-by date is the day after it was built, so a
      list that has stopped being rebuilt is not current. The page keeps the date it was built and
      says so instead of presenting old posts as open. */
-  const attribution = (
+  /* Some feeds carry no attribution at all - the demonstrator feed is read from each university's
+     own careers page - and an empty paragraph at the foot of the page is a line of nothing. */
+  const attribution = (doc.attribution || doc.source || doc.licence || doc.sourceUrl) ? (
     <p className="jobs-attrib">
       {doc.attribution || (doc.source ? `Source: ${doc.source}.` : '')}
       {doc.sourceUrl && (
@@ -356,7 +358,7 @@ function TeachingTrack({
       )}
       {doc.licence && <span className="jobs-attrib-lic">{doc.licence}</span>}
     </p>
-  );
+  ) : null;
 
   return (
     <>
@@ -405,6 +407,9 @@ function TeachingTrack({
                 <span className="jobs-teach-meta">
                   <span>{countryNames[String(r.country ?? '').toUpperCase()] || r.country}</span>
                   {r.city && <><IconMapPin size={13} stroke={2} />{r.city}</>}
+                  {/* A post a reader cannot take has to say so on the row: two rows can read
+                      identically and only one of them be open to them. */}
+                  {isRestricted(r) && <span className="jobs-elig-warn">{r.eligibility}</span>}
                 </span>
               ) : (
                 <span className="jobs-teach-meta">
