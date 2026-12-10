@@ -75,8 +75,26 @@ jobs:
               sys.exit('%d of %d entries could be read on this sweep; nothing committed.' % (read, s['entries']))
           EOF
 
+      - name: refuse a sweep older than the feed main already carries
+        id: newer
+        run: |
+          set -euo pipefail
+          ours=$(python3 -c "import json;print(json.load(open('scholarships/index.json'))['generated_at'])")
+          git fetch -q origin main
+          git show FETCH_HEAD:scholarships/index.json > /tmp/main-feed.json
+          theirs=$(python3 -c "import json;print(json.load(open('/tmp/main-feed.json')).get('generated_at','') or '')")
+          echo "this sweep: ${ours:-none}"
+          echo "main:       ${theirs:-none}"
+          if [ -n "$theirs" ] && [ "$theirs" \> "$ours" ]; then
+            echo "::notice::main already carries a newer feed (${theirs}); this sweep was not committed."
+            echo "newer=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "newer=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: commit main when a reader would see a difference
         id: commit
+        if: steps.newer.outputs.newer != 'true'
         run: |
           set -euo pipefail
           git config user.name "nursegulf scholarships bot"
@@ -97,11 +115,42 @@ jobs:
           EOF
           cat /tmp/msg.txt
           git commit -F /tmp/msg.txt
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          # changed is only reported true once the commit is actually on main, so the next step cannot
+          # run on a commit this one decided not to push.
+          # Main can gain a newer feed while this sweep runs: the deploy lane's nightly sweeps the
+          # same file and commits it here, and a delayed cron can start before that commit and finish
+          # after it. A rebase replays this sweep on top and, where the hunks happen to fit, writes the
+          # older feed over the newer one - the 9 December fault in reverse. So every attempt re-reads
+          # what main carries and stops when main's feed is newer than this sweep.
+          ours=$(python3 -c "import json;print(json.load(open('scholarships/index.json'))['generated_at'])")
+          newer_on_main() {
+            git fetch -q origin main || return 2
+            git show FETCH_HEAD:scholarships/index.json > /tmp/main-feed.json 2>/dev/null || return 2
+            theirs=$(python3 -c "import json;print(json.load(open('/tmp/main-feed.json')).get('generated_at','') or '')")
+            echo "main now carries: ${theirs:-none}; this sweep: ${ours}" >&2
+            [ -n "$theirs" ] && [ "$theirs" \> "$ours" ]
+          }
           for attempt in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
-              echo "Pushed on attempt $attempt."
+            if newer_on_main; then
+              echo "::notice::main carries a newer feed than this sweep; nothing pushed."
+              git reset -q --hard FETCH_HEAD
+              echo "changed=false" >> "$GITHUB_OUTPUT"
               exit 0
+            fi
+            if git pull --rebase --autostash origin main; then
+              if newer_on_main; then
+                echo "::notice::main gained a newer feed during this attempt; nothing pushed."
+                git reset -q --hard FETCH_HEAD
+                echo "changed=false" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              if git push origin HEAD:main; then
+                echo "changed=true" >> "$GITHUB_OUTPUT"
+                echo "Pushed on attempt $attempt."
+                exit 0
+              fi
+            else
+              git rebase --abort 2>/dev/null || true
             fi
             echo "Attempt $attempt did not push; retrying."
             sleep $((attempt * 10))
@@ -114,6 +163,14 @@ jobs:
         run: |
           set -euo pipefail
           git fetch origin source:refs/remotes/origin/source
+          # Same rule as main: a source branch that already carries a newer feed is not overwritten.
+          ours=$(python3 -c "import json;print(json.load(open('scholarships/index.json'))['generated_at'])")
+          git show origin/source:public/scholarships/index.json > /tmp/source-feed.json 2>/dev/null || true
+          theirs=$(python3 -c "import json;print(json.load(open('/tmp/source-feed.json')).get('generated_at','') or '')" 2>/dev/null || true)
+          if [ -n "${theirs:-}" ] && [ "$theirs" \> "$ours" ]; then
+            echo "::notice::source already carries a newer feed (${theirs}); nothing pushed there."
+            exit 0
+          fi
           rm -rf /tmp/source && git worktree add --detach /tmp/source origin/source
           cp scholarships/index.json /tmp/source/public/scholarships/index.json
           cd /tmp/source
