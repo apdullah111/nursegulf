@@ -25,13 +25,18 @@ window.NURSEGULF_AUTH = {
    * is minted by the owner at /admin/, and needs no mailbox: the redeem module
    * (auth/ng-redeem.js) is loaded by index.html and always live. */
   emailCodesEnabled: false,
-  /* Email confirmation. OFF means what happens today: an account is created and usable in the
-   * same breath, with no email and no code, so nothing about signing up depends on a mailbox.
-   * Turn it on only when the sender is live and a code has actually arrived at a real address,
-   * because with it on a signup that never gets the code never gets an account. The templates
-   * it sends are in docs/account-emails.md and supabase/templates/. */
+  /* Email confirmation. OFF in this publish, and turned on by a second one-line change only
+   * after the bundle is live AND the project's "Confirm email" switch is on. The two have to
+   * move together: with this on and the switch off, a signup waits on a code screen for an email
+   * nothing will send; with the switch on and this off, a signup gets no session and cannot sign
+   * in. When both are on, an account is created and then confirmed with a six-digit code sent to
+   * the address, so the address on an account is one somebody can actually read. The sender is
+   * the project's own SMTP (the NurseGulf mailbox), the template is in
+   * supabase/templates/confirmation.html, and the code lives one hour. */
   emailConfirmationEnabled: false,
-  /* Password recovery by email, same rule: it needs a mailer that arrives on its own, so it
-   * stays off and the "Forgot your password?" link stays hidden until one exists. */
-  passwordRecoveryEnabled: false
+  /* Password recovery. ON for the same reason and on the same sender: "Forgot your password?"
+   * sends a six-digit code, the person enters it here, and then sets a new password twice. A
+   * code, not a link, so the reset works from a phone that cannot open a link in the same
+   * browser. */
+  passwordRecoveryEnabled: true
 };

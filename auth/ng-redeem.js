@@ -187,9 +187,9 @@
 
     ui.submit = h('button', {
       class: 'ng-submit', type: 'button', onclick: submitDialog
-    }, ['Activate lifetime access']);
+    }, ['Save the code']);
 
-    ui.hint = h('p', { class: 'ng-hint', id: 'ngr-help', text: 'Each code works once, on one account.' });
+    ui.hint = h('p', { class: 'ng-hint', id: 'ngr-help', text: 'Each code works once, on one account. NurseGulf is free with an account, so a code adds nothing you do not already have.' });
 
     ui.form = h('div', { class: 'ngr-form' }, [
       h('div', { class: 'ng-form-field' }, [
@@ -205,7 +205,7 @@
     ui.body = h('div', { class: 'ngr-body' }, [ui.form, ui.done]);
 
     ui.title = h('h2', { id: 'ngr-title', text: 'Add your activation code' });
-    ui.sub = h('p', { text: 'Paste the activation code we send you by hand. It is yours alone.' });
+    ui.sub = h('p', { text: 'Paste the activation code we send you by hand. Everything on NurseGulf is free with an account, so a code adds nothing extra; it is recorded on your account.' });
 
     ui.card = h('div', {
       class: 'ng-card', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ngr-title',
@@ -263,7 +263,7 @@
       ui.submit.appendChild(h('span', { class: 'ng-spinner' }));
       ui.submit.appendChild(document.createTextNode('Checking your code'));
     } else {
-      ui.submit.appendChild(document.createTextNode('Activate lifetime access'));
+      ui.submit.appendChild(document.createTextNode('Save the code'));
       ui.submit.disabled = !complete(norm(ui.input.value));
     }
   }
@@ -273,7 +273,7 @@
     ui.form.hidden = false;
     ui.done.hidden = true;
     ui.title.textContent = 'Add your activation code';
-    ui.sub.textContent = 'Paste the activation code we send you by hand. It is yours alone.';
+    ui.sub.textContent = 'Paste the activation code we send you by hand. Everything on NurseGulf is free with an account, so a code adds nothing extra; it is recorded on your account.';
     showError('');
     busy(false);
     try { ui.input.focus({ preventScroll: true }); } catch (e) { ui.input.focus(); }
@@ -282,7 +282,7 @@
   function showSuccess(already) {
     ui.form.hidden = true;
     ui.done.hidden = false;
-    ui.title.textContent = already ? 'Already lifetime' : 'Lifetime access activated';
+    ui.title.textContent = already ? 'This code is already used' : 'Code recorded';
     ui.sub.textContent = '';
     ui.done.innerHTML = '';
     ui.done.appendChild(h('div', { class: 'ng-badge' }, [
@@ -291,8 +291,8 @@
     ]));
     ui.done.appendChild(h('p', {
       text: already
-        ? 'The code was not used a second time. Nothing has changed and nothing was charged.'
-        : 'Your account is marked lifetime. Everything here stays free for you, now and later.'
+        ? 'The code was not used a second time. It stays on the account that spent it, and nothing has changed.'
+        : 'The code is recorded on your account. Everything on NurseGulf is free with an account, so nothing extra was unlocked and nothing was charged.'
     }));
     /* Every message the platform sends ends with the sign-off, including this one. */
     ui.done.appendChild(h('p', { class: 'ngr-sign', text: 'Team NurseGulf' }));
@@ -367,7 +367,7 @@
   /* ---------------------------------------------------------- menu item */
 
   function menuLabel() {
-    if (state.ent && state.ent.plan === 'lifetime') return 'Lifetime access \u00b7 active';
+    if (state.ent && state.ent.plan === 'lifetime') return 'Activation code \u00b7 recorded';
     return 'Add an activation code';
   }
 
@@ -525,7 +525,7 @@
         var out = res && res.data;
         if (out && out.ok) {
           clearPending();
-          return done(true, out.reason, 'Activation code accepted. Lifetime access is on your account.');
+          return done(true, out.reason, 'Code accepted and recorded on your account. Everything on NurseGulf is free with an account, so nothing extra was unlocked.');
         }
         return done(false, (out && out.reason) || 'error', messageFor(out && out.reason));
       }, function () {
