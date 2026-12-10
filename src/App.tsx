@@ -1823,11 +1823,18 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
     if (checking) return;
     setChecking(true);
     try {
-      /* The order here is the whole point. The key is served only to a reader whose account already
-         holds an answer for this item, so the answer is recorded and saved to the account first and
-         the key is asked for afterwards. Asking first is asking for a refusal: the server has no
-         answer to check against, it answers null, and the reader is shown an empty rationale under
-         a marked answer. Signed out, the button opens the account card instead of reaching here. */
+      /* The correct option is not in the served bank - it arrives with the item's key, in `k`. So
+         the key is asked for first, the answer is graded from it, and the graded answer is then
+         written to the store and pushed to the account. Grading before the key lands marks every
+         answer wrong: the item has no correct index until then. */
+      const gotKey = await ensureKey(q);
+      if (!gotKey) {
+        /* Nothing is marked and nothing is counted: the reader is told the key did not arrive, and
+           told to sign in again, rather than shown an empty rationale under a marked answer. */
+        setKeyProblem(true);
+        return;
+      }
+      setKeyProblem(false);
       const ok = isCorrect(q, pick);
       const at = Date.now();
       const nextStore: Store = {
@@ -1837,22 +1844,13 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
         mistakes: trackAnswer(store.mistakes || {}, q, ok, at),
       };
       /* Written straight to storage rather than waiting for the effect that mirrors React state, so
-         the save that the key depends on has already happened when it is asked for. */
+         the save does not depend on the next render. */
       writeStore(nextStore);
       setStore(nextStore);
       const auth = (typeof window !== 'undefined' && (window as any).NurseGulfAuth) || null;
       if (auth && typeof auth.pushNow === 'function') {
-        try { await auth.pushNow(); } catch (e) { /* the key fetch below reports a save that failed */ }
+        try { await auth.pushNow(); } catch (e) { /* the next answer retries the save */ }
       }
-      const gotKey = await ensureKey(q);
-      if (!gotKey) {
-        /* The answer is saved but the rationale did not arrive: nothing is marked and nothing is
-           counted, and the reader is told, rather than shown an empty rationale under a marked
-           answer. */
-        setKeyProblem(true);
-        return;
-      }
-      setKeyProblem(false);
       setGiven((g) => ({ ...g, [i]: { pick, checked: true } }));
       setCorrectCount((c) => c + (ok ? 1 : 0));
     } finally {
