@@ -1,12 +1,12 @@
 {
- "built_at": "2026-12-10T20:45:17.625Z",
+ "built_at": "2026-12-10T21:10:59.290Z",
  "note": "Countries with a requirement set in cv/. A country not listed here has postings and no set, and the page says so without asking for a file.",
  "sets": [
   {
    "code": "AE",
    "file": "req-AE.json",
    "full_text": true,
-   "records_with_items": 87
+   "records_with_items": 88
   },
   {
    "code": "BH",
@@ -15,10 +15,16 @@
    "records_with_items": 5
   },
   {
+   "code": "DE",
+   "file": "req-DE.json",
+   "full_text": false,
+   "records_with_items": 497
+  },
+  {
    "code": "GB",
    "file": "req-GB.json",
    "full_text": false,
-   "records_with_items": 153
+   "records_with_items": 160
   },
   {
    "code": "JO",
@@ -42,7 +48,7 @@
    "code": "SA",
    "file": "req-SA.json",
    "full_text": false,
-   "records_with_items": 17
+   "records_with_items": 18
   }
  ]
 }
