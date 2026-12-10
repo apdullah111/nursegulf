@@ -634,7 +634,7 @@
     "Completing the initial assessment of a new admission",
     "Administering oral medicines to a stable patient"
    ],
-   "correct_index": 0,
+   "correct_index": 2,
    "explanation_correct": "Starting a blood transfusion and completing an initial assessment require the registered nurse, while oral medicines for a stable patient are within practical nurse scope.",
    "key_point": "Initial assessment and transfusion belong to the registered nurse.",
    "interaction": {
@@ -663,6 +663,9 @@
     "Administering oral medicines to a stable patient is within practical nurse scope, so marking this as nurse-only overstates the restriction.",
     "Starting a blood transfusion requires the registered nurse because of the assessment and monitoring it demands, so handing it to the practical nurse would be unsafe.",
     "Completing the initial assessment of a new admission requires the registered nurse, so delegating it would hand over the nursing diagnosis to unlicensed practice."
+   ],
+   "correct_indices": [
+    2
    ]
   },
   {
@@ -1401,10 +1404,10 @@
    "item_type": "mcq",
    "stem": "A patient asks for the nurse's personal phone number. What is the best response?",
    "options": [
-    "Give a false number to end the conversation",
+    "Give a false number to end the conversation and avoid any further contact",
     "Explain that the relationship is professional and offer the unit contact number",
-    "Give the number to build trust",
-    "Ignore the request and walk away"
+    "Give the number to build trust and hope that he does not call too often",
+    "Ignore the request and walk away without saying anything at all to him"
    ],
    "correct_index": 1,
    "correct_indices": [

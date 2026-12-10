@@ -751,7 +751,7 @@
    "topic": "complication_timing_matrix",
    "difficulty": "medium",
    "item_type": "matrix",
-   "stem": "For each complication, decide whether it is most likely in the first 24 hours after surgery or later in the recovery. The matrix marks the complication that is most likely in the first 24 hours.",
+   "stem": "For each complication, decide whether it is most likely in the first 24 hours after surgery or later in the recovery.",
    "options": [
     "A wound infection",
     "Bleeding from the operation site",
@@ -791,6 +791,10 @@
     "A chest infection typically develops after the first day.",
     "A wound infection usually appears several days after surgery.",
     "A chest infection and a wound infection both appear after the first day rather than within it."
+   ],
+   "correct_indices": [
+    1,
+    3
    ]
   },
   {

@@ -684,14 +684,14 @@
    "topic": "isolation_precautions_matrix",
    "difficulty": "medium",
    "item_type": "matrix",
-   "stem": "For each infection, decide which precautions the nurse uses: contact, droplet or airborne. The matrix marks the infection that needs airborne precautions.",
+   "stem": "For each infection, decide which precautions the nurse uses: contact, droplet or airborne.",
    "options": [
     "Pulmonary tuberculosis with a productive cough",
     "Clostridioides difficile diarrhoea",
     "Influenza with fever and cough",
     "A wound colonised with a resistant organism"
    ],
-   "correct_index": 0,
+   "correct_index": 1,
    "explanation_correct": "Tuberculosis spreads by airborne droplet nuclei, so it needs a negative pressure room and a fit tested respirator. C. difficile and resistant wound organisms spread by contact, and influenza by droplets.",
    "key_point": "Match the precaution to the route: TB airborne, flu droplet, C. difficile contact.",
    "interaction": {
@@ -725,6 +725,10 @@
     "C. difficile spreads by contact, so gloves and gown with soap and water hand hygiene are used.",
     "Influenza spreads by droplets, so a surgical mask and eye protection within a metre are used.",
     "A resistant wound organism spreads by contact, so gloves and gown are used for care."
+   ],
+   "correct_indices": [
+    1,
+    3
    ]
   },
   {

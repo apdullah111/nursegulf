@@ -780,7 +780,7 @@
    "topic": "labour_priority_matrix",
    "difficulty": "hard",
    "item_type": "matrix",
-   "stem": "Four women are in the labour ward. For each finding, decide the response: call the team immediately, reassess in thirty minutes, or continue routine care. The matrix marks the finding that needs the team immediately.",
+   "stem": "Four women are in the labour ward. For each finding, decide the response: call the team immediately, reassess in thirty minutes, or continue routine care.",
    "options": [
     "A woman in early labour asking for a drink of water",
     "Contractions every three minutes with a cervix that has not changed in two hours",
@@ -821,6 +821,10 @@
     "Slow progress needs reassessment rather than an emergency call.",
     "A request for a drink in early labour is part of routine care.",
     "A fetal rate of 90/min that does not recover cannot wait thirty minutes for review."
+   ],
+   "correct_indices": [
+    2,
+    3
    ]
   },
   {
@@ -836,7 +840,7 @@
     "Stopping insulin because the appetite is poor",
     "Checking capillary glucose every four hours and more often if unwell"
    ],
-   "correct_index": 3,
+   "correct_index": 0,
    "explanation_correct": "Frequent glucose checks, continuing insulin and testing for ketones are the core of sick day management, because illness raises the glucose even when the client is not eating.",
    "key_point": "Sick day rules: check glucose often, keep insulin, test ketones.",
    "interaction": {
@@ -869,6 +873,11 @@
     "Stopping insulin during illness can lead to ketoacidosis and is dangerous.",
     "An unchecked high glucose during infection can progress to ketoacidosis.",
     "Insulin is still needed when appetite is poor."
+   ],
+   "correct_indices": [
+    0,
+    1,
+    3
    ]
   }
  ]

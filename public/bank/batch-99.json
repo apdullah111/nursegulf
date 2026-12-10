@@ -842,7 +842,7 @@
     "An SpO2 of 89% with a peak flow well below his usual",
     "Wheeze heard on expiration with a prolonged expiratory phase"
    ],
-   "correct_index": 2,
+   "correct_index": 1,
    "explanation_correct": "Expiratory wheeze with a prolonged expiratory phase and a low saturation with a reduced peak flow both point to asthma, while tingling and dizziness fit hyperventilation.",
    "key_point": "Wheeze and low peak flow mean asthma; tingling and dizziness mean hyperventilation.",
    "interaction": {
@@ -871,6 +871,10 @@
     "Tingling and dizziness are the pattern of hyperventilation.",
     "A low saturation with a poor peak flow indicates asthma.",
     "The wheeze with a long expiratory phase is the asthma finding."
+   ],
+   "correct_indices": [
+    1,
+    2
    ]
   }
  ]
