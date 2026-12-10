@@ -353,6 +353,9 @@ const keyLoaded = new Set<string>();
 const keyCache = new Map<string, any>();
 const keyPending = new Map<string, Promise<boolean>>();
 const keyListeners = new Set<() => void>();
+/* One retry, short backoff. A key request that fails on a flaky phone connection used to leave the
+   item ungraded until the reader pressed Check answer again, which reads as the site being broken. */
+const KEY_RETRY_MS = 400;
 
 export const keyIsLoaded = (id: string) => keyLoaded.has(id);
 export function onKeyReady(fn: () => void) {
@@ -407,7 +410,7 @@ export function ensureKey(item: Item): Promise<boolean> {
   const started = keyPending.get(item.id);
   if (started) return started;
   const api = KEY_API();
-  const p = fetch(api.url, {
+  const post = () => fetch(api.url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', apikey: api.anon, Authorization: 'Bearer ' + (api.token || api.anon) },
     body: JSON.stringify({ p_item: item.id }),
@@ -417,7 +420,9 @@ export function ensureKey(item: Item): Promise<boolean> {
     /* A key that did not arrive is reported back as false rather than swallowed: the screen that
        asked has to tell the reader, because an empty rationale under a marked answer reads as a
        wrong answer. Nothing is cached as loaded, so the next screen that asks tries again. */
-    .catch(() => {})
+    .catch(() => {});
+  const p = post()
+    .then(() => (keyLoaded.has(item.id) ? undefined : new Promise<void>((res) => { setTimeout(res, KEY_RETRY_MS); }).then(post)))
     .then(() => { keyPending.delete(item.id); return keyLoaded.has(item.id); });
   keyPending.set(item.id, p);
   return p;
