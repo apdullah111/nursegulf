@@ -114,8 +114,18 @@ import { citedDocuments, hostNoteFor } from '../scripts/credits-sources.mjs';
 const CITED = citedDocuments(BANK) as { label: string; url: string; licence: string; sets: string[] }[];
 
 import note from './credits-note.json';
+import { PracticeSources } from './practiceCredit';
+import { useEffect } from 'react';
 
 export function Credits() {
+  /* A credit link from a question lands on its entry: the page is rendered by the app after load, so
+     the browser's own jump to the fragment has nothing to find yet. */
+  useEffect(() => {
+    const id = decodeURIComponent((window.location.hash || '').replace(/^#/, ''));
+    if (!id) return;
+    const t = window.setTimeout(() => { document.getElementById(id)?.scrollIntoView({ block: 'start' }); }, 60);
+    return () => window.clearTimeout(t);
+  }, []);
   return (
     <>
       <div className="ui-head">
@@ -164,6 +174,8 @@ export function Credits() {
           </ul>
         </section>
       ))}
+
+      <PracticeSources />
 
       <h2 className="credit-sec">Documents cited on the interview pages</h2>
       <p className="ui-note">
