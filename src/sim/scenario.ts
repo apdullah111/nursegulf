@@ -82,6 +82,17 @@ export const SEPTIC: Scenario = {
     leak: 0.0015,       // capillary leak, volume per minute (about 290 mL/h)
   },
   timeline: [
+    /* The first thing a student sees change. At 1x nothing in this case moved until the leak at
+       75 s, so a minute and a quarter of a running scenario looked frozen and the page looked
+       broken. This is the repeat reading a nurse would take, and it reports the pressure the
+       model is already producing at 45 s rather than a number written to fill the silence: the
+       engine opens this case at MAP 54.6 and is at 52.4 by 45 s, which is the drift, not a cue.
+       scripts/check-sim-events.mjs measures that value from the engine and fails the build if
+       this line ever stops matching it. */
+    {
+      id: 'cuff45', at: 45,
+      text: 'Repeat reading: MAP 52, down from 54 at handover. Nothing has been given yet.',
+    },
     {
       id: 'leak', at: 75,
       text: 'Capillary leak continues — the pressure is drifting down again.',
