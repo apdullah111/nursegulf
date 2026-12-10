@@ -111,14 +111,21 @@
 header.top { background: #080e0f; }
 /* a still of the hero's first frame, under the canvas, gone once the canvas paints */
 .heart-poster {
-  position: absolute; inset: 0; width: 100%; height: 100%;
+  /* The mark is square and the stage is 4:5, so the poster's own box is the square: with the image
+     stretched over the whole stage, object-fit: contain letterboxes it and the vertical fade bands
+     fall in the empty strip above and below the artwork instead of on its edges, which leaves the
+     top and bottom as hard lines. Sized to the artwork, both axes fade on the artwork's own margin.
+     A radial mask was tried first and could not do this without eating the ends of the wordmark,
+     which fills the frame. */
+  display: block; margin: 0 auto;
+  position: relative; width: 100%; height: auto; aspect-ratio: 1 / 1;
   object-fit: contain; pointer-events: none;
   opacity: 1;
   /* The mark arrives on its own navy ground. Rather than crop it or paint a panel behind it, the
      four straight edges are dissolved: a 7% band on each side fades to nothing, which is inside
      the artwork's own margin, so the emblem and the wordmark are untouched and the tile has no
-     border left to read as a poster. A radial mask was tried first and could not do this without
-     eating the ends of the wordmark, which fills the frame. */
+     border left to read as a poster. The two gradients are intersected, not stacked, so the
+     corners fade on both axes at once and leave no notch. */
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
   -webkit-mask-composite: source-in;

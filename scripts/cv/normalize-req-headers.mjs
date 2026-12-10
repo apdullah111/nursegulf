@@ -40,7 +40,11 @@ for (const f of files) {
   if (before === after) { console.log(`${f}: header already right (${withItems} with items)`); continue; }
   console.log(`${f}: ${postings.length} postings, ${withItems} with items -> full_text ${fullText}`);
   if (DRY) continue;
-  fs.writeFileSync(p, JSON.stringify({ ...doc, full_text: fullText, records_with_items: withItems, note }, null, 1));
+  /* Read-only by design. The header on a requirement file belongs to whatever built it - the jobs
+     lane's rebuild.py writes the note that describes its own method - and a build step that rewrites
+     it makes the page describe a method the file was not built by. This reports drift and changes
+     nothing. */
+  console.log(`  header drift: file says full_text ${doc.full_text}, records say ${fullText}; file says ${doc.records_with_items} items, records say ${withItems}`);
   changed += 1;
 }
 console.log(`normalize-req-headers: ${changed} file(s) rewritten of ${files.length}${DRY ? ' (dry run)' : ''}`);
