@@ -543,7 +543,7 @@ def stage_emit():
             first_seen=s.get('first_seen'), last_verified=s.get('last_verified'),
             previous_sha256=s.get('previous_sha256'), status=s.get('status'),
             superseded=bool(d.get('superseded')), edition=d.get('edition'),
-            tls=s.get('tls'), download=(f"files/{s['file']}" if s.get('file') else None),
+            tls=s.get('tls'), download=(f"../documents/files/{s['file']}" if s.get('file') else None),
             note=d.get('note') or '',
             unverified_since=(s.get('blocked_at') if s.get('fail_count', 0) >= UNVERIFIED_AFTER else None),
         ))
