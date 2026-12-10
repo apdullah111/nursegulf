@@ -33,7 +33,9 @@ window.NURSEGULF_AUTH = {
    * the address, so the address on an account is one somebody can actually read. The sender is
    * the project's own SMTP (the NurseGulf mailbox), the template is in
    * supabase/templates/confirmation.html, and the code lives one hour. */
-  emailConfirmationEnabled: true,
+  /* The project's Confirm email switch was turned OFF on 10 December 2026 so that a
+   * signup gets a session at once; this line follows the switch in the same deploy. */
+  emailConfirmationEnabled: false,
   /* Password recovery. ON for the same reason and on the same sender: "Forgot your password?"
    * sends a six-digit code, the person enters it here, and then sets a new password twice. A
    * code, not a link, so the reset works from a phone that cannot open a link in the same
