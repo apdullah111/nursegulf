@@ -356,7 +356,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
             ))}
           </ul>
         )}
-        {reveal && !isCorrect(item, answer) && (
+        {reveal && !isCorrect(item, answer) && item.correctIndex >= 0 && (
           <p className="iv-note">Correct: {item.options[item.correctIndex]}</p>
         )}
       </div>

@@ -110,7 +110,13 @@ export function normalizeItem(raw: any, index: number): Item {
   const correctIndices = arr(raw.correct_indices).map((n: any) => Number(n)).filter((n) => Number.isFinite(n) && n >= 0);
   const ci = Number.isFinite(Number(raw.correct_index)) ? Number(raw.correct_index) : -1;
   if (ci >= 0 && !correctIndices.includes(ci)) correctIndices.unshift(ci);
-  const correctIndex = ci >= 0 ? ci : correctIndices[0] ?? 0;
+  /* No key in the file is no key in the item. This used to fall back to index 0, so every served
+     item - and the served bank carries no keys at all - arrived claiming option A was correct:
+     a right answer to a question keyed [3] was compared against [0] and marked wrong, and the
+     review screen printed option A as "Correct answer". The key comes from the account database
+     (applyKey below) and nowhere else, so an item with no key has no correct index until it
+     arrives, and -1 says so instead of inventing a plausible one. */
+  const correctIndex = ci >= 0 ? ci : correctIndices[0] ?? -1;
   const itemType = normalizeType(raw.item_type ?? raw.itemType, correctIndices.length);
 
   /* explanations_wrong is keyed by option index: {"1": "...", "3": "..."}. It used to be a bare
@@ -122,7 +128,7 @@ export function normalizeItem(raw: any, index: number): Item {
   const wrongExplanations = readWrongExplanations(
     raw.explanations_wrong ?? raw.explanationsWrong,
     options,
-    correctIndices.length ? correctIndices : [correctIndex],
+    correctIndices,
   );
 
   return {
@@ -136,7 +142,7 @@ export function normalizeItem(raw: any, index: number): Item {
     stem: str(raw.stem ?? raw.question),
     options,
     correctIndex,
-    correctIndices: correctIndices.length ? correctIndices : [correctIndex],
+    correctIndices,
     explanationCorrect: str(raw.explanation_correct ?? raw.explanationCorrect ?? raw.why),
     wrongExplanations,
     rowNotes: itemType === 'matrix' ? arr(raw.row_notes ?? raw.rowNotes).map((t: any) => str(t)) : undefined,

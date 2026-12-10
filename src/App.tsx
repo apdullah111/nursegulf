@@ -945,24 +945,36 @@ export function App() {
         bank={bank}
         initial={exam}
         onPersist={(s) => setExam(s)}
-        onFinish={(r) => {
-          const score = r.itemIds.filter((id) => {
-            const it = bank.items.find((i) => i.id === id);
-            return it ? isCorrect(it, r.answers[id] ?? null) : false;
-          }).length;
-          const record = {
+        onFinish={async (r) => {
+          /* The correct index is not in the served bank: an item has none until its key is fetched
+             (bank.ts applyKey), and the exam shells fetch nothing themselves. Grading at submit
+             therefore read an empty key and called every right answer wrong, then stored that
+             verdict in the answers row and in the mock score. So every item in the attempt asks
+             for its key first, and the grade is taken from the key that came back.
+
+             A key that did not arrive is not counted as a wrong answer: the item is left out of
+             this attempt's score and total and no answers row is written for it, because a
+             missing key is our failure and not something the reader did. One retry first, since
+             ensureKey caches nothing after a failure. */
+          const items = r.itemIds.map((id) => bank.items.find((i) => i.id === id)).filter(Boolean) as Item[];
+          const arrived = await Promise.all(items.map(async (it) => (await ensureKey(it)) || (await ensureKey(it))));
+          const graded = items.filter((_, k) => arrived[k]);
+          const okOf = (it: Item) => isCorrect(it, r.answers[it.id] ?? null);
+          const score = graded.filter(okOf).length;
+          const record: Store = {
             ...store,
             answers: { ...store.answers },
-            mocks: [...store.mocks, { at: r.finishedAt, score, total: r.itemIds.length, secs: Math.round((r.finishedAt - r.startedAt) / 1000), label: r.title, track: r.track }],
+            mocks: graded.length
+              ? [...store.mocks, { at: r.finishedAt, score, total: graded.length, secs: Math.round((r.finishedAt - r.startedAt) / 1000), label: r.title, track: r.track }]
+              : [...store.mocks],
           };
           let mistakes = record.mistakes || {};
-          r.itemIds.forEach((id) => {
-            const it = bank.items.find((i) => i.id === id);
-            if (it) {
-              const ok = isCorrect(it, r.answers[id] ?? null);
-              record.answers[id] = { ok, at: r.finishedAt };
-              mistakes = trackAnswer(mistakes, it, ok, r.finishedAt);
-            }
+          graded.forEach((it) => {
+            const ok = okOf(it);
+            /* pick travels with the verdict: an answers row without it cannot say what the reader
+               chose, and the drill and the mocks were the two paths still writing {at, ok}. */
+            record.answers[it.id] = { ok, at: r.finishedAt, pick: r.answers[it.id] ?? null };
+            mistakes = trackAnswer(mistakes, it, ok, r.finishedAt);
           });
           record.mistakes = mistakes;
           setStore(record);
