@@ -998,3 +998,14 @@ body.exam-live .ng-auth-user{display:none !important}
 .jobs-teach-emp{font:400 var(--fs-meta)/1.4 var(--ff-body);color:var(--ink-2)}
 .jobs-teach-meta{display:flex;gap:12px;flex-wrap:wrap;font:400 var(--fs-meta)/1.4 var(--ff-body);color:var(--ink-3)}
 .jobs-teach-meta svg{vertical-align:-2px;margin-right:3px}
+
+/* ---------- served-HTML section nav ----------
+   The section nav in the prerendered block: every sibling on the same screen, written into the page
+   so a crawler and a reader without JavaScript have a route between the twelve section pages. It
+   lives inside #root and React replaces it on mount, so it is styled for the second before the
+   bundle lands and for the reader who never gets the bundle. Tokens only, no new scale. */
+.ng-snav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.ng-snav a{font:500 var(--fs-small)/1.2 var(--ff-body);color:var(--ink-2);text-decoration:none;
+  border:1px solid var(--line);border-radius:var(--r-pill);padding:5px 11px;background:var(--surface-2)}
+.ng-snav a:hover{color:var(--ink);border-color:var(--c-accent-line)}
+.ng-snav a[aria-current="page"]{color:var(--c-accent-ink);border-color:var(--c-accent-line);font-weight:600}

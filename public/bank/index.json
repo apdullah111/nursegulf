@@ -131,20 +131,20 @@
   "notes": "notes.json",
   "counts": {
     "gulf": {
-      "adult": 569,
-      "maternal_child": 511,
+      "adult": 564,
+      "maternal_child": 508,
       "fundamentals": 338,
-      "management": 165
+      "management": 164
     },
     "nclex": {
-      "physiological_adaptation": 278,
-      "pharm": 280,
-      "risk_potential": 211,
-      "safety_infection_control": 221,
-      "management_of_care": 296,
-      "health_promotion": 146,
-      "psychosocial": 145,
-      "basic_care": 157
+      "physiological_adaptation": 277,
+      "pharm": 278,
+      "risk_potential": 210,
+      "safety_infection_control": 219,
+      "management_of_care": 294,
+      "health_promotion": 145,
+      "psychosocial": 144,
+      "basic_care": 156
     }
   },
   "topics": {
@@ -158,7 +158,7 @@
         "gastrointestinal": 20,
         "critical_care": 1,
         "oncology": 9,
-        "psychiatric": 6,
+        "psychiatric": 3,
         "musculoskeletal": 11,
         "haematology": 2,
         "infectious_disease": 1,
@@ -264,7 +264,6 @@
         "chest_drain_air_leak": 1,
         "opioid_overdose": 1,
         "hyperkalaemia_ecg": 1,
-        "transfusion_reaction": 1,
         "sepsis_recognition": 1,
         "acute_mi_first_actions": 1,
         "apixaban_teaching": 1,
@@ -390,7 +389,6 @@
         "unresponsive_not_breathing": 1,
         "choking_effective_cough": 1,
         "hyperglycaemia_signs": 1,
-        "wound_dehiscence": 1,
         "venous_ulcer_elevation": 1,
         "insulin_storage": 1,
         "spacer_device": 1,
@@ -608,7 +606,6 @@
         "partogram_progress": 1,
         "ventouse_newborn": 1,
         "blood_loss_estimation": 1,
-        "vitamin_k": 1,
         "perineal_pain": 1,
         "multiple_pregnancy": 1,
         "preterm_labour_steroids": 1,
@@ -637,7 +634,6 @@
         "fetal_heart_interval": 1,
         "breastfeeding_medication": 1,
         "pregnancy_constipation": 1,
-        "postpartum_rubella": 1,
         "epidural_retention": 1,
         "sleepy_newborn_feeding": 1,
         "caesarean_wound_infection": 1,
@@ -714,7 +710,6 @@
         "postpartum_hemorrhage_signs": 1,
         "cord_care_teaching": 1,
         "breast_engorgement_advice": 1,
-        "newborn_jaundice_teaching": 1,
         "perineal_care_episiotomy": 1,
         "mastitis_signs": 1,
         "folic_acid_preconception": 1,
@@ -973,7 +968,6 @@
       "management": {
         "delegation": 8,
         "prioritisation": 4,
-        "legal_ethical": 1,
         "quality_safety": 10,
         "leadership": 5,
         "conflict": 2,
@@ -1245,7 +1239,6 @@
         "insulin_onset_peak": 1,
         "post_op_atelectasis": 1,
         "hypovolaemia_vs_sepsis": 1,
-        "urine_output_meaning": 1,
         "dehydration_older_adult": 1,
         "normal_urine_colour": 1,
         "dka_treatment_monitoring": 1,
@@ -1334,7 +1327,6 @@
         "digoxin_hold": 1,
         "metformin_meals": 1,
         "naloxone": 1,
-        "antibiotic_completion": 1,
         "nitroglycerin_use": 1,
         "acetaminophen_overdose": 1,
         "furosemide_potassium": 1,
@@ -1394,7 +1386,6 @@
         "nitrofurantoin_teaching": 1,
         "oral_contraceptive_missed_pill": 1,
         "insulin_pen_priming": 1,
-        "patch_disposal": 1,
         "antibiotic_sun_sensitivity": 1,
         "sertraline_onset": 1,
         "iv_to_oral_switch": 1,
@@ -1614,7 +1605,6 @@
         "fall_hip_fracture_case": 6,
         "post_operative_fever_day_one": 1,
         "epidural_hypotension_monitoring": 1,
-        "urinary_retention_bladder_scan": 1,
         "falls_risk_medication_review": 1,
         "post_operative_breathing_exercises": 1,
         "post_operative_deterioration_bowtie": 1,
@@ -1734,7 +1724,6 @@
         "bed_alarm_response": 1,
         "bedside_medication": 1,
         "isolation_visitors": 1,
-        "sharps_injury": 1,
         "sterile_field_wet": 1,
         "clean_to_dirty": 1,
         "oxygen_safety_ward": 1,
@@ -1784,7 +1773,6 @@
         "isolation_room_practice": 1,
         "falls_bowtie": 1,
         "sterile_gloves_removal": 1,
-        "ppe_order_doffing": 1,
         "urinary_catheter_need": 1,
         "food_tray_contamination": 1,
         "immunocompromised_visitor_rules": 1,
@@ -1843,7 +1831,7 @@
         "triage": 1,
         "client_education": 1,
         "conflict": 3,
-        "advocacy": 6,
+        "advocacy": 5,
         "client_rights": 1,
         "consent": 2,
         "quality": 2,
@@ -1988,7 +1976,7 @@
         "whistleblowing_concern": 1,
         "delegation_decision": 1,
         "acuity_matrix": 1,
-        "discharge_against_advice": 2,
+        "discharge_against_advice": 1,
         "interpreter_use": 2,
         "staff_handover_confidentiality": 1,
         "documentation_quality": 1,
@@ -2125,7 +2113,6 @@
         "physical_activity_older_adult": 1,
         "hand_hygiene_teaching_public": 1,
         "falls_prevention_home": 1,
-        "childhood_obesity_family": 1,
         "antenatal_vitamin_advice": 1,
         "sun_exposure_infants": 1,
         "hearing_screening_child": 1,
@@ -2181,7 +2168,7 @@
         "lithium": 1,
         "delusions": 1,
         "escalating_client": 1,
-        "suicidal_ideation": 7,
+        "suicidal_ideation": 6,
         "anorexia_nervosa": 6,
         "anxiety_relaxation": 1,
         "grief_listening": 1,
@@ -2358,7 +2345,6 @@
         "skin_inspection_during_care": 1,
         "urinal_bottle_measurement": 1,
         "pressure_area_heel_protection": 1,
-        "hydration_older_client": 1,
         "assisting_with_eating_dysphagia": 1,
         "hydration_older_client_nclex": 1,
         "night_time_care_plan": 1,
@@ -2382,7 +2368,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1422,
+      "mcq": 1413,
       "sata": 71,
       "cloze": 18,
       "highlight": 18,
@@ -2395,25 +2381,25 @@
       "bowtie": 15,
       "matrix": 21,
       "cloze": 44,
-      "mcq": 1220,
+      "mcq": 1209,
       "sata": 193
     }
   },
   "totals": {
-    "gulf": 1583,
-    "nclex": 1734,
+    "gulf": 1574,
+    "nclex": 1723,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3317,
+    "items": 3297,
     "cases": 43,
     "files": 24,
     "counted_from": "src/generated/bank (24 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1543,
-    "nclex": 1524
+    "gulf": 1534,
+    "nclex": 1513
   },
   "casesByTrack": {
     "nclex": {

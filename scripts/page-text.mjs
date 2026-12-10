@@ -42,3 +42,36 @@ export function rootOwnText(html) {
     .replace(/\s+/g, ' ')
     .trim();
 }
+
+/* One page does not answer to this measurement and must not be "fixed" to satisfy it: /team/ is a
+   static file whose lede and heading are in the served HTML, but the ten names come from roster.js
+   at runtime, and the lede sits outside the block this counter measures, so contentWords() reads
+   that page as 0. The whole-body fallback counter, which does not strip comments, reads it as 30
+   and that is the true number. Left alone deliberately. */
+
+/** The page's own text with the navigation stripped as well: the footer is one sentence on every
+ *  page, and a list of links to sibling pages is not the page saying anything about itself. Used by
+ *  the word gate (scripts/check-page-words.mjs), which must not let a nav carry a thin page over its
+ *  floor. Everything else is the same question rootOwnText asks, so the two cannot drift. */
+export function contentText(html) {
+  const s = String(html || '');
+  const at = s.indexOf('<div id="root">');
+  if (at < 0) return '';
+  const after = s.slice(at + '<div id="root">'.length).split('</body>')[0];
+  return after
+    .replace(/<script[\s\S]*?<\/script>/g, ' ')
+    .replace(/<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<footer[\s\S]*?<\/footer>/g, ' ')
+    .replace(/<nav[\s\S]*?<\/nav>/g, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Words in the page's own text. A word is a run of letters or digits, so a separator like "·" or an
+ *  em dash between two clauses is not counted as a word and a number like "549" is. */
+export function contentWords(html) {
+  const text = contentText(html);
+  if (!text) return 0;
+  return (text.match(/[\p{L}\p{N}][\p{L}\p{N}'\u2019-]*/gu) || []).length;
+}

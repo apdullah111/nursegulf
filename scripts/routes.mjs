@@ -99,7 +99,14 @@ export const EXCLUDED_FROM_SITEMAP = {
   mistakes: 'Noindex state page: the items this visitor missed.',
   progress: "Noindex state page: this visitor's own analytics.",
   'privacy.html': 'A static file, not a route: linked from every footer, and the content gate measures 0 characters of its own text, so the sitemap refuses it until the page carries real text of its own.',
-  exam: 'Client-rendered landing with 0 characters of its own text in the served HTML, so the sitemap content gate refuses to list it. It is indexable (no noindex); listing it needs server-rendered text, not a sitemap edit.',
+  /* The old reason here said this page serves 0 characters of its own text. That stopped being true when
+     scripts/page-blocks.mjs was given real copy for it: /exam/ now carries 196 words of its own in the
+     served HTML and clears the content gate. The page stays unlisted because of what it is, not because it
+     is thin: a utility screen an attempt runs in, reachable from the mock page and from a sitting in
+     progress, and not a destination anybody should land on from a search result. Listing it is a product
+     decision that has not been taken, and the reason is written here so the next reader does not measure
+     the page, find it thick, and assume the entry is stale. */
+  exam: 'Utility screen: the timed shell an attempt runs in, reached from the mock page or from a sitting in progress. It is not thin - it carries 196 words of its own in the served HTML - and it is unlisted because it is not a destination, which is a product decision rather than a content gate.',
   'google85fec6de9fe1ed19.html': 'Search Console verification file, not a page.',
   '404.html': 'The GitHub Pages not-found document, which must never be indexed.',
   team: 'A static file, not a route: names and roles only, no account state and no bank, served like privacy.html. Linked from the site footer.',
