@@ -208,7 +208,7 @@ function practiceAllBlock() {
     + `track draws on ${gulf.toLocaleString('en-US')} standalone items and the NCLEX-RN track on `
     + `${nclex.toLocaleString('en-US')}, and the bank is not all four-option multiple choice: select-all-that-apply, `
     + 'cloze, highlight, matrix and bowtie items are in it too, which is what both exams do. A set is ten items, '
-    + 'least-seen first, and never two items from the same fact group, so ten items ask ten different things. Each '
+    + 'least-seen first, so the items you have met least come up before the ones you have met often. Each '
     + 'answer is marked as it is given, with the explanation for the correct option and, where a reason could be tied '
     + 'to an option, a reason for each wrong one. A select-all item is scored by a credit rule rather than '
     + 'all-or-nothing. An item answered wrong or left blank joins Mistakes and stays there until it is cleared, and '
