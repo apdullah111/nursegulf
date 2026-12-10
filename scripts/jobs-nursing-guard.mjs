@@ -62,8 +62,27 @@ if (existsSync(DEMO)) {
     if (hay.includes('nurs') || hay.includes('midwifery')) return true;
     return NURSING_DEPTS.has(String(j.sector ?? '').trim().toLowerCase());
   };
-  const kept = rows.filter(isNursing);
-  const dropped = rows.filter((j) => !isNursing(j));
+  /* the working language: a university in a country whose working language is English or Arabic.
+     He wants the teaching and the day-to-day dealings to be in one of those two languages, so a
+     post in a country whose working language is neither is out, however good the faculty is. */
+  const EN_AR = new Set([
+    'US', 'GB', 'IE', 'AU', 'NZ', 'CA',
+    'AE', 'SA', 'QA', 'KW', 'BH', 'OM', 'JO', 'LB', 'EG', 'MA', 'DZ', 'TN', 'LY', 'SD',
+    'IQ', 'SY', 'YE', 'PS', 'MR', 'DJ', 'SO', 'KM',
+  ]);
+  const speaks = (j) => EN_AR.has(String(j.country ?? '').toUpperCase());
+  const nursing = rows.filter(isNursing);
+  const kept = nursing.filter(speaks);
+  const lostLanguage = nursing.filter((j) => !speaks(j));
+  if (lostLanguage.length) {
+    for (const j of lostLanguage.slice(0, 20)) {
+      console.log(`  dropped for working language: ${j.id} - ${j.country} - ${String(j.title ?? '').slice(0, 60)}`);
+    }
+  }
+  console.log(`jobs-nursing-guard: demonstrator language filter ${kept.length} kept of ${nursing.length} nursing post(s), ${lostLanguage.length} dropped for a working language that is neither English nor Arabic`);
+
+  const keptOld = rows.filter(isNursing);
+  const dropped = rows.filter((j) => !isNursing(j) || !speaks(j));
   if (dropped.length) {
     for (const j of dropped.slice(0, 20)) {
       console.log(`  dropped: ${j.id} - ${j.sector || j.department || 'no faculty'} - ${String(j.title ?? '').slice(0, 70)}`);
@@ -72,7 +91,7 @@ if (existsSync(DEMO)) {
     feed.count = kept.length;
     writeFileSync(DEMO, JSON.stringify(feed, null, 1) + '\n');
   }
-  console.log(`jobs-nursing-guard: demonstrator feed ${kept.length} nursing post(s) kept of ${rows.length}, ${dropped.length} dropped for not being nursing`);
+  console.log(`jobs-nursing-guard: demonstrator feed ${kept.length} post(s) kept of ${rows.length}, ${dropped.length} dropped`);
 } else {
   console.log('jobs-nursing-guard: no demonstrator feed in the tree, nothing to filter');
 }

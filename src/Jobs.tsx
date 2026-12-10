@@ -272,6 +272,7 @@ function JobsTabs({ track, onPick }: { track: Track; onPick: (t: Track) => void 
 
 function TeachingTrack({
   path = 'jobs/demonstrator/index.json',
+  countryNames = {},
   title = 'المدرسين',
   lede = "Teaching posts in English-medium schools, from the Department for Education's own vacancy service.",
   academic = false,
@@ -279,6 +280,7 @@ function TeachingTrack({
   emptyBody = "Academic appointments go out on a university's own faculty pages rather than on the job boards this site reads, so there is no verified post to show yet.",
 }: {
   path?: string;
+  countryNames?: Record<string, string>;
   title?: string;
   lede?: string;
   academic?: boolean;
@@ -397,13 +399,22 @@ function TeachingTrack({
             <a key={r.id} className="jobs-teach-row" href={r.url} target="_blank" rel="noreferrer">
               <span className="jobs-teach-title">{r.title}</span>
               <span className="jobs-teach-emp">{r.employer}</span>
-              <span className="jobs-teach-meta">
-                {r.city && <><IconMapPin size={13} stroke={2} />{r.city}</>}
-                {r.level && <span>{r.level}</span>}
-                {r.eligibility && <span className={isRestricted(r) ? 'jobs-elig-warn' : 'jobs-elig'}>{r.eligibility}</span>}
-                {r.deadline && <span>Apply by {fmtDate(r.deadline)}</span>}
-                {r.posted && <span>Posted {fmtDate(r.posted)}</span>}
-              </span>
+              {academic ? (
+                /* four things and nothing else: the post, the university, the country, the city.
+                   No pay, no grade, no contract detail, no faculty (owner, 2026-12-10). */
+                <span className="jobs-teach-meta">
+                  <span>{countryNames[String(r.country ?? '').toUpperCase()] || r.country}</span>
+                  {r.city && <><IconMapPin size={13} stroke={2} />{r.city}</>}
+                </span>
+              ) : (
+                <span className="jobs-teach-meta">
+                  {r.city && <><IconMapPin size={13} stroke={2} />{r.city}</>}
+                  {r.level && <span>{r.level}</span>}
+                  {r.eligibility && <span className={isRestricted(r) ? 'jobs-elig-warn' : 'jobs-elig'}>{r.eligibility}</span>}
+                  {r.deadline && <span>Apply by {fmtDate(r.deadline)}</span>}
+                  {r.posted && <span>Posted {fmtDate(r.posted)}</span>}
+                </span>
+              )}
             </a>
           ))}
         </div>
@@ -462,8 +473,9 @@ export function Jobs() {
         <JobsTabs track={track} onPick={setTrack} />
         <TeachingTrack
           path="jobs/demonstrator/index.json"
+          countryNames={Object.fromEntries(countries.map((c: any) => [c.code, c.name]))}
           title="المعيدين"
-          lede="Teaching assistant, demonstrator and lecturer posts at nursing colleges and university hospitals."
+          lede="Nursing posts at universities: demonstrator, teaching assistant, lecturer and clinical instructor, in a college of nursing or a nursing department, in a country whose working language is English or Arabic."
           academic
         />
       </>
