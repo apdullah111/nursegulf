@@ -318,7 +318,7 @@ def main():
                          quote_missing=counts.get('quote_missing', 0),
                          unverified=sum(counts.get(k, 0) for k in ('blocked', 'unreachable', 'unparsed')),
                          stale=len(stale),
-                         by='the scheduled workflow' if os.environ.get('GITHUB_ACTIONS') else 'a run by an agent',
+                         by=(os.environ.get('GITHUB_WORKFLOW') or 'a run by an agent'),
                          oldest_read=min((x.get('last_checked') for x in entries if x.get('last_checked')), default=None),
                          previous=previous)
     if counts.get('verified', 0) or counts.get('no_date', 0):
@@ -333,7 +333,16 @@ def main():
 
     if stale:
         print('back on the check list, not re-read in %d days: %s' % (STALE_DAYS, ', '.join(stale)))
-    json.dump(feed, open(FEED, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
+    # Write through a temporary file in the same directory and rename it into place. The nightly
+    # that publishes now depends on this file, and a kill mid-write would otherwise leave a
+    # truncated index.json on the site; os.replace is atomic, so a reader sees the old file or the
+    # new one and never half of either.
+    tmp = FEED + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as fh:
+        json.dump(feed, fh, indent=2, ensure_ascii=False)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, FEED)
     for e in entries:
         print('%-13s %-34s %s' % (e.get('check_status', '?'), e['id'],
                                   (e.get('check_note') or '')[:60]))
