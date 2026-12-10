@@ -49,8 +49,19 @@ for (const [cc, v] of Object.entries(profile.countries || {})) {
       }
     }
   }
+  /* Two different silences, and they are not the same failure. Years may be almost entirely
+     "unstated": GB states a number in 12 of 156 adverts, LB in none, because those adverts never
+     name a required tenure. That passes, and the page says the requirement is not stated. A
+     breakdown with no specialties over 27 described postings is the header having lost them, and
+     that fails. */
+  if (v.described > 0 && v.specialties === null) {
+    bad.push(`${cc}: "specialties" is null though it describes ${v.described} postings, so the breakdown its records carry is missing`);
+  }
   if (v.described > 0 && !(v.specialties && Object.keys(v.specialties).length)) {
     bad.push(`${cc}: described ${v.described} postings but no specialties, so the frequency line would read zero`);
+  }
+  if (!v.years || typeof v.years !== 'object' || !Object.keys(v.years).length) {
+    bad.push(`${cc}: "years" is empty, so the page cannot say whether a tenure was stated at all`);
   }
 }
 if (bad.length) {

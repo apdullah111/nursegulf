@@ -288,13 +288,17 @@ let existing = { countries: {} };
 try { existing = JSON.parse(fs.readFileSync(path.join(OUT, 'profile.json'), 'utf8')); } catch {}
 const profile = { built_at: new Date().toISOString(), vocabulary_version: vocab.version, min_sample: 15, countries: { ...(existing.countries || {}) } };
 for (const r of results) {
-  if (!r.fullText) {
-    // A truncated summary would make every count an undercount, so it never reaches a percentage.
-    console.log(` ${r.code}: ${r.records.length} records for ranking only (no full-text count)`);
+  /* Every country whose file holds records gets a profile entry, full text or not. The full-text
+     flag is about advert bodies, not about whether a record carries its own spec and years: a
+     country skipped here would reach the page with no breakdown while its records held one, and an
+     empty object would make the page say the breakdown is unavailable when it is right there.
+     The years histogram counts the records that state a number and counts the rest as "unstated"
+     separately, so silence in the source never becomes a zero. */
+  const n = r.records.length;
+  if (!n) {
+    console.log(` ${r.code}: no records, no profile entry`);
     continue;
   }
-  const n = r.records.length;
-  if (!n) { profile.countries[r.code] = { total: r.rows.length, described: 0, items: {}, years: {}, specialties: {} }; continue; }
   const items = {};
   for (const rec of r.records) for (const id of rec.items) items[id] = (items[id] || 0) + 1;
   const years = {};

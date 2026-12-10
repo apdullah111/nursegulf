@@ -118,12 +118,12 @@ export function evaluate(parsed: ParsedCV, destCode: string, profile: CvProfile 
     const minSample = profile?.min_sample || 15;
     const segments: { key: string; label: string; total: number; items: Record<string, number> }[] = [
       ...parsed.experience.clusters
-        .filter((c) => (country.specialties[c]?.total || 0) >= minSample)
+        .filter((c) => (country.specialties?.[c]?.total || 0) >= minSample)
         .map((c) => ({
           key: c,
           label: `${clusterLabel(c)} postings in ${dest.name}`,
-          total: country.specialties[c].total,
-          items: country.specialties[c].items,
+          total: country.specialties![c].total,
+          items: country.specialties![c].items,
         })),
       { key: 'all', label: `${dest.name} postings with readable text`, total: country.described, items: country.items },
     ];

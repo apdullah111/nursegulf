@@ -3,7 +3,7 @@
  "country": "AE",
  "source": "advert pages on the employers' own boards",
  "full_text": true,
- "note": "Requirement records for 87 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
+ "note": "Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.",
  "postings": [
   {
    "key": "AE|nmc healthcare|registered nurse obgyn|dubai",
@@ -2232,5 +2232,6 @@
   }
  ],
  "postings_with_items": 87,
- "title_only": 0
+ "title_only": 0,
+ "records_with_items": 87
 }
