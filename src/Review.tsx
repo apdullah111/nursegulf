@@ -240,11 +240,16 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
               {matrixRows(it).map((r, k) => {
                 const cols = matrixColumns(it);
                 const mine = arr(a)[k];
-                const good = mine === r.correct;
+                /* No key, no verdict: a row whose correct column never arrived is reported as
+                   unchecked rather than marked wrong. */
+                const known = Number.isFinite(r.correct);
+                const good = known && mine === r.correct;
                 return (
-                  <li key={k} className={good ? 'ok' : 'bad'}>
+                  <li key={k} className={known ? (good ? 'ok' : 'bad') : ''}>
                     <span className="rv-row-label">{r.label}</span>
-                    <span className="rv-row-pick">{good ? '✓' : '✗'} you: {cols[mine] ?? 'blank'} · correct: {cols[r.correct]}</span>
+                    <span className="rv-row-pick">{known
+                      ? `${good ? '✓' : '✗'} you: ${cols[mine] ?? 'blank'} · correct: ${cols[r.correct]}`
+                      : 'not checked: the key for this item did not arrive'}</span>
                   </li>
                 );
               })}

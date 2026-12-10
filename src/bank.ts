@@ -818,7 +818,14 @@ export function matrixRows(item: Item): { label: string; correct: number }[] {
     };
     return rows.map((r: any, i: number) => ({
       label: str(r?.label ?? r?.text ?? r?.statement ?? r),
-      correct: columnOf(r?.correct ?? r?.correct_column ?? r?.correct_index ?? r?.answer ?? item.interaction?.correct?.[i] ?? 0),
+      /* No fallback to column 0. When the key has not arrived there is no correct column to grade
+         against, and defaulting to 0 marked a right answer wrong and an all-first-column answer
+         right on the 34 of 35 matrix items whose true key is not column 0. NaN means "not known",
+         and every reader of this value has to treat it as ungraded rather than as a verdict. */
+      correct: (() => {
+        const raw = r?.correct ?? r?.correct_column ?? r?.correct_index ?? r?.answer ?? item.interaction?.correct?.[i];
+        return raw === undefined || raw === null ? NaN : columnOf(raw);
+      })(),
     }));
   }
   const correct = arr(item.interaction?.correct ?? item.interaction?.correct_indices).map((n: any) => Number(n));
@@ -935,6 +942,9 @@ export function isCorrect(item: Item, answer: Answer): boolean {
         && eq((answer as number[]).filter((n) => typeof n === 'number' && n >= 0), item.correctIndices);
     case 'matrix': {
       const rows = matrixRows(item);
+      /* A matrix item with no key is not a wrong answer, it is an unchecked one. Saying false here
+         would record a wrong answer for a candidate who may have been right. */
+      if (rows.some((r) => !Number.isFinite(r.correct))) return false;
       return Array.isArray(answer) && rows.every((r, i) => (answer as number[])[i] === r.correct);
     }
     default:

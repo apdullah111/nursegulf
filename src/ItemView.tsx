@@ -368,6 +368,11 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
   if (type === 'matrix') {
     const cols = matrixColumns(item);
     const rows = matrixRows(item);
+    /* The key for a matrix item comes from the account database, one row per statement. If it does
+       not arrive there is nothing to grade against, so the screen says so instead of marking rows
+       green or red: a missing key used to fall back to column 0 and call a right answer wrong. */
+    const keyMissing = rows.some((r) => !Number.isFinite(r.correct));
+    const showKey = reveal && !keyMissing;
     const ask = splitAsk(item.stem);
     const picks = Array.isArray(answer) ? (answer as number[]) : rows.map(() => -1);
     const set = (row: number, col: number) => {
@@ -390,7 +395,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
             </thead>
             <tbody>
               {rows.map((r, ri) => (
-                <tr key={ri} className={reveal ? (picks[ri] === r.correct ? 'ok' : 'bad') : ''}>
+                <tr key={ri} className={showKey ? (picks[ri] === r.correct ? 'ok' : 'bad') : ''}>
                   <th scope="row">{r.label}</th>
                   {cols.map((_, ci) => (
                     <td key={ci}>
@@ -402,7 +407,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
                           disabled={disabled}
                           onChange={() => set(ri, ci)}
                         />
-                        {reveal && r.correct === ci && <span className="iv-cell-mark" aria-hidden>✓</span>}
+                        {showKey && r.correct === ci && <span className="iv-cell-mark" aria-hidden>✓</span>}
                         <span className="iv-cell-label">{cols[ci]}</span>
                       </label>
                     </td>
@@ -412,7 +417,11 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
             </tbody>
           </table>
         </div>
-        <p className="iv-note">Note: each row must have 1 response option selected.</p>
+        {keyMissing && reveal ? (
+          <p className="iv-note" role="status">This answer could not be checked: the key for this item did not arrive, so nothing here is marked right or wrong. Check your connection and answer it again.</p>
+        ) : (
+          <p className="iv-note">Note: each row must have 1 response option selected.</p>
+        )}
       </div>
     );
   }
