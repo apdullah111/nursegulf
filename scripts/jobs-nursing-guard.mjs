@@ -2,31 +2,38 @@
 /**
  * Keeps the jobs section nursing-only.
  *
- * The site is for nursing and nothing else. Two feeds that are not nursing were being published as
- * their own JSON endpoints - a UK Department for Education teaching-vacancies feed at
- * /jobs/teaching/ and a Gulf university demonstrator and lecturer feed at /jobs/demonstrator/.
- * Neither was linked from /jobs/, so nothing on the site ever showed them, but both answered 200 to
- * anyone who asked and a crawler is anyone.
+ * The site is nursing and nothing else. Two feeds sat beside the nursing one:
  *
- * So they do not ship. This runs before the build: if the collector has dropped either directory
- * back into public/jobs/, it is removed here and the count is printed. A silent removal is what let
- * the wrong roles into the feed in the first place, so the line is always printed, even when the
- * count is zero.
+ *   /jobs/teaching/      a UK Department for Education school teaching-vacancies feed, country GB,
+ *                        subject english. It is not nursing and it does not ship. If the collector
+ *                        drops the directory back into public/jobs/, it is removed here, and the
+ *                        removal is printed, because a silent removal is what let the wrong roles
+ *                        in to begin with.
  *
- * The rendered feed itself is counted too. The rule is a whitelist: a posting stays only if it is a
- * nursing posting. The rows in the feed today are all nursing, including the clinical educators -
- * Clinical Nurse Educator, Midwife Educator, RN Clinical Educator, Perioperative Educator are
- * nursing roles and they stay. The patterns below are the academic and school-side titles that are
- * never nursing; a row matching one of them fails the build so a person reads it, because guessing
- * that "Instructor" means a university post is how a real clinical instructor gets thrown away.
+ *   /jobs/demonstrator/  demonstrator, lecturer, teaching-assistant and clinical-instructor posts at
+ *                        Gulf universities. This one stays: those are nursing academic jobs and the
+ *                        site is supposed to show them. But only the nursing ones. The collector reads
+ *                        every entry grade in a college of nursing and, from a college of medicine and
+ *                        health sciences, the grades a nurse can hold. That second half is not nursing
+ *                        by faculty, so the rule here is the faculty: a row stays when it sits in a
+ *                        college of nursing or a nursing department, and a row in a college of
+ *                        medicine, or another faculty, is dropped. The count of dropped rows is
+ *                        printed on every build.
+ *
+ * The rendered feed is counted too, and a non-nursing posting there fails the build so a person
+ * reads it. That is a guard, not a filter: the feed itself is clean nursing today (3,107 postings,
+ * sectors hospital, healthcare and public health), and the clinical educators in it stay, because
+ * Clinical Nurse Educator, Midwife Educator, RN Clinical Educator and Perioperative Educator are
+ * nursing roles.
  */
-import { readFileSync, existsSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = process.cwd();
 const JOBS = join(ROOT, 'public/jobs');
-const NOT_NURSING_DIRS = ['teaching', 'demonstrator'];
 
+/* --- the school teaching feed does not ship ------------------------------------------------ */
+const NOT_NURSING_DIRS = ['teaching'];
 let removed = 0;
 for (const name of NOT_NURSING_DIRS) {
   const p = join(JOBS, name);
@@ -36,25 +43,58 @@ for (const name of NOT_NURSING_DIRS) {
     removed += 1;
   }
 }
-console.log(`jobs-nursing-guard: ${removed} non-nursing feed director${removed === 1 ? 'y' : 'ies'} removed from the published tree`);
+console.log(`jobs-nursing-guard: ${removed} school-teaching feed director${removed === 1 ? 'y' : 'ies'} removed from the published tree`);
 
+/* --- the demonstrator feed stays, filtered to nursing --------------------------------------- */
+const DEMO = join(JOBS, 'demonstrator/index.json');
+if (existsSync(DEMO)) {
+  const feed = JSON.parse(readFileSync(DEMO, 'utf8'));
+  const rows = Array.isArray(feed.jobs) ? feed.jobs : [];
+  /* the departments of a college of nursing, where the row does not say "nursing" in its own words */
+  const NURSING_DEPTS = new Set([
+    'adult health & critical care',
+    'community & mental health',
+    'fundamentals & administration',
+    'maternal & child health',
+  ]);
+  const isNursing = (j) => {
+    const hay = [j.sector, j.department, j.title].map((v) => String(v ?? '')).join(' ').toLowerCase();
+    if (hay.includes('nurs') || hay.includes('midwifery')) return true;
+    return NURSING_DEPTS.has(String(j.sector ?? '').trim().toLowerCase());
+  };
+  const kept = rows.filter(isNursing);
+  const dropped = rows.filter((j) => !isNursing(j));
+  if (dropped.length) {
+    for (const j of dropped.slice(0, 20)) {
+      console.log(`  dropped: ${j.id} - ${j.sector || j.department || 'no faculty'} - ${String(j.title ?? '').slice(0, 70)}`);
+    }
+    feed.jobs = kept;
+    feed.count = kept.length;
+    writeFileSync(DEMO, JSON.stringify(feed, null, 1) + '\n');
+  }
+  console.log(`jobs-nursing-guard: demonstrator feed ${kept.length} nursing post(s) kept of ${rows.length}, ${dropped.length} dropped for not being nursing`);
+} else {
+  console.log('jobs-nursing-guard: no demonstrator feed in the tree, nothing to filter');
+}
+
+/* --- the rendered feed is nursing only, and a violation is loud ---------------------------- */
 const feedPath = join(JOBS, 'index.json');
 if (!existsSync(feedPath)) {
   console.log('jobs-nursing-guard: no public/jobs/index.json, nothing to count (the jobs guard reports a missing feed)');
   process.exit(0);
 }
 const feed = JSON.parse(readFileSync(feedPath, 'utf8'));
-const rows = [];
-for (const c of feed.countries ?? []) for (const j of c.jobs ?? []) rows.push({ ...j, country: c.code });
+const all = [];
+for (const c of feed.countries ?? []) for (const j of c.jobs ?? []) all.push({ ...j, country: c.code });
 
 /* academic and school-side titles that are never nursing. Deliberately narrow: every one of these
    names a teaching post outside a hospital. "Nurse educator", "clinical instructor" and
    "perioperative educator" do not match, because they are nursing. */
 const ACADEMIC = /(^|\b)(teacher|teaching assistant|lecturer|senior lecturer|professor|faculty|demonstrator|tutor|head of department)(\b|$)/i;
-const offenders = rows.filter((j) => ACADEMIC.test(String(j.title ?? '')) && !/nurs/i.test(String(j.title ?? '')));
-const sectors = [...new Set(rows.map((j) => String(j.sector ?? '')))].filter(Boolean);
+const offenders = all.filter((j) => ACADEMIC.test(String(j.title ?? '')) && !/nurs/i.test(String(j.title ?? '')));
+const sectors = [...new Set(all.map((j) => String(j.sector ?? '')))].filter(Boolean);
 
-console.log(`jobs-nursing-guard: ${rows.length} posting(s) in the rendered feed, ${offenders.length} not nursing, sectors present: ${sectors.join(', ') || 'none'}`);
+console.log(`jobs-nursing-guard: ${all.length} posting(s) in the rendered feed, ${offenders.length} not nursing, sectors present: ${sectors.join(', ') || 'none'}`);
 if (offenders.length) {
   for (const j of offenders.slice(0, 20)) console.log(`  NOT NURSING: ${j.country} ${j.id} - ${j.title}`);
   console.error(`jobs-nursing-guard: FAILED - ${offenders.length} non-nursing posting(s) reached the rendered feed. The section is nursing only; drop them at the collector, not here.`);

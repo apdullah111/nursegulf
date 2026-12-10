@@ -233,20 +233,20 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
   );
 }
 
-/* Three tracks, three different kinds of job, switched at the top of the page:
+/* Two tracks, two kinds of nursing job, switched at the top of the page:
 
      بكالوريوس  the nursing feed, exactly as it was, every country and the picker intact
-     المعيدين   academic appointments at universities and university hospitals
-     المدرسين   teaching posts, England tonight, from the Department for Education feed
+     المعيدين   nursing posts at universities: demonstrator, lecturer, teaching assistant and
+                clinical instructor, in a college of nursing or a nursing department
 
-   They are three sets, not three slices of one list: a nurse in England and an English teacher
-   in England are two different searches, so the teaching rows never enter the country picker. */
-type Track = 'bsc' | 'academic' | 'teaching';
+   There was a third tab, المدرسين, for school teaching posts in England. It is gone: the site is
+   nursing and nothing else, so a school teaching vacancy has no business here, and its feed is
+   no longer published. */
+type Track = 'bsc' | 'academic';
 
 const TRACKS: { key: Track; ar: string; en: string }[] = [
   { key: 'bsc', ar: 'بكالوريوس', en: 'Nursing' },
   { key: 'academic', ar: 'المعيدين', en: 'Academic' },
-  { key: 'teaching', ar: 'المدرسين', en: 'Teaching' },
 ];
 
 function JobsTabs({ track, onPick }: { track: Track; onPick: (t: Track) => void }) {
@@ -271,7 +271,7 @@ function JobsTabs({ track, onPick }: { track: Track; onPick: (t: Track) => void 
 
 
 function TeachingTrack({
-  path = 'jobs/teaching/index.json',
+  path = 'jobs/demonstrator/index.json',
   title = 'المدرسين',
   lede = "Teaching posts in English-medium schools, from the Department for Education's own vacancy service.",
   academic = false,
@@ -315,11 +315,11 @@ function TeachingTrack({
         </div>
         <Empty
           kind="down"
-          title={missing ? 'The teaching list is not published yet' : 'The teaching list could not be read'}
+          title={missing ? 'This list is not published yet' : 'This list could not be read'}
           body={
             missing
-              ? 'The file the teaching track reads has not been published. Nothing that should be here is missing; there is nothing to list yet.'
-              : 'The teaching file is there but it did not load. One retry is worth trying; if it fails again the feed needs a fix on our side.'
+              ? 'The file this track reads has not been published. Nothing that should be here is missing; there is nothing to list yet.'
+              : 'The file is there but it did not load. One retry is worth trying; if it fails again the feed needs a fix on our side.'
           }
           actions={<button className="btn s" onClick={load}><IconRefresh size={16} stroke={2} />Try again</button>}
         />
@@ -374,7 +374,7 @@ function TeachingTrack({
       {age !== null && age > STALE_HOURS && (
         <p className="jobs-warn">
           <IconAlertTriangle size={15} stroke={2} />
-          This teaching file was last rebuilt {Math.floor(age / 24)} {Math.floor(age / 24) === 1 ? 'day' : 'days'} ago, so the
+          This file was last rebuilt {Math.floor(age / 24)} {Math.floor(age / 24) === 1 ? 'day' : 'days'} ago, so the
           apply-by dates below may already have passed. It is rebuilt every day; if that stops, the page keeps the date it was
           built rather than calling old posts current.
         </p>
@@ -456,15 +456,6 @@ export function Jobs() {
   /* The track switch sits after every hook in this component. Put it above the useMemo and the
      number of hooks changes between renders, which React refuses, and the first time this shipped
      it took the whole page down on the first click. */
-  if (track === 'teaching') {
-    return (
-      <>
-        <JobsTabs track={track} onPick={setTrack} />
-        <TeachingTrack />
-      </>
-    );
-  }
-
   if (track === 'academic') {
     return (
       <>
