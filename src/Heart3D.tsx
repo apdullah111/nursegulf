@@ -99,6 +99,44 @@ function grainTexture(): THREE.DataTexture {
    rim that stands in for light carried through the wall, and one virtual light circling in
    front of the specimen so the highlight travels as it beats. The model is an atlas scan with
    baked per-structure colours, so none of this can come from a texture. */
+/* The rebuilt tubes and the coronary branches are new geometry with their own materials. Without
+   this they would be the one part of the specimen lit like plastic: the atlas meshes get the shader
+   below from paletteMaterial, and this is the same shader, applied to any material that has to sit
+   in the same surface language. The microrelief is left out on purpose: these are narrow tubes, the
+   perturbation reads as noise on them, and the patched chunk does the same. */
+function heartSurface<T extends THREE.Material>(mat: T): T {
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = U_TIME;
+    shader.uniforms.uPulse = U_PULSE;
+    shader.uniforms.uGrain = { value: grainTexture() };
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vObjPos;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vObjPos = position;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>
+          uniform float uTime;
+          uniform float uPulse;
+          uniform sampler2D uGrain;
+          varying vec3 vObjPos;
+          float ngGrain(vec3 p){
+            float a = texture2D(uGrain, p.xy * 190.0).r;
+            float b = texture2D(uGrain, p.zy * 190.0 + vec2(0.37, 0.11)).r;
+            return mix(a, b, 0.5);
+          }`)
+      .replace('#include <opaque_fragment>', `
+          vec3 nW = normalize(vNormal);
+          vec3 vW = normalize(vViewPosition);
+          float g1 = ngGrain(vObjPos);
+          float g2 = ngGrain(vObjPos * 0.33);
+          float grain = 0.68 * g1 + 0.32 * g2;
+          float wrap = clamp(dot(nW, vW) * 0.5 + 0.5, 0.0, 1.0);
+          outgoingLight += vec3(0.34, 0.05, 0.038) * pow(1.0 - wrap, 2.1) * (0.30 + 0.80 * uPulse);
+          outgoingLight *= (0.80 + 0.40 * grain) * (0.97 + 0.14 * uPulse);
+          #include <opaque_fragment>`);
+  };
+  return mat;
+}
+
 function paletteMaterial(name: string, dim: number, cheap = false) {
   /* the microrelief costs two more texture fetches on every fragment and it is worth both of them
      on every device: what gives way when a frame runs long is the render scale, measured, not the
@@ -323,7 +361,7 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
     (window as any).__ngHeart = state;
 
     let specimen: THREE.Object3D | null = null;
-    let ventricles: { pivot: THREE.Group; lv: boolean; rest: THREE.Quaternion }[] = [];
+    let ventricles: { pivot: THREE.Group; lv: boolean; rest: THREE.Quaternion; coro?: boolean }[] = [];
     const vessels: { pivot: THREE.Group; k: number }[] = [];
     let atria: Rig['atria'] = [];
     /* bounding sphere radius, for a camera distance that stays put */
@@ -478,19 +516,19 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
           axis?: number[],
           k?: number,
         ) => {
-          const m = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({
+          const m = new THREE.Mesh(geom, heartSurface(new THREE.MeshStandardMaterial({
             color: colour.clone(),
             roughness: ride === 'vessel' ? 0.44 : 0.56,
             metalness: 0.03,
             emissive: colour.clone().multiplyScalar(0.05),
             side: THREE.DoubleSide,
-          }));
+          })));
           m.name = name;
           model.add(m);
           state.tris += (geom.index ? geom.index.count : geom.attributes.position.count) / 3;
           if (ride === 'muscle') {
             const p = pivotFor(m, lvBase, lvAxis);
-            if (p) ventricles.push({ pivot: p, lv: false, rest: p.quaternion.clone() });
+            if (p) ventricles.push({ pivot: p, lv: false, rest: p.quaternion.clone(), coro: name.startsWith('coronary-') });
           } else if (ride === 'atrium') {
             const p = pivotFor(m, new THREE.Vector3(-3.93, -0.95, 1.44).multiplyScalar(CM), UP);
             if (p) atria.push({ pivot: p, rest: p.quaternion.clone() });
@@ -590,9 +628,12 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
          smaller than they were, because the root now carries the size of the movement. */
       root.scale.set(1 + 0.055 * vent, 1 - 0.085 * vent, 1 + 0.055 * vent);
       for (const v of ventricles) {
+        /* the coronary branches sit in the wall rather than proud of it: 0.975 about the muscle
+           anchor sinks them without moving their attachments */
+        const k = v.coro ? 0.975 : 1;
         /* base to apex: the pivot's local Y is the long axis, so a shorter Y with a wider X/Z is
            the wall thickening as the chamber empties. */
-        v.pivot.scale.set(1 + 0.032 * vent, 1 - 0.055 * vent, 1 + 0.032 * vent);
+        v.pivot.scale.set(k * (1 + 0.032 * vent), k * (1 - 0.055 * vent), k * (1 + 0.032 * vent));
         TORSION.setFromAxisAngle(AXIS_Y, 0.07 * vent);
         v.pivot.quaternion.copy(v.rest).multiply(TORSION);
       }
