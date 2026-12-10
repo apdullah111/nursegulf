@@ -151,13 +151,13 @@ export const sortedCollections = (bank: Bank): Collection[] =>
 export const itemsOf = (c: Collection): Item[] =>
   Array.isArray(c.items) ? shuffleCollection(c.items.filter((i) => i && i.id && i.prompt)) : [];
 
-/** An item the test mode can ask: options to pick from, and an index that is one of them. */
-export const answerable = (i: Item) =>
-  Array.isArray(i.options) &&
-  i.options.length >= 2 &&
-  typeof i.correct === 'number' &&
-  i.correct >= 0 &&
-  i.correct < i.options.length;
+/** An item the test mode can ask: options to pick from. The correct index is NOT part of this
+ *  test any more. It lives in the account database and arrives with the item's key, one item at a
+ *  time, so requiring it here emptied the test on every collection: the served bank carries no
+ *  correct index, so nothing was answerable and every collection printed "This set has no
+ *  questions with options to test yourself on yet". What the test needs is a pick to make, which
+ *  is the options. */
+export const answerable = (i: Item) => Array.isArray(i.options) && i.options.length >= 2;
 
 export const testable = (c: Collection): Item[] => itemsOf(c).filter(answerable);
 
@@ -165,7 +165,14 @@ export const accountItems = (c: Collection): Item[] => itemsOf(c).filter((i) => 
 
 export const genericItems = (c: Collection): Item[] => itemsOf(c).filter((i) => i.origin !== 'account');
 
-export const answerOf = (i: Item): string => (answerable(i) ? i.options![i.correct!] : i.answer || '');
+/* The answer line for a card: the correct option's text once the key has landed, and the item's
+   own answer text when the item is not a pick-one. It must not index options by an index that has
+   not arrived yet - answerable() no longer implies a correct index, and options[undefined] would
+   print the word undefined under a question. */
+export const answerOf = (i: Item): string =>
+  (typeof i.correct === 'number' && Array.isArray(i.options) && i.options[i.correct])
+    ? i.options[i.correct] as string
+    : (i.answer || '');
 
 export async function loadBank(): Promise<BankState> {
   try {
