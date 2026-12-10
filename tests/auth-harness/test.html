@@ -424,6 +424,32 @@
     document.title = 'done';
   }
 
+  async function phone() {
+    /* The first error a new account can meet. Empty is a request, not a verdict. */
+    localStorage.clear(); sessionStorage.clear();
+    window.NurseGulfAuth.open('signup');
+    await wait(150);
+    fill('#ng-name', 'Ahmed Hassan'); fill('#ng-email', 'phone@example.com');
+    fill('#ng-password', 'NurseGulf2026');
+    $('#ng-consent').checked = true;
+    submit();
+    await wait(250);
+    var t = cardText();
+    pass('an empty phone asks for the number', t.indexOf('Enter your phone number.') !== -1, t.split('\n').slice(-2).join(' | '));
+    pass('and does not call it wrong', t.indexOf('does not look right') === -1);
+    fill('#ng-phone', '123');
+    submit();
+    await wait(250);
+    var t2 = cardText();
+    pass('a number that is there and malformed keeps the other line', t2.indexOf('does not look right') !== -1, t2.split('\n').slice(-2).join(' | '));
+    fill('#ng-phone', '1001234567');
+    submit();
+    await wait(400);
+    pass('a good number gets through to the code screen', cardText().indexOf('Check your email') !== -1);
+    say('DONE phone');
+    document.title = 'done';
+  }
+
   async function floor() {
     /* Supabase says how long the wait is; the screen has to say the same number, not "a few
        seconds", or the person clicks again and again for a minute. */
@@ -480,6 +506,7 @@
     else if (mode === 'measure') measure();
     else if (mode === 'nosession') nosession();
     else if (mode === 'floor') floor();
+    else if (mode === 'phone') phone();
     else if (mode === 'refresh') refreshRun();
     else if (mode === 'after-reload') afterReload();
     else if (mode === 'resume') resume();

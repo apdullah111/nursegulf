@@ -622,7 +622,11 @@
 
       if (fullName.length < 2) { setErr(name, 'Please write your name as it should appear.'); bad = true; }
       if (!validEmail(mail)) { setErr(email, 'Enter a valid email address.'); bad = true; }
-      if (!validPhone(tel)) { setErr(phone, 'That number does not look right. Check the country code and the digits.'); bad = true; }
+      /* An empty field is not a wrong number. Ask for one, and keep the "does not look right" line
+         for a number that is actually there and malformed: it is the first error a new account can
+         meet, and telling somebody their number is bad when they have not typed one is nonsense. */
+      if (!phone.input.value.trim()) { setErr(phone, 'Enter your phone number.'); bad = true; }
+      else if (!validPhone(tel)) { setErr(phone, 'That number does not look right. Check the country code and the digits.'); bad = true; }
       if (pass.length < 8) { setErr(pw, 'Use at least 8 characters.'); bad = true; }
       if (!consent.checked) { error.textContent = 'Please accept the privacy note to continue.'; error.hidden = false; bad = true; }
       if (bad) { var firstBad = ui.card.querySelector('[aria-invalid="true"]'); if (firstBad) firstBad.focus(); return; }
