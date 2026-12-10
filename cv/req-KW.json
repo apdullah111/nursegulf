@@ -1,40 +1,60 @@
 {
- "built_at": "2026-12-08T11:24:05.001Z",
+ "built_at": "2026-12-09T12:33:41.725104Z",
  "country": "KW",
- "source": "each posting's own page, read at build time (2 of 14 readable)",
- "full_text": false,
- "note": "Requirement records extracted from the summary the feed publishes, which is truncated. Good enough to rank a posting, not good enough to count postings against.",
+ "source": "advert pages on the employers' own boards",
+ "full_text": true,
+ "note": "Requirement records for 2 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
  "postings": [
   {
+   "key": "KW|taiba hospital|registered nurse|sabah al salem",
+   "posting_id": "kw-taiba-cb0973403d",
    "id": "kw-taiba-cb0973403d",
    "title": "Registered Nurse",
+   "employer": "Taiba Hospital",
+   "city": "Sabah Al Salem",
+   "url": "https://careers.taibahospital.com/jobs/8567958-registered-nurse",
+   "posted": null,
    "spec": "general",
    "level": "entry",
    "years": 3,
    "items": [
+    "lang_english",
+    "lang_arabic",
+    "edu_bsn",
+    "cert_iv",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "edu_bsn",
-    "sk_emr",
-    "lang_arabic",
-    "lang_english"
-   ]
+    "sk_medication",
+    "sk_emr"
+   ],
+   "chars": 5147,
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
+   "key": "KW|taiba hospital|inflammatory bowel disease specialized nurse|sabah al salem",
+   "posting_id": "kw-taiba-ab05b2e905",
    "id": "kw-taiba-ab05b2e905",
    "title": "Inflammatory Bowel Disease Specialized Nurse",
+   "employer": "Taiba Hospital",
+   "city": "Sabah Al Salem",
+   "url": "https://careers.taibahospital.com/jobs/7993321-inflammatory-bowel-disease-specialized-nurse",
+   "posted": null,
    "spec": "general",
    "level": "entry",
    "years": 3,
    "items": [
     "cert_bls",
     "cert_acls",
-    "sk_emr",
-    "sk_medication"
-   ]
+    "sk_medication",
+    "sk_emr"
+   ],
+   "chars": 5430,
+   "text_source": "advert body",
+   "cv_indexable": true
   }
  ],
- "pruned_at": "2026-12-09T11:16:01.834481Z",
- "records_with_items": 2
+ "postings_with_items": 2,
+ "title_only": 0
 }

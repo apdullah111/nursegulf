@@ -1,167 +1,843 @@
 {
- "built_at": "2026-12-08T11:23:31.662Z",
+ "built_at": "2026-12-09T12:33:41.675941Z",
  "country": "SA",
- "source": "each posting's own page, read at build time (3 of 27 readable)",
+ "source": "advert pages on the employers' own boards; 13 of 27 read earlier and not re-read in this build",
  "full_text": false,
- "note": "Requirement records extracted from the summary the feed publishes, which is truncated. Good enough to rank a posting, not good enough to count postings against.",
+ "note": "27 postings recorded for this country. 27 were read from their own advert text and 17 of those carry requirement items. 10 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
  "postings": [
+  {
+   "key": "SA|johns hopkins aramco healthcare|cardiac care nurse 2 coronary care|dhahran",
+   "posting_id": "sa-jhah-3c814ec017",
+   "id": "sa-jhah-3c814ec017",
+   "title": "CARDIAC CARE NURSE 2.- Coronary Care",
+   "employer": "Johns Hopkins Aramco Healthcare",
+   "city": "Dhahran",
+   "url": "https://careers.jhah.com/job/Dhahran-CARDIAC-CARE-NURSE-2_-Coronary-Care/1368565923/",
+   "posted": "2026-12-06",
+   "spec": "oncology",
+   "level": "entry",
+   "years": 2,
+   "items": [
+    "lang_english",
+    "lang_arabic",
+    "edu_bsn",
+    "cert_bls",
+    "cert_acls",
+    "cert_infection",
+    "sk_medication",
+    "cl_cardiac",
+    "cl_oncology"
+   ],
+   "chars": 5590,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "SA|johns hopkins aramco healthcare|cardiac care nurse 3 al hasa cath lab|al hasa",
+   "posting_id": "sa-jhah-13e4c6a975",
+   "id": "sa-jhah-13e4c6a975",
+   "title": "CARDIAC CARE NURSE 3.-Al-Hasa (Cath lab )",
+   "employer": "Johns Hopkins Aramco Healthcare",
+   "city": "Al-Hasa",
+   "url": "https://careers.jhah.com/job/Al-Hasa-CARDIAC-CARE-NURSE-3_-Al-Hasa-%28Cath-lab-%29/857256923/",
+   "posted": "2026-12-04",
+   "spec": "oncology",
+   "level": "entry",
+   "years": 4,
+   "items": [
+    "lang_english",
+    "lang_arabic",
+    "edu_bsn",
+    "cert_bls",
+    "cert_acls",
+    "sk_medication",
+    "cl_cardiac",
+    "cl_oncology"
+   ],
+   "chars": 5582,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "SA|johns hopkins aramco healthcare|medical surgical nurse 3|al hasa",
+   "posting_id": "sa-jhah-50adcc2c3b",
+   "id": "sa-jhah-50adcc2c3b",
+   "title": "MEDICAL SURGICAL NURSE 3.",
+   "employer": "Johns Hopkins Aramco Healthcare",
+   "city": "Al-Hasa",
+   "url": "https://careers.jhah.com/job/Al-Hasa-MEDICAL-SURGICAL-NURSE-3_/857242623/",
+   "posted": "2026-12-04",
+   "spec": "general",
+   "level": "entry",
+   "years": 4,
+   "items": [
+    "lang_english",
+    "lang_arabic",
+    "edu_bsn",
+    "cert_bls"
+   ],
+   "chars": 5224,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "SA|king faisal specialist hospital research centre|staff nurse i|jeddah",
+   "posting_id": "sa-kfshrc-2e9277cc34",
+   "id": "sa-kfshrc-2e9277cc34",
+   "title": "STAFF NURSE I",
+   "employer": "King Faisal Specialist Hospital & Research Centre",
+   "city": "Jeddah",
+   "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162044",
+   "posted": null,
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_paeds",
+    "cl_periop_other",
+    "cl_icu",
+    "cl_oncology"
+   ],
+   "chars": 3314,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "sa-kfshrc-ab3c673c06",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162042",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-b2b7fbb2cf",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162041",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-0141574d13",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162040",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-1001f7455b",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162045",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c374abcc60",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162043",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-02463bd1fb",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162039",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c037244a83",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160386",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-9ca94ece26",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160623",
+     "posted": null
+    }
+   ]
+  },
+  {
+   "key": "SA|king faisal specialist hospital research centre|staff nurse i|jeddah",
+   "posting_id": "sa-kfshrc-ab3c673c06",
+   "id": "sa-kfshrc-ab3c673c06",
+   "title": "STAFF NURSE I",
+   "employer": "King Faisal Specialist Hospital & Research Centre",
+   "city": "Jeddah",
+   "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162042",
+   "posted": null,
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_paeds",
+    "cl_periop_other",
+    "cl_icu",
+    "cl_oncology"
+   ],
+   "chars": 3314,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "sa-kfshrc-2e9277cc34",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162044",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-b2b7fbb2cf",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162041",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-0141574d13",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162040",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-1001f7455b",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162045",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c374abcc60",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162043",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-02463bd1fb",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162039",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c037244a83",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160386",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-9ca94ece26",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160623",
+     "posted": null
+    }
+   ]
+  },
+  {
+   "key": "SA|king faisal specialist hospital research centre|staff nurse i|jeddah",
+   "posting_id": "sa-kfshrc-b2b7fbb2cf",
+   "id": "sa-kfshrc-b2b7fbb2cf",
+   "title": "STAFF NURSE I",
+   "employer": "King Faisal Specialist Hospital & Research Centre",
+   "city": "Jeddah",
+   "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162041",
+   "posted": null,
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_paeds",
+    "cl_periop_other",
+    "cl_icu",
+    "cl_oncology"
+   ],
+   "chars": 3314,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "sa-kfshrc-2e9277cc34",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162044",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-ab3c673c06",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162042",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-0141574d13",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162040",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-1001f7455b",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162045",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c374abcc60",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162043",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-02463bd1fb",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162039",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c037244a83",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160386",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-9ca94ece26",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160623",
+     "posted": null
+    }
+   ]
+  },
+  {
+   "key": "SA|king faisal specialist hospital research centre|staff nurse i|jeddah",
+   "posting_id": "sa-kfshrc-0141574d13",
+   "id": "sa-kfshrc-0141574d13",
+   "title": "STAFF NURSE I",
+   "employer": "King Faisal Specialist Hospital & Research Centre",
+   "city": "Jeddah",
+   "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162040",
+   "posted": null,
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_paeds",
+    "cl_periop_other",
+    "cl_icu",
+    "cl_oncology"
+   ],
+   "chars": 3314,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "sa-kfshrc-2e9277cc34",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162044",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-ab3c673c06",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162042",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-b2b7fbb2cf",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162041",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-1001f7455b",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162045",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c374abcc60",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162043",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-02463bd1fb",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162039",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c037244a83",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160386",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-9ca94ece26",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160623",
+     "posted": null
+    }
+   ]
+  },
+  {
+   "key": "SA|king faisal specialist hospital research centre|staff nurse i|jeddah",
+   "posting_id": "sa-kfshrc-1001f7455b",
+   "id": "sa-kfshrc-1001f7455b",
+   "title": "STAFF NURSE I",
+   "employer": "King Faisal Specialist Hospital & Research Centre",
+   "city": "Jeddah",
+   "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162045",
+   "posted": null,
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_paeds",
+    "cl_periop_other",
+    "cl_icu",
+    "cl_oncology"
+   ],
+   "chars": 3314,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "sa-kfshrc-2e9277cc34",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162044",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-ab3c673c06",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162042",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-b2b7fbb2cf",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162041",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-0141574d13",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162040",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c374abcc60",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162043",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-02463bd1fb",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162039",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c037244a83",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160386",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-9ca94ece26",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160623",
+     "posted": null
+    }
+   ]
+  },
+  {
+   "key": "SA|king faisal specialist hospital research centre|staff nurse i|jeddah",
+   "posting_id": "sa-kfshrc-c374abcc60",
+   "id": "sa-kfshrc-c374abcc60",
+   "title": "STAFF NURSE I",
+   "employer": "King Faisal Specialist Hospital & Research Centre",
+   "city": "Jeddah",
+   "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162043",
+   "posted": null,
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_paeds",
+    "cl_periop_other",
+    "cl_icu",
+    "cl_oncology"
+   ],
+   "chars": 3314,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "sa-kfshrc-2e9277cc34",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162044",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-ab3c673c06",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162042",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-b2b7fbb2cf",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162041",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-0141574d13",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162040",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-1001f7455b",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162045",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-02463bd1fb",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162039",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c037244a83",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160386",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-9ca94ece26",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160623",
+     "posted": null
+    }
+   ]
+  },
+  {
+   "key": "SA|king faisal specialist hospital research centre|staff nurse i|jeddah",
+   "posting_id": "sa-kfshrc-02463bd1fb",
+   "id": "sa-kfshrc-02463bd1fb",
+   "title": "STAFF NURSE I",
+   "employer": "King Faisal Specialist Hospital & Research Centre",
+   "city": "Jeddah",
+   "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162039",
+   "posted": null,
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_paeds",
+    "cl_periop_other",
+    "cl_icu",
+    "cl_oncology"
+   ],
+   "chars": 3314,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "sa-kfshrc-2e9277cc34",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162044",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-ab3c673c06",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162042",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-b2b7fbb2cf",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162041",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-0141574d13",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162040",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-1001f7455b",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162045",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c374abcc60",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162043",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c037244a83",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160386",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-9ca94ece26",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160623",
+     "posted": null
+    }
+   ]
+  },
+  {
+   "key": "SA|king faisal specialist hospital research centre|staff nurse i|jeddah",
+   "posting_id": "sa-kfshrc-c037244a83",
+   "id": "sa-kfshrc-c037244a83",
+   "title": "STAFF NURSE I",
+   "employer": "King Faisal Specialist Hospital & Research Centre",
+   "city": "Jeddah",
+   "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160386",
+   "posted": null,
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_paeds",
+    "cl_periop_other",
+    "cl_icu",
+    "cl_oncology"
+   ],
+   "chars": 3314,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "sa-kfshrc-2e9277cc34",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162044",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-ab3c673c06",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162042",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-b2b7fbb2cf",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162041",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-0141574d13",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162040",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-1001f7455b",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162045",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c374abcc60",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162043",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-02463bd1fb",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162039",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-9ca94ece26",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160623",
+     "posted": null
+    }
+   ]
+  },
+  {
+   "key": "SA|king faisal specialist hospital research centre|staff nurse i|jeddah",
+   "posting_id": "sa-kfshrc-9ca94ece26",
+   "id": "sa-kfshrc-9ca94ece26",
+   "title": "STAFF NURSE I",
+   "employer": "King Faisal Specialist Hospital & Research Centre",
+   "city": "Jeddah",
+   "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160623",
+   "posted": null,
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_paeds",
+    "cl_periop_other",
+    "cl_icu",
+    "cl_oncology"
+   ],
+   "chars": 3314,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "sa-kfshrc-2e9277cc34",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162044",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-ab3c673c06",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162042",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-b2b7fbb2cf",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162041",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-0141574d13",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162040",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-1001f7455b",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162045",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c374abcc60",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162043",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-02463bd1fb",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162039",
+     "posted": null
+    },
+    {
+     "id": "sa-kfshrc-c037244a83",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160386",
+     "posted": null
+    }
+   ]
+  },
+  {
+   "key": "SA|king faisal specialist hospital research centre|staff nurse i|riyadh",
+   "posting_id": "sa-kfshrc-9f2cce46fd",
+   "id": "sa-kfshrc-9f2cce46fd",
+   "title": "STAFF NURSE I",
+   "employer": "King Faisal Specialist Hospital & Research Centre",
+   "city": "Riyadh",
+   "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben161603",
+   "posted": null,
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_paeds",
+    "cl_periop_other",
+    "cl_icu",
+    "cl_oncology"
+   ],
+   "chars": 3314,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "sa-kfshrc-601a1b87b5",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben161602",
+     "posted": null
+    }
+   ]
+  },
+  {
+   "key": "SA|king faisal specialist hospital research centre|staff nurse i|riyadh",
+   "posting_id": "sa-kfshrc-601a1b87b5",
+   "id": "sa-kfshrc-601a1b87b5",
+   "title": "STAFF NURSE I",
+   "employer": "King Faisal Specialist Hospital & Research Centre",
+   "city": "Riyadh",
+   "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben161602",
+   "posted": null,
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_paeds",
+    "cl_periop_other",
+    "cl_icu",
+    "cl_oncology"
+   ],
+   "chars": 3314,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "sa-kfshrc-9f2cce46fd",
+     "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben161603",
+     "posted": null
+    }
+   ]
+  },
   {
    "id": "sa-fakeeh-care-ba91e476f0",
    "title": "Registered Nurse",
    "spec": "general",
    "level": "entry",
-   "years": 1,
-   "items": []
-  },
-  {
-   "id": "sa-jhah-3c814ec017",
-   "title": "CARDIAC CARE NURSE 2.- Coronary Care",
-   "spec": "icu",
-   "level": "advanced",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_infection",
-    "edu_bsn",
-    "cl_oncology",
-    "cl_cardiac",
-    "sk_medication",
-    "lang_arabic",
-    "lang_english"
-   ]
-  },
-  {
-   "id": "sa-jhah-13e4c6a975",
-   "title": "CARDIAC CARE NURSE 3.-Al-Hasa (Cath lab )",
-   "spec": "periop_other",
-   "level": "advanced",
-   "years": 4,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "edu_bsn",
-    "cl_oncology",
-    "cl_cardiac",
-    "lang_arabic",
-    "lang_english"
-   ]
-  },
-  {
-   "id": "sa-jhah-50adcc2c3b",
-   "title": "MEDICAL SURGICAL NURSE 3.",
-   "spec": "general",
-   "level": "entry",
-   "years": 4,
-   "items": [
-    "cert_bls",
-    "edu_bsn",
-    "lang_arabic",
-    "lang_english"
-   ]
+   "years": null,
+   "items": [],
+   "text_source": "advert read 8 December, not re-read today"
   },
   {
    "id": "sa-fakeeh-care-e80a19fe93",
    "title": "NURSING",
    "spec": "general",
    "level": "specialist",
-   "years": 1,
-   "items": []
+   "years": null,
+   "items": [],
+   "text_source": "advert read 8 December, not re-read today"
   },
   {
    "id": "sa-fakeeh-care-c06d4cad39",
    "title": "Registered Nurse",
    "spec": "general",
    "level": "entry",
-   "years": 1,
-   "items": []
+   "years": null,
+   "items": [],
+   "text_source": "advert read 8 December, not re-read today"
   },
   {
    "id": "sa-fakeeh-care-818d5fa169",
    "title": "Registered Nurse",
    "spec": "general",
    "level": "entry",
-   "years": 1,
-   "items": []
+   "years": null,
+   "items": [],
+   "text_source": "advert read 8 December, not re-read today"
   },
   {
    "id": "sa-fakeeh-care-e65a58ce40",
    "title": "REGISTERED NURSE- ONCOLOGY AND HEMATOLOGY",
    "spec": "oncology",
    "level": "advanced",
-   "years": 2,
+   "years": null,
    "items": [
     "cl_oncology"
-   ]
+   ],
+   "text_source": "advert read 8 December, not re-read today"
   },
   {
    "id": "sa-fakeeh-care-99db9287e6",
    "title": "Registered Nurse",
    "spec": "general",
    "level": "entry",
-   "years": 1,
-   "items": []
+   "years": null,
+   "items": [],
+   "text_source": "advert read 8 December, not re-read today"
   },
   {
    "id": "sa-fakeeh-care-b626269e02",
    "title": "Registered Nurse",
    "spec": "general",
    "level": "entry",
-   "years": 1,
-   "items": []
+   "years": null,
+   "items": [],
+   "text_source": "advert read 8 December, not re-read today"
   },
   {
    "id": "sa-fakeeh-care-2b68b326b7",
    "title": "ICU Registered Nurse",
    "spec": "icu",
    "level": "advanced",
-   "years": 1,
+   "years": null,
    "items": [
     "cl_icu"
-   ]
+   ],
+   "text_source": "advert read 8 December, not re-read today"
   },
   {
    "id": "sa-fakeeh-care-8444079e1e",
    "title": "IFV Registered Nurse",
    "spec": "general",
    "level": "entry",
-   "years": 1,
-   "items": []
+   "years": null,
+   "items": [],
+   "text_source": "advert read 8 December, not re-read today"
   },
   {
    "id": "sa-fakeeh-care-f57ed307bf",
    "title": "Operating Room Charge Nurse",
    "spec": "theatre",
    "level": "advanced",
-   "years": 2,
+   "years": null,
    "items": [
     "cl_theatre"
-   ]
+   ],
+   "text_source": "advert read 8 December, not re-read today"
   },
   {
    "id": "sa-fakeeh-care-6e0036e76b",
    "title": "PACU Registered Nurse",
    "spec": "general",
    "level": "entry",
-   "years": 2,
-   "items": []
+   "years": null,
+   "items": [],
+   "text_source": "advert read 8 December, not re-read today"
   },
   {
    "id": "sa-fakeeh-care-ef800cb3f6",
    "title": "Registered Nurse",
    "spec": "general",
    "level": "entry",
-   "years": 1,
-   "items": []
+   "years": null,
+   "items": [],
+   "text_source": "advert read 8 December, not re-read today"
   },
   {
    "id": "sa-fakeeh-care-ec340fc3d1",
    "title": "OBGYN Nursing Manager",
    "spec": "general",
    "level": "specialist",
-   "years": 7,
-   "items": []
+   "years": null,
+   "items": [],
+   "text_source": "advert read 8 December, not re-read today"
   }
  ],
- "records_with_items": 6
+ "postings_with_items": 17,
+ "title_only": 0
 }
