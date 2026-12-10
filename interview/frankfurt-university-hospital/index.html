@@ -168,10 +168,10 @@
       css.rel = 'stylesheet';
       css.href = B + 'auth/ng-auth.css' + V;
       document.head.appendChild(css);
-      /* The redeem module is loaded: lifetime activation codes are live, and it
-         places "Add an activation code" in the account menu itself. It is inert
-         until the accounts module is there, so a failed load changes nothing. */
-      var srcs = [B + 'auth/vendor/supabase.js' + V, B + 'auth/config.js' + V, B + 'auth/ng-auth.js' + V, B + 'auth/ng-redeem.js' + V];
+      /* The redeem module is not loaded: payment is off the site and an activation code unlocks
+         nothing, so no page asks for one. The module stays in the tree, unreferenced, so the
+         decision is reversible. */
+      var srcs = [B + 'auth/vendor/supabase.js' + V, B + 'auth/config.js' + V, B + 'auth/ng-auth.js' + V];
       (function next(i) {
         if (i >= srcs.length) { done(); return; }
         var s = document.createElement('script');
