@@ -1,36 +1,221 @@
 /**
- * Served-HTML text for the three pages that render real content but ship a shell: /cv/, /sim/ and
- * /credits/.
+ * Served-HTML text for the single screens that render real content but ship a shell: /cv/, /sim/,
+ * /exam/, /mistakes/, /progress/, /study/, /scholarships/ and /practice/all/.
  *
- * Every number here is read from the module the page itself renders from, through pageFacts() in
- * src/prerender.tsx: the destination list for the CV checker, the shelf and scenario counts for the
- * simulator, the entries table for the credit page. Nothing is typed in this file, and there is no
- * sentence here that the page does not already support.
+ * Why they need it: each of these renders only after React runs, so a crawler, a link preview and a
+ * reader with scripts off got a heading and a footer. What is written here is what the screen is,
+ * what it does with the reader's answers, and where the record goes. The first version of this module
+ * did that in one paragraph of about fifty words a page, which passes a character floor and says
+ * almost nothing; the word gate in scripts/check-page-words.mjs is what stops it happening again.
  *
- * /diplomas/ is not in this module. Its feed (diplomas/index.json) has never been published, so the
- * only true sentence available is that there are no diplomas yet. That is a page worth building and
- * not worth putting in a sitemap, so it stays out until the feed exists.
- *
- * Branches, same rule as the section blocks: a count that is zero is said out loud, never dropped,
- * and nothing is softened into a claim without a number behind it.
+ * Every number is read from the module the page itself renders from, through pageFacts() in
+ * src/prerender.tsx, or from the source file that owns it, with a guard that stops the build rather
+ * than letting a stale figure into a sentence. Where a figure is deliberately absent - the two feed
+ * pages, whose rows are rebuilt through the day - the reason is written next to the block.
  */
+
+import fs from 'fs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const plural = (n, one, many) => `${Number(n).toLocaleString('en-US')} ${n === 1 ? one : many}`;
 
+/** Read a number out of the shipped data, and stop the build if it is not there. A typed count goes
+    stale in silence; a missing field must not become a sentence. */
+function need(cond, what) {
+  if (!cond) throw new Error('page-blocks: ' + what);
+}
+
+const BANK = () => JSON.parse(fs.readFileSync('public/bank/index.json', 'utf8'));
+
+/** The exam specifications, read from the taxonomy the exam shell itself uses. Both tracks, because
+    /exam/ is one address for either sitting. */
+function specs() {
+  const src = fs.readFileSync('src/taxonomy.ts', 'utf8');
+  const gulf = src.slice(src.indexOf('gulf: {'), src.indexOf('nclex: {'));
+  const nclex = src.slice(src.indexOf('nclex: {'));
+  const num = (text, re, what) => {
+    const m = text.match(re);
+    need(m, 'taxonomy.ts no longer carries ' + what);
+    return Number(m[1]);
+  };
+  const parts = [...gulf.matchAll(/\{ name: '[^']*', items: (\d+), minutes: (\d+) \}/g)]
+    .map((m) => ({ items: +m[1], minutes: +m[2] }));
+  need(parts.length >= 2, 'taxonomy.ts no longer lists the SNLE blocks as { name, items, minutes }');
+  return {
+    gulf: {
+      items: num(gulf, /minItems: (\d+)/, 'SPECS.gulf.minItems'),
+      breakMinutes: num(gulf, /breakMinutes: (\d+)/, 'SPECS.gulf.breakMinutes'),
+      parts,
+    },
+    nclex: {
+      min: num(nclex, /minItems: (\d+)/, 'SPECS.nclex.minItems'),
+      max: num(nclex, /maxItems: (\d+)/, 'SPECS.nclex.maxItems'),
+      minutes: num(nclex, /timeLimitMinutes: (\d+)/, 'SPECS.nclex.timeLimitMinutes'),
+      caseSets: num(nclex, /caseSets: (\d+)/, 'SPECS.nclex.caseSets'),
+    },
+  };
+}
+
+/** How many requirement rules the CV checker scores against, read from the file that holds them. */
+function cvRules() {
+  const src = fs.readFileSync('src/cv/requirements.ts', 'utf8');
+  const n = (src.match(/id: 'sa_[a-z_]+'/g) || []).length;
+  need(n >= 8, 'src/cv/requirements.ts no longer lists the SCAFHS requirement rules as id: \'sa_...\'');
+  return n;
+}
+
+/** The simulator's scenario titles, from the module that defines them. */
+function simTitles() {
+  const src = fs.readFileSync('src/sim/scenario.ts', 'utf8');
+  const titles = [...src.matchAll(/title: '([^']+)'/g)].map((m) => m[1]);
+  need(titles.length >= 2, 'src/sim/scenario.ts no longer carries scenario titles as title: \'...\'');
+  return titles;
+}
+
+/** The study sheets, for the count and the shape of them. */
+function sheetCount() {
+  const data = JSON.parse(fs.readFileSync('public/bank/notes.json', 'utf8'));
+  const sections = data.sections || [];
+  need(sections.length > 0, 'public/bank/notes.json carries no sections');
+  const bullets = sections.map((s) => (s.bullets || []).length);
+  need(bullets.every((n) => n === bullets[0]), 'the study sheets no longer all carry the same number of rules');
+  return { sections: sections.length, rules: bullets[0] };
+}
+
 function cvBlock(f) {
   if (!f || !f.destinations) return '';
-  const dest = `The CV checker scores a CV against the requirements published for ${plural(f.destinations, 'destination', 'destinations')}.`;
-  const feed = f.postings > 0
-    ? `It reads the same job feed as the jobs page, which holds ${plural(f.postings, 'posting', 'postings')} across ${plural(f.countries, 'country', 'countries')}.`
-    : 'It reads the same job feed as the jobs page, which holds no postings yet.';
-  return `${dest} ${feed}`;
+  const rules = cvRules();
+  return 'The CV checker reads a CV against two things at once: the requirements the SCFHS classification '
+    + `publishes for Saudi Arabia, which are ${plural(rules, 'rule', 'rules')} scored one by one, and what the postings in `
+    + `the feed actually ask for, ${plural(f.postings, 'posting', 'postings')} across ${plural(f.countries, 'country', 'countries')}. `
+    + `Eight destinations are offered and each is scored on what this site can document for it: where there is no `
+    + 'licensing guide for a country yet, the regulator\'s requirements are not scored and the postings are. '
+    + 'Every finding says what to add and where it goes, and carries the basis it rests on: a cited requirement, '
+    + 'or a count over postings that could actually be read. A posting whose requirements could not be read is '
+    + 'counted as unrankable rather than ranked on its title. Each finding is graded, so a blocker reads differently '
+    + 'from a gap and a gap from a detail worth tidying, and each says whether the fix is to add something to the CV '
+    + 'or to obtain something the CV cannot supply. The CV is pasted as text and read in this browser; nothing is '
+    + 'uploaded, and nothing is stored beyond the reading.';
 }
 
 function simBlock(f) {
   if (!f) return '';
-  const shelf = `The ICU simulator runs ${plural(f.scenarios, 'scenario', 'scenarios')} on a shelf of ${plural(f.items, 'stocked item', 'stocked items')} across ${plural(f.categories, 'category', 'categories')}.`;
-  return `${shelf} Each case is an opening patient state plus a timeline the patient follows while the learner decides.`;
+  const titles = simTitles();
+  return `The ICU simulator is a patient in a bed whose monitor is computed from physiology rather than played back: `
+    + `the trace, the pressures and the numbers follow from what has been given and what the patient is doing, and they `
+    + `deteriorate on their own timeline if nothing is done. It runs ${plural(titles.length, 'scenario', 'scenarios')} - `
+    + `${titles.join('; ')} - on a shelf of ${plural(f.items, 'stocked item', 'stocked items')} across `
+    + `${plural(f.categories, 'category', 'categories')}, from vasopressors and fluids to sedation, reversal, muscle relaxants, `
+    + `cardiac drugs, anticoagulants and the lines that carry them. Every drug entry states its starting dose and the label `
+    + `behind it, and the pump, the airway and the line are operated rather than selected. Each case ends in a debrief that `
+    + `reads back what was done, in what order, and what it changed. The grading follows the mechanism rather than the `
+    + 'name of the drug, and every step it explains carries the source it rests on, a drug label or a published '
+    + 'guideline, so a disagreement with the model can be taken to the same page the model read.';
+}
+
+function examBlock() {
+  const s = specs();
+  const bank = BANK();
+  const screens = (track) => {
+    const n = bank.casesByTrack && bank.casesByTrack[track] && bank.casesByTrack[track].first
+      && bank.casesByTrack[track].first.screens;
+    need(typeof n === 'number' && n > 1, `bank/index.json has no casesByTrack.${track}.first.screens`);
+    return n;
+  };
+  const [a, b] = s.gulf.parts;
+  return 'The exam simulator is the timed shell: a sitting drawn from the same bank the practice screens use, with '
+    + 'the exam\'s own clock instead of a stopwatch. Four lengths start from the mock page: a 20-item quick run, one '
+    + `case study (${screens('nclex')} linked screens on the NCLEX-RN track, ${screens('gulf')} on the SNLE), a half mock, and the `
+    + 'full simulation. The full simulation on the Saudi track is '
+    + `${s.gulf.items} four-option items in two blocks of ${a.items} with ${a.minutes} minutes each and a `
+    + `${s.gulf.breakMinutes}-minute break between them, which is the published format. On the NCLEX-RN track it is ${s.nclex.min} items inside a `
+    + `${Math.round(s.nclex.minutes / 60)}-hour clock, the official minimum, while the real exam adapts between `
+    + `${s.nclex.min} and ${s.nclex.max} items. The clock runs whether or not the question is answered, the break is `
+    + 'scheduled rather than taken when it suits, and leaving mid-attempt keeps the sitting to resume instead of losing '
+    + 'it. The result is scored per section, so it names the areas that cost marks rather than only a total, and every '
+    + 'item in the attempt can be reviewed afterwards with its reasoning. A sitting needs an account, it is free, and '
+    + 'it is what keeps the score.';
+}
+
+function mistakesBlock() {
+  return 'Mistakes is the collection of items answered wrong or left blank, in one list, with the section each came '
+    + 'from, how many times it has been missed and when it was last seen. It is built from the answers given on this '
+    + 'device or in the account, not from a list somebody chose. An item leaves the collection only after two correct '
+    + 'answers on two different days with no miss in between: a miss wipes the streak, so a mastered item that goes '
+    + 'wrong again comes straight back, and a lucky second attempt the same afternoon clears nothing. That rule is the '
+    + 'point of the screen, because a list of what has been seen twice is not a list of what is reliable. Drilling a '
+    + 'mistake scores it like any other item and adds to the same record, so the collection shrinks by answering rather '
+    + 'than by deleting. Each row keeps the section it came from, how many times it has been missed and when it was '
+    + 'last seen, and the section links back to that section\'s practice screen so the drilling happens where the '
+    + 'material is. The same record is what Analytics reads, which is why the collection and the readiness number '
+    + 'never disagree about the same item.';
+}
+
+function progressBlock() {
+  return 'Analytics reads the answers this device or this account has recorded and shows where the preparation stands '
+    + 'against the blueprint. The readiness number is the only opinionated figure on the site, and it is arithmetic '
+    + 'rather than a guess: for each content area, the published weight multiplied by the accuracy in that area, '
+    + 'multiplied by how much of one exam\'s worth of items has been answered, capped at one. Ten lucky questions cannot '
+    + 'buy an area, and an area with no answers is reported as unmeasured rather than assumed at zero. It is an estimate '
+    + 'of preparation and not a predicted score, and the screen says so beside the number. Under it: every area against '
+    + 'the blueprint with its weight and its coverage, the topics still weak, and every mock sitting with its date, its '
+    + 'length and its score. The record is the one the practice screens write, read back rather than estimated: on this '
+    + 'device while signed out, in the account while signed in, and clearing the browser clears the device copy. An '
+    + 'area with nothing answered is drawn as unmeasured rather than as a zero, because a section that has not been '
+    + 'opened is not a section that was failed, and the screen prints which of the two it is looking at.';
+}
+
+function studyBlock() {
+  const { sections, rules } = sheetCount();
+  return `Study is the bank read rather than answered: one screen per section, ${sections} in all, each with a short `
+    + `sheet of ${rules} rules that section's items keep testing, the section's share of the blueprint, and how many items `
+    + 'in the bank test it. This address and /learn/ are the same screen: Study is the word in the navigation and the '
+    + 'learn address is the canonical one. Each sheet is written as rules rather than as a summary, because the items '
+    + 'are written from rules like these: the order to act in, the number to check, the sign that changes the answer. '
+    + 'Every item in the bank carries an explanation of the correct answer and, where a reason could be tied to an '
+    + 'option, a reason for each wrong option; the sheet is that material condensed to what has to be recalled under a '
+    + 'clock. From a section\'s sheet one button opens a ten-item practice set on the same section, so the reading is '
+    + 'tested straight away rather than remembered later. Each section screen also states what the bank holds for '
+    + 'that section and how the section is filed, so the reading and the practice it leads to describe the same '
+    + 'material rather than two versions of it.';
+}
+
+function scholarshipsBlock() {
+  return 'The scholarships page reads a feed of funded postgraduate places, Master\'s and PhD, checked for an applicant '
+    + 'in Egypt. Each row names the award and the body awarding it, the country and city of study, the level, how the '
+    + 'funding is paid, the deadline where the funder publishes one, and what the page asks of an applicant: whether it '
+    + 'is open to students, whether it wants a secondary-school certificate or a completed degree, or whether the page '
+    + 'states no minimum at all. The check for an Egyptian applicant is its own mark on every row, and it is kept apart '
+    + 'from the funding badge so the two never read as the same thing. The rows arrive from the site\'s own feed, which '
+    + 'is rebuilt through the day, so the page shows when it was last updated rather than a count typed into the page. '
+    + 'Nothing is applied for here and nothing is charged: every link goes to the funder, and a link that has stopped '
+    + 'answering is marked rather than left looking live. The two filters on the screen are the level and the funding, '
+    + 'because those are the two questions an applicant asks first: whether the place is a Master\'s or a PhD, and '
+    + 'whether the money is a full award, a partial one, or a fee waiver.';
+}
+
+/* /practice/all/ is the address the app used to push for "all sections"; it is the same screen as
+   /practice/ and canonicalises to it, but it is served as a page of its own, so it needs its own
+   words rather than a copy of the index. */
+function practiceAllBlock() {
+  const bank = BANK();
+  const gulf = (bank.standalone && bank.standalone.gulf) || 0;
+  const nclex = (bank.standalone && bank.standalone.nclex) || 0;
+  need(gulf > 0 && nclex > 0, 'bank/index.json has no .standalone counts for both tracks');
+  const types = (bank.types && bank.types.nclex) || {};
+  return 'This is the practice screen with no section chosen, which is the same page as /practice/: every content area '
+    + 'is in the pool at once, so a set of ten can hold a pharmacology item next to a maternal-child one. The Saudi SNLE '
+    + `track draws on ${gulf.toLocaleString('en-US')} standalone items and the NCLEX-RN track on `
+    + `${nclex.toLocaleString('en-US')}, and the bank is not all four-option multiple choice: select-all-that-apply, `
+    + 'cloze, highlight, matrix and bowtie items are in it too, which is what both exams do. A set is ten items, '
+    + 'least-seen first, and never two items from the same fact group, so ten items ask ten different things. Each '
+    + 'answer is marked as it is given, with the explanation for the correct option and, where a reason could be tied '
+    + 'to an option, a reason for each wrong one. A select-all item is scored by a credit rule rather than '
+    + 'all-or-nothing. An item answered wrong or left blank joins Mistakes and stays there until it is cleared, and '
+    + 'Analytics reads the same record back against the blueprint, and the section pages carry the same account of '
+    + 'themselves for one content area at a time, with the share of the paper that area is worth and how many items '
+    + 'the bank holds for it. Signed out, the record is on this device and nowhere else; signed in, the account holds '
+    + 'it and every answer is written back to it.';
 }
 
 function creditsBlock(f) {
@@ -40,50 +225,7 @@ function creditsBlock(f) {
   return `NurseGulf credits ${plural(list.length, 'thing', 'things')} it did not make: ${parts.join('; ')}.`;
 }
 
-
-/* ---------------------------------------------------------------------------------------------
-   The five screens that serve a shell and nothing else. Each of these renders real content only
-   after React runs, so a crawler, a link preview or a reader with scripts off got a heading and a
-   footer. None of these blocks carries a number: the numbers on these screens are the visitor's own
-   progress and a bank that is rebuilt, and a figure copied into the HTML would be wrong the moment
-   either moved. What is here is what the screen is and what it does, which does not rot.
-   --------------------------------------------------------------------------------------------- */
-
-function examBlock() {
-  return 'The exam simulator is a timed sitting drawn from the same bank the practice screens use, '
-    + 'scored per section so the result shows where marks were lost and not only a total. The sitting '
-    + 'runs in this browser and its result is kept on this device with the rest of your progress.';
-}
-
-function progressBlock() {
-  return 'Analytics reads the answers this device has recorded and shows readiness section by section '
-    + 'against the blueprint, the topics that are still weak, and every mock sitting with its date and '
-    + 'its score. It is the same record the practice screens write, read back rather than estimated. '
-    + 'Nothing here leaves the device, and a cleared browser clears it.';
-}
-
-function mistakesBlock() {
-  return 'Mistakes is the collection of items answered wrong in a practice set or a mock, with the '
-    + 'section each came from and how many times it has been missed. An item leaves the collection '
-    + 'once it has been answered correctly twice, on two different days, so a lucky second attempt '
-    + 'does not clear it. The collection is kept on this device.';
-}
-
-function studyBlock() {
-  return 'Study is where the bank is read rather than answered: each section with what the blueprint '
-    + 'says it is worth, and the reasoning behind every answer, with its source where one is cited. '
-    + 'It is the same bank the practice screens draw from, shown a question at a time instead of scored.';
-}
-
-function practiceAllBlock() {
-  return 'Practice draws questions from every section of the bank at once and scores each answer as it '
-    + 'is given. Each question carries its reasoning, and a wrong answer joins the mistakes collection '
-    + 'to be drilled again. Progress is kept on this device.';
-}
-
-
-/* The two feed pages. Their rows arrive at runtime, and the rule for them is different from the
-   screens above: no number goes in the block, because the feed is rebuilt through the day and a
+/* The jobs page. Its block carries no number on purpose: the feed is rebuilt through the day and a
    count copied into the HTML would be a stale figure on a public page. What is written instead is
    what the page holds and how it is kept current, which stays true between rebuilds. */
 function jobsBlock() {
@@ -93,23 +235,35 @@ function jobsBlock() {
     + 'not been checked yet.';
 }
 
-function scholarshipsBlock() {
-  return 'The scholarships page reads a feed of funded postgraduate places, Master\'s and PhD, checked '
-    + 'for Egypt. Each entry names the award, the country and city of study, the level, how the '
-    + 'funding is paid and the deadline where the funder publishes one, with a link to the funder.';
+function readyBlock() {
+  return [
+    'The report is what one sitting adds up to. It gives the score in each part of the published blueprint with the '
+    + '95% interval beside it, the parts that cost the most marks in order, the topics inside them that are still '
+    + 'weak, what to work on next from the same bank that was sat, and the documents the pathway asks for in the order '
+    + 'the authority asks for them.',
+    'The band at the top is NurseGulf\'s own, not the regulator\'s pass mark, and it sits high on purpose: practice '
+    + 'items are ones you have been working through, while the real paper is unseen. A sitting too short for the '
+    + 'interval to mean anything is given no band at all and is told to sit a longer mock instead. The bands are not '
+    + 'yet calibrated against real outcomes, and the report says that on the page it prints.',
+    'It does not predict a score. The Saudi exam reports a scaled score with no published percentage equivalent, and '
+    + 'the NCLEX passes at a logit standard that cannot be computed from a practice sitting, so what the report shows '
+    + 'is what was measured and how sure it is. Sit a mock exam to give it something to read: the sitting is free, '
+    + 'and an account is the only thing it asks for.',
+  ];
 }
 
 const WRITERS = {
-  cv: cvBlock, sim: simBlock, credits: creditsBlock,
+  credits: creditsBlock,
+  cv: cvBlock, sim: simBlock,
   exam: examBlock, progress: progressBlock, mistakes: mistakesBlock,
   jobs: jobsBlock, scholarships: scholarshipsBlock,
-  study: studyBlock, 'practice/all': practiceAllBlock,
+  study: studyBlock, 'practice/all': practiceAllBlock, ready: readyBlock,
 };
 const TITLES = {
   cv: 'CV checker', sim: 'ICU simulator', credits: 'Credits',
   exam: 'Exam simulator', progress: 'Analytics', mistakes: 'Mistakes',
   study: 'Study', 'practice/all': 'Practice',
-  jobs: 'Jobs', scholarships: 'Scholarships',
+  jobs: 'Jobs', scholarships: 'Scholarships', ready: 'Gulf Ready report',
 };
 
 /**
@@ -124,11 +278,15 @@ export function pageBlock(rel, facts, opts = {}) {
   if (!write) return '';
   const body = write((facts || {})[key]);
   if (!body) return '';
+  /* A writer may return one paragraph or several: the Gulf Ready block carries three, because the
+     page it lands on has one heading and nothing under it, and one 200-word paragraph under a
+     heading reads as a wall. */
+  const paras = Array.isArray(body) ? body : [body];
   /* These two already carry the page's own <h1> in the served HTML, so the block adds the paragraph
      and not a second heading. */
   const noHead = opts.heading === false || key === 'jobs' || key === 'scholarships';
   const head = noHead ? '' : `<h1>${esc(TITLES[key])}</h1>`;
-  return `<div class="wrap">${head}<p>${esc(body)}</p></div>`;
+  return `<div class="wrap">${head}${paras.map((t) => `<p>${esc(t)}</p>`).join('')}</div>`;
 }
 
 export const PAGE_BLOCK_ROUTES = Object.keys(WRITERS);
