@@ -1,9 +1,12 @@
 {
- "built_at": "2026-12-09T12:33:41.711710Z",
+ "built_at": "2026-12-10T14:03:18.477641Z",
  "country": "BH",
  "source": "advert pages on the employers' own boards",
  "full_text": true,
  "note": "Requirement records for 5 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
+ "postings_with_items": 5,
+ "title_only": 0,
+ "vocabulary_md5": "61d40bd235a3656f0ddb050ccc44de6c",
  "postings": [
   {
    "key": "BH|american mission hospital|registered nurses multiple specialties|a ali manama",
@@ -14,14 +17,15 @@
    "city": "A'ali / Manama",
    "url": "https://www.amh.org.bh/careers",
    "posted": null,
-   "spec": "theatre",
+   "spec": "icu",
    "level": "entry",
    "years": 5,
    "items": [
     "cert_infection",
-    "cl_paeds",
     "cl_icu",
-    "cl_nicu"
+    "cl_paeds",
+    "cl_nicu",
+    "cl_community"
    ],
    "chars": 4359,
    "text_source": "advert body",
@@ -40,9 +44,9 @@
    "level": "entry",
    "years": 3,
    "items": [
-    "lang_english",
+    "cert_bls",
     "edu_bsn",
-    "cert_bls"
+    "lang_english"
    ],
    "chars": 4377,
    "text_source": "advert body",
@@ -57,18 +61,19 @@
    "city": "",
    "url": "https://bahrainspecialisthospital.com/careers/urgent-opening-for-registered-nurse-dialysis",
    "posted": null,
-   "spec": "periop_other",
+   "spec": "renal",
    "level": "entry",
    "years": null,
    "items": [
     "edu_masters",
-    "cl_mental",
+    "cl_ed",
+    "cl_theatre",
     "cl_paeds",
-    "cl_periop_other",
     "cl_midwifery",
     "cl_dialysis",
-    "cl_cardiac",
     "cl_oncology",
+    "cl_mental",
+    "cl_cardiac",
     "cl_ortho"
    ],
    "chars": 8779,
@@ -84,17 +89,19 @@
    "city": "",
    "url": "https://bahrainspecialisthospital.com/careers/registered-nurse",
    "posted": null,
-   "spec": "periop_other",
+   "spec": "ed",
    "level": "entry",
    "years": null,
    "items": [
     "edu_masters",
-    "cl_mental",
+    "cl_ed",
+    "cl_theatre",
     "cl_paeds",
-    "cl_periop_other",
     "cl_midwifery",
-    "cl_cardiac",
+    "cl_dialysis",
     "cl_oncology",
+    "cl_mental",
+    "cl_cardiac",
     "cl_ortho"
    ],
    "chars": 8725,
@@ -110,25 +117,25 @@
    "city": "",
    "url": "https://bahrainspecialisthospital.com/careers/director-of-nursing-arabic-speaking",
    "posted": null,
-   "spec": "periop_other",
+   "spec": "ed",
    "level": "advanced",
    "years": null,
    "items": [
-    "lang_arabic",
     "edu_masters",
-    "cl_mental",
+    "cl_ed",
+    "cl_theatre",
     "cl_paeds",
-    "cl_periop_other",
     "cl_midwifery",
-    "cl_cardiac",
+    "cl_dialysis",
     "cl_oncology",
-    "cl_ortho"
+    "cl_mental",
+    "cl_cardiac",
+    "cl_ortho",
+    "lang_arabic"
    ],
    "chars": 8743,
    "text_source": "advert body",
    "cv_indexable": true
   }
- ],
- "postings_with_items": 5,
- "title_only": 0
+ ]
 }

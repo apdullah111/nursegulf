@@ -1,10 +1,36 @@
 {
- "built_at": "2026-12-09T12:33:41.675941Z",
+ "built_at": "2026-12-10T14:03:41.764286Z",
  "country": "SA",
- "source": "advert pages on the employers' own boards; 13 of 27 read earlier and not re-read in this build",
+ "source": "advert pages on the employers' own boards; 13 of 28 read earlier and not re-read in this build",
  "full_text": false,
- "note": "27 postings recorded for this country. 27 were read from their own advert text and 17 of those carry requirement items. 10 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
+ "note": "28 postings recorded for this country. 15 were read from their own advert text and 15 of those carry requirement items. 13 of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read. A posting with no record here cannot be ranked.",
+ "postings_with_items": 18,
+ "title_only": 0,
+ "vocabulary_md5": "61d40bd235a3656f0ddb050ccc44de6c",
  "postings": [
+  {
+   "key": "SA|johns hopkins aramco healthcare|associate program coordinator med surg nursing manager|dhahran",
+   "posting_id": "sa-jhah-bcceb9c1b4",
+   "id": "sa-jhah-bcceb9c1b4",
+   "title": "Associate Program Coordinator-(Med/Surg Nursing Manager)",
+   "employer": "Johns Hopkins Aramco Healthcare",
+   "city": "Dhahran",
+   "url": "https://careers.jhah.com/job/Dhahran-Associate-Program-Coordinator-%28MedSurg-Nursing-Manager%29/1368575223/",
+   "posted": "2026-12-09",
+   "spec": "community",
+   "level": "advanced",
+   "years": 9,
+   "items": [
+    "edu_bsn",
+    "edu_masters",
+    "cl_community",
+    "lang_arabic",
+    "lang_english"
+   ],
+   "chars": 9195,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
   {
    "key": "SA|johns hopkins aramco healthcare|cardiac care nurse 2 coronary care|dhahran",
    "posting_id": "sa-jhah-3c814ec017",
@@ -14,19 +40,21 @@
    "city": "Dhahran",
    "url": "https://careers.jhah.com/job/Dhahran-CARDIAC-CARE-NURSE-2_-Coronary-Care/1368565923/",
    "posted": "2026-12-06",
-   "spec": "oncology",
+   "spec": "icu",
    "level": "entry",
    "years": 2,
    "items": [
-    "lang_english",
-    "lang_arabic",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_infection",
-    "sk_medication",
+    "edu_bsn",
+    "cl_icu",
+    "cl_oncology",
+    "cl_community",
     "cl_cardiac",
-    "cl_oncology"
+    "sk_medication",
+    "lang_arabic",
+    "lang_english"
    ],
    "chars": 5590,
    "text_source": "advert body",
@@ -41,18 +69,19 @@
    "city": "Al-Hasa",
    "url": "https://careers.jhah.com/job/Al-Hasa-CARDIAC-CARE-NURSE-3_-Al-Hasa-%28Cath-lab-%29/857256923/",
    "posted": "2026-12-04",
-   "spec": "oncology",
+   "spec": "periop_other",
    "level": "entry",
    "years": 4,
    "items": [
-    "lang_english",
-    "lang_arabic",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
-    "sk_medication",
+    "edu_bsn",
+    "cl_oncology",
+    "cl_community",
     "cl_cardiac",
-    "cl_oncology"
+    "sk_medication",
+    "lang_arabic",
+    "lang_english"
    ],
    "chars": 5582,
    "text_source": "advert body",
@@ -67,14 +96,15 @@
    "city": "Al-Hasa",
    "url": "https://careers.jhah.com/job/Al-Hasa-MEDICAL-SURGICAL-NURSE-3_/857242623/",
    "posted": "2026-12-04",
-   "spec": "general",
+   "spec": "ed",
    "level": "entry",
    "years": 4,
    "items": [
-    "lang_english",
-    "lang_arabic",
+    "cert_bls",
     "edu_bsn",
-    "cert_bls"
+    "cl_community",
+    "lang_arabic",
+    "lang_english"
    ],
    "chars": 5224,
    "text_source": "advert body",
@@ -89,13 +119,14 @@
    "city": "Jeddah",
    "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162044",
    "posted": null,
-   "spec": "periop_other",
+   "spec": "icu",
    "level": "entry",
    "years": null,
    "items": [
-    "cl_paeds",
-    "cl_periop_other",
+    "reg_scfhs_sa",
     "cl_icu",
+    "cl_theatre",
+    "cl_paeds",
     "cl_oncology"
    ],
    "chars": 3314,
@@ -153,13 +184,14 @@
    "city": "Jeddah",
    "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162042",
    "posted": null,
-   "spec": "periop_other",
+   "spec": "icu",
    "level": "entry",
    "years": null,
    "items": [
-    "cl_paeds",
-    "cl_periop_other",
+    "reg_scfhs_sa",
     "cl_icu",
+    "cl_theatre",
+    "cl_paeds",
     "cl_oncology"
    ],
    "chars": 3314,
@@ -217,13 +249,14 @@
    "city": "Jeddah",
    "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162041",
    "posted": null,
-   "spec": "periop_other",
+   "spec": "icu",
    "level": "entry",
    "years": null,
    "items": [
-    "cl_paeds",
-    "cl_periop_other",
+    "reg_scfhs_sa",
     "cl_icu",
+    "cl_theatre",
+    "cl_paeds",
     "cl_oncology"
    ],
    "chars": 3314,
@@ -281,13 +314,14 @@
    "city": "Jeddah",
    "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162040",
    "posted": null,
-   "spec": "periop_other",
+   "spec": "icu",
    "level": "entry",
    "years": null,
    "items": [
-    "cl_paeds",
-    "cl_periop_other",
+    "reg_scfhs_sa",
     "cl_icu",
+    "cl_theatre",
+    "cl_paeds",
     "cl_oncology"
    ],
    "chars": 3314,
@@ -345,13 +379,14 @@
    "city": "Jeddah",
    "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162045",
    "posted": null,
-   "spec": "periop_other",
+   "spec": "icu",
    "level": "entry",
    "years": null,
    "items": [
-    "cl_paeds",
-    "cl_periop_other",
+    "reg_scfhs_sa",
     "cl_icu",
+    "cl_theatre",
+    "cl_paeds",
     "cl_oncology"
    ],
    "chars": 3314,
@@ -409,13 +444,14 @@
    "city": "Jeddah",
    "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162043",
    "posted": null,
-   "spec": "periop_other",
+   "spec": "icu",
    "level": "entry",
    "years": null,
    "items": [
-    "cl_paeds",
-    "cl_periop_other",
+    "reg_scfhs_sa",
     "cl_icu",
+    "cl_theatre",
+    "cl_paeds",
     "cl_oncology"
    ],
    "chars": 3314,
@@ -473,13 +509,14 @@
    "city": "Jeddah",
    "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben162039",
    "posted": null,
-   "spec": "periop_other",
+   "spec": "icu",
    "level": "entry",
    "years": null,
    "items": [
-    "cl_paeds",
-    "cl_periop_other",
+    "reg_scfhs_sa",
     "cl_icu",
+    "cl_theatre",
+    "cl_paeds",
     "cl_oncology"
    ],
    "chars": 3314,
@@ -537,13 +574,14 @@
    "city": "Jeddah",
    "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160386",
    "posted": null,
-   "spec": "periop_other",
+   "spec": "icu",
    "level": "entry",
    "years": null,
    "items": [
-    "cl_paeds",
-    "cl_periop_other",
+    "reg_scfhs_sa",
     "cl_icu",
+    "cl_theatre",
+    "cl_paeds",
     "cl_oncology"
    ],
    "chars": 3314,
@@ -601,13 +639,14 @@
    "city": "Jeddah",
    "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben160623",
    "posted": null,
-   "spec": "periop_other",
+   "spec": "icu",
    "level": "entry",
    "years": null,
    "items": [
-    "cl_paeds",
-    "cl_periop_other",
+    "reg_scfhs_sa",
     "cl_icu",
+    "cl_theatre",
+    "cl_paeds",
     "cl_oncology"
    ],
    "chars": 3314,
@@ -665,13 +704,14 @@
    "city": "Riyadh",
    "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben161603",
    "posted": null,
-   "spec": "periop_other",
+   "spec": "icu",
    "level": "entry",
    "years": null,
    "items": [
-    "cl_paeds",
-    "cl_periop_other",
+    "reg_scfhs_sa",
     "cl_icu",
+    "cl_theatre",
+    "cl_paeds",
     "cl_oncology"
    ],
    "chars": 3314,
@@ -694,13 +734,14 @@
    "city": "Riyadh",
    "url": "https://www.kfshrc.edu.sa/en/careers/jobs-listing/job?id=joben161602",
    "posted": null,
-   "spec": "periop_other",
+   "spec": "icu",
    "level": "entry",
    "years": null,
    "items": [
-    "cl_paeds",
-    "cl_periop_other",
+    "reg_scfhs_sa",
     "cl_icu",
+    "cl_theatre",
+    "cl_paeds",
     "cl_oncology"
    ],
    "chars": 3314,
@@ -721,7 +762,9 @@
    "level": "entry",
    "years": null,
    "items": [],
-   "text_source": "advert read 8 December, not re-read today"
+   "text_source": "carried forward, not re-read in this build (was: advert read 8 December, not re-read today)",
+   "not_reread": "2026-12-10",
+   "key": "SA|fakeeh care|registered nurse|jeddah"
   },
   {
    "id": "sa-fakeeh-care-e80a19fe93",
@@ -730,7 +773,9 @@
    "level": "specialist",
    "years": null,
    "items": [],
-   "text_source": "advert read 8 December, not re-read today"
+   "text_source": "carried forward, not re-read in this build (was: advert read 8 December, not re-read today)",
+   "not_reread": "2026-12-10",
+   "key": "SA|fakeeh care|nursing|"
   },
   {
    "id": "sa-fakeeh-care-c06d4cad39",
@@ -739,7 +784,9 @@
    "level": "entry",
    "years": null,
    "items": [],
-   "text_source": "advert read 8 December, not re-read today"
+   "text_source": "carried forward, not re-read in this build (was: advert read 8 December, not re-read today)",
+   "not_reread": "2026-12-10",
+   "key": "SA|fakeeh care|registered nurse|jeddah"
   },
   {
    "id": "sa-fakeeh-care-818d5fa169",
@@ -748,7 +795,9 @@
    "level": "entry",
    "years": null,
    "items": [],
-   "text_source": "advert read 8 December, not re-read today"
+   "text_source": "carried forward, not re-read in this build (was: advert read 8 December, not re-read today)",
+   "not_reread": "2026-12-10",
+   "key": "SA|fakeeh care|registered nurse|jeddah"
   },
   {
    "id": "sa-fakeeh-care-e65a58ce40",
@@ -759,7 +808,9 @@
    "items": [
     "cl_oncology"
    ],
-   "text_source": "advert read 8 December, not re-read today"
+   "text_source": "carried forward, not re-read in this build (was: advert read 8 December, not re-read today)",
+   "not_reread": "2026-12-10",
+   "key": "SA|fakeeh care|registered nurse oncology and hematology|madinah"
   },
   {
    "id": "sa-fakeeh-care-99db9287e6",
@@ -768,7 +819,9 @@
    "level": "entry",
    "years": null,
    "items": [],
-   "text_source": "advert read 8 December, not re-read today"
+   "text_source": "carried forward, not re-read in this build (was: advert read 8 December, not re-read today)",
+   "not_reread": "2026-12-10",
+   "key": "SA|fakeeh care|registered nurse|makkah"
   },
   {
    "id": "sa-fakeeh-care-b626269e02",
@@ -777,7 +830,9 @@
    "level": "entry",
    "years": null,
    "items": [],
-   "text_source": "advert read 8 December, not re-read today"
+   "text_source": "carried forward, not re-read in this build (was: advert read 8 December, not re-read today)",
+   "not_reread": "2026-12-10",
+   "key": "SA|fakeeh care|registered nurse|jeddah"
   },
   {
    "id": "sa-fakeeh-care-2b68b326b7",
@@ -788,7 +843,9 @@
    "items": [
     "cl_icu"
    ],
-   "text_source": "advert read 8 December, not re-read today"
+   "text_source": "carried forward, not re-read in this build (was: advert read 8 December, not re-read today)",
+   "not_reread": "2026-12-10",
+   "key": "SA|fakeeh care|icu registered nurse|"
   },
   {
    "id": "sa-fakeeh-care-8444079e1e",
@@ -797,7 +854,9 @@
    "level": "entry",
    "years": null,
    "items": [],
-   "text_source": "advert read 8 December, not re-read today"
+   "text_source": "carried forward, not re-read in this build (was: advert read 8 December, not re-read today)",
+   "not_reread": "2026-12-10",
+   "key": "SA|fakeeh care|ifv registered nurse|"
   },
   {
    "id": "sa-fakeeh-care-f57ed307bf",
@@ -808,7 +867,9 @@
    "items": [
     "cl_theatre"
    ],
-   "text_source": "advert read 8 December, not re-read today"
+   "text_source": "carried forward, not re-read in this build (was: advert read 8 December, not re-read today)",
+   "not_reread": "2026-12-10",
+   "key": "SA|fakeeh care|operating room charge nurse|riyadh"
   },
   {
    "id": "sa-fakeeh-care-6e0036e76b",
@@ -817,7 +878,9 @@
    "level": "entry",
    "years": null,
    "items": [],
-   "text_source": "advert read 8 December, not re-read today"
+   "text_source": "carried forward, not re-read in this build (was: advert read 8 December, not re-read today)",
+   "not_reread": "2026-12-10",
+   "key": "SA|fakeeh care|pacu registered nurse|riyadh"
   },
   {
    "id": "sa-fakeeh-care-ef800cb3f6",
@@ -826,7 +889,9 @@
    "level": "entry",
    "years": null,
    "items": [],
-   "text_source": "advert read 8 December, not re-read today"
+   "text_source": "carried forward, not re-read in this build (was: advert read 8 December, not re-read today)",
+   "not_reread": "2026-12-10",
+   "key": "SA|fakeeh care|registered nurse|makkah"
   },
   {
    "id": "sa-fakeeh-care-ec340fc3d1",
@@ -835,9 +900,9 @@
    "level": "specialist",
    "years": null,
    "items": [],
-   "text_source": "advert read 8 December, not re-read today"
+   "text_source": "carried forward, not re-read in this build (was: advert read 8 December, not re-read today)",
+   "not_reread": "2026-12-10",
+   "key": "SA|fakeeh care|obgyn nursing manager|"
   }
- ],
- "postings_with_items": 17,
- "title_only": 0
+ ]
 }

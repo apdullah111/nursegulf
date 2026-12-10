@@ -1,10 +1,45 @@
 {
- "built_at": "2026-12-09T12:33:11.562911Z",
+ "built_at": "2026-12-10T14:03:18.373059Z",
  "country": "AE",
  "source": "advert pages on the employers' own boards",
  "full_text": true,
- "note": "Requirement records for 87 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
+ "note": "Requirement records for 88 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
+ "postings_with_items": 88,
+ "title_only": 0,
+ "vocabulary_md5": "61d40bd235a3656f0ddb050ccc44de6c",
  "postings": [
+  {
+   "key": "AE|nmc healthcare|registered nurse|al ain",
+   "posting_id": "ae-nmc-healthca-17b3079dc8",
+   "id": "ae-nmc-healthca-17b3079dc8",
+   "title": "Registered Nurse",
+   "employer": "NMC Healthcare",
+   "city": "Al Ain",
+   "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12690",
+   "posted": "2026-12-08",
+   "spec": "ed",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "reg_dha_ae",
+    "reg_doh_ae",
+    "cert_bls",
+    "cert_acls",
+    "cert_pals",
+    "cert_infection",
+    "cert_iv",
+    "cl_paeds",
+    "sk_emr",
+    "sk_wound",
+    "sk_medication",
+    "lang_arabic",
+    "lang_english"
+   ],
+   "chars": 9310,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
   {
    "key": "AE|nmc healthcare|registered nurse obgyn|dubai",
    "posting_id": "ae-nmc-healthca-6757e4d093",
@@ -14,26 +49,27 @@
    "city": "Dubai",
    "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13219",
    "posted": "2026-11-27",
-   "spec": "periop_other",
+   "spec": "ed",
    "level": "entry",
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
-    "lang_arabic",
-    "reg_doh_ae",
     "reg_dha_ae",
-    "cert_iv",
+    "reg_doh_ae",
     "cert_bls",
     "cert_acls",
+    "cert_pals",
     "cert_infection",
+    "cert_iv",
+    "cl_ed",
+    "cl_paeds",
+    "cl_nicu",
+    "cl_cardiac",
+    "sk_emr",
     "sk_wound",
     "sk_medication",
-    "sk_emr",
-    "cl_paeds",
-    "cl_periop_other",
-    "cl_nicu",
-    "cl_cardiac"
+    "lang_arabic",
+    "lang_english"
    ],
    "chars": 19129,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13219",
@@ -52,12 +88,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 8476,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/4052",
@@ -72,14 +108,15 @@
    "city": "Abu Dhabi",
    "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12979",
    "posted": "2026-11-20",
-   "spec": "maternity",
+   "spec": "ed",
    "level": "entry",
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
+    "cert_infection",
+    "cl_midwifery",
     "lang_arabic",
-    "cl_midwifery"
+    "lang_english"
    ],
    "chars": 5162,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12979",
@@ -106,15 +143,15 @@
    "years": 2,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
-    "lang_arabic",
-    "edu_bsn",
-    "cert_iv",
     "cert_bls",
+    "cert_iv",
+    "edu_bsn",
+    "cl_icu",
+    "sk_emr",
     "sk_wound",
     "sk_medication",
-    "sk_emr",
-    "cl_icu"
+    "lang_arabic",
+    "lang_english"
    ],
    "chars": 5595,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13134",
@@ -134,15 +171,17 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
-    "lang_arabic",
-    "reg_doh_ae",
     "reg_dha_ae",
+    "reg_doh_ae",
     "cert_bls",
     "cert_acls",
+    "cert_pals",
     "cert_infection",
+    "cl_ed",
+    "cl_paeds",
     "sk_emr",
-    "cl_ed"
+    "lang_arabic",
+    "lang_english"
    ],
    "chars": 9331,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13149",
@@ -157,16 +196,16 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6220",
    "posted": "2026-11-20",
-   "spec": "general",
+   "spec": "ed",
    "level": "advanced",
    "years": 6,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
     "cert_infection",
+    "edu_bsn",
     "sk_medication"
    ],
    "chars": 5782,
@@ -187,13 +226,14 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
-    "cert_iv",
     "cert_bls",
+    "cert_iv",
+    "cl_paeds",
+    "cl_nicu",
+    "cl_midwifery",
     "sk_wound",
     "sk_medication",
-    "cl_midwifery",
-    "cl_nicu"
+    "lang_english"
    ],
    "chars": 4551,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12288",
@@ -208,15 +248,16 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1926",
    "posted": "2026-11-16",
-   "spec": "maternity",
+   "spec": "paeds",
    "level": "advanced",
    "years": 10,
    "items": [
+    "cert_bls",
+    "cert_infection",
     "edu_bsn",
     "edu_diploma",
     "edu_postbasic",
-    "cert_bls",
-    "cert_infection",
+    "cl_paeds",
     "cl_nicu"
    ],
    "chars": 8709,
@@ -232,18 +273,19 @@
    "city": "Abu Dhabi",
    "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12996",
    "posted": "2026-11-11",
-   "spec": "primary",
+   "spec": "ed",
    "level": "advanced",
    "years": 2,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
-    "lang_arabic",
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
-    "cert_infection"
+    "cert_infection",
+    "edu_bsn",
+    "cl_aged",
+    "lang_arabic",
+    "lang_english"
    ],
    "chars": 7996,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12996",
@@ -263,15 +305,15 @@
    "years": 2,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
-    "lang_arabic",
-    "edu_bsn",
-    "cert_iv",
     "cert_bls",
+    "cert_iv",
+    "edu_bsn",
+    "cl_icu",
+    "sk_emr",
     "sk_wound",
     "sk_medication",
-    "sk_emr",
-    "cl_icu"
+    "lang_arabic",
+    "lang_english"
    ],
    "chars": 4696,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12848",
@@ -293,14 +335,15 @@
    "city": "Abu Dhabi",
    "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12720",
    "posted": "2026-11-05",
-   "spec": "maternity",
+   "spec": "ed",
    "level": "entry",
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
+    "cert_infection",
+    "cl_midwifery",
     "lang_arabic",
-    "cl_midwifery"
+    "lang_english"
    ],
    "chars": 5162,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12979",
@@ -322,14 +365,17 @@
    "city": "Sharjah",
    "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12627",
    "posted": "2026-11-05",
-   "spec": "paeds",
+   "spec": "icu",
    "level": "entry",
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
     "cert_bls",
-    "cert_acls"
+    "cert_acls",
+    "cert_pals",
+    "cl_icu",
+    "cl_paeds",
+    "lang_english"
    ],
    "chars": 4624,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12627",
@@ -349,16 +395,18 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
-    "lang_arabic",
-    "cert_iv",
     "cert_bls",
     "cert_acls",
+    "cert_pals",
+    "cert_iv",
+    "cl_icu",
+    "cl_paeds",
+    "cl_cardiac",
+    "sk_emr",
     "sk_wound",
     "sk_medication",
-    "sk_emr",
-    "cl_icu",
-    "cl_cardiac"
+    "lang_arabic",
+    "lang_english"
    ],
    "chars": 4167,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12813",
@@ -378,14 +426,16 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
-    "lang_arabic",
-    "cert_iv",
     "cert_bls",
     "cert_acls",
+    "cert_pals",
+    "cert_iv",
+    "cl_paeds",
+    "sk_emr",
     "sk_wound",
     "sk_medication",
-    "sk_emr"
+    "lang_arabic",
+    "lang_english"
    ],
    "chars": 2945,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12871",
@@ -405,15 +455,15 @@
    "years": 2,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
-    "lang_arabic",
-    "edu_bsn",
-    "cert_iv",
     "cert_bls",
+    "cert_iv",
+    "edu_bsn",
+    "cl_icu",
+    "sk_emr",
     "sk_wound",
     "sk_medication",
-    "sk_emr",
-    "cl_icu"
+    "lang_arabic",
+    "lang_english"
    ],
    "chars": 4696,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12848",
@@ -440,13 +490,14 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
-    "cert_iv",
     "cert_bls",
     "cert_acls",
     "cert_pals",
+    "cert_iv",
+    "cl_paeds",
     "sk_wound",
-    "sk_medication"
+    "sk_medication",
+    "lang_english"
    ],
    "chars": 2619,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12557",
@@ -461,12 +512,14 @@
    "city": "Sharjah",
    "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12879",
    "posted": "2026-10-23",
-   "spec": "general",
+   "spec": "ed",
    "level": "entry",
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "cert_bls"
+    "cert_bls",
+    "cert_infection",
+    "cl_ed"
    ],
    "chars": 5012,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12879",
@@ -486,14 +539,16 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
-    "lang_arabic",
-    "cert_iv",
     "cert_bls",
     "cert_acls",
+    "cert_pals",
+    "cert_iv",
+    "cl_paeds",
+    "sk_emr",
     "sk_wound",
     "sk_medication",
-    "sk_emr"
+    "lang_arabic",
+    "lang_english"
    ],
    "chars": 2972,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/10961",
@@ -513,16 +568,18 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
-    "lang_arabic",
-    "cert_iv",
     "cert_bls",
     "cert_acls",
-    "sk_wound",
-    "sk_medication",
+    "cert_pals",
+    "cert_iv",
+    "cl_icu",
+    "cl_paeds",
     "sk_ventilator",
     "sk_emr",
-    "cl_icu"
+    "sk_wound",
+    "sk_medication",
+    "lang_arabic",
+    "lang_english"
    ],
    "chars": 4508,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12528",
@@ -542,9 +599,9 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "edu_diploma",
     "cert_bls",
     "cert_infection",
+    "edu_diploma",
     "sk_medication"
    ],
    "chars": 3209,
@@ -560,7 +617,7 @@
    "city": "Dubai",
    "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11814",
    "posted": "2026-07-22",
-   "spec": "general",
+   "spec": "ed",
    "level": "entry",
    "years": null,
    "items": [
@@ -585,14 +642,15 @@
    "years": null,
    "items": [
     "reg_nmc_uk",
-    "lang_english",
-    "cert_iv",
     "cert_bls",
+    "cert_iv",
+    "cl_paeds",
+    "cl_nicu",
+    "cl_midwifery",
+    "sk_emr",
     "sk_wound",
     "sk_medication",
-    "sk_emr",
-    "cl_midwifery",
-    "cl_nicu"
+    "lang_english"
    ],
    "chars": 6479,
    "text_source": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/10638",
@@ -611,14 +669,14 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental",
+    "edu_bsn",
     "cl_icu",
-    "cl_cardiac"
+    "cl_mental",
+    "cl_cardiac",
+    "sk_medication"
    ],
    "chars": 8497,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/4182",
@@ -644,12 +702,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9413,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/4285",
@@ -675,12 +733,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9413,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/4285",
@@ -709,8 +767,10 @@
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "sk_emr"
+    "cert_infection",
+    "edu_diploma",
+    "sk_emr",
+    "sk_medication"
    ],
    "chars": 3896,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/4038",
@@ -736,14 +796,14 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental",
+    "edu_bsn",
     "cl_icu",
-    "cl_cardiac"
+    "cl_mental",
+    "cl_cardiac",
+    "sk_medication"
    ],
    "chars": 8497,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/4182",
@@ -765,16 +825,17 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/3554",
    "posted": "2026-05-10",
-   "spec": "general",
+   "spec": "ed",
    "level": "advanced",
    "years": 2,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "cert_infection"
+    "cert_infection",
+    "edu_bsn",
+    "cl_ed"
    ],
    "chars": 6731,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/3554",
@@ -794,13 +855,13 @@
    "years": 6,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
     "cert_infection",
-    "sk_medication",
-    "cl_icu"
+    "edu_bsn",
+    "cl_icu",
+    "sk_medication"
    ],
    "chars": 5892,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/3363",
@@ -815,17 +876,17 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1648",
    "posted": "2026-04-16",
-   "spec": "mental",
+   "spec": "oncology",
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
+    "edu_bsn",
+    "cl_oncology",
     "cl_mental",
-    "cl_oncology"
+    "sk_medication"
    ],
    "chars": 8349,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1648",
@@ -854,8 +915,10 @@
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "sk_emr"
+    "cert_infection",
+    "edu_diploma",
+    "sk_emr",
+    "sk_medication"
    ],
    "chars": 3883,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2438",
@@ -870,16 +933,16 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2851",
    "posted": "2026-02-25",
-   "spec": "mental",
+   "spec": "periop_other",
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9419,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2851",
@@ -901,8 +964,10 @@
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "sk_emr"
+    "cert_infection",
+    "edu_diploma",
+    "sk_emr",
+    "sk_medication"
    ],
    "chars": 4837,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2854",
@@ -921,12 +986,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9423,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2850",
@@ -945,12 +1010,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9418,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2852",
@@ -965,16 +1030,16 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2138",
    "posted": "2026-02-24",
-   "spec": "general",
+   "spec": "ed",
    "level": "advanced",
    "years": 8,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
     "cert_infection",
+    "edu_bsn",
     "sk_medication"
    ],
    "chars": 8504,
@@ -994,12 +1059,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9414,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2832",
@@ -1014,16 +1079,16 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2829",
    "posted": "2026-02-24",
-   "spec": "general",
+   "spec": "ed",
    "level": "advanced",
    "years": 8,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
     "cert_infection",
+    "edu_bsn",
     "sk_medication"
    ],
    "chars": 8627,
@@ -1043,11 +1108,11 @@
    "level": "advanced",
    "years": 10,
    "items": [
+    "cert_bls",
+    "cert_infection",
     "edu_bsn",
     "edu_diploma",
-    "edu_postbasic",
-    "cert_bls",
-    "cert_infection"
+    "edu_postbasic"
    ],
    "chars": 9631,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1925",
@@ -1067,13 +1132,13 @@
    "years": 8,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
     "cert_infection",
-    "sk_medication",
-    "cl_icu"
+    "edu_bsn",
+    "cl_icu",
+    "sk_medication"
    ],
    "chars": 8637,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2830",
@@ -1092,12 +1157,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9398,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2831",
@@ -1119,8 +1184,10 @@
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "sk_emr"
+    "cert_infection",
+    "edu_diploma",
+    "sk_emr",
+    "sk_medication"
    ],
    "chars": 3895,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2624",
@@ -1139,13 +1206,13 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
+    "edu_bsn",
+    "cl_theatre",
     "cl_mental",
-    "cl_theatre"
+    "sk_medication"
    ],
    "chars": 9268,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1785",
@@ -1164,12 +1231,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9400,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2817",
@@ -1188,12 +1255,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9401,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2821",
@@ -1213,13 +1280,13 @@
    "years": 8,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
     "cert_infection",
-    "sk_medication",
-    "cl_theatre"
+    "edu_bsn",
+    "cl_theatre",
+    "sk_medication"
    ],
    "chars": 8612,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2828",
@@ -1234,16 +1301,16 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1523",
    "posted": "2026-02-24",
-   "spec": "general",
+   "spec": "ed",
    "level": "advanced",
    "years": 6,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
     "cert_infection",
+    "edu_bsn",
     "sk_medication"
    ],
    "chars": 5770,
@@ -1263,12 +1330,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 8338,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1890",
@@ -1287,12 +1354,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9414,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2601",
@@ -1307,16 +1374,17 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2818",
    "posted": "2026-02-24",
-   "spec": "mental",
+   "spec": "ed",
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_ed",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9415,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2818",
@@ -1335,12 +1403,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9419,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2826",
@@ -1359,12 +1427,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 8341,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1783",
@@ -1383,12 +1451,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 8342,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2110",
@@ -1407,12 +1475,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 8342,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2139",
@@ -1427,17 +1495,17 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2325",
    "posted": "2026-02-24",
-   "spec": "mental",
+   "spec": "oncology",
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
+    "edu_bsn",
+    "cl_oncology",
     "cl_mental",
-    "cl_oncology"
+    "sk_medication"
    ],
    "chars": 8349,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1648",
@@ -1463,12 +1531,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 8476,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2328",
@@ -1487,13 +1555,13 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
+    "edu_bsn",
+    "cl_paeds",
     "cl_mental",
-    "cl_paeds"
+    "sk_medication"
    ],
    "chars": 9416,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2487",
@@ -1512,12 +1580,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9413,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2774",
@@ -1536,12 +1604,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9414,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2835",
@@ -1560,12 +1628,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9414,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2839",
@@ -1584,12 +1652,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9414,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2842",
@@ -1608,12 +1676,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9407,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2844",
@@ -1632,12 +1700,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9282,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2845",
@@ -1656,12 +1724,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9278,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2847",
@@ -1680,12 +1748,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9283,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2849",
@@ -1700,15 +1768,18 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2376",
    "posted": "2026-02-24",
-   "spec": "general",
+   "spec": "ed",
    "level": "entry",
    "years": 1,
    "items": [
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "sk_emr"
+    "cert_infection",
+    "edu_diploma",
+    "cl_ed",
+    "sk_emr",
+    "sk_medication"
    ],
    "chars": 3881,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2376",
@@ -1730,8 +1801,10 @@
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "sk_emr"
+    "cert_infection",
+    "edu_diploma",
+    "sk_emr",
+    "sk_medication"
    ],
    "chars": 4751,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2820",
@@ -1746,17 +1819,17 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1520",
    "posted": "2026-02-24",
-   "spec": "periop_other",
+   "spec": "theatre",
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
+    "edu_bsn",
+    "cl_theatre",
     "cl_mental",
-    "cl_periop_other"
+    "sk_medication"
    ],
    "chars": 9286,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1520",
@@ -1775,12 +1848,12 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 9419,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2477",
@@ -1800,13 +1873,13 @@
    "years": 6,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
     "cert_infection",
-    "sk_medication",
-    "cl_paeds"
+    "edu_bsn",
+    "cl_paeds",
+    "sk_medication"
    ],
    "chars": 6816,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2479",
@@ -1821,16 +1894,16 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2825",
    "posted": "2026-02-24",
-   "spec": "general",
+   "spec": "ed",
    "level": "advanced",
    "years": 6,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
     "cert_infection",
+    "edu_bsn",
     "sk_medication"
    ],
    "chars": 6813,
@@ -1846,16 +1919,16 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2836",
    "posted": "2026-02-24",
-   "spec": "general",
+   "spec": "ed",
    "level": "advanced",
    "years": 6,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
     "cert_infection",
+    "edu_bsn",
     "sk_medication"
    ],
    "chars": 6718,
@@ -1871,16 +1944,16 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2841",
    "posted": "2026-02-24",
-   "spec": "general",
+   "spec": "ed",
    "level": "advanced",
    "years": 6,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
     "cert_infection",
+    "edu_bsn",
     "sk_medication"
    ],
    "chars": 6813,
@@ -1896,16 +1969,16 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2843",
    "posted": "2026-02-24",
-   "spec": "general",
+   "spec": "ed",
    "level": "advanced",
    "years": 6,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
     "cert_infection",
+    "edu_bsn",
     "sk_medication"
    ],
    "chars": 6814,
@@ -1921,18 +1994,18 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2840",
    "posted": "2026-02-24",
-   "spec": "periop_other",
+   "spec": "theatre",
    "level": "advanced",
    "years": 6,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
     "cert_infection",
-    "sk_medication",
-    "cl_periop_other"
+    "edu_bsn",
+    "cl_theatre",
+    "sk_medication"
    ],
    "chars": 6822,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2840",
@@ -1954,8 +2027,10 @@
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "sk_emr"
+    "cert_infection",
+    "edu_diploma",
+    "sk_emr",
+    "sk_medication"
    ],
    "chars": 4823,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2822",
@@ -1974,13 +2049,13 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
+    "edu_bsn",
+    "cl_icu",
     "cl_mental",
-    "cl_icu"
+    "sk_medication"
    ],
    "chars": 9295,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2084",
@@ -1999,13 +2074,13 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
+    "edu_bsn",
+    "cl_icu",
     "cl_mental",
-    "cl_icu"
+    "sk_medication"
    ],
    "chars": 9434,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2434",
@@ -2027,8 +2102,10 @@
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "sk_emr"
+    "cert_infection",
+    "edu_diploma",
+    "sk_emr",
+    "sk_medication"
    ],
    "chars": 4828,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2837",
@@ -2050,8 +2127,10 @@
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "sk_emr"
+    "cert_infection",
+    "edu_diploma",
+    "sk_emr",
+    "sk_medication"
    ],
    "chars": 4828,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2846",
@@ -2073,8 +2152,10 @@
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "sk_emr"
+    "cert_infection",
+    "edu_diploma",
+    "sk_emr",
+    "sk_medication"
    ],
    "chars": 3896,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/4038",
@@ -2100,8 +2181,8 @@
    "level": "entry",
    "years": 4,
    "items": [
-    "edu_bsn",
     "cert_bls",
+    "edu_bsn",
     "sk_wound"
    ],
    "chars": 1399,
@@ -2117,15 +2198,15 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2819",
    "posted": "2026-02-24",
-   "spec": "general",
+   "spec": "community",
    "level": "advanced",
    "years": 12,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
-    "edu_masters",
     "cert_bls",
     "cert_infection",
+    "edu_bsn",
+    "edu_masters",
     "sk_wound"
    ],
    "chars": 5964,
@@ -2148,9 +2229,11 @@
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
+    "cert_infection",
+    "edu_diploma",
+    "cl_icu",
     "sk_emr",
-    "cl_icu"
+    "sk_medication"
    ],
    "chars": 4781,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1599",
@@ -2165,16 +2248,17 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2787",
    "posted": "2026-02-23",
-   "spec": "general",
+   "spec": "ed",
    "level": "advanced",
    "years": 8,
    "items": [
     "reg_doh_ae",
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
     "cert_infection",
+    "edu_bsn",
+    "cl_ed",
     "sk_medication"
    ],
    "chars": 8612,
@@ -2194,13 +2278,13 @@
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
+    "edu_bsn",
+    "cl_icu",
     "cl_mental",
-    "cl_icu"
+    "sk_medication"
    ],
    "chars": 8363,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2009",
@@ -2215,22 +2299,21 @@
    "city": "Abu Dhabi",
    "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1794",
    "posted": "2026-02-10",
-   "spec": "mental",
+   "spec": "ed",
    "level": "entry",
    "years": 2,
    "items": [
-    "edu_bsn",
     "cert_bls",
     "cert_acls",
     "cert_pals",
-    "sk_medication",
-    "cl_mental"
+    "edu_bsn",
+    "cl_ed",
+    "cl_mental",
+    "sk_medication"
    ],
    "chars": 8333,
    "text_source": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1794",
    "cv_indexable": true
   }
- ],
- "postings_with_items": 87,
- "title_only": 0
+ ]
 }

@@ -67,39 +67,61 @@ def workday_text(u):
     ji=d.get('jobPostingInfo') or {}
     return strip_html(ji.get('jobDescription') or ''),''
 
-ITEMS=[('reg_nmc_uk',r'\bNMC\b|nursing and midwifery council|\bPIN\b'),
- ('lang_english',r'\benglish\b'),('lang_arabic',r'\barabic\b'),
- ('reg_snb_sg',r'singapore nursing board|\bSNB\b'),
- ('reg_doh_ae',r'\bDoH\b|department of health|haad'),('reg_dha_ae',r'\bDHA\b|dubai health authority'),
- ('edu_bsn',r'\bBSN\b|bachelor of (?:science in )?nursing|bsc nursing|degree in nursing'),
- ('edu_diploma',r'diploma in nursing|nursing diploma'),('edu_postbasic',r'post[- ]basic|postgraduate diploma'),
- ('edu_masters',r"master'?s degree|\bMSc\b|\bMSN\b"),
- ('cert_iv',r'\bIV\b|intravenous|cannulation|venepuncture'),('cert_bls',r'\bBLS\b|basic life support'),
- ('cert_acls',r'\bACLS\b|advanced (?:cardiac )?life support'),('cert_pals',r'\bPALS\b|paediatric advanced life support'),
- ('cert_ils',r'\bILS\b|immediate life support'),('cert_infection',r'infection (?:control|prevention)'),
- ('sk_wound',r'wound care|wound management|dressing'),('sk_medication',r'medication|medicines management|drug administration'),
- ('sk_triage',r'triage'),('sk_ventilator',r'ventilat'),
- ('sk_emr',r'\bEMR\b|\bEPIC\b|cerner|electronic (?:medical|patient) record'),
- ('soft_shift',r'shift (?:work|pattern|rotation)|rotating shifts|night shift'),
- ('cl_primary',r'primary care|general practice'),('cl_mental',r'mental health|psychiatr'),
- ('cl_community',r'community nursing|community (?:health|care|nurse)|district nurs'),
- ('cl_paeds',r'paediatric|pediatric'),('cl_theatre',r'theatre|operating (?:department|room)|scrub'),
- ('cl_periop_other',r'recovery|anaesthe|anesthe|perioperative'),
- ('cl_ed',r'emergency department|accident and emergency|\bA&E\b|\bED\b'),
- ('cl_midwifery',r'midwif|maternity|obstetric|labour ward'),
- ('cl_aged',r'elderly|geriatric|aged care|older (?:people|adults)|care of the elderly'),
- ('cl_icu',r'\bICU\b|intensive care|critical care|\bITU\b'),('cl_nicu',r'\bNICU\b|neonatal'),
- ('cl_dialysis',r'dialysis|renal'),('cl_cardiac',r'cardiac|cardiology|coronary'),
- ('cl_oncology',r'oncology|chemotherapy|cancer'),('cl_ortho',r'orthopaed|orthoped')]
-ITEMS=[(k,re.compile(p,re.I)) for k,p in ITEMS]
-SPEC=[('theatre',r'theatre|operating (?:department|room)|scrub'),('periop_other',r'recovery|anaesthe|anesthe|perioperative'),
- ('icu',r'\bICU\b|intensive care|critical care|\bITU\b'),('ed',r'emergency department|\bA&E\b|\bED\b'),
- ('maternity',r'midwif|maternity|obstetric'),('paeds',r'paediatric|pediatric'),('mental',r'mental health|psychiatr'),
- ('community',r'community nursing|district nurs'),('primary',r'primary care|general practice'),
- ('aged',r'elderly|geriatric|aged care'),('oncology',r'oncology|chemotherapy'),('renal',r'dialysis|renal')]
-SPEC=[(k,re.compile(p,re.I)) for k,p in SPEC]
-LEVEL_SPEC=re.compile(r'\b(specialist|advanced nurse practitioner|clinical nurse specialist|ANP|CNS)\b',re.I)
-LEVEL_ADV=re.compile(r'\b(senior|sister|charge nurse|manager|lead|director|head of|supervisor)\b',re.I)
+# One vocabulary, two readers (owner, 2026-12-10). The requirement list used to be typed here as
+# well as living in src/cv/vocabulary.json, and the two had already drifted: this file had no
+# cert_english_test, no reg_qchp_qa, no reg_scfhs_sa, no reg_moh_eg and no cert_dataflow, so a
+# pattern added to the shared list never reached the records. The list is read, not copied.
+# NG_VOCAB points at another copy when the page checkout is the newer one; the md5 of whichever
+# file was read is written into every req file's header, so a page and a record set that disagree
+# about the vocabulary say so on the page instead of quietly ranking on different words.
+VOCAB_PATH=os.environ.get('NG_VOCAB') or os.path.join(os.path.dirname(os.path.abspath(__file__)),'vocabulary.json')
+
+def load_vocab(path=VOCAB_PATH):
+    """Items are requirement items; clusters are specialties. The file already makes that
+    distinction and both readers of it keep it, so this generator does too (owner, 2026-12-10).
+
+    The old in-file list mixed the two: it carried clinical areas as items (cl_icu, cl_periop_other)
+    while the shared file calls some of them clusters. That is why a record could carry an id the
+    page cannot label - src/cv/vocab.ts builds its label table from items only, so an id like
+    cl_periop_other printed as its raw name on the page. Items here now come from items, and
+    specialties from clusters, which is what the page already expects.
+    """
+    v=json.load(open(path,encoding='utf8'))
+    # A clinical item and its cluster describe the same area in different words, and the file's two
+    # halves had drifted: cl_midwifery's item list had no "maternity", cl_theatre's had no
+    # "anaesthetic", cl_oncology's had no "cancer", while the clusters did. A record line is drawn
+    # from the item, so the item has to carry both halves or the area disappears from the records
+    # while still counting as the posting's specialty (owner, 2026-12-10).
+    # Only true synonyms are merged. The primary cluster also carries "outpatient" and "clinic",
+    # which every hospital page mentions, and periop_other carries orthopaedics, cardiology and
+    # dermatology at once; merging those into one item would turn a mention into a requirement
+    # (owner, 2026-12-10).
+    CLUSTER_OF_ITEM={'cl_icu':'icu','cl_ed':'ed','cl_theatre':'theatre','cl_paeds':'paeds',
+                     'cl_midwifery':'maternity','cl_dialysis':'renal','cl_oncology':'oncology',
+                     'cl_mental':'mental','cl_community':'community','cl_aged':'aged'}
+    clusters={c['id']:c.get('pattern') for c in (v.get('clusters') or [])}
+    items=[]
+    for it in v.get('items') or []:
+        ps=list(it.get('patterns') or [])
+        extra=clusters.get(CLUSTER_OF_ITEM.get(it['id'],''))
+        if extra and extra not in ps: ps.append(extra)
+        if ps: items.append((it['id'],re.compile('(?:'+'|'.join(ps)+')',re.I|re.U)))
+    specs=[]
+    for c in v.get('clusters') or []:
+        if c.get('pattern'): specs.append((c['id'],re.compile(c['pattern'],re.I|re.U)))
+    return items,specs
+
+ITEMS,SPEC=load_vocab()
+try:
+    import hashlib as _hl
+    VOCAB_MD5=_hl.md5(open(VOCAB_PATH,'rb').read()).hexdigest()
+except Exception:
+    VOCAB_MD5=None
+# Specialties come from the vocabulary's clusters, not from a second list typed here. The order
+# matters: the first cluster a title names wins, and the body is only consulted when the title
+# names none (owner, 2026-12-10).
+LEVEL_SPEC=re.compile(r'\b(specialist|advanced nurse practitioner|clinical nurse specialist|ANP|CNS)\b|fachkrankenpflege|fachweiterbildung|fachpflegekraft',re.I)
+LEVEL_ADV=re.compile(r'\b(senior|sister|charge nurse|manager|lead|director|head of|supervisor)\b|stationsleitung|leitungsaufgaben|schichtleitung|leitende',re.I)
 
 # A required tenure exists only where the advert binds a number to experience language. UK adverts
 # are full of "a global hospital group with over 50 years' experience" and "founded over 50 years
@@ -116,6 +138,20 @@ Y_BEFORE = re.compile(r'experience\b[^.;:\n]{0,60}?(?:of\s+)?'
                       r'(\d{1,2})\s*\+?\s*' + YEARW, re.I)
 Y_MIN = re.compile(r'(?:at\s+least|a\s+minimum\s+of|minimum\s+of|minimum|no\s+less\s+than)\s+'
                    r'(\d{1,2})\s*\+?\s*' + YEARW, re.I)
+# German asks the same question in different words, and carries the same trap: Vivantes prints
+# "25 Jahre Vivantes: Menschen, die uns verbinden" in its page menu, and a group writes "uber 50
+# Jahren Erfahrung" about itself. A number counts only beside Erfahrung, and a number wrapped in
+# organisation or anniversary language does not count - except that "uber N Jahre Berufserfahrung"
+# is a real requirement when N is small. So the history rule is an upper bound on the number, not
+# a word list that will always be one noun short (owner, 2026-12-10).
+Y_DE_AFTER = re.compile(r"(?<![\d.,])(\d{1,2})\s*\+?\s*(?:bis\s+\d{1,2}\s*)?Jahre?n?\s*(?P<tail>[^.;:\n]{0,50})", re.I)
+Y_DE_BEFORE = re.compile(r"(?:Berufs)?[Ee]rfahrung\b[^.;:\n]{0,55}?(?:von\s+|mindestens\s+|mind\.\s*|wenigstens\s+)?(\d{1,2})\s*\+?\s*Jahre?n?", re.I)
+ORG_DE = re.compile(r'(seit|gegründet|tradition|geschichte|jubiläum|besteht|unternehmen|verbund|'
+                    r'pro jahr|jährlich|praktisches|praktischen|feier)', re.I)
+ORG_DE_AFTER = re.compile(r'[^.;:\n]{0,40}?\b(tradition|geschichte|jubiläum|feiern|jahre alt)', re.I)
+AGE_DE = re.compile(r'^\s*(Jahres|Jahrhundert|jährig)', re.I)
+HISTORY_MAX = 15
+
 ORG = re.compile(r'(founded|established|since|anniversary|celebrat|heritage|history|estate|'
                  r'group|provider|operating in|part of|about us|ago\b|aged|years of (?:caring|providing|'
                  r'delivering|service|expertise|innovation|experience in))', re.I)
@@ -130,12 +166,22 @@ def years_for(text):
     for rx in (Y_BEFORE, Y_MIN):
         for m in rx.finditer(text):
             cands.append((m.start(1), int(m.group(1))))
+    for m in Y_DE_AFTER.finditer(text):
+        if re.search(r'(berufs)?erfahrung', m.group('tail'), re.I): cands.append((m.start(1), int(m.group(1))))
+    for m in Y_DE_BEFORE.finditer(text):
+        cands.append((m.start(1), int(m.group(1))))
     out = []
     for pos, n in cands:
         if n < 1 or n > 45: continue
         win = text[max(0, pos - 70):pos]
-        if ORG.search(win) or PRE_ORG.search(win): continue
+        # "uber N Jahre" is a requirement when N is a tenure a person can hold and a boast when it
+        # is a company's age; the number itself tells the two apart better than the words around it.
+        if re.search(r'\büber\b', win, re.I) and n > HISTORY_MAX: continue
+        if ORG.search(win) or PRE_ORG.search(win) or ORG_DE.search(win): continue
+        after = text[pos + len(str(n)):pos + len(str(n)) + 55]
+        if ORG_DE_AFTER.search(after): continue
         if AGE.search(text[pos + len(str(n)):pos + len(str(n)) + 14]): continue
+        if AGE_DE.search(after): continue
         out.append((pos, n))
     if not out: return None
     out.sort()
@@ -150,9 +196,16 @@ def record_for(r,text):
         if k.startswith('cl_'):
             if rx.search(r['title']) or len(rx.findall(text))>=2: items.append(k)
         else: items.append(k)
+    # The title decides first (owner, 2026-12-10). A hospital page lists its departments, so a
+    # body-first match made "Pflegefachkraft Geburtshilfe und Gynakologie" read as theatre because
+    # Anasthesie appears somewhere further down. The post is what its title says it is; the body
+    # only decides when the title names no area at all.
     spec='general'
     for k,rx in SPEC:
-        if rx.search(r['title']+' '+text): spec=k; break
+        if rx.search(r['title']): spec=k; break
+    else:
+        for k,rx in SPEC:
+            if rx.search(text): spec=k; break
     level='specialist' if LEVEL_SPEC.search(r['title']) else ('advanced' if LEVEL_ADV.search(r['title']) else 'entry')
     return {'key':key_of(r),'posting_id':r['id'],'id':r['id'],'title':r['title'],'employer':r['employer'],'city':r.get('city') or '',
             'url':r['url'],'posted':r.get('posted'),'spec':spec,'level':level,
@@ -196,8 +249,8 @@ def header_for(recs, cc=None):
     with_items = [r for r in recs if r.get('items')]
     read_no_items = [r for r in read if not r.get('items')]
     stale = [r for r in recs if 'not re-read' in str(r.get('text_source', ''))]
-    body_read = [r for r in read if r.get('cv_indexable', True)]
-    full = n > 0 and not title_only and len(with_items) == n
+    body_read = [r for r in read if r.get('cv_indexable', True) and r not in stale]
+    full = n > 0 and not title_only and not stale and len(with_items) == n
     if n == 0:
         note = ('No postings are recorded for this country, so there is nothing to rank against. '
                 'The file exists because the country is covered; its emptiness is the feed\'s, not this file\'s.')
@@ -206,16 +259,23 @@ def header_for(recs, cc=None):
                 'requirement items that advert states. A posting with no record here cannot be ranked.' % n)
     else:
         bits = ['%d %s recorded for this country.' % (n, 'posting' if n == 1 else 'postings')]
-        if body_read and with_items:
+        # Counted against the records read in this build, not against every record in the file: a
+        # carried-over record with items would otherwise make the sentence say 18 of 15 (owner,
+        # 2026-12-10).
+        items_now = [r for r in body_read if r.get('items')]
+        if body_read and items_now:
             bits.append('%d %s read from %s own advert text and %d of those %s requirement items.'
                         % (len(body_read), 'was' if len(body_read) == 1 else 'were',
                            'its' if len(body_read) == 1 else 'their',
-                           len(with_items), 'carries' if len(with_items) == 1 else 'carry'))
+                           len(items_now), 'carries' if len(items_now) == 1 else 'carry'))
         # No separate sentence when the read produced no items: the clause below already says it.
-        if read_no_items:
+        no_items_now = [r for r in body_read if not r.get('items')]
+        if no_items_now:
             bits.append('%d %s read and the advert stated no requirement we could assign, so %s carry no items.'
-                        % (len(read_no_items), 'was' if len(read_no_items) == 1 else 'were',
-                           'it does' if len(read_no_items) == 1 else 'they'))
+                        % (len(no_items_now), 'was' if len(no_items_now) == 1 else 'were',
+                           'it does' if len(no_items_now) == 1 else 'they'))
+        if stale:
+            bits.append('%d of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read.' % len(stale))
         if title_only:
             bits.append('%d %s title-only: the employer publishes no advert body, so no items are assigned and '
                         '%s not indexed for ranking. The titles come from the employer\'s own requisition list.'
@@ -231,7 +291,10 @@ def header_for(recs, cc=None):
     if stale:
         source += '; %d of %d read earlier and not re-read in this build' % (len(stale), n)
     h = {'source': source, 'full_text': full, 'note': note,
-         'postings_with_items': len(with_items), 'title_only': len(title_only)}
+         'postings_with_items': len(with_items), 'title_only': len(title_only),
+         # The vocabulary this file was built with, so a page whose own vocabulary differs can
+         # refuse rather than rank a CV on words the records never used (owner, 2026-12-10).
+         'vocabulary_md5': VOCAB_MD5}
     # The guard: the strong sentence may only sit on a file where every record supports it.
     if 'read from its own advert text, each carrying' in note and not full:
         raise SystemExit('header_for: strong sentence on a file that does not support it')
@@ -303,6 +366,43 @@ def main():
         for rec in recs:
             if base[rec['key']]>1:
                 rec['also']=[{'id':o['id'],'url':o['url'],'posted':o['posted']} for o in recs if o is not rec and o['key']==rec['key']]
+        # A posting still in the feed whose page did not answer this time keeps the record it
+        # already had (owner, 2026-12-10). Rebuilding from nothing turned a fetch that failed into
+        # a record that vanished: Saudi Arabia went from 27 records to 15 because thirteen pages
+        # did not answer, while all thirteen postings were still listed. A record is deleted when
+        # its posting leaves the feed, not when a page is slow.
+        prev={}
+        pf=os.path.join(OUT,f'req-{cc}.json')
+        if os.path.exists(pf):
+            try:
+                for r0 in (json.load(open(pf)).get('postings') or []):
+                    prev[r0.get('posting_id') or r0.get('id')]=r0
+            except Exception: prev={}
+        carried=[]
+        miss_now=[]
+        row_by_id={r['id']:r for r in rows}
+        for pid in miss:
+            r0=prev.get(pid)
+            if r0:
+                r0=dict(r0)
+                r0['not_reread']=datetime.datetime.utcnow().date().isoformat()
+                r0.setdefault('key',key_of(row_by_id[pid]) if pid in row_by_id else '')
+                # The header counts what the file shows, so a record carried over must say it was
+                # not read in this build. Anything else makes the file claim a reading it did not do.
+                r0['text_source']='carried forward, not re-read in this build (was: %s)' % (r0.get('text_source') or 'unstated')
+                recs.append(r0); carried.append(pid)
+            else:
+                miss_now.append(pid)
+        miss=miss_now
+        if carried:
+            print(cc,'carried forward',len(carried),'record(s) whose page did not answer:',carried[:4],file=sys.stderr)
+        # The gate that would have caught cl_periop_other on a card (owner, 2026-12-10): an item id
+        # that is not in the vocabulary's items[] cannot be labelled by the page, so it is printed
+        # as its raw name. A record may only carry ids the vocabulary can name.
+        _known={k for k,_ in ITEMS}
+        _unknown={i for r0 in recs for i in (r0.get('items') or [])}-_known
+        if _unknown:
+            raise SystemExit('%s: record carries item id(s) the vocabulary cannot label: %s' % (cc, sorted(_unknown)))
         made[cc]=recs
         print(cc,'feed',len(rows),'records',len(recs),'no_text',len(miss),miss[:5])
         os.makedirs(OUT,exist_ok=True)
