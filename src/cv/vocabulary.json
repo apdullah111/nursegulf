@@ -8,9 +8,7 @@
    "label": "Singapore Nursing Board registration or practising certificate",
    "patterns": [
     "singapore nursing board",
-    "\\bsnb\\b",
-    "practising certificate",
-    "practicing certificate"
+    "\\bsnb\\b"
    ],
    "where": "Licences",
    "dest": [
@@ -62,7 +60,7 @@
    "cat": "registration",
    "label": "DOH licence (Abu Dhabi, formerly HAAD)",
    "patterns": [
-    "department of health",
+    "department of health\\s*[-\\u2013\\u2014]\\s*abu dhabi",
     "\\bhaad\\b",
     "\\bdoh\\b"
    ],
@@ -153,7 +151,6 @@
     "دعم الحياة الأساسي",
     "دعم الحياة الاساسي",
     "الإنعاش القلبي الرئوي الأساسي",
-    "reanimation",
     "erste hilfe"
    ],
    "where": "Certifications",
@@ -356,7 +353,6 @@
     "critical care",
     "\\bccu\\b",
     "intensiv",
-    "\\bits\\b",
     "intensivstation",
     "beatmungsstation"
    ],
@@ -587,7 +583,7 @@
    "cat": "skill",
    "label": "Clinical information systems (EPIC, Cerner)",
    "patterns": [
-    "\\bepic\\b",
+    "epic (?:emr|ehr|hyperspace|systems)",
     "cerner",
     "electronic medical record",
     "\\bemr\\b",
@@ -746,7 +742,7 @@
   {
    "id": "paeds",
    "label": "Paediatrics and neonatal",
-   "pattern": "paediatric|pediatric|\\bnicu\\b|neonat|child|الأطفال|الاطفال|حديثي الولادة|pädiatrie|padiatrie|kinderklinik|kinderstation"
+   "pattern": "paediatric|pediatric|\\bnicu\\b|neonat|child(?:ren'?s)? (?:hospital|ward|unit)|child health|child and adolescent|الأطفال|الاطفال|حديثي الولادة|pädiatrie|padiatrie|kinderklinik|kinderstation"
   },
   {
    "id": "maternity",
@@ -771,12 +767,12 @@
   {
    "id": "aged",
    "label": "Older people and long-term care",
-   "pattern": "aged care|geriatric|elder|nursing home|long[- ]term care|care home|residential|geriatrie|altenpflege|langzeitpflege|pflegeheim"
+   "pattern": "aged care|geriatric|elderly|nursing home|long[- ]term care|care home|residential (?:care|aged|home|unit)|geriatrie|altenpflege|langzeitpflege|pflegeheim"
   },
   {
    "id": "community",
    "label": "Community and public health",
-   "pattern": "community|public health|district nurs|health visitor|ambulante pflege|sozialstation|häusliche pflege"
+   "pattern": "community (?:nursing|nurse|health|care|healthcare)|public health|district nurs|health visitor|ambulante pflege|sozialstation|häusliche pflege"
   },
   {
    "id": "primary",
