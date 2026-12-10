@@ -1,6 +1,461 @@
 {
-  "generated_at": "2026-12-10T08:24:54+02:00",
+  "generated_at": "2026-12-10T09:43:41+02:00",
   "courses": [
+    {
+      "id": "anna-ckd-module-1-introduction",
+      "title": "Introduction to Chronic Kidney Disease: An Overview of Causes, Staging, and Treatment",
+      "provider": "American Nephrology Nurses Association (ANNA)",
+      "country": "United States",
+      "online": true,
+      "level": "nurse",
+      "language": "English",
+      "duration": "1.25 nursing contact hours",
+      "duration_hours": 1.25,
+      "certificate": "Free certificate with 1.25 ANCC contact hours. ANNA: 'The content of these modules is available to everyone at no cost. Contact hours for Module 1 are also free for all participants.' The page prints 'Credits 1.25 CH | Available until December 15, 2027'. Modules 2 to 9 charge an evaluation fee, so only Module 1 is in this feed.",
+      "certificate_free": true,
+      "accredited_by": "American Nephrology Nurses Association (ANNA), an ANCC-accredited provider of nursing continuing professional development",
+      "accreditation_note": "ANNA states each module offers nursing continuing professional development (NCPD) contact hours; the page prints 1.25 CH and availability to 15 December 2027. Free contact hours for Module 1 only; Modules 2-9 charge an evaluation fee. Page read 10 Dec 2026.",
+      "covers": "Chronic kidney disease for non-specialists: causes, staging and treatment, for nurses caring for CKD patients outside nephrology",
+      "who_can_apply": "Free and open to all participants, no ANNA membership needed for Module 1. ANNA: 'designed to help non-nephrology nurses, who are caring for patients with chronic kidney disease (CKD) in other settings'.",
+      "cost": "Free (content free to everyone; contact hours free for Module 1)",
+      "topics": "Nephrology nursing; chronic kidney disease",
+      "url": "https://www.annanurse.org/education/ckd-education-series/",
+      "direct_link": "https://www.annanurse.org/education/ckd-education-series/",
+      "last_checked": "2026-12-10",
+      "prestige_rank": 4,
+      "prestige_basis": "ANNA is a US specialty nursing association and an ANCC-accredited CE provider.",
+      "credit_expires": "2027-12-15",
+      "credit_expires_note": "Page prints 'Available until December 15, 2027' (read 10 Dec 2026).",
+      "snle_domain": "Adult Nursing - medical nursing",
+      "snle_note": "Chronic kidney disease care of the adult medical patient; the largest SNLE section at 40%.",
+      "link_status": "200",
+      "link_content_type": "text/html; charset=UTF-8",
+      "link_checked": "2026-12-10 via browser (curl 403: host blocks command-line clients)",
+      "direct_link_status": "200",
+      "direct_link_content_type": "text/html; charset=UTF-8",
+      "free_statement": "ANNA: 'The content of these modules is available to everyone at no cost. Contact hours for Module 1 are also free for all participants.'",
+      "free_evidence": "row_specific"
+    },
+    {
+      "id": "nhc-module-1-screening-diagnosis",
+      "title": "National HIV Curriculum Module 1: Screening and Diagnosis",
+      "provider": "National HIV Curriculum (University of Washington IDEA Program, funded by HRSA)",
+      "country": "United States",
+      "online": true,
+      "level": "nurse",
+      "language": "English",
+      "duration": "5 nursing contact hours across 5 lessons (up to 2.0 per lesson)",
+      "duration_hours": 5.0,
+      "certificate": "Free CE certificate. The National HIV Curriculum states: 'All continuing education activity is provided at no-cost.' Credit is claimed after the lesson quiz (80% pass) and survey, then printed or saved from the CE transcript. ANCC contact hours: 5 across this module's 5 lessons.",
+      "certificate_free": true,
+      "accredited_by": "UAB Marnix E. Heersink School of Medicine, jointly accredited by the ACCME, ACPE and the American Nurses Credentialing Center (ANCC)",
+      "accreditation_note": "National HIV Curriculum 4th Edition (launched September 2026, HRSA-funded). Its activities list prints lesson-by-lesson CME/CNE/CE credits as of 1 Sept 2026; each activity also prints its own 3-year CE accreditation period in the yellow CE box on its page. Per-activity end dates are not printed on the list, so no date is recorded here. Read 10 Dec 2026.",
+      "covers": "Epidemiology of HIV, screening recommendations, diagnostic testing, acute and recent infection, and linkage to care",
+      "who_can_apply": "Free and open; a National HIV Curriculum account (free) is needed to earn and store CE. Written for the health care team, nurses included.",
+      "cost": "Free (HRSA-funded; 'All continuing education activity is provided at no-cost')",
+      "topics": "HIV nursing; infectious disease",
+      "url": "https://www.hiv.uw.edu/page/site/ce-notices",
+      "direct_link": "https://www.hiv.uw.edu/",
+      "last_checked": "2026-12-10",
+      "prestige_rank": 4,
+      "prestige_basis": "Federal HRSA-funded curriculum run by the University of Washington IDEA Program and accredited through UAB, jointly accredited with ANCC.",
+      "credit_expires": null,
+      "credit_expires_note": "Credit table dated 1 September 2026 (4th Edition launch); the activities list prints lesson credits as of that date. The three-year CE accreditation period is shown in the yellow CE box on each activity, which appears to signed-in learners, so it is not recorded here. Re-checked on a weekly schedule.",
+      "snle_domain": "Adult Nursing - medical and community nursing",
+      "snle_note": "HIV screening, diagnosis and linkage to care sit in adult medical and community nursing.",
+      "link_status": "200",
+      "link_content_type": "text/html; charset=UTF-8",
+      "link_checked": "2026-12-10 via curl",
+      "direct_link_status": "200",
+      "direct_link_content_type": "text/html;charset=UTF-8",
+      "free_statement": "IDEA Program: 'All continuing education activity is provided at no-cost.'",
+      "free_evidence": "universal"
+    },
+    {
+      "id": "nhc-module-2-basic-hiv-primary-care",
+      "title": "National HIV Curriculum Module 2: Basic HIV Primary Care",
+      "provider": "National HIV Curriculum (University of Washington IDEA Program, funded by HRSA)",
+      "country": "United States",
+      "online": true,
+      "level": "nurse",
+      "language": "English",
+      "duration": "11.5 nursing contact hours across 8 lessons (up to 2.0 per lesson)",
+      "duration_hours": 11.5,
+      "certificate": "Free CE certificate. The National HIV Curriculum states: 'All continuing education activity is provided at no-cost.' Credit is claimed after the lesson quiz (80% pass) and survey, then printed or saved from the CE transcript. ANCC contact hours: 11.5 across this module's 8 lessons.",
+      "certificate_free": true,
+      "accredited_by": "UAB Marnix E. Heersink School of Medicine, jointly accredited by the ACCME, ACPE and the American Nurses Credentialing Center (ANCC)",
+      "accreditation_note": "National HIV Curriculum 4th Edition (launched September 2026, HRSA-funded). Its activities list prints lesson-by-lesson CME/CNE/CE credits as of 1 Sept 2026; each activity also prints its own 3-year CE accreditation period in the yellow CE box on its page. Per-activity end dates are not printed on the list, so no date is recorded here. Read 10 Dec 2026.",
+      "covers": "Initial evaluation, oral and cutaneous manifestations, adult immunisations, primary care management, mental health screening, substance use disorders, and retention in care",
+      "who_can_apply": "Free and open; a National HIV Curriculum account (free) is needed to earn and store CE. Written for the health care team, nurses included.",
+      "cost": "Free (HRSA-funded; 'All continuing education activity is provided at no-cost')",
+      "topics": "HIV nursing; infectious disease",
+      "url": "https://www.hiv.uw.edu/page/site/ce-notices",
+      "direct_link": "https://www.hiv.uw.edu/",
+      "last_checked": "2026-12-10",
+      "prestige_rank": 4,
+      "prestige_basis": "Federal HRSA-funded curriculum run by the University of Washington IDEA Program and accredited through UAB, jointly accredited with ANCC.",
+      "credit_expires": null,
+      "credit_expires_note": "Credit table dated 1 September 2026 (4th Edition launch); the activities list prints lesson credits as of that date. The three-year CE accreditation period is shown in the yellow CE box on each activity, which appears to signed-in learners, so it is not recorded here. Re-checked on a weekly schedule.",
+      "snle_domain": "Adult Nursing - medical nursing",
+      "snle_note": "Primary care of the adult patient with HIV, including oral, cutaneous and mental health assessment.",
+      "link_status": "200",
+      "link_content_type": "text/html; charset=UTF-8",
+      "link_checked": "2026-12-10 via curl",
+      "direct_link_status": "200",
+      "direct_link_content_type": "text/html;charset=UTF-8",
+      "free_statement": "IDEA Program: 'All continuing education activity is provided at no-cost.'",
+      "free_evidence": "universal"
+    },
+    {
+      "id": "nhc-module-3-antiretroviral-therapy",
+      "title": "National HIV Curriculum Module 3: Antiretroviral Therapy",
+      "provider": "National HIV Curriculum (University of Washington IDEA Program, funded by HRSA)",
+      "country": "United States",
+      "online": true,
+      "level": "nurse",
+      "language": "English",
+      "duration": "8 nursing contact hours across 5 lessons (up to 2.0 per lesson)",
+      "duration_hours": 8.0,
+      "certificate": "Free CE certificate. The National HIV Curriculum states: 'All continuing education activity is provided at no-cost.' Credit is claimed after the lesson quiz (80% pass) and survey, then printed or saved from the CE transcript. ANCC contact hours: 8 across this module's 5 lessons.",
+      "certificate_free": true,
+      "accredited_by": "UAB Marnix E. Heersink School of Medicine, jointly accredited by the ACCME, ACPE and the American Nurses Credentialing Center (ANCC)",
+      "accreditation_note": "National HIV Curriculum 4th Edition (launched September 2026, HRSA-funded). Its activities list prints lesson-by-lesson CME/CNE/CE credits as of 1 Sept 2026; each activity also prints its own 3-year CE accreditation period in the yellow CE box on its page. Per-activity end dates are not printed on the list, so no date is recorded here. Read 10 Dec 2026.",
+      "covers": "Antiretroviral medications and initial therapy, adverse effects, drug interactions, switching regimens, and managing virologic failure",
+      "who_can_apply": "Free and open; a National HIV Curriculum account (free) is needed to earn and store CE. Written for the health care team, nurses included.",
+      "cost": "Free (HRSA-funded; 'All continuing education activity is provided at no-cost')",
+      "topics": "HIV nursing; infectious disease",
+      "url": "https://www.hiv.uw.edu/page/site/ce-notices",
+      "direct_link": "https://www.hiv.uw.edu/",
+      "last_checked": "2026-12-10",
+      "prestige_rank": 4,
+      "prestige_basis": "Federal HRSA-funded curriculum run by the University of Washington IDEA Program and accredited through UAB, jointly accredited with ANCC.",
+      "credit_expires": null,
+      "credit_expires_note": "Credit table dated 1 September 2026 (4th Edition launch); the activities list prints lesson credits as of that date. The three-year CE accreditation period is shown in the yellow CE box on each activity, which appears to signed-in learners, so it is not recorded here. Re-checked on a weekly schedule.",
+      "snle_domain": "Adult Nursing - medical nursing",
+      "snle_note": "Drug therapy and its adverse effects, which is also Nursing Fundamentals pharmacology.",
+      "link_status": "200",
+      "link_content_type": "text/html; charset=UTF-8",
+      "link_checked": "2026-12-10 via curl",
+      "direct_link_status": "200",
+      "direct_link_content_type": "text/html;charset=UTF-8",
+      "free_statement": "IDEA Program: 'All continuing education activity is provided at no-cost.'",
+      "free_evidence": "universal"
+    },
+    {
+      "id": "nhc-module-4-co-occurring-conditions",
+      "title": "National HIV Curriculum Module 4: Co-Occurring Conditions",
+      "provider": "National HIV Curriculum (University of Washington IDEA Program, funded by HRSA)",
+      "country": "United States",
+      "online": true,
+      "level": "nurse",
+      "language": "English",
+      "duration": "9 nursing contact hours across 5 lessons (up to 2.0 per lesson)",
+      "duration_hours": 9.0,
+      "certificate": "Free CE certificate. The National HIV Curriculum states: 'All continuing education activity is provided at no-cost.' Credit is claimed after the lesson quiz (80% pass) and survey, then printed or saved from the CE transcript. ANCC contact hours: 9 across this module's 5 lessons.",
+      "certificate_free": true,
+      "accredited_by": "UAB Marnix E. Heersink School of Medicine, jointly accredited by the ACCME, ACPE and the American Nurses Credentialing Center (ANCC)",
+      "accreditation_note": "National HIV Curriculum 4th Edition (launched September 2026, HRSA-funded). Its activities list prints lesson-by-lesson CME/CNE/CE credits as of 1 Sept 2026; each activity also prints its own 3-year CE accreditation period in the yellow CE box on its page. Per-activity end dates are not printed on the list, so no date is recorded here. Read 10 Dec 2026.",
+      "covers": "Latent tuberculosis, prevention and treatment of opportunistic infections, sexually transmitted infections, and hepatitis B and C coinfection",
+      "who_can_apply": "Free and open; a National HIV Curriculum account (free) is needed to earn and store CE. Written for the health care team, nurses included.",
+      "cost": "Free (HRSA-funded; 'All continuing education activity is provided at no-cost')",
+      "topics": "HIV nursing; infectious disease",
+      "url": "https://www.hiv.uw.edu/page/site/ce-notices",
+      "direct_link": "https://www.hiv.uw.edu/",
+      "last_checked": "2026-12-10",
+      "prestige_rank": 4,
+      "prestige_basis": "Federal HRSA-funded curriculum run by the University of Washington IDEA Program and accredited through UAB, jointly accredited with ANCC.",
+      "credit_expires": null,
+      "credit_expires_note": "Credit table dated 1 September 2026 (4th Edition launch); the activities list prints lesson credits as of that date. The three-year CE accreditation period is shown in the yellow CE box on each activity, which appears to signed-in learners, so it is not recorded here. Re-checked on a weekly schedule.",
+      "snle_domain": "Adult Nursing - medical nursing",
+      "snle_note": "Opportunistic infections, TB, STIs and viral hepatitis in the adult patient.",
+      "link_status": "200",
+      "link_content_type": "text/html; charset=UTF-8",
+      "link_checked": "2026-12-10 via curl",
+      "direct_link_status": "200",
+      "direct_link_content_type": "text/html;charset=UTF-8",
+      "free_statement": "IDEA Program: 'All continuing education activity is provided at no-cost.'",
+      "free_evidence": "universal"
+    },
+    {
+      "id": "nhc-module-5-prevention-of-hiv",
+      "title": "National HIV Curriculum Module 5: Prevention of HIV",
+      "provider": "National HIV Curriculum (University of Washington IDEA Program, funded by HRSA)",
+      "country": "United States",
+      "online": true,
+      "level": "nurse",
+      "language": "English",
+      "duration": "7.5 nursing contact hours across 5 lessons (up to 2.0 per lesson)",
+      "duration_hours": 7.5,
+      "certificate": "Free CE certificate. The National HIV Curriculum states: 'All continuing education activity is provided at no-cost.' Credit is claimed after the lesson quiz (80% pass) and survey, then printed or saved from the CE transcript. ANCC contact hours: 7.5 across this module's 5 lessons.",
+      "certificate_free": true,
+      "accredited_by": "UAB Marnix E. Heersink School of Medicine, jointly accredited by the ACCME, ACPE and the American Nurses Credentialing Center (ANCC)",
+      "accreditation_note": "National HIV Curriculum 4th Edition (launched September 2026, HRSA-funded). Its activities list prints lesson-by-lesson CME/CNE/CE credits as of 1 Sept 2026; each activity also prints its own 3-year CE accreditation period in the yellow CE box on its page. Per-activity end dates are not printed on the list, so no date is recorded here. Read 10 Dec 2026.",
+      "covers": "Preventing perinatal transmission, preventing transmission in persons with HIV, occupational and nonoccupational postexposure prophylaxis, and preexposure prophylaxis (PrEP)",
+      "who_can_apply": "Free and open; a National HIV Curriculum account (free) is needed to earn and store CE. Written for the health care team, nurses included.",
+      "cost": "Free (HRSA-funded; 'All continuing education activity is provided at no-cost')",
+      "topics": "HIV nursing; infectious disease",
+      "url": "https://www.hiv.uw.edu/page/site/ce-notices",
+      "direct_link": "https://www.hiv.uw.edu/",
+      "last_checked": "2026-12-10",
+      "prestige_rank": 4,
+      "prestige_basis": "Federal HRSA-funded curriculum run by the University of Washington IDEA Program and accredited through UAB, jointly accredited with ANCC.",
+      "credit_expires": null,
+      "credit_expires_note": "Credit table dated 1 September 2026 (4th Edition launch); the activities list prints lesson credits as of that date. The three-year CE accreditation period is shown in the yellow CE box on each activity, which appears to signed-in learners, so it is not recorded here. Re-checked on a weekly schedule.",
+      "snle_domain": "Adult Nursing - community nursing",
+      "snle_note": "Prevention, postexposure and preexposure prophylaxis: community and public health nursing.",
+      "link_status": "200",
+      "link_content_type": "text/html; charset=UTF-8",
+      "link_checked": "2026-12-10 via curl",
+      "direct_link_status": "200",
+      "direct_link_content_type": "text/html;charset=UTF-8",
+      "free_statement": "IDEA Program: 'All continuing education activity is provided at no-cost.'",
+      "free_evidence": "universal"
+    },
+    {
+      "id": "nhc-module-6-key-populations",
+      "title": "National HIV Curriculum Module 6: Key Populations",
+      "provider": "National HIV Curriculum (University of Washington IDEA Program, funded by HRSA)",
+      "country": "United States",
+      "online": true,
+      "level": "nurse",
+      "language": "English",
+      "duration": "7.5 nursing contact hours across 6 lessons (up to 2.0 per lesson)",
+      "duration_hours": 7.5,
+      "certificate": "Free CE certificate. The National HIV Curriculum states: 'All continuing education activity is provided at no-cost.' Credit is claimed after the lesson quiz (80% pass) and survey, then printed or saved from the CE transcript. ANCC contact hours: 7.5 across this module's 6 lessons.",
+      "certificate_free": true,
+      "accredited_by": "UAB Marnix E. Heersink School of Medicine, jointly accredited by the ACCME, ACPE and the American Nurses Credentialing Center (ANCC)",
+      "accreditation_note": "National HIV Curriculum 4th Edition (launched September 2026, HRSA-funded). Its activities list prints lesson-by-lesson CME/CNE/CE credits as of 1 Sept 2026; each activity also prints its own 3-year CE accreditation period in the yellow CE box on its page. Per-activity end dates are not printed on the list, so no date is recorded here. Read 10 Dec 2026.",
+      "covers": "HIV in infants and children, adolescents and young adults, women, older adults, corrections settings, and HIV-2 infection",
+      "who_can_apply": "Free and open; a National HIV Curriculum account (free) is needed to earn and store CE. Written for the health care team, nurses included.",
+      "cost": "Free (HRSA-funded; 'All continuing education activity is provided at no-cost')",
+      "topics": "HIV nursing; infectious disease",
+      "url": "https://www.hiv.uw.edu/page/site/ce-notices",
+      "direct_link": "https://www.hiv.uw.edu/",
+      "last_checked": "2026-12-10",
+      "prestige_rank": 4,
+      "prestige_basis": "Federal HRSA-funded curriculum run by the University of Washington IDEA Program and accredited through UAB, jointly accredited with ANCC.",
+      "credit_expires": null,
+      "credit_expires_note": "Credit table dated 1 September 2026 (4th Edition launch); the activities list prints lesson credits as of that date. The three-year CE accreditation period is shown in the yellow CE box on each activity, which appears to signed-in learners, so it is not recorded here. Re-checked on a weekly schedule.",
+      "snle_domain": "Adult Nursing - community nursing, and Maternal-Child for the perinatal lesson",
+      "snle_note": "Populations across the lifespan; the infants-and-children lesson also serves Maternal-Child nursing.",
+      "link_status": "200",
+      "link_content_type": "text/html; charset=UTF-8",
+      "link_checked": "2026-12-10 via curl",
+      "direct_link_status": "200",
+      "direct_link_content_type": "text/html;charset=UTF-8",
+      "free_statement": "IDEA Program: 'All continuing education activity is provided at no-cost.'",
+      "free_evidence": "universal"
+    },
+    {
+      "id": "hepc-test-and-cure-module",
+      "title": "Hepatitis C Online: HCV Test and Cure Module",
+      "provider": "Hepatitis C Online (University of Washington IDEA Program, funded by HRSA)",
+      "country": "United States",
+      "online": true,
+      "level": "nurse",
+      "language": "English",
+      "duration": "5 nursing contact hours across 5 lessons",
+      "duration_hours": 5.0,
+      "certificate": "Free CE certificate. Hepatitis C Online states: 'All continuing education activity is provided at no-cost.' Credit is claimed after the lesson quiz and survey, then printed from the CE transcript.",
+      "certificate_free": true,
+      "accredited_by": "UAB Marnix E. Heersink School of Medicine, jointly accredited by the ACCME, ACPE and the American Nurses Credentialing Center (ANCC)",
+      "accreditation_note": "Hepatitis C Online 4th Edition. Its credit table prints lesson-by-lesson CME/CNE/CE as of 29 Oct 2026 and states 'All continuing education activity is provided at no-cost'. Each activity prints its own 3-year CE accreditation period on its page; the table prints no end date. Read 10 Dec 2026.",
+      "covers": "Epidemiology and natural history, screening, diagnosis and prevention, pretreatment evaluation and fibrosis staging, simplified treatment, and follow-up",
+      "who_can_apply": "Free and open; a free account on the curriculum site is needed to earn and store CE. Written for the health care team, nurses included.",
+      "cost": "Free (HRSA-funded; 'All continuing education activity is provided at no-cost')",
+      "topics": "Nursing; infectious disease",
+      "url": "https://www.hepatitisc.uw.edu/page/site/ce-notices",
+      "direct_link": "https://www.hepatitisc.uw.edu/",
+      "last_checked": "2026-12-10",
+      "prestige_rank": 4,
+      "prestige_basis": "Federal HRSA-funded curriculum run by the University of Washington IDEA Program and accredited through UAB, jointly accredited with ANCC.",
+      "credit_expires": null,
+      "credit_expires_note": "Each activity prints its own 3-year CE accreditation period in its CE box; the credit table prints no end date, so none is recorded rather than guessed.",
+      "snle_domain": "Adult Nursing - medical nursing",
+      "snle_note": "Hepatitis C screening, staging and treatment in the adult patient.",
+      "link_status": "200",
+      "link_content_type": "text/html; charset=UTF-8",
+      "link_checked": "2026-12-10 via curl",
+      "direct_link_status": "200",
+      "direct_link_content_type": "text/html;charset=UTF-8",
+      "free_statement": "IDEA Program: 'All continuing education activity is provided at no-cost.'",
+      "free_evidence": "universal"
+    },
+    {
+      "id": "hepc-module-1-screening-diagnosis",
+      "title": "Hepatitis C Online Module 1: Screening and Diagnosis of Hepatitis C Infection",
+      "provider": "Hepatitis C Online (University of Washington IDEA Program, funded by HRSA)",
+      "country": "United States",
+      "online": true,
+      "level": "nurse",
+      "language": "English",
+      "duration": "5 nursing contact hours across 5 lessons",
+      "duration_hours": 5.0,
+      "certificate": "Free CE certificate. Hepatitis C Online states: 'All continuing education activity is provided at no-cost.' Credit is claimed after the lesson quiz and survey, then printed from the CE transcript.",
+      "certificate_free": true,
+      "accredited_by": "UAB Marnix E. Heersink School of Medicine, jointly accredited by the ACCME, ACPE and the American Nurses Credentialing Center (ANCC)",
+      "accreditation_note": "Hepatitis C Online 4th Edition. Its credit table prints lesson-by-lesson CME/CNE/CE as of 29 Oct 2026 and states 'All continuing education activity is provided at no-cost'. Each activity prints its own 3-year CE accreditation period on its page; the table prints no end date. Read 10 Dec 2026.",
+      "covers": "HCV epidemiology in the United States, screening recommendations, diagnostic testing, counselling for prevention, and diagnosis of acute infection",
+      "who_can_apply": "Free and open; a free account on the curriculum site is needed to earn and store CE. Written for the health care team, nurses included.",
+      "cost": "Free (HRSA-funded; 'All continuing education activity is provided at no-cost')",
+      "topics": "Nursing; infectious disease",
+      "url": "https://www.hepatitisc.uw.edu/page/site/ce-notices",
+      "direct_link": "https://www.hepatitisc.uw.edu/",
+      "last_checked": "2026-12-10",
+      "prestige_rank": 4,
+      "prestige_basis": "Federal HRSA-funded curriculum run by the University of Washington IDEA Program and accredited through UAB, jointly accredited with ANCC.",
+      "credit_expires": null,
+      "credit_expires_note": "Each activity prints its own 3-year CE accreditation period in its CE box; the credit table prints no end date, so none is recorded rather than guessed.",
+      "snle_domain": "Adult Nursing - medical and community nursing",
+      "snle_note": "Screening and diagnosis of hepatitis C.",
+      "link_status": "200",
+      "link_content_type": "text/html; charset=UTF-8",
+      "link_checked": "2026-12-10 via curl",
+      "direct_link_status": "200",
+      "direct_link_content_type": "text/html;charset=UTF-8",
+      "free_statement": "IDEA Program: 'All continuing education activity is provided at no-cost.'",
+      "free_evidence": "universal"
+    },
+    {
+      "id": "hepc-module-2-evaluation-staging-monitoring",
+      "title": "Hepatitis C Online Module 2: Evaluation, Staging, and Monitoring of Chronic Hepatitis C",
+      "provider": "Hepatitis C Online (University of Washington IDEA Program, funded by HRSA)",
+      "country": "United States",
+      "online": true,
+      "level": "nurse",
+      "language": "English",
+      "duration": "7 nursing contact hours across 7 lessons",
+      "duration_hours": 7.0,
+      "certificate": "Free CE certificate. Hepatitis C Online states: 'All continuing education activity is provided at no-cost.' Credit is claimed after the lesson quiz and survey, then printed from the CE transcript.",
+      "certificate_free": true,
+      "accredited_by": "UAB Marnix E. Heersink School of Medicine, jointly accredited by the ACCME, ACPE and the American Nurses Credentialing Center (ANCC)",
+      "accreditation_note": "Hepatitis C Online 4th Edition. Its credit table prints lesson-by-lesson CME/CNE/CE as of 29 Oct 2026 and states 'All continuing education activity is provided at no-cost'. Each activity prints its own 3-year CE accreditation period on its page; the table prints no end date. Read 10 Dec 2026.",
+      "covers": "Initial evaluation, natural history, counselling, fibrosis staging, prognosis of cirrhosis, hepatocellular carcinoma surveillance, and extrahepatic conditions",
+      "who_can_apply": "Free and open; a free account on the curriculum site is needed to earn and store CE. Written for the health care team, nurses included.",
+      "cost": "Free (HRSA-funded; 'All continuing education activity is provided at no-cost')",
+      "topics": "Nursing; infectious disease",
+      "url": "https://www.hepatitisc.uw.edu/page/site/ce-notices",
+      "direct_link": "https://www.hepatitisc.uw.edu/",
+      "last_checked": "2026-12-10",
+      "prestige_rank": 4,
+      "prestige_basis": "Federal HRSA-funded curriculum run by the University of Washington IDEA Program and accredited through UAB, jointly accredited with ANCC.",
+      "credit_expires": null,
+      "credit_expires_note": "Each activity prints its own 3-year CE accreditation period in its CE box; the credit table prints no end date, so none is recorded rather than guessed.",
+      "snle_domain": "Adult Nursing - medical nursing",
+      "snle_note": "Chronic disease evaluation, staging and monitoring.",
+      "link_status": "200",
+      "link_content_type": "text/html; charset=UTF-8",
+      "link_checked": "2026-12-10 via curl",
+      "direct_link_status": "200",
+      "direct_link_content_type": "text/html;charset=UTF-8",
+      "free_statement": "IDEA Program: 'All continuing education activity is provided at no-cost.'",
+      "free_evidence": "universal"
+    },
+    {
+      "id": "hepc-module-3-cirrhosis-complications",
+      "title": "Hepatitis C Online Module 3: Management of Cirrhosis-Related Complications",
+      "provider": "Hepatitis C Online (University of Washington IDEA Program, funded by HRSA)",
+      "country": "United States",
+      "online": true,
+      "level": "nurse",
+      "language": "English",
+      "duration": "5 nursing contact hours across 5 lessons",
+      "duration_hours": 5.0,
+      "certificate": "Free CE certificate. Hepatitis C Online states: 'All continuing education activity is provided at no-cost.' Credit is claimed after the lesson quiz and survey, then printed from the CE transcript.",
+      "certificate_free": true,
+      "accredited_by": "UAB Marnix E. Heersink School of Medicine, jointly accredited by the ACCME, ACPE and the American Nurses Credentialing Center (ANCC)",
+      "accreditation_note": "Hepatitis C Online 4th Edition. Its credit table prints lesson-by-lesson CME/CNE/CE as of 29 Oct 2026 and states 'All continuing education activity is provided at no-cost'. Each activity prints its own 3-year CE accreditation period on its page; the table prints no end date. Read 10 Dec 2026.",
+      "covers": "Ascites, spontaneous bacterial peritonitis, variceal screening and bleeding prevention, hepatic encephalopathy, and referral for transplantation",
+      "who_can_apply": "Free and open; a free account on the curriculum site is needed to earn and store CE. Written for the health care team, nurses included.",
+      "cost": "Free (HRSA-funded; 'All continuing education activity is provided at no-cost')",
+      "topics": "Nursing; infectious disease",
+      "url": "https://www.hepatitisc.uw.edu/page/site/ce-notices",
+      "direct_link": "https://www.hepatitisc.uw.edu/",
+      "last_checked": "2026-12-10",
+      "prestige_rank": 4,
+      "prestige_basis": "Federal HRSA-funded curriculum run by the University of Washington IDEA Program and accredited through UAB, jointly accredited with ANCC.",
+      "credit_expires": null,
+      "credit_expires_note": "Each activity prints its own 3-year CE accreditation period in its CE box; the credit table prints no end date, so none is recorded rather than guessed.",
+      "snle_domain": "Adult Nursing - medical and critical care nursing",
+      "snle_note": "Cirrhosis complications, including ascites, varices and encephalopathy in acute care.",
+      "link_status": "200",
+      "link_content_type": "text/html; charset=UTF-8",
+      "link_checked": "2026-12-10 via curl",
+      "direct_link_status": "200",
+      "direct_link_content_type": "text/html;charset=UTF-8",
+      "free_statement": "IDEA Program: 'All continuing education activity is provided at no-cost.'",
+      "free_evidence": "universal"
+    },
+    {
+      "id": "hepc-module-6-key-populations",
+      "title": "Hepatitis C Online Module 6: Treatment of Key Populations and Unique Situations",
+      "provider": "Hepatitis C Online (University of Washington IDEA Program, funded by HRSA)",
+      "country": "United States",
+      "online": true,
+      "level": "nurse",
+      "language": "English",
+      "duration": "7 nursing contact hours across 7 lessons",
+      "duration_hours": 7.0,
+      "certificate": "Free CE certificate. Hepatitis C Online states: 'All continuing education activity is provided at no-cost.' Credit is claimed after the lesson quiz and survey, then printed from the CE transcript.",
+      "certificate_free": true,
+      "accredited_by": "UAB Marnix E. Heersink School of Medicine, jointly accredited by the ACCME, ACPE and the American Nurses Credentialing Center (ANCC)",
+      "accreditation_note": "Hepatitis C Online 4th Edition. Its credit table prints lesson-by-lesson CME/CNE/CE as of 29 Oct 2026 and states 'All continuing education activity is provided at no-cost'. Each activity prints its own 3-year CE accreditation period on its page; the table prints no end date. Read 10 Dec 2026.",
+      "covers": "Treatment in HIV coinfection, renal impairment, substance use, corrections, health care personnel exposed to HCV, perinatal transmission, and children and adolescents",
+      "who_can_apply": "Free and open; a free account on the curriculum site is needed to earn and store CE. Written for the health care team, nurses included.",
+      "cost": "Free (HRSA-funded; 'All continuing education activity is provided at no-cost')",
+      "topics": "Nursing; infectious disease",
+      "url": "https://www.hepatitisc.uw.edu/page/site/ce-notices",
+      "direct_link": "https://www.hepatitisc.uw.edu/",
+      "last_checked": "2026-12-10",
+      "prestige_rank": 4,
+      "prestige_basis": "Federal HRSA-funded curriculum run by the University of Washington IDEA Program and accredited through UAB, jointly accredited with ANCC.",
+      "credit_expires": null,
+      "credit_expires_note": "Each activity prints its own 3-year CE accreditation period in its CE box; the credit table prints no end date, so none is recorded rather than guessed.",
+      "snle_domain": "Adult Nursing - medical nursing",
+      "snle_note": "Treatment in coinfection, renal impairment and other special situations.",
+      "link_status": "200",
+      "link_content_type": "text/html; charset=UTF-8",
+      "link_checked": "2026-12-10 via curl",
+      "direct_link_status": "200",
+      "direct_link_content_type": "text/html;charset=UTF-8",
+      "free_statement": "IDEA Program: 'All continuing education activity is provided at no-cost.'",
+      "free_evidence": "universal"
+    },
+    {
+      "id": "std-curriculum-3rd-edition",
+      "title": "National STD Curriculum (3rd Edition): lessons and question bank",
+      "provider": "National STD Curriculum (University of Washington IDEA Program, funded by HRSA)",
+      "country": "United States",
+      "online": true,
+      "level": "nurse",
+      "language": "English",
+      "duration": "32.5 nursing contact hours",
+      "duration_hours": 32.5,
+      "certificate": "Free CE certificate. The National STD Curriculum states its CE is no-cost. 10.50 contact hours in the 10 lessons plus 22.00 in the 30 question bank topics, 32.50 combined as of 28 Aug 2025.",
+      "certificate_free": true,
+      "accredited_by": "UAB Marnix E. Heersink School of Medicine, jointly accredited by the ACCME, ACPE and the American Nurses Credentialing Center (ANCC)",
+      "accreditation_note": "National STD Curriculum 3rd Edition. Its credit table prints lesson-by-lesson and question-bank CME/CNE/CE as of 28 Aug 2025 and states 'All continuing education activity is provided at no-cost'. Read 10 Dec 2026.",
+      "covers": "Sexually transmitted infections across 10 lessons and 30 question bank topics: chlamydia, gonorrhoea, syphilis including congenital syphilis, HSV, HPV, mpox, PID, vaginitis, urethritis, proctitis, and more",
+      "who_can_apply": "Free and open; a free account on the curriculum site is needed to earn and store CE. Written for the health care team, nurses included.",
+      "cost": "Free (HRSA-funded; 'All continuing education activity is provided at no-cost')",
+      "topics": "Nursing; infectious disease",
+      "url": "https://www.std.uw.edu/page/site/ce-notices",
+      "direct_link": "https://www.std.uw.edu/",
+      "last_checked": "2026-12-10",
+      "prestige_rank": 4,
+      "prestige_basis": "Federal HRSA-funded curriculum run by the University of Washington IDEA Program and accredited through UAB, jointly accredited with ANCC.",
+      "credit_expires": null,
+      "credit_expires_note": "The credit table prints no end date; each activity prints its own CE accreditation period on its page, so none is recorded rather than guessed.",
+      "snle_domain": "Adult Nursing - medical and community nursing",
+      "snle_note": "STI diagnosis and management, a core adult and community nursing topic.",
+      "link_status": "200",
+      "link_content_type": "text/html; charset=UTF-8",
+      "link_checked": "2026-12-10 via curl",
+      "direct_link_status": "200",
+      "direct_link_content_type": "text/html;charset=UTF-8",
+      "free_statement": "IDEA Program: 'All continuing education activity is provided at no-cost.'",
+      "free_evidence": "universal"
+    },
     {
       "id": "cdc-tb-self-study-modules-1-5",
       "title": "Self-Study Modules on Tuberculosis 1-5",
@@ -25,7 +480,9 @@
       "prestige_rank": 4,
       "prestige_basis": "Published by the US Centers for Disease Control and Prevention, jointly accredited with the ACCME, ACPE and ANCC.",
       "credit_expires": "2028-06-01",
-      "credit_expires_note": "Expiry read from CDC's own CE page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from CDC's own CE page on 10 Dec 2026.",
+      "free_statement": "CDC: 'FEES: No fees are charged for CDC's CE activities.'",
+      "free_evidence": "universal"
     },
     {
       "id": "cdc-alpha-gal-syndrome-providers",
@@ -51,7 +508,9 @@
       "prestige_rank": 4,
       "prestige_basis": "Published by the US Centers for Disease Control and Prevention, jointly accredited with the ACCME, ACPE and ANCC.",
       "credit_expires": "2027-07-08",
-      "credit_expires_note": "Expiry read from CDC's own CE page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from CDC's own CE page on 10 Dec 2026.",
+      "free_statement": "CDC: 'FEES: No fees are charged for CDC's CE activities.'",
+      "free_evidence": "universal"
     },
     {
       "id": "cdc-chagas-disease-us",
@@ -77,7 +536,9 @@
       "prestige_rank": 4,
       "prestige_basis": "Published by the US Centers for Disease Control and Prevention, jointly accredited with the ACCME, ACPE and ANCC.",
       "credit_expires": "2027-09-02",
-      "credit_expires_note": "Expiry read from CDC's own CE page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from CDC's own CE page on 10 Dec 2026.",
+      "free_statement": "CDC: 'FEES: No fees are charged for CDC's CE activities.'",
+      "free_evidence": "universal"
     },
     {
       "id": "cdc-rocky-mountain-spotted-fever",
@@ -103,7 +564,9 @@
       "prestige_rank": 4,
       "prestige_basis": "Published by the US Centers for Disease Control and Prevention, jointly accredited with the ACCME, ACPE and ANCC.",
       "credit_expires": "2027-05-02",
-      "credit_expires_note": "Expiry read from CDC's own CE page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from CDC's own CE page on 10 Dec 2026.",
+      "free_statement": "CDC: 'FEES: No fees are charged for CDC's CE activities.'",
+      "free_evidence": "universal"
     },
     {
       "id": "cdc-niosh-burnout-prevention-unit-1",
@@ -129,7 +592,9 @@
       "prestige_rank": 4,
       "prestige_basis": "Published by the US Centers for Disease Control and Prevention, jointly accredited with the ACCME, ACPE and ANCC.",
       "credit_expires": "2027-04-26",
-      "credit_expires_note": "Expiry read from CDC's own CE page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from CDC's own CE page on 10 Dec 2026.",
+      "free_statement": "CDC: 'FEES: No fees are charged for CDC's CE activities.'",
+      "free_evidence": "universal"
     },
     {
       "id": "cdc-ycts-vaccine-storage-handling-2026",
@@ -154,7 +619,9 @@
       "last_checked": "2026-12-10",
       "prestige_rank": 4,
       "prestige_basis": "Published by the US Centers for Disease Control and Prevention, jointly accredited with the ACCME, ACPE and ANCC.",
-      "credit_expires": "2026-12-31"
+      "credit_expires": "2026-12-31",
+      "free_statement": "CDC: 'FEES: No fees are charged for CDC's CE activities.'",
+      "free_evidence": "universal"
     },
     {
       "id": "cdc-ycts-vaccines-for-children-2026",
@@ -179,7 +646,9 @@
       "last_checked": "2026-12-10",
       "prestige_rank": 4,
       "prestige_basis": "Published by the US Centers for Disease Control and Prevention, jointly accredited with the ACCME, ACPE and ANCC.",
-      "credit_expires": "2026-12-31"
+      "credit_expires": "2026-12-31",
+      "free_statement": "CDC: 'FEES: No fees are charged for CDC's CE activities.'",
+      "free_evidence": "universal"
     },
     {
       "id": "cdc-ycts-vaccine-administration-2026",
@@ -204,7 +673,9 @@
       "last_checked": "2026-12-10",
       "prestige_rank": 4,
       "prestige_basis": "Published by the US Centers for Disease Control and Prevention, jointly accredited with the ACCME, ACPE and ANCC.",
-      "credit_expires": "2028-02-02"
+      "credit_expires": "2028-02-02",
+      "free_statement": "CDC: 'FEES: No fees are charged for CDC's CE activities.'",
+      "free_evidence": "universal"
     },
     {
       "id": "cdc-ycts-general-best-practices-immunization",
@@ -229,7 +700,9 @@
       "last_checked": "2026-12-10",
       "prestige_rank": 4,
       "prestige_basis": "Published by the US Centers for Disease Control and Prevention, jointly accredited with the ACCME, ACPE and ANCC.",
-      "credit_expires": "2027-02-19"
+      "credit_expires": "2027-02-19",
+      "free_statement": "CDC: 'FEES: No fees are charged for CDC's CE activities.'",
+      "free_evidence": "universal"
     },
     {
       "id": "cdc-niosh-safety-culture-healthcare-settings",
@@ -254,7 +727,9 @@
       "last_checked": "2026-12-10",
       "prestige_rank": 4,
       "prestige_basis": "Published by the US Centers for Disease Control and Prevention (NIOSH), jointly accredited with the ACCME, ACPE and ANCC.",
-      "credit_expires": "2027-05-23"
+      "credit_expires": "2027-05-23",
+      "free_statement": "CDC: 'FEES: No fees are charged for CDC's CE activities.'",
+      "free_evidence": "universal"
     },
     {
       "id": "mayo-clinic-care-textured-hair-skin-of-color",
@@ -280,7 +755,9 @@
       "prestige_rank": 4,
       "prestige_basis": "Published by Mayo Clinic College of Medicine and Science, jointly accredited with the ACCME, ACPE and ANCC.",
       "credit_expires": "2027-02-14",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "Course title on ce.mayo.edu: 'Care of Textured Hair and Skin of Color Free Online CNE Nursing Course'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "aacn-picu-hospital-acquired-conditions-rounding",
@@ -305,7 +782,9 @@
       "last_checked": "2026-12-10",
       "prestige_rank": 3,
       "prestige_basis": "Published by the American Association of Critical-Care Nurses, accredited as a provider of nursing continuing professional development by the ANCC Commission on Accreditation.",
-      "credit_expires": "2029-01-28"
+      "credit_expires": "2029-01-28",
+      "free_statement": "AACN: 'Free Access to CE Activities - For a limited time, enjoy free access to CE activities...'",
+      "free_evidence": "row_specific"
     },
     {
       "id": "aacn-non-operating-room-anesthesia",
@@ -330,7 +809,9 @@
       "last_checked": "2026-12-10",
       "prestige_rank": 3,
       "prestige_basis": "Published by the American Association of Critical-Care Nurses, accredited as a provider of nursing continuing professional development by the ANCC Commission on Accreditation.",
-      "credit_expires": "2027-12-31"
+      "credit_expires": "2027-12-31",
+      "free_statement": "AACN: 'Free Access to CE Activities - For a limited time, enjoy free access to CE activities...'",
+      "free_evidence": "row_specific"
     },
     {
       "id": "aacn-heart-vision-cardiac-diagnostic-imaging",
@@ -355,7 +836,9 @@
       "last_checked": "2026-12-10",
       "prestige_rank": 3,
       "prestige_basis": "Published by the American Association of Critical-Care Nurses, accredited as a provider of nursing continuing professional development by the ANCC Commission on Accreditation.",
-      "credit_expires": "2027-12-31"
+      "credit_expires": "2027-12-31",
+      "free_statement": "AACN: 'Free Access to CE Activities - For a limited time, enjoy free access to CE activities...'",
+      "free_evidence": "row_specific"
     },
     {
       "id": "aacn-feeding-tube-migration-critical-care",
@@ -380,7 +863,9 @@
       "last_checked": "2026-12-10",
       "prestige_rank": 3,
       "prestige_basis": "Published by the American Association of Critical-Care Nurses, accredited as a provider of nursing continuing professional development by the ANCC Commission on Accreditation.",
-      "credit_expires": "2029-04-30"
+      "credit_expires": "2029-04-30",
+      "free_statement": "AACN: 'Free Access to CE Activities - For a limited time, enjoy free access to CE activities...'",
+      "free_evidence": "row_specific"
     },
     {
       "id": "aacn-workplace-violence-overlooked-topics",
@@ -405,7 +890,9 @@
       "last_checked": "2026-12-10",
       "prestige_rank": 3,
       "prestige_basis": "Published by the American Association of Critical-Care Nurses, accredited as a provider of nursing continuing professional development by the ANCC Commission on Accreditation.",
-      "credit_expires": "2029-02-16"
+      "credit_expires": "2029-02-16",
+      "free_statement": "AACN: 'Free Access to CE Activities - For a limited time, enjoy free access to CE activities...'",
+      "free_evidence": "row_specific"
     },
     {
       "id": "paho-simulation-technology-nursing-midwifery-education",
@@ -431,7 +918,9 @@
       "prestige_rank": 4,
       "prestige_basis": "Issued by the Pan American Health Organization, the WHO Regional Office for the Americas; content developed by the University of Alabama at Birmingham School of Nursing, a PAHO/WHO Collaborating Center for International Nursing.",
       "credit_expires": null,
-      "credit_expires_note": "Open access, self-paced; PAHO prints no credit expiry (read 10 Dec 2026)."
+      "credit_expires_note": "Open access, self-paced; PAHO prints no credit expiry (read 10 Dec 2026).",
+      "free_statement": "PAHO: 'no charge for enrollment, materials or certificates'.",
+      "free_evidence": "universal"
     },
     {
       "id": "paho-scientific-methodology-knowledge-nurses",
@@ -457,7 +946,9 @@
       "prestige_rank": 4,
       "prestige_basis": "Issued by the Pan American Health Organization, the WHO Regional Office for the Americas.",
       "credit_expires": null,
-      "credit_expires_note": "Open access, self-paced; PAHO prints no credit expiry (read 10 Dec 2026)."
+      "credit_expires_note": "Open access, self-paced; PAHO prints no credit expiry (read 10 Dec 2026).",
+      "free_statement": "PAHO: 'no charge for enrollment, materials or certificates'.",
+      "free_evidence": "universal"
     },
     {
       "id": "paho-child-adolescent-mental-health-primary-care",
@@ -483,7 +974,9 @@
       "prestige_rank": 4,
       "prestige_basis": "Issued by the Pan American Health Organization, the WHO Regional Office for the Americas.",
       "credit_expires": null,
-      "credit_expires_note": "Open access with no deadline to complete; PAHO prints no credit expiry (read 10 Dec 2026)."
+      "credit_expires_note": "Open access with no deadline to complete; PAHO prints no credit expiry (read 10 Dec 2026).",
+      "free_statement": "PAHO: 'no charge for enrollment, materials or certificates'.",
+      "free_evidence": "universal"
     },
     {
       "id": "achievece-bacillus-calmette-guerin-bcg-clinical-basics-for-healthcare-",
@@ -509,7 +1002,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-05-05",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-breast-cancer-screening-and-diagnosis",
@@ -535,7 +1030,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2028-10-17",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-charting-the-course-the-essentials-of-medical-record-documen",
@@ -561,7 +1058,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-08-17",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-disaster-preparedness",
@@ -587,7 +1086,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-06-21",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-emotional-intelligence-positive-psychology-and-motivational-",
@@ -613,7 +1114,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2027-09-29",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-insomnia-drugs-and-their-pitfalls",
@@ -639,7 +1142,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2027-07-31",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-measles-complications-supportive-care-and-vaccine-conversati",
@@ -665,7 +1170,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-24",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-measles-immunity-mmr-vaccination-and-postexposure-prophylaxi",
@@ -691,7 +1198,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-24",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-recognizing-and-responding-to-ebola-virus-disease-a-clinicia",
@@ -717,7 +1226,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-06-06",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-recognizing-measles-the-u-s-resurgence-transmission-and-clin",
@@ -743,7 +1254,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-suspected-measles-isolation-airborne-precautions-laboratory-",
@@ -769,7 +1282,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "nursecom-attention-deficit-hyperactivity-disorder",
@@ -795,7 +1310,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited nursing continuing education provider (Nurse.com, Relias LLC).",
       "credit_expires": "2027-12-31",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "Nurse.com: 'Our free continuing education courses for nurses are ANCC-accredited... Create a free account, complete your course, pass the post-test, and access your certificate.'",
+      "free_evidence": "row_specific"
     },
     {
       "id": "nursecom-medication-and-food-interactions",
@@ -821,7 +1338,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited nursing continuing education provider (Nurse.com, Relias LLC).",
       "credit_expires": "2028-12-31",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "Nurse.com: 'Our free continuing education courses for nurses are ANCC-accredited... Create a free account, complete your course, pass the post-test, and access your certificate.'",
+      "free_evidence": "row_specific"
     },
     {
       "id": "nursecom-preventing-violence-in-the-acute-setting",
@@ -847,7 +1366,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited nursing continuing education provider (Nurse.com, Relias LLC).",
       "credit_expires": "2027-12-31",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "Nurse.com: 'Our free continuing education courses for nurses are ANCC-accredited... Create a free account, complete your course, pass the post-test, and access your certificate.'",
+      "free_evidence": "row_specific"
     },
     {
       "id": "medscape-app-anti-her2-gastroesophageal",
@@ -873,7 +1394,9 @@
       "prestige_rank": 2,
       "prestige_basis": "Published by Medscape Education, an ACCME/ACPE/ANCC jointly accredited provider.",
       "credit_expires": "2027-12-03",
-      "credit_expires_note": "Expiry read from the activity page in a browser on 10 Dec 2026 ('Valid for credit through')."
+      "credit_expires_note": "Expiry read from the activity page in a browser on 10 Dec 2026 ('Valid for credit through').",
+      "free_statement": "Medscape: 'There are no fees for participating in or receiving credit for this online educational activity.'",
+      "free_evidence": "row_specific"
     },
     {
       "id": "medscape-cgm-type-2-diabetes",
@@ -899,7 +1422,9 @@
       "prestige_rank": 2,
       "prestige_basis": "Published by Medscape Education, an ACCME/ACPE/ANCC jointly accredited provider.",
       "credit_expires": "2027-12-07",
-      "credit_expires_note": "Expiry read from the activity page in a browser on 10 Dec 2026 ('Valid for credit through')."
+      "credit_expires_note": "Expiry read from the activity page in a browser on 10 Dec 2026 ('Valid for credit through').",
+      "free_statement": "Medscape: 'There are no fees for participating in or receiving credit for this online educational activity.'",
+      "free_evidence": "row_specific"
     },
     {
       "id": "elitelearning-nursing-ce-podcasts",
@@ -925,7 +1450,9 @@
       "prestige_rank": 3,
       "prestige_basis": "Published by Elite Learning, an ANCC-accredited provider; the free part is a subset of a paid catalogue.",
       "credit_expires": null,
-      "credit_expires_note": "The Elite Learning free-CE listing prints no credit expiry (read 10 Dec 2026)."
+      "credit_expires_note": "The Elite Learning free-CE listing prints no credit expiry (read 10 Dec 2026).",
+      "free_statement": "Elite Learning: 'Free, accredited CE you can finish on your shift breaks.'",
+      "free_evidence": "row_specific"
     },
     {
       "id": "medscape-opioid-analgesics-safe-effective",
@@ -951,7 +1478,9 @@
       "prestige_rank": 2,
       "prestige_basis": "Published by Medscape Education, an ACCME/ACPE/ANCC jointly accredited provider.",
       "credit_expires": "2027-02-27",
-      "credit_expires_note": "Expiry read from the activity page in a browser on 10 Dec 2026 ('Valid for credit through')."
+      "credit_expires_note": "Expiry read from the activity page in a browser on 10 Dec 2026 ('Valid for credit through').",
+      "free_statement": "Medscape: 'There are no fees for participating in or receiving credit for this online educational activity.'",
+      "free_evidence": "row_specific"
     },
     {
       "id": "medscape-iga-nephropathy-baff-april",
@@ -977,7 +1506,9 @@
       "prestige_rank": 2,
       "prestige_basis": "Published by Medscape Education, an ACCME/ACPE/ANCC jointly accredited provider.",
       "credit_expires": null,
-      "credit_expires_note": "The activity page did not render a 'Valid for credit through' line on 10 Dec 2026, so no expiry is recorded; the row is undated until it is re-read."
+      "credit_expires_note": "The activity page did not render a 'Valid for credit through' line on 10 Dec 2026, so no expiry is recorded; the row is undated until it is re-read.",
+      "free_statement": "Medscape: 'There are no fees for participating in or receiving credit for this online educational activity.'",
+      "free_evidence": "row_specific"
     },
     {
       "id": "medscape-mitral-regurgitation-structural-heart",
@@ -1003,7 +1534,9 @@
       "prestige_rank": 2,
       "prestige_basis": "Published by Medscape Education, an ACCME/ACPE/ANCC jointly accredited provider.",
       "credit_expires": "2027-11-25",
-      "credit_expires_note": "Expiry read from the activity page in a browser on 10 Dec 2026 ('Valid for credit through')."
+      "credit_expires_note": "Expiry read from the activity page in a browser on 10 Dec 2026 ('Valid for credit through').",
+      "free_statement": "Medscape: 'There are no fees for participating in or receiving credit for this online educational activity.'",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-angioplasty-in-the-modern-era-clinical-triage-and-risk-mitigatio",
@@ -1029,7 +1562,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-02-10",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-comprehensive-weight-management-pharmacology-diets-and-communica",
@@ -1055,7 +1590,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2027-05-06",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-cracking-the-code-of-cholesterol-mastering-non-statin-therapies-",
@@ -1081,7 +1618,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2027-09-25",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-cyclosporiasis-exposure-history-and-diagnostic-testing",
@@ -1107,7 +1646,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-29",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-cyclosporiasis-reporting-prevention-and-patient-counseling",
@@ -1133,7 +1674,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-29",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-diagnosing-ibs-and-planning-initial-care",
@@ -1159,7 +1702,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-early-activity-after-concussion-relative-rest-exercise-prescript",
@@ -1185,7 +1730,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-empowering-the-future-of-nursing-strategies-and-innovations-in-o",
@@ -1211,7 +1758,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": null,
-      "credit_expires_note": "AchieveCE course page prints no expiration date (read 10 Dec 2026): the page only says the course stays in your account until its expiration date."
+      "credit_expires_note": "AchieveCE course page prints no expiration date (read 10 Dec 2026): the page only says the course stays in your account until its expiration date.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-from-paycheck-to-prosperity-harnessing-the-power-of-financial-we",
@@ -1237,7 +1786,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": null,
-      "credit_expires_note": "AchieveCE course page prints no expiration date (read 10 Dec 2026): the page only says the course stays in your account until its expiration date."
+      "credit_expires_note": "AchieveCE course page prints no expiration date (read 10 Dec 2026): the page only says the course stays in your account until its expiration date.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-health-misinformation-on-social-media-recognize-appraise-respond",
@@ -1263,7 +1814,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-ibs-diagnostic-criteria-and-common-comorbidities",
@@ -1289,7 +1842,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-ibs-mechanisms-the-gut-brain-connection",
@@ -1315,7 +1870,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-persisting-symptoms-and-special-populations-in-concussion-care",
@@ -1341,7 +1898,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-pharmacologic-management-of-irritable-bowel-syndrome-in-adults",
@@ -1367,7 +1926,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-physical-health-effects-of-screen-and-social-media-use",
@@ -1393,7 +1954,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-recognizing-and-assessing-concussion-red-flags-time-appropriate-",
@@ -1419,7 +1982,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-recognizing-cyclosporiasis-transmission-and-clinical-presentatio",
@@ -1445,7 +2010,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-24",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-safe-social-media-use-counseling-and-clinical-practice-strategie",
@@ -1471,7 +2038,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-social-media-and-mental-health",
@@ -1497,7 +2066,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-sport-related-concussion-definition-pathophysiology-and-early-re",
@@ -1523,33 +2094,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
-    },
-    {
-      "id": "achievece-the-role-of-vitamins-in-oral-health",
-      "title": "The Role of Vitamins in Oral Health",
-      "provider": "AchieveCE",
-      "country": "United States",
-      "online": true,
-      "level": "nurse",
-      "language": "English",
-      "duration": "2 hours",
-      "duration_hours": 2.0,
-      "certificate": "Instant certificate of completion, downloadable from the learner's account at no charge",
-      "certificate_free": true,
-      "accredited_by": "AchieveCE (ANCC Provider ID P0982)",
-      "accreditation_note": "AchieveCE is an approved provider of nursing continuing professional development by the American Nurses Credentialing Center's Commission on Accreditation (ANCC Provider ID P0982). Course page, read 8 Dec 2026: 'provides 2 contact hours of continuing education credit upon successful completion'; 'Is this course accredited? Yes, this course is accredited by Dentistry, Nursing, Pharmacy'; 'Yes, you will receive a certificate of completion immediately after finishing the course and passing the assessment'; price shown as 'Free'.",
-      "covers": "Oral health",
-      "who_can_apply": "Free account on AchieveCE; course and certificate cost nothing.",
-      "cost": "Free",
-      "topics": "Oral health",
-      "url": "https://achievece.com/courses/the-role-of-vitamins-in-oral-health",
-      "direct_link": "https://achievece.com/courses/the-role-of-vitamins-in-oral-health",
-      "last_checked": "2026-12-08",
-      "prestige_rank": 4,
-      "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
-      "credit_expires": "2029-06-21",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "achievece-treating-cyclosporiasis-tmp-smx-medication-safety-and-special-po",
@@ -1575,7 +2122,9 @@
       "prestige_rank": 4,
       "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
       "credit_expires": "2029-11-29",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "AchieveCE course title carries 'Free 1 Hr CE'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-risk-associated-with-non-sterile-glove-use-free",
@@ -1601,7 +2150,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2028-07-28",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-environmental-infection-control-a-focus-on-high-t",
@@ -1627,7 +2178,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2028-09-01",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-what-is-hand-hygiene-free",
@@ -1653,7 +2206,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2028-03-29",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-the-basic-science-of-viruses-free",
@@ -1679,7 +2234,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2028-07-08",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-the-concept-of-infection-control-free",
@@ -1705,7 +2262,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2028-09-01",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-multi-dose-vial-infection-prevention-practices-fr",
@@ -1731,7 +2290,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2028-01-24",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-injection-safety-a-focus-on-infection-prevention-",
@@ -1757,7 +2318,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2028-01-24",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-how-respiratory-viruses-spread-from-surfaces-to-pe",
@@ -1783,7 +2346,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2028-07-28",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-how-do-viruses-cause-infection-free",
@@ -1809,7 +2374,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2028-07-08",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-antimicrobial-resistance",
@@ -1835,7 +2402,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2029-02-26",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-nwbp-training",
@@ -1861,7 +2430,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2029-07-06",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-nwbp-preview",
@@ -1887,7 +2458,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2029-04-27",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-nwbp-leader",
@@ -1913,7 +2486,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2029-10-01",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-mhtp-s4-e1-6",
@@ -1939,7 +2514,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2027-11-20",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-mhtp-s4-e7-12",
@@ -1965,7 +2542,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2028-06-13",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-veterans-health",
@@ -1991,7 +2570,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2029-06-15",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-syn-ai-nursing",
@@ -2017,7 +2598,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2028-12-05",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-syn-unequal-care-invisible-barriers",
@@ -2043,7 +2626,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2029-07-30",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-workplace-violence",
@@ -2069,7 +2654,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2029-08-01",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-economic-value-of-nurses",
@@ -2095,7 +2682,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2029-05-04",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-2023-nurses-month-free-webinar",
@@ -2121,7 +2710,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2028-05-17",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-syn-community-rural-health",
@@ -2147,7 +2738,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2029-03-02",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-syn-nursing-judgement-beyond-bedside",
@@ -2173,7 +2766,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2029-11-02",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "ana-virtual-nursing-principles",
@@ -2199,7 +2794,9 @@
       "prestige_rank": 2,
       "prestige_basis": "American Nurses Association, accredited with distinction by the ANCC Commission on Accreditation.",
       "credit_expires": "2028-12-15",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "ANA store price $0.00 for both list and member price.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "apna-emerging-threats-in-oud",
@@ -2225,7 +2822,9 @@
       "prestige_rank": 3,
       "prestige_basis": "Published by the American Psychiatric Nurses Association, accredited as a provider of nursing continuing professional development by the ANCC Commission on Accreditation.",
       "credit_expires": "2029-07-01",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "APNA: 'Start earning contact hours on your schedule with free sessions for all psychiatric-mental health nurses'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "apna-postpartum-oud-care",
@@ -2251,7 +2850,9 @@
       "prestige_rank": 3,
       "prestige_basis": "Published by the American Psychiatric Nurses Association, accredited as a provider of nursing continuing professional development by the ANCC Commission on Accreditation.",
       "credit_expires": "2029-04-15",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "APNA: 'Start earning contact hours on your schedule with free sessions for all psychiatric-mental health nurses'.",
+      "free_evidence": "row_specific"
     },
     {
       "id": "apna-adolescent-stimulant-misuse",
@@ -2277,7 +2878,9 @@
       "prestige_rank": 3,
       "prestige_basis": "Published by the American Psychiatric Nurses Association, accredited as a provider of nursing continuing professional development by the ANCC Commission on Accreditation.",
       "credit_expires": "2029-06-01",
-      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026."
+      "credit_expires_note": "Expiry read from the provider's own page on 10 Dec 2026.",
+      "free_statement": "APNA: 'Start earning contact hours on your schedule with free sessions for all psychiatric-mental health nurses'.",
+      "free_evidence": "row_specific"
     }
   ],
   "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit."
