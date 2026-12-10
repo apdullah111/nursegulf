@@ -2204,8 +2204,19 @@ function Mistakes({ bank, track, store, startExam, go }: any) {
   const count = items.length;
   const spec = SPECS[track];
   const minutes = Math.max(10, Math.min(spec.parts.reduce((n: number, p: any) => n + p.minutes, 0), count * 1.5));
-  const reason = (m: any) =>
-    (m.days || []).length === 0 ? 'needs two correct answers, on two different days' : 'needs one more correct, on another day';
+  /* The row has to say what state the item is in, not leave the count to imply it. A reader who
+     has just answered this correctly sees it listed and would read the listing as "still wrong"
+     unless the row says otherwise. The rule is unchanged: one correct today, one more on another
+     day, and a miss wipes the streak. */
+  const reason = (m: any) => {
+    const days: string[] = m.days || [];
+    if (!days.length) return 'needs two correct answers, on two different days';
+    const last = m.lastCorrectAt || 0;
+    const when = last && dayKey(last) === dayKey(Date.now())
+      ? 'answered correctly today'
+      : `answered correctly on ${days[days.length - 1]}`;
+    return `${when} - one more correct on another day clears it`;
+  };
 
   return (
     <>
