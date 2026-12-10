@@ -334,10 +334,10 @@
    "item_type": "mcq",
    "stem": "A client with high blood pressure asks about diet. Which advice is most useful?",
    "options": [
-    "Eat more processed meat for protein",
+    "Eat more processed meat for protein and add salt to give the food more flavour",
     "Reduce salt, including processed and tinned foods, and eat more fruit and vegetables",
-    "Add salt to food to replace what is lost in sweat",
-    "Drink only soft drinks instead of water"
+    "Add salt to food to replace what is lost in sweat during the day at work",
+    "Drink only soft drinks instead of water because they contain fluid as well"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -738,7 +738,7 @@
    "topic": "specimen_and_test_matrix",
    "difficulty": "medium",
    "item_type": "matrix",
-   "stem": "For each specimen, decide whether the nurse must collect it before or after the prescribed treatment starts. The matrix marks the specimen that must be collected before treatment.",
+   "stem": "For each specimen, decide whether the nurse must collect it before or after the prescribed treatment starts.",
    "options": [
     "A sputum sample for culture from a client about to start antibiotics",
     "A urine sample for a routine dipstick from a client with no symptoms",
@@ -779,6 +779,10 @@
     "A repeat haemoglobin after transfusion is taken afterwards, by design.",
     "A routine dipstick in a client without symptoms does not depend on treatment timing.",
     "A culture taken after antibiotics have started can miss the organism, so that specimen cannot wait."
+   ],
+   "correct_indices": [
+    0,
+    2
    ]
   }
  ]

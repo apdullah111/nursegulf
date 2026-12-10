@@ -144,8 +144,8 @@
    "item_type": "mcq",
    "stem": "How should the nurse handle clean linen on the trolley?",
    "options": [
-    "Store it next to the soiled linen skip",
-    "Place it on the floor while making the bed",
+    "Store it on a trolley next to the soiled linen skip in the sluice room there",
+    "Place it on the floor beside the bed while she makes the bed up again for him",
     "Carry it against the uniform with the corner in the mouth for extra hands",
     "Keep it covered and carry it against the uniform, not on the floor or against soiled items"
    ],
@@ -249,9 +249,9 @@
    "stem": "A parent asks why a newborn hearing test is offered before discharge. What does the nurse explain?",
    "options": [
     "Finding a hearing problem early lets support and language development start as soon as possible",
-    "The test is only for babies with a family history",
-    "The test proves the baby will never have hearing problems",
-    "The test replaces the need for later checks"
+    "The test is only for the babies who have a family history of deafness at home",
+    "The test proves that the baby will never have any hearing problems in later life",
+    "The test replaces the need for any of the later hearing checks done at school age"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -697,7 +697,7 @@
     "A client who is due a routine dressing change on a clean wound",
     "A client whose tracheostomy tube has just been changed and who is coughing"
    ],
-   "correct_index": 3,
+   "correct_index": 1,
    "explanation_correct": "A new tracheostomy change with coughing and a client with new chest pain and a rising score need experienced assessment, while personal care and a routine dressing change can be done by any trained member of staff.",
    "key_point": "Assign experience to airway risk and new chest pain.",
    "interaction": {
@@ -730,6 +730,10 @@
     "Help with a shower is personal care within the trained role.",
     "A routine dressing change on a clean wound is within the trained role.",
     "A tracheostomy change with new coughing needs airway assessment by an experienced nurse."
+   ],
+   "correct_indices": [
+    1,
+    3
    ]
   },
   {

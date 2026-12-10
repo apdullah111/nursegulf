@@ -682,14 +682,14 @@
    "topic": "infection_prevention_matrix",
    "difficulty": "medium",
    "item_type": "matrix",
-   "stem": "For each action, decide whether it prevents infection or does not. The matrix marks the action that prevents infection.",
+   "stem": "For each action, decide whether it prevents infection or does not.",
    "options": [
     "Cleaning a shared blood pressure cuff between clients",
     "Wearing gloves for one client and then the next without changing them",
     "Cleaning hands with alcohol gel before touching a client",
     "Leaving a wound dressing open to the air on a busy ward"
    ],
-   "correct_index": 2,
+   "correct_index": 0,
    "explanation_correct": "Hand hygiene and cleaning shared equipment break the chain of transmission, while reusing gloves and leaving a wound open allow organisms to spread.",
    "key_point": "Infection prevention: clean hands and clean equipment.",
    "interaction": {
@@ -722,6 +722,10 @@
     "Reusing gloves between clients carries organisms from one to the next.",
     "An open wound on a busy ward is exposed to contamination.",
     "Gloves worn for one client and then the next spread organisms between them."
+   ],
+   "correct_indices": [
+    0,
+    2
    ]
   }
  ]

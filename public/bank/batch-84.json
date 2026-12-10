@@ -64,10 +64,10 @@
    "item_type": "mcq",
    "stem": "A client is nauseated and has vomited once after surgery. What should the nurse do?",
    "options": [
-    "Give him a large drink to settle his stomach",
-    "Ignore it because vomiting is expected after surgery",
+    "Give him a large glass of cold water to settle his stomach after all that vomiting",
+    "Ignore it because vomiting once is expected after surgery with a general anaesthetic",
     "Position him safely, give the prescribed antiemetic and check whether pain relief is contributing",
-    "Lay him flat on his back so that he can rest after vomiting"
+    "Lay him flat on his back with his head low so that he can rest after all the vomiting"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -570,7 +570,7 @@
    "topic": "newborn_findings_matrix",
    "difficulty": "medium",
    "item_type": "matrix",
-   "stem": "For each finding in a baby on day two, decide whether it is expected or needs reporting. The matrix marks the finding that needs reporting.",
+   "stem": "For each finding in a baby on day two, decide whether it is expected or needs reporting.",
    "options": [
     "Grunting with a respiratory rate of 70/min",
     "Mild jaundice on the face on day two",
@@ -578,7 +578,7 @@
     "A temperature of 36.2 C with cool feet and poor feeding"
    ],
    "correct_index": 0,
-   "explanation_correct": "Grunting with a fast breathing rate and a cold baby who is not feeding need reporting, while meconium on the first day and mild facial jaundice on day two are expected findings.",
+   "explanation_correct": "Two rows need reporting: grunting with a respiratory rate of 70/min, and a temperature of 36.2 C with cool feet and poor feeding. Meconium on the first day and mild facial jaundice on day two are expected findings.",
    "key_point": "Newborn: grunting and cold with poor feeding need reporting.",
    "interaction": {
     "kind": "matrix",
@@ -610,6 +610,10 @@
     "Meconium passed in the first day is the normal course.",
     "Mild jaundice appearing on day two is common and monitored.",
     "A cool baby with poor feeding is not an expected finding on day two."
+   ],
+   "correct_indices": [
+    0,
+    3
    ]
   }
  ]

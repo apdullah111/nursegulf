@@ -302,9 +302,9 @@
    "item_type": "mcq",
    "stem": "A client has had an epidural and her legs are still numb. Which action matters most for her safety?",
    "options": [
-    "Let her walk with one nurse holding her arm",
-    "Encourage her to stand to test her legs",
-    "Leave the side rails down so she can get out easily",
+    "Let her walk to the bathroom with one nurse holding her arm all the way",
+    "Encourage her to stand up beside the bed and test whether her legs hold her",
+    "Leave the side rails down so that she can get out of the bed easily by herself",
     "Call for help and use a hoist for any transfer until she has full feeling and strength back"
    ],
    "correct_index": 3,
@@ -1028,7 +1028,7 @@
     "A mild itch with no rash and stable observations",
     "Chills with a rise in temperature and lower back pain"
    ],
-   "correct_index": 2,
+   "correct_index": 0,
    "explanation_correct": "Chills with fever and back pain and any temperature rise during a transfusion are treated as a reaction and stopped, while a mild itch without other change is watched.",
    "key_point": "Transfusion: fever, chills or back pain means stop and report.",
    "interaction": {
@@ -1057,6 +1057,10 @@
     "A mild itch alone with stable observations is monitored closely.",
     "A temperature rise during a transfusion is treated as a reaction.",
     "The chills with back pain are the clearest reason to stop."
+   ],
+   "correct_indices": [
+    0,
+    2
    ]
   }
  ]

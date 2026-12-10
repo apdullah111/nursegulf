@@ -467,9 +467,9 @@
    "item_type": "mcq",
    "stem": "A client is repeatedly trying to climb out of bed. Which action should the nurse take first?",
    "options": [
-    "Apply wrist restraints immediately",
-    "Give a sedative without a prescription",
-    "Ask the family to sit with him all night",
+    "Apply wrist restraints immediately and check on him every hour through the night",
+    "Give a sedative without a prescription so that he sleeps through the night safely",
+    "Ask the family to sit with him all night and take turns holding his hands",
     "Try the least restrictive measures such as a low bed, frequent checks and a bed alarm"
    ],
    "correct_index": 3,
@@ -572,9 +572,9 @@
    "stem": "A 52-year-old asks when he should start screening for colorectal cancer. What does the nurse say?",
    "options": [
     "Screening is recommended from 45 for average risk adults, so he should discuss it now",
-    "Screening starts at 70 for everyone",
-    "Screening starts only when symptoms appear",
-    "Screening is needed only if a relative has had it"
+    "Screening starts at 70 for everyone, whatever their family history has been",
+    "Screening starts only when symptoms appear and the doctor asks for the test",
+    "Screening is needed only if a relative has had it and the risk is therefore high"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -864,7 +864,7 @@
     "Ibuprofen for joint pain",
     "Levothyroxine for hypothyroidism"
    ],
-   "correct_index": 3,
+   "correct_index": 0,
    "explanation_correct": "Levothyroxine and bisphosphonates are absorbed best on an empty stomach, while ibuprofen and metformin are taken with food to reduce stomach upset.",
    "key_point": "Levothyroxine and bisphosphonates: empty stomach.",
    "interaction": {
@@ -897,6 +897,10 @@
     "Ibuprofen is taken with food to protect the stomach lining.",
     "Metformin is taken with meals to reduce gastrointestinal effects.",
     "A bisphosphonate taken with water before breakfast is the empty stomach example, not a food one."
+   ],
+   "correct_indices": [
+    0,
+    3
    ]
   },
   {

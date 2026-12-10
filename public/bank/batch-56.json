@@ -285,7 +285,7 @@
    "correct_indices": [
     2
    ],
-   "explanation_correct": "The two-person check matches the client, the unit and the compatibility label, which prevents a wrong-blood transfusion.",
+   "explanation_correct": "The two-person check matches the client's identity and the unit number against the order, which is what prevents a wrong-blood transfusion.",
    "explanations_wrong": {
     "0": "Nurses do not order blood units, so this is not a check at the bedside.",
     "1": "Warmth does not verify compatibility.",

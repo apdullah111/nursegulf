@@ -907,7 +907,7 @@
     "A client's new confusion with a rising respiratory rate",
     "A client who wants help with a shower"
    ],
-   "correct_index": 2,
+   "correct_index": 1,
    "explanation_correct": "New confusion with a rising breathing rate and a dressing soaked with fresh blood are both signs of deterioration and are escalated at once, while a meal request and help with a shower are managed by the nursing team.",
    "key_point": "Escalate deterioration and bleeding; manage routine requests.",
    "interaction": {
@@ -940,6 +940,10 @@
     "A breakfast request does not need escalation.",
     "Help with a shower is part of routine nursing care.",
     "A dressing soaked with fresh blood is a sign of active bleeding and needs escalation."
+   ],
+   "correct_indices": [
+    1,
+    2
    ]
   },
   {
