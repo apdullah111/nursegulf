@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Refuses to build a site around a jobs feed that is missing, tiny or stale.
+ * Refuses to build a site around a jobs feed that is missing, tiny, stale, or that has quietly lost a
+ * country.
  *
  * Why this exists: the build used to fall back to public/jobs/index.json, which was a two-day-old
  * snapshot of 234 postings. A build with no real feed then shipped that snapshot's numbers - the CV
@@ -12,38 +13,55 @@
  * separates them by a mile. Two days is longer than the daily refresh should ever be late.
  *
  * MIN_ROWS is a dead-feed floor, not a health check: a feed that lost most of its rows overnight is
- * still far above it. So there is a second floor, MIN_FRACTION of the last count this repo stood
- * behind, kept in scripts/jobs-baseline.json. That file is raised by hand
- * (node scripts/jobs-guard.mjs --write-baseline) and never written by a build, because a floor that
- * a bad day can lower is not a floor.
+ * still far above it. So there are three floors, all recorded in scripts/jobs-baseline.json and never
+ * written by a build, because a floor that a bad day can lower is not a floor:
+ *
+ *   1. MIN_FRACTION of the last total this repo stood behind.
+ *   2. the last count of countries with rows.
+ *   3. the last row count of every single country.
+ *
+ * The third is the one that matters. On 10 December Qatar went from 7 rows to none and Oman from 8 to
+ * none, and the total only moved 3,120 to 3,052 - a 17-to-16 count of countries with rows, which a
+ * fraction-based floor waves through. A whole market leaving the feed is exactly what a reader notices
+ * first, and it has to be visible to the build, not only to whoever remembers to ask for a per-country
+ * diff. So every country the baseline records with rows must still have rows.
+ *
+ * THE RULE FOR THE FLOOR (also written into the baseline file): a floor is only ever lowered with a
+ * named per-country reason in the commit, never to silence a failure, and never twice for the same
+ * country without the owner saying so. This script enforces what it can: --write-baseline refuses to
+ * lower any country unless --reason names that country, and refuses a second lowering of the same
+ * country unless --allow-repeat <CODE> is passed, which is the owner's word made explicit in the
+ * command that did it.
  *
  * Satisfy it by putting the collector's real output at public/jobs/index.json before the build (the
  * deploy step copies the repo's jobs/ directory in), or pass --feed <path>. The copy has to happen for
  * this build: a file left over from an earlier one is exactly what this must not accept.
  */
 import fs from 'fs';
-import path from 'path';
 
 const MIN_ROWS = 1000;
 /* The share of the last stood-behind count a feed has to keep. 0.7 fails a feed that lost nearly a
    third of its rows, which is the kind of day this exists to catch, and leaves room for a source
    that genuinely drops a country or two. */
 const MIN_FRACTION = 0.7;
+const MAX_AGE_HOURS = 48;
+const RULE =
+  'The floor is only ever lowered with a named per-country reason in the commit, never to silence a failure, and never twice for the same country without the owner saying so.';
 const BASELINE_FILE = new URL('./jobs-baseline.json', import.meta.url);
+
 let baselineRows = 0;
 let baselineCountries = 0;
+let baselinePerCountry = {};
+let lowerings = [];
 try {
   const b = JSON.parse(fs.readFileSync(BASELINE_FILE, 'utf8'));
   baselineRows = Number(b.rows) || 0;
   baselineCountries = Number(b.countries_with_jobs) || 0;
+  baselinePerCountry = b.countries && typeof b.countries === 'object' ? b.countries : {};
+  lowerings = Array.isArray(b.lowerings) ? b.lowerings : [];
 } catch { /* no baseline committed yet: MIN_ROWS is the only floor */ }
 const floor = Math.max(MIN_ROWS, Math.ceil(baselineRows * MIN_FRACTION));
-/* Coverage is a different signal from volume, so it gets its own floor and a stricter one. Rows move
-   for good reasons (a board is excluded, a tenant is added). A country with rows going to zero means a
-   whole market left the feed, which is the failure a reader would notice first, so the recorded count
-   of countries with rows is a hard floor rather than a fraction of itself. It is raised by hand in
-   scripts/jobs-baseline.json like the row floor, and never written by a build. */
-const MAX_AGE_HOURS = 48;
+
 /* Only the file the copy step placed for THIS build. dist/ is deliberately not a candidate: a stale
    dist from an earlier build holds the real feed and passes both checks, so it would vouch for a feed
    that has stopped updating while everything reports green. */
@@ -82,11 +100,15 @@ try {
 }
 
 const countries = Array.isArray(feed?.countries) ? feed.countries : [];
-const rows = countries.reduce(
-  (n, c) => n + (Number(c?.count) || (Array.isArray(c?.jobs) ? c.jobs.length : 0)),
-  0
-);
-const withJobs = countries.filter((c) => (Number(c?.count) || 0) > 0).length;
+const countOf = (c) => Number(c?.count) || (Array.isArray(c?.jobs) ? c.jobs.length : 0);
+const rows = countries.reduce((n, c) => n + countOf(c), 0);
+const withJobs = countries.filter((c) => countOf(c) > 0).length;
+const perCountry = {};
+for (const c of countries) {
+  const code = typeof c?.code === 'string' ? c.code : null;
+  if (!code) continue;
+  perCountry[code] = countOf(c);
+}
 const generatedAt = typeof feed?.generated_at === 'string' ? feed.generated_at : '';
 const at = Date.parse(generatedAt);
 const ageHours = Number.isNaN(at) ? null : (Date.now() - at) / 36e5;
@@ -95,16 +117,79 @@ const facts = `path=${file} rows=${rows} countries=${countries.length} with_jobs
 
 if (argv.includes('--write-baseline')) {
   const reasonArg = argv.indexOf('--reason');
-  let reason = '';
-  if (reasonArg >= 0 && argv[reasonArg + 1]) reason = argv[reasonArg + 1];
-  else {
-    try { reason = JSON.parse(fs.readFileSync(BASELINE_FILE, 'utf8')).reason || ''; } catch { /* none */ }
+  const reason = reasonArg >= 0 && argv[reasonArg + 1] ? argv[reasonArg + 1] : '';
+  const repeatArg = argv.indexOf('--allow-repeat');
+  const allowRepeat = repeatArg >= 0 && argv[repeatArg + 1] ? String(argv[repeatArg + 1]).toUpperCase() : null;
+
+  /* What this write moves, country by country. Two different things, and the rule treats them
+     differently: a country that EMPTIES is a market leaving the feed and needs a named reason in the
+     commit, while a country that merely shrinks is drift the history records for a human to read. */
+  const emptied = [];
+  const shrank = [];
+  for (const [code, was] of Object.entries(baselinePerCountry)) {
+    const now = perCountry[code] ?? 0;
+    if (Number(was) > now) shrank.push({ code, was: Number(was), now });
+    if (Number(was) > 0 && now === 0) emptied.push({ code, was: Number(was), now });
+  }
+  const emptiedBefore = new Set(
+    lowerings
+      .filter((l) => String(l?.kind || 'emptied') === 'emptied')
+      .map((l) => String(l?.country || '').toUpperCase())
+  );
+  const problems = [];
+  if (emptied.length && !reason.trim()) {
+    problems.push(`this write empties ${emptied.map((d) => d.code).join(', ')} and carries no --reason; a named per-country reason is required.`);
+  }
+  for (const d of emptied) {
+    const named = new RegExp(`(^|[^A-Za-z])${d.code}([^A-Za-z]|$)`).test(reason);
+    if (reason.trim() && !named) problems.push(`the reason does not name ${d.code} (${d.was} rows -> none).`);
+    if (emptiedBefore.has(d.code) && allowRepeat !== d.code) {
+      problems.push(`${d.code} has emptied before; emptying it again needs --allow-repeat ${d.code} and the owner's word.`);
+    }
+  }
+  if (problems.length) {
+    console.error('jobs-guard: the floor was NOT written.');
+    for (const p of problems) console.error('  ' + p);
+    console.error(`  RULE: ${RULE}`);
+    process.exit(1);
+  }
+
+  const now = new Date().toISOString();
+  const history = lowerings.slice();
+  for (const d of shrank) {
+    history.push({
+      country: d.code,
+      was: d.was,
+      now: d.now,
+      kind: d.now === 0 ? 'emptied' : 'shrank',
+      at: generatedAt || now,
+      reason: d.now === 0 ? reason.trim() : '',
+    });
   }
   fs.writeFileSync(
     BASELINE_FILE,
-    JSON.stringify({ rows, countries_with_jobs: withJobs, generated_at: generatedAt, written_at: new Date().toISOString(), reason }, null, 2) + '\n'
+    JSON.stringify(
+      {
+        rows,
+        countries_with_jobs: withJobs,
+        countries: perCountry,
+        lowerings: history,
+        rule: RULE,
+        generated_at: generatedAt,
+        written_at: now,
+        reason,
+      },
+      null,
+      2
+    ) + '\n'
   );
-  console.log(`jobs-guard: baseline written at ${rows} rows (${facts})`);
+  console.log(
+    `jobs-guard: baseline written at ${rows} rows, ${withJobs} countries with rows, ${Object.keys(perCountry).length} countries recorded` +
+      (shrank.length
+        ? `; moved ${shrank.map((d) => `${d.code} ${d.was}->${d.now}${d.now === 0 ? ' (emptied)' : ''}`).join(', ')}`
+        : '; no country moved down') +
+      ` (${facts})`
+  );
   process.exit(0);
 }
 
@@ -116,10 +201,24 @@ if (rows < floor) {
   );
   process.exit(1);
 }
+const emptied = Object.entries(baselinePerCountry)
+  .filter(([code, was]) => Number(was) > 0 && (perCountry[code] ?? 0) === 0)
+  .map(([code, was]) => `${code} ${was} -> 0`);
+if (emptied.length) {
+  console.error(
+    `jobs-guard: ${emptied.length === 1 ? 'a country has' : 'countries have'} gone from rows to none: ${emptied.join(', ')}.` +
+      `\n  A country losing every row is a market leaving the feed, which the total does not show. If that is intended,` +
+      `\n  re-record the floor for that country with a named reason:` +
+      `\n    node scripts/jobs-guard.mjs --write-baseline --reason "..."` +
+      `\n  RULE: ${RULE}` +
+      `\n  ${facts}`
+  );
+  process.exit(1);
+}
 if (baselineCountries && withJobs < baselineCountries) {
   console.error(
     `jobs-guard: the feed holds rows for ${withJobs} countries, down from ${baselineCountries} recorded in scripts/jobs-baseline.json.` +
-      `\n  A country with rows going to zero means a whole market left the feed. If that is intended, re-record the baseline by hand.\n  ${facts}`
+      `\n  ${facts}`
   );
   process.exit(1);
 }
@@ -132,4 +231,4 @@ if (ageHours > MAX_AGE_HOURS) {
   process.exit(1);
 }
 
-console.log(`jobs-guard ok: ${facts}`);
+console.log(`jobs-guard ok: ${facts}; every recorded country still has rows (${Object.keys(baselinePerCountry).length} recorded)`);
