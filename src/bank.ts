@@ -344,6 +344,13 @@ const KEY_API = () => {
 };
 
 const keyLoaded = new Set<string>();
+/* The key itself, not just the fact that one arrived. The bank is rebuilt whenever a batch or a
+   track's first pass lands (App.tsx replaces bank on loadBank()/loadBankSection), and a rebuild
+   makes new item objects. "Loaded" was tracked by id alone, so a new object for an id whose key had
+   already arrived was told its key was loaded and given nothing: the results screen then graded a
+   right answer as wrong while the row written at submit, on the old object, said ok true. The
+   payload is kept and re-applied to whichever object asks. */
+const keyCache = new Map<string, any>();
 const keyPending = new Map<string, Promise<boolean>>();
 const keyListeners = new Set<() => void>();
 
@@ -382,6 +389,7 @@ function applyKey(item: Item, k: any) {
     });
   }
   if (Array.isArray(k.icol) && item.interaction) item.interaction = { ...item.interaction, correct: k.icol.map((n: any) => Number(n)) };
+  keyCache.set(item.id, k);
   keyLoaded.add(item.id);
 }
 
@@ -390,7 +398,12 @@ function applyKey(item: Item, k: any) {
     marking an answer against an empty key. */
 export function ensureKey(item: Item): Promise<boolean> {
   if (!item || !item.id) return Promise.resolve(false);
-  if (keyLoaded.has(item.id)) return Promise.resolve(true);
+  if (keyLoaded.has(item.id)) {
+    /* Re-apply on every ask: this object may be a rebuild of one that already had the key. */
+    const held = keyCache.get(item.id);
+    if (held) applyKey(item, held);
+    return Promise.resolve(true);
+  }
   const started = keyPending.get(item.id);
   if (started) return started;
   const api = KEY_API();
