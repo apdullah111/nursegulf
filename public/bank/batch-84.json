@@ -41,7 +41,7 @@
     "Apply a cream and say nothing until the review",
     "Give the next dose and see whether the rash settles",
     "Report it at once and record the reaction and the medicine involved",
-    "Stop all his other medicines at the same time"
+    "Stop all his other medicines at the same time without asking anyone's advice"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -283,9 +283,9 @@
    ],
    "explanation_correct": "An unclear prescription is clarified with the prescriber and corrected, because a guess is how a serious error happens.",
    "explanations_wrong": {
+    "0": "Giving first and documenting later leaves the client exposed.",
     "1": "Guessing a dose from the usual range is unsafe.",
-    "2": "A second opinion on handwriting does not make the prescription clear.",
-    "0": "Giving first and documenting later leaves the client exposed."
+    "2": "A second opinion on handwriting does not make the prescription clear."
    },
    "key_point": "Unclear prescription: clarify with the prescriber and get it corrected.",
    "id": "gulf-1290"

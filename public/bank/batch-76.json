@@ -144,7 +144,7 @@
    "options": [
     "Give oxygen only when the client is unconscious",
     "Keep the saturation between 88% and 92% using controlled oxygen",
-    "Keep the saturation above 98% at all times",
+    "Keep the saturation above 98% at all times with a high-flow mask",
     "Use a tight mask at the highest flow available"
    ],
    "correct_index": 1,
@@ -610,8 +610,8 @@
    "item_type": "mcq",
    "stem": "Why does discharge planning start on the day of admission rather than at the end of the stay?",
    "options": [
-    "Because the paperwork is easier to complete early",
-    "Because the bed is needed for someone else",
+    "Because the paperwork is easier to complete at the start",
+    "Because the bed is needed for another patient as soon as possible",
     "Because the home needs, equipment and follow-up take time to arrange safely",
     "Because clients change their minds about going home"
    ],
@@ -621,8 +621,8 @@
    ],
    "explanation_correct": "Arranging equipment, support and follow-up takes time, and starting early prevents a rushed or unsafe discharge.",
    "explanations_wrong": {
-    "1": "Bed pressure is not the reason planning starts early.",
     "0": "Paperwork is a by-product, not the purpose.",
+    "1": "Bed pressure is not the reason planning starts early.",
     "3": "Planning early is about safety, not about second thoughts."
    },
    "key_point": "Discharge planning starts at admission.",

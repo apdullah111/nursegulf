@@ -75,9 +75,9 @@
    ],
    "explanation_correct": "Large weight gains between sessions mean fluid overload, which strains the heart and makes dialysis removal unsafe, so it is reported and limits reinforced.",
    "explanations_wrong": {
-    "3": "Extra fluid worsens overload before dialysis.",
     "0": "Removing large volumes quickly causes hypotension and cramps.",
-    "2": "More fluid increases the risk of pulmonary oedema."
+    "2": "More fluid increases the risk of pulmonary oedema.",
+    "3": "Extra fluid worsens overload before dialysis."
    },
    "key_point": "Dialysis: a big weight gain means report and reinforce limits.",
    "id": "gulf-0801"
@@ -168,7 +168,7 @@
    "item_type": "mcq",
    "stem": "A patient with type 2 diabetes has a glucose of 780 mg/dL, profound dehydration and drowsiness without significant ketones. What is the priority?",
    "options": [
-    "A diuretic to reduce the glucose",
+    "A diuretic given first to bring the glucose level down quickly",
     "A large bolus of insulin before any fluid",
     "Fluid resuscitation as prescribed with careful monitoring",
     "Oral fluids to correct the deficit quickly"
@@ -221,7 +221,7 @@
    "stem": "Which precautions are needed for a patient with hepatitis B?",
    "options": [
     "No precautions because it is not transmissible",
-    "Droplet precautions for the first 24 hours",
+    "Droplet precautions for the whole of the first 24 hours of the admission",
     "Standard precautions with attention to blood and body fluid exposure",
     "Airborne precautions for the whole admission"
    ],
@@ -247,9 +247,9 @@
    "stem": "A patient with HIV asks why the medicines must be taken at the same time each day. Which answer is correct?",
    "options": [
     "Keeping steady levels stops the virus multiplying and reduces resistance",
-    "Taking them at the same time cures the infection",
-    "Irregular dosing has no effect on the treatment",
-    "It only matters for remembering the tablets"
+    "Taking them at the same time every day cures the infection completely",
+    "Irregular dosing has no effect at all on the treatment",
+    "It only matters for remembering to take the tablets"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -376,9 +376,9 @@
    "item_type": "mcq",
    "stem": "A mother says her newborn is too sleepy to feed. Which advice is correct?",
    "options": [
-    "Let him sleep through and feed only when he cries",
+    "Let him sleep through and feed only when he cries loudly",
     "Wake him for feeds using feeding cues and check nappies and weight",
-    "Give water instead of milk until he wakes",
+    "Give him water instead of milk until he wakes up",
     "Feed him only twice a day until he is more awake"
    ],
    "correct_index": 1,
@@ -405,7 +405,7 @@
     "Advise her to stop caring for the baby until it heals",
     "Report the findings and prepare for a wound swab as prescribed",
     "Reassure her that wound redness is expected at this stage",
-    "Apply a tight binder over the wound"
+    "Apply a tight binder firmly over the wound"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -483,7 +483,7 @@
     "Two wet nappies a day with dark, strong-smelling urine",
     "Six or more wet nappies a day with pale urine by day five",
     "Weight loss continuing beyond the second week",
-    "No wet nappies but a content baby"
+    "No wet nappies at all but a content baby"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -506,8 +506,8 @@
    "item_type": "mcq",
    "stem": "A pregnant woman has nausea but is managing small meals and fluids. Which advice is correct?",
    "options": [
-    "Take a strong antiemetic without asking",
-    "Eat one large meal in the evening",
+    "Take a strong antiemetic without asking anyone",
+    "Eat one large meal in the evening instead",
     "Eat small frequent meals and sip fluids through the day",
     "Avoid all fluids until the nausea settles"
    ],
@@ -716,8 +716,8 @@
    "options": [
     "Report it as a near miss so the process can be improved",
     "Record it in the patient's notes as an error",
-    "Mention it to colleagues only",
-    "Say nothing because no harm occurred"
+    "Mention it to a few of her colleagues only",
+    "Say nothing at all because no harm occurred"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -725,9 +725,9 @@
    ],
    "explanation_correct": "A near miss is reported so the system weakness that nearly caused harm is corrected before a patient is hurt.",
    "explanations_wrong": {
-    "3": "Silence loses the chance to fix the process.",
     "1": "A near miss with no administration is not recorded as an error in the patient's notes.",
-    "2": "Informal discussion does not reach the reporting system."
+    "2": "Informal discussion does not reach the reporting system.",
+    "3": "Silence loses the chance to fix the process."
    },
    "key_point": "Near miss: report it so the system is fixed.",
    "id": "gulf-0826"
@@ -740,9 +740,9 @@
    "item_type": "mcq",
    "stem": "A patient's early warning score has risen from 2 to 6. What should the nurse do?",
    "options": [
-    "Repeat the observations in four hours",
+    "Repeat the observations again in about four hours' time",
     "Escalate to the medical team at once using the score and observations",
-    "Wait for the routine review in the morning",
+    "Wait for the routine medical review in the morning",
     "Give oxygen and record the score without escalation"
    ],
    "correct_index": 1,
@@ -766,7 +766,7 @@
    "item_type": "mcq",
    "stem": "A patient who speaks little Arabic needs to consent to a procedure. What should the nurse arrange?",
    "options": [
-    "Consent taken through gestures",
+    "Consent taken through gestures and nodding",
     "A leaflet in his language instead of a discussion",
     "A relative to interpret the risks and benefits",
     "A trained interpreter, with the discussion held in private"

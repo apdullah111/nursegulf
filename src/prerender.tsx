@@ -115,7 +115,9 @@ export function appRouteBlock(id: string): string | null {
      is seeded by setCatalogueFeeds below, so this render has the rows the client will have. */
   if (id === 'courses') return renderToStaticMarkup(<Courses part="courses" onPart={() => {}} />);
   if (id === 'events') return renderToStaticMarkup(<Courses part="events" onPart={() => {}} />);
-  if (id === 'diplomas') return renderToStaticMarkup(<Courses part="diplomas" onPart={() => {}} />);
+  /* /diplomas/ is a redirect to /courses/: the HTML carries the courses list, so no URL ever prints
+     "there are none yet" and then flips to the not-found page once JavaScript runs. */
+  if (id === 'diplomas') return renderToStaticMarkup(<Courses part="courses" onPart={() => {}} />);
   return null;
 }
 

@@ -1,459 +1,457 @@
 {
  "counts_note": "Not a count of the bank. This counts block is a stale export-time tally and disagrees with the items in this same file; the items are complete. The bank size is the counts in bank/index.json.",
-  "batch_id": "batch-103",
-  "generated_at": "2026-12-08T14:50:00+02:00",
-  "title": "NurseBank batch 103",
-  "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN. This batch fills gaps left in batch 102: bar-code medication administration and clinical decision support with alert fatigue (nursing informatics), airborne precautions, notifiable disease and immunisation contraindications (community nursing), and tonsillectomy care and undescended testis (paediatric surgical). Each item records its source, licence and the sentence or fact it tests in its source field.",
-  "blueprints": {
-    "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40% (medical, surgical, critical care, community nursing, mental/psychiatric), Maternal-Child Nursing 30% (maternity, gynaecology, neonatal, paediatric medical, paediatric surgical), Nursing Fundamentals 20%, Nursing Management and Leadership 10% (including nursing informatics). 200 four-option MCQs, two 100-item parts of 120 minutes.",
-    "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029). No NCLEX items in this batch."
+ "batch_id": "batch-103",
+ "generated_at": "2026-12-08T14:50:00+02:00",
+ "title": "NurseBank batch 103",
+ "disclaimer": "Original practice items written to the published exam blueprint. These are not past exam questions, are not reproduced from any exam or commercial question bank, and are not endorsed by or affiliated with SCFHS or NCSBN. This batch fills gaps left in batch 102: bar-code medication administration and clinical decision support with alert fatigue (nursing informatics), airborne precautions, notifiable disease and immunisation contraindications (community nursing), and tonsillectomy care and undescended testis (paediatric surgical). Each item records its source, licence and the sentence or fact it tests in its source field.",
+ "blueprints": {
+  "gulf": "SNLE (SCFHS applicant guide, 2025): Adult Nursing 40% (medical, surgical, critical care, community nursing, mental/psychiatric), Maternal-Child Nursing 30% (maternity, gynaecology, neonatal, paediatric medical, paediatric surgical), Nursing Fundamentals 20%, Nursing Management and Leadership 10% (including nursing informatics). 200 four-option MCQs, two 100-item parts of 120 minutes.",
+  "nclex": "2026 NCLEX-RN Test Plan (NCSBN, effective 1 Apr 2026 - 31 Mar 2029). No NCLEX items in this batch."
+ },
+ "items": [
+  {
+   "id": "gulf-1328",
+   "track": "gulf",
+   "section": "management",
+   "topic": "nursing_informatics",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse scans the client's wristband and then the unit-dose package at the bedside. The device displays an error message saying the medication is not due for another hour. What is the nurse's best action?",
+   "options": [
+    "Give the medication because it is the right drug for the right client",
+    "Stop and investigate the medication administration process before giving anything",
+    "Document it as given and record an earlier time for it",
+    "Return to the medication room and scan a different package"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "The bedside device raises an error when the medication or the time is wrong, and the nurse is expected to stop and investigate the administration process whenever an error is received.",
+   "explanations_wrong": {
+    "0": "A right drug at the wrong time is still an error; the alert exists to catch exactly this.",
+    "2": "Documenting a dose that has not been given is a false record and hides the discrepancy.",
+    "3": "Swapping the package to get past the alert defeats the safety layer and risks giving the wrong drug."
+   },
+   "key_point": "A barcode error means stop and investigate, never override.",
+   "source": {
+    "title": "Nursing Skills 2e, 15.2 Basic Concepts of Administering Medications (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/15-2-basic-concepts-of-administering-medications/",
+    "section": "Barcode scanning at the bedside",
+    "licence": "CC BY 4.0",
+    "grounds": "The portable device will display error messages if an incorrect medication is scanned or if medication is scanned at an incorrect time. It is vital for nurses to stop and investigate the medication administration process when an error is received.",
+    "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
+   }
   },
-  "items": [
-    {
-      "id": "gulf-1328",
-      "track": "gulf",
-      "section": "management",
-      "topic": "nursing_informatics",
-      "difficulty": "medium",
-      "item_type": "mcq",
-      "stem": "A nurse scans the client's wristband and then the unit-dose package at the bedside. The device displays an error message saying the medication is not due for another hour. What is the nurse's best action?",
-      "options": [
-        "Give the medication because it is the right drug for the right client",
-        "Stop and investigate the medication administration process before giving anything",
-        "Document it as given and record the earlier time",
-        "Return to the medication room and scan a different package"
-      ],
-      "correct_index": 1,
-      "correct_indices": [
-        1
-      ],
-      "explanation_correct": "The bedside device raises an error when the medication or the time is wrong, and the nurse is expected to stop and investigate the administration process whenever an error is received.",
-      "explanations_wrong": {
-        "0": "A right drug at the wrong time is still an error; the alert exists to catch exactly this.",
-        "2": "Documenting a dose that has not been given is a false record and hides the discrepancy.",
-        "3": "Swapping the package to get past the alert defeats the safety layer and risks giving the wrong drug."
-      },
-      "key_point": "A barcode error means stop and investigate, never override.",
-      "source": {
-        "title": "Nursing Skills 2e, 15.2 Basic Concepts of Administering Medications (WisTech Open / Open RN)",
-        "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/15-2-basic-concepts-of-administering-medications/",
-        "section": "Barcode scanning at the bedside",
-        "licence": "CC BY 4.0",
-        "grounds": "The portable device will display error messages if an incorrect medication is scanned or if medication is scanned at an incorrect time. It is vital for nurses to stop and investigate the medication administration process when an error is received.",
-        "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
-      }
-    },
-    {
-      "id": "gulf-1329",
-      "track": "gulf",
-      "section": "management",
-      "topic": "nursing_informatics",
-      "difficulty": "medium",
-      "item_type": "mcq",
-      "stem": "Which statement about barcode scanning at the bedside is correct?",
-      "options": [
-        "Scanning the wristband replaces the need to confirm the client's identity",
-        "Scanning adds a layer of safety but does not replace confirming at least two client identifiers",
-        "Scanning is only required for controlled drugs",
-        "The bed or room number can be used as the second identifier when the barcode will not scan"
-      ],
-      "correct_index": 1,
-      "correct_indices": [
-        1
-      ],
-      "explanation_correct": "Barcode scanning adds another layer of safety to the medication process but is not intended to replace confirming two client identifiers, which is required whenever medicines are given.",
-      "explanations_wrong": {
-        "0": "Scanning supplements identifier checks; it does not stand in for them.",
-        "2": "The scanning step applies to medication administration generally, not to controlled drugs alone.",
-        "3": "A room or bed number must never be used as an identifier, because the client may change rooms."
-      },
-      "key_point": "Scanning is an extra safety layer on top of two identifiers, not a substitute.",
-      "source": {
-        "title": "Nursing Skills 2e, 15.2 Basic Concepts of Administering Medications (WisTech Open / Open RN)",
-        "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/15-2-basic-concepts-of-administering-medications/",
-        "section": "Patient identification and barcode scanning",
-        "licence": "CC BY 4.0",
-        "grounds": "If barcode scanning is used in an agency, this scanning is not intended to take the place of confirming two patient identifiers but is intended to add another layer of safety to the medication administration process ... A patient's room number must never be used as an identifier because a patient may change rooms.",
-        "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentences."
-      }
-    },
-    {
-      "id": "gulf-1331",
-      "track": "gulf",
-      "section": "management",
-      "topic": "nursing_informatics",
-      "difficulty": "medium",
-      "item_type": "mcq",
-      "stem": "A hospital is reviewing how insulin and anticoagulants are prescribed, dispensed and checked, because these drugs carry a high risk of harm when something goes wrong. Which measure is a clinical decision support strategy for high-alert medications?",
-      "options": [
-        "Automated alerts and decision support built into the ordering and administration workflow",
-        "Removing the drugs from the hospital formulary",
-        "Relying on staff memory and experience instead of system prompts",
-        "Storing them in an unlocked cupboard so that nurses can reach them faster"
-      ],
-      "correct_index": 0,
-      "correct_indices": [
-        0
-      ],
-      "explanation_correct": "Employing clinical decision support and automated alerts is one of the listed strategies for the safe administration of high-alert medications, alongside standardised communication and workflow design.",
-      "explanations_wrong": {
-        "1": "These drugs are needed; removing them does not make their use safer.",
-        "2": "The strategies listed replace reliance on memory with system checks and standardisation.",
-        "3": "Uncontrolled storage adds a diversion and access risk instead of reducing error."
-      },
-      "key_point": "For high-alert drugs, decision support and automated alerts are part of the safety strategy.",
-      "source": {
-        "title": "Nursing Pharmacology 2e, 2.5 Preventing Medication Errors (WisTech Open / Open RN)",
-        "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/2-5-preventing-medication-errors/",
-        "section": "High-Risk (High-Alert) Medications - strategies for safe administration",
-        "licence": "CC BY 4.0",
-        "grounds": "Strategies for safe administration of high-alert medication include the following ... Employing clinical decision support and automated alerts.",
-        "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
-      }
-    },
-    {
-      "id": "gulf-1332",
-      "track": "gulf",
-      "section": "adult",
-      "topic": "community_health",
-      "difficulty": "medium",
-      "item_type": "mcq",
-      "stem": "A child is admitted to the ward with suspected measles. Which precautions should the nurse put in place?",
-      "options": [
-        "Standard precautions only",
-        "Airborne precautions: a fit-tested N95 respirator, an airborne infection isolation room, a single room with the door closed",
-        "Droplet precautions: a surgical mask when working close to the child",
-        "Contact precautions: gloves and gown for direct care only"
-      ],
-      "correct_index": 1,
-      "correct_indices": [
-        1
-      ],
-      "explanation_correct": "Measles is spread by small respiratory droplets that travel through the air, so airborne precautions apply: fit-tested N95 respirator, airborne infection isolation room, single room, door closed, restricted entry and dedicated equipment.",
-      "explanations_wrong": {
-        "0": "Standard precautions alone do not interrupt airborne transmission.",
-        "2": "Droplet precautions suit larger droplets that fall out of the air quickly; measles stays suspended.",
-        "3": "Contact precautions address transmission by touch, which is not the route at issue here."
-      },
-      "key_point": "Measles means airborne precautions: N95, isolation room, door closed.",
-      "source": {
-        "title": "Nursing Fundamentals 2e, 9.6 Preventing Infection (WisTech Open / Open RN)",
-        "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/9-6-preventing-infection/",
-        "section": "Transmission-based precautions table - Airborne",
-        "licence": "CC BY 4.0",
-        "grounds": "Airborne: Known or suspected infection with pathogens transmitted by small respiratory droplets that travel through the air, such as measles and coronavirus. Fit-tested N-95 respirator. Airborne infection isolation room. Single-client room. Client door closed. Restricted susceptible personnel room entry. Dedicated equipment.",
-        "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited row of the table."
-      }
-    },
-    {
-      "id": "gulf-1333",
-      "track": "gulf",
-      "section": "adult",
-      "topic": "community_health",
-      "difficulty": "medium",
-      "item_type": "mcq",
-      "stem": "A client's sputum is positive for Mycobacterium tuberculosis. Besides starting treatment and precautions, which action does the nurse anticipate?",
-      "options": [
-        "No notification, because the client is already isolated",
-        "Report the case to the public health department, because tuberculosis is a reportable disease",
-        "Tell only the client's family and let them inform others",
-        "Wait for a repeat culture before informing anyone"
-      ],
-      "correct_index": 1,
-      "correct_indices": [
-        1
-      ],
-      "explanation_correct": "Tuberculosis is a reportable disease: a positive diagnosis is reported to the public health department, which is what allows contacts to be found and followed up.",
-      "explanations_wrong": {
-        "0": "Isolation protects the ward; reporting is a separate legal and public health duty.",
-        "2": "Telling the family does not replace the statutory notification, and it shifts contact tracing onto them.",
-        "3": "Waiting delays the public health response that reporting is meant to trigger."
-      },
-      "key_point": "A positive TB diagnosis is reported to the public health department.",
-      "source": {
-        "title": "Health Alterations, 6.9 Tuberculosis (WisTech Open / Open RN)",
-        "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-9-tuberculosis/",
-        "section": "Diagnosis",
-        "licence": "CC BY 4.0",
-        "grounds": "If diagnostic tests reveal a positive result, TB is a reportable disease to the public health department.",
-        "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
-      }
-    },
-    {
-      "id": "gulf-1334",
-      "track": "gulf",
-      "section": "adult",
-      "topic": "community_health",
-      "difficulty": "medium",
-      "item_type": "mcq",
-      "stem": "The household contacts of a client newly diagnosed with active pulmonary tuberculosis ask what will happen to them. What is the nurse's best response?",
-      "options": [
-        "They will be tested and monitored, and preventive treatment may be offered to those who were exposed",
-        "Nothing needs to happen until one of them develops symptoms",
-        "They will all be admitted to hospital for isolation",
-        "They will be vaccinated against tuberculosis immediately"
-      ],
-      "correct_index": 0,
-      "correct_indices": [
-        0
-      ],
-      "explanation_correct": "Close contacts of a newly diagnosed client are tested and monitored for TB infection, and preventive treatment may be offered to those exposed to stop progression to active disease.",
-      "explanations_wrong": {
-        "1": "Waiting for symptoms misses the point of contact follow-up, which is to catch infection before it becomes active disease.",
-        "2": "Contacts are tested and monitored; admission for isolation is not the routine step.",
-        "3": "The measure described for contacts is testing, monitoring and preventive treatment, not immediate vaccination."
-      },
-      "key_point": "Contacts are tested, monitored, and may be offered preventive treatment.",
-      "source": {
-        "title": "Health Alterations, 6.9 Tuberculosis (WisTech Open / Open RN)",
-        "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-9-tuberculosis/",
-        "section": "Medical interventions and contact follow-up",
-        "licence": "CC BY 4.0",
-        "grounds": "Individuals in close contact with newly diagnosed clients are tested and monitored for TB infection. Prophylactic treatment may be offered to those exposed to TB to prevent the progression to active TB.",
-        "adaptation": "Item written for this bank; the tested facts and the correct answer come from the cited sentences."
-      }
-    },
-    {
-      "id": "gulf-1335",
-      "track": "gulf",
-      "section": "adult",
-      "topic": "community_health",
-      "difficulty": "hard",
-      "item_type": "mcq",
-      "stem": "A parent brings a 2-month-old for the rotavirus vaccine and mentions that the baby was treated for intussusception at 6 weeks. What should the nurse do?",
-      "options": [
-        "Give the vaccine as scheduled",
-        "Withhold the vaccine and check with the provider, because a history of intussusception contraindicates it",
-        "Give half the usual dose",
-        "Give the vaccine and observe the baby for 15 minutes"
-      ],
-      "correct_index": 1,
-      "correct_indices": [
-        1
-      ],
-      "explanation_correct": "The rotavirus vaccine is contraindicated in a child with a history of intussusception, so the dose is withheld and the history is raised with the provider.",
-      "explanations_wrong": {
-        "0": "Giving it ignores a stated contraindication in this child's history.",
-        "2": "A contraindication is not managed by reducing the dose.",
-        "3": "Short observation does not remove the contraindication."
-      },
-      "key_point": "Rotavirus vaccine: a history of intussusception is a contraindication.",
-      "source": {
-        "title": "Nursing Health Promotion, 13.4 Nursing and Medical Care for the Developing Child, Table 13.4g (WisTech Open / Open RN)",
-        "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/13-4-nursing-and-medical-care-for-the-developing-child/",
-        "section": "Table 13.4g - Rotavirus row",
-        "licence": "CC BY 4.0",
-        "grounds": "Rotavirus (RV) ... Vaccine: Oral route, or drops, for vaccine. Contraindicated if latex allergy or history of intussusception, which is part of the intestine folding into the next section and blocking the passage of food and fluid.",
-        "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
-      }
-    },
-    {
-      "id": "gulf-1336",
-      "track": "gulf",
-      "section": "adult",
-      "topic": "community_health",
-      "difficulty": "medium",
-      "item_type": "mcq",
-      "stem": "A woman who is 10 weeks pregnant asks the nurse whether she should have the MMR vaccine now. What is the nurse's best response?",
-      "options": [
-        "The vaccine should not be given during pregnancy",
-        "It is safe at any stage of pregnancy",
-        "Only the mumps component is unsafe, so the other components can be given",
-        "It is needed urgently, because rubella causes no harm in pregnancy"
-      ],
-      "correct_index": 0,
-      "correct_indices": [
-        0
-      ],
-      "explanation_correct": "The source is explicit: do not vaccinate against rubella while pregnant, because rubella infection in pregnancy can cause birth defects or miscarriage.",
-      "explanations_wrong": {
-        "1": "The guidance is not to vaccinate during pregnancy.",
-        "2": "The contraindication applies to the rubella vaccine, which is the MMR component at issue.",
-        "3": "Rubella in pregnancy can cause birth defects or miscarriage, which is why the vaccine is deferred."
-      },
-      "key_point": "No rubella (MMR) vaccination during pregnancy.",
-      "source": {
-        "title": "Nursing Health Promotion, 13.4 Nursing and Medical Care for the Developing Child, Table 13.4g (WisTech Open / Open RN)",
-        "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/13-4-nursing-and-medical-care-for-the-developing-child/",
-        "section": "Table 13.4g - Rubella row",
-        "licence": "CC BY 4.0",
-        "grounds": "Rubella (MMR or MMRV Vaccine) (German Measles) ... Disease: Can cause birth defects or miscarriage in pregnant women. Vaccine: Do not vaccinate while pregnant.",
-        "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
-      }
-    },
-    {
-      "id": "gulf-1337",
-      "track": "gulf",
-      "section": "adult",
-      "topic": "community_health",
-      "difficulty": "easy",
-      "item_type": "mcq",
-      "stem": "A 35-year-old man attends the clinic for a minor wound. His record shows his last tetanus-containing vaccine was 11 years ago. What does the nurse expect?",
-      "options": [
-        "A booster is due, because the tetanus booster is required every ten years",
-        "No further tetanus vaccine is needed for life",
-        "A booster is only ever needed after a deep contaminated wound",
-        "A full three-dose primary course must be restarted"
-      ],
-      "correct_index": 0,
-      "correct_indices": [
-        0
-      ],
-      "explanation_correct": "The tetanus vaccine booster is required every ten years, and this man is past that interval.",
-      "explanations_wrong": {
-        "1": "Immunity is maintained by a booster every ten years, not by a single lifetime course.",
-        "2": "Routine boosters are due on the ten-year interval regardless of whether a wound occurs.",
-        "3": "A booster is what is due; restarting a primary course is not the rule for an overdue booster."
-      },
-      "key_point": "Tetanus booster every ten years.",
-      "source": {
-        "title": "Nursing Health Promotion, 13.4 Nursing and Medical Care for the Developing Child, Table 13.4g (WisTech Open / Open RN)",
-        "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/13-4-nursing-and-medical-care-for-the-developing-child/",
-        "section": "Table 13.4g - Tetanus row",
-        "licence": "CC BY 4.0",
-        "grounds": "Tetanus (DTaP or Tdap) ... Vaccine: Vaccine booster required every ten years.",
-        "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
-      }
-    },
-    {
-      "id": "gulf-1338",
-      "track": "gulf",
-      "section": "maternal_child",
-      "topic": "paediatric_surgical",
-      "difficulty": "medium",
-      "item_type": "mcq",
-      "stem": "Four hours after a tonsillectomy, a child is swallowing repeatedly and the nurse sees a trickle of bright red blood at the corner of the mouth. What do these findings suggest, and what should the nurse do?",
-      "options": [
-        "Expected postoperative pain; give the prescribed analgesic",
-        "Bleeding from the surgical site; stay with the child and call for urgent review",
-        "A reaction to the anaesthetic; document it and recheck in an hour",
-        "Normal saliva; encourage the child to drink"
-      ],
-      "correct_index": 1,
-      "correct_indices": [
-        1
-      ],
-      "explanation_correct": "Repeated swallowing and bright red blood from the nose or mouth can indicate bleeding from the surgical site and need immediate assessment, not observation.",
-      "explanations_wrong": {
-        "0": "Pain does not produce bright red blood; treating it as pain delays control of bleeding.",
-        "2": "Waiting an hour risks significant blood loss in a child.",
-        "3": "Encouraging fluids does not address bleeding and may worsen it."
-      },
-      "key_point": "Frequent swallowing plus bright red blood after tonsillectomy means bleeding until proved otherwise.",
-      "source": {
-        "title": "Nursing Health Promotion, 15.7 Pharyngitis, Tonsillitis and Adenoiditis - Tonsillectomy Care (WisTech Open / Open RN)",
-        "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/15-7-pharyngitis-tonsillitis-adenoiditis/",
-        "section": "Postoperative Tonsillectomy Teaching/Care",
-        "licence": "CC BY 4.0",
-        "grounds": "Monitor for excessive swallowing or bright red blood coming from the nose or mouth, as these could indicate bleeding from the surgical site.",
-        "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
-      }
-    },
-    {
-      "id": "gulf-1339",
-      "track": "gulf",
-      "section": "maternal_child",
-      "topic": "paediatric_surgical",
-      "difficulty": "medium",
-      "item_type": "mcq",
-      "stem": "Which instruction should the nurse give the parents about drinks in the first day after a child's tonsillectomy?",
-      "options": [
-        "Offer clear cold fluids in small amounts, avoiding red, purple and brown colours",
-        "Offer warm milk in large volumes to soothe the throat",
-        "Encourage drinking through a straw to keep the throat dry",
-        "Offer dark cola to settle the stomach"
-      ],
-      "correct_index": 0,
-      "correct_indices": [
-        0
-      ],
-      "explanation_correct": "Clear cold fluids are given in small amounts, and red, purple and brown drinks are avoided because vomited fluid of those colours can be mistaken for blood.",
-      "explanations_wrong": {
-        "1": "Large volumes of a warm drink are not the advice given; small amounts of clear cold fluid are.",
-        "2": "Straws are avoided because suction can disturb the surgical site.",
-        "3": "A dark drink is exactly the colour that masks bleeding."
-      },
-      "key_point": "After tonsillectomy: small amounts of clear cold fluid, no red, purple or brown, no straws.",
-      "source": {
-        "title": "Nursing Health Promotion, 15.7 Pharyngitis, Tonsillitis and Adenoiditis - Tonsillectomy Care (WisTech Open / Open RN)",
-        "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/15-7-pharyngitis-tonsillitis-adenoiditis/",
-        "section": "Postoperative Tonsillectomy Teaching/Care",
-        "licence": "CC BY 4.0",
-        "grounds": "Provide clear and cold fluids in small amounts, but avoid red, purple, and brown colors because they can be misinterpreted as blood if vomiting occurs ... Avoid the use of straws or sharp objects such as forks, as they can potentially damage the surgical site and lead to bleeding.",
-        "adaptation": "Item written for this bank; the tested facts and the correct answer come from the cited sentences."
-      }
-    },
-    {
-      "id": "gulf-1340",
-      "track": "gulf",
-      "section": "maternal_child",
-      "topic": "paediatric_surgical",
-      "difficulty": "medium",
-      "item_type": "mcq",
-      "stem": "At the 6-month check, a boy's right testis has never been felt in the scrotum. What does the nurse expect the team to recommend?",
-      "options": [
-        "Waiting until puberty to see whether it descends",
-        "Orchiopexy, because spontaneous descent is unlikely after 6 months and repair is advised between 6 and 18 months",
-        "Two years of hormone treatment before any surgery",
-        "No treatment, because an undescended testis carries no long-term risk"
-      ],
-      "correct_index": 1,
-      "correct_indices": [
-        1
-      ],
-      "explanation_correct": "Spontaneous descent is unlikely if the testis has not descended by 6 months, and orchiopexy is advised between 6 and 18 months to bring the testis into the scrotum and reduce the risks.",
-      "explanations_wrong": {
-        "0": "Waiting past infancy increases the risk of the complications the repair is meant to prevent.",
-        "2": "The recommendation described is surgical correction between 6 and 18 months, not a two-year hormonal trial first.",
-        "3": "Untreated cryptorchidism is linked to reduced fertility, testicular cancer, torsion and hernia."
-      },
-      "key_point": "Undescended at 6 months: orchiopexy between 6 and 18 months.",
-      "source": {
-        "title": "Cryptorchidism (StatPearls, NCBI Bookshelf NBK470270)",
-        "url": "https://www.ncbi.nlm.nih.gov/books/NBK470270/",
-        "section": "Treatment / Management",
-        "licence": "CC BY-NC-ND 4.0",
-        "noncommercial": true,
-        "grounds": "StatPearls: A testis still undescended at 6 months is unlikely to descend on its own, and orchiopexy is advised between 6 and 18 months to bring it into the scrotum and lower the risks, including infertility.",
-        "adaptation": "Item written for this bank from the cited facts.",
-        "noncommercial": true
-      }
-    },
-    {
-      "id": "gulf-1341",
-      "track": "gulf",
-      "section": "maternal_child",
-      "topic": "paediatric_surgical",
-      "difficulty": "medium",
-      "item_type": "mcq",
-      "stem": "The parents of a boy with an undescended testis ask why surgery matters when he seems well. Which long-term problems should the nurse include?",
-      "options": [
-        "Reduced fertility, testicular cancer, testicular torsion and inguinal hernia",
-        "Immediate loss of kidney function",
-        "Only an increased risk of urinary infection",
-        "None; the condition resolves on its own in childhood"
-      ],
-      "correct_index": 0,
-      "correct_indices": [
-        0
-      ],
-      "explanation_correct": "Untreated cryptorchidism is associated with reduced fertility, an increased risk of testicular germ cell tumours, testicular torsion, inguinal hernias and psychological effects.",
-      "explanations_wrong": {
-        "1": "The kidney is not the organ at risk in cryptorchidism.",
-        "2": "Urinary infection is not the complication described; fertility and malignancy are.",
-        "3": "Spontaneous descent is unlikely after 6 months, and the risks persist without repair."
-      },
-      "key_point": "Undescended testis: fertility, malignancy, torsion and hernia risks.",
-      "source": {
-        "title": "Cryptorchidism (StatPearls, NCBI Bookshelf NBK470270)",
-        "url": "https://www.ncbi.nlm.nih.gov/books/NBK470270/",
-        "section": "Complications",
-        "licence": "CC BY-NC-ND 4.0",
-        "noncommercial": true,
-        "grounds": "StatPearls: An undescended testis left untreated risks reduced fertility, a higher chance of testicular germ cell tumour, torsion, inguinal hernia and psychological problems.",
-        "adaptation": "Item written for this bank from the cited facts.",
-        "noncommercial": true
-      }
-    }
-  ]
+  {
+   "id": "gulf-1329",
+   "track": "gulf",
+   "section": "management",
+   "topic": "nursing_informatics",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which statement about barcode scanning at the bedside is correct?",
+   "options": [
+    "Scanning the wristband replaces the need to confirm the client's identity",
+    "Scanning adds a layer of safety but does not replace confirming at least two client identifiers",
+    "Scanning is only required for controlled drugs",
+    "The bed or room number can be used as the second identifier when the barcode will not scan"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Barcode scanning adds another layer of safety to the medication process but is not intended to replace confirming two client identifiers, which is required whenever medicines are given.",
+   "explanations_wrong": {
+    "0": "Scanning supplements identifier checks; it does not stand in for them.",
+    "2": "The scanning step applies to medication administration generally, not to controlled drugs alone.",
+    "3": "A room or bed number must never be used as an identifier, because the client may change rooms."
+   },
+   "key_point": "Scanning is an extra safety layer on top of two identifiers, not a substitute.",
+   "source": {
+    "title": "Nursing Skills 2e, 15.2 Basic Concepts of Administering Medications (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/15-2-basic-concepts-of-administering-medications/",
+    "section": "Patient identification and barcode scanning",
+    "licence": "CC BY 4.0",
+    "grounds": "If barcode scanning is used in an agency, this scanning is not intended to take the place of confirming two patient identifiers but is intended to add another layer of safety to the medication administration process ... A patient's room number must never be used as an identifier because a patient may change rooms.",
+    "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentences."
+   }
+  },
+  {
+   "id": "gulf-1331",
+   "track": "gulf",
+   "section": "management",
+   "topic": "nursing_informatics",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A hospital is reviewing how insulin and anticoagulants are prescribed, dispensed and checked, because these drugs carry a high risk of harm when something goes wrong. Which measure is a clinical decision support strategy for high-alert medications?",
+   "options": [
+    "Automated alerts and decision support built into the ordering and administration workflow",
+    "Removing the drugs from the hospital formulary",
+    "Relying on staff memory and experience instead of system prompts",
+    "Storing them in an unlocked cupboard so that nurses can reach them faster"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Employing clinical decision support and automated alerts is one of the listed strategies for the safe administration of high-alert medications, alongside standardised communication and workflow design.",
+   "explanations_wrong": {
+    "1": "These drugs are needed; removing them does not make their use safer.",
+    "2": "The strategies listed replace reliance on memory with system checks and standardisation.",
+    "3": "Uncontrolled storage adds a diversion and access risk instead of reducing error."
+   },
+   "key_point": "For high-alert drugs, decision support and automated alerts are part of the safety strategy.",
+   "source": {
+    "title": "Nursing Pharmacology 2e, 2.5 Preventing Medication Errors (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/2-5-preventing-medication-errors/",
+    "section": "High-Risk (High-Alert) Medications - strategies for safe administration",
+    "licence": "CC BY 4.0",
+    "grounds": "Strategies for safe administration of high-alert medication include the following ... Employing clinical decision support and automated alerts.",
+    "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
+   }
+  },
+  {
+   "id": "gulf-1332",
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A child is admitted to the ward with suspected measles. Which precautions should the nurse put in place?",
+   "options": [
+    "Standard precautions only",
+    "Airborne precautions: a fit-tested N95 respirator, an airborne infection isolation room, a single room with the door closed",
+    "Droplet precautions: a surgical mask when working close to the child",
+    "Contact precautions: gloves and gown for direct care only"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Measles is spread by small respiratory droplets that travel through the air, so airborne precautions apply: fit-tested N95 respirator, airborne infection isolation room, single room, door closed, restricted entry and dedicated equipment.",
+   "explanations_wrong": {
+    "0": "Standard precautions alone do not interrupt airborne transmission.",
+    "2": "Droplet precautions suit larger droplets that fall out of the air quickly; measles stays suspended.",
+    "3": "Contact precautions address transmission by touch, which is not the route at issue here."
+   },
+   "key_point": "Measles means airborne precautions: N95, isolation room, door closed.",
+   "source": {
+    "title": "Nursing Fundamentals 2e, 9.6 Preventing Infection (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/9-6-preventing-infection/",
+    "section": "Transmission-based precautions table - Airborne",
+    "licence": "CC BY 4.0",
+    "grounds": "Airborne: Known or suspected infection with pathogens transmitted by small respiratory droplets that travel through the air, such as measles and coronavirus. Fit-tested N-95 respirator. Airborne infection isolation room. Single-client room. Client door closed. Restricted susceptible personnel room entry. Dedicated equipment.",
+    "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited row of the table."
+   }
+  },
+  {
+   "id": "gulf-1333",
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A client's sputum is positive for Mycobacterium tuberculosis. Besides starting treatment and precautions, which action does the nurse anticipate?",
+   "options": [
+    "No notification, because the client is already isolated",
+    "Report the case to the public health department, because tuberculosis is a reportable disease",
+    "Tell only the client's family and let them inform others",
+    "Wait for a repeat culture before informing anyone"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Tuberculosis is a reportable disease: a positive diagnosis is reported to the public health department, which is what allows contacts to be found and followed up.",
+   "explanations_wrong": {
+    "0": "Isolation protects the ward; reporting is a separate legal and public health duty.",
+    "2": "Telling the family does not replace the statutory notification, and it shifts contact tracing onto them.",
+    "3": "Waiting delays the public health response that reporting is meant to trigger."
+   },
+   "key_point": "A positive TB diagnosis is reported to the public health department.",
+   "source": {
+    "title": "Health Alterations, 6.9 Tuberculosis (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-9-tuberculosis/",
+    "section": "Diagnosis",
+    "licence": "CC BY 4.0",
+    "grounds": "If diagnostic tests reveal a positive result, TB is a reportable disease to the public health department.",
+    "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
+   }
+  },
+  {
+   "id": "gulf-1334",
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "The household contacts of a client newly diagnosed with active pulmonary tuberculosis ask what will happen to them. What is the nurse's best response?",
+   "options": [
+    "They will be tested and monitored, and preventive treatment may be offered to those who were exposed",
+    "Nothing needs to happen until one of them develops symptoms",
+    "They will all be admitted to hospital for isolation",
+    "They will be vaccinated against tuberculosis immediately"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Close contacts of a newly diagnosed client are tested and monitored for TB infection, and preventive treatment may be offered to those exposed to stop progression to active disease.",
+   "explanations_wrong": {
+    "1": "Waiting for symptoms misses the point of contact follow-up, which is to catch infection before it becomes active disease.",
+    "2": "Contacts are tested and monitored; admission for isolation is not the routine step.",
+    "3": "The measure described for contacts is testing, monitoring and preventive treatment, not immediate vaccination."
+   },
+   "key_point": "Contacts are tested, monitored, and may be offered preventive treatment.",
+   "source": {
+    "title": "Health Alterations, 6.9 Tuberculosis (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-9-tuberculosis/",
+    "section": "Medical interventions and contact follow-up",
+    "licence": "CC BY 4.0",
+    "grounds": "Individuals in close contact with newly diagnosed clients are tested and monitored for TB infection. Prophylactic treatment may be offered to those exposed to TB to prevent the progression to active TB.",
+    "adaptation": "Item written for this bank; the tested facts and the correct answer come from the cited sentences."
+   }
+  },
+  {
+   "id": "gulf-1335",
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "hard",
+   "item_type": "mcq",
+   "stem": "A parent brings a 2-month-old for the rotavirus vaccine and mentions that the baby was treated for intussusception at 6 weeks. What should the nurse do?",
+   "options": [
+    "Give the vaccine as scheduled",
+    "Withhold the vaccine and check with the provider, because a history of intussusception contraindicates it",
+    "Give half the usual dose",
+    "Give the vaccine and observe the baby for 15 minutes"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "The rotavirus vaccine is contraindicated in a child with a history of intussusception, so the dose is withheld and the history is raised with the provider.",
+   "explanations_wrong": {
+    "0": "Giving it ignores a stated contraindication in this child's history.",
+    "2": "A contraindication is not managed by reducing the dose.",
+    "3": "Short observation does not remove the contraindication."
+   },
+   "key_point": "Rotavirus vaccine: a history of intussusception is a contraindication.",
+   "source": {
+    "title": "Nursing Health Promotion, 13.4 Nursing and Medical Care for the Developing Child, Table 13.4g (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/13-4-nursing-and-medical-care-for-the-developing-child/",
+    "section": "Table 13.4g - Rotavirus row",
+    "licence": "CC BY 4.0",
+    "grounds": "Rotavirus (RV) ... Vaccine: Oral route, or drops, for vaccine. Contraindicated if latex allergy or history of intussusception, which is part of the intestine folding into the next section and blocking the passage of food and fluid.",
+    "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
+   }
+  },
+  {
+   "id": "gulf-1336",
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A woman who is 10 weeks pregnant asks the nurse whether she should have the MMR vaccine now. What is the nurse's best response?",
+   "options": [
+    "The vaccine should not be given during pregnancy",
+    "It is safe at any stage of pregnancy",
+    "Only the mumps component is unsafe, so the other components can be given",
+    "It is needed urgently, because rubella causes no harm in pregnancy"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The source is explicit: do not vaccinate against rubella while pregnant, because rubella infection in pregnancy can cause birth defects or miscarriage.",
+   "explanations_wrong": {
+    "1": "The guidance is not to vaccinate during pregnancy.",
+    "2": "The contraindication applies to the rubella vaccine, which is the MMR component at issue.",
+    "3": "Rubella in pregnancy can cause birth defects or miscarriage, which is why the vaccine is deferred."
+   },
+   "key_point": "No rubella (MMR) vaccination during pregnancy.",
+   "source": {
+    "title": "Nursing Health Promotion, 13.4 Nursing and Medical Care for the Developing Child, Table 13.4g (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/13-4-nursing-and-medical-care-for-the-developing-child/",
+    "section": "Table 13.4g - Rubella row",
+    "licence": "CC BY 4.0",
+    "grounds": "Rubella (MMR or MMRV Vaccine) (German Measles) ... Disease: Can cause birth defects or miscarriage in pregnant women. Vaccine: Do not vaccinate while pregnant.",
+    "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
+   }
+  },
+  {
+   "id": "gulf-1337",
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "easy",
+   "item_type": "mcq",
+   "stem": "A 35-year-old man attends the clinic for a minor wound. His record shows his last tetanus-containing vaccine was 11 years ago. What does the nurse expect?",
+   "options": [
+    "A booster is due, because the tetanus booster is required every ten years",
+    "No further tetanus vaccine is needed for the rest of his life",
+    "A booster is only ever needed after a deep contaminated wound",
+    "A full three-dose primary course must be started again from the beginning"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "The tetanus vaccine booster is required every ten years, and this man is past that interval.",
+   "explanations_wrong": {
+    "1": "Immunity is maintained by a booster every ten years, not by a single lifetime course.",
+    "2": "Routine boosters are due on the ten-year interval regardless of whether a wound occurs.",
+    "3": "A booster is what is due; restarting a primary course is not the rule for an overdue booster."
+   },
+   "key_point": "Tetanus booster every ten years.",
+   "source": {
+    "title": "Nursing Health Promotion, 13.4 Nursing and Medical Care for the Developing Child, Table 13.4g (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/13-4-nursing-and-medical-care-for-the-developing-child/",
+    "section": "Table 13.4g - Tetanus row",
+    "licence": "CC BY 4.0",
+    "grounds": "Tetanus (DTaP or Tdap) ... Vaccine: Vaccine booster required every ten years.",
+    "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
+   }
+  },
+  {
+   "id": "gulf-1338",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_surgical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Four hours after a tonsillectomy, a child is swallowing repeatedly and the nurse sees a trickle of bright red blood at the corner of the mouth. What do these findings suggest, and what should the nurse do?",
+   "options": [
+    "Expected postoperative pain; give the prescribed analgesic",
+    "Bleeding from the surgical site; stay with the child and call for urgent review",
+    "A reaction to the anaesthetic; document it and recheck in an hour",
+    "Normal saliva; encourage the child to drink"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Repeated swallowing and bright red blood from the nose or mouth can indicate bleeding from the surgical site and need immediate assessment, not observation.",
+   "explanations_wrong": {
+    "0": "Pain does not produce bright red blood; treating it as pain delays control of bleeding.",
+    "2": "Waiting an hour risks significant blood loss in a child.",
+    "3": "Encouraging fluids does not address bleeding and may worsen it."
+   },
+   "key_point": "Frequent swallowing plus bright red blood after tonsillectomy means bleeding until proved otherwise.",
+   "source": {
+    "title": "Nursing Health Promotion, 15.7 Pharyngitis, Tonsillitis and Adenoiditis - Tonsillectomy Care (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/15-7-pharyngitis-tonsillitis-adenoiditis/",
+    "section": "Postoperative Tonsillectomy Teaching/Care",
+    "licence": "CC BY 4.0",
+    "grounds": "Monitor for excessive swallowing or bright red blood coming from the nose or mouth, as these could indicate bleeding from the surgical site.",
+    "adaptation": "Item written for this bank; the tested fact and the correct answer come from the cited sentence."
+   }
+  },
+  {
+   "id": "gulf-1339",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_surgical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which instruction should the nurse give the parents about drinks in the first day after a child's tonsillectomy?",
+   "options": [
+    "Offer clear cold fluids in small amounts, avoiding red, purple and brown colours",
+    "Offer warm milk in large volumes to soothe the throat",
+    "Encourage drinking through a straw to keep the throat dry",
+    "Offer dark cola to settle the stomach"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Clear cold fluids are given in small amounts, and red, purple and brown drinks are avoided because vomited fluid of those colours can be mistaken for blood.",
+   "explanations_wrong": {
+    "1": "Large volumes of a warm drink are not the advice given; small amounts of clear cold fluid are.",
+    "2": "Straws are avoided because suction can disturb the surgical site.",
+    "3": "A dark drink is exactly the colour that masks bleeding."
+   },
+   "key_point": "After tonsillectomy: small amounts of clear cold fluid, no red, purple or brown, no straws.",
+   "source": {
+    "title": "Nursing Health Promotion, 15.7 Pharyngitis, Tonsillitis and Adenoiditis - Tonsillectomy Care (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/15-7-pharyngitis-tonsillitis-adenoiditis/",
+    "section": "Postoperative Tonsillectomy Teaching/Care",
+    "licence": "CC BY 4.0",
+    "grounds": "Provide clear and cold fluids in small amounts, but avoid red, purple, and brown colors because they can be misinterpreted as blood if vomiting occurs ... Avoid the use of straws or sharp objects such as forks, as they can potentially damage the surgical site and lead to bleeding.",
+    "adaptation": "Item written for this bank; the tested facts and the correct answer come from the cited sentences."
+   }
+  },
+  {
+   "id": "gulf-1340",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_surgical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "At the 6-month check, a boy's right testis has never been felt in the scrotum. What does the nurse expect the team to recommend?",
+   "options": [
+    "Waiting until puberty to see whether it descends",
+    "Orchiopexy, because spontaneous descent is unlikely after 6 months and repair is advised between 6 and 18 months",
+    "Two years of hormone treatment before any surgery",
+    "No treatment, because an undescended testis carries no long-term risk"
+   ],
+   "correct_index": 1,
+   "correct_indices": [
+    1
+   ],
+   "explanation_correct": "Spontaneous descent is unlikely if the testis has not descended by 6 months, and orchiopexy is advised between 6 and 18 months to bring the testis into the scrotum and reduce the risks.",
+   "explanations_wrong": {
+    "0": "Waiting past infancy increases the risk of the complications the repair is meant to prevent.",
+    "2": "The recommendation described is surgical correction between 6 and 18 months, not a two-year hormonal trial first.",
+    "3": "Untreated cryptorchidism is linked to reduced fertility, testicular cancer, torsion and hernia."
+   },
+   "key_point": "Undescended at 6 months: orchiopexy between 6 and 18 months.",
+   "source": {
+    "title": "Cryptorchidism (StatPearls, NCBI Bookshelf NBK470270)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK470270/",
+    "section": "Treatment / Management",
+    "licence": "CC BY-NC-ND 4.0",
+    "noncommercial": true,
+    "grounds": "StatPearls: A testis still undescended at 6 months is unlikely to descend on its own, and orchiopexy is advised between 6 and 18 months to bring it into the scrotum and lower the risks, including infertility.",
+    "adaptation": "Item written for this bank from the cited facts."
+   }
+  },
+  {
+   "id": "gulf-1341",
+   "track": "gulf",
+   "section": "maternal_child",
+   "topic": "paediatric_surgical",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "The parents of a boy with an undescended testis ask why surgery matters when he seems well. Which long-term problems should the nurse include?",
+   "options": [
+    "Reduced fertility, testicular cancer, testicular torsion and inguinal hernia",
+    "Immediate loss of kidney function",
+    "Only an increased risk of urinary infection",
+    "None; the condition resolves on its own in childhood"
+   ],
+   "correct_index": 0,
+   "correct_indices": [
+    0
+   ],
+   "explanation_correct": "Untreated cryptorchidism is associated with reduced fertility, an increased risk of testicular germ cell tumours, testicular torsion, inguinal hernias and psychological effects.",
+   "explanations_wrong": {
+    "1": "The kidney is not the organ at risk in cryptorchidism.",
+    "2": "Urinary infection is not the complication described; fertility and malignancy are.",
+    "3": "Spontaneous descent is unlikely after 6 months, and the risks persist without repair."
+   },
+   "key_point": "Undescended testis: fertility, malignancy, torsion and hernia risks.",
+   "source": {
+    "title": "Cryptorchidism (StatPearls, NCBI Bookshelf NBK470270)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK470270/",
+    "section": "Complications",
+    "licence": "CC BY-NC-ND 4.0",
+    "noncommercial": true,
+    "grounds": "StatPearls: An undescended testis left untreated risks reduced fertility, a higher chance of testicular germ cell tumour, torsion, inguinal hernia and psychological problems.",
+    "adaptation": "Item written for this bank from the cited facts."
+   }
+  }
+ ]
 }

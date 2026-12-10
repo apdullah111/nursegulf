@@ -77,6 +77,12 @@ const trackTotal = (bank: Bank, track: TrackId) =>
 
 // Routes that show nothing but counts, so they never need a batch file. Everything else asks for
 // the bank when you open it, which is what keeps the landing page down to one small manifest.
+/* /diplomas/ lands on the courses list and rewrites the address to /courses/ in place. */
+function DiplomasRedirect({ go }: { go: (k: string) => void }) {
+  useEffect(() => { go('courses'); }, [go]);
+  return <Courses part="courses" onPart={(p) => go(p)} />;
+}
+
 const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'cv', 'scholarships', 'pathways', 'documents', 'courses', 'events', 'diplomas', 'credits', 'sim', 'interview']);
 const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'cv', 'scholarships', 'pathways', 'pathway', 'credits', 'sim']);
 
@@ -1098,11 +1104,13 @@ export function App() {
         return <Courses part="courses" onPart={(p) => go(p)} />;
       case 'events':
         return <Courses part="events" onPart={(p) => go(p)} />;
-      /* /diplomas/ has no feed behind it, so the address answers with the not-found page instead of a
-         shell holding "there are none yet". It comes back as a section the day a feed exists; the
-         route stays here so that day is one case to change, not a route to add. */
+      /* /diplomas/ is a redirect to /courses/, not a page of its own: there is no free diploma supply
+         with a free certificate, so a tab would be an empty tab. The address a shared link points at
+         still works, it lands on the courses list, and it never says "there are none yet" and then
+         flips to the not-found page. The route stays out of the not-found component so the day real
+         supply exists it lands on a list. */
       case 'diplomas':
-        return <NotFound path={route.arg || 'diplomas'} go={go} />;
+        return <DiplomasRedirect go={go} />;
       case 'credits':
         return <Credits />;
       case 'sim':
