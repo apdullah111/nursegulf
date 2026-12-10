@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { reducedMotion } from './motion';
-import { detectTier } from './scene/quality';
 
 /** The hero: the mark, with pointer parallax. Nothing is drawn behind it and nothing is
     loaded to replace it. */
@@ -11,16 +10,6 @@ export function Heart() {
   /* The hero picture. Held as a ref so the element that is on screen from the first paint
      stays addressable. */
   const posterRef = useRef<HTMLImageElement | null>(null);
-  /* tier 2 is a coarse pointer without the cores or the memory to run the halo animation
-     behind the card. The scene used to mount there and cost the landing page 1 frame per
-     second for its first eight seconds on a 4x-throttled mobile profile, so the hero never
-     appeared to respond. The still is the same picture at every tier; only the motion goes. */
-  const [posterOnly, setPosterOnly] = useState(false);
-  useEffect(() => {
-    /* tier 2 is a coarse pointer without the cores or the memory for the halo animation: the
-       still is the same picture, but nothing moves behind it. */
-    if (detectTier() === 2) setPosterOnly(true);
-  }, []);
 
   useEffect(() => {
     const el = ref.current;
@@ -49,7 +38,7 @@ export function Heart() {
 
   return (
     <div className="heart-stage" ref={ref} aria-hidden>
-      <div className="heart-halo" style={posterOnly ? { animation: 'none' } : undefined} />
+      <div className="heart-halo" />
       <div className="heart-3d">
         {/* The mark, square and drawn at its own ratio: the stage is 4:5 and .heart-poster is
             object-fit: contain, so it sits centred with the glow behind it rather than being

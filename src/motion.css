@@ -115,10 +115,14 @@ header.top { background: #080e0f; }
   object-fit: contain; pointer-events: none;
   opacity: 1;
   /* The mark arrives on its own navy ground. Rather than crop it or paint a panel behind it, the
-     outer edge is melted: opaque where the emblem and the wordmark are, fading to nothing at the
-     border and hardest at the corners, so the tile edge disappears into the stage. */
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 62%, rgba(0, 0, 0, .85) 80%, rgba(0, 0, 0, 0) 100%);
-  mask-image: radial-gradient(circle at 50% 50%, #000 62%, rgba(0, 0, 0, .85) 80%, rgba(0, 0, 0, 0) 100%);
+     four straight edges are dissolved: a 7% band on each side fades to nothing, which is inside
+     the artwork's own margin, so the emblem and the wordmark are untouched and the tile has no
+     border left to read as a poster. A radial mask was tried first and could not do this without
+     eating the ends of the wordmark, which fills the frame. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 /* Gone the moment the canvas paints: no fade, so there is never a frame with both heart and poster. */
 .heart-poster.is-gone { display: none; transition: none; }

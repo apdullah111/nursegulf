@@ -3,7 +3,7 @@
  "country": "KW",
  "source": "advert pages on the employers' own boards",
  "full_text": true,
- "note": "Requirement records for 2 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
+ "note": "Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.",
  "postings_with_items": 2,
  "title_only": 0,
  "vocabulary_md5": "61d40bd235a3656f0ddb050ccc44de6c",
@@ -57,5 +57,6 @@
    "text_source": "advert body",
    "cv_indexable": true
   }
- ]
+ ],
+ "records_with_items": 2
 }
