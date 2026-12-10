@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T04:22:55+00:00",
+  "generated_at": "2026-12-10T16:28:04+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -1125,13 +1125,13 @@
       "funding_type": "none",
       "info_url": "https://www.sharjah.ac.ae/en/academics/degree/graduate/master-of-sciences-in-advanced-nursing-practice",
       "last_checked": "2026-12-10",
-      "check_status": "unreachable",
+      "check_status": "no_date",
       "stage": null,
       "stage_quote": null,
       "stage_source": null,
       "stage_state": "none_stated",
       "stage_checked": "2026-12-08",
-      "check_note": "URLError"
+      "check_note": ""
     },
     {
       "id": "commonwealth-phd-gb",
@@ -1947,18 +1947,18 @@
       "last_checked": "2026-12-10",
       "deadline_source": "https://sue.edu.eg/ar/scholarships/",
       "deadline_quote": null,
-      "check_status": "no_date",
+      "check_status": "unreachable",
       "stage": "bachelor",
       "stage_quote": "منحة الطلاب العشر الأوائل على الجمهورية في الثانوية العامة",
       "stage_source": "https://sue.edu.eg/ar/scholarships/",
       "stage_state": "stated",
       "stage_checked": "2026-12-09",
       "hand_note": "Read 2026-12-09. Every award on the page is a percentage reduction on the university's own tuition, not an outside funder; the top-ten award is the only one tied to a national ranking. No date is attached to any award.",
-      "check_note": ""
+      "check_note": "URLError"
     }
   ],
   "sweep": {
-    "at": "2026-12-10T04:22:55+00:00",
+    "at": "2026-12-10T16:28:04+00:00",
     "entries": 52,
     "verified": 20,
     "no_date": 19,
@@ -1972,13 +1972,13 @@
     "by": "scholarships refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-10T04:14:24+00:00",
+      "at": "2026-12-10T04:22:55+00:00",
       "verified": 20,
-      "no_date": 20,
+      "no_date": 19,
       "blocked": 9,
-      "unreachable": 2,
+      "unreachable": 3,
       "unparsed": 1,
-      "unverified": 12
+      "unverified": 13
     }
   }
 }
