@@ -261,27 +261,16 @@ for (const code of targets) {
       source: 'the feed\'s own summary field (about the first 180 characters of the posting)',
     };
   }
-  if (!r.records.length) { console.error(`${code}: nothing readable, nothing written`); continue; }
+  if (!r.records.length) { console.error(`${code}: nothing readable, nothing derived`); continue; }
   results.push(r);
-  /* The header describes the records that are actually in the file, not what the country's adapter
-     was expected to manage. QA was in the full-text set and its adapter returned seven title-only
-     postings with no items, so the file claimed "extracted from the posting read in full" over an
-     empty item set - a claim the records themselves falsify. */
+  /* This script no longer writes cv/req-<CC>.json. That file has one writer, cv/rebuild.py, which
+     reads the advert text and prunes a country's file when the country has no records - the prune
+     belongs with the writer, because a script that stops writing a file never deletes it, which is
+     how Qatar's file kept answering 200 after it was meant to be gone. Everything below derives
+     public/cv/profile.json from the records that are in the files. */
   const withItems = r.records.filter((x) => Array.isArray(x.items) && x.items.length).length;
-  const fullText = (FULL_TEXT.has(code) || r.fullText === true) && withItems > 0;
-  r.fullText = fullText;
-  fs.writeFileSync(path.join(OUT, `req-${code}.json`), JSON.stringify({
-    built_at: new Date().toISOString(), country: code, source: r.source,
-    full_text: fullText,
-    records_with_items: withItems,
-    note: withItems
-      ? (r.note || (FULL_TEXT.has(code)
-        ? 'Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.'
-        : 'Requirement records extracted from the summary the feed publishes, which is truncated. Good enough to rank a posting, not good enough to count postings against.'))
-      : 'No requirement records: every posting in this file is title-only, so nothing here can rank a posting and nothing here counts toward a percentage.',
-    postings: r.records,
-  }));
-  console.log(`${code}: ${r.rows.length} feed rows, ${r.records.length} with readable requirements`);
+  r.fullText = (FULL_TEXT.has(code) || r.fullText === true) && withItems > 0;
+  console.log(`${code}: ${r.rows.length} feed rows, ${r.records.length} records read for the profile (no file written)`);
 }
 
 let existing = { countries: {} };
