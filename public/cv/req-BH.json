@@ -1,1 +1,32 @@
-{"built_at":"2026-12-08T11:24:08.290Z","country":"BH","source":"each posting's own page, read at build time (1 of 2 readable)","full_text":false,"note":"Requirement records read from the posting's own page where the page could be read, and from the feed's truncated summary where it could not. Only a posting that states at least two requirements is ranked; the rest are counted and left out. No frequency claims are made for this country, because the readable postings are not a random sample.","postings":[{"id":"bh-amh-f4e4d12e32","title":"Registered Nurses, multiple specialties","spec":"general","level":"entry","years":5,"items":["cl_ed"]},{"id":"bh-ibn-al-nafee-8ab58442d8","title":"Staff Nurses","spec":"general","level":"entry","years":5,"items":["cert_bls","cl_icu","cl_paeds"]}]}
+{
+ "built_at": "2026-12-08T11:24:08.290Z",
+ "country": "BH",
+ "source": "each posting's own page, read at build time (1 of 2 readable)",
+ "full_text": false,
+ "note": "Requirement records extracted from the summary the feed publishes, which is truncated. Good enough to rank a posting, not good enough to count postings against.",
+ "postings": [
+  {
+   "id": "bh-amh-f4e4d12e32",
+   "title": "Registered Nurses, multiple specialties",
+   "spec": "general",
+   "level": "entry",
+   "years": 5,
+   "items": [
+    "cl_ed"
+   ]
+  },
+  {
+   "id": "bh-ibn-al-nafee-8ab58442d8",
+   "title": "Staff Nurses",
+   "spec": "general",
+   "level": "entry",
+   "years": 5,
+   "items": [
+    "cert_bls",
+    "cl_icu",
+    "cl_paeds"
+   ]
+  }
+ ],
+ "records_with_items": 2
+}

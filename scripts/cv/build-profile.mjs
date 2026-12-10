@@ -263,12 +263,22 @@ for (const code of targets) {
   }
   if (!r.records.length) { console.error(`${code}: nothing readable, nothing written`); continue; }
   results.push(r);
+  /* The header describes the records that are actually in the file, not what the country's adapter
+     was expected to manage. QA was in the full-text set and its adapter returned seven title-only
+     postings with no items, so the file claimed "extracted from the posting read in full" over an
+     empty item set - a claim the records themselves falsify. */
+  const withItems = r.records.filter((x) => Array.isArray(x.items) && x.items.length).length;
+  const fullText = (FULL_TEXT.has(code) || r.fullText === true) && withItems > 0;
+  r.fullText = fullText;
   fs.writeFileSync(path.join(OUT, `req-${code}.json`), JSON.stringify({
     built_at: new Date().toISOString(), country: code, source: r.source,
-    full_text: FULL_TEXT.has(code) || r.fullText === true,
-    note: r.note || (FULL_TEXT.has(code)
-      ? 'Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.'
-      : 'Requirement records extracted from the summary the feed publishes, which is truncated. Good enough to rank a posting, not good enough to count postings against.'),
+    full_text: fullText,
+    records_with_items: withItems,
+    note: withItems
+      ? (r.note || (FULL_TEXT.has(code)
+        ? 'Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.'
+        : 'Requirement records extracted from the summary the feed publishes, which is truncated. Good enough to rank a posting, not good enough to count postings against.'))
+      : 'No requirement records: every posting in this file is title-only, so nothing here can rank a posting and nothing here counts toward a percentage.',
     postings: r.records,
   }));
   console.log(`${code}: ${r.rows.length} feed rows, ${r.records.length} with readable requirements`);
@@ -278,7 +288,7 @@ let existing = { countries: {} };
 try { existing = JSON.parse(fs.readFileSync(path.join(OUT, 'profile.json'), 'utf8')); } catch {}
 const profile = { built_at: new Date().toISOString(), vocabulary_version: vocab.version, min_sample: 15, countries: { ...(existing.countries || {}) } };
 for (const r of results) {
-  if (!FULL_TEXT.has(r.code) && r.fullText !== true) {
+  if (!r.fullText) {
     // A truncated summary would make every count an undercount, so it never reaches a percentage.
     console.log(` ${r.code}: ${r.records.length} records for ranking only (no full-text count)`);
     continue;
