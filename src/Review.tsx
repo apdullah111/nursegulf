@@ -80,7 +80,9 @@ function correctLabels(item: Item, a: Answer): string[] {
 }
 
 export function Review({ items, answers, title }: { items: Item[]; answers: Record<string, Answer>; title?: string }) {
-  useItemKeys(items);
+  /* arrivedKeys is in the deps below on purpose: a verdict computed before the key landed is a
+     verdict against an empty key, and re-rendering without recomputing kept it on screen. */
+  const arrivedKeys = useItemKeys(items);
   const rows = useMemo<Row[]>(
     () =>
       items.map((it) => {
@@ -88,7 +90,7 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
         const ok = isCorrect(it, a);
         return { it, a, ok, skipped: a === null || a === undefined };
       }),
-    [items, answers],
+    [items, answers, arrivedKeys],
   );
 
   const wrong = rows.filter((r) => !r.ok && !r.skipped);
