@@ -164,7 +164,13 @@ export function evaluate(parsed: ParsedCV, destCode: string, profile: CvProfile 
       }
     }
   } else if (!dest.documented) {
-    notes.push(`We hold no readable posting text for ${dest.name} yet.`);
+    /* This used to say we hold no readable posting text for the country, which is a claim about the
+       employers. It is only true where their adverts carry nothing (Qatar and Oman: Aster's tenant
+       returns empty description, responsibilities and qualifications). For a country whose adverts
+       we can read, the honest statement is about our own records, not about their postings. */
+    notes.push(dest.code === 'QA' || dest.code === 'OM'
+      ? `We hold no readable posting text for ${dest.name} yet.`
+      : `We have not built requirement records for ${dest.name} yet, so the postings cannot be ranked here.`);
   }
 
   for (const c of checks) {
