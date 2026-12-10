@@ -1,55 +1,114 @@
 {
- "built_at": "2026-12-08T11:24:06.928Z",
+ "built_at": "2026-12-09T12:33:41.743721Z",
  "country": "JO",
- "source": "each posting's own page, read at build time (4 of 4 readable)",
+ "source": "advert pages on the employers' own boards",
  "full_text": true,
- "note": "Requirement records extracted from the posting read in full. A posting with no record here cannot be ranked.",
+ "note": "Requirement records for 4 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
  "postings": [
   {
+   "key": "JO|saudi hospital|cath lab head nurse|amman",
+   "posting_id": "jo-saudi-hospit-824dd83563",
    "id": "jo-saudi-hospit-824dd83563",
    "title": "مسؤول قسم القسطره / Cath Lab Head Nurse",
-   "spec": "general",
-   "level": "advanced",
+   "employer": "Saudi Hospital",
+   "city": "Amman",
+   "url": "https://www.alsaudihospital.com/en/careers/msool-ksm-alkstrh-cath-lab-head-nurse",
+   "posted": "2026-12-02",
+   "spec": "periop_other",
+   "level": "entry",
    "years": 8,
    "items": [
+    "edu_bsn",
+    "edu_masters",
     "cert_infection",
-    "cl_cardiac"
-   ]
+    "cl_midwifery",
+    "cl_icu",
+    "cl_cardiac",
+    "cl_ortho"
+   ],
+   "chars": 6440,
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
+   "key": "JO|saudi hospital|icu nurse male female|amman",
+   "posting_id": "jo-saudi-hospit-df0ae2af47",
    "id": "jo-saudi-hospit-df0ae2af47",
    "title": "ICU Nurse (Male/Female)",
-   "spec": "icu",
-   "level": "advanced",
+   "employer": "Saudi Hospital",
+   "city": "Amman",
+   "url": "https://www.alsaudihospital.com/en/careers/icu-nurse",
+   "posted": "2026-07-14",
+   "spec": "periop_other",
+   "level": "entry",
    "years": 3,
    "items": [
+    "edu_bsn",
+    "edu_masters",
     "cert_infection",
-    "cl_icu"
-   ]
+    "cl_midwifery",
+    "cl_icu",
+    "cl_cardiac",
+    "cl_ortho"
+   ],
+   "chars": 4421,
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
+   "key": "JO|saudi hospital|registered midwife|amman",
+   "posting_id": "jo-saudi-hospit-6dd96dad9a",
    "id": "jo-saudi-hospit-6dd96dad9a",
    "title": "قابلة قانونية / Registered Midwife",
-   "spec": "maternity",
+   "employer": "Saudi Hospital",
+   "city": "Amman",
+   "url": "https://www.alsaudihospital.com/en/careers/kabl-kanony-registered-midwife",
+   "posted": "2026-07-14",
+   "spec": "periop_other",
    "level": "entry",
    "years": 5,
    "items": [
+    "edu_masters",
+    "cert_infection",
+    "soft_shift",
     "cl_midwifery",
-    "soft_shift"
-   ]
+    "cl_icu",
+    "cl_cardiac",
+    "cl_ortho"
+   ],
+   "chars": 4203,
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
+   "key": "JO|saudi hospital|registered nurse emergency department|amman",
+   "posting_id": "jo-saudi-hospit-ea50620588",
    "id": "jo-saudi-hospit-ea50620588",
    "title": "Registered Nurse (Emergency Department) - ممرض/ة قانوني (قسم الطوارئ)",
-   "spec": "ed",
-   "level": "advanced",
+   "employer": "Saudi Hospital",
+   "city": "Amman",
+   "url": "https://www.alsaudihospital.com/en/careers/registered-nurse-emergency-department-mmrd-kanony-ksm-altoary",
+   "posted": "2026-07-14",
+   "spec": "periop_other",
+   "level": "entry",
    "years": 3,
    "items": [
-    "cl_ed",
+    "edu_masters",
+    "cert_infection",
+    "sk_medication",
     "sk_triage",
-    "soft_shift"
-   ]
+    "soft_shift",
+    "cl_ed",
+    "cl_midwifery",
+    "cl_icu",
+    "cl_cardiac",
+    "cl_ortho"
+   ],
+   "chars": 4423,
+   "text_source": "advert body",
+   "cv_indexable": true
   }
  ],
- "records_with_items": 4
+ "postings_with_items": 4,
+ "title_only": 0
 }
