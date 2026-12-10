@@ -15,6 +15,12 @@ import { cardCheckLabel } from './linkhealth';
 
 const STALE_HOURS = 36;
 
+/* The language a country's boards normally advertise in. The row tag is drawn only when an advert
+   is in a different language, because a tag that repeats what the country already says is furniture
+   and trains people to stop reading tags (owner, 2026-12-10). Germany today: 569 German, 5 silent,
+   0 English, so this renders on no row until a German hospital advertises in English. */
+const HOME_ADVERT_LANGUAGE: Record<string, string> = { DE: 'German' };
+
 type Sort = 'best' | 'pay';
 
 const City = ({ city, cities }: { city: string; cities?: string[] }) => {
@@ -57,7 +63,7 @@ function reportHref(job: Job): string {
   return `mailto:nursegulf@mailfence.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-function JobRow({ job }: { job: Job }) {
+function JobRow({ job, homeLanguage }: { job: Job; homeLanguage?: string }) {
   return (
     <div className="job-card">
     <a className="job" href={job.url} target="_blank" rel="noopener noreferrer">
@@ -75,9 +81,9 @@ function JobRow({ job }: { job: Job }) {
           <span className="tag">{cardCheckLabel(job.last_checked, checkedAgo)}</span>
           {job.source && <span className="tag">{job.source}</span>}
           {job.sector && <span className="tag">{job.sector}</span>}
-          {/* The advert's own language, not a required level (owner, 2026-12-10). No advert states
-              a level, so the row says what it can prove about the advert and nothing more. */}
-          {job.language && <span className="tag">Advert in {job.language}</span>}
+          {/* The advert's own language, shown only when it is not the one this country's boards
+              normally use. Never a level: no advert states one. */}
+          {job.language && job.language !== homeLanguage && <span className="tag">Advert in {job.language}</span>}
         </div>
       </div>
       <span className="job-go">Open posting <IconExternalLink size={15} stroke={2} /></span>
@@ -222,7 +228,7 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
             />
           ) : (
             <>
-              <div className="job-list">{shown.slice(0, cap).map((j) => <JobRow key={j.id} job={j} />)}</div>
+              <div className="job-list">{shown.slice(0, cap).map((j) => <JobRow key={j.id} job={j} homeLanguage={HOME_ADVERT_LANGUAGE[country.code]} />)}</div>
               {shown.length > cap && (
                 <p className="jobs-count">
                   Showing {Math.min(cap, shown.length)} of {shown.length} cards.
