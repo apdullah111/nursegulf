@@ -13,8 +13,8 @@ import { useEffect, useState } from 'react';
       anything named in FREE_FOREVER is open to everybody, always, and scripts/explore-test.mjs
       walks that list so the day somebody gates one of them the build fails instead of the promise.
 
-   2. A surface not on the list is premium by default. A new page that forgets to say what it is
-      fails closed, which is the safe direction for a paid product.
+   2. A surface not on the list needs an account. A new page that forgets to say what it is fails
+      closed, which is the safe direction: it asks for a sign-in rather than opening to nobody.
 
    Explore mode is not a wall. The content is visible and the action is what closes: a visitor sees
    the report exists, what it holds and what it costs, and the way to open it is the trial or a
@@ -71,10 +71,15 @@ export function accessState(): AccessState {
   return 'out';
 }
 
-/** True when this surface is open to this state. The only decision the screens make. */
+/** True when this surface is open to this state. The only decision the screens make.
+
+    Nothing on this site is sold any more (owner's decision, 10 December 2026): there is no price,
+    no term, no trial and no subscription. The one thing that opens the surfaces that used to sit
+    behind a payment is an account. So a signed-in person opens everything, and a signed-out
+    visitor gets the free-forever pages and is asked for an account on the rest. */
 export function can(surface: Surface | string, state: AccessState = accessState()): boolean {
   if ((FREE_FOREVER as readonly string[]).includes(surface)) return true;
-  return state === 'entitled';
+  return state === 'entitled' || state === 'visitor';
 }
 
 /** The state, kept current: the account layer announces it, and a slow bundle is caught by the tick. */

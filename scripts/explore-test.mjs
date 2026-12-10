@@ -25,17 +25,23 @@ if (!free.length) {
   process.exit(1);
 }
 
-/* The same rule as can(), evaluated here so the test does not need a browser. */
-const can = (surface, state) => (free.includes(surface) ? true : state === 'entitled');
+/* The same rule as can(), evaluated here so the test does not need a browser.
+
+   Since 10 December 2026 nothing is sold, so the rule is an account, not a payment: a signed-in
+   account ('visitor' or 'entitled') opens every surface, and only a signed-out reader ('out') is
+   held at the ones that are not free-forever. The test keeps both directions so a gate that
+   stops asking for an account is caught. */
+const can = (surface, state) => (free.includes(surface) ? true : state === 'visitor' || state === 'entitled');
 
 let bad = 0;
 for (const s of free) {
-  if (!can(s, 'visitor')) { console.error('FAIL visitor cannot open free surface: ' + s); bad++; }
+  if (!can(s, 'visitor')) { console.error('FAIL a signed-in account cannot open free surface: ' + s); bad++; }
   if (!can(s, 'out')) { console.error('FAIL signed-out reader cannot open free surface: ' + s); bad++; }
 }
 for (const s of ['gulf-ready-report', 'gulf-ready']) {
-  if (can(s, 'visitor')) { console.error('FAIL a visitor can open premium surface: ' + s); bad++; }
-  if (!can(s, 'entitled')) { console.error('FAIL an entitled account cannot open premium surface: ' + s); bad++; }
+  if (can(s, 'out')) { console.error('FAIL a signed-out reader can open a surface that needs an account: ' + s); bad++; }
+  if (!can(s, 'visitor')) { console.error('FAIL a signed-in account cannot open a surface that needs only an account: ' + s); bad++; }
+  if (!can(s, 'entitled')) { console.error('FAIL an entitled account cannot open a surface that needs only an account: ' + s); bad++; }
 }
 
 /* Every free surface must still point at routes the router really has, so the list cannot rot into
@@ -60,4 +66,4 @@ if (bad) {
   console.error('explore-test: ' + bad + ' failure(s)');
   process.exit(1);
 }
-console.log('explore-test ok: ' + free.length + ' free surfaces open to everyone, premium closed to a visitor');
+console.log('explore-test ok: ' + free.length + ' free surfaces open to everyone, the rest need a signed-in account');

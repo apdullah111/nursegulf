@@ -98,8 +98,6 @@ export const EXCLUDED_FROM_SITEMAP = {
   study: 'Alias of /learn/. The router pushes learn and /study/ canonicalises to it, so there is no separate content and no separate entry.',
   mistakes: 'Noindex state page: the items this visitor missed.',
   progress: "Noindex state page: this visitor's own analytics.",
-  pay: 'The transfer page: a signed-in state page showing where to send money and the order reference. Noindex on purpose - it is reached from the account, not from a search result.',
-  'admin/orders.html': 'The owner transfer queue. Noindex, disallowed in robots.txt, not linked from the site, and every action on it refused by the database to anyone but the owner.',
   'privacy.html': 'A static file, not a route: linked from every footer, and the content gate measures 0 characters of its own text, so the sitemap refuses it until the page carries real text of its own.',
   exam: 'Client-rendered landing with 0 characters of its own text in the served HTML, so the sitemap content gate refuses to list it. It is indexable (no noindex); listing it needs server-rendered text, not a sitemap edit.',
   'google85fec6de9fe1ed19.html': 'Search Console verification file, not a page.',
@@ -107,6 +105,7 @@ export const EXCLUDED_FROM_SITEMAP = {
   team: 'A static file, not a route: names and roles only, no account state and no bank, served like privacy.html. Linked from the site footer.',
   redeem: 'Noindex state page: the address the activation letter names, so a code can be entered from a link. Its content is the account dialog.',
   admin: 'The owner activation-code desk. Noindex, disallowed in robots.txt, not linked from the site, and refused by the database to anyone but the owner.',
+  pay: 'The free page: what used to be the transfer page now says nothing is sold and an account opens everything. Noindex on purpose - it is reached from a saved link or the account, not from a search result.',
   diplomas: 'Its feed has never been published, so the page states one fact - there are none yet - and measures 112 characters of its own text, under the sitemap content floor. Served for the footer and for a direct link, unlisted until the feed publishes.',
 };
 
