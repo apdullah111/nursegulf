@@ -151,13 +151,20 @@ export const sortedCollections = (bank: Bank): Collection[] =>
 export const itemsOf = (c: Collection): Item[] =>
   Array.isArray(c.items) ? shuffleCollection(c.items.filter((i) => i && i.id && i.prompt)) : [];
 
-/** An item the test mode can ask: options to pick from. The correct index is NOT part of this
- *  test any more. It lives in the account database and arrives with the item's key, one item at a
- *  time, so requiring it here emptied the test on every collection: the served bank carries no
- *  correct index, so nothing was answerable and every collection printed "This set has no
- *  questions with options to test yourself on yet". What the test needs is a pick to make, which
- *  is the options. */
-export const answerable = (i: Item) => Array.isArray(i.options) && i.options.length >= 2;
+/** An item the test mode can ask: options to pick from, and a correct index to mark the pick
+ *  against.
+ *
+ *  This was briefly relaxed to options alone, because the served bank carries no correct index and
+ *  the test looked dead. It is not the predicate that is missing: ng_reveal's payload for an
+ *  interview item carries `j` (the judgment) and `w` (why the others are wrong) and no correct
+ *  index at all, so a test built on options alone renders questions nothing can mark. The index
+ *  has to reach the client from the key before this predicate can be loosened again. */
+export const answerable = (i: Item) =>
+  Array.isArray(i.options) &&
+  i.options.length >= 2 &&
+  typeof i.correct === 'number' &&
+  i.correct >= 0 &&
+  i.correct < i.options.length;
 
 export const testable = (c: Collection): Item[] => itemsOf(c).filter(answerable);
 
