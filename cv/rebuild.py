@@ -202,18 +202,25 @@ def record_for(r,text):
     for k,rx in ITEMS:
         if not rx.search(text): continue
         if k.startswith('cl_'):
-            if rx.search(r['title']) or len(rx.findall(text))>=2: items.append(k)
+            # A clinical area comes from the advert's own title (owner, 2026-12-11). The body may
+            # confirm an area the title already names; it may never create one. Measured on the
+            # served sets: a bare 'its' in the ICU pattern tagged every advert that used the
+            # pronoun, 'child' in the paediatric pattern tagged "Childcare services", and the
+            # directorate name "Nursing and Midwifery" in a health service's navigation tagged 260
+            # of 475 Australian adverts as midwifery posts. A body mention is not the post; the
+            # title is.
+            if rx.search(r['title']): items.append(k)
         else: items.append(k)
     # The title decides first (owner, 2026-12-10). A hospital page lists its departments, so a
     # body-first match made "Pflegefachkraft Geburtshilfe und Gynakologie" read as theatre because
     # Anasthesie appears somewhere further down. The post is what its title says it is; the body
     # only decides when the title names no area at all.
+    # The same rule for the specialty: the title names the post, the body does not. The body
+    # fallback used to run whenever the title named no area, which is how "Enrolled Nurse -
+    # Medical Surgical" became a paediatric post because the page footer offered childcare.
     spec='general'
     for k,rx in SPEC:
         if rx.search(r['title']): spec=k; break
-    else:
-        for k,rx in SPEC:
-            if rx.search(text): spec=k; break
     level='specialist' if LEVEL_SPEC.search(r['title']) else ('advanced' if LEVEL_ADV.search(r['title']) else 'entry')
     return {'key':key_of(r),'posting_id':r['id'],'id':r['id'],'title':r['title'],'employer':r['employer'],'city':r.get('city') or '',
             'url':r['url'],'posted':r.get('posted'),'spec':spec,'level':level,
