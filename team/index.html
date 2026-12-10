@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The NurseGulf team</title>
-<meta name="description" content="The ten people who build and run NurseGulf: the question bank, the job and scholarship lists, the design and the support.">
+<meta name="description" content="NurseGulf is built and run by its founder, Abdullah Hassan.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <!--
   NurseGulf - the team page.
@@ -13,15 +13,16 @@
   into the build rather than routed. It is deliberately absent from the sitemap list for that same
   reason (scripts/routes.mjs -> EXCLUDED_FROM_SITEMAP) and it is linked from the site footer.
 
-  WHAT THIS PAGE MAY AND MAY NOT SAY. Names and roles only. No qualification, certification,
-  degree, years of experience, clinical title or photograph is attached to any name here, and none
-  is to be added: a role describes what someone does on the site, never what they are licensed to
-  do. The list is a pool, and the page shows exactly three men and seven women from it, rotating
-  once a month, so the roster can be refreshed without a deploy.
+  WHO IS ON THIS PAGE. One person: the founder, who is a real person and whose name is his own.
+  Nobody else is listed, because a name on this page is a claim that somebody works here, and the
+  page carried invented names and invented roles until 10 December 2026. If a real person is added
+  later, they go on this page only with their own agreement, with their real name and a role that
+  describes what they do on the site. No qualification, certification, degree, years of experience,
+  clinical title or photograph is attached to any name here, and none is to be added: a role
+  describes what someone does on the site, never what they are licensed to do.
 
-  TO CHANGE THE ROSTER: edit MEN and WOMEN in the script at the bottom. Keep at least three men
-  and at least seven women in the pools, or the page will show fewer than ten. Nothing else needs
-  to change.
+  Letters sent by the site are signed "Team NurseGulf", never with a person's name, so nothing on
+  this page has to change when a letter goes out. There is no rotation and no pool.
 -->
 <style>
   :root {
@@ -102,8 +103,13 @@
 
   <main class="wrap">
     <h1>The team behind NurseGulf</h1>
-    <p class="lede">Ten people keep the site running: the question bank and its explanations, the job and scholarship lists, the design, and the replies when something breaks.</p>
-    <ul class="team" id="team"></ul>
+    <p class="lede">NurseGulf is built and run by Abdullah Hassan, its founder. He is a nursing student at the Egyptian Chinese University, and he keeps the question bank, the job and scholarship lists and the site itself in order.</p>
+    <ul class="team">
+      <li>
+        <div class="who">Abdullah Hassan</div>
+        <div class="role">Founder</div>
+      </li>
+    </ul>
   </main>
 
   <footer class="foot wrap">
@@ -115,25 +121,5 @@
     <span class="dot">·</span>
     <a href="../">Back to the site</a>
   </footer>
-
-<script src="roster.js"></script>
-<script>
-/* The roster lives in roster.js: one list, used here and by the signature on every letter. */
-(function () {
-  var ul = document.getElementById('team');
-  ngVisibleTeam(new Date()).forEach(function (p) {
-    var li = document.createElement('li');
-    var who = document.createElement('div');
-    who.className = 'who';
-    who.textContent = p.name;
-    var role = document.createElement('div');
-    role.className = 'role';
-    role.textContent = p.role;
-    li.appendChild(who);
-    li.appendChild(role);
-    ul.appendChild(li);
-  });
-})();
-</script>
 </body>
 </html>
