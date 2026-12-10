@@ -15,6 +15,9 @@
 //  3. A rewrite of an item whose source carries NC or ND. Those may be replaced,
 //     never edited. The lock records the text that was reviewed; any change to
 //     it fails until someone reviews the item again and re-locks it.
+//  4. A licence that moves under a lock entry. Without this the entry goes quiet
+//     the moment the string changes, because the item stops being blocked. This one
+//     fails the build even in warn-only mode.
 //
 // WARN-ONLY tonight. The gate itself is complete, but the bank has never been
 // asked these questions: run over the tree of 2026-12-10 it finds 2,958 items
@@ -28,7 +31,13 @@
 //   node scripts/check-bank-licences.mjs            report, exit 0 (warn-only)
 //   node scripts/check-bank-licences.mjs --strict   check, exit 1 on failure
 //   node scripts/check-bank-licences.mjs --json     machine-readable result
-//   node scripts/check-bank-licences.mjs --write-lock  re-lock reviewed blocked items
+//   node scripts/check-bank-licences.mjs --write-lock [--measurements <file>]
+//                                                   re-lock reviewed blocked items; an
+//                                                   entry whose text moved needs a
+//                                                   measurement of that text
+//   node scripts/check-bank-licences.mjs --verify-published <served.json>
+//                                                   check the published-field hashes
+//                                                   against a dump of the served bank
 //
 // Flags: --bank <dir> (default public/bank), --lock <file>
 //        (default scripts/bank-licence-lock.json)
@@ -43,6 +52,9 @@ const TEXT_FIELDS = [
   'explanations_wrong', 'key_point', 'item_type', 'track', 'section', 'topic',
 ];
 const SOURCE_FIELDS = ['title', 'url', 'section', 'grounds', 'adaptation', 'licence'];
+// The subset of an item the built site actually serves. A lock entry carries a
+// second hash over these four fields so anyone can check it from the live assets.
+const PUBLISHED_FIELDS = ['stem', 'options', 'grounds', 'licence'];
 const OWN_MARKERS = new Set(['OWN', 'ORIGINAL', 'BANK']);
 
 function normalise(licence) {
@@ -88,7 +100,23 @@ export function fingerprint(item) {
   return crypto.createHash('sha256').update(JSON.stringify(pick)).digest('hex');
 }
 
-export function checkBankLicences({ bankDir = 'public/bank', lockPath = 'scripts/bank-licence-lock.json', writeLock = false } = {}) {
+// The same item hashed over only the fields the built site serves, in the same
+// JSON.stringify style. The full fingerprint above still decides whether an item
+// has been edited; this one exists so a reader of the live site can verify a lock
+// entry without the build tree.
+export function publishedFingerprint(item) {
+  const vals = {
+    stem: item.stem,
+    options: item.options,
+    grounds: item.source ? item.source.grounds : undefined,
+    licence: itemLicence(item),
+  };
+  const pick = {};
+  for (const f of PUBLISHED_FIELDS) if (vals[f] !== undefined) pick[f] = vals[f];
+  return crypto.createHash('sha256').update(JSON.stringify(pick)).digest('hex');
+}
+
+export function checkBankLicences({ bankDir = 'public/bank', lockPath = 'scripts/bank-licence-lock.json', writeLock = false, measurements = null } = {}) {
   if (!fs.existsSync(bankDir)) {
     return { ok: false, files: 0, items: 0, counts: {}, blocked: [], failures: [
       { id: '(bank)', file: bankDir, reason: 'bank-missing', detail: 'nothing to check: failing closed' },
@@ -119,7 +147,7 @@ export function checkBankLicences({ bankDir = 'public/bank', lockPath = 'scripts
     }
     if (c.kind !== 'blocked') continue;
     const hash = fingerprint(item);
-    blocked.push({ id: item.id, file, licence: c.raw, hash });
+    blocked.push({ id: item.id, file, licence: c.raw, hash, published: publishedFingerprint(item) });
     const entry = lock.items[item.id];
     if (!entry) {
       failures.push({ id: item.id, file, reason: 'unlocked-blocked-source',
@@ -137,15 +165,100 @@ export function checkBankLicences({ bankDir = 'public/bank', lockPath = 'scripts
     if (!present.has(id)) failures.push({ id, file: '(lock)', reason: 'stale-lock-entry', detail: 'item no longer in the bank' });
   }
 
+  // A lock entry is a statement about an item whose source carries NC or ND. If the
+  // item's licence string moves, the entry stops being checked at all (the item is no
+  // longer blocked), so the lock would go quiet exactly when it should speak. Compare
+  // the recorded licence with the current one on every entry. A re-lock that keeps the
+  // licence the same raises nothing; a re-lock that changes it is the explicit
+  // acceptance, so --write-lock itself does not report it.
+  if (!writeLock) {
+    const where = new Map(items.map((x) => [x.item.id, { item: x.item, file: x.file }]));
+    for (const [id, entry] of Object.entries(lock.items)) {
+      if (!entry || entry.licence === undefined) continue;
+      const at = where.get(id);
+      if (!at) continue;
+      const now = itemLicence(at.item);
+      if (now === undefined) continue;
+      const was = String(entry.licence).trim();
+      const is = String(now).trim();
+      if (was !== is) {
+        failures.push({ id, file: at.file, reason: 'licence-changed',
+          detail: `locked as ${was}, now ${is}; if the change is intended, re-lock it, otherwise restore the licence` });
+      }
+    }
+  }
+
+  let dropped = [];
   if (writeLock) {
+    const itemById = new Map(items.map((x) => [x.item.id, x.item]));
     const next = { version: 1,
-      note: 'Items whose source carries NonCommercial or NoDerivatives. Reviewed; replace, do not edit.',
+      // keep the note already in the lock: it carries who reviewed and on what basis
+      note: lock.note || 'Items whose source carries NonCommercial or NoDerivatives. Reviewed; replace, do not edit.',
       items: {} };
-    for (const b of blocked) next.items[b.id] = { licence: b.licence, hash: b.hash };
+    // A re-lock must certify measured text, not the latest text. An entry whose hash is
+    // unchanged is carried over as it stands. An entry whose text moved needs a
+    // measurement of that exact text, and a measurement that found a close paraphrase
+    // cannot be locked at all.
+    for (const b of blocked) {
+      const prior = lock.items[b.id];
+      if (prior && prior.hash === b.hash) {
+        const kept = { licence: b.licence, hash: b.hash, published_hash: b.published };
+        if (prior.measured) kept.measured = prior.measured;
+        next.items[b.id] = kept;
+        continue;
+      }
+      const m = measurements ? measurements.get(b.id) : undefined;
+      const item = itemById.get(b.id);
+      if (!m) {
+        failures.push({ id: b.id, file: b.file, reason: 'unmeasured-text',
+          detail: 'this entry would certify text nobody measured; measure the rewritten text, then re-lock' });
+        continue;
+      }
+      if (JSON.stringify(m.options || []) !== JSON.stringify((item && item.options) || [])) {
+        failures.push({ id: b.id, file: b.file, reason: 'measurement-stale',
+          detail: 'the measurement was taken on different option text; measure this text, then re-lock' });
+        continue;
+      }
+      if (m.classes && m.classes['close paraphrase'] > 0) {
+        failures.push({ id: b.id, file: b.file, reason: 'measured-paraphrase',
+          detail: `${m.classes['close paraphrase']} option string(s) measured as a close paraphrase of the page; reword before locking` });
+        continue;
+      }
+      next.items[b.id] = { licence: b.licence, hash: b.hash, published_hash: b.published,
+        measured: { page: m.page || null, url: m.url || null, max_run: m.max_run,
+          strings: (m.strings || []).length, classes: m.classes || {} } };
+    }
+    dropped = Object.keys(lock.items || {}).filter((id) => !next.items[id]);
     fs.writeFileSync(lockPath, JSON.stringify(next, null, 1) + '\n');
   }
 
-  return { ok: failures.length === 0, bank: bankDir, files: files.length, items: items.length, counts, blocked, failures };
+  return { ok: failures.length === 0, bank: bankDir, files: files.length, items: items.length, counts, blocked, failures, dropped };
+}
+
+// Check every published_hash in a lock against a dump of the served bank: an array
+// of item objects as the live site serves them (id, stem, options, source).
+export function verifyPublishedLock({ lockPath = 'scripts/bank-licence-lock.json', served }) {
+  const lock = fs.existsSync(lockPath) ? JSON.parse(fs.readFileSync(lockPath, 'utf8')) : { version: 1, items: {} };
+  const by = new Map((served || []).map((it) => [it.id, it]));
+  const failures = [];
+  let checked = 0;
+  for (const [id, entry] of Object.entries(lock.items || {})) {
+    if (!entry || entry.published_hash === undefined) {
+      failures.push({ id, reason: 'no-published-hash', detail: 're-lock the item to record the published-field hash' });
+      continue;
+    }
+    const it = by.get(id);
+    if (!it) {
+      failures.push({ id, reason: 'not-served', detail: 'locked item is not in the served bank' });
+      continue;
+    }
+    checked += 1;
+    if (publishedFingerprint(it) !== entry.published_hash) {
+      failures.push({ id, reason: 'served-text-changed',
+        detail: 'the served text no longer matches the reviewed text; the item was edited after review' });
+    }
+  }
+  return { ok: failures.length === 0, checked, entries: Object.keys(lock.items || {}).length, failures };
 }
 
 function main() {
@@ -156,7 +269,34 @@ function main() {
   const strict = args.includes('--strict');
   const bankDir = flag('--bank', 'public/bank');
   const lockPath = flag('--lock', 'scripts/bank-licence-lock.json');
-  const r = checkBankLicences({ bankDir, lockPath, writeLock });
+  const verifyPublished = flag('--verify-published', null);
+  if (verifyPublished) {
+    const served = JSON.parse(fs.readFileSync(verifyPublished, 'utf8'));
+    const v = verifyPublishedLock({ lockPath, served });
+    if (jsonOut) console.log(JSON.stringify(v, null, 1));
+    else if (v.ok) console.log(`published hashes ok: ${v.checked} of ${v.entries} lock entries match the served bank`);
+    else {
+      for (const f of v.failures) console.error(`FAIL ${f.id} ${f.reason}: ${f.detail}`);
+      console.error(`published hashes: ${v.failures.length} failure(s) across ${v.entries} entries`);
+    }
+    process.exit(v.ok ? 0 : 1);
+  }
+  const measurementsPath = flag('--measurements', null);
+  let measurements = null;
+  if (measurementsPath) {
+    const body = JSON.parse(fs.readFileSync(measurementsPath, 'utf8'));
+    measurements = new Map((body.items || body).map((m) => [m.id, m]));
+  }
+  const r = checkBankLicences({ bankDir, lockPath, writeLock, measurements });
+  // Warn-only is for the blank-licence finding, which is thousands of items wide and is
+  // a decision about the bank. A licence that moved under a lock entry is the opposite:
+  // one item, one edit, and it overwrites a reviewed decision. That one fails the build
+  // whether or not --strict was asked for.
+  const drift = r.failures.some((f) => f.reason === 'licence-changed');
+  // Same rule for the measurement refusals. A re-lock that certifies text nobody measured
+  // is the one thing this gate must never let through, so it fails the build whether or
+  // not --strict was asked for.
+  const unmeasured = r.failures.some((f) => ['unmeasured-text', 'measurement-stale', 'measured-paraphrase'].includes(f.reason));
   const tally = Object.entries(r.counts).map(([k, v]) => `${k} ${v}`).join(', ');
   if (jsonOut) console.log(JSON.stringify({ ok: r.ok, strict, bank: r.bank, files: r.files, items: r.items, counts: r.counts, failures: r.failures }, null, 1));
   else if (r.ok) console.log(`bank-licences ok: ${r.items} items in ${r.files} files (${tally})`);
@@ -172,9 +312,16 @@ function main() {
       console.log(`  ${reason}: ${n} - first ids ${ids.join(', ')}`);
     }
     console.log('  not a failure tonight: the provenance mark and the NC/ND review are decisions about the bank, not a build fault. --strict fails on these.');
+    if (drift) console.error('licence-changed is not covered by warn-only: a licence that moved under a lock entry fails this build. Restore the licence, or re-lock on purpose.');
+    if (unmeasured) console.error('unmeasured-text, measurement-stale and measured-paraphrase are not covered by warn-only: a re-lock that would certify text nobody measured fails this build. Measure that text, or restore it, then re-lock.');
   }
-  if (writeLock && !jsonOut) console.log(`locked ${r.blocked.length} blocked-source items -> ${lockPath}`);
-  process.exit(strict && !r.ok ? 1 : 0);
+  if (writeLock && !jsonOut) {
+    console.log(`locked ${r.blocked.length} blocked-source items -> ${lockPath}`);
+    if (r.dropped.length) console.log(`dropped ${r.dropped.length} entry(ies) whose item is no longer blocked or no longer in the bank: ${r.dropped.slice(0, 5).join(', ')}${r.dropped.length > 5 ? ', ...' : ''}`);
+    const refused = r.failures.filter((f) => ['unmeasured-text', 'measurement-stale', 'measured-paraphrase'].includes(f.reason));
+    if (refused.length) console.log(`not locked ${refused.length} item(s): ${refused.slice(0, 5).map((f) => `${f.id} ${f.reason}`).join(', ')}${refused.length > 5 ? ', ...' : ''}`);
+  }
+  process.exit((strict && !r.ok) || drift || unmeasured ? 1 : 0);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
