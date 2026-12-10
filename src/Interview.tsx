@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } 
 import {
   IconAlertTriangle, IconArrowLeft, IconBook, IconCheck, IconChevronRight, IconRefresh, IconTarget, IconX,
 } from '@tabler/icons-react';
-import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode , ensureInterviewKey, onInterviewKeyReady, interviewKeyOf, hydrateInterviewKey, gradesRight } from './interview';
+import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode , ensureInterviewKey, onInterviewKeyReady, interviewKeyOf, hydrateInterviewKey } from './interview';
 import { writeStore, type Store } from './progress';
 import { HospitalHero } from './photos';
 import { PhotoGallery } from './gallery';
@@ -391,7 +391,7 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
   const item = items[at];
   hydrateInterviewKey(item);
   const answered = picked !== null;
-  const ok = answered && gradesRight(item, picked);
+  const ok = answered && picked === item.correct;
 
   return (
     <section className="iv-test" ref={top}>
@@ -420,7 +420,7 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
                 await ensureInterviewKey(item);
                 if (typeof item.correct !== 'number') { setNoKey(true); return; }
                 setNoKey(false);
-                const right = gradesRight(item, i);
+                const right = i === item.correct;
                 const at = Date.now();
                 const next: Store = {
                   ...store,

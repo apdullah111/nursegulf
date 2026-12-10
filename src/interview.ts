@@ -11,7 +11,7 @@
  *  why: the page shows that line where the source line would be, so a reader is never left to guess.
  */
 
-import { shuffleCollection, placeKey, dealTargets } from './interview-shuffle.mjs';
+import { shuffleCollection } from './interview-shuffle.mjs';
 import { PHOTO_WIDTHS_BY_PHOTO } from './generated/photo-widths';
 
 export type Source = { label: string; url?: string | null };
@@ -190,13 +190,6 @@ export async function loadBank(): Promise<BankState> {
     /* Every item is stamped with the collection it sits in: the answer key is fetched per item and
        the item id alone is not unique across collections. */
     json.collections.forEach((c) => (c.items || []).forEach((it: any) => { it.__coll = c.id; }));
-    /* Where each item's key will go once it arrives. Drawn from the ids alone, across the whole
-       collection, so a set that has landed none of its keys yet still has its positions assigned:
-       the display does not depend on how many keys happen to be in hand. */
-    json.collections.forEach((c) => {
-      const targets = dealTargets(c.items || []);
-      (c.items || []).forEach((it: any) => { const t = targets.get(it.id); if (typeof t === 'number') it.__target = t; });
-    });
     return { kind: 'ok', bank: json };
   } catch {
     return { kind: 'error', detail: 'The bank did not load.' };
@@ -330,38 +323,13 @@ export function onInterviewKeyReady(fn: () => void) {
 }
 export const interviewKeyLoaded = (item: any) => ikeyLoaded.has(interviewKeyOf(item));
 
-/* One place that writes a key onto an item, so the cache and the object cannot disagree.
-   The key names the correct option by its index in the bank's own order. The page shows the
-   options in a dealt order, so the option text moves to the item's dealt position and `correct`
-   moves with it; the text is kept as well, and the verdict is read from the text, so a grade can
-   never be taken against a position that the display has since rearranged. Placing again from
-   __base is idempotent: hydrateInterviewKey re-applies a held key on every render. */
+/* One place that writes a key onto an item, so the cache and the object cannot disagree. */
 function applyInterviewKey(item: any, k: any) {
   if (!item || !k || typeof k !== 'object') return;
-  if (typeof k.c === 'number') {
-    const base = Array.isArray(item.__base) ? item.__base : item.options;
-    const target = Number.isInteger(item.__target) ? item.__target : k.c;
-    if (Array.isArray(base) && base.length >= 2 && k.c >= 0 && k.c < base.length && target >= 0 && target < base.length) {
-      item.__base = base;
-      const placed = placeKey({ ...item, options: base, correct: k.c }, target);
-      item.options = placed.options;
-      item.correct = placed.correct;
-      item.correctText = base[k.c];
-    } else {
-      item.correct = k.c;
-    }
-  }
+  if (typeof k.c === 'number') item.correct = k.c;
   if (typeof k.w === 'string') item.why = k.w;
   if (typeof k.j === 'string') item.judgment = k.j;
 }
-
-/* The verdict for one pick: the correct option's text when the key carried it, the index only
-   when it did not. Two items in a set can be answerable and still be shown in a different order
-   from the one the key was written against, so the text is the fact and the index is the fallback. */
-export const gradesRight = (i: any, pick: number): boolean =>
-  (typeof i?.correctText === 'string' && Array.isArray(i?.options))
-    ? i.options[pick] === i.correctText
-    : pick === i?.correct;
 
 /* Apply a key the cache already holds to the object being rendered, synchronously, at render time.
    itemsOf() rebuilds every item through shuffleCollection on each render, so an item mutated when
