@@ -204,7 +204,18 @@ const Card = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
 function useInterviewKeys(items: any[]) {
   const [, bump] = useReducer((n: number) => n + 1, 0);
   const ids = items.map((i) => interviewKeyOf(i)).join('|');
-  useEffect(() => onInterviewKeyReady(() => bump()), []);
+  /* The objects this hook fetched a key for are not the objects the next render prints: itemsOf()
+     rebuilds every item through shuffleCollection on each render. So re-rendering on arrival was not
+     enough - the card came back with a fresh object holding nothing, answerOf() returned an empty
+     string and the explanation the fetch had already paid for was thrown away. Every one of the 24
+     cards on /interview/general/ rendered an empty .iv-answer for exactly this reason. Re-apply the
+     cached keys to the current objects before bumping. */
+  const latest = useRef(items);
+  latest.current = items;
+  useEffect(() => onInterviewKeyReady(() => {
+    latest.current.forEach((i) => ensureInterviewKey(i));
+    bump();
+  }), []);
   useEffect(() => { items.forEach((i) => ensureInterviewKey(i)); }, [ids]);
 }
 
