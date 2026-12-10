@@ -48,7 +48,7 @@ def oracle_text(u):
     except Exception: return None
     parts=[it.get('ExternalDescriptionStr'),it.get('ExternalResponsibilitiesStr'),it.get('ExternalQualificationsStr'),it.get('ShortDescriptionStr')]
     body=strip_html('\n'.join(x for x in parts if x))
-    locs=' '.join(l.get('LocationName','') for l in (it.get('workLocation') or []))
+    locs=' '.join((l.get('LocationName') or '') for l in (it.get('workLocation') or []) if isinstance(l,dict))
     meta=' '.join(str(x) for x in [it.get('Title'),it.get('Category'),it.get('JobSchedule'),it.get('JobShift'),locs] if x)
     return body,meta
 
@@ -252,24 +252,7 @@ def refresh_headers(dirs):
                 changed.append((f, before.get('full_text'), doc['full_text']))
     return changed
 
-def write_profile(dirs):
-    """profile.json is the frequency table the CV page quotes: how many postings in a country ask
-    for each requirement. It is derived from the same records, so it is rebuilt with them, and a
-    country with fewer than MIN_SAMPLE readable records is left out rather than quoted from noise."""
-    for out in dirs:
-        countries={}
-        for f in sorted(glob.glob(os.path.join(out,'req-*.json'))):
-            d=json.load(open(f)); cc=d.get('country')
-            recs=[p for p in d['postings'] if p.get('cv_indexable',True)]
-            if len(recs)<MIN_SAMPLE: continue
-            cf=os.path.join(ROOT,'countries',str(cc)+'.json')
-            total=len(json.load(open(cf))['jobs']) if os.path.exists(cf) else len(recs)
-            countries[cc]={'total':total,'described':len(recs),'source':d.get('source'),
-                           'items':dict(collections.Counter(i for p in recs for i in p['items']))}
-        json.dump({'built_at':datetime.datetime.utcnow().isoformat()+'Z','vocabulary_version':1,
-                   'min_sample':MIN_SAMPLE,'countries':countries},
-                  open(os.path.join(out,'profile.json'),'w'),ensure_ascii=False,indent=1)
-        print('profile',out.split('/')[-1],{k:(v['total'],v['described']) for k,v in countries.items()})
+
 
 def main():
     made={}
@@ -339,4 +322,7 @@ if __name__=='__main__':
     main()
     dirs=sys.argv[1:] or [OUT]
     prune(dirs)
-    write_profile(dirs)
+    # profile.json is NOT written here (owner, 2026-12-10). It is the page's file, built by
+    # scripts/cv/build-profile.mjs from these records, and two writers meant two shapes: this one
+    # wrote entries without years or specialties and the page's checker stopped the build over it.
+    # One file, one writer.
