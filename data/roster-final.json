@@ -2,7 +2,7 @@
   "generated": "2026-12-10",
   "basis": "data/roster-66.json (commit 21bd2ce), his 21:40 rule applied: each country keeps its biggest five or six.",
   "authoritative_for": "the deploy lane, to regenerate the served hospital collections from. Nothing in this file has been applied to the site.",
-  "frozen_total": 60,
+  "frozen_total": 58,
   "held_by_main": [
     {
       "id": "al-salam",
@@ -40,9 +40,7 @@
       "vancouver-general-hospital"
     ],
     "Egypt": [
-      "al-hussein",
       "al-nas",
-      "al-salam",
       "baheya",
       "cleopatra",
       "dar-al-fouad",
@@ -116,7 +114,7 @@
   "counts": {
     "Bahrain": 3,
     "Canada": 6,
-    "Egypt": 9,
+    "Egypt": 7,
     "England": 6,
     "Germany": 5,
     "Jordan": 2,
@@ -535,8 +533,30 @@
         "retired": true,
         "retired_reason": "Removed at his instruction on 10 December 2026: the card had no photograph, and his rule is that whatever stays must be complete, a real photograph and full data. The record, its photographs and its galleries stay in the bank and in the tree, so the card returns the moment a licensed photograph is found."
       }
+    },
+    {
+      "id": "al-hussein",
+      "name": "Al-Hussein University Hospital",
+      "city": "Cairo",
+      "country": "Egypt",
+      "reason": "Removed by his direct answer when asked whether to keep it: remove it, do not add it. It was still in the allowlist because held_by_main named it as staying regardless of the cap, a ruling about the cap and never about retirement, which is how a roster entry sat there with no card in front of a nurse.",
+      "flag": {
+        "retired": true,
+        "retired_reason": "Removed by his direct answer when asked whether to keep it: remove it, do not add it. It was still in the allowlist because held_by_main named it as staying regardless of the cap, a ruling about the cap and never about retirement, which is how a roster entry sat there with no card in front of a nurse."
+      }
+    },
+    {
+      "id": "al-salam",
+      "name": "Al Salam International Hospital",
+      "city": "Maadi, Cairo",
+      "country": "Egypt",
+      "reason": "Removed by his instruction: Egypt is the seven he named by hand, and As-Salam Maadi is not among them. It stayed in the allowlist for the same reason al-hussein did, held_by_main naming it against the cap while its record was retired in the bank.",
+      "flag": {
+        "retired": true,
+        "retired_reason": "Removed by his instruction: Egypt is the seven he named by hand, and As-Salam Maadi is not among them. It stayed in the allowlist for the same reason al-hussein did, held_by_main naming it against the cap while its record was retired in the bank."
+      }
     }
   ],
-  "note": "Per country: Bahrain 3, Canada 6, Egypt 9, England 6, Germany 5, Jordan 2, Kuwait 4, Oman 3, Qatar 1, Saudi Arabia 6, Singapore 4, United Arab Emirates 5, United States 6. Total 60.",
+  "note": "Per country: Bahrain 3, Canada 6, Egypt 7, England 6, Germany 5, Jordan 2, Kuwait 4, Oman 3, Qatar 1, Saudi Arabia 6, Singapore 4, United Arab Emirates 5, United States 6. Total 58.",
   "retired_note": "Nine cards came off the wall on 10 December 2026 because they had no photograph, at his instruction, after he chose that over writing to the hospitals. Nothing was deleted: each one is recorded here with its name, city and country, and its record, photographs and galleries are still in the bank."
 }

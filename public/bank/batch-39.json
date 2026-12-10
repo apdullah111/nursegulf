@@ -49,9 +49,9 @@
    ],
    "explanation_correct": "In COPD the hypoxic drive can be blunted, so the target is a saturation of 88% to 92%, which corrects hypoxia while avoiding carbon dioxide retention.",
    "explanations_wrong": {
-    "3": "A saturation of 98% to 100% risks hypercapnia in a CO2 retainer.",
     "0": "Withholding oxygen leaves a hypoxic patient untreated.",
-    "2": "A target used only in sleep ignores his current hypoxia."
+    "2": "A target used only in sleep ignores his current hypoxia.",
+    "3": "A saturation of 98% to 100% risks hypercapnia in a CO2 retainer."
    },
    "key_point": "COPD oxygen target: 88% to 92% saturation.",
    "id": "gulf-0592"
@@ -93,7 +93,7 @@
     "I can take aspirin for headaches without asking",
     "I will report any black stools or unusual bruising at once",
     "I can stop the tablets once my leg clot has gone",
-    "I should double my dose if I miss one"
+    "I should double my dose the next day if I miss one altogether"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -117,7 +117,7 @@
    "stem": "A patient taking digoxin has a pulse of 48/min and reports nausea and seeing yellow halos. What should the nurse do?",
    "options": [
     "Record the findings as a normal effect of the drug",
-    "Give an extra dose to steady the heart rhythm",
+    "Give an extra dose to steady the heart rhythm and settle the nausea",
     "Give the dose and recheck the pulse in four hours",
     "Withhold the dose, report the findings and check the digoxin level"
    ],
@@ -248,7 +248,7 @@
    "options": [
     "Stimulate him, support his breathing and prepare naloxone",
     "Leave him to sleep and recheck in an hour",
-    "Give oral fluids to help him wake up",
+    "Give him oral fluids to help him wake up and sit him upright",
     "Give another dose of morphine for the pain"
    ],
    "correct_index": 0,
@@ -489,7 +489,7 @@
    "item_type": "mcq",
    "stem": "A newborn is receiving phototherapy for jaundice. Which nursing action is correct?",
    "options": [
-    "Stop feeding until the treatment is finished",
+    "Stop feeding the baby until the treatment is finished",
     "Cover the baby with a thick blanket during treatment",
     "Expose the skin, protect the eyes and monitor temperature and hydration",
     "Remove the eye protection so the baby can look around"
@@ -813,8 +813,8 @@
    "explanation_correct": "A dose that looks unsafe must be clarified before administration, and if the prescriber will not resolve it, the nurse escalates through the chain of command rather than giving it.",
    "explanations_wrong": {
     "1": "Giving a clearly unsafe dose is not excused by a signature.",
-    "3": "Changing a prescription without authority is not permitted.",
-    "2": "Passing the dose to a colleague does not remove the risk."
+    "2": "Passing the dose to a colleague does not remove the risk.",
+    "3": "Changing a prescription without authority is not permitted."
    },
    "key_point": "Unsafe order: clarify, then escalate; never just give it.",
    "id": "gulf-0621"

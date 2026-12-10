@@ -269,10 +269,13 @@ export const counts = (entries: Entry[]) => ({
   usable: entries.filter((e) => e.eligible !== 'no').length,
   /** entries whose cited page could not be re-read on the last sweep */
   unverified: entries.filter((e) => e.checkStatus === 'blocked' || e.checkStatus === 'unreachable' || e.checkStatus === 'unparsed').length,
-  /** what the entry's own page says an applicant must already hold. Three groups over the file:
-      no completed degree needed, a completed degree needed, and the page states no minimum. */
+  /** what the entry's own page says an applicant must already hold, kept apart by level: a
+      bachelor's row asks for a secondary-school certificate, a master's or PhD row asks for a
+      completed degree, and a row whose page states no minimum is counted on its own rather than
+      guessed into either group. */
   openToStudents: entries.filter((e) => e.stage === 'final_year_bachelor').length,
-  needsDegree: entries.filter((e) => ['bachelor', 'master', 'registration', 'experience', 'phd_admission'].includes(e.stage)).length,
+  secondaryCert: entries.filter((e) => e.level === 'bachelor' && e.stageState === 'stated' && e.stage !== 'final_year_bachelor').length,
+  needsDegree: entries.filter((e) => e.level !== 'bachelor' && e.stageState === 'stated' && e.stage !== 'final_year_bachelor').length,
   noStatedMinimum: entries.filter((e) => e.stageState === 'none_stated').length,
   stageUnchecked: entries.filter((e) => e.stageState === 'unverified').length,
   /** entries whose page has not been re-read in STALE_DAYS */

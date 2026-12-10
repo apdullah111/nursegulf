@@ -37,9 +37,9 @@
    "item_type": "mcq",
    "stem": "A 62-year-old woman with diabetes reports unusual fatigue and mild indigestion for two hours. She has no chest pain. What should the nurse do?",
    "options": [
-    "Give an antacid and reassess in two hours",
+    "Give her an antacid and reassess her again in two hours",
     "Obtain an ECG and cardiac markers and report the atypical presentation",
-    "Reassure her that indigestion is not cardiac",
+    "Reassure her that indigestion cannot be cardiac in origin",
     "Ask her to walk to see whether the symptoms change"
    ],
    "correct_index": 1,
@@ -65,8 +65,8 @@
    "options": [
     "Report the cough so the prescriber can consider an alternative",
     "Tell the patient to stop the drug immediately",
-    "Give a cough suppressant and continue",
-    "Increase the dose to settle the cough"
+    "Give him a cough suppressant and carry on with the same dose as before",
+    "Increase the dose of the drug to settle the cough"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -91,7 +91,7 @@
    "options": [
     "Reduce salt, lose excess weight and take regular activity",
     "Stop the medication once the pressure improves",
-    "Take extra coffee to raise energy",
+    "Take extra coffee through the day to raise his energy levels",
     "Restrict all activity to avoid raising the pressure"
    ],
    "correct_index": 0,
@@ -115,10 +115,10 @@
    "item_type": "mcq",
    "stem": "A patient with community-acquired pneumonia is producing sputum. Which nursing action supports recovery?",
    "options": [
-    "Restrict fluids to reduce sputum",
-    "Keep the patient flat and still",
+    "Restrict fluids to reduce the amount of sputum",
+    "Keep the patient flat and still in bed all day",
     "Encourage hydration, deep breathing and early mobilisation",
-    "Give a cough suppressant at night"
+    "Give a cough suppressant at night so he can sleep"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -411,7 +411,7 @@
    "stem": "A patient had a transient ischaemic attack yesterday and has no symptoms now. What should the nurse emphasise?",
    "options": [
     "Nothing needs to be done because the symptoms have gone",
-    "He should stop his blood pressure medication",
+    "He should stop taking his blood pressure medication now that he feels well",
     "This is a warning sign, so assessment and treatment are needed urgently",
     "He should wait for another episode before seeking help"
    ],
@@ -436,9 +436,9 @@
    "item_type": "mcq",
    "stem": "A patient has had a lumbar puncture. Which instruction is most important afterwards?",
    "options": [
-    "Restrict fluids to prevent headache",
+    "Restrict his fluids for the rest of the day to prevent headache",
     "Lie flat as advised, drink fluids and report a severe headache",
-    "Take aspirin for the back discomfort",
+    "Take aspirin for the back discomfort after the test",
     "Sit upright immediately and mobilise"
    ],
    "correct_index": 1,
@@ -488,8 +488,8 @@
    "item_type": "mcq",
    "stem": "Which instruction protects the back when lifting?",
    "options": [
-    "Bend at the waist and lift quickly",
-    "Hold the load at arm's length",
+    "Bend at the waist and lift the load quickly",
+    "Hold the load out at arm's length, well away from your body",
     "Bend the knees, keep the load close and avoid twisting",
     "Twist while lifting to place the load"
    ],
@@ -569,7 +569,7 @@
     "It is only done if there is a family history of problems",
     "It checks the baby's growth and looks for structural problems",
     "It tells you the baby's sex with certainty and nothing else",
-    "It replaces all later antenatal visits"
+    "It replaces all of the later antenatal visits"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -853,8 +853,8 @@
    "stem": "A 6-year-old is going home the day after a tonsillectomy. Which diet instruction is correct?",
    "options": [
     "Hot soup and spicy food to soothe the throat",
-    "Crisps and toast to help clean the throat",
-    "No fluids until the pain settles",
+    "Crisps and dry toast to help clean the throat",
+    "No fluids at all until the pain has settled",
     "Cool, soft foods and fluids, avoiding sharp or spicy foods"
    ],
    "correct_index": 3,
@@ -878,10 +878,10 @@
    "item_type": "mcq",
    "stem": "A 3-year-old with a fever of 38.9 C is alert and drinking. Which advice should the nurse give the parents?",
    "options": [
-    "Give an antibiotic from a previous illness",
+    "Give an antibiotic left over from a previous illness",
     "Give fluids, dress him lightly and give paracetamol as directed",
     "Wrap him in blankets to sweat the fever out",
-    "Give aspirin to bring the temperature down"
+    "Give aspirin to bring the temperature down quickly"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -906,8 +906,8 @@
    "options": [
     "Stop emollients once the skin looks clear",
     "Use emollients daily, lukewarm baths and cotton clothing",
-    "Bathe in hot water and scrub the skin",
-    "Use perfumed soap and woollen clothing"
+    "Bathe in hot water and scrub the skin hard",
+    "Use perfumed soap and woollen clothing next to the skin"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -1071,9 +1071,9 @@
    ],
    "explanation_correct": "Two identifiers checked against the order and the band confirm the right patient before any intervention.",
    "explanations_wrong": {
-    "3": "A single identifier is not sufficient; two identifiers are needed to confirm the right patient.",
+    "0": "The position of the chart on the desk does not identify the patient.",
     "2": "Using the bed number to identify the patient is unsafe because bed numbers change.",
-    "0": "The position of the chart on the desk does not identify the patient."
+    "3": "A single identifier is not sufficient; two identifiers are needed to confirm the right patient."
    },
    "key_point": "Two identifiers, checked against the order.",
    "id": "gulf-0240"
@@ -1216,9 +1216,9 @@
    "item_type": "mcq",
    "stem": "A nurse is caring for four patients. Which one should be seen first?",
    "options": [
-    "A patient due for a routine dressing change",
-    "A patient requesting a different meal",
-    "A patient asking for a discharge letter",
+    "A patient due for a routine dressing change today",
+    "A patient requesting a different meal from the menu",
+    "A patient asking for a discharge letter to be written",
     "A patient who had a seizure five minutes ago and is now confused"
    ],
    "correct_index": 3,
@@ -1243,8 +1243,8 @@
    "stem": "A nurse manager is planning a staff meeting about a rise in medication errors. Which agenda best addresses the problem?",
    "options": [
     "Announce that staff will be disciplined for any error",
-    "Read out the names of staff involved",
-    "Present the policy again without discussion",
+    "Read out the names of the staff who were involved",
+    "Present the policy again without any discussion",
     "Review the error reports together and agree on system changes"
    ],
    "correct_index": 3,
@@ -1268,9 +1268,9 @@
    "item_type": "mcq",
    "stem": "An audit shows that pain scores are recorded but reassessment after analgesia is often missing. What should the nurse manager do?",
    "options": [
-    "Increase the number of forms staff must complete",
-    "Report individual staff to the regulator",
-    "Ignore the finding because scores are recorded",
+    "Increase the number of forms that staff must complete",
+    "Report individual members of staff to the nursing regulator",
+    "Ignore the finding because the scores are recorded",
     "Share the results with the team and agree a simple reassessment standard"
    ],
    "correct_index": 3,
@@ -1294,7 +1294,7 @@
    "item_type": "mcq",
    "stem": "A patient is invited to take part in a clinical trial. Which statement by the nurse is correct?",
    "options": [
-    "He cannot withdraw once he has signed",
+    "He cannot withdraw once he has signed the form",
     "Participation is voluntary and refusal will not affect his care",
     "He must join because his doctor recommends it",
     "The research team will decide whether he understands the study"

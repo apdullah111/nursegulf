@@ -9,6 +9,17 @@ import {
 import { Empty } from './Empty';
 import { LinkCheck } from './LinkCheck';
 
+/** the requirement line names what the rows on screen actually ask for: a bachelor's row asks for a
+    secondary-school certificate, a master's or PhD row asks for a completed degree, and a row whose
+    page states no minimum is counted apart rather than folded into either group */
+const stageLine = (c: ReturnType<typeof counts>, level: Level | 'all'): string[] => {
+  const bits = [`${c.openToStudents} open to students`];
+  if (level !== 'masters' && level !== 'phd') bits.push(`${c.secondaryCert} need a secondary-school certificate`);
+  if (level !== 'bachelor') bits.push(`${c.needsDegree} need a completed degree`);
+  bits.push(`${c.noStatedMinimum} the page does not state a minimum`);
+  return bits;
+};
+
 /** the collector's three types, each with its own words; an unknown type renders no tag at all */
 const TYPE_LABEL: Record<string, string> = {
   scholarship_scheme: 'Scholarship scheme',
@@ -249,8 +260,11 @@ export function Scholarships() {
 
   const open = openId ? entries.find((e) => e.id === openId) || null : null;
   const stamp = state.kind === 'ok' ? fmtStamp(state.feed.generatedAt) || 'an undated file' : '';
-  // a feed written by a run that was not the scheduled sweep says so, rather than reading as fresh
-  const sweepByAgent = state.kind === 'ok' && !!state.feed.sweepBy && !/scheduled workflow/.test(state.feed.sweepBy);
+  // the file names the run that wrote it, and the scheduled sweep writes its own workflow name,
+  // which is not one fixed string. So the page flags the case it can name plainly - a run by an
+  // agent, or a file that names no run at all - rather than guessing at the sweep's name
+  const sweepBy = state.kind === 'ok' ? (state.feed.sweepBy || '').trim() : '';
+  const sweepByAgent = state.kind === 'ok' && (!sweepBy || /agent/i.test(sweepBy));
   const filtered = level !== 'all' || funding !== 'all' || Boolean(needle);
 
   if (state.kind === 'loading') {
@@ -321,8 +335,7 @@ export function Scholarships() {
           {matchedCounts.stale > 0 && <> · {matchedCounts.stale} not re-read in 7 days</>}
         </span>
         <span>
-          {matchedStage.openToStudents} open to students · {matchedStage.needsDegree} need a completed degree ·{' '}
-          {matchedStage.noStatedMinimum} the page does not state a minimum
+          {stageLine(matchedStage, level).join(' · ')}
           {matchedStage.stageUnchecked > 0 && <> · {matchedStage.stageUnchecked} not checked</>}
         </span>
       </div>

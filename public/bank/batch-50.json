@@ -40,7 +40,7 @@
    "options": [
     "The colour of the urine in the bag only",
     "The puncture site and the distal pulses in the leg",
-    "The patient's appetite",
+    "The patient's appetite and how much he has eaten",
     "The patient's hair and skin condition"
    ],
    "correct_index": 1,
@@ -64,9 +64,9 @@
    "item_type": "mcq",
    "stem": "A patient's chest pain comes on with exertion and settles within minutes of rest. What does this describe?",
    "options": [
-    "An acute myocardial infarction",
-    "Pericarditis",
-    "A pulmonary embolism",
+    "An acute myocardial infarction with ST elevation",
+    "Pericarditis with a rub",
+    "A pulmonary embolism in the lung",
     "Stable angina with a predictable pattern"
    ],
    "correct_index": 3,
@@ -90,7 +90,7 @@
    "item_type": "mcq",
    "stem": "A patient has had a femoral to popliteal bypass graft. Which finding must be reported?",
    "options": [
-    "Mild swelling of the ankle",
+    "Mild swelling of the ankle on the operated side",
     "Loss of the foot pulse with a cold pale foot",
     "A warm pink foot with a palpable pulse",
     "A small bruise at the groin wound"
@@ -247,7 +247,7 @@
    "stem": "A patient is choking but can still cough forcefully. What should the nurse do?",
    "options": [
     "Give him water to wash the object down",
-    "Give abdominal thrusts immediately",
+    "Give abdominal thrusts immediately while he is still coughing",
     "Encourage him to keep coughing while staying with him",
     "Lay him flat and start compressions"
    ],
@@ -335,9 +335,9 @@
    ],
    "explanation_correct": "Upright and changing positions improve comfort and progress, with monitoring adapted to her choice.",
    "explanations_wrong": {
-    "3": "Lying on the back for the whole labour reduces comfort and can compress the vena cava.",
     "1": "Stillness is not required and reduces coping.",
-    "2": "Restricting her to standing ignores her comfort and safety."
+    "2": "Restricting her to standing ignores her comfort and safety.",
+    "3": "Lying on the back for the whole labour reduces comfort and can compress the vena cava."
    },
    "key_point": "Labour: encourage comfortable, changing positions.",
    "id": "gulf-0928"
@@ -662,9 +662,9 @@
    "item_type": "mcq",
    "stem": "A patient says his pain is not controlled and the prescriber has not reviewed him. What should the nurse do?",
    "options": [
-    "Record that the pain is controlled",
+    "Record in the notes that the pain is controlled",
     "Tell the patient he must wait until the morning",
-    "Give a dose that was not prescribed",
+    "Give a dose that was never prescribed for him",
     "Reassess the pain and escalate the concern to the prescriber"
    ],
    "correct_index": 3,
@@ -673,9 +673,9 @@
    ],
    "explanation_correct": "Unrelieved pain is a clinical concern, so the nurse reassesses and escalates rather than leaving the patient to wait or acting outside the prescription.",
    "explanations_wrong": {
+    "0": "Recording false relief misrepresents the patient's state.",
     "1": "Leaving him in pain overnight is not acceptable.",
-    "2": "Giving an unprescribed dose is unsafe.",
-    "0": "Recording false relief misrepresents the patient's state."
+    "2": "Giving an unprescribed dose is unsafe."
    },
    "key_point": "Uncontrolled pain: reassess and escalate.",
    "id": "gulf-0942"

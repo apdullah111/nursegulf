@@ -60,9 +60,11 @@ const before = present.size;
    allowlist is a build failure, so a retired card cannot quietly return the next time this runs. */
 const rosterPath = opt('--roster', path.join('data', 'roster-final.json'));
 let allow = null;
+let rosterDoc = {};
 if (fs.existsSync(rosterPath)) {
   try {
     const roster = JSON.parse(fs.readFileSync(rosterPath, 'utf8'));
+    rosterDoc = roster;
     const ids = Object.values(roster.keep_by_country || {}).flat().filter(Boolean);
     if (ids.length) allow = new Set(ids);
   } catch (e) { stop([`cannot read the roster at ${rosterPath}: ${e.message}`]); }
@@ -202,6 +204,17 @@ if (allow) {
     .map((c) => c.id);
   if (outside.length) stop([`served hospital card outside the roster allowlist: ${outside.join(', ')}`]);
   console.log(`merge-directory: roster allowlist holds ${allow.size} ids; ${retired.length} fragment(s) name retired ids and were left alone${retired.length ? ` (${retired.join(', ')})` : ''}`);
+  /* The other direction, which nothing checked until 10 December: a roster id with no served card in
+     front of a nurse. Three hospitals sat in the allowlist with nothing on the wall and nobody noticed,
+     because the check above only looks for cards outside the list. An id recorded in the roster's own
+     retired list is the recorded exception, and it must also have no card; anything else is a drift. */
+  const retiredInRoster = new Set((rosterDoc.retired || []).map((r) => r && r.id).filter(Boolean));
+  const servedIds = new Set((bank.collections || []).filter((c) => c && c.kind === 'hospital' && c.id && !c.retired).map((c) => c.id));
+  const noCard = [...allow].filter((id) => !servedIds.has(id) && !retiredInRoster.has(id));
+  if (noCard.length) stop([`roster id with no served card: ${noCard.join(', ')} - put it on the wall or record it in the roster's retired list with a reason`]);
+  const retiredWithCard = [...allow].filter((id) => servedIds.has(id) && retiredInRoster.has(id));
+  if (retiredWithCard.length) stop([`roster records ${retiredWithCard.join(', ')} as retired and the bank still serves a card for it`]);
+
 }
 
 if (!dryRun && metaAdded.length) fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n');
