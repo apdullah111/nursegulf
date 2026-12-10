@@ -122,8 +122,8 @@
    "options": [
     "A bag of the medicines with no instructions",
     "An up to date list of his medicines with doses, times and what each is for",
-    "The original hospital chart",
-    "Verbal instructions only"
+    "A printed repeat prescription so the pharmacy can supply the same medicines again",
+    "The discharge letter, which lists the medicines he was on when he came in"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -131,9 +131,9 @@
    ],
    "explanation_correct": "A written list he can read at home prevents confusion and duplication between old and new medicines.",
    "explanations_wrong": {
-    "0": "A bag without instructions invites errors.",
-    "2": "The chart is not a client document for home use.",
-    "3": "Verbal instructions are forgotten quickly."
+    "0": "A bag of medicines without instructions gives him nothing to check the doses or times against.",
+    "2": "A repeat prescription lists what to order, not the doses, times and reasons he needs at home.",
+    "3": "The discharge letter describes the admission, and it does not replace an up to date list of what he now takes."
    },
    "key_point": "Discharge: a written medicine list.",
    "id": "nclex-1052"
@@ -354,9 +354,9 @@
    "item_type": "mcq",
    "stem": "An older client becomes confused and restless on the second night after surgery. What should the nurse do first?",
    "options": [
-    "Apply restraints to keep him in bed",
-    "Ask for a sedative to settle him",
-    "Turn the lights out and leave him to sleep",
+    "Move him nearer the nurses' station and ask the family to sit with him through the night",
+    "Give the prescribed analgesia and reassess him in an hour for signs of settling",
+    "Check his blood glucose and temperature and give oxygen if his saturation is low",
     "Check for pain, hypoxia, retention and constipation before assuming it is dementia"
    ],
    "correct_index": 3,
@@ -365,9 +365,9 @@
    ],
    "explanation_correct": "Reversible causes such as pain, low oxygen, a full bladder or constipation explain most post-operative confusion.",
    "explanations_wrong": {
-    "0": "Restraints increase agitation and injury.",
-    "1": "Sedation masks the cause and increases risk.",
-    "2": "Leaving him alone in the dark increases disorientation."
+    "0": "Moving him and asking the family to sit with him does not look for the cause of the confusion.",
+    "1": "Analgesia alone may help if pain is the cause, but it does not exclude hypoxia, retention or constipation.",
+    "2": "Glucose, temperature and oxygen are part of the check, but on their own they miss pain, retention and constipation."
    },
    "key_point": "Post-operative confusion: look for a physical cause first.",
    "id": "nclex-1061"
@@ -381,9 +381,9 @@
    "stem": "What does the nurse do before removing an indwelling catheter?",
    "options": [
     "Explain the plan, ensure privacy and encourage him to drink and to walk to the toilet",
-    "Remove it at night so he can sleep",
-    "Leave it in until he asks for it to come out",
-    "Clamp it for a whole shift first"
+    "Remove it at night so that he is not disturbed by the bag filling while he sleeps, and reinsert it in the morning",
+    "Leave it in until he asks for it to be taken out, so that he decides the timing",
+    "Clamp it for a whole shift first so the bladder gets used to filling again"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -391,9 +391,9 @@
    ],
    "explanation_correct": "Fluids and early normal voiding after removal reduce retention and infection.",
    "explanations_wrong": {
-    "1": "Night removal disrupts sleep and makes monitoring harder.",
-    "2": "Waiting for him to ask delays the plan.",
-    "3": "Prolonged clamping is not routine practice."
+    "1": "Removing it at night means he sleeps with a full bladder and may be catheterised again.",
+    "2": "Waiting for him to ask leaves an unnecessary catheter in place and increases the infection risk.",
+    "3": "Clamping for a shift does not prepare the bladder and risks retention."
    },
    "key_point": "Catheter removal: explain, fluids, encourage normal voiding.",
    "id": "nclex-1062"

@@ -42,10 +42,10 @@
    "item_type": "mcq",
    "stem": "A nurse's concern about a deteriorating client is dismissed by the provider. What should she do next?",
    "options": [
-    "Wait for the next scheduled review",
+    "Wait for the next scheduled review and record the concern in the notes",
     "Escalate to the next level of the chain of command while continuing to monitor the client",
-    "Ask the client's family to complain",
-    "Accept the decision and record her concern only"
+    "Ask the client's family to complain on his behalf to the ward manager",
+    "Accept the decision and record her concern only, so that the record shows clearly that she raised it"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -53,9 +53,9 @@
    ],
    "explanation_correct": "Escalation exists for exactly this situation, and monitoring continues while the concern is raised higher.",
    "explanations_wrong": {
-    "0": "Waiting for a scheduled review may be too late.",
-    "2": "Asking the family to complain is not the professional route.",
-    "3": "A recorded concern that changes nothing leaves the client at risk."
+    "0": "Waiting for the review leaves a deteriorating client unescalated.",
+    "2": "Asking the family to complain delays the clinical escalation that is needed.",
+    "3": "Recording the concern protects the record, not the client."
    },
    "key_point": "Concern dismissed: escalate and keep monitoring.",
    "id": "nclex-1193"
@@ -68,10 +68,10 @@
    "item_type": "mcq",
    "stem": "What does the nurse check on a signed consent form before a procedure?",
    "options": [
-    "That a relative has also signed it",
+    "That a relative has also signed it as a witness to the consent that was given by the client",
     "That the form names the procedure, is signed and dated and that the client understands it",
-    "That the form is written in ink",
-    "That the provider signed it before the client"
+    "That the form is written in ink and not in pencil anywhere on it",
+    "That the provider signed it before the client did, on the same day"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -79,9 +79,9 @@
    ],
    "explanation_correct": "A complete form names the procedure and carries a valid signature, with understanding confirmed by the nurse.",
    "explanations_wrong": {
-    "0": "A relative's signature is not needed for a competent adult.",
-    "2": "Ink is not the check that matters.",
-    "3": "The order of signatures does not make consent informed."
+    "0": "A relative's signature is not required for the client's consent.",
+    "2": "Ink is not the requirement; the signature, date and understanding are.",
+    "3": "The order of signatures is not what the nurse checks."
    },
    "key_point": "Consent: procedure named, signed, dated, understood.",
    "id": "nclex-1194"
@@ -95,9 +95,9 @@
    "stem": "An older client says her son takes her money and shouts at her when she refuses. What should the nurse do?",
    "options": [
     "Take the disclosure seriously, document it and refer under the adult safeguarding process",
-    "Keep it confidential because she is an adult",
-    "Advise her to speak to her son about it",
-    "Wait until she asks for help herself"
+    "Record what she said and ask her permission before raising it with anyone else",
+    "Speak to the son with her present so that he can explain what happened and put his side of it",
+    "Refer her to the general practitioner and let him decide whether to act"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -105,9 +105,9 @@
    ],
    "explanation_correct": "A disclosure of harm or financial abuse is documented and referred, because the client may not be able to protect herself.",
    "explanations_wrong": {
-    "1": "Safeguarding referral is not a breach of confidentiality.",
-    "2": "Advising her to confront him may increase the danger.",
-    "3": "Waiting leaves her at continuing risk."
+    "1": "Asking her permission before acting leaves an adult at risk unprotected; safeguarding does not need her consent.",
+    "2": "Raising it with the son in her presence puts her at further risk and may lead to retaliation.",
+    "3": "Leaving the decision to the general practitioner delays the referral that the disclosure requires."
    },
    "key_point": "Safeguarding concern: document and refer.",
    "id": "nclex-1195"
@@ -250,10 +250,10 @@
    "item_type": "mcq",
    "stem": "How does the nurse handle the meal tray of a client in isolation?",
    "options": [
-    "Ask the client to put the tray in the corridor",
-    "Follow the prescribed precautions for entering and leaving, and remove the tray as policy directs",
-    "Leave the tray in the room until the next meal",
-    "Take the tray out with bare hands to save time"
+    "Ask the client to put the tray in the corridor so that it is out of the way",
+    "Put on gloves and an apron to enter, and take the tray out in them when you leave",
+    "Leave the tray in the room until the next meal so that staff enter less often",
+    "Take the tray out without gloves to save time on the round, then wash your hands at the sink"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -261,9 +261,9 @@
    ],
    "explanation_correct": "Entering and leaving follow the precautions, and the tray is removed as policy directs so organisms do not leave the room.",
    "explanations_wrong": {
-    "0": "The client should not be asked to handle contaminated items.",
-    "2": "Leaving trays allows them to build up and attract pests.",
-    "3": "Bare hands carry organisms out of the room."
+    "0": "Leaving it in the corridor breaks the precautions and soils a shared space.",
+    "2": "Leaving the tray in the room attracts pests and keeps contaminated items in the isolation room.",
+    "3": "Bare hands defeat the precautions the room requires."
    },
    "key_point": "Isolation tray: precautions on entry and exit, remove per policy.",
    "id": "nclex-1201"

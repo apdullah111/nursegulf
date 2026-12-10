@@ -39,9 +39,9 @@
    "stem": "A client is being discharged home but has no one to help and cannot manage his stairs. What should the nurse do?",
    "options": [
     "Refer him for a social work and therapy assessment before discharge so support can be arranged",
-    "Discharge him and let him sort it out at home",
-    "Ask a neighbour to take responsibility without asking her",
-    "Keep him in hospital indefinitely"
+    "Arrange a district nurse visit for the first week and discharge him with written advice about the stairs",
+    "Ask the therapy team to teach him the stairs again before he goes home alone",
+    "Give him the number for social services and ask him to ring them once he is home"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -49,9 +49,9 @@
    ],
    "explanation_correct": "A therapy and social work assessment identifies what he needs at home, which is what makes the discharge safe.",
    "explanations_wrong": {
-    "1": "Discharging without a plan puts him at risk.",
-    "2": "Arranging a neighbour's help without her agreement is not the nurse's to do.",
-    "3": "Staying in hospital indefinitely is not a plan and carries its own risks."
+    "1": "A district nurse visit does not address the stairs, and written advice leaves the risk in place.",
+    "2": "Teaching the stairs again does not provide the help he has said he does not have at home.",
+    "3": "A phone number puts the work on him and delays the assessment that would arrange support."
    },
    "key_point": "Unsafe discharge: refer for assessment before he goes home.",
    "id": "nclex-1449"
@@ -480,9 +480,9 @@
    "item_type": "mcq",
    "stem": "A client with a potassium of 6.9 mEq/L has a widened QRS on the monitor. What should the nurse do?",
    "options": [
-    "Recheck the level in the morning",
-    "Encourage a high potassium diet",
-    "Give a potassium supplement as charted",
+    "Recheck the level in the morning, as a single high result can be an error in the sample",
+    "Encourage a high potassium diet and recheck the level in a few days",
+    "Give a potassium supplement as charted and repeat the sample in an hour",
     "Report at once, attach continuous monitoring and prepare the prescribed treatment"
    ],
    "correct_index": 3,
@@ -491,9 +491,9 @@
    ],
    "explanation_correct": "A raised potassium with a widened QRS is a cardiac emergency, so it is reported at once with monitoring and the prescribed treatment.",
    "explanations_wrong": {
-    "0": "Waiting until morning risks a fatal rhythm.",
-    "1": "High potassium foods raise it further.",
-    "2": "A potassium supplement would worsen the level."
+    "0": "Waiting until morning risks a fatal arrhythmia.",
+    "1": "A high potassium diet raises the level further.",
+    "2": "Giving more potassium when the level is already dangerous adds to the risk."
    },
    "key_point": "High potassium with ECG changes: report at once and monitor.",
    "id": "nclex-1466"

@@ -18,9 +18,9 @@
    "item_type": "mcq",
    "stem": "How does the nurse explain why the abdominal examination is done in a different order from other body systems?",
    "options": [
-    "The abdomen is examined in the same order as the chest",
-    "Auscultation is omitted in the abdomen",
-    "Inspection is left until last",
+    "The abdomen is examined in the same order as the chest and the lungs are examined",
+    "Auscultation is omitted in the abdomen because bowel sounds cannot be heard",
+    "Inspection is left until last so that the abdomen is not disturbed by anything before it is felt",
     "Palpation and percussion come after auscultation, because the order differs for the abdomen"
    ],
    "correct_index": 3,
@@ -120,9 +120,9 @@
    "item_type": "mcq",
    "stem": "Why is counting bowel sounds over a fixed period not recommended?",
    "options": [
-    "Because bowel sounds are too quiet to count",
-    "Because counting causes ileus",
-    "Because the count is only valid after surgery",
+    "Because the sounds are too faint to count without a stethoscope held on the abdomen for a minute",
+    "Because the count only matters in the first two days after abdominal surgery",
+    "Because counting over a fixed period replaces listening in all four quadrants",
     "Because bowel activity cycles, with peak-to-peak periods as long as 50 to 60 minutes"
    ],
    "correct_index": 3,
@@ -131,9 +131,9 @@
    ],
    "explanation_correct": "Counting abdominal sounds is not recommended because bowel activity may cycle, with peak-to-peak periods as long as 50 to 60 minutes.",
    "explanations_wrong": {
-    "0": "Volume is not the reason given.",
-    "1": "Counting does not cause ileus.",
-    "2": "The reason is the cycling of activity, not the postoperative state."
+    "0": "Bowel sounds are audible with a stethoscope; loudness is not the reason counting is unhelpful.",
+    "1": "Bowel activity matters throughout recovery, not only in the first two days.",
+    "2": "Counting does not replace listening to all four quadrants; both are done."
    },
    "key_point": "Bowel sounds cycle; counting a short period misleads.",
    "source": {

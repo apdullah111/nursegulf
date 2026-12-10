@@ -170,7 +170,7 @@
     "Only take it when the pressure is high",
     "The pressure is normal because of the medicine and stopping would raise it again",
     "Take half the dose whenever feeling well",
-    "The medicine can be stopped once the pressure is normal"
+    "The medicine can be stopped once the pressure is normal, since it is all it does"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -1077,10 +1077,10 @@
    "item_type": "mcq",
    "stem": "A patient's prescribed medicine is due at 10:00. Within what window is it usually acceptable to give it?",
    "options": [
-    "Within the locally agreed time window, commonly half an hour either side",
-    "At any time during the shift",
-    "Whenever convenient that day",
-    "Only exactly at 10:00"
+    "Within half an hour either side of the time written on the prescription",
+    "Within two hours after the time written, as long as it is given on the same shift",
+    "At the same time each day, with the dose doubled if one has been missed",
+    "Any time in the twelve hours after the time, provided the patient is awake"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1088,9 +1088,9 @@
    ],
    "explanation_correct": "Local policy defines an acceptable window, commonly around thirty minutes either side.",
    "explanations_wrong": {
-    "1": "Any time during the shift is far too wide a window for a medicine due at 10:00.",
-    "2": "Giving the medicine whenever convenient that day is not a safe guide to the time window.",
-    "3": "Giving it only exactly at 10:00 is not practical for every medicine."
+    "1": "Two hours after the time is outside the accepted window and would count as a late dose.",
+    "2": "Doubling a missed dose is not acceptable and can cause harm.",
+    "3": "Twelve hours late is not giving the medicine at the prescribed time at all."
    },
    "key_point": "Medicines: give within the agreed time window.",
    "id": "gulf-0491"
