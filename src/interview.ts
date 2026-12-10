@@ -312,6 +312,10 @@ const ikeyEndpoint = () => {
 };
 
 const ikeyLoaded = new Set<string>();
+/* The payload, not only the fact that one arrived: itemsOf() rebuilds every item through
+   shuffleCollection on each render, so an id marked loaded can be asked for on a fresh object that
+   holds nothing. Same fault as the practice key's, same fix - keep it and re-apply it. */
+const ikeyCache = new Map<string, any>();
 const ikeyPending = new Map<string, Promise<void>>();
 const ikeyListeners = new Set<() => void>();
 
@@ -322,9 +326,21 @@ export function onInterviewKeyReady(fn: () => void) {
 }
 export const interviewKeyLoaded = (item: any) => ikeyLoaded.has(interviewKeyOf(item));
 
+/* One place that writes a key onto an item, so the cache and the object cannot disagree. */
+function applyInterviewKey(item: any, k: any) {
+  if (!item || !k || typeof k !== 'object') return;
+  if (typeof k.c === 'number') item.correct = k.c;
+  if (typeof k.w === 'string') item.why = k.w;
+  if (typeof k.j === 'string') item.judgment = k.j;
+}
+
 export function ensureInterviewKey(item: any): Promise<void> {
   const id = interviewKeyOf(item);
-  if (!item || !item.id || ikeyLoaded.has(id)) return Promise.resolve();
+  if (!item || !item.id || ikeyLoaded.has(id)) {
+    const held = ikeyCache.get(id);
+    if (held && item) applyInterviewKey(item, held);
+    return Promise.resolve();
+  }
   const started = ikeyPending.get(id);
   if (started) return started;
   const api = ikeyEndpoint();
@@ -336,9 +352,8 @@ export function ensureInterviewKey(item: any): Promise<void> {
     .then((r) => (r.ok ? r.json() : null))
     .then((k) => {
       if (!k || typeof k !== 'object') return;
-      if (typeof k.c === 'number') item.correct = k.c;
-      if (typeof k.w === 'string') item.why = k.w;
-      if (typeof k.j === 'string') item.judgment = k.j;
+      applyInterviewKey(item, k);
+      ikeyCache.set(id, k);
       ikeyLoaded.add(id);
       ikeyListeners.forEach((fn) => fn());
     })
