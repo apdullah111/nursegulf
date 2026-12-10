@@ -39,6 +39,9 @@ export type Job = {
   sector: string;
   level: Level;
   salary: Salary | null;
+  /** the language the advert itself is written in, when its own text settles it.
+      A fact about the advert, not a required level: no advert states one. */
+  language: string;
 };
 
 export type Country = {
@@ -143,6 +146,7 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
         sector: str(j?.sector),
         level: level === 'entry' || level === 'advanced' || level === 'specialist' ? (level as Level) : '',
         salary: parseSalary(j?.salary),
+        language: str(j?.language),
       });
     }
     jobs.sort(byBestForYou);

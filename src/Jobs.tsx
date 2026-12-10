@@ -75,6 +75,9 @@ function JobRow({ job }: { job: Job }) {
           <span className="tag">{cardCheckLabel(job.last_checked, checkedAgo)}</span>
           {job.source && <span className="tag">{job.source}</span>}
           {job.sector && <span className="tag">{job.sector}</span>}
+          {/* The advert's own language, not a required level (owner, 2026-12-10). No advert states
+              a level, so the row says what it can prove about the advert and nothing more. */}
+          {job.language && <span className="tag">Advert in {job.language}</span>}
         </div>
       </div>
       <span className="job-go">Open posting <IconExternalLink size={15} stroke={2} /></span>
