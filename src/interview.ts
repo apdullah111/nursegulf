@@ -290,7 +290,18 @@ const ikeyEndpoint = () => {
   const cfg = (typeof window !== 'undefined' && (window as any).NURSEGULF_AUTH) || {};
   const base = cfg.supabaseUrl || 'https://nqvloooqjaxdhyasmlvr.supabase.co';
   const anon = cfg.supabaseAnonKey || 'sb_publishable_A4FwNJlfVmdBnalGgp3dFg_RgB_J8Ax';
-  return { url: String(base).replace(/\/$/, '') + '/rest/v1/rpc/ng_reveal', anon };
+  /* The key is served to an account, not to the public. The practice key has carried the
+     signed-in token since the anon grant was revoked; this one did not, so every interview key
+     fetch was a 401 for everyone, signed in or out - which is why the interview test could not
+     grade and Read mode printed no explanation. The anon key stays in the apikey header because
+     that names the project; on its own it no longer gets an answer back. */
+  let token = '';
+  try {
+    const auth = (window as any).NurseGulfAuth;
+    const session = auth && typeof auth.getSession === 'function' ? auth.getSession() : null;
+    token = (session && session.access_token) || '';
+  } catch { token = ''; }
+  return { url: String(base).replace(/\/$/, '') + '/rest/v1/rpc/ng_reveal', anon, token };
 };
 
 const ikeyLoaded = new Set<string>();
@@ -312,7 +323,7 @@ export function ensureInterviewKey(item: any): Promise<void> {
   const api = ikeyEndpoint();
   const p = fetch(api.url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', apikey: api.anon, Authorization: 'Bearer ' + api.anon },
+    headers: { 'Content-Type': 'application/json', apikey: api.anon, Authorization: 'Bearer ' + (api.token || api.anon) },
     body: JSON.stringify({ p_item: id }),
   })
     .then((r) => (r.ok ? r.json() : null))
