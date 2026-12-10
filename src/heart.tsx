@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { reducedMotion } from './motion';
 import { detectTier } from './scene/quality';
 
-/** The hero: a still of a real practice card, with pointer parallax. Nothing is drawn
-    behind it and nothing is loaded to replace it. */
+/** The hero: the mark, with pointer parallax. Nothing is drawn behind it and nothing is
+    loaded to replace it. */
 const BASE = (import.meta as any).env?.BASE_URL || '/';
 
 export function Heart() {
@@ -51,17 +51,19 @@ export function Heart() {
     <div className="heart-stage" ref={ref} aria-hidden>
       <div className="heart-halo" style={posterOnly ? { animation: 'none' } : undefined} />
       <div className="heart-3d">
-        {/* One still, drawn at the card's own 4:5, WebP where the browser takes it and PNG behind
-            it, 2x for a retina display. Nothing is loaded to replace it: the hero is this picture. */}
+        {/* The mark, square and drawn at its own ratio: the stage is 4:5 and .heart-poster is
+            object-fit: contain, so it sits centred with the glow behind it rather than being
+            cropped or stretched. WebP where the browser takes it, PNG behind it, 2x for a retina
+            display. Nothing is loaded to replace it. */}
         <picture>
-          <source type="image/webp" srcSet={BASE + 'models/practice-card.webp 1x, ' + BASE + 'models/practice-card@2x.webp 2x'} />
+          <source type="image/webp" srcSet={BASE + 'models/brand-mark.webp 1x, ' + BASE + 'models/brand-mark@2x.webp 2x'} />
           <img
             ref={posterRef}
             className="heart-poster"
-            src={BASE + 'models/practice-card.png'}
-            srcSet={BASE + 'models/practice-card.png 1x, ' + BASE + 'models/practice-card@2x.png 2x'}
-            width={320}
-            height={400}
+            src={BASE + 'models/brand-mark.png'}
+            srcSet={BASE + 'models/brand-mark.png 1x, ' + BASE + 'models/brand-mark@2x.png 2x'}
+            width={460}
+            height={460}
             alt=""
             decoding="async"
           />
