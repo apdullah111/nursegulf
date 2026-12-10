@@ -19,7 +19,6 @@ import './hero/hero.css';
 import './bg/bg.css';
 import { MantineProvider, createTheme } from '@mantine/core';
 import { App } from './App';
-import { mountIntro } from './intro';
 
 /* A publish replaces every hashed file, so a tab that is already open holds chunk URLs that no
    longer exist: the dynamic import 404s and the route renders with nothing in it. Vite fires
@@ -84,10 +83,6 @@ const theme = createTheme({
      named so nothing new has to invent a number. */
   spacing: { xs: '8px', sm: '12px', md: '16px', lg: '24px', xl: '32px', '2xl': '48px', '3xl': '64px', '4xl': '96px', '5xl': '128px' } as any,
 });
-/* The opening screen, mounted before the app so it covers the first paint of every page. It shows
-   once per browser on the first open, and `?intro=1` brings it back for a look. */
-mountIntro();
-
 const __root = createRoot(document.getElementById('root')!);
 __root.render(<MantineProvider theme={theme} forceColorScheme="dark"><App /></MantineProvider>);
 /* The document's own bootstrap (inline in index.html) has to know that the app really mounted, not

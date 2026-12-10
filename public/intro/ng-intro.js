@@ -1,14 +1,15 @@
 /* ==========================================================================
    NurseGulf opening screen  ·  ng-intro.js
 
-   One idea, three acts, 5.6s from the first frame (it was 7.0s; nothing here
-   is longer than what it replaced):
-     0.0 - 1.5  ARRIVE   dust converges and becomes the credit; the line
+   One idea, three acts, 7.5s from the first frame (it was 5.6s, and 7.0s before
+   that: the owner asked on 10 December for it slower again, with the line held
+   dead still for three and a half seconds):
+     0.0 - 2.0  ARRIVE   dust converges and becomes the credit; the line
                          settles out of a small rise, and the room lights as
                          the letters land
-     1.5 - 3.9  HOLD     dead still. No breath, no flicker, no drift. The dust
-                         canvas is not drawn at all during this act
-     3.9 - 5.6  LEAVE    the lit letters break into dust and fall, the line
+     2.0 - 5.5  HOLD     dead still for 3.5s. No breath, no flicker, no drift.
+                         The dust canvas is not drawn at all during this act
+     5.5 - 7.5  LEAVE    the lit letters break into dust and fall, the line
                          lets go, and the dark field lifts so the site comes
                          through underneath
 
@@ -45,9 +46,9 @@
   if (!sign) { finish(); return; }
 
   /* Timeline, ms. */
-  var ARRIVE = 1500, HOLD = 2400, LEAVE = 1700;
-  var HOLD_END = ARRIVE + HOLD;          /* 3900 */
-  var END = HOLD_END + LEAVE;            /* 5600 */
+  var ARRIVE = 2000, HOLD = 3500, LEAVE = 2000;
+  var HOLD_END = ARRIVE + HOLD;          /* 5500 */
+  var END = HOLD_END + LEAVE;            /* 7500 */
   if (reduce) { ARRIVE = 340; HOLD = 1250; LEAVE = 520; HOLD_END = ARRIVE + HOLD; END = HOLD_END + LEAVE; }
 
   var t0 = 0, last = 0, raf = 0, ended = false, built = false;
