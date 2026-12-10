@@ -118,9 +118,10 @@ header.top { background: #080e0f; }
 .heart-poster {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: contain; pointer-events: none;
-  opacity: 1; transition: opacity .45s ease;
+  opacity: 1;
 }
-.heart-poster.is-gone { opacity: 0; }
+/* Gone the moment the canvas paints: no fade, so there is never a frame with both heart and poster. */
+.heart-poster.is-gone { display: none; transition: none; }
 
 /* ============================================================================
    The site's one entrance  ·  see useReveal in motion.tsx
