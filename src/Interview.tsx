@@ -354,7 +354,6 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
      correct option lives in the account database, not in the served bank. The answer is not marked
      in that case, so a signed-out reader is never told they were wrong when nobody checked. */
   const [noKey, setNoKey] = useState(false);
-  const [signedOut, setSignedOut] = useState(false);
   const top = useRef<HTMLDivElement>(null);
   /* Only the question on screen is asked for, so a test costs one request per question. */
   const [, refresh] = useReducer((n: number) => n + 1, 0);
@@ -418,13 +417,6 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
                    this, an interview answer was never recorded anywhere, so a reader's interview
                    progress did not exist. The key is the collection-qualified id, the same id the
                    answer for this item is served under. */
-                /* A signed-out reader has no key to wait for: the answer is refused for them, so say so
-                   at once, where the verdict would be, instead of a click that appears to do nothing. */
-                const who = (typeof window !== 'undefined' && (window as any).NurseGulfAuth) || null;
-                let hasSession = true;
-                try { hasSession = !!(who && typeof who.getSession === 'function' && who.getSession()); } catch { hasSession = true; }
-                if (!hasSession && !hasInterviewKey(item)) { setSignedOut(true); setNoKey(true); return; }
-                setSignedOut(false);
                 await ensureInterviewKey(item);
                 if (!hasInterviewKey(item)) { setNoKey(true); return; }
                 setNoKey(false);
@@ -452,12 +444,7 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
           );
         })}
       </div>
-      {noKey && signedOut ? (
-        <div className="iv-feedback is-no" aria-live="polite" data-signed-out-verdict="">
-          <p className="iv-verdict">Sign in to see whether that was right. The score and the explanation come with an account.</p>
-          <button className="btn s" data-auth-open="" onClick={() => { const a = (window as any).NurseGulfAuth; if (a && typeof a.open === 'function') a.open('signin'); }}>Sign in</button>
-        </div>
-      ) : noKey ? (
+      {noKey ? (
         <p className="iv-plain">The answer key did not arrive, so this one was not marked. Sign in, then answer it again.</p>
       ) : null}
 
