@@ -97,7 +97,7 @@
     "Intubate him because it may save his life",
     "Follow the documented directive and inform the team and family",
     "Ignore the document until a court order arrives at the hospital",
-    "Wait for the family to decide at the bedside later tonight"
+    "Wait for the family to decide at the bedside later tonight, as they may agree"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -224,7 +224,7 @@
    "item_type": "mcq",
    "stem": "A client on insulin is sweating and shaky with a glucose of 58 mg/dL and can swallow. What should the nurse give first?",
    "options": [
-    "Nothing at all to eat or drink, and recheck in an hour's time",
+    "Nothing to eat or drink yet, and recheck the glucose in an hour",
     "The next scheduled insulin dose early tonight",
     "A high-protein snack only and nothing else",
     "About 15 g of fast carbohydrate and recheck in 15 minutes"
@@ -235,7 +235,7 @@
    ],
    "explanation_correct": "A conscious client who can swallow is treated with fast carbohydrate and the glucose rechecked, repeating if still low.",
    "explanations_wrong": {
-    "0": "Waiting an hour risks severe hypoglycaemia.",
+    "0": "Nothing to eat or drink and an hour's wait risks severe hypoglycaemia.",
     "1": "Insulin would lower the glucose further.",
     "2": "Protein alone acts too slowly."
    },

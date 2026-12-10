@@ -42,7 +42,7 @@
    "item_type": "mcq",
    "stem": "A nurse's concern about a deteriorating client is dismissed by the provider. What should she do next?",
    "options": [
-    "Wait for the next scheduled review and record the concern in the notes",
+    "Record the concern in the notes and raise it at the next review",
     "Escalate to the next level of the chain of command while continuing to monitor the client",
     "Ask the client's family to complain on his behalf to the ward manager",
     "Accept the decision and record her concern only, so that the record shows clearly that she raised it"
@@ -53,7 +53,7 @@
    ],
    "explanation_correct": "Escalation exists for exactly this situation, and monitoring continues while the concern is raised higher.",
    "explanations_wrong": {
-    "0": "Waiting for the review leaves a deteriorating client unescalated.",
+    "0": "Recording it and waiting for the next review delays an escalation the client needs now.",
     "2": "Asking the family to complain delays the clinical escalation that is needed.",
     "3": "Recording the concern protects the record, not the client."
    },
@@ -120,10 +120,10 @@
    "item_type": "mcq",
    "stem": "Three clients on the same bay develop diarrhoea within a day. What should the nurse do?",
    "options": [
-    "Isolate the affected clients, use the prescribed precautions and notify the infection team",
-    "Wait for the laboratory results before telling anyone",
+    "Isolate the clients and notify the infection team",
+    "Wait for the laboratory results before telling anyone on the unit",
     "Move all three to different bays and say nothing",
-    "Clean the bay at the end of the shift"
+    "Clean the bay thoroughly at the end of the shift"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -131,9 +131,9 @@
    ],
    "explanation_correct": "Prompt isolation and notification limit an outbreak, and the infection team decides the wider measures.",
    "explanations_wrong": {
-    "1": "Waiting for results lets the outbreak grow.",
+    "1": "Waiting for the results leaves the other clients exposed.",
     "2": "Dispersing them spreads the problem across the ward.",
-    "3": "End of shift cleaning is too late."
+    "3": "Cleaning at the end of the shift leaves the bay contaminated all day."
    },
    "key_point": "Suspected outbreak: isolate, precautions, notify.",
    "id": "nclex-1196"
@@ -406,8 +406,8 @@
    "item_type": "mcq",
    "stem": "A client's sodium has fallen to 118 mEq/L and he has become drowsy. What should the nurse do?",
    "options": [
-    "Give a salty snack and reassess in the morning",
-    "Record the value and continue routine care",
+    "Give him a salty snack and reassess in the morning",
+    "Record the sodium value and continue the routine care",
     "Report it immediately and take seizure precautions",
     "Encourage him to drink more water"
    ],
@@ -417,8 +417,8 @@
    ],
    "explanation_correct": "A sodium this low can cause seizures and swelling of the brain, so it needs urgent review and precautions.",
    "explanations_wrong": {
-    "0": "A snack does not correct a severe fall.",
-    "1": "Routine care risks missing a seizure.",
+    "0": "A salty snack and a morning recheck delays treatment of a dangerous sodium.",
+    "1": "Recording the value and carrying on leaves a critical sodium untreated.",
     "3": "More water lowers the sodium further."
    },
    "key_point": "Very low sodium with drowsiness: report and protect from seizure.",
@@ -459,9 +459,9 @@
    "stem": "An older client with diabetes becomes suddenly confused with slurred speech. What should the nurse do first?",
    "options": [
     "Check his blood glucose straight away and record",
-    "Record the observation and reassess in an hour",
+    "Record the observation and reassess him in an hour",
     "Give him a drink of sweet tea before checking",
-    "Assume he is having a stroke and wait for review"
+    "Assume he is having a stroke and wait for the medical review"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -469,9 +469,9 @@
    ],
    "explanation_correct": "A low glucose can look exactly like a stroke in an older client, and a reading settles the question in seconds.",
    "explanations_wrong": {
-    "1": "An hour's delay is too long for either cause.",
+    "1": "Reassessing in an hour delays treating a hypoglycaemia that is causing the change.",
     "2": "Giving a drink is unsafe before checking and if he cannot swallow.",
-    "3": "Waiting risks harm if the cause is low glucose."
+    "3": "Assuming a stroke and waiting misses the glucose that can be corrected now."
    },
    "key_point": "Sudden confusion in diabetes: check the glucose first.",
    "id": "nclex-1209"
@@ -590,7 +590,7 @@
    "options": [
     "Offer small amounts often and record what he takes",
     "Give a full glass of water with each medicine only",
-    "Wait until he asks for a drink himself",
+    "Wait until he asks for a drink himself, so he is not pushed",
     "Leave a large jug within reach and hope he drinks"
    ],
    "correct_index": 0,

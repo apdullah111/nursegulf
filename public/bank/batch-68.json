@@ -120,7 +120,7 @@
    "item_type": "mcq",
    "stem": "The laboratory telephones a critically low potassium result at night. What should the nurse do?",
    "options": [
-    "Wait for the result to appear on the computer screen",
+    "Look for the result on the screen when it comes through to the ward",
     "Ask the laboratory to repeat the test before telling anyone else at all",
     "Write the value, read it back, and escalate to the provider at once",
     "Note it on the chart for the morning ward round"
@@ -131,7 +131,7 @@
    ],
    "explanation_correct": "A critical result needs read-back and immediate escalation, because a low potassium can cause a fatal dysrhythmia.",
    "explanations_wrong": {
-    "0": "The paper system is not needed once the value is given.",
+    "0": "Waiting for the screen delays the escalation this value needs.",
     "1": "Waiting to tell anyone delays treatment.",
     "3": "The morning round is too late for a critical value."
    },
@@ -253,7 +253,7 @@
     "Use it only on clients who have no infection",
     "Clean it with the prescribed wipe before each use",
     "Hang it around the neck between clients on the round",
-    "Wipe it with a dry cloth at the end of the shift"
+    "Wipe it with a dry cloth between clients on the round"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -263,7 +263,7 @@
    "explanations_wrong": {
     "0": "Knowing who is infected does not make the equipment safe.",
     "2": "Wearing it on the neck transfers organisms to clothing and hands.",
-    "3": "End of shift cleaning leaves every client in between exposed."
+    "3": "A dry cloth between clients leaves every one of them exposed."
    },
    "key_point": "Shared equipment: clean between clients.",
    "id": "nclex-1130"
@@ -329,7 +329,7 @@
    "stem": "A client receiving chemotherapy has a temperature of 38.1 C. What should the nurse do?",
    "options": [
     "Apply cool compresses and record the result each time",
-    "Wait for the next scheduled blood test in the morning at about eight o'clock",
+    "Repeat the blood test at the next scheduled morning round on the ward list",
     "Report it immediately as a possible infection needing urgent treatment",
     "Give paracetamol and reassess him again in four hours"
    ],
@@ -340,7 +340,7 @@
    "explanation_correct": "A neutropenic client can become septic quickly, so a fever is treated as an emergency.",
    "explanations_wrong": {
     "0": "Cooling does not address the infection.",
-    "1": "Waiting for a routine test is too slow.",
+    "1": "Waiting for the routine round is too slow.",
     "3": "Analgesia and a delay hide a developing sepsis."
    },
    "key_point": "Chemotherapy and fever: report immediately.",
@@ -512,7 +512,7 @@
    "options": [
     "Tell her to get more sleep and that it will pass on its own",
     "Take her seriously, ask about thoughts of harm and refer her for assessment",
-    "Wait until her six week review to mention it to her",
+    "Mention it at her six week review if it is still troubling her by then at all",
     "Reassure her that all new mothers feel exactly like this at first and that it settles"
    ],
    "correct_index": 1,

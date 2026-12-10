@@ -116,7 +116,7 @@
    "stem": "A 72-year-old man with type 2 diabetes has a glucose of 1,050 mg/dL, a sodium of 152 mEq/L, minimal ketones and profound drowsiness. What should the nurse do first?",
    "options": [
     "Start the prescribed isotonic fluid resuscitation and monitor closely",
-    "Encourage him to drink plenty of water and reassess him again in two hours",
+    "Give him water by mouth and review the glucose once the sodium is back",
     "Give a rapid intravenous bolus of insulin straight away",
     "Restrict his fluids in order to correct the high sodium"
    ],
@@ -126,7 +126,7 @@
    ],
    "explanation_correct": "This is a hyperosmolar hyperglycaemic state: severe hyperglycaemia, hypernatraemia and dehydration with minimal ketosis. Careful fluid replacement comes first, with insulin afterwards.",
    "explanations_wrong": {
-    "1": "An obtunded patient cannot safely take oral water and it will not correct this hyperosmolar state.",
+    "1": "HHS with profound drowsiness needs isotonic intravenous fluid; oral water does not correct the deficit.",
     "2": "Insulin before volume replacement can cause a dangerous drop in blood pressure.",
     "3": "Restricting fluids worsens the profound dehydration behind the glucose of 1,050 mg/dL and the sodium of 152 mEq/L."
    },
@@ -167,10 +167,10 @@
    "item_type": "mcq",
    "stem": "A patient with Addison disease has vomiting, a blood pressure of 84/52 mmHg and a sodium of 126 mEq/L. What should the nurse do first?",
    "options": [
-    "Give oral salt tablets and reassess in an hour",
+    "Give his usual steroid dose and recheck the pressure soon",
     "Report suspected adrenal crisis and prepare intravenous hydrocortisone and fluids",
     "Withhold all steroids until the blood pressure improves",
-    "Give a potassium supplement"
+    "Give a potassium supplement, since the low sodium is caused by a low potassium level"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -178,7 +178,7 @@
    ],
    "explanation_correct": "Adrenal crisis is life threatening and needs immediate parenteral hydrocortisone with volume replacement, not oral measures.",
    "explanations_wrong": {
-    "0": "Oral salt tablets are far too slow for a patient in shock with a pressure of 84/52 mmHg.",
+    "0": "Adrenal crisis needs parenteral hydrocortisone and fluid resuscitation; the usual oral dose cannot be absorbed with vomiting.",
     "2": "Withholding steroids until the pressure improves leaves the adrenal crisis untreated and worsens the shock.",
     "3": "Potassium is usually high in adrenal crisis, so supplements are unsafe."
    },
@@ -324,7 +324,7 @@
    "stem": "During intravenous chemotherapy, a patient reports burning at the cannula site and the skin looks swollen. What should the nurse do first?",
    "options": [
     "Slow the infusion and apply a warm pack to the arm for about an hour",
-    "Continue and reassess after the infusion",
+    "Slow the infusion and check the site again when the bag is finished",
     "Stop the infusion immediately and follow the extravasation protocol",
     "Flush the cannula with saline to check that it is patent"
    ],
@@ -335,7 +335,7 @@
    "explanation_correct": "Burning and swelling during a vesicant infusion suggest extravasation, which can cause severe tissue damage. The infusion is stopped at once and the protocol followed.",
    "explanations_wrong": {
     "0": "Slowing the infusion still delivers the vesicant to tissue that is already extravasating.",
-    "1": "Continuing the infusion after burning at the site causes extensive tissue necrosis.",
+    "1": "Burning and swelling during a vesicant infusion is extravasation; the infusion stops at once and the protocol starts.",
     "3": "Flushing the cannula pushes more of the vesicant into the damaged tissue."
    },
    "key_point": "Extravasation: stop immediately, follow the protocol.",
@@ -1002,7 +1002,7 @@
     "Collect the specimen from the intravenous line that is infusing fluid",
     "Collect one specimen from the existing line after the antibiotic has been given",
     "Collect the specimens from two separate sites before starting antibiotics",
-    "Wait 24 hours after the fever to collect the specimen"
+    "Wait 24 hours after the fever starts, so the bacteria have multiplied"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -1103,7 +1103,7 @@
    "item_type": "mcq",
    "stem": "A patient who has had opioid analgesia for three days has not opened his bowels. Which action should the nurse take?",
    "options": [
-    "Wait until the patient has not opened his bowels for a week",
+    "Wait until he has not opened his bowels for a week before treating",
     "Give an antidiarrhoeal medicine",
     "Restrict fluids to reduce bloating",
     "Increase fluids and fibre, encourage mobility and give the prescribed laxative"
@@ -1129,7 +1129,7 @@
    "item_type": "mcq",
    "stem": "A fire starts in a patient's room. What should the nurse do first?",
    "options": [
-    "Wait for the fire service before acting",
+    "Wait for the fire service before moving anyone from the room",
     "Try to extinguish the fire before moving anyone",
     "Remove patients in immediate danger and activate the fire alarm",
     "Open all of the windows to let the smoke out of the room quickly"
@@ -1181,9 +1181,9 @@
    "item_type": "mcq",
    "stem": "A nursing assistant reports that a patient's urine output has fallen. What should the nurse do?",
    "options": [
-    "Ask the assistant to decide whether or not to call the provider",
-    "Wait for the next scheduled observation round",
-    "Tell the assistant to record it and continue",
+    "Ask the assistant to decide whether to call the provider",
+    "Wait for the next scheduled observation round before looking into it",
+    "Tell the assistant to record it and continue with the other patients",
     "Assess the patient and review the intake and output record"
    ],
    "correct_index": 3,
@@ -1233,7 +1233,7 @@
    "item_type": "mcq",
    "stem": "A unit is introducing a new handover tool. Which approach best supports staff adoption?",
    "options": [
-    "Wait for staff to notice the change themselves",
+    "Wait for the staff to notice the change themselves before acting",
     "Explain the reason, train the staff and review how it is working after a few weeks",
     "Punish staff who do not use it immediately",
     "Circulate the new form without explanation"
@@ -1262,7 +1262,7 @@
     "Audit a sample of records, share the findings and agree a change with the team",
     "Add another form without reviewing practice",
     "Tell staff they will be disciplined if they miss it again",
-    "Wait for the annual accreditation visit"
+    "Wait for the annual accreditation visit, which will pick it up"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1287,7 +1287,7 @@
    "options": [
     "Assess the patient, tell the provider and the patient, and document honestly",
     "Tell the patient about it only if he asks her about it",
-    "Wait to see whether the drowsiness resolves on its own before saying anything to anyone",
+    "Wait to see whether the drowsiness resolves, since it may simply be sleepiness",
     "Record the correct dose in the chart to avoid a problem"
    ],
    "correct_index": 0,

@@ -66,7 +66,7 @@
     "Encourage ambulation about the ward in order to improve the circulation",
     "Obtain the prescribed blood cultures and report for suspected endocarditis",
     "Apply a cold compress to the petechiae now and then",
-    "Give an antipyretic and reassess him again in four hours after that dose is given"
+    "Give an antipyretic and review him again once the next set of cultures is back"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -76,7 +76,7 @@
    "explanations_wrong": {
     "0": "Encouraging ambulation does not address the infection in a patient who uses intravenous drugs.",
     "2": "A cold compress does not treat the underlying infection causing the fever.",
-    "3": "An antipyretic and reassessment delays the antibiotics needed for possible endocarditis."
+    "3": "Fever with a new murmur and petechiae suggests endocarditis; cultures come first and the report is immediate."
    },
    "key_point": "Fever plus new murmur: endocarditis, culture and treat.",
    "id": "gulf-0302"
@@ -141,7 +141,7 @@
    "item_type": "mcq",
    "stem": "A patient receiving nasogastric feeding has a respiratory rate of 28/min and new crackles. What should the nurse do first?",
    "options": [
-    "Give the next feed and reassess in an hour",
+    "Give the next feed and review the crackles later",
     "Increase the feed rate to meet nutrition goals",
     "Stop the feed, sit the patient upright and assess the airway",
     "Lay the patient flat on the bed in order to auscultate the chest"
@@ -152,7 +152,7 @@
    ],
    "explanation_correct": "New tachypnoea and crackles during tube feeding suggest aspiration, so the feed stops, the patient sits up and the airway is assessed.",
    "explanations_wrong": {
-    "0": "Giving the next feed and reassessing continues the aspiration risk he is already showing.",
+    "0": "Tachypnoea with new crackles during a feed suggests aspiration; the feed stops and the airway is assessed.",
     "1": "Increasing the feed rate while the patient is aspirating adds more fluid to the lungs.",
     "3": "Laying the patient flat during a suspected aspiration increases the aspiration risk."
    },
@@ -193,7 +193,7 @@
    "item_type": "mcq",
    "stem": "A patient with a new kidney transplant has a temperature of 38.2 C, graft tenderness and reduced urine output. What should the nurse do?",
    "options": [
-    "Encourage extra fluids and reassess her again tomorrow morning",
+    "Encourage extra fluids and review her again in the morning",
     "Report immediately for suspected rejection or infection",
     "Give the prescribed immunosuppressant late",
     "Reassure that this is expected after surgery"
@@ -204,7 +204,7 @@
    ],
    "explanation_correct": "Fever, graft tenderness and falling urine output after transplantation suggest rejection or infection, both of which need urgent assessment.",
    "explanations_wrong": {
-    "0": "Waiting until tomorrow with a fever and graft tenderness allows graft loss or sepsis to progress.",
+    "0": "Fever, graft tenderness and falling urine output after transplant suggests rejection or infection and is reported at once.",
     "2": "Giving the immunosuppressant late increases the risk of graft rejection.",
     "3": "Fever, graft tenderness and falling urine output are not expected after transplantation."
    },
@@ -221,7 +221,7 @@
    "options": [
     "Report immediately for raised intracranial pressure",
     "Encourage coughing and deep breathing",
-    "Document the findings and reassess in an hour",
+    "Document the findings and recheck him in an hour",
     "Give a prescribed antihypertensive and observe him closely"
    ],
    "correct_index": 0,
@@ -231,7 +231,7 @@
    "explanation_correct": "A widening pulse pressure with bradycardia is part of the Cushing response to raised intracranial pressure and needs urgent escalation.",
    "explanations_wrong": {
     "1": "Encouraging coughing and deep breathing raises the intracranial pressure further.",
-    "2": "Documenting and reassessing in an hour risks herniation from rising intracranial pressure.",
+    "2": "A widening pulse pressure with bradycardia is a late sign of raised intracranial pressure and is reported immediately.",
     "3": "Lowering the pressure without addressing the cause is dangerous."
    },
    "key_point": "Wide pulse pressure plus bradycardia: raised ICP, escalate.",
@@ -428,7 +428,7 @@
    "stem": "A patient says he has a plan to kill himself tonight. What should the nurse do first?",
    "options": [
     "Give him some privacy so that he can think",
-    "Leave him to rest and check on him again in about an hour or so",
+    "Leave him to rest so that he can think things through on his own",
     "Stay with him, remove means and arrange continuous observation",
     "Ask him to promise you that he will not act on these thoughts"
    ],
@@ -439,7 +439,7 @@
    "explanation_correct": "A specific plan with intent is an emergency needing continuous observation, removal of means and urgent psychiatric review.",
    "explanations_wrong": {
     "0": "Giving privacy to a patient with a suicide plan removes the observation that keeps him safe.",
-    "1": "Leaving a patient with a suicide plan alone is dangerous and unsafe.",
+    "1": "A stated plan to act tonight needs continuous observation and removal of means, not an hour alone.",
     "3": "A promise not to act is not a safety measure when the patient has a specific plan."
    },
    "key_point": "Plan plus intent: stay, remove means, observe continuously.",
@@ -767,7 +767,7 @@
    "options": [
     "Stop feeding from that breast permanently from now on and bind it",
     "Continue feeding, empty the breast and report for antibiotics",
-    "Wait for the redness to spread before reporting",
+    "Take paracetamol and keep the breast well supported, since this is a blocked duct",
     "Apply a tight binder firmly to the breast"
    ],
    "correct_index": 1,
@@ -777,7 +777,7 @@
    "explanation_correct": "Mastitis is managed by continuing to empty the breast and starting antibiotics, which are safe with breastfeeding.",
    "explanations_wrong": {
     "0": "Stopping feeding from the affected breast worsens milk stasis and the infection.",
-    "2": "Waiting for the redness to spread allows the mastitis to form an abscess.",
+    "2": "Treating this as a blocked duct leaves mastitis untreated and allows an abscess to form.",
     "3": "A tight binder increases obstruction of the ducts and worsens mastitis."
    },
    "key_point": "Mastitis: keep feeding, empty breast, antibiotics.",
@@ -975,8 +975,8 @@
    "options": [
     "Assess the airway and breathing and apply prescribed oxygen",
     "Ask the patient to walk about to improve his circulation",
-    "Wait for the next scheduled observation round before acting",
-    "Document the reading and continue the round"
+    "Wait for the next scheduled observation round before acting on it",
+    "Document the reading and continue the round, since he looks well"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -1105,7 +1105,7 @@
    "options": [
     "Wash the site with soap and water and report immediately",
     "Ignore it because the needle looked clean at the time",
-    "Wait for the source patient's results before reporting",
+    "Wait for the source patient's results before reporting the injury",
     "Squeeze the site firmly and apply a tight bandage over it"
    ],
    "correct_index": 0,
@@ -1182,7 +1182,7 @@
    "stem": "Two nurses disagree about who should accompany a deteriorating patient to CT. What should the charge nurse do?",
    "options": [
     "Let the two of them resolve it between themselves",
-    "Delay the scan until the next shift comes on",
+    "Delay the scan until the next shift comes on and can escort him",
     "Assign the escort based on the patient's needs and available skill mix",
     "Escort the patient personally and leave the ward without a nurse in charge"
    ],
@@ -1208,7 +1208,7 @@
    "stem": "A nurse notices that falls have increased on the ward. What is the best first action?",
    "options": [
     "Restrict all of the patients on the ward to bed rest for a full week",
-    "Wait for the next audit cycle to come round",
+    "Wait for the next audit cycle to come round before reviewing them",
     "Review the incidents and identify common contributing factors",
     "Add more documentation without changing practice"
    ],

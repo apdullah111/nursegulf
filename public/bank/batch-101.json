@@ -44,7 +44,7 @@
    "options": [
     "Start teaching about medicines and daily weights from the first day of the admission",
     "Give all of the written information to his wife and let her explain all of it to him",
-    "Wait until the morning of discharge to begin any of the teaching",
+    "Wait until the morning of the discharge before you begin any of the teaching at all",
     "Ask the community team to do all of the teaching after discharge"
    ],
    "correct_index": 0,
@@ -54,7 +54,7 @@
    "explanation_correct": "Teaching spread across the admission and repeated lets him absorb what he needs before he goes home.",
    "explanations_wrong": {
     "1": "Handing the information to his wife leaves him unable to manage himself.",
-    "2": "The last morning is too late for new information to be understood.",
+    "2": "Waiting for the morning of discharge leaves no time to teach and check understanding.",
     "3": "The community team supports discharge but does not replace the teaching here."
    },
    "key_point": "Start discharge teaching on day one, not on the last morning.",
@@ -433,7 +433,7 @@
    "stem": "A client has had an indwelling catheter removed six hours ago and has not passed urine. He says his bladder feels full. What should the nurse do?",
    "options": [
     "Check for a palpable bladder and report if he cannot pass urine",
-    "Wait until the morning to see whether he passes any urine at all",
+    "Wait until the morning to see whether he passes any urine by himself",
     "Give him a diuretic to help him pass urine now",
     "Recatheterise him without any order at all"
    ],
@@ -443,7 +443,7 @@
    ],
    "explanation_correct": "A full bladder with no urine passed after removal needs checking and reporting so retention is dealt with.",
    "explanations_wrong": {
-    "1": "Waiting overnight allows painful retention and possible damage.",
+    "1": "Waiting until the morning risks bladder distension and injury.",
     "2": "A diuretic does not relieve an obstructed bladder.",
     "3": "Recatheterising needs an order."
    },
@@ -693,7 +693,7 @@
    "stem": "A client is very anxious before a procedure. Which action is most useful?",
    "options": [
     "Give him a sedative without an order",
-    "Leave him alone in the room so that he can collect himself",
+    "Leave him on his own in the room so he can collect himself",
     "Teach slow breathing and stay with him while he uses it",
     "Tell him to calm down and stop worrying"
    ],
@@ -704,7 +704,7 @@
    "explanation_correct": "Slow breathing with the nurse present gives him something to do and reduces the physical signs of anxiety.",
    "explanations_wrong": {
     "0": "Sedation needs a prescription.",
-    "1": "Leaving him alone removes support at the moment he needs it.",
+    "1": "Leaving him alone in a hyperventilating state risks worsening it.",
     "3": "Telling him to calm down rarely helps and can add pressure."
    },
    "key_point": "Anxiety: teach slow breathing and stay with him.",

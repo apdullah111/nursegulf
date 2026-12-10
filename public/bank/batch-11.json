@@ -803,7 +803,7 @@
    "options": [
     "Assess for pain using a behavioural tool and give analgesia if indicated",
     "Give the maximum dose without assessment",
-    "Wait until he asks for it",
+    "Wait until he asks for the analgesia himself",
     "Withhold analgesia because he cannot request it"
    ],
    "explanation_correct": "A patient who cannot ask still feels pain, so behavioural assessment guides prescribed analgesia.",
@@ -984,14 +984,14 @@
    "stem": "An older patient with pneumonia has a temperature of 37.2 C but is confused and has a respiratory rate of 26/min. What should the nurse do?",
    "options": [
     "Give a prescribed laxative and reassess him, since constipation can cause confusion",
-    "Wait for a higher temperature before doing anything about the confusion",
+    "Look for a higher temperature before treating the confusion as infection",
     "Reassure the family that the temperature is normal",
     "Report the change because older adults may not mount a fever"
    ],
    "explanation_correct": "Older adults often show confusion or tachypnoea rather than fever when infected, so these signs are reported and assessed.",
    "explanations_wrong": {
     "0": "A laxative does not address the possible pneumonia behind his temperature and confusion.",
-    "1": "Waiting for a higher temperature in an older patient delays treatment, because fever is often blunted.",
+    "1": "Looking for a higher temperature before treating the confusion delays treatment, because fever is often blunted in older adults.",
     "2": "A normal temperature does not exclude infection in older adults."
    },
    "key_point": "Older adults: confusion and tachypnoea can replace fever.",
@@ -1011,13 +1011,13 @@
    "options": [
     "Hold the patient's limbs still on the bed during it",
     "Call for help, protect the airway and give the benzodiazepine",
-    "Wait for the seizure to stop on its own without any help at all",
+    "Note the time and let the seizure run its course before calling",
     "Give oral medication during the seizure itself"
    ],
    "explanation_correct": "A seizure beyond five minutes is status epilepticus and needs airway support and a benzodiazepine to stop it.",
    "explanations_wrong": {
     "0": "Holding the patient's limbs during a seizure causes injury such as fractures.",
-    "2": "Waiting for the seizure to stop on its own allows it to become harder to stop.",
+    "2": "Noting the time and letting the seizure run its course allows it to become harder to stop.",
     "3": "Oral medication cannot be given safely to a patient who is still seizing."
    },
    "key_point": "Over five minutes: status epilepticus, treat now.",
@@ -1036,14 +1036,14 @@
    "stem": "A patient with hyperthyroidism has a heart rate of 140/min and is agitated with a temperature of 38.9 C. What should the nurse do first?",
    "options": [
     "Apply warm blankets to the patient and reassess",
-    "Reassess him in two hours time after rest",
+    "Rest him and reassess in two hours before you report anything",
     "Give a prescribed sedative and dim the lights on the ward",
     "Report immediately and prepare for cooling measures"
    ],
    "explanation_correct": "Fever, severe tachycardia and agitation in hyperthyroidism suggest thyroid storm, which needs urgent treatment.",
    "explanations_wrong": {
     "0": "Warm blankets raise the temperature further in a patient who is already hyperthermic.",
-    "1": "Reassessing in two hours delays treatment and risks dysrhythmia and heart failure.",
+    "1": "Resting him and reassessing in two hours delays treatment and risks dysrhythmia and heart failure.",
     "2": "Sedation alone does not treat a thyroid storm and masks the deterioration."
    },
    "key_point": "Thyroid storm: cool, beta block, escalate.",
@@ -1246,13 +1246,13 @@
     "Give oxygen at a high flow rate",
     "Tell her that she should stop overreacting to the symptoms",
     "Stay with her, speak calmly and coach slow breathing",
-    "Leave her alone to calm down for a while"
+    "Give her space and come back when she has settled"
    ],
    "explanation_correct": "Calm presence and coached slow breathing reduce hyperventilation and restore carbon dioxide levels.",
    "explanations_wrong": {
     "0": "High-flow oxygen does not treat the hyperventilation of a panic attack.",
     "1": "Telling her to stop overreacting dismisses the panic attack and increases her distress.",
-    "3": "Leaving a patient alone during a panic attack prolongs the hyperventilation and increases fear."
+    "3": "Giving her space prolongs the hyperventilation and increases her fear."
    },
    "key_point": "Panic: stay, calm voice, slow breathing.",
    "correct_index": 2,
@@ -1271,13 +1271,13 @@
    "options": [
     "Give the prescribed withdrawal medication and monitor for seizures",
     "Restrain him until he settles down completely on the bed",
-    "Leave him alone in a dark room for now",
+    "Dim the lights and check on him once he is quieter",
     "Give a stimulant in order to counteract the sedation that he is showing"
    ],
    "explanation_correct": "Withdrawal needs protocolised medication and monitoring for seizures and delirium, in a calm environment.",
    "explanations_wrong": {
     "1": "Restraining him until he settles increases the agitation and the risk of injury.",
-    "2": "Leaving him alone in a dark room risks unrecognised deterioration in withdrawal.",
+    "2": "Dimming the lights and checking on him later risks unrecognised deterioration in withdrawal.",
     "3": "Stimulants worsen withdrawal symptoms and increase the risk of seizure and arrhythmia."
    },
    "key_point": "Withdrawal: treat and monitor for seizures.",
@@ -1347,7 +1347,7 @@
    "item_type": "mcq",
    "stem": "A patient has been on bed rest and is now allowed to mobilise. Which action is safest?",
    "options": [
-    "Sit him up for an hour and then leave him alone in the chair",
+    "Sit him up for an hour and then leave him, since he is used to the chair",
     "Ask him to walk to the bathroom alone without any help from staff",
     "Encourage running to build up his strength",
     "Assess blood pressure and strength, then mobilise with assistance"

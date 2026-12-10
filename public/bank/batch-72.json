@@ -329,8 +329,8 @@
    "stem": "A client has had sedation for a procedure. What does the nurse do before letting him walk?",
    "options": [
     "Give him a hot drink and let him go",
-    "Keep him in bed until the next day",
-    "Assess that he is fully awake and steady, then help him with a low bed and the call bell in reach",
+    "Keep him in bed until the morning shift has come on and assessed him",
+    "Check he is awake and steady, then a low bed and the call bell",
     "Let him walk to the toilet alone to test his balance"
    ],
    "correct_index": 2,
@@ -340,7 +340,7 @@
    "explanation_correct": "Sedation leaves people unsteady, so he is assessed, helped and left with the bed low and the bell in reach.",
    "explanations_wrong": {
     "0": "A hot drink does not make walking safe.",
-    "1": "A whole day in bed causes other problems.",
+    "1": "Keeping him in bed until the morning removes his independence for no reason.",
     "3": "Testing his balance alone invites a fall."
    },
    "key_point": "After sedation: assess, assist, bed low, bell in reach.",
@@ -355,7 +355,7 @@
    "stem": "A client with a healing pressure injury has a poor appetite. What does the nurse do?",
    "options": [
     "Give only clear fluids until the wound has completely healed over now",
-    "Wait until he asks for food himself at mealtimes",
+    "Wait until he asks for food himself at the next mealtime",
     "Tell him to eat less so that the wound stays dry and clean",
     "Offer small frequent meals with protein and refer to the dietitian"
    ],
@@ -366,7 +366,7 @@
    "explanation_correct": "Healing needs protein and energy, so small frequent protein rich meals with dietitian input support it.",
    "explanations_wrong": {
     "0": "Clear fluids do not provide what healing needs.",
-    "1": "Waiting risks continued poor intake.",
+    "1": "Waiting for him to ask leaves a healing wound without the protein it needs.",
     "2": "Less food slows healing further."
    },
    "key_point": "Wound healing: protein, small meals, dietitian.",
@@ -406,10 +406,10 @@
    "item_type": "mcq",
    "stem": "An older client with a new cough is confused and has a temperature of 37.9 C. What should the nurse do?",
    "options": [
-    "Assess his breathing and oxygen saturation and report the change",
+    "Check his breathing and saturation and report",
     "Assume the confusion is his usual state",
-    "Wait for the next routine observation round",
-    "Give a sedative so he rests"
+    "Wait for the next routine round before you check him",
+    "Give a sedative so that he rests"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -418,7 +418,7 @@
    "explanation_correct": "Older clients with pneumonia often show confusion and only a mild temperature, so breathing and saturation are checked at once.",
    "explanations_wrong": {
     "1": "New confusion is a change, not his baseline.",
-    "2": "Waiting until the next round delays treatment.",
+    "2": "Waiting for the routine round delays finding the hypoxia behind the confusion.",
     "3": "Sedation masks the deterioration that needs spotting."
    },
    "key_point": "Older client, mild fever, new confusion: check breathing.",
@@ -458,9 +458,9 @@
    "item_type": "mcq",
    "stem": "A client three weeks after a kidney transplant reports fever, reduced urine and tenderness over the graft. What should the nurse do?",
    "options": [
-    "Report it at once as possible rejection and check the prescribed observations",
-    "Wait for his next clinic appointment",
-    "Reassure him that this is expected at three weeks",
+    "Report possible rejection at once and check the observations",
+    "Wait for his next clinic appointment next month",
+    "Reassure him that a little swelling is expected at three weeks",
     "Advise him to drink less to rest the kidney"
    ],
    "correct_index": 0,
@@ -469,7 +469,7 @@
    ],
    "explanation_correct": "Fever, reduced output and graft tenderness suggest rejection or infection and need immediate review.",
    "explanations_wrong": {
-    "1": "Waiting for a routine appointment risks the graft.",
+    "1": "Waiting for the clinic appointment delays treatment of a possible rejection.",
     "2": "These findings are not expected at three weeks.",
     "3": "Restricting fluid is unsafe with reduced output."
    },

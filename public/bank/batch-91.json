@@ -101,7 +101,7 @@
    ],
    "explanation_correct": "An outstanding task is handed over clearly and recorded so it is done safely, rather than hidden or falsified.",
    "explanations_wrong": {
-    "1": "Silence means the task may be missed.",
+    "1": "Saying nothing leaves the next shift to discover an outstanding task by chance.",
     "2": "Recording an undone task as done is falsifying the record.",
     "3": "Doing it without the right equipment risks harm."
    },
@@ -272,8 +272,8 @@
    "item_type": "mcq",
    "stem": "A client with cancer pain is on a strong opioid but still has pain. What should the nurse do?",
    "options": [
-    "Report the ongoing pain so the prescription can be reviewed, and offer the measures already prescribed",
-    "Wait for the next scheduled review in a week",
+    "Report the pain so the prescription can be reviewed",
+    "Wait for the next scheduled review in a week's time",
     "Give extra doses without a prescription",
     "Tell him nothing more can be done"
    ],
@@ -283,7 +283,7 @@
    ],
    "explanation_correct": "Unrelieved pain is reported so the plan can be adjusted, which is part of good pain management.",
    "explanations_wrong": {
-    "1": "Waiting a week leaves the pain untreated.",
+    "1": "Waiting a week leaves uncontrolled pain untreated.",
     "2": "Extra doses without a prescription are unsafe.",
     "3": "Saying nothing can be done is untrue and unkind."
    },
@@ -441,7 +441,7 @@
    "explanations_wrong": {
     "1": "Oral gel in an unresponsive client risks aspiration.",
     "2": "Insulin would lower the glucose further.",
-    "3": "Waiting allows the glucose to fall further."
+    "3": "Waiting for the next check leaves a severe hypoglycaemia untreated."
    },
    "key_point": "Unresponsive hypoglycaemia without access: glucagon, call for help.",
    "id": "nclex-1465"
@@ -803,7 +803,7 @@
     "Give a sedative to settle the restlessness",
     "Acute kidney injury",
     "Give the prescribed fluid bolus and keep him warm",
-    "Recheck the observations in four hours",
+    "Recheck the observations in four hours' time",
     "Hypovolaemic shock",
     "Pulse and blood pressure",
     "Urine output",
@@ -822,7 +822,7 @@
    "explanations_wrong": {
     "0": "Fasting alone does not explain this picture; bleeding must be excluded.",
     "1": "Sedation masks the signs of deterioration.",
-    "4": "Four hourly observations are far too infrequent for this client."
+    "4": "A four-hour recheck delays recognising hypovolaemic shock."
    },
    "key_point": "Post-operative deterioration: look for bleeding, give fluids, watch pressure and urine.",
    "interaction": {

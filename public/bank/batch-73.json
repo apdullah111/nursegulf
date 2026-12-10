@@ -96,7 +96,7 @@
    "options": [
     "Record the call, the advice given and that the client understood it",
     "Ask the client to write down what was said for the file himself now",
-    "Nothing at all, because no care was given",
+    "Nothing at all, because no care was actually given",
     "Record only that a call took place that day"
    ],
    "correct_index": 0,
@@ -106,7 +106,7 @@
    "explanation_correct": "A record of the advice and the understanding protects the client and shows what was said.",
    "explanations_wrong": {
     "1": "The nurse is responsible for the record.",
-    "2": "Advice is care and needs a record.",
+    "2": "A call with advice is care and must be recorded.",
     "3": "A bare note of the call leaves the content unknown."
    },
    "key_point": "Telephone advice: record the advice and the understanding.",
@@ -302,10 +302,10 @@
    "item_type": "mcq",
    "stem": "Blood splashes into a nurse's eye during care. What should she do first?",
    "options": [
-    "Wait to see whether the eye becomes sore",
+    "Wait to see whether the eye becomes sore before telling anyone",
     "Wipe the eye with a tissue and continue",
-    "Rinse the eye with water or saline at once and report the exposure",
-    "Apply eye drops from the trolley"
+    "Rinse the eye with water or saline and report the exposure",
+    "Apply eye drops from the trolley in the treatment room"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -313,7 +313,7 @@
    ],
    "explanation_correct": "Immediate rinsing reduces the exposure, and reporting starts the process that decides whether prophylaxis is needed.",
    "explanations_wrong": {
-    "0": "Waiting allows more time for transmission.",
+    "0": "Waiting for soreness delays treatment of a splash exposure.",
     "1": "Wiping does not remove the blood from the surface.",
     "3": "Trolley drops are not the right response."
    },
@@ -328,8 +328,8 @@
    "item_type": "mcq",
    "stem": "What does the nurse do for a sedated client to reduce the risk of aspiration?",
    "options": [
-    "Leave him alone to sleep it off",
-    "Keep him on his side, check the prescribed observations and keep suction ready",
+    "Leave him on his own to sleep it off until the morning round",
+    "Keep him on his side, check his observations, suction ready",
     "Give a drink to check his swallow",
     "Lay him flat on his back to keep the airway straight"
    ],
@@ -339,7 +339,7 @@
    ],
    "explanation_correct": "A side lying position lets secretions drain, with monitoring and suction ready if vomiting occurs.",
    "explanations_wrong": {
-    "0": "Leaving him alone misses any deterioration.",
+    "0": "Leaving him alone to sleep risks aspiration in a sedated client.",
     "2": "Drinking while sedated risks aspiration.",
     "3": "Lying flat on the back allows vomit into the airway."
    },
@@ -445,7 +445,7 @@
    "explanations_wrong": {
     "0": "Waiting allows hypoxia to worsen.",
     "2": "More sedative deepens the problem.",
-    "3": "Waiting for the round delays treatment."
+    "3": "Waiting for the next round leaves a hypoxic client without oxygen."
    },
    "key_point": "Low saturation after sedation: airway, oxygen, help.",
    "id": "nclex-1256"

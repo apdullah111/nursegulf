@@ -410,10 +410,10 @@
    "item_type": "mcq",
    "stem": "A patient had a transient ischaemic attack yesterday and has no symptoms now. What should the nurse emphasise?",
    "options": [
-    "Nothing needs to be done because the symptoms have gone",
+    "It means the risk has gone now that the symptoms have passed",
     "He should stop taking his blood pressure medication now that he feels well",
     "This is a warning sign, so assessment and treatment are needed urgently",
-    "He should wait for another episode before seeking help"
+    "Wait for another episode and then come straight to the clinic"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -421,9 +421,9 @@
    ],
    "explanation_correct": "A transient ischaemic attack carries a high short-term stroke risk, so urgent assessment and secondary prevention are essential.",
    "explanations_wrong": {
-    "0": "Doing nothing because the symptoms have resolved leaves the stroke risk unaddressed.",
+    "0": "A resolved transient ischaemic attack is a warning of a stroke to come, so assessment and treatment are urgent now.",
     "1": "Stopping his antihypertensive increases the risk of a further event.",
-    "3": "Waiting for another episode before seeking review risks a completed stroke."
+    "3": "Waiting for a second episode risks a completed stroke; the first episode is already the warning."
    },
    "key_point": "TIA is a warning: assess and treat urgently.",
    "id": "gulf-0215"
@@ -464,7 +464,7 @@
    "options": [
     "Loosen the cast at home and return to the clinic next week",
     "Elevate the arm and report immediately for assessment",
-    "Apply a warm compress and reassess tomorrow",
+    "Apply a warm compress and review the arm next week",
     "Give the prescribed analgesic and continue"
    ],
    "correct_index": 1,
@@ -474,7 +474,7 @@
    "explanation_correct": "Numbness, tingling and pallor suggest neurovascular compromise, which needs urgent assessment and possible cast release.",
    "explanations_wrong": {
     "0": "Loosening the cast at home is unsafe and risks further injury.",
-    "2": "A warm compress and reassessment tomorrow does not relieve the pressure inside the cast.",
+    "2": "Numb pale fingers in a cast is neurovascular compromise and needs reporting now, not a compress and a review.",
     "3": "An analgesic masks the numbness and tingling without treating the cause."
    },
    "key_point": "Cast plus neurovascular signs: elevate and escalate.",
@@ -647,7 +647,7 @@
     "Weigh the baby before carrying out any other assessment at all",
     "Check the length and the head circumference only and nothing else at all today",
     "Observe the head for swelling or bruising and monitor feeding and tone",
-    "Delay all observations for 24 hours after birth"
+    "Weigh the baby and leave any head swelling to settle on its own"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -657,7 +657,7 @@
    "explanations_wrong": {
     "0": "Weighing the baby first delays the assessment that matters after a forceps birth.",
     "1": "Length and head circumference alone do not detect an injury from a forceps birth.",
-    "3": "Delaying observations for 24 hours after a forceps birth misses early signs of maternal or neonatal complications."
+    "3": "Leaving head swelling to settle misses a scalp injury or bleeding after a forceps birth."
    },
    "key_point": "After forceps: check the head, tone and feeding.",
    "id": "gulf-0224"

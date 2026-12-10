@@ -120,10 +120,10 @@
    "item_type": "mcq",
    "stem": "A nurse realises she gave a medicine an hour late. What should she do?",
    "options": [
-    "Assess the client, tell the prescriber and report the error through the reporting system",
+    "Assess the client, tell the prescriber and report the error",
     "Record the dose as given at the correct time to avoid trouble",
     "Ask a colleague to keep quiet about it",
-    "Wait to see whether anything happens before telling anyone"
+    "Wait to see whether the client has any effect before telling anyone"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -133,7 +133,7 @@
    "explanations_wrong": {
     "1": "Falsifying the time is a serious record violation.",
     "2": "Asking a colleague to conceal it puts the client at risk.",
-    "3": "Waiting for harm to appear leaves the client unassessed."
+    "3": "Waiting for an effect delays assessment and the report the error needs."
    },
    "key_point": "After a medicine error: assess, tell the prescriber, report it honestly.",
    "id": "nclex-1543"
@@ -148,7 +148,7 @@
    "options": [
     "Start resuscitation because the directive might be out of date by now",
     "Follow the directive, stay with him and call the team for support",
-    "Wait for the family to arrive before doing anything about it at all",
+    "Wait for the family to arrive before doing anything about the directive",
     "Start chest compressions and continue until the family decides"
    ],
    "correct_index": 1,
@@ -158,7 +158,7 @@
    "explanation_correct": "A valid written directive refusing resuscitation is honoured, and the nurse stays with the client while the team is called to confirm and support the family.",
    "explanations_wrong": {
     "0": "Ignoring a valid directive goes against the client's expressed wishes.",
-    "2": "Waiting with no action is not the plan set out in the directive.",
+    "2": "Waiting for the family leaves the client without the comfort the directive provides.",
     "3": "Compressions contradict the documented refusal."
    },
    "key_point": "A valid refusal of resuscitation is honoured; call the team and support the family.",
@@ -356,7 +356,7 @@
    "options": [
     "Give his usual insulin dose and recheck in an hour",
     "Give intravenous glucose as prescribed or glucagon per protocol and recheck the glucose",
-    "Wait for him to wake up and then give him a snack",
+    "Wait for him to wake up on his own and then give him a snack and recheck his glucose level",
     "Squeeze oral glucose gel into his mouth and hold his head back"
    ],
    "correct_index": 1,
@@ -366,7 +366,7 @@
    "explanation_correct": "An unresponsive client cannot take anything by mouth, so intravenous glucose or glucagon is used and the glucose rechecked.",
    "explanations_wrong": {
     "0": "Insulin would lower the glucose further.",
-    "2": "Waiting leaves the brain without glucose.",
+    "2": "Waiting for him to wake leaves a severe hypoglycaemia untreated.",
     "3": "Oral gel in an unresponsive client risks aspiration."
    },
    "key_point": "Unresponsive hypoglycaemia: IV glucose or glucagon, then recheck.",
@@ -459,7 +459,7 @@
    "stem": "A nurse is finishing an injection. Which action follows safe practice for the used needle?",
    "options": [
     "Place it in the general waste bin if no sharps container is nearby at all",
-    "Leave it on the tray until the end of the medicine round",
+    "Leave the needle on the tray until the end of the medicine round",
     "Drop it into the sharps container at the point of use without recapping",
     "Recap it with two hands and carry it to the utility room"
    ],
@@ -470,7 +470,7 @@
    "explanation_correct": "The needle goes straight into the sharps container at the point of use, and recapping is avoided because that is when sticks happen.",
    "explanations_wrong": {
     "0": "General waste exposes cleaning staff to injury.",
-    "1": "Leaving it on a tray exposes everyone who handles the tray.",
+    "1": "Leaving the needle on the tray risks a sharps injury to everyone in between.",
     "3": "Two handed recapping is the main cause of needlesticks."
    },
    "key_point": "Used needles: straight into the sharps bin, never recapped.",
@@ -780,13 +780,13 @@
    "options": [
     "Escalate up the chain of command until someone responds",
     "Ask the client's family to call the doctor",
-    "Wait until the next scheduled round",
+    "Wait until the next scheduled ward round",
     "Record the concern and take no further action"
    ],
    "explanation_correct": "Escalating up the chain of command is the expected route when the prescriber cannot be reached about a deterioration.",
    "explanations_wrong": {
     "1": "Asking the family to chase the doctor shifts a clinical duty to them.",
-    "2": "Waiting until the round delays care for a deteriorating client.",
+    "2": "Waiting for the round delays escalation for a deteriorating client.",
     "3": "Recording without action leaves the client unmanaged."
    },
    "key_point": "Cannot reach the prescriber: escalate up the chain of command.",

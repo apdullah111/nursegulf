@@ -394,9 +394,9 @@
    ],
    "explanation_correct": "Acknowledging the fear, adding supervised practice and bringing the home team in builds competence and a safety net. Threatening the discharge, taking over completely or making false assurances leaves the caregiver unsupported and the client at risk.",
    "explanations_wrong": {
-    "3": "Threatening to cancel the discharge uses fear instead of teaching and does not build skill.",
     "0": "Taking over the task removes the practice the husband needs to become competent.",
-    "2": "Suctioning can cause harm if done incorrectly, so a false assurance undermines trust."
+    "2": "Suctioning can cause harm if done incorrectly, so a false assurance undermines trust.",
+    "3": "Threatening to cancel the discharge uses fear instead of teaching and does not build skill."
    },
    "key_point": "Build caregiver confidence with practice and support.",
    "case_id": "nclex-case-051",
@@ -450,9 +450,9 @@
    ],
    "explanation_correct": "A glucose of 96 mg/dL in a client who has not eaten, now with extra insulin on board, is the finding that can lead to hypoglycaemia, so it drives the immediate assessment. The shared drug and dose, the similar names and the fatigue explain how the error happened rather than what needs action now.",
    "explanations_wrong": {
-    "3": "The shared drug and dose explain the mix-up but are not the finding that needs action.",
+    "1": "Fatigue is a system factor and does not change what the client needs in the next minutes.",
     "2": "Similar names are a contributing cause and are addressed after the client is safe.",
-    "1": "Fatigue is a system factor and does not change what the client needs in the next minutes."
+    "3": "The shared drug and dose explain the mix-up but are not the finding that needs action."
    },
    "key_point": "After a wrong-client error, assess the client who received the drug.",
    "case_id": "nclex-case-052",
@@ -529,13 +529,13 @@
    "options": [
     "Give 15 g of fast-acting carbohydrate, recheck the glucose in 15 minutes, notify the provider and complete an incident report",
     "Document the error in the chart as a near miss",
-    "Wait an hour and recheck the glucose before doing anything",
+    "Recheck the glucose in an hour before deciding what to do",
     "Give the client his usual breakfast dose of insulin as well"
    ],
    "explanation_correct": "Treating the hypoglycaemia with fast carbohydrate, rechecking in 15 minutes, notifying the provider and filing an incident report are the correct steps. More insulin deepens the hypoglycaemia, waiting an hour risks a seizure, and a near miss is by definition an error that did not reach the client.",
    "explanations_wrong": {
     "1": "This error reached the client, so it is not a near miss and must be reported as an error.",
-    "2": "Waiting an hour with a glucose of 62 mg/dL risks severe hypoglycaemia before the next check.",
+    "2": "An hour's wait before treating leaves a hypoglycaemia untreated.",
     "3": "Giving more insulin to a hypoglycaemic client can cause seizures or coma."
    },
    "key_point": "Treat, recheck in 15 minutes, notify, report.",

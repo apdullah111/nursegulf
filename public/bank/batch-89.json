@@ -338,7 +338,7 @@
    "explanation_correct": "Reporting at once protects clients and gets the colleague the help they need, which is what the escalation process exists for.",
    "explanations_wrong": {
     "0": "Silence leaves clients exposed.",
-    "2": "Waiting for a mistake risks harm.",
+    "2": "Waiting for a mistake puts clients at risk before anyone acts.",
     "3": "Quietly taking over does not address the risk to other clients."
    },
    "key_point": "Impaired colleague: report immediately.",
@@ -431,7 +431,7 @@
    "stem": "A client uses a urinal. What does the nurse do to keep the measurement accurate?",
    "options": [
     "Add water to make it easier to see",
-    "Leave it until the end of the shift to empty",
+    "Leave it until the end of the shift so the total can be added up",
     "Empty and measure it at the same intervals, and record the volume and appearance",
     "Estimate the volume by eye and record a guess"
    ],
@@ -482,9 +482,9 @@
    "item_type": "mcq",
    "stem": "A client near the end of life asks to see a religious leader. What should the nurse do?",
    "options": [
-    "Arrange the visit according to his wishes and unit policy, and respect his beliefs",
+    "Arrange the visit as he wishes within unit policy",
     "Tell him it is not necessary",
-    "Wait until the family raises it",
+    "Wait until the family raises the visit themselves",
     "Discuss her own beliefs with him instead"
    ],
    "correct_index": 0,
@@ -494,7 +494,7 @@
    "explanation_correct": "Arranging the visit he has asked for respects his beliefs and is part of holistic end of life care.",
    "explanations_wrong": {
     "1": "Dismissing the request ignores his needs.",
-    "2": "Waiting for the family ignores his own request.",
+    "2": "Waiting for the family to raise it leaves a spiritual need unmet.",
     "3": "Sharing her own beliefs is not the same as meeting his."
    },
    "key_point": "Spiritual request: arrange it as he wishes.",
@@ -511,7 +511,7 @@
    "stem": "At which moments must the nurse clean her hands? Select all that apply.",
    "options": [
     "Before touching a client",
-    "Only at the start and end of the shift",
+    "Only at the start and end of the shift, not between",
     "Only when the hands look dirty",
     "Before a clean or aseptic procedure",
     "After contact with a client's body fluids",
@@ -519,7 +519,7 @@
    ],
    "explanation_correct": "Before contact, before an aseptic procedure, after body fluid exposure and after removing gloves are all moments that require hand hygiene. Hands are cleaned at each moment, not only at the shift ends or when visibly dirty.",
    "explanations_wrong": {
-    "1": "Cleaning hands only at shift start and end misses every moment between.",
+    "1": "Hand hygiene at the start and end of a shift only misses every contact in between.",
     "2": "Hands are cleaned even when they look clean, at each of the moments above."
    },
    "key_point": "Hand hygiene at every moment of care, gloves or not.",
@@ -744,7 +744,7 @@
     "Temperature and heart rate",
     "Acute kidney injury",
     "Confusion from poor perfusion",
-    "Wait for the next shift to review the temperature",
+    "Wait for the next shift to look at the temperature",
     "Escalate using the sepsis pathway and take cultures as ordered",
     "Give the prescribed antibiotic within the pathway time",
     "Remove the catheter and send no specimen",
@@ -761,7 +761,7 @@
    ],
    "explanation_correct": "This is a catheter associated urinary infection with possible sepsis. Escalating on the pathway with cultures and a timely antibiotic are the actions, temperature, heart rate, urine output and pressure are what to monitor, and kidney injury and confusion are the complications to anticipate.",
    "explanations_wrong": {
-    "4": "Waiting a shift delays treatment that is time critical.",
+    "4": "Waiting for the next shift delays the sepsis pathway.",
     "7": "Removing the catheter without a specimen loses the organism.",
     "8": "An infection with these signs does not settle without treatment."
    },

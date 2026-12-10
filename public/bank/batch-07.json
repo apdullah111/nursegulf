@@ -184,13 +184,13 @@
     "Apply oxygen, raise the head of the bed and assess her pain and sedation level",
     "Ask the provider for a sedative to settle her",
     "Give another dose of morphine for the pain score",
-    "Leave her to sleep and reassess in two hours"
+    "Let her sleep and check her sedation score in two hours"
    ],
    "explanation_correct": "Correcting hypoxia and assessing pain and sedation before any further opioid is the safe sequence, because opioids can worsen both the hypoxia and the confusion.",
    "explanations_wrong": {
     "1": "A sedative to settle her masks the deterioration and increases her fall risk.",
     "2": "More opioid risks respiratory depression and deeper delirium.",
-    "3": "Leaving a hypoxic, confused patient to sleep unmonitored for two hours is unsafe."
+    "3": "Leaving her to sleep with a rising sedation score risks unrecognised respiratory depression."
    },
    "key_point": "Hypoxic and confused: oxygen and assessment before more opioid.",
    "case_id": "nclex-case-003",
@@ -587,7 +587,7 @@
     "Tell the assistant to increase the oxygen flow",
     "Assess the patient herself and decide whether to escalate",
     "Ask the assistant to document it and check again in an hour",
-    "Wait for the next scheduled observation round"
+    "Wait for the next scheduled observation round before looking in"
    ],
    "explanation_correct": "The assistant can gather and report information, but assessment and clinical decisions stay with the registered nurse.",
    "explanations_wrong": {
@@ -819,9 +819,9 @@
    "stem": "When should the nurse perform hand hygiene after removing gloves?",
    "options": [
     "Immediately after removing them, before touching anything",
-    "Only if the patient has a known infection",
-    "Only at the end of the shift before going home",
-    "Only if the gloves were visibly soiled with blood or body fluid"
+    "If the patient has a known infection",
+    "At the end of the shift, before going home",
+    "If the gloves were visibly soiled with blood or body fluid"
    ],
    "explanation_correct": "Gloves can have microscopic tears and contaminate hands on removal, so hand hygiene follows every glove removal.",
    "explanations_wrong": {
@@ -925,13 +925,13 @@
     "Assume the risk is low because the needle was small",
     "Take a full course of antibiotics as a precaution against infection",
     "Report immediately for post-exposure assessment and immunoglobulin",
-    "Wait for symptoms to appear before seeking any help"
+    "Report only if a fever or rash appears in the next few days"
    ],
    "explanation_correct": "Unvaccinated exposure to hepatitis B needs urgent assessment and post-exposure prophylaxis with immunoglobulin and vaccination, which is time sensitive.",
    "explanations_wrong": {
     "0": "Needle size does not determine the transmission risk of hepatitis B.",
     "1": "Antibiotics do not treat a viral exposure such as hepatitis B.",
-    "3": "Symptoms of hepatitis B may take months to appear, and treatment after exposure is preventive."
+    "3": "Symptoms of hepatitis B may take months to appear, so waiting for them leaves the exposure untreated."
    },
    "key_point": "Hepatitis B exposure: report at once for immunoglobulin and vaccine.",
    "correct_index": 2,
@@ -950,13 +950,13 @@
    "options": [
     "Give a prescribed diuretic to increase the output",
     "Report the oliguria and review fluids, drugs and perfusion",
-    "Document the output and reassess him again the next morning",
+    "Document the output and review the fluid balance at the ward round",
     "Restrict all his fluids immediately tonight"
    ],
    "explanation_correct": "Oliguria with a rising creatinine suggests acute kidney injury and needs prompt review of volume status, nephrotoxic drugs and perfusion.",
    "explanations_wrong": {
     "0": "A diuretic does not treat the cause of the injury and may worsen the renal function.",
-    "2": "Documenting the output and reassessing the next day allows the kidney injury to progress.",
+    "2": "Documenting the output and reviewing it at the ward round allows the kidney injury to progress.",
     "3": "Fluid restriction is not automatic and can worsen hypovolaemia."
    },
    "key_point": "Oliguria plus rising creatinine: report and review causes.",
@@ -1131,13 +1131,13 @@
    "stem": "Five days after abdominal surgery, a patient reports a sudden gush of fluid from the incision and the wound edges separate. What should the nurse do first?",
    "options": [
     "Cover the wound with a sterile saline dressing and report immediately",
-    "Leave the wound open to the air and reassess it later on in this shift",
+    "Cover the wound with a dry dressing and reassess it later in this shift",
     "Ask the patient to cough to check how deep the wound is",
     "Push the tissue back into the wound with a swab"
    ],
    "explanation_correct": "Dehiscence with a sudden fluid release may indicate evisceration. A sterile moist dressing protects the tissue while urgent surgical review is arranged.",
    "explanations_wrong": {
-    "1": "Leaving the wound open to the air exposes the tissue and risks infection.",
+    "1": "A dry dressing and a later reassessment leave the evisceration unreported.",
     "2": "Asking the patient to cough can worsen the evisceration by raising intra-abdominal pressure.",
     "3": "Pushing the tissue back into the wound causes injury and infection."
    },
@@ -1183,14 +1183,14 @@
    "stem": "An older patient has stopped eating, sleeps poorly and says nothing matters anymore. Which action should the nurse take?",
    "options": [
     "Assume that it is a normal part of ageing for him",
-    "Wait for him to raise it himself first",
+    "Ask the family whether he has seemed low in mood recently",
     "Encourage him to cheer up and to socialise more",
     "Ask directly about mood and thoughts of self-harm"
    ],
    "explanation_correct": "Persistent low mood, poor appetite and hopelessness suggest depression, and direct screening for suicidal thinking is part of safe assessment.",
    "explanations_wrong": {
     "0": "Assuming it is a normal part of ageing leaves his depression unrecognised and untreated.",
-    "1": "Waiting for him to raise it himself leaves a treatable condition unrecognised.",
+    "1": "Asking the family leaves a treatable condition unrecognised unless someone else raises it.",
     "2": "Encouraging him to cheer up and socialise does not treat the depression he is describing."
    },
    "key_point": "Screen directly for mood and self-harm.",
@@ -1208,15 +1208,15 @@
    "item_type": "mcq",
    "stem": "A patient with schizophrenia is pacing and muttering, saying the staff are poisoning his food. What should the nurse do first?",
    "options": [
-    "Tell him firmly that nobody is poisoning him",
-    "Approach calmly, acknowledge his fear and offer packaged food he can open himself",
-    "Leave him alone until he settles",
-    "Restrain him for his own safety"
+    "Tell him firmly that nobody is poisoning his food on the ward",
+    "Acknowledge his fear and offer food he can open himself",
+    "Give him space and check on him once the ward is quieter",
+    "Restrain him for his own safety before he harms someone"
    ],
    "explanation_correct": "Acknowledging the feeling without arguing about the delusion, and offering a concrete way to reduce his fear, lowers agitation and builds trust.",
    "explanations_wrong": {
     "0": "Telling him firmly that nobody is poisoning him argues with the delusion and increases his agitation.",
-    "2": "Leaving him alone increases his distress and his fear of the staff.",
+    "2": "Giving him space and checking later leaves his fear unaddressed.",
     "3": "Restraining him for his own safety would confirm his fear that staff mean him harm."
    },
    "key_point": "Do not argue with the delusion; reduce the fear.",

@@ -115,10 +115,10 @@
    "item_type": "mcq",
    "stem": "A 72-year-old man with pneumonia has a temperature of 38.9 C, respiratory rate of 30/min, SpO2 of 90% and new confusion. What should the nurse do first?",
    "options": [
-    "Document the confusion as age related for now",
+    "Record the confusion as part of his usual baseline",
     "Encourage coughing and deep breathing only, and nothing else",
     "Apply oxygen and obtain a full set of observations including blood pressure",
-    "Give the prescribed oral antibiotic and reassess him again in four hours time"
+    "Give the prescribed oral antibiotic and let him rest, since the fever causes it"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -126,9 +126,9 @@
    ],
    "explanation_correct": "Hypoxia with tachypnoea and new confusion in pneumonia suggests developing sepsis. Oxygen and a complete assessment, including blood pressure and perfusion, come first.",
    "explanations_wrong": {
-    "0": "New confusion in an older adult is a sign of deterioration, not normal ageing.",
+    "0": "New confusion with tachypnoea and hypoxia is a sign of deterioration and needs oxygen and full observations now.",
     "1": "Coughing and deep breathing alone do not correct the hypoxia in a patient with an SpO2 of 90% and new confusion.",
-    "3": "Delaying assessment and treatment while waiting four hours risks deterioration."
+    "3": "Hypoxia with tachypnoea and new confusion needs oxygen and a full set of observations now; oral antibiotics do not correct it."
    },
    "key_point": "Pneumonia with hypoxia and new confusion: oxygen and full assessment now.",
    "id": "gulf-0054"
@@ -170,7 +170,7 @@
     "Encourage her to lie flat and breathe slowly now",
     "Give oxygen and repeated nebulised salbutamol with the prescribed steroid",
     "Give a sedative to reduce her distress quickly now",
-    "Wait to see whether the inhaler she has already taken starts working on its own"
+    "Repeat her own inhaler through a spacer and review her after an hour of rest"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -180,7 +180,7 @@
    "explanations_wrong": {
     "0": "Lying flat increases the work of breathing and worsens air trapping during a severe asthma attack.",
     "2": "A sedative in acute asthma is dangerous because it depresses breathing and masks the deterioration she is showing.",
-    "3": "Waiting to see whether the inhaler works allows a severe asthma attack to progress toward respiratory failure."
+    "3": "At 45 per cent peak flow and phrases-only speech this is acute severe asthma; she needs oxygen, nebulised salbutamol and steroid now."
    },
    "key_point": "Moderate to severe asthma: oxygen, repeated bronchodilator, steroid.",
    "id": "gulf-0056"
@@ -219,9 +219,9 @@
    "item_type": "mcq",
    "stem": "A 65-year-old woman with hypothyroidism has become drowsy and confused after a chest infection. Her temperature is 35.2 C, pulse 52/min and breathing is shallow. What should the nurse do?",
    "options": [
-    "Give a stimulant to keep her awake",
-    "Apply extra blankets and reassess in two hours",
-    "Encourage her to walk to improve circulation",
+    "Give a stimulant to keep her awake and alert until the ward round is done",
+    "Wrap her in blankets and recheck her temperature once the ward round is done",
+    "Encourage her to walk about the ward to improve her circulation",
     "Report immediately and prepare for thyroid hormone replacement and warming"
    ],
    "correct_index": 3,
@@ -231,7 +231,7 @@
    "explanation_correct": "Hypothermia, bradycardia and reduced consciousness in a patient with hypothyroidism suggest myxoedema coma, which needs urgent hormone replacement and supportive care.",
    "explanations_wrong": {
     "0": "A stimulant does not reverse the thyroid hormone deficiency causing this drowsiness and confusion.",
-    "1": "Blankets alone do not treat the underlying hormone deficiency.",
+    "1": "This is myxoedema coma: thyroid hormone and active warming are needed, and blankets alone do not treat it.",
     "2": "Encouraging a drowsy, hypothermic patient with myxoedema to walk is unsafe and risks a fall and cardiac strain."
    },
    "key_point": "Cold, slow and drowsy in hypothyroidism: myxoedema coma, escalate now.",
@@ -430,7 +430,7 @@
     "Place him flat and give intravenous fluids now",
     "Sit him upright and check for bladder distension",
     "Give a prescribed opioid for the headache pain",
-    "Document the blood pressure and recheck it in fifteen minutes"
+    "Record the reading and recheck the pressure once the headache has eased"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -440,7 +440,7 @@
    "explanations_wrong": {
     "0": "Laying him flat and giving intravenous fluids raises the blood pressure further in autonomic dysreflexia.",
     "2": "An opioid does not treat the hypertensive crisis of autonomic dysreflexia and delays relieving the trigger.",
-    "3": "Documenting the pressure and rechecking in fifteen minutes risks a stroke or seizure at 210/110 mmHg."
+    "3": "Autonomic dysreflexia is a hypertensive emergency: the trigger is removed at once and the pressure rechecked within minutes, not after the headache settles."
    },
    "key_point": "Autonomic dysreflexia: sit up, find and remove the trigger, usually a full bladder.",
    "id": "gulf-0066"
@@ -662,7 +662,7 @@
    "stem": "During the second stage of labour, the fetal heart rate drops to 90/min during a contraction and does not recover between contractions. What should the nurse do first?",
    "options": [
     "Stop pushing, reposition her and call for urgent review",
-    "Leave her to rest and recheck the rate in ten minutes",
+    "Recheck the rate after the next contraction before deciding what to do",
     "Give the prescribed oxytocin to speed delivery",
     "Tell her to push much harder so that she delivers quickly"
    ],
@@ -672,7 +672,7 @@
    ],
    "explanation_correct": "A sustained bradycardia in the second stage needs immediate action: stop pushing, change position, give oxygen and summon urgent obstetric review, often with preparation for assisted delivery.",
    "explanations_wrong": {
-    "1": "Waiting ten minutes with a sustained bradycardia risks fetal hypoxia.",
+    "1": "Rechecking after another contraction leaves a sustained bradycardia untreated while the fetus is already short of oxygen.",
     "2": "Oxytocin would intensify contractions and worsen the pattern.",
     "3": "Telling her to push harder reduces placental perfusion further during the deceleration."
    },
@@ -742,7 +742,7 @@
     "Apply cold packs and stop all breast stimulation completely",
     "Stop breastfeeding completely and discard all of the milk that she expresses",
     "Continue feeding and report for assessment and prescribed antibiotics",
-    "Wait for the redness to spread before seeking any help at all"
+    "Apply warm compresses and take paracetamol, since this is only engorgement"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -752,7 +752,7 @@
    "explanations_wrong": {
     "0": "Cold packs and stopping all breast stimulation increase engorgement and worsen the mastitis.",
     "1": "Stopping breastfeeding completely and discarding the milk worsens stasis and can lead to an abscess.",
-    "3": "Waiting for the redness to spread allows mastitis to progress to an abscess that needs drainage."
+    "3": "Treating a feverish, hot red breast as engorgement leaves mastitis untreated and allows an abscess to form."
    },
    "key_point": "Mastitis: keep feeding and start antibiotics promptly.",
    "id": "gulf-0078"
@@ -870,9 +870,9 @@
    "stem": "A 9-year-old with sickle cell disease has a fever of 39.0 C and pain in his legs and back. What should the nurse do first?",
    "options": [
     "Apply cold packs to the painful limbs every single hour",
-    "Give her an oral opioid and then reassess her in four hours",
+    "Give him an oral opioid and then reassess him in four hours",
     "Obtain cultures and give the prescribed antibiotic promptly while treating the pain",
-    "Encourage her to do vigorous exercise in order to improve the circulation in both of her legs"
+    "Encourage him to do vigorous exercise in order to improve the circulation in both of his legs"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -921,7 +921,7 @@
    "item_type": "mcq",
    "stem": "A nurse suspects orthostatic hypotension in an older patient. How should the measurements be taken?",
    "options": [
-    "Once, at the end of the shift",
+    "Once, at the end of the shift, when he is at his most tired",
     "Only after the patient has walked for ten minutes",
     "Only while the patient is lying flat",
     "Lying, then sitting or standing, with readings taken one to three minutes apart"
