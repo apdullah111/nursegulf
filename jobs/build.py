@@ -2189,9 +2189,19 @@ def _freshness(countries,fetched=None):
     if fetched:
         from collections import Counter as _C
         got=_C(r.get('country') for r in fetched)
+        hosts={}
+        for r in fetched:
+            u=r.get('url') or ''
+            if '://' in u: hosts.setdefault(r.get('country'),_C()).update([u.split('/')[2]])
         empty=[c['code'] for c in countries if not (c.get('jobs') or []) and got.get(c['code'],0)>=5]
         if empty:
-            raise SystemExit('silent_drop_guard: '+'; '.join('%s fetched=%d emitted=0' % (cc,got[cc]) for cc in empty))
+            # The host is named because the host was the whole cause on 2026-12-10: the collector was
+            # reading a tenant that held 2023 requisitions while the employer's live tenant had 36
+            # open ones. A count alone would have said "empty market" and been believed.
+            detail='; '.join('%s fetched=%d emitted=0 host=%s' % (
+                cc,got[cc],', '.join(h for h,_ in hosts.get(cc,_C()).most_common(2)) or 'unknown') for cc in empty)
+            raise SystemExit('silent_drop_guard: '+detail+
+                '\n  check: is that host the employer\'s current board, and is every fetched row being dropped by a filter in emit (age rule, dedupe, excluded source, ORC_VERIFIED host list)? A country is not empty while its rows are in the cache.')
 
 def emit(rows,probe=False):
     global CHECKED
