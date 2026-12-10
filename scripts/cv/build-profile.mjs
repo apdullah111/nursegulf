@@ -82,6 +82,36 @@ const itemsIn = (text) => ITEMS.filter((v) => REQUIREMENT_CATS.has(v.cat) && v.r
 const hostOf = (u) => { try { return new URL(u).host; } catch { return ''; } };
 const delay = (ms) => new Promise((res) => setTimeout(res, ms));
 
+/* German adverts state the requirement as "1 Jahr Erfahrung" or "Berufserfahrung von 2 Jahren",
+   and German hospital pages also carry company history in the same vocabulary: "25 Jahre Vivantes"
+   in a page menu, "seit 1997", "gegruendet 1892", "pro Jahr 3.000 Geburten". A number only counts as
+   a requirement when it sits in an experience phrase, and only when the words around it are not a
+   history phrase. "ueber 50 Jahren Erfahrung" is refused on the number itself; "ueber 2 Jahre
+   Berufserfahrung" is a real requirement and is taken. */
+const DE_BEFORE_BAD = /(?:seit|gegründet|gegruendet|tradition|geschichte|jubiläum|jubilaeum|besteht|unternehmen|verbund|pro\s+jahr|jährlich|jaehrlich|feiern|alter\s+von)\W*$/i;
+const DE_AFTER_BAD = /^\W*(?:jahres|jahrhundert|jährig|jaehrig|tradition|geschichte|jubiläum|jubilaeum|feiern|jahre\s+alt)/i;
+
+function yearsInDe(text) {
+  const cands = [];
+  for (const m of text.matchAll(/(\d{1,2})\s*(?:\+)?\s*(?:jahre?n?)?[^.!?]{0,50}?erfahrung/gi)) {
+    cands.push([m.index, Number(m[1])]);
+  }
+  for (const m of text.matchAll(/erfahrung[^.!?]{0,55}?(\d{1,2})\s*jahre/gi)) {
+    cands.push([m.index + m[0].lastIndexOf(m[1]), Number(m[1])]);
+  }
+  cands.sort((a, b) => a[0] - b[0]);
+  for (const [idx, n] of cands) {
+    if (!(n >= 0 && n <= 45)) continue;
+    const before = text.slice(Math.max(0, idx - 30), idx);
+    const after = text.slice(idx + String(n).length, idx + String(n).length + 30);
+    if (n > 15 && /über\s*$/i.test(before)) continue;
+    if (DE_BEFORE_BAD.test(before)) continue;
+    if (DE_AFTER_BAD.test(after)) continue;
+    return n;
+  }
+  return null;
+}
+
 function yearsIn(text) {
   const pats = [
     /(?:at least|minimum of|minimum|min\.?)\s*(\d{1,2})\s*\+?\s*years?/i,
@@ -92,7 +122,7 @@ function yearsIn(text) {
     const m = text.match(p);
     if (m) { const n = Number(m[1]); if (n >= 0 && n <= 45) return n; }
   }
-  return null;
+  return yearsInDe(text);
 }
 
 const feed = JSON.parse(fs.readFileSync(FEED, 'utf8'));

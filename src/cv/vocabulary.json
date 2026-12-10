@@ -152,7 +152,9 @@
     "\\bbls\\b",
     "دعم الحياة الأساسي",
     "دعم الحياة الاساسي",
-    "الإنعاش القلبي الرئوي الأساسي"
+    "الإنعاش القلبي الرئوي الأساسي",
+    "reanimation",
+    "erste hilfe"
    ],
    "where": "Certifications",
    "dest": null
@@ -165,7 +167,8 @@
     "advanced cardiac life support",
     "\\bacls\\b",
     "دعم الحياة المتقدم",
-    "دعم الحياة المتقدّم"
+    "دعم الحياة المتقدّم",
+    "advanced (?:cardiac )?life support"
    ],
    "where": "Certifications",
    "dest": null
@@ -202,7 +205,10 @@
    "patterns": [
     "infection (?:control|prevention)",
     "مكافحة العدوى",
-    "مكافحة العدوي"
+    "مكافحة العدوي",
+    "hygiene",
+    "infektionsschutz",
+    "infektionsprävention"
    ],
    "where": "Certifications",
    "dest": null
@@ -216,7 +222,14 @@
     "intravenous cannulation",
     "venepuncture",
     "phlebotomy",
-    "peripheral (?:iv|line|cannula)"
+    "peripheral (?:iv|line|cannula)",
+    "venenpunktion",
+    "blutentnahme",
+    "venenzugang",
+    "\\bpvk\\b",
+    "\\biv\\b",
+    "cannulation",
+    "intravenous"
    ],
    "where": "Skills",
    "dest": null
@@ -268,7 +281,8 @@
     "bsc\\(?hons\\)? nursing",
     "\\bbsn\\b",
     "bachelor'?s? (?:degree )?in nursing",
-    "بكالوريوس تمريض"
+    "بكالوريوس تمريض",
+    "degree in nursing"
    ],
    "where": "Education",
    "dest": null
@@ -280,7 +294,16 @@
    "patterns": [
     "diploma (?:in|of) nursing",
     "nursing diploma",
-    "دبلوم تمريض"
+    "دبلوم تمريض",
+    "pflegefachfrau",
+    "pflegefachmann",
+    "pflegefachkraft",
+    "gesundheits- und krankenpfleger",
+    "gesundheits- und kinder(kranken)pfleger",
+    "altenpfleger",
+    "pflegeausbildung",
+    "krankenpflegeausbildung",
+    "examinierte"
    ],
    "where": "Education",
    "dest": null
@@ -293,7 +316,14 @@
     "post[- ]?basic",
     "specialist diploma",
     "advanced diploma",
-    "post[- ]graduate diploma"
+    "post[- ]graduate diploma",
+    "fachweiterbildung",
+    "fachkrankenpflege",
+    "fachpflegekraft",
+    "intensivfachpfleger",
+    "zusatzqualifikation",
+    "weiterbildung",
+    "postgraduate diploma"
    ],
    "where": "Education",
    "dest": null
@@ -306,7 +336,12 @@
     "master of (?:science in )?nursing",
     "\\bmsn\\b",
     "\\bmscn\\b",
-    "ماجستير"
+    "ماجستير",
+    "studium",
+    "bachelorabschluss",
+    "masterabschluss",
+    "master'?s degree",
+    "\\bmsc\\b"
    ],
    "where": "Education",
    "dest": null
@@ -319,7 +354,11 @@
     "\\bicu\\b",
     "intensive care",
     "critical care",
-    "\\bccu\\b"
+    "\\bccu\\b",
+    "intensiv",
+    "\\bits\\b",
+    "intensivstation",
+    "beatmungsstation"
    ],
    "where": "Experience",
    "dest": null
@@ -332,7 +371,10 @@
     "emergency department",
     "\\ba&e\\b",
     "accident and emergency",
-    "emergency room"
+    "emergency room",
+    "notaufnahme",
+    "notfall",
+    "rettungsstelle"
    ],
    "where": "Experience",
    "dest": null
@@ -345,7 +387,13 @@
     "operating theatre",
     "operating room",
     "perioperative",
-    "scrub nurse"
+    "scrub nurse",
+    "operationssaal",
+    "operationsdienst",
+    "op-dienst",
+    "op-bereich",
+    "anästhesie",
+    "anaesthesie"
    ],
    "where": "Experience",
    "dest": null
@@ -356,7 +404,12 @@
    "label": "Paediatrics",
    "patterns": [
     "paediatric",
-    "pediatric"
+    "pediatric",
+    "pädiatrie",
+    "padiatrie",
+    "kinderklinik",
+    "kinderstation",
+    "kindernotaufnahme"
    ],
    "where": "Experience",
    "dest": null
@@ -367,7 +420,11 @@
    "label": "Neonatal care",
    "patterns": [
     "\\bnicu\\b",
-    "neonatal"
+    "neonatal",
+    "neonatologie",
+    "frühgeborene",
+    "frühchen",
+    "neugeborene"
    ],
    "where": "Experience",
    "dest": null
@@ -381,7 +438,12 @@
     "midwife",
     "obstetric",
     "labour ward",
-    "labor and delivery"
+    "labor and delivery",
+    "geburtshilfe",
+    "wochenstation",
+    "kreißsaal",
+    "hebamme",
+    "gynäkolog"
    ],
    "where": "Experience",
    "dest": null
@@ -394,7 +456,9 @@
     "dialysis",
     "\\brenal\\b",
     "haemodialysis",
-    "hemodialysis"
+    "hemodialysis",
+    "dialyse",
+    "nephrolog"
    ],
    "where": "Experience",
    "dest": null
@@ -405,7 +469,11 @@
    "label": "Oncology",
    "patterns": [
     "oncology",
-    "chemotherapy"
+    "chemotherapy",
+    "onkolog",
+    "hämatolog",
+    "chemotherap",
+    "tumor"
    ],
    "where": "Experience",
    "dest": null
@@ -416,7 +484,11 @@
    "label": "Mental health",
    "patterns": [
     "mental health",
-    "psychiatric"
+    "psychiatric",
+    "psychiatr",
+    "psychisch",
+    "sucht",
+    "psychosozial"
    ],
    "where": "Experience",
    "dest": null
@@ -427,7 +499,11 @@
    "label": "Community or public health",
    "patterns": [
     "community (?:nursing|health|care)",
-    "public health"
+    "public health",
+    "ambulante pflege",
+    "sozialstation",
+    "gemeindepflege",
+    "häusliche pflege"
    ],
    "where": "Experience",
    "dest": null
@@ -441,7 +517,11 @@
     "geriatric",
     "elderly",
     "long[- ]term care",
-    "nursing home"
+    "nursing home",
+    "geriatrie",
+    "altenpflege",
+    "langzeitpflege",
+    "pflegeheim"
    ],
    "where": "Experience",
    "dest": null
@@ -453,8 +533,9 @@
    "patterns": [
     "primary care",
     "family practice",
-    "outpatient",
-    "out-patient"
+    "\\bmvz\\b",
+    "poliklinik",
+    "hausarzt"
    ],
    "where": "Experience",
    "dest": null
@@ -465,7 +546,11 @@
    "label": "Cardiac care",
    "patterns": [
     "cardiac",
-    "cardiolog"
+    "cardiolog",
+    "kardiolog",
+    "herzinsuffizienz",
+    "kardio",
+    "echokardiograph"
    ],
    "where": "Experience",
    "dest": null
@@ -475,7 +560,9 @@
    "cat": "clinical",
    "label": "Orthopaedics",
    "patterns": [
-    "orthop(a)?edic"
+    "orthop(a)?edic",
+    "orthopäd",
+    "unfallchirurg"
    ],
    "where": "Experience",
    "dest": null
@@ -487,7 +574,10 @@
    "patterns": [
     "ventilat",
     "أجهزة التنفس الصناعي",
-    "التنفس الصناعي"
+    "التنفس الصناعي",
+    "beatmung",
+    "beatmet",
+    "respirator"
    ],
    "where": "Skills",
    "dest": null
@@ -501,7 +591,11 @@
     "cerner",
     "electronic medical record",
     "\\bemr\\b",
-    "\\behr\\b"
+    "\\behr\\b",
+    "krankenhausinformationssystem",
+    "\\bkis\\b",
+    "dokumentationssystem",
+    "electronic (?:medical|patient) record"
    ],
    "where": "Skills",
    "dest": null
@@ -511,7 +605,9 @@
    "cat": "skill",
    "label": "Triage",
    "patterns": [
-    "triage"
+    "triage",
+    "triagierung",
+    "manchester"
    ],
    "where": "Skills",
    "dest": null
@@ -524,7 +620,10 @@
     "wound (?:care|management)",
     "dressing",
     "تضميد",
-    "جروح"
+    "جروح",
+    "wundversorgung",
+    "wundmanagement",
+    "verbandswechsel"
    ],
    "where": "Skills",
    "dest": null
@@ -539,7 +638,11 @@
     "drug administration",
     "medication management",
     "إعطاء الأدوية",
-    "الجرعات"
+    "الجرعات",
+    "medikamentengabe",
+    "medikamente",
+    "arzneimittel",
+    "medication"
    ],
    "where": "Skills",
    "dest": null
@@ -576,72 +679,114 @@
     "rotating shift",
     "night shift",
     "flexible shift",
-    "rotational shift"
+    "rotational shift",
+    "schichtdienst",
+    "schichtarbeit",
+    "wechselschicht",
+    "wochenenddienst",
+    "bereitschaftsdienst",
+    "nachtarbeit",
+    "shift (?:work|pattern|rotation)"
    ],
    "where": "Availability",
    "dest": null
+  },
+  {
+   "id": "reg_de_recognition",
+   "cat": "registration",
+   "label": "Recognition of a foreign nursing qualification (Anerkennung)",
+   "patterns": [
+    "anerkennung",
+    "berufsanerkennung",
+    "approbation",
+    "erlaubnis zur führung der berufsbezeichnung",
+    "anerkennungsverfahren",
+    "gleichwertigkeit",
+    "defizitbescheid"
+   ],
+   "where": "Licences",
+   "dest": [
+    "DE"
+   ]
+  },
+  {
+   "id": "lang_german",
+   "cat": "language",
+   "label": "German at B2 or better",
+   "patterns": [
+    "deutschkenntnisse",
+    "deutsch auf",
+    "gute deutsch",
+    "sehr gute deutsch",
+    "\\bb2\\b",
+    "\\bc1\\b"
+   ],
+   "where": "Languages",
+   "dest": [
+    "DE"
+   ]
   }
  ],
  "clusters": [
   {
    "id": "icu",
    "label": "Intensive and critical care",
-   "pattern": "intensive care|\\bicu\\b|critical care|\\bccu\\b|coronary care|الرعاية المركزة|رعاية مركزة|عناية مركزة"
+   "pattern": "intensive care|\\bicu\\b|critical care|\\bccu\\b|coronary care|الرعاية المركزة|رعاية مركزة|عناية مركزة|\\bits\\b|intensivstation|beatmungsstation"
   },
   {
    "id": "ed",
    "label": "Emergency",
-   "pattern": "emergency|\\ba&e\\b|accident and emergency|الطوارئ|قسم الطوارئ"
+   "pattern": "emergency|\\ba&e\\b|accident and emergency|الطوارئ|قسم الطوارئ|notaufnahme|notfall|rettungsstelle"
   },
   {
    "id": "theatre",
    "label": "Theatre and perioperative",
-   "pattern": "theatre|operating room|perioperative|anaesth|anesth|scrub|غرفة العمليات"
+   "pattern": "theatre|operating room|perioperative|anaesth|anesth|scrub|غرفة العمليات|operationssaal|operationsdienst|op-dienst|anästhesie|anaesthesie"
   },
   {
    "id": "paeds",
    "label": "Paediatrics and neonatal",
-   "pattern": "paediatric|pediatric|\\bnicu\\b|neonat|child|الأطفال|الاطفال|حديثي الولادة"
+   "pattern": "paediatric|pediatric|\\bnicu\\b|neonat|child|الأطفال|الاطفال|حديثي الولادة|pädiatrie|padiatrie|kinderklinik|kinderstation"
   },
   {
    "id": "maternity",
    "label": "Maternity and midwifery",
-   "pattern": "midwif|obstetric|maternity|labour ward|labor and delivery|التوليد|النساء والتوليد"
+   "pattern": "midwif|obstetric|maternity|labour ward|labor and delivery|التوليد|النساء والتوليد|geburtshilfe|wochenstation|kreißsaal|hebamme|gynäkolog"
   },
   {
    "id": "renal",
    "label": "Renal and dialysis",
-   "pattern": "dialysis|renal|nephro"
+   "pattern": "dialysis|renal|nephro|dialyse|nephrolog"
   },
   {
    "id": "oncology",
    "label": "Oncology",
-   "pattern": "oncology|chemotherap|cancer"
+   "pattern": "oncology|chemotherap|cancer|onkolog|hämatolog|tumor"
   },
   {
    "id": "mental",
    "label": "Mental health",
-   "pattern": "mental health|psychiatr|psychology"
+   "pattern": "mental health|psychiatr|psychology|psychisch|sucht"
   },
   {
    "id": "aged",
    "label": "Older people and long-term care",
-   "pattern": "aged care|geriatric|elder|nursing home|long[- ]term care|care home|residential"
+   "pattern": "aged care|geriatric|elder|nursing home|long[- ]term care|care home|residential|geriatrie|altenpflege|langzeitpflege|pflegeheim"
   },
   {
    "id": "community",
    "label": "Community and public health",
-   "pattern": "community|public health|district nurs|health visitor"
+   "pattern": "community|public health|district nurs|health visitor|ambulante pflege|sozialstation|häusliche pflege"
   },
   {
    "id": "primary",
    "label": "Primary care and outpatient",
-   "pattern": "practice nurse|primary care|outpatient|out-patient|clinic"
+   "pattern": "practice nurse|primary care|\\bmvz\\b|poliklinik"
   },
   {
    "id": "periop_other",
    "label": "Other specialties",
-   "pattern": "orthop|cardiac|cardio|neuro|dermatolog|urolog|ophthalm"
+   "pattern": "orthop|cardiac|cardio|neuro|dermatolog|urolog|ophthalm|neurolog|augenklinik|unfallchirurg|orthopäd"
   }
  ]
 }
