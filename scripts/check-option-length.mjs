@@ -151,9 +151,13 @@ function correctOf(it) {
 /**
  * What an item's licence allows, from the source block the item carries.
  *
- * `blocked` is the one that changes the queue: a no-derivatives licence forbids rewriting the item at
- * all, not the distractors, not the prompt, not the why, so an item that carries the cue under ND is
- * outside the content pass permanently. `restricted` adds noncommercial licences, which allow a
+ * `blocked` marks a no-derivatives licence. Read what the licence finding says about it rather than
+ * the label: all 83 restricted items were examined and the ND adaptations came to 78 sentences,
+ * every one of them in explanation_correct, none in a stem, an option, a key or a wrong-option
+ * reason. ND therefore constrains the explanation text, which is composed from the clinical facts
+ * and never paraphrased from the source sentence; it does not put an item's options beyond reach.
+ * An option that fails the band is our own writing and can be fixed, key included.
+ * `restricted` adds noncommercial licences, which allow a
  * derivative but forbid selling it, so those items may be rewritten and must never reach a paid tier.
  * An item with no source block is tier 3 in docs/item-provenance.md, written for this bank, and is
  * ours to rewrite.
@@ -328,7 +332,7 @@ for (const k of order) {
   lines.push(
     `${k.padEnd(28)} ${String(r.items).padStart(5)} items  ${String(r.failing).padStart(5)} failing  ` +
       `${(share * 100).toFixed(1).padStart(5)}%  limit ${(sectionFloor * 100).toFixed(1)}%  ` +
-      `changes ${String(queue).padStart(4)}  ${r.exempt} exempt  ${r.blocked ? `${r.blocked} licence-blocked` : ''}  ${bad ? 'FAIL' : 'ok'}`
+      `changes ${String(queue).padStart(4)}  ${r.exempt} exempt  ${r.blocked ? `${r.blocked} ND-explanation` : ''}  ${bad ? 'FAIL' : 'ok'}`
   );
   if (bad) debt.push(`${k}: ${r.failing} of ${r.items} items carry the cue (${(share * 100).toFixed(1)}%, limit ${(sectionFloor * 100).toFixed(1)}%), ${queue} to change`);
 }
@@ -420,8 +424,8 @@ if (asJson) {
   console.log(`TOTAL${' '.repeat(23)} ${String(totals.items).padStart(5)} items  ${String(totals.failing).padStart(5)} failing  ${((totals.failing / totals.items) * 100).toFixed(1).padStart(5)}%  changes ${String(totals.queue).padStart(4)}`);
   if (totals.blocked) {
     const worst = order.map((k) => ({ k, r: rows.get(k) })).filter((x) => x.r.blocked).sort((a, b) => b.r.blocked / b.r.items - a.r.blocked / a.r.items)[0];
-    console.log(`  ${totals.blocked} of the ${totals.failing} failing items carry a no-derivatives licence and must not be rewritten; ${totals.failing - totals.blocked} may be fixed. ${totals.restricted} items here carry a restricted licence of any kind: ${totals.restricted - totals.ncOnly} no-derivatives, and ${totals.ncOnly} noncommercial only, which allows a rewrite but forbids a paid tier.`);
-    console.log(`  The queue is unaffected where a section's blocked share sits under the ${(sectionFloor * 100).toFixed(1)}% limit: the worst is ${worst.k} at ${worst.r.blocked} of ${worst.r.items} (${((worst.r.blocked / worst.r.items) * 100).toFixed(1)}%). The floor this bank can never go below is ${totals.blocked} items, ${((totals.blocked / totals.items) * 100).toFixed(1)}%.`);
+    console.log(`  ${totals.blocked} of the ${totals.failing} failing items carry a no-derivatives licence. That licence constrains the explanation text, not the option text: every ND adaptation in this bank sits in explanation_correct, and none in a stem, an option, a key or a wrong-option reason. An option that fails the band is our own writing and can be fixed; write its explanation from the clinical facts, never from the source sentence, and cite the source as further reading. ${totals.restricted} items here carry a restricted licence of any kind: ${totals.restricted - totals.ncOnly} no-derivatives, and ${totals.ncOnly} noncommercial only, which allows a rewrite but forbids a paid tier.`);
+    console.log(`  The queue is unaffected where a section's ND-explanation share sits under the ${(sectionFloor * 100).toFixed(1)}% limit: the worst is ${worst.k} at ${worst.r.blocked} of ${worst.r.items} (${((worst.r.blocked / worst.r.items) * 100).toFixed(1)}%). The floor this bank can never go below is ${totals.blocked} items, ${((totals.blocked / totals.items) * 100).toFixed(1)}%.`);
   }
 }
 
