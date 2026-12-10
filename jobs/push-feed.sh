@@ -44,6 +44,14 @@ push_cv() {
   rm -rf "$wt"; git -C "$SRC" worktree add -q --detach "$wt" origin/source || { echo "FAIL worktree source"; return 1; }
   mkdir -p "$wt/public/cv"
   cp "$REPO"/cv/req-*.json "$wt/public/cv/"
+  # The feed's cv/ directory is the truth about which countries have records: a file in the tree
+  # with no counterpart here is a country whose records are gone (Qatar and Oman today), and a
+  # correct header on a file that should not exist is the tidier version of the same fault.
+  for f in "$wt"/public/cv/req-*.json; do
+    [ -e "$f" ] || continue
+    b=$(basename "$f")
+    [ -e "$REPO/cv/$b" ] || { git -C "$wt" rm -q "public/cv/$b"; echo "cv: removed $b (no records behind it)"; }
+  done
   if [ -z "$(git -C "$wt" status --porcelain)" ]; then echo "cv: nothing to push"; return 0; fi
   git -C "$wt" add public/cv >/dev/null
   git -C "$wt" commit -q -m "cv: requirement records rebuilt, vocabulary $CV_MD5" || { echo "FAIL commit source"; return 1; }
