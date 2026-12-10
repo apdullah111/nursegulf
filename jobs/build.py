@@ -2351,6 +2351,12 @@ def emit(rows,probe=False):
     # 2026-12-08). Counted the same way the badge on each card is counted: a row is checked when
     # it carries a real reading in last_checked, and nothing here changes a row.
     _chk=[r['last_checked'] for c in countries for r in c['jobs'] if r.get('last_checked')]
+    # The reason travels on the index entry too (owner, 2026-12-10). The page draws its country
+    # list from the manifest, but the index is the file every check and every older client reads,
+    # and a country with no rows must carry its reason in both places or the emptiness reads as a
+    # fault. Additive: the row shape is unchanged.
+    for c in countries:
+        if PUBLISHED_NOTES.get(c['code']): c['note']=PUBLISHED_NOTES[c['code']]
     doc={'generated_at':now,
          'link_check':{'checked':len(_chk),'unchecked':_rows-len(_chk),'total':_rows,
                        'checked_through':max(_chk) if _chk else None,'counted_from':'last_checked'},
