@@ -498,7 +498,7 @@
       placeholder: 'XXXX-XXXX-XXXX-XXXX',
       maxlength: '19',
       value: state.keyId,
-      hint: 'Have an activation code? Paste it here and it is applied to this account. Leave it empty and nothing changes.'
+      hint: 'NurseGulf is free now, so an activation code adds nothing extra. Leave this empty unless somebody asked you for one.'
     });
     f.input.setAttribute('autocapitalize', 'characters');
     f.input.setAttribute('autocorrect', 'off');
@@ -528,7 +528,7 @@
     try { localStorage.setItem('ng.keyid', v); } catch (e) {}
     return Promise.resolve({
       ok: false, reason: 'saved',
-      message: 'Saved. Your activation code will be applied as soon as you are signed in.'
+      message: 'NurseGulf is free now, so an activation code adds nothing extra and there is nothing to unlock.'
     });
   }
 
