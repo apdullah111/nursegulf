@@ -52,6 +52,7 @@
         window.__sent.push({ call: 'resend', args: args, at: Date.now() });
         try { localStorage.setItem('test-resends', String(Number(localStorage.getItem('test-resends') || '0') + 1)); } catch (e) {}
         if (window.__params.get('resend') === 'fail') return Promise.resolve({ data: {}, error: { message: 'Rate limit exceeded' } });
+        if (window.__params.get('floor') === '1') return Promise.resolve({ data: {}, error: { message: 'For security purposes, you can only request this after 47 seconds.' } });
         return Promise.resolve({ data: {}, error: null });
       },
       verifyOtp: function (args) {
@@ -207,6 +208,7 @@
     submit();
     await wait(250);
     pass('reset request says to check the email', cardText().indexOf('Check your email') !== -1 && calls('resetPasswordForEmail').length === 1);
+    pass('the reset code screen says to check spam', cardText().indexOf('Check your spam folder') !== -1);
     var rp = calls('resetPasswordForEmail')[0];
     say('reset link returns to: ' + (rp && rp.args.opts.redirectTo));
 
@@ -422,6 +424,28 @@
     document.title = 'done';
   }
 
+  async function floor() {
+    /* Supabase says how long the wait is; the screen has to say the same number, not "a few
+       seconds", or the person clicks again and again for a minute. */
+    localStorage.clear(); sessionStorage.clear();
+    window.NurseGulfAuth.open('signup');
+    await wait(150);
+    fill('#ng-name', 'Ahmed Hassan'); fill('#ng-email', 'floor@example.com');
+    fill('#ng-phone', '1001234567'); fill('#ng-password', 'NurseGulf2026');
+    $('#ng-consent').checked = true;
+    submit();
+    await wait(400);
+    var again = Array.prototype.filter.call(document.querySelectorAll('.ng-link'), function (b) { return b.textContent.indexOf('Send a new code') !== -1; })[0];
+    pass('the fallback resend link is there', !!again);
+    again.click();
+    await wait(300);
+    var t = cardText();
+    pass('the resend says the real wait, with the number', t.indexOf('One email a minute. Try again in 47 seconds.') !== -1, t.split('\n').slice(-3).join(' | '));
+    pass('and it no longer says a few seconds', t.indexOf('a few seconds') === -1);
+    say('DONE floor');
+    document.title = 'done';
+  }
+
   async function nosession() {
     /* The project says a code is needed, the config flag says nothing about it: the person must
        still land on the code screen rather than on a dead-end sentence. */
@@ -455,6 +479,7 @@
     else if (mode === 'realtime') realtime();
     else if (mode === 'measure') measure();
     else if (mode === 'nosession') nosession();
+    else if (mode === 'floor') floor();
     else if (mode === 'refresh') refreshRun();
     else if (mode === 'after-reload') afterReload();
     else if (mode === 'resume') resume();

@@ -237,6 +237,16 @@
     return Math.min(s, 4);
   }
 
+  /* Supabase answers a second email to the same address with "For security purposes, you can only
+     request this after 47 seconds." The number is the one honest thing to say, and it is the
+     project's own limit, so repeat it rather than saying "a few seconds" when it may be a minute. */
+  function waitMessage(err) {
+    var raw = String((err && (err.message || err.error_description || err.msg)) || '').toLowerCase();
+    if (raw.indexOf('for security purposes') === -1) return '';
+    var m = /after (\d+) seconds?/.exec(raw);
+    return m ? 'One email a minute. Try again in ' + m[1] + ' seconds.' : 'One email a minute. Try again in about a minute.';
+  }
+
   function mapError(err) {
     var raw = String((err && (err.message || err.error_description || err.msg)) || '').toLowerCase();
     if (!raw) return 'Something went wrong. Please try again.';
@@ -245,7 +255,7 @@
     if (raw.indexOf('already registered') !== -1 || raw.indexOf('already been registered') !== -1) return 'That email already has an account. If it is yours, write to ' + SUPPORT + ' and it will be restored.';
     if (raw.indexOf('otp_expired') !== -1 || raw.indexOf('invalid or has expired') !== -1) return 'That code is not right, or it has expired. Ask for a new one.';
     if (raw.indexOf('token has expired') !== -1 || (raw.indexOf('invalid') !== -1 && raw.indexOf('token') !== -1)) return 'That sign-in did not work. Try again with your email and password.';
-    if (raw.indexOf('for security purposes') !== -1) return 'Just a moment - please wait a few seconds before trying again.';
+    if (raw.indexOf('for security purposes') !== -1) return waitMessage(err) || 'One email a minute. Try again in about a minute.';
     if (raw.indexOf('rate limit') !== -1) return 'Too many attempts in a short time. Please wait a few minutes.';
     if (raw.indexOf('password') !== -1 && (raw.indexOf('least') !== -1 || raw.indexOf('short') !== -1 || raw.indexOf('weak') !== -1)) return 'Please use a password with at least 8 characters.';
     if (raw.indexOf('unable to validate email') !== -1) return 'That email address does not look right.';
@@ -808,7 +818,7 @@
       onclick: function () { state.resetSent = false; setView('signin'); }
     });
     var form = formShell([code.node], [error, btn, status,
-      h('p', { class: 'ng-alt' }, [document.createTextNode('Nothing yet? '), again]),
+      h('p', { class: 'ng-alt' }, [document.createTextNode('Nothing yet? Check your spam folder, or '), again]),
       h('p', { class: 'ng-alt' }, [back])]);
 
     again.addEventListener('click', async function () {
@@ -816,11 +826,13 @@
       state.busy = true; again.disabled = true;
       try {
         var r = await client.auth.resetPasswordForEmail(state.email, { redirectTo: returnTo() });
+        var wait = r && r.error ? waitMessage(r.error) : '';
         status.textContent = r && r.error
-          ? 'We could not send another code just now. Try again in a minute.'
+          ? (wait || 'We could not send another code just now. Try again in a minute.')
           : 'A new code is on its way. The one you already have stops working.';
       } catch (e) {
-        status.textContent = 'We could not send another code just now. Try again in a minute.';
+        var wait2 = waitMessage(e);
+        status.textContent = wait2 || 'We could not send another code just now. Try again in a minute.';
       } finally {
         state.busy = false; again.disabled = false;
       }
