@@ -448,7 +448,13 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
 /* ------------------------------------------------------------------ page */
 
 const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection; go: (n: string, a?: string, m?: string) => void; mode?: string; find: (id: string) => Item | undefined; store: Store; setStore: (s: Store) => void }) => {
-  const tab = mode === 'test' ? 'test' : 'read';
+  /* A set with no question the test can ask gets no Test yourself tab at all. The tab used to be
+     offered on every page and answered with "This set has no questions with options to test
+     yourself on yet" - a refusal where the page had promised a mode. Only three of the bank's 71
+     collections carry items with options; the rest carry reported questions and no options, so
+     there is nothing to ask and nothing to offer. Read stays everywhere. */
+  const testCount = testable(c).length;
+  const tab = mode === 'test' && testCount > 0 ? 'test' : 'read';
   const n = itemsOf(c).length;
   /* The head a visitor ends up with carries the same numbers the page renders: the count comes from
      the collection in hand, not from a token nobody filled. */
@@ -516,7 +522,7 @@ const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection;
       {inside.length ? <PhotoGallery photos={inside} name={c.name} /> : null}
 
       {c.note ? <p className="iv-note">{c.note}</p> : null}
-      {n ? (
+      {testCount > 0 ? (
         <div className="iv-switch" role="tablist" aria-label="How to use this set">
           <button
             role="tab"
@@ -537,7 +543,7 @@ const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection;
         </div>
       ) : null}
 
-      {tab === 'test' && n ? <Test c={c} go={go} store={store} setStore={setStore} /> : <Read c={c} find={find} />}
+      {tab === 'test' && testCount > 0 ? <Test c={c} go={go} store={store} setStore={setStore} /> : <Read c={c} find={find} />}
     </div>
   );
 };
