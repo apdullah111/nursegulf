@@ -28,16 +28,25 @@ jobs:
           cache: npm
       - run: npm ci
       # build:site starts with scripts/jobs-guard.mjs, which refuses a missing, tiny or stale
-      # jobs feed. The collector's feed lives on main, not in the source tree, so the source build
-      # fetches it here: the same step the deploy runs, so CI checks the same thing the deploy does
-      # instead of skipping the guard.
+      # jobs feed, and check-jobs-freshness.mjs, which refuses an index and the country files it
+      # points at when they come from different crawls. The collector's feed lives on main, not in
+      # the source tree, so the source build fetches it here: the same artefact the deploy serves,
+      # so CI checks the same thing the deploy does instead of skipping the guard.
+      #
+      # It fetches the WHOLE jobs directory, not index.json alone. Taking the index from main and
+      # leaving the source tree's country files in place handed the freshness check an index from
+      # one crawl over files from another, which is the exact fault it exists to catch - so the
+      # check failed on a tree that would never be served that way, and it failed the card-order
+      # commit for a reason that commit did not cause.
       - name: the collector's jobs feed, for the guard
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin main
+          rm -rf public/jobs
           mkdir -p public/jobs
-          git show FETCH_HEAD:jobs/index.json > public/jobs/index.json
+          git archive FETCH_HEAD jobs | tar -x --strip-components=1 -C public/jobs
           node scripts/jobs-guard.mjs
+          node scripts/check-jobs-freshness.mjs public/jobs
       # A cron we do not control will drop fires again: scheduled events are delayed at high load,
       # and the top of the hour is the worst minute for it, which is why both sweeps sat at 01:13Z
       # with two fires due and neither run. Every push repairs a missed sweep, so a dropped fire
