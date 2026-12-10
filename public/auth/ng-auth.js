@@ -1583,6 +1583,15 @@
     pushProgress();
   }
 
+  /* A save the caller can wait for. The app records an answer and then asks the database for that
+     item's key; the key is served only when the account already holds the answer, so the save has
+     to land before the ask, not 800ms after it. */
+  async function pushNow() {
+    if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
+    await pushProgress();
+    return true;
+  }
+
   function queuePush() {
     clearTimeout(pushTimer);
     /* 800ms, not 2.5s: an answer followed by a tap on another page is the
@@ -1934,6 +1943,9 @@
     /* idle | loading | ready | failed. 'failed' matters: the account could not be read, so the
        screens keep this device's copy and must label it as this device's. */
     progressState: function () { return progressState; },
+    /* Resolve once this device's answers are on the account. The practice card awaits it before
+       asking for an item's key, because the key is refused until the answer is saved. */
+    pushNow: pushNow,
     open: openDialog,
     signOut: function () { return doSignOut(); }
   };
