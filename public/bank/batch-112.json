@@ -290,10 +290,10 @@
    "item_type": "mcq",
    "stem": "In a PICOT question, what does the O stand for?",
    "options": [
-    "Outcome",
-    "Objective",
-    "Organisation",
-    "Observation"
+    "Outcome, the result that is measured",
+    "Objective, the aim of the change",
+    "Organisation, the team that is funded",
+    "Observation, the problem that was noticed"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -301,9 +301,9 @@
    ],
    "explanation_correct": "O is the outcome: what will be measured, how, and with what goal.",
    "explanations_wrong": {
-    "1": "An objective is not what the O stands for.",
-    "2": "Organisation is not the O element.",
-    "3": "Observation is a method of data collection, not the O element."
+    "1": "An objective is the aim of the change, not the O element, which is the result measured.",
+    "2": "The organisation that funds the work is not the O element.",
+    "3": "The problem that was noticed is the clinical question, not the O element."
    },
    "key_point": "PICOT: O is outcome.",
    "source": {
