@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } 
 import {
   IconAlertTriangle, IconArrowLeft, IconBook, IconCheck, IconChevronRight, IconRefresh, IconTarget, IconX,
 } from '@tabler/icons-react';
-import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode , ensureInterviewKey, onInterviewKeyReady, interviewKeyOf } from './interview';
+import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode , ensureInterviewKey, onInterviewKeyReady, interviewKeyOf, hydrateInterviewKey } from './interview';
 import { writeStore, type Store } from './progress';
 import { HospitalHero } from './photos';
 import { PhotoGallery } from './gallery';
@@ -223,6 +223,9 @@ function useInterviewKeys(items: any[]) {
 
 const QuestionCard = ({ item, index, sources = true }: { item: Item; index: number; sources?: boolean }) => {
   useInterviewKeys([item]);
+  /* The card renders the item it was handed, and that object is rebuilt on every render, so the key
+     has to be put back on it here rather than only when it arrived. */
+  hydrateInterviewKey(item);
   return (
   <article className="iv-q">
     <h3 className="iv-prompt">
@@ -386,6 +389,7 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
   }
 
   const item = items[at];
+  hydrateInterviewKey(item);
   const answered = picked !== null;
   const ok = answered && picked === item.correct;
 

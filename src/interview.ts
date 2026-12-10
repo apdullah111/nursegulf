@@ -331,6 +331,16 @@ function applyInterviewKey(item: any, k: any) {
   if (typeof k.j === 'string') item.judgment = k.j;
 }
 
+/* Apply a key the cache already holds to the object being rendered, synchronously, at render time.
+   itemsOf() rebuilds every item through shuffleCollection on each render, so an item mutated when
+   its key arrived is not the item the next render prints: re-rendering on arrival alone left every
+   card empty. This is what puts the answer back on the object the reader is actually looking at. */
+export function hydrateInterviewKey(item: any): boolean {
+  const held = ikeyCache.get(interviewKeyOf(item));
+  if (held && item) applyInterviewKey(item, held);
+  return !!held;
+}
+
 export function ensureInterviewKey(item: any): Promise<void> {
   const id = interviewKeyOf(item);
   if (!item || !item.id || ikeyLoaded.has(id)) {
