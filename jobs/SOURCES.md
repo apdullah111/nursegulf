@@ -361,8 +361,13 @@ that way is allowed only where the employer is named and is a hospital, and thos
 - **American Hospital Dubai** (15 postings, United Arab Emirates) - out 9 December 2026. No general
   terms page exists; the patient portal terms prohibit automated extraction and reproduction, which is
   taken as the organisation's stated position.
-- **Muscat Private Hospital** (1 posting, Oman) - out 9 December 2026. Personal and non-commercial use
-  only; this feed is public, so the restriction applies to us.
+- **Muscat Private Hospital** (1 posting, Oman) - out 9 December 2026, re-read 10 December 2026 and still
+  out. The careers page now lists a live opening, Staff Nurse - Maternity in Muscat, so the reason is no
+  longer that there is nothing to carry. The terms at muscatprivatehospital.com/terms-conditions/ allow the
+  content "for personal, non-commercial reference" and require prior written permission for any
+  "reproduction, republication, modification, distribution or commercial exploitation"; robots.txt is
+  permissive, so the bar is the terms and not the crawl. The collector stays in build.py, disabled, until
+  permission is in hand or the terms change.
 
 - **Mediclinic** (3 postings, United Arab Emirates) - out 9 December 2026. Their terms allow a user to
   use information from the site "for its own personal and non-commercial use" and state that "under no
