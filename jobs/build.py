@@ -2234,9 +2234,12 @@ def computed_note(c):
         head=("Qatar's vacancies come from one employer, Aster DM Healthcare, on its own careers site: "
               "%d open nursing requisitions, the newest posted on %s and the oldest on %s%s. " % (
               n, newest, oldest, (', in '+cities) if cities else ''))
-        tail=("None of them can be ranked against a CV yet, and that is a limit on our side rather than on Qatar: "
-              "the employer publishes a title, a location and a posting date but no advert text, so no requirement set "
-              "can be built for the country until at least fifteen postings carry text. "
+        tail=("None of them can be ranked against a CV yet, and that is a limit at the source rather than on Qatar: "
+              "the employer publishes a title, a location and a posting date but no advert text, so there is nothing "
+              "to build a requirement set from and the country has none. The CV page says the same thing in its own "
+              "words - 'We have postings for Qatar but no requirement set yet, so they cannot be ranked here' - "
+              "rather than offering a set it cannot back. Fifteen postings is the sample a set needs before it may "
+              "say how often a requirement appears; it is not a gate on building one. "
               "The other employers are out for reasons that have not changed: Hamad Medical Corporation keeps its vacancies "
               "behind an account at ebusiness.hamad.qa and disallows crawling, the Primary Health Care Corporation disallows "
               "crawling and forbids copying, Al Emadi's site returns an empty page, Turkish Hospital's domain does not resolve, "
@@ -2249,9 +2252,12 @@ def computed_note(c):
     if c['code']=='OM':
         head=("Oman's vacancies come from one employer, Aster DM Healthcare, on its own careers site: "
               "%d open nursing requisitions, the newest posted on %s%s. " % (n, newest, (', in '+cities) if cities else ''))
-        tail=("None of them can be ranked against a CV yet, and that is a limit on our side rather than on Oman: the employer "
-              "publishes a title, a location and a posting date but no advert text, so no requirement set can be built for the "
-              "country until at least fifteen postings carry text. The rest of the market is unread or closed on its own terms. "
+        tail=("None of them can be ranked against a CV yet, and that is a limit at the source rather than on Oman: the employer "
+              "publishes a title, a location and a posting date but no advert text, so there is nothing to build a requirement "
+              "set from and the country has none. The CV page says the same thing in its own words - 'We have postings for "
+              "Oman but no requirement set yet, so they cannot be ranked here' - rather than offering a set it cannot back. "
+              "Fifteen postings is the sample a set needs before it may say how often a requirement appears; it is not a gate "
+              "on building one. The rest of the market is unread or closed on its own terms. "
               "The Ministry of Health, the largest employer, publishes appointment and interview lists rather than vacancies: "
               "on 10 December 2026 its list carried notices that were names of candidates called for interview or accepted for a "
               "post, the most recent nursing one being General Nurse A on 9 November 2026. Muscat Private Hospital lists a live "
