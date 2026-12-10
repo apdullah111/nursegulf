@@ -30,8 +30,29 @@ if (!Number.isFinite(indexAt)) {
   console.error('jobs-freshness: FAILED - index.json carries no readable generated_at');
   process.exit(1);
 }
+/* A stamp older than a day means the collector did not run, and the page would advertise vacancies
+   from yesterday as today's. This is the rule that would have caught the 2026-12-09 index sitting on
+   the site while every build reported clean. */
+const MAX_AGE_HOURS = 26;
+const ageHours = (Date.now() - indexAt) / 3600000;
+if (ageHours > MAX_AGE_HOURS) {
+  const rows = Array.isArray(index.countries)
+    ? index.countries.reduce((n, c) => n + Number(c.count || 0), 0)
+    : Number(index.total || 0);
+  console.error(`jobs-freshness: FAILED - jobs/index.json was generated ${index.generated_at}, ${ageHours.toFixed(1)} hours old, over the ${MAX_AGE_HOURS}-hour limit, ${rows} rows`);
+  process.exit(1);
+}
 if (!fs.existsSync(countriesDir)) {
-  console.log(`jobs-freshness: index ${index.generated_at}, no country files in this tree (they live on main)`);
+  /* An index that claims countries with no files to back them is not "nothing to check": it is a
+     tree that would serve counts it cannot produce. Only an index with no countries at all passes. */
+  const claimed = Array.isArray(index.countries)
+    ? index.countries.reduce((n, c) => n + Number(c.count || 0), 0)
+    : Number(index.total || 0);
+  if (claimed > 0) {
+    console.error(`jobs-freshness: FAILED - ${indexPath} lists ${claimed} rows but this tree has no ${countriesDir}, so the counts have no files behind them`);
+    process.exit(1);
+  }
+  console.log(`jobs-freshness: index ${index.generated_at} lists no rows and there are no country files to check`);
   process.exit(0);
 }
 
