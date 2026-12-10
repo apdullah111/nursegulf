@@ -31,8 +31,7 @@ STATE = os.path.join(HERE, 'state.json')
 LOG = os.path.join(HERE, 'log.jsonl')
 CACHE = os.path.join(HERE, 'cache')
 NOTICE_SNAPS = os.path.join(CACHE, 'notices')
-FILES = os.path.join(HERE, 'files')
-QUAR = os.path.join(FILES, 'quarantine')
+# No FILES or QUAR: this collector writes no bytes. documents/files owns every PDF.
 MANIFEST = os.path.join(HERE, 'manifest.json')
 PAGE = os.path.join(HERE, 'index.html')
 
@@ -409,8 +408,7 @@ def stage_emit():
             pg.pop('text_sha', None)
         st['notice_hash'] = 2
     docs = {d['url']: d for d in cat['documents']}
-    os.makedirs(FILES, exist_ok=True)
-    os.makedirs(QUAR, exist_ok=True)
+    # No forms/files directory is created: nothing is written into it any more.
     entries = []
     events = []
     ts = now()
@@ -515,24 +513,13 @@ def stage_emit():
         if s.get('status') == 'pending' and s.get('sha256'):
             s['status'] = 'ok'
 
-        # move bytes into place
-        want = s.get('sha256')
-        target = os.path.join(FILES, (want or '')[:16] + '.pdf') if want else None
-        if want and target and not os.path.exists(target):
-            cand = os.path.join(CACHE, 'bodies', want + '.pdf')
-            if os.path.exists(cand):
-                os.replace(cand, target)
-        if want and r.get('cached') and os.path.exists(r['cached']) and not os.path.exists(target):
-            os.replace(r['cached'], target)
-        s['file'] = os.path.basename(target) if (target and os.path.exists(target)) else None
-        if s['status'] in ('changed', 'missing', 'retired') and s['file']:
-            # remove it from the site: the download goes, a warning takes its place
-            try:
-                os.replace(target, os.path.join(QUAR, os.path.basename(target)))
-            except OSError:
-                pass
-            s['file'] = None
-            s['quarantined_file'] = os.path.basename(target)
+        # This collector carries no bytes. documents/files owns every PDF - its collector fetches
+        # it, names it by the hash prefix and serves it - and this page links to that copy. The
+        # block that used to live here moved the fetched bytes into forms/files and linked to its
+        # own copy, which is how the same document came to be served twice and how any rebuild
+        # repointed every download back at a duplicate. A download is now derived from the hash
+        # alone, so it cannot name a file this repository does not hold.
+        s['file'] = None
 
         entries.append(dict(
             id=d['id'], pathway=d['pathway'], step=d['step'], step_title=d['step_title'],
@@ -543,7 +530,13 @@ def stage_emit():
             first_seen=s.get('first_seen'), last_verified=s.get('last_verified'),
             previous_sha256=s.get('previous_sha256'), status=s.get('status'),
             superseded=bool(d.get('superseded')), edition=d.get('edition'),
-            tls=s.get('tls'), download=(f"files/{s['file']}" if s.get('file') else None),
+            tls=s.get('tls'),
+            # The documents section owns the bytes, so the download points there. A document whose
+            # version changed, went missing or was retired offers no download at all until the new
+            # version has survived a whole sweep, which is the same rule as before - only the place
+            # the bytes live changed.
+            download=(f"../documents/files/{(s.get('sha256') or '')[:16]}.pdf"
+                      if (s.get('sha256') and s.get('status') in ('ok', 'unverified')) else None),
             note=d.get('note') or '',
             unverified_since=(s.get('blocked_at') if s.get('fail_count', 0) >= UNVERIFIED_AFTER else None),
         ))
