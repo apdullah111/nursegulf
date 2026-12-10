@@ -11,7 +11,8 @@
  *  why: the page shows that line where the source line would be, so a reader is never left to guess.
  */
 
-import { shuffleCollection } from './interview-shuffle.mjs';
+import { shuffleCollection, dealOrders } from './interview-shuffle.mjs';
+import SALTS from './interview-deal-salts.json';
 import { PHOTO_WIDTHS_BY_PHOTO } from './generated/photo-widths';
 
 export type Source = { label: string; url?: string | null };
@@ -174,9 +175,16 @@ export const genericItems = (c: Collection): Item[] => itemsOf(c).filter((i) => 
    not arrived yet - answerable() no longer implies a correct index, and options[undefined] would
    print the word undefined under a question. */
 export const answerOf = (i: Item): string =>
-  (typeof i.correct === 'number' && Array.isArray(i.options) && i.options[i.correct])
-    ? i.options[i.correct] as string
-    : (i.answer || '');
+  (typeof (i as any).correctText === 'string') ? (i as any).correctText as string : (i.answer || '');
+
+/* The key names the right option by its index in the bank's own order. The page shows the options
+   in a dealt order, so the verdict is read from the option's text and the index is only used to
+   find that text. */
+export const hasInterviewKey = (i: any): boolean => typeof i?.correctText === 'string';
+export const correctIndexOf = (i: any): number =>
+  hasInterviewKey(i) && Array.isArray(i.options) ? i.options.indexOf(i.correctText) : -1;
+export const gradesRight = (i: any, pick: number): boolean =>
+  hasInterviewKey(i) && Array.isArray(i.options) && i.options[pick] === i.correctText;
 
 export async function loadBank(): Promise<BankState> {
   try {
@@ -190,6 +198,18 @@ export async function loadBank(): Promise<BankState> {
     /* Every item is stamped with the collection it sits in: the answer key is fetched per item and
        the item id alone is not unique across collections. */
     json.collections.forEach((c) => (c.items || []).forEach((it: any) => { it.__coll = c.id; }));
+    /* The display order of each item's options, fixed here and never again. __base keeps the
+       bank's own order, which is the order the key's index was written against. */
+    json.collections.forEach((c) => {
+      const orders = dealOrders(c.items || [], (SALTS as Record<string, number>)[c.id] || 0);
+      (c.items || []).forEach((it: any) => {
+        const order = orders.get(it.id);
+        if (order && Array.isArray(it.options) && !it.__base) {
+          it.__base = it.options;
+          it.options = order.map((j: number) => it.__base[j]);
+        }
+      });
+    });
     return { kind: 'ok', bank: json };
   } catch {
     return { kind: 'error', detail: 'The bank did not load.' };
@@ -316,6 +336,16 @@ const ikeyCache = new Map<string, any>();
 const ikeyPending = new Map<string, Promise<void>>();
 const ikeyListeners = new Set<() => void>();
 
+/* One notification per batch of arrivals, not one per key: every card listens, so fifty answers
+   landing in a burst were fifty passes over fifty cards and fifty renders. Arrivals within the same
+   task queue behind one timer. */
+let notifyQueued = false;
+function scheduleKeyNotify() {
+  if (notifyQueued) return;
+  notifyQueued = true;
+  setTimeout(() => { notifyQueued = false; ikeyListeners.forEach((fn) => fn()); }, 30);
+}
+
 export const interviewKeyOf = (item: any): string => `${item?.__coll || ''}/${item?.id || ''}`;
 export function onInterviewKeyReady(fn: () => void) {
   ikeyListeners.add(fn);
@@ -326,7 +356,10 @@ export const interviewKeyLoaded = (item: any) => ikeyLoaded.has(interviewKeyOf(i
 /* One place that writes a key onto an item, so the cache and the object cannot disagree. */
 function applyInterviewKey(item: any, k: any) {
   if (!item || !k || typeof k !== 'object') return;
-  if (typeof k.c === 'number') item.correct = k.c;
+  if (typeof k.c === 'number') {
+    const base = Array.isArray(item.__base) ? item.__base : item.options;
+    if (Array.isArray(base) && typeof base[k.c] === 'string') item.correctText = base[k.c];
+  }
   if (typeof k.w === 'string') item.why = k.w;
   if (typeof k.j === 'string') item.judgment = k.j;
 }
@@ -362,7 +395,7 @@ export function ensureInterviewKey(item: any): Promise<void> {
       applyInterviewKey(item, k);
       ikeyCache.set(id, k);
       ikeyLoaded.add(id);
-      ikeyListeners.forEach((fn) => fn());
+      scheduleKeyNotify();
     })
     .catch(() => {})
     .then(() => { ikeyPending.delete(id); });
