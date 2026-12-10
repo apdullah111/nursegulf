@@ -66,6 +66,12 @@ export const SEPTIC: Scenario = {
     { label: 'Lactate', value: '3.8 mmol/L' },
     { label: 'Urine', value: '15 mL in 2 h' },
     { label: 'O₂', value: 'Nasal cannula 4 L/min' },
+    /* The monitor's MAP is the arterial line's, and its cell now says so, so the case has to
+       carry the line: a label that names a device the chart never mentions would be the same
+       defect it was written to fix. This is the only addition - the pressure it reads is the
+       model's own, and nothing here is drawn on screen, because the three traces are ECG, pleth
+       and a respiratory sine (Monitor.tsx 44-48, 74); there is no arterial waveform. */
+    { label: 'Art line', value: 'Radial, in situ' },
   ],
   targets: { map: 65, spo2: 92, hrHi: 130 },
   initial: {
@@ -88,10 +94,20 @@ export const SEPTIC: Scenario = {
        model is already producing at 45 s rather than a number written to fill the silence: the
        engine opens this case at MAP 54.6 and is at 52.4 by 45 s, which is the drift, not a cue.
        scripts/check-sim-events.mjs measures that value from the engine and fails the build if
-       this line ever stops matching it. */
+       this line ever stops matching it.
+
+       The event now takes the reading as well as announcing it (apply, below). It used to only
+       announce one: the NIBP cell kept the 62/41 taken at 0:00 for the whole run, so the line
+       told a student a blood pressure had been re-measured when no measurement had happened. The
+       number it reports is the engine's own systolic and diastolic at this second (60.9/40.6,
+       which rounds to 61/41), not a value chosen to agree with the line. The MAP in the sentence
+       is the arterial line's, and the sentence now says so: a cuff of 61/41 and a line MAP of 52
+       are the same patient, and the arithmetic a student does on a cuff pair does not have to
+       land on the line's number. */
     {
       id: 'cuff45', at: 45,
-      text: 'Repeat reading: MAP 52, down from 54 at handover. Nothing has been given yet.',
+      text: 'Repeat reading: MAP 52 on the line, down from 54 at handover. Nothing has been given yet.',
+      apply: (_s, sim) => { sim.takeCuffReading(); },
     },
     {
       id: 'leak', at: 75,
@@ -147,6 +163,7 @@ export const BLEED: Scenario = {
     { label: 'Lactate', value: '4.2 mmol/L' },
     { label: 'Drain', value: '600 mL / h' },
     { label: 'O₂', value: 'Nasal cannula 2 L/min' },
+    { label: 'Art line', value: 'Radial, in situ' },
   ],
   targets: { map: 65, spo2: 92, hrHi: 130 },
   initial: {
@@ -199,6 +216,7 @@ export const BRADY: Scenario = {
     { label: 'Lactate', value: '1.8 mmol/L' },
     { label: 'Rhythm', value: 'Complete heart block' },
     { label: 'O₂', value: 'Nasal cannula 2 L/min' },
+    { label: 'Art line', value: 'Radial, in situ' },
   ],
   targets: { map: 65, spo2: 92, hrHi: 130 },
   initial: {

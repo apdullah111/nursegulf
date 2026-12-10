@@ -113,7 +113,11 @@ export function Monitor({ register, alarmRef }: { register: (fn: (v: any, dt: nu
       put('spo2', String(Math.round(v.spo2)));
       put('map', String(Math.round(v.map)));
       /* the NIBP cell shows the last measurement, not the live pressure: a cuff
-         reads when it reads, and the arterial line is the MAP cell */
+         reads when it reads, and the arterial line is the MAP cell. The cell says so,
+         because a student who compares 52 with a cuff of 61/41 will do dbp + pp/3,
+         get 47.7, and conclude the monitor is wrong. Two numbers from two devices are
+         allowed to disagree; a screen that does not say which device is which is what
+         makes that read as an error. */
       const nb = v.nibp || { sbp: v.sbp, dbp: v.dbp };
       put('bp', Math.round(nb.sbp) + '/' + Math.round(nb.dbp));
       put('rr', inVfNow ? '—' : String(Math.round(v.rr)));
@@ -137,7 +141,7 @@ export function Monitor({ register, alarmRef }: { register: (fn: (v: any, dt: nu
           <div className="sim-mon-nums">
             <div className="nm hr"><span ref={(e) => { num.current.hr = e; }}>--</span><i>HR</i></div>
             <div className="nm spo2"><span ref={(e) => { num.current.spo2 = e; }}>--</span><i>SpO₂</i></div>
-            <div className="nm map"><span ref={(e) => { num.current.map = e; }}>--</span><i>MAP</i></div>
+            <div className="nm map"><span ref={(e) => { num.current.map = e; }}>--</span><i>MAP (art)</i></div>
             <div className="nm nibp"><b ref={(e) => { num.current.bp = e; }}>--/--</b><i>NIBP</i></div>
             <div className="nm rr"><span ref={(e) => { num.current.rr = e; }}>--</span><i>RR</i></div>
             <div className="nm temp"><span ref={(e) => { num.current.temp = e; }}>--</span><i>°C</i></div>
