@@ -17,6 +17,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { COLLECTION_SPECS, collectionMatches } from '../src/collections.mjs';
 
 const dir = 'public/bank';
 const genDir = 'src/generated/bank';
@@ -60,6 +61,7 @@ const types = {};    // { track: { item_type: n } }
 const standalone = {};   // { track: n } items that stand alone, outside a case set
 const caseItems = {};    // { track: n } items that belong to a case set, counted like totals: screens
 const caseScreens = {};  // { case_id: n } linked screens per case
+const collectionCounts = {};  // { track: { collection_id: n } } items in each focused-practice collection
 const caseList = [];     // [{ track, id }] in file order, so the first case is the same one the app opens
 let items = 0;
 let cases = 0;
@@ -100,6 +102,18 @@ for (const { data } of batches) {
     if (!raw.case_id && !raw.caseId) standalone[track] = (standalone[track] || 0) + 1;
     else caseItems[track] = (caseItems[track] || 0) + 1;
     if (raw.case_id || raw.caseId) { const cid = raw.case_id || raw.caseId; caseScreens[cid] = (caseScreens[cid] || 0) + 1; }
+    /* Counted inside the walk, so a collection's size is taken over the same population as totals,
+       after the same de-duplication: an item that appears in two groups is one item here too. */
+    if (!raw.case_id && !raw.caseId) {
+      const ctrack = String(raw.track || 'gulf').toLowerCase() === 'nclex' ? 'nclex' : 'gulf';
+      const it = { section: raw.section, topic: raw.topic, tags: raw.tags, item_type: raw.item_type };
+      for (const spec of COLLECTION_SPECS) {
+        if (spec.cases || spec.track !== ctrack) continue;
+        if (!collectionMatches(spec, it)) continue;
+        collectionCounts[ctrack] = collectionCounts[ctrack] || {};
+        collectionCounts[ctrack][spec.id] = (collectionCounts[ctrack][spec.id] || 0) + 1;
+      }
+    }
     items++;
   }
   for (const c of data.cases || []) {
@@ -116,6 +130,13 @@ for (const { data } of batches) {
     caseList.push({ track, id: c.case_id || c.id });
   }
 }
+
+/* The focused-practice collections, counted here rather than in the screen.
+   Study is a manifest screen: it reads the counts the build published and never loads the pool these
+   items live in, so a card that counted the pool read zero on every visit. The predicates come from
+   src/collections.mjs, the same file the app filters with, so the number on the card is the number of
+   items the card's own link will open. Case sets are counted as sets in totals (`${track}_cases`),
+   which is what their card prints, so they are not repeated here. */
 
 /* The mock picker needs three numbers before a single group is loaded: how many items stand
    alone (so a set can be filled), how many case sets there are, and how many screens the first one
@@ -154,6 +175,7 @@ function keepOrder(prev, next) {
 index.counts = keepOrder(index.counts, counts);
 index.standalone = keepOrder(index.standalone, standalone);
 index.caseItems = keepOrder(index.caseItems, caseItems);
+index.collections = keepOrder(index.collections, collectionCounts);
 index.casesByTrack = keepOrder(index.casesByTrack, casesByTrack);
 index.topics = keepOrder(index.topics, topics);
 index.types = keepOrder(index.types, types);
@@ -161,3 +183,6 @@ index.totals = keepOrder(index.totals, totals);
 index.summary = { items, cases, files: groupFiles, counted_from: countedFrom };
 fs.writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n');
 console.log(`bank counts: ${items} items, ${cases} cases, from ${countedFrom}`);
+for (const [track, byId] of Object.entries(collectionCounts)) {
+  console.log(`  ${track} collections: ${Object.entries(byId).map(([id, n]) => `${id} ${n}`).join(', ')}`);
+}

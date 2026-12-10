@@ -73,6 +73,10 @@ export type Bank = {
   standalone?: Record<string, number>;
   /** items that belong to a case set, counted the way totals is: screens, not sets */
   caseItems?: Record<string, number>;
+  /** items per focused-practice collection, per track: counted at build time, from the same
+      predicates the app filters with, so a manifest screen can print a collection's size without
+      loading the pool the collection is drawn from */
+  collections?: Record<string, Record<string, number>>;
   /** case sets per track, with the first one's screen count, so the picker can count before loading */
   casesByTrack?: Record<string, { count: number; first: { id: string; screens: number } | null }>;
   summary?: { items: number; cases: number; files: number };
@@ -197,6 +201,7 @@ function summaryFromManifest(manifest: any, errors: string[] = []): Bank {
     totals: manifest?.totals,
     standalone: manifest?.standalone,
     caseItems: manifest?.caseItems,
+    collections: manifest?.collections,
     casesByTrack: manifest?.casesByTrack,
     summary: manifest?.summary,
   };
@@ -557,6 +562,7 @@ export async function loadBankSection(track: TrackId, section: string): Promise<
     bank.totals = summary.totals;
     bank.standalone = summary.standalone;
     bank.caseItems = summary.caseItems;
+    bank.collections = summary.collections;
     bank.casesByTrack = summary.casesByTrack;
     bank.summary = summary.summary;
   } catch { /* the manifest is a nicety here, not a requirement */ }

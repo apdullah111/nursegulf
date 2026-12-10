@@ -1,6 +1,8 @@
 // Track + section metadata, exam timing specs, and practice collections.
 // Everything here is config: adding a track, section or collection does not touch the screens.
 
+import { COLLECTION_SPECS, collectionMatches } from './collections.mjs';
+
 export type TrackId = 'gulf' | 'nclex';
 
 export type SectionMeta = {
@@ -120,47 +122,19 @@ export type Collection = {
   cases?: boolean;
 };
 
-const has = (hay: string, words: string[]) => words.some((w) => hay.includes(w));
-
-export const COLLECTIONS: Collection[] = [
-  {
-    id: 'critical_care', track: 'nclex', name: 'Critical care and ICU', icon: 'activity',
-    blurb: 'Ventilation, vasoactive infusions, sepsis, shock, rapid deterioration.',
-    match: (i) => has(`${i.section} ${i.topic} ${(i.tags || []).join(' ')}`.toLowerCase(), ['critical', 'icu', 'intensive', 'emergency', 'shock', 'sepsis']),
-  },
-  {
-    id: 'pharm_focus', track: 'nclex', name: 'Pharmacology drills', icon: 'pill',
-    blurb: 'High-alert drugs, antidotes, interactions, monitoring parameters.',
-    match: (i) => i.section === 'pharmacology' || has(`${i.topic} ${(i.tags || []).join(' ')}`.toLowerCase(), ['pharm', 'medication', 'drug']),
-  },
-  {
-    id: 'prioritisation', track: 'nclex', name: 'Prioritisation and delegation', icon: 'target',
-    blurb: 'Who to see first, what to delegate, what to escalate. The highest-yield habit on the exam.',
-    match: (i) => has(`${i.topic} ${(i.tags || []).join(' ')}`.toLowerCase(), ['priorit', 'delegat', 'assignment', 'leadership', 'triage']),
-  },
-  {
-    id: 'fluids', track: 'nclex', name: 'Fluids and electrolytes', icon: 'droplet',
-    blurb: 'Tonicity, potassium and sodium, acid-base, transfusion reactions.',
-    match: (i) => has(`${i.topic} ${(i.tags || []).join(' ')}`.toLowerCase(), ['fluid', 'electrolyte', 'acid', 'potassium', 'sodium', 'transfusion']),
-  },
-  {
-    id: 'maternal_focus', track: 'nclex', name: 'Maternal and newborn', icon: 'baby',
-    blurb: 'Antenatal, intrapartum, postpartum, newborn transition.',
-    match: (i) => has(`${i.section} ${i.topic} ${(i.tags || []).join(' ')}`.toLowerCase(), ['maternal', 'obstetric', 'newborn', 'labour', 'labor', 'postpartum', 'pregnan']),
-  },
-  {
-    id: 'case_studies', track: 'nclex', name: 'Clinical judgment case studies', icon: 'layers', cases: true,
-    blurb: 'Six linked items per case, one per clinical-judgment step.',
-    match: (i) => i.itemType === 'case_study',
-  },
-  /* The Gulf sets are practice, not simulation: the SNLE paper carries no case sets, so they are
-     reached from Study rather than offered on the Mock page. */
-  {
-    id: 'case_studies_gulf', track: 'gulf', name: 'Case study practice', icon: 'layers', cases: true,
-    blurb: 'Linked screens that walk a clinical-judgment sequence. Practice only: the SNLE paper is four-option single-best-answer items.',
-    match: (i) => i.itemType === 'case_study',
-  },
-];
+/* The focused-practice collections are data, in src/collections.mjs, because the build counts them
+   as well as the app: Study is a manifest screen and prints their counts without loading the pool
+   they live in. Keeping the predicates in one file is what stops the card and the picker it opens
+   from disagreeing. */
+export const COLLECTIONS: Collection[] = COLLECTION_SPECS.map((spec) => ({
+  id: spec.id,
+  track: spec.track as TrackId,
+  name: spec.name,
+  icon: spec.icon,
+  blurb: spec.blurb,
+  ...(spec.cases ? { cases: true } : {}),
+  match: (i: { section: string; topic: string; itemType: string; tags?: string[] }) => collectionMatches(spec, i),
+}));
 
 export const trackSections = (track: TrackId) => SECTIONS.filter((s) => s.track === track);
 export const trackCollections = (track: TrackId) => COLLECTIONS.filter((c) => c.track === track);
