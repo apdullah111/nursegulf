@@ -105,6 +105,11 @@ export function Cv() {
   /** Which countries the picker offers is a fact about the served jobs feed, not a list written
       into the page: a country appears only when the feed carries a posting for it today. */
   const [offered, setOffered] = useState<Set<string> | null>(null);
+  /** Which countries have a requirement set, read from cv/sets.json - written at build time from the
+      files that are in the tree. The page never learns this by asking for cv/req-<CC>.json and
+      seeing what answers: a pruned file can still answer 200 from a CDN edge, and a page that
+      probes would then show a country a set built from a file that no longer exists. */
+  const [sets, setSets] = useState<Set<string> | null>(null);
   const outRef = useRef<HTMLDivElement | null>(null);
 
   // The profile is what turns a missing line into a counted claim. No profile, no frequency lines.
@@ -134,10 +139,26 @@ export function Cv() {
     return () => { live = false; };
   }, []);
 
+  useEffect(() => {
+    let live = true;
+    fetch(BASE + 'cv/sets.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!live) return;
+        const list = d && Array.isArray(d.sets) ? d.sets.map((s: { code?: string }) => String(s.code || '')).filter(Boolean) : [];
+        setSets(new Set(list));
+      })
+      .catch(() => { if (live) setSets(new Set()); });
+    return () => { live = false; };
+  }, []);
+
   const destInfo = DESTINATIONS.find((d) => d.code === dest) || null;
 
   useEffect(() => {
     if (!parsed || !dest) { setReq(null); setReqState('idle'); return; }
+    // No set for this country: say so from the list, without asking for a file that is not there.
+    if (sets && !sets.has(dest)) { setReq(null); setReqState('missing'); return; }
+    if (!sets) { setReq(null); setReqState('loading'); return; }
     let live = true;
     setReqState('loading');
     fetch(`${BASE}cv/req-${dest}.json`, { cache: 'no-store' })
@@ -149,7 +170,7 @@ export function Cv() {
       })
       .catch(() => { if (live) { setReq(null); setReqState('missing'); } });
     return () => { live = false; };
-  }, [dest, !!parsed]);
+  }, [dest, !!parsed, sets]);
 
   useEffect(() => {
     if (!parsed || !dest) return;

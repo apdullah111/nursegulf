@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST = process.argv[2] || 'dist';
-const BASE = ''; // vite base, root-base variant; absolute links carry it, and it is not a directory on disk
+const BASE = '/nursegulf'; // vite base; absolute links carry it, and it is not a directory on disk
 const ATTR = /\b(?:href|src)\s*=\s*"([^"]+)"/g;
 const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i;
 
