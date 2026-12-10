@@ -178,6 +178,15 @@
       await settle(200);
       return;
     }
+    if (state === 'code-resent') {
+      /* A second code has already gone out for this address, so the screen opens on the line a
+         resend paints: the older code no longer works. */
+      try {
+        localStorage.setItem('nursegulf-code-sends', JSON.stringify({ email: 'ahmed@example.com', windowStart: Date.now(), auto: 1, manual: 0, lastAt: Date.now() }));
+      } catch (e) { /* storage blocked */ }
+      await window.__runCodeFirst();
+      return;
+    }
     if (state === 'code-error') {
       await window.__runCodeFirst();
       fill('#ng-code', '000000');

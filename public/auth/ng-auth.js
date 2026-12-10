@@ -61,7 +61,8 @@
     resetSent: false,    /* the reset link has been asked for, so the screen says so */
     tries: 0,            /* wrong codes entered against the code on screen */
     dirty: false,        /* something was typed or tried since the last code went out */
-    sentLabel: '',       /* "Code sent" or "Code resent", shown under the button */
+    sentLabel: '',       /* The one line under the button: "Code sent" the first time, and the
+                            plain truth after that, that the older code no longer works. */
     codeUI: null         /* the code screen's own nodes, so a send can repaint it in place */
   };
 
@@ -881,7 +882,7 @@
     state.tries = 0;
     state.dirty = false;
     var already = readSends(state.email);
-    state.sentLabel = (already.auto + already.manual) > 0 ? 'Code resent' : 'Code sent';
+    state.sentLabel = (already.auto + already.manual) > 0 ? NEWER : 'Code sent';
     rememberPending(state.email);
     paintCode();
 
@@ -922,8 +923,8 @@
           paintCode(state.tries >= TRIES_MAX
             ? 'Too many tries. Ask for a new code.'
             : raw.indexOf('expired') !== -1
-              ? 'That code has expired. Ask for a new one.'
-              : 'That code is not right. Check the digits and try again.');
+              ? EXPIRED
+              : NOT_RIGHT);
           /* A failed attempt is the one thing that earns an immediate fresh code, because the
              code they hold may be the stale one. The fifth failure is where it stops: the box
              closes and a new code has to be asked for by hand. */
@@ -980,6 +981,12 @@
      on one address cannot each send and cancel the other's code out. */
   var SEND_KEY = 'nursegulf-code-sends';
   var PENDING_KEY = 'nursegulf-code-pending';
+  /* A new code kills the one already in the inbox, so a send the person did not ask for has to
+     say so. Two sentences, used wherever a code replaces an earlier one. */
+  var NEWER = 'New code sent. The older one no longer works.';
+  var EXPIRED = 'That code has expired or been replaced. Use the newest code we sent, or send yourself a new one.';
+  var NOT_RIGHT = 'That code is not right. If we sent you a newer code, use that one.';
+
   var SEND_EVERY_MS = 60 * 1000;              /* one fresh code a minute */
   var AUTO_MAX = 3;                           /* at 60, 120 and 180 seconds, then stop */
   var MANUAL_MAX = 3;                         /* the quiet fallback, counted on its own */
@@ -1057,7 +1064,7 @@
         var ui = state.codeUI;
         if (ui) { ui.error.textContent = ''; ui.error.hidden = true; }
       }
-      state.sentLabel = 'Code resent';
+      state.sentLabel = NEWER;
       paintCode();
       return true;
     } catch (err) {
