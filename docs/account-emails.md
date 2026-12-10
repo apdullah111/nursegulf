@@ -3,9 +3,10 @@
 Written 9 December 2026. Two things: what the site asks a new account for, and every message it
 can send that person. Read this with `supabase/templates/` open; the markup there is the copy.
 
-Nothing here is live until the two switches at the bottom are turned on. An account created today
-is created and usable with no email at all, and that is deliberate: the sender has to exist before
-a signup can depend on it.
+Both switches are on since 10 December 2026 (section 5). The sender is the project's own SMTP: the
+NurseGulf mailbox, `nursegulf.eg@gmail.com`, sending as `NurseGulf`. What is not yet turned on is
+Supabase's own "Confirm email" switch - that goes on when the bundle that shows the code screen is
+published, not before.
 
 ## 1. The signup form
 
@@ -63,22 +64,27 @@ from the inbox list without opening the message).
 This email is also the welcome. Two emails for one signup is one too many, and the greeting is the
 first line, so the third message below has nothing to add on day one.
 
-### b. The reset link — `supabase/templates/recovery.html`
+### b. The reset code — `supabase/templates/recovery.html`
 
-Sent when someone asks for a password reset.
-**Subject:** `Reset your NurseGulf password`
+Sent when someone asks for a password reset. **A code, not a link** (owner's decision, 10 December
+2026): the ordinary case is a phone, with the site in one browser and the mailbox in another, and a
+link has to be opened in the browser the reset started in.
+**Subject:** `Your NurseGulf reset code is {{ .Token }}`
 
 > We got a request to reset the password on your NurseGulf account.
 >
-> [Reset the password]({{ .ConfirmationURL }})
+> Your code
 >
-> The link works once and expires in one hour.
+> **{{ .Token }}**
+>
+> Enter it on the NurseGulf page where you asked to reset, then choose a new password. The code
+> works once and expires in one hour.
+>
+> Team NurseGulf
+> Nourhan Adel
+> Content
 >
 > If you did not ask for this, ignore this email. Your password has not changed.
-
-A link, not a button, so it survives a client that blocks images and can be copied by hand. It is
-single use and the address it opens is the site itself, on whatever host served the page, with the
-one-time credential removed from the address bar as soon as it is exchanged.
 
 ### c. The welcome — `supabase/templates/welcome.html`
 
@@ -127,15 +133,18 @@ With both switches on:
    opens by itself.
 4. **Sign in.** Email and password. A wrong password says the two do not match; an account that
    never confirmed goes to the code screen rather than to an address to write to.
-5. **Forgot your password.** Email field, "Send the link", then "Check your email" with the
-   one-hour note. The same screen whether or not the address has an account, so it cannot be used
-   to find out who is registered.
-6. **The link.** Lands on the site with "Choose a new password": the new password twice, then the
-   account is signed in.
+5. **Forgot your password.** Email field, "Send the code", then "Check your email": one field for
+   the six-digit code, one quiet line saying it works once and expires in one hour, a "Send a new
+   code" line and "Back to sign in". The same screen whether or not the address has an account, so
+   it cannot be used to find out who is registered.
+6. **The code, then the password.** The code is checked on the spot; a wrong one is a sentence under
+   the field and nothing else, an expired one says to ask for a new one. A good one opens "Choose a
+   new password": the new password twice, then the account is signed in.
 
-With the switches off, which is today: step 1 creates the account and signs the person in on the
-spot; there is no step 2; "Forgot your password?" is hidden and the reset screen still says to
-write to the support address.
+With the switches off: step 1 creates the account and signs the person in on the spot; there is
+no step 2; "Forgot your password?" is hidden and the reset screen still says to write to the
+support address. That is the behaviour to go back to by flipping the two flags if the sender ever
+fails, and it is why they are flags and not deletions.
 
 ### How fast the code arrives
 
@@ -173,16 +182,18 @@ If the expiry is changed from one hour, the two sentences that mention one hour 
 
 ## 5. The two switches
 
-`public/auth/config.js`:
+`public/auth/config.js`, both **on** since 10 December 2026 (owner's decision: an account is the
+only thing the site asks for, and the address on it has to be one somebody can read):
 
-- `emailConfirmationEnabled` — false today. Turn it on only when the mailbox lane has proved a code
-  arriving at an address that is not the sending mailbox, because with it on a signup that never
-  receives the code never gets an account.
-- `passwordRecoveryEnabled` — false today. It controls both the "Forgot your password?" link and
-  the reset screens; turn it on at the same time, since both depend on the same sender.
+- `emailConfirmationEnabled` — true. Signup sends the six-digit code and the account is confirmed
+  with it.
+- `passwordRecoveryEnabled` — true. It controls the "Forgot your password?" link and the two reset
+  screens.
 
-Both are read once, at load, and the code paths behind them are inert while they are false: the
-signup goes straight through, exactly as it does now.
+They are read once, at load. The server side must agree: Supabase's "Confirm email" switch has to
+be on for the signup code to be required, and it is turned on at publish time rather than before,
+because a bundle that does not yet know about the code screen would leave new signups unable to
+sign in.
 
 ## 6. Not done
 
@@ -190,9 +201,10 @@ signup goes straight through, exactly as it does now.
 - The phone number cannot be changed by the person yet.
 - The other Supabase templates (magic link, change email, reauthentication, invite) are unused by
   the site and were left alone.
-- The code path is built and tested against a stubbed auth client, not against the live project:
-  the confirmation switch cannot be honestly tested until the sender is live, and flipping it
-  before then would take signup down for everyone.
+- The reset code is tested end to end against the live project (a code asked for, received at the
+  mailbox, entered, and a new password set). The signup code is tested against the stubbed client
+  only, because Supabase's "Confirm email" switch is off until the new bundle is published: with it
+  on and an old bundle live, a new signup could not sign in.
 - Time to inbox is not measured. Only the browser half is (see above); the sending half needs the
   live sender.
 - The screen says "Six-digit code" while the field takes six to eight. That matches the project

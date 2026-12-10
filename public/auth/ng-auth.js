@@ -595,10 +595,10 @@
     } else if (state.view === 'recover') {
       if (RECOVERY && !state.resetSent) {
         ui.title.textContent = 'Reset your password';
-        ui.sub.textContent = 'We will email you a link to set a new one.';
+        ui.sub.textContent = 'We will email you a six-digit code to set a new one.';
       } else if (RECOVERY) {
         ui.title.textContent = 'Check your email';
-        ui.sub.textContent = 'If ' + state.email + ' has an account, the link is on its way.';
+        ui.sub.textContent = 'We sent a six-digit code to ' + state.email + '. Enter it here and then choose a new password.';
       } else {
         ui.title.textContent = 'Reset your password';
         ui.sub.textContent = 'Write to ' + SUPPORT + ' from the address on the account and we will set a new password by hand. It can take a few hours.';
@@ -826,21 +826,14 @@
       ]);
     }
 
-    if (state.resetSent) {
-      return formShell([], [
-        h('p', { class: 'ng-alt' }, [
-          document.createTextNode('The link works once and expires in one hour. If it is not there in a minute, look in spam.')
-        ]),
-        h('button', {
-          class: 'ng-submit', type: 'button', text: 'Back to sign in',
-          onclick: function () { state.resetSent = false; setView('signin'); }
-        })
-      ]);
-    }
+    /* The code step. A code, not a link: the reset has to work from a phone that opened the site
+       in one browser and the mailbox in another, which is the ordinary case. The code lives one
+       hour, works once, and the screen says both. */
+    if (state.resetSent) return recoveryCodeForm();
 
     var email = field({ id: 'ng-email', name: 'email', label: 'Email', type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'you@example.com', value: state.email });
     var error = formError();
-    var btn = submitBtn('Send the link');
+    var btn = submitBtn('Send the code');
     var form = formShell([email.node], [error, btn, altLine('Remembered it?', 'Sign in', function () { setView('signin'); })]);
 
     form.addEventListener('submit', async function (e) {
@@ -862,6 +855,74 @@
         error.hidden = false;
       } finally {
         btn.setBusy(false); state.busy = false;
+      }
+    });
+
+    return form;
+  }
+
+  /* ------------------------------------------------ the reset code, then a new password
+     The second step of "forgot your password": the code that arrived by email, checked with the
+     one call Supabase has for it, then the new password twice on the screen after this one. A
+     wrong or expired code is a sentence on the form and nothing else: the account is untouched
+     and the code can be asked for again. */
+  function recoveryCodeForm() {
+    var code = field({ id: 'ng-rst-code', name: 'resetcode', label: 'Six-digit code', type: 'text', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: '8', placeholder: '123456' });
+    code.input.className += ' ng-code-input';
+    var error = formError();
+    var btn = submitBtn('Confirm the code');
+    var status = h('p', { class: 'ng-sent', text: 'The code works once and expires in one hour.' });
+    var again = h('button', { class: 'ng-link', type: 'button', text: 'Send a new code' });
+    var back = h('button', {
+      class: 'ng-link', type: 'button', text: 'Back to sign in',
+      onclick: function () { state.resetSent = false; setView('signin'); }
+    });
+    var form = formShell([code.node], [error, btn, status,
+      h('p', { class: 'ng-alt' }, [document.createTextNode('Nothing yet? '), again]),
+      h('p', { class: 'ng-alt' }, [back])]);
+
+    again.addEventListener('click', async function () {
+      if (state.busy) return;
+      state.busy = true; again.disabled = true;
+      try {
+        var r = await client.auth.resetPasswordForEmail(state.email, { redirectTo: returnTo() });
+        status.textContent = r && r.error
+          ? 'We could not send another code just now. Try again in a minute.'
+          : 'A new code is on its way. The one you already have stops working.';
+      } catch (e) {
+        status.textContent = 'We could not send another code just now. Try again in a minute.';
+      } finally {
+        state.busy = false; again.disabled = false;
+      }
+    });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (state.busy) return;
+      clearErrs({ code: code });
+      error.hidden = true;
+      var digits = code.input.value.replace(/\D/g, '');
+      if (digits.length < 6 || digits.length > 8) { setErr(code, 'The code is six digits.'); return; }
+      state.busy = true; btn.setBusy(true);
+      try {
+        var res = await client.auth.verifyOtp({ email: state.email, token: digits, type: 'recovery' });
+        if (res.error) {
+          var raw = String(res.error.message || '').toLowerCase();
+          error.textContent = raw.indexOf('expired') !== -1
+            ? 'That code has expired. Ask for a new one.'
+            : 'That code is not right. Check the digits and try again.';
+          error.hidden = false;
+          return;
+        }
+        state.session = res.data && res.data.session ? res.data.session : state.session;
+        state.verified = true;
+        state.resetSent = false;
+        setView('newpass');
+      } catch (err) {
+        error.textContent = mapError(err);
+        error.hidden = false;
+      } finally {
+        state.busy = false; btn.setBusy(false);
       }
     });
 

@@ -325,7 +325,6 @@ function SignInEntry({ where, onDone }: { where?: 'sheet'; onDone?: () => void }
     the chip runs, one row for the name and the address it is on. */
 function AccountEntry({ onDone }: { onDone?: () => void }) {
   const phase = useAuth().phase;
-  const access = useAccess();
   if (phase !== 'in') return null;
   const a = authApi();
   const profile = a && a.getProfile ? a.getProfile() : null;
@@ -348,26 +347,8 @@ function AccountEntry({ onDone }: { onDone?: () => void }) {
           <em className="acct-mail" title={email}>{email}</em>
         </span>
       </div>
-      {/* The subscribe entry point, and the only place it exists: signed in, with nothing yet.
-          Nothing is drawn for a trial, a subscription or a lifetime account, and nothing at all
-          for a signed-out visitor. */}
-      {access.state === 'visitor' && (
-        <a className="more-item acct-sub" href={`${BASE}pay/`} onClick={() => { if (onDone) onDone(); }}>
-          <span className="more-txt">
-            <b>Subscribe</b>
-            <em className="acct-mail">Gulf Ready, from 400 EGP a quarter</em>
-          </span>
-          <IconChevronRight size={16} stroke={2} />
-        </a>
-      )}
-      {access.state === 'entitled' && access.plan === 'trial' && (
-        <div className="more-item acct-who">
-          <span className="more-txt">
-            <b>Trial</b>
-            <em className="acct-mail">{access.days && access.days > 0 ? `${access.days} day${access.days === 1 ? '' : 's'} left` : 'Ending today'}</em>
-          </span>
-        </div>
-      )}
+      {/* Nothing is sold on this site, so there is no subscribe entry point and no trial row. The
+          account row and Sign out are the whole group. */}
       <button className="more-item acct-out" onClick={signOut}>
         <span className="more-txt"><b>Sign out</b></span>
         <IconChevronRight size={16} stroke={2} />

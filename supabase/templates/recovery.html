@@ -1,41 +1,34 @@
 <!--
-  Signed by a named person, not just the team, because a name is what makes a reply feel
-  answerable. The auth mailer cannot compute the week's signatory, so the name here is the one
-  roster.js names when this template was written; refresh it when the roster turns. Name and role
-  exactly as roster.js carries them.
+  NurseGulf - the password reset email. A CODE, not a link.
 
-  NurseGulf - the password reset email, sent when someone asks for a reset link.
+  Owner's decision, 10 December 2026: the reset is a six-digit code the person types on the site,
+  then a new password twice. A link was rejected because the ordinary case is a phone: the site is
+  open in one browser and the mailbox in another, and a link that has to be opened in the same
+  browser the reset started in is where people get stuck.
 
   Where it goes: Supabase -> Authentication -> Emails -> Templates -> "Reset password".
-    Subject:  Reset your NurseGulf password
-    Body:     the markup below, pasted as-is.
+    Subject:  Your NurseGulf reset code is {{ .Token }}
+    Body:     the fragment below, pasted as-is. This file IS what is in the dashboard; the comment
+              block is not pasted, everything after it is.
 
-  {{ .ConfirmationURL }} is the single-use reset link. It is a link rather than a button because a
-  button is a picture in most mail clients: this one survives a client that blocks images, and it
-  can be copied by hand if the click does not work.
-
-  The "one hour" and "works once" sentences must match the project's email OTP expiration (3600
-  seconds by default). Change them with the setting, not after it.
+  {{ .Token }} is the code. The "one hour" and "works once" sentences match the project as it
+  stands: Email OTP expiration 3600 seconds, Email OTP length 6 (read from the dashboard on
+  10 December 2026). Change the copy with the setting, not after it.
 
   Nothing here says whether the address has an account, so the email cannot be used to find out
   who is registered.
 -->
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reset your NurseGulf password</title>
-</head>
-<body style="margin:0;padding:28px 22px;background:#ffffff;color:#111827;">
-  <div style="max-width:520px;margin:0 auto;font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-    <p style="margin:0 0 14px;">We got a request to reset the password on your NurseGulf account.</p>
-    <p dir="ltr" style="unicode-bidi:isolate;direction:ltr;margin:0 0 22px;font-size:17px;"><a href="{{ .ConfirmationURL }}" style="color:#0f766e;">Reset the password</a></p>
-    <p style="margin:0 0 18px;">The link works once and expires in one hour.</p>
-    <p style="margin:0 0 6px;">Team NurseGulf</p>
-    <p style="margin:0;font-weight:600;">Nourhan Adel</p>
-    <p style="margin:0 0 20px;font-size:13px;color:#6b7280;">Content</p>
-    <p style="margin:0;font-size:13px;color:#6b7280;">If you did not ask for this, ignore this email. Your password has not changed.</p>
-  </div>
-</body>
-</html>
+<h2>Reset your password</h2>
+
+<p>We got a request to reset the password on your NurseGulf account.</p>
+
+<p style="font-size:14px;color:#6b7280;margin-bottom:4px;">Your code</p>
+<p style="font-size:32px;font-weight:700;letter-spacing:6px;color:#0f766e;margin-top:0;">{{ .Token }}</p>
+
+<p>Enter it on the NurseGulf page where you asked to reset, then choose a new password. The code works once and expires in one hour.</p>
+
+<p style="margin-bottom:6px;">Team NurseGulf</p>
+<p style="margin:0;font-weight:600;">Nourhan Adel</p>
+<p style="margin:0;font-size:13px;color:#6b7280;">Content</p>
+
+<p style="font-size:13px;color:#6b7280;">If you did not ask for this, ignore this email. Your password has not changed.</p>

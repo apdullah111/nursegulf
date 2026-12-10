@@ -10,7 +10,7 @@ import { useAccessState, can } from './access';
 
 /* The Gulf Ready report: what one sitting says, why, and what to do next.
 
-   This is what the subscription buys, so it is written for somebody who will act on it, and it is
+   It is free to any account, so it is written for somebody who will act on it, and it is
    built the way the rest of the site is built: ui.css for the page head, the sections and the card,
    tokens.css for every colour, size and duration, and the site's own motion. There is no colour
    literal, no font size and no millisecond value in ready.css that is not a token.
@@ -103,9 +103,8 @@ export function Ready({ bank, result, go }: { bank: Bank | null; result: ExamRes
 
   if (!report) return null;
 
-  /* The report is what the subscription buys, so a visitor sees that it exists and what it holds,
-     and the numbers stay closed. Not a blur and not a lock icon: the sections are named, the sitting
-     is theirs, and the way in is the trial or a term. */
+  /* The report is free, and an account is the only thing it asks for. A signed-out visitor sees
+     that it exists and what it holds; the numbers open the moment they sign in. */
   if (!reportOpen) return <ReportPreview result={result} />;
   if (opensBlocked) {
     return (
@@ -243,12 +242,6 @@ export function Ready({ bank, result, go }: { bank: Bank | null; result: ExamRes
       </section>
 
       <footer className="rp-foot">
-        {trial && (
-          <p className="rp-note rp-trialnote">
-            This is the trial copy. It carries your account and today's date across the page, so a
-            screenshot of it is traceable to you. A paid account's copy carries nothing.
-          </p>
-        )}
         <p>Team NurseGulf</p>
         <button className="rp-btn" type="button" onClick={onPrint}>Print or save as PDF</button>
       </footer>
@@ -256,9 +249,9 @@ export function Ready({ bank, result, go }: { bank: Bank | null; result: ExamRes
   );
 }
 
-/* What a visitor sees of the report. The point is to show what the product is, not to tease: the
-   sections are named, the sitting is acknowledged, and the trial and the prices are stated plainly.
-   Nothing is blurred, nothing counts down, and nothing is hidden that the person cannot buy. */
+/* What a signed-out visitor sees of the report. Nothing is sold any more, so this is not a teaser
+   for a purchase: it names what the report holds and asks for the one thing that opens it, an
+   account. A signed-in person never sees this card. */
 function ReportPreview({ result }: { result: ExamResult }) {
   const sits = result && result.itemIds ? result.itemIds.length : 0;
   return (
@@ -268,8 +261,8 @@ function ReportPreview({ result }: { result: ExamResult }) {
         <h1 className="ui-title">Your sitting is saved</h1>
         <p className="ui-lede">
           {sits} question{sits === 1 ? '' : 's'} recorded. The report turns that into a score in each part of the
-          published blueprint, what it costs you, and what to work on next. It is the part of the site the
-          subscription opens.
+          published blueprint, what it costs you, and what to work on next. It is free, and an account is the only
+          thing it asks for.
         </p>
       </header>
       <section className="ui-sec">
@@ -283,17 +276,23 @@ function ReportPreview({ result }: { result: ExamResult }) {
             <li>what the report does not claim, in plain words</li>
           </ul>
           <p className="rp-note">
-            Seven days with everything open, no card, and nothing charged when it ends. After that it is
-            400 EGP a quarter, 700 for six months, or 1,200 for a year.
+            Create an account or sign in and the report opens on this sitting. There is nothing to pay, on this page
+            or anywhere else on the site.
           </p>
           <div className="rp-actions">
-            <a className="rp-btn" href={BASE + 'pay/'}>Start the seven-day trial</a>
+            <button className="rp-btn" type="button" data-auth-open="" onClick={openAccount}>Create an account or sign in</button>
             <a className="rp-btn" href={BASE}>See the rest of the site</a>
           </div>
         </div>
       </section>
     </main>
   );
+}
+
+/* The dialog the account layer already owns; this card only asks it to open. */
+function openAccount() {
+  const a = typeof window === 'undefined' ? null : (window as any).NurseGulfAuth;
+  if (a && a.open) a.open('signup');
 }
 
 /* ---------------------------------------------------------------- the trial copy
