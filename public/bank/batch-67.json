@@ -198,7 +198,7 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a client taking metronidazole?",
    "options": [
-    "Avoid alcohol during the course and for the period the pharmacist advises afterwards",
+    "Avoid alcohol during the course and for 48 hours after the last dose",
     "Take the drug only with alcohol to reduce nausea",
     "Stop the drug before drinking",
     "Alcohol is fine in small amounts"
@@ -380,10 +380,10 @@
    "item_type": "mcq",
    "stem": "A client splashes a cleaning chemical in his eye. What should the nurse do first?",
    "options": [
-    "Apply a dry dressing and wait",
+    "Apply a dry dressing over the eye and wait for the doctor to review it on the ward round",
     "Irrigate the eye with the prescribed fluid at once and continue while help is arranged",
-    "Ask him to keep the eye closed until the doctor arrives",
-    "Test his vision before irrigating"
+    "Ask him to keep the eye closed until the doctor arrives to look at it",
+    "Test his vision first so that the damage can be recorded accurately"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -391,9 +391,9 @@
    ],
    "explanation_correct": "Immediate copious irrigation dilutes the chemical, and every minute before it starts adds damage.",
    "explanations_wrong": {
-    "0": "A dry dressing does not remove the chemical.",
+    "0": "A dry dressing does not remove the chemical and delays irrigation.",
     "2": "Keeping the eye closed holds the chemical against the surface.",
-    "3": "Vision testing delays the irrigation."
+    "3": "Testing vision delays the irrigation that limits the damage."
    },
    "key_point": "Chemical splash: irrigate immediately.",
    "id": "nclex-1110"
@@ -406,10 +406,10 @@
    "item_type": "mcq",
    "stem": "Two hours into a transfusion an older client becomes breathless with a raised blood pressure and crackles at the bases. What does this suggest?",
    "options": [
-    "An expected effect that needs no action at all",
+    "An expected effect that needs no action, since the rate is being given slowly",
     "Circulatory overload from the transfusion, which needs stopping",
-    "A mild allergic reaction that needs an antihistamine now",
-    "A haemolytic reaction with fever and back pain and dark urine now"
+    "A mild allergic reaction that needs an antihistamine now and a slower rate",
+    "A haemolytic reaction with fever and dark urine"
    ],
    "correct_index": 1,
    "correct_indices": [

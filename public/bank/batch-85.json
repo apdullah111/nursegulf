@@ -198,10 +198,10 @@
    "item_type": "mcq",
    "stem": "A client with heart failure reports needing three pillows to sleep. What does the nurse do?",
    "options": [
-    "Tell him this is normal with age",
-    "Encourage more oral fluids before bed",
+    "Tell him that breathlessness at night is expected with age and needs no review until the clinic visit",
+    "Advise him to sleep propped up and to take a diuretic in the evening instead",
     "Record the change, assess the lungs and report it as a sign of worsening heart failure",
-    "Give an extra pillow and say nothing"
+    "Advise him to sleep in a reclining chair instead and review him at the next visit"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -209,9 +209,9 @@
    ],
    "explanation_correct": "Needing more pillows is orthopnoea, an early sign of fluid building up, so it is assessed and reported.",
    "explanations_wrong": {
-    "0": "New orthopnoea is a clinical change, not a normal ageing effect.",
-    "1": "Extra fluids before bed worsen the problem.",
-    "3": "More pillows without assessment hides a change that needs treatment."
+    "0": "Needing more pillows is not a normal part of ageing and needs assessment rather than reassurance.",
+    "1": "More fluid at night would worsen the orthopnoea rather than relieve it.",
+    "3": "A reclining chair and an evening diuretic treat the symptom without the assessment that the change needs."
    },
    "key_point": "More pillows to sleep: report possible fluid overload.",
    "id": "nclex-1271"
@@ -406,9 +406,9 @@
    "item_type": "mcq",
    "stem": "A client with capacity has a written advance directive declining dialysis. What should the nurse do?",
    "options": [
-    "Ask the family to overrule the directive",
-    "Ignore the document because it is old",
-    "Start dialysis because it may prolong his life",
+    "Discuss the directive with the family and continue dialysis until they all agree to stop",
+    "Treat the directive as advisory and ask the provider to decide whether further dialysis is futile",
+    "Withhold dialysis but start it if he becomes drowsy, since his capacity may then be lost",
     "Follow the directive, keep him comfortable and make sure the team and family know his wishes"
    ],
    "correct_index": 3,
@@ -417,9 +417,9 @@
    ],
    "explanation_correct": "A directive made with capacity guides care and is respected, with comfort maintained and the team and family informed of his wishes.",
    "explanations_wrong": {
-    "0": "The family cannot overrule a directive made with capacity.",
-    "1": "Age of the document does not make a valid directive void.",
-    "2": "Treatment against a valid directive overrides the client's decision."
+    "0": "The family cannot overrule a directive made by a client who has capacity.",
+    "1": "A valid directive is not advisory, and the provider cannot set it aside because treatment might help.",
+    "2": "Acting against the directive when he becomes drowsy assumes he has lost capacity without assessing it."
    },
    "key_point": "Advance directive: respect it and keep the client comfortable.",
    "id": "nclex-1279"

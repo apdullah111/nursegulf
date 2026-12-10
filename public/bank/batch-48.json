@@ -41,7 +41,7 @@
     "Clamp the catheter for longer periods each day to help build up bladder capacity",
     "Report it and remove the catheter as soon as it is no longer indicated",
     "Change the bag every day and keep the catheter",
-    "Leave it in place until discharge to avoid reinsertion"
+    "Leave it in place until discharge, since reinsertion is painful and may fail"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -142,10 +142,10 @@
    "item_type": "mcq",
    "stem": "Which action helps a patient sleep in hospital?",
    "options": [
-    "Give a sedative without a prescription",
+    "Give a sedative without a prescription so that he settles quickly and the ward is quiet",
     "Reduce night-time noise and light, and cluster care to allow uninterrupted sleep",
-    "Wake him every hour to check he is asleep",
-    "Encourage long daytime naps"
+    "Wake him every hour to check that he is asleep and comfortable",
+    "Encourage long daytime naps so that he is not tired at night"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -153,8 +153,8 @@
    ],
    "explanation_correct": "A quieter, darker night with clustered care supports natural sleep, which aids recovery.",
    "explanations_wrong": {
-    "0": "Sedatives require a prescription and carry risks.",
-    "2": "Hourly waking prevents the sleep the patient needs.",
+    "0": "A sedative without a prescription is not the nurse's to give.",
+    "2": "Waking him hourly prevents the sleep he needs.",
     "3": "Long daytime naps reduce night-time sleep."
    },
    "key_point": "Sleep: cut noise and light, cluster care at night.",
@@ -429,7 +429,7 @@
    "stem": "A woman is having a caesarean birth and both mother and baby are well. Which action supports bonding?",
    "options": [
     "Feeding the baby formula before there has been any skin contact at all",
-    "Separating them for the first six hours after birth",
+    "Separating them for the first six hours so that both can rest after the birth",
     "Skin-to-skin contact as soon as it is safe, with support for positioning",
     "Delaying all skin contact until the mother is ready to be discharged home again"
    ],
@@ -481,9 +481,9 @@
    "stem": "A baby has white patches in the mouth that do not wipe away, and the mother's nipples are sore. What does the nurse suspect?",
    "options": [
     "Oral thrush, which needs treatment for both mother and baby",
-    "Milk residue on the tongue that needs no treatment whatsoever",
-    "A normal finding in most breastfed babies",
-    "Dehydration from poor feeding and weight loss"
+    "Milk residue on the tongue that needs no treatment",
+    "A normal finding in most breastfed babies that needs no treatment",
+    "Dehydration from poor feeding, since he is not taking enough at the breast"
    ],
    "correct_index": 0,
    "correct_indices": [
@@ -532,10 +532,10 @@
    "item_type": "mcq",
    "stem": "How can the nurse support a woman's birth partner during labour?",
    "options": [
-    "Tell the partner to stay silent throughout",
+    "Ask the partner to wait outside during contractions and come back in when the baby is being born",
     "Explain what is happening and suggest ways to help her, such as massage and encouragement",
-    "Ask the partner to leave during examinations",
-    "Give the partner tasks outside the room"
+    "Tell the partner what to expect and leave him to decide how to help her himself",
+    "Give the partner the observations chart to complete so he feels involved in the care"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -543,9 +543,9 @@
    ],
    "explanation_correct": "Informed, involved partners help the woman cope, and the nurse supports them to give practical comfort.",
    "explanations_wrong": {
-    "0": "Silence does not help the woman cope.",
-    "2": "Sending the partner away increases the woman's distress.",
-    "3": "Excluding the partner removes useful support."
+    "0": "Sending the partner out during contractions removes the support she asked him to give.",
+    "2": "Telling him what to expect and leaving him to work out how to help leaves him unsupported at the time.",
+    "3": "Giving him the chart to complete turns him into a record keeper rather than a support."
    },
    "key_point": "Birth partner: explain and suggest practical help.",
    "id": "gulf-0878"

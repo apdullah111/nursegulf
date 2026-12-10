@@ -311,9 +311,9 @@
    "item_type": "mcq",
    "stem": "A client with a learning disability is asked to consent to a procedure. What should the nurse do?",
    "options": [
-    "Assume he cannot consent because of his disability",
-    "Proceed without consent because the procedure is minor",
-    "Ask his carer to sign the form",
+    "Assume that he cannot consent at all and ask the carer to decide for him instead",
+    "Proceed without consent on the grounds that the procedure is minor and he will not object to it",
+    "Ask his carer to sign the form on his behalf and treat that as his consent",
     "Support him to understand in a way that suits him and assess his capacity for this decision"
    ],
    "correct_index": 3,
@@ -322,9 +322,9 @@
    ],
    "explanation_correct": "Capacity is assessed for the specific decision with support that suits the person, and a learning disability does not by itself remove it.",
    "explanations_wrong": {
-    "0": "Assuming incapacity because of a disability is wrong.",
-    "1": "Consent is needed whatever the size of the procedure.",
-    "2": "A carer cannot consent for an adult who can decide."
+    "0": "A learning disability does not remove the right to decide.",
+    "1": "A minor procedure still needs consent.",
+    "2": "A carer cannot sign for an adult who may have capacity."
    },
    "key_point": "Capacity: support understanding, assess for this decision.",
    "id": "nclex-1433"
@@ -363,10 +363,10 @@
    "item_type": "mcq",
    "stem": "What does the nurse teach a client about preventing dental problems?",
    "options": [
-    "Brush once a week with a hard brush",
+    "Brush once a week with a hard brush to remove the plaque that builds up",
     "Brush twice a day with fluoride toothpaste and limit sugary snacks between meals",
-    "Avoid dental check ups unless there is pain",
-    "Chew sugary sweets to clean the teeth"
+    "Avoid dental check ups unless there is pain, so that the teeth are not disturbed",
+    "Chew sugary sweets after meals to clean the teeth between brushing"
    ],
    "correct_index": 1,
    "correct_indices": [
@@ -374,9 +374,9 @@
    ],
    "explanation_correct": "Brushing twice daily with fluoride and reducing sugary snacks are the measures that prevent decay, with regular check ups.",
    "explanations_wrong": {
-    "0": "Weekly brushing with a hard brush damages the gums and leaves plaque.",
-    "2": "Check ups catch problems before pain begins.",
-    "3": "Sugary sweets feed the bacteria that cause decay."
+    "0": "Weekly brushing with a hard brush leaves plaque and damages the gums.",
+    "2": "Avoiding check ups lets decay progress until it is painful.",
+    "3": "Sugar feeds the bacteria that cause decay rather than cleaning the teeth."
    },
    "key_point": "Dental care: brush twice daily with fluoride, limit sugar.",
    "id": "nclex-1435"
@@ -493,9 +493,9 @@
    "item_type": "mcq",
    "stem": "How should the nurse dispose of a used transdermal patch?",
    "options": [
-    "Put it in the client's pocket to show the family",
-    "Leave it on the bedside table",
-    "Flush it down the toilet whole",
+    "Put it in the client's pocket so that the family can see exactly what he is taking at home",
+    "Leave it on the bedside table for the domestic staff to clear away",
+    "Flush it down the toilet whole so that it does not end up in the bin",
     "Fold it sticky sides together and dispose of it where children and pets cannot reach it"
    ],
    "correct_index": 3,
@@ -504,9 +504,9 @@
    ],
    "explanation_correct": "A used patch still contains active drug, so it is folded and disposed of safely, away from children and pets.",
    "explanations_wrong": {
-    "0": "A pocket puts the drug within reach of others.",
-    "1": "A patch on a bedside table can be picked up by a child.",
-    "2": "Flushing is not the disposal route for patches."
+    "0": "A pocket leaves the drug where a child can reach it.",
+    "1": "The bedside table is within reach of children and pets.",
+    "2": "Flushing whole does not reliably destroy the drug and contaminates water."
    },
    "key_point": "Used patches: fold and dispose of safely.",
    "id": "nclex-1440"
