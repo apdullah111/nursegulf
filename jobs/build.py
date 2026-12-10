@@ -1834,6 +1834,10 @@ PUBLISHED_NOTES={'GB':"English vacancies come from the employers' own boards, no
  'QA':"Qatar's vacancies come from one employer, Aster DM Healthcare, on its own careers site: 36 open nursing requisitions, the newest posted on 10 December 2026 and the oldest on 27 October 2025, across Dr Moopens Aster Hospital, the Aster Medical Centres and the Wellcare clinics in Doha and Al Khor. None of them can be ranked against a CV yet, and that is a limit on our side rather than on Qatar: the employer publishes a title, a location and a posting date but no advert text, so no requirement set can be built for the country until at least fifteen postings carry text. The other employers are out for reasons that have not changed: Hamad Medical Corporation keeps its vacancies behind an account at ebusiness.hamad.qa and disallows crawling, the Primary Health Care Corporation disallows crawling and forbids copying, Al Emadi's site returns an empty page, Turkish Hospital's domain does not resolve, and ahlihospital.com is the real Al-Ahli hospital (alahli.com is a bank). Sidra Medicine's own board is read every morning and carried no nursing requisition on 10 December 2026. Naufar, the national centre for addiction treatment, publishes full requirements for a Nurse and a Primary Nurse and takes applications by email at recruitment@naufar.com; its pages carry no posting date and no closing date, so it is named here rather than carried as a vacancy.",
  'OM':"Oman's vacancies come from one employer, Aster DM Healthcare, on its own careers site: 27 open nursing requisitions, the newest posted on 7 December 2026, in Muscat, Sohar and Ibri at Aster Al Raffah Rehabilitation, Aster Royal Hospital Muscat and Aster Hospital Sohar. None of them can be ranked against a CV yet, and that is a limit on our side rather than on Oman: the employer publishes a title, a location and a posting date but no advert text, so no requirement set can be built for the country until at least fifteen postings carry text. The rest of the market is unread or closed on its own terms. The Ministry of Health, the largest employer, publishes appointment and interview lists rather than vacancies: on 10 December 2026 its list carried notices that were names of candidates called for interview or accepted for a post, the most recent nursing one being General Nurse A on 9 November 2026. Muscat Private Hospital lists a live Staff Nurse Maternity opening but its terms do not permit republication without written permission, Badr Al Samaa answers 403, and Al Hayat lists no vacancies. Sultan Qaboos University Hospital's vacancies page answered 503 to every request on 10 December 2026, so it is unread rather than empty.",
  'EG':"Egypt carries four nursing vacancies, all from Andalusia Group's own careers portal at people.andalusiagroup.net, which is the group's own system rather than a board: ER Staff Nurse, NICU Staff Nurse, Nurse OR and Nurse PICU, each with the number of openings the employer lists and a link to the posting. They are older than a year - posted 27 and 28 July 2025 - and they are here because that portal still lists them as open with a headcount and every card shows the date it was posted. The four postings carry July 2025 dates and the portal still lists them as open, so check the date on each card before applying. Everything else read in Egypt is out or unread: the four Forasna rows came through a national board and did not name a hospital, and Dar Al Fouad and Misr International do not resolve at all, so neither has a reachable board.",'AE':"Nurses are licensed by the emirate's health authority - DHA in Dubai, DoH in Abu Dhabi, MOHAP in the northern emirates - each with DataFlow verification and its own exam. See doh.gov.ae/en/pqr."}
+# QA and OM notes are built from the rows, not typed: a typed count drifted from the count the
+# page shows (36 in the note, 34 on the page, 2026-12-10). computed_note() owns them now.
+PUBLISHED_NOTES.pop('QA',None)
+PUBLISHED_NOTES.pop('OM',None)
 PUBLISHED_SOURCE_NOTES={'AU':"Checked 8 Dec 2026, four employer-own sources, no aggregator, no agency, no social post. Queensland Health: smartjobs.qld.gov.au (Taleo), 108 distinct postings across 16 regions (320 keyword hits collapse to the advert's own in_jnCounter), posted dates and closing dates from each posting's schema.org JobPosting. NSW: the public search API behind iworkfor.nsw.gov.au, 493 postings across 26 agencies including NSW Health, TAFE and other public sector employers, 468 with a closing date. Ramsay Health Care: SmartRecruiters API for RamsayHealthCare1, 132 postings in 39 cities, 117 with a closing date. Healthscope: careers.healthscope.com.au search endpoint, 56 postings across 15 hospitals, no posting or closing date published anywhere on the site. South Australia: the PageUp board behind the SA Health careers site (careers.pageuppeople.com/532), 186 nursing and midwifery postings, every one with a closing date and a posting date read from the posting's own Advertised line. Western Australia: the WA Government Jobs board at search.jobs.wa.gov.au, nursing postings across six public sector employers including the prison health service, every one with a closing date, a location and the schema.org datePosted the board publishes. Corrected 9 Dec 2026: this note used to say neither board publishes a posting date, which was wrong, and the rows shipped undated for it. Victoria: six health services captured on SuccessFactors career sites (Monash 22 nursing postings, Eastern 17, Western 17, Alfred 16, Royal Children's 6, Peter Mac 1), posted and closing dates read from each posting's own schema.org markup. Four Victorian services are not captured: the Royal Women's and Barwon Health publish through a jobs2web host that has no DNS record, Peninsula Health's board is a sign-in shell, and Northern Health's domain does not resolve. Victoria, South Australia and Western Australia publish their listings through client-side scripts that were not captured in this pass. Tasmania and the ACT answer a plain request with a block page, so they are unread rather than empty. No consolidated public list was found for the Northern Territory. Closing dates by board: Queensland 108 of 108, NSW 468 of 493, Ramsay 117 of 132, Healthscope 0 of 56, SA Health 186 of 186, WA Government Jobs 62 of 62, Victoria 78 of 79. The 96 without one are rolling, or the board publishes no closing date.",'SG':"Singapore Nursing Board, Foreign Trained Nurses / Midwives (snb.gov.sg, last updated 9 June 2026): you must have an offer of employment with an eligible healthcare institution with inpatient services before SNB can consider the application; the hospital's HR enquires about eligibility and then submits the application on the nurse's behalf; SNB states it does not work with employment agents and that agents are to work directly with the institution's HR. Eligibility also needs a pre-registration nursing programme assessed as equivalent, current registration and practising licence, and clinical practice within the past five years. The process can include the SNB Licensure Examination (computer-based testing since 28 November 2024, applied for by the employing hospital's HR), a competency assessment and/or provisional registration. Checked 2026-12-08. English language: the SNB pages checked state no English test requirement for foreign trained nurses, so the page prints nothing about English rather than an unverified score. Not verified: whether SNB accepts a qualification assessment before an offer in any circumstance.",'NZ':"Nursing Council of New Zealand, Internationally Qualified Nurses (nursingcouncil.org.nz/IQN): two steps in order - verify and authenticate documents with TruMerit (the Council's credentials verification partner, formerly CGFNS) before you can apply, then apply to the Council to be registered; you cannot apply to the Council directly. Assessment does not wait on a job offer, and the Council invites a written offer, not a verbal one, to be emailed to iqn@nursingcouncil.org.nz while a registration is being processed. English language competence, same site and its English Language Competence Policy Guidance (19 August 2022): OET minimum 350 in reading, listening and speaking and 300 in writing; IELTS Academic minimum 7 in reading, listening and speaking and 6.5 in writing; scores may be met across more than one sitting within 12 months of the first sitting and within three years of the verification report reaching the Council; online computer-based tests are not accepted, computer-based tests at an approved test centre are. Checked 2026-12-08. Not verified: whether any employer's offer changes the order of the two steps.",'DE':"Checked 2026-12-09 on the Land authorities' own pages. B2 stated: Baden-Wuerttemberg (rp.baden-wuerttemberg.de, B2 or B2 Pflege for the Berufsurkunde), Berlin (berlin.de/lageso, Zertifikat B2), Hamburg (hamburg.de service page, at least B2), Bayern (lfp.bayern.de FAQ, a B2 certificate is required for the Erlaubnis-Urkunde and no separate Fachsprachenpruefung is currently required), Hessen (HLfGP leaflet on German certificates, July 2024, B2 or higher: telc B2 and B2 Pflege, Goethe B2, OeSD B2, ECL B2), Sachsen (koordination-gesundheitsfachberufe.sachsen.de, at least B2, C2 for Logopaedie). Two Laender were read and state no level, so none is recorded for them: Nordrhein-Westfalen, where the central recognition office requires no German proof at the equivalence stage and puts the proof on the lower health authority or district government when the Berufserlaubnis is applied for, and Schleswig-Holstein, whose page requires the German needed to practise without naming a level. The remaining Laender are unread. Advert measurement from the 608-advert extraction, 9 Dec: 525 carry a requirement block, 17 state a German requirement (B2 eight, C1 two, no level seven), 5 name an actionable recognition route. The page therefore names the Land as the decider and gives the level per Land rather than one figure for the country.",'SA':'SCFHS professional classification and registration requirements (scfhs.org.sa/en/requirements); Saudi Nursing Licensure Examination applicant guide 2024 (scfhs.org.sa, PDF): the SNLE is the licensure exam, computer-based, two blocks of 100 questions, pass mark 500 on a 200-800 scale, eligibility a recognised BSN or equivalent. Checked 2026-12-08. Not verified: which classification category a diploma-level nurse receives, and whether an employer can hire before classification is complete.','AE':"The regulators publish joint Unified Healthcare Professional Qualification Requirements (doh.gov.ae/en/pqr). Dubai: DHA licences healthcare professionals in the emirate through Sheryan, with primary source verification by DataFlow and a DHA computer-based assessment (dha.gov.ae). Abu Dhabi: DoH licensure, exams scheduled through Pearson VUE after payment in TAMM (pearsonvue.com/us/en/doh). Northern emirates: MOHAP health professional evaluation, which includes the required exam (mohap.gov.ae). Checked 2026-12-08. Not verified: exam exemptions per authority, and whether one emirate's licence transfers to another."}
 PUBLISHED_SOURCE_NOTES['GB']=("Checked 9 Dec 2026, two employer-own boards, no aggregator. NHS Jobs terms forbid copying, reproducing, republishing or transmitting its postings and commercial use without prior written agreement; Trac terms define Commercial Gain to include copying, reproducing, distributing, publishing or commercially exploiting any element of the site and permit extracts for personal use only, so both national routes are out. Spire Healthcare: its own Oracle Cloud Recruiting tenant (site CX_4001), 159 nursing postings. Ramsay Health Care UK: its own Workday tenant (Ramsay_Careers), 60 nursing postings. Each group was checked in five places on 9 Dec 2026 for a website-use or acceptable-use page - the careers page footer, the home page footer, the legal path, the terms and conditions path, and the sitemap - and neither publishes one: Spire's only legal pages are patient treatment terms and a privacy policy, and Ramsay's /website-terms-and-conditions serves the patient treatment terms. The verdict is that no terms page exists, not that one was overlooked. Both boards run on the group's own tenant of a named recruiting platform; the postings, the employer and the careers site are the group's, and the tenant is the group's own space rather than a third-party board. Not covered: Circle Health Group answers 403 to a plain request, The London Clinic's /careers is a 404, Nuffield Health's search is at nuffieldhealth.com/jobs-careers and was not read in this pass, HCA UK runs a Workday tenant of its own that was not read in this pass, and Manchester and Imperial were not read. England's trusts publish through Trac, which fails, or NHS Jobs, which fails.")
 NOTES_IN=1
@@ -2203,6 +2207,60 @@ def _freshness(countries,fetched=None):
             raise SystemExit('silent_drop_guard: '+detail+
                 '\n  check: is that host the employer\'s current board, and is every fetched row being dropped by a filter in emit (age rule, dedupe, excluded source, ORC_VERIFIED host list)? A country is not empty while its rows are in the cache.')
 
+def _fdate(d):
+    try: return datetime.date.fromisoformat(str(d)[:10]).strftime('%-d %B %Y')
+    except Exception: return str(d)
+
+def _namelist(items):
+    items=[x for x in items if x]
+    if not items: return ''
+    if len(items)==1: return items[0]
+    return ', '.join(items[:-1])+' and '+items[-1]
+
+def computed_note(c):
+    """QA and OM notes are built from the rows, not typed (owner, 2026-12-10).
+
+    The first version said 36 Qatar requisitions while the country served 34, because the number
+    was copied from the collector before the age rule ran. A note that counts is a claim, and a
+    claim has to be read off the same rows the page shows.
+    """
+    js=c.get('jobs') or []
+    n=len(js)
+    ds=sorted(j.get('posted') for j in js if j.get('posted'))
+    newest=_fdate(ds[-1]) if ds else None
+    oldest=_fdate(ds[0]) if ds else None
+    cities=_namelist(sorted({(j.get('city') or '').strip() for j in js if (j.get('city') or '').strip()}))
+    if c['code']=='QA':
+        head=("Qatar's vacancies come from one employer, Aster DM Healthcare, on its own careers site: "
+              "%d open nursing requisitions, the newest posted on %s and the oldest on %s%s. " % (
+              n, newest, oldest, (', in '+cities) if cities else ''))
+        tail=("None of them can be ranked against a CV yet, and that is a limit on our side rather than on Qatar: "
+              "the employer publishes a title, a location and a posting date but no advert text, so no requirement set "
+              "can be built for the country until at least fifteen postings carry text. "
+              "The other employers are out for reasons that have not changed: Hamad Medical Corporation keeps its vacancies "
+              "behind an account at ebusiness.hamad.qa and disallows crawling, the Primary Health Care Corporation disallows "
+              "crawling and forbids copying, Al Emadi's site returns an empty page, Turkish Hospital's domain does not resolve, "
+              "and ahlihospital.com is the real Al-Ahli hospital (alahli.com is a bank). Sidra Medicine's own board is read "
+              "every morning and carried no nursing requisition on 10 December 2026. Naufar, the national centre for addiction "
+              "treatment, publishes full requirements for a Nurse and a Primary Nurse and takes applications by email at "
+              "recruitment@naufar.com; its pages carry no posting date and no closing date, so it is named here rather than "
+              "carried as a vacancy.")
+        return head+tail
+    if c['code']=='OM':
+        head=("Oman's vacancies come from one employer, Aster DM Healthcare, on its own careers site: "
+              "%d open nursing requisitions, the newest posted on %s%s. " % (n, newest, (', in '+cities) if cities else ''))
+        tail=("None of them can be ranked against a CV yet, and that is a limit on our side rather than on Oman: the employer "
+              "publishes a title, a location and a posting date but no advert text, so no requirement set can be built for the "
+              "country until at least fifteen postings carry text. The rest of the market is unread or closed on its own terms. "
+              "The Ministry of Health, the largest employer, publishes appointment and interview lists rather than vacancies: "
+              "on 10 December 2026 its list carried notices that were names of candidates called for interview or accepted for a "
+              "post, the most recent nursing one being General Nurse A on 9 November 2026. Muscat Private Hospital lists a live "
+              "Staff Nurse Maternity opening but its terms do not permit republication without written permission, Badr Al Samaa "
+              "answers 403, and Al Hayat lists no vacancies. Sultan Qaboos University Hospital's vacancies page answered 503 to "
+              "every request on 10 December 2026, so it is unread rather than empty.")
+        return head+tail
+    return None
+
 def emit(rows,probe=False):
     global CHECKED
     CHECKED={}
@@ -2441,7 +2499,8 @@ def emit(rows,probe=False):
     # and a country with no rows must carry its reason in both places or the emptiness reads as a
     # fault. Additive: the row shape is unchanged.
     for c in countries:
-        if PUBLISHED_NOTES.get(c['code']): c['note']=PUBLISHED_NOTES[c['code']]
+        if computed_note(c): c['note']=computed_note(c)
+        elif PUBLISHED_NOTES.get(c['code']): c['note']=PUBLISHED_NOTES[c['code']]
     doc={'generated_at':now,
          'link_check':{'checked':len(_chk),'unchecked':_rows-len(_chk),'total':_rows,
                        'checked_through':max(_chk) if _chk else None,'counted_from':'last_checked'},
@@ -2470,7 +2529,7 @@ def emit(rows,probe=False):
             # The file key goes on the zero entries too (owner, 2026-12-08): the client
             # reads one shape instead of inferring a filename from a code.
             _z={'code':c['code'],'name':c['name'],'count':0,'file':cf}
-            if PUBLISHED_NOTES.get(c['code']): _z['note']=PUBLISHED_NOTES[c['code']]
+            if c.get('note') or PUBLISHED_NOTES.get(c['code']): _z['note']=c.get('note') or PUBLISHED_NOTES[c['code']]
             if PUBLISHED_SOURCE_NOTES.get(c['code']): _z['source_note']=PUBLISHED_SOURCE_NOTES[c['code']]
             man['countries'].append(_z)
             empty_files.add(cf)
@@ -2478,7 +2537,7 @@ def emit(rows,probe=False):
                 print(f'country_zero {c["code"]} {prev_counts[c["code"]]} -> 0',file=sys.stderr)
             continue
         e={'code':c['code'],'name':c['name'],'count':c['count'],'file':cf}
-        if PUBLISHED_NOTES.get(c['code']): e['note']=PUBLISHED_NOTES[c['code']]
+        if c.get('note') or PUBLISHED_NOTES.get(c['code']): e['note']=c.get('note') or PUBLISHED_NOTES[c['code']]
         if PUBLISHED_SOURCE_NOTES.get(c['code']): e['source_note']=PUBLISHED_SOURCE_NOTES[c['code']]
         e['file_gz_kb']=round(gzsize(os.path.join(base,cf))/1024)
         man['countries'].append(e)
