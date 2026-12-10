@@ -153,6 +153,9 @@ export function Credits() {
                 <p className="credit-what">{KIND_LABEL[a.kind || ''] || 'Image'}</p>
                 <h4 className="credit-who">{a.hospital}</h4>
                 <p className="credit-licence">{TYPE_LABEL[a.source_type || ''] || 'a published source'}</p>
+                <p className="credit-line">
+                  {(a as any).licence_short?.trim() || (a as any).licence?.trim() || 'No licence stated on the source'}
+                </p>
                 <a className="credit-link" href={a.source_url as string} target="_blank" rel="noopener noreferrer">
                   {g.host}
                 </a>

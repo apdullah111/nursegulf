@@ -800,19 +800,23 @@
     "rows": [
      {
       "text": "A woman in early labour asking for a drink of water",
-      "correct_column": "Continue routine care"
+      "correct_column": "Continue routine care",
+      "correct": 2
      },
      {
       "text": "Contractions every three minutes with a cervix that has not changed in two hours",
-      "correct_column": "Reassess in thirty minutes"
+      "correct_column": "Reassess in thirty minutes",
+      "correct": 1
      },
      {
       "text": "A fetal heart rate that has dropped to 90/min and is not recovering",
-      "correct_column": "Call the team immediately"
+      "correct_column": "Call the team immediately",
+      "correct": 0
      },
      {
       "text": "Fresh blood loss with a soft uterus after birth",
-      "correct_column": "Call the team immediately"
+      "correct_column": "Call the team immediately",
+      "correct": 0
      }
     ]
    },
@@ -852,19 +856,23 @@
     "rows": [
      {
       "text": "Testing the urine or blood for ketones when the glucose is high",
-      "correct_column": "Correct during illness"
+      "correct_column": "Correct during illness",
+      "correct": 0
      },
      {
       "text": "Continuing the usual insulin even when not eating much",
-      "correct_column": "Correct during illness"
+      "correct_column": "Correct during illness",
+      "correct": 0
      },
      {
       "text": "Stopping insulin because the appetite is poor",
-      "correct_column": "Avoid during illness"
+      "correct_column": "Avoid during illness",
+      "correct": 1
      },
      {
       "text": "Checking capillary glucose every four hours and more often if unwell",
-      "correct_column": "Correct during illness"
+      "correct_column": "Correct during illness",
+      "correct": 0
      }
     ]
    },

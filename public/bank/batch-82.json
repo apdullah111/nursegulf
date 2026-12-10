@@ -764,19 +764,23 @@
     "rows": [
      {
       "text": "Blurred vision with a dry mouth and tiredness over several days",
-      "correct_column": "High blood glucose"
+      "correct_column": "High blood glucose",
+      "correct": 1
      },
      {
       "text": "Sweating, tremor and hunger with confusion",
-      "correct_column": "Low blood glucose"
+      "correct_column": "Low blood glucose",
+      "correct": 0
      },
      {
       "text": "Thirst with passing large volumes of urine",
-      "correct_column": "High blood glucose"
+      "correct_column": "High blood glucose",
+      "correct": 1
      },
      {
       "text": "Deep sighing breathing with a fruity smell on the breath",
-      "correct_column": "High blood glucose"
+      "correct_column": "High blood glucose",
+      "correct": 1
      }
     ]
    },

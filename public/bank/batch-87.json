@@ -919,19 +919,23 @@
     "rows": [
      {
       "text": "A client requesting a different breakfast",
-      "correct_column": "Manage within the nursing plan"
+      "correct_column": "Manage within the nursing plan",
+      "correct": 1
      },
      {
       "text": "A dressing that has become soaked with fresh blood",
-      "correct_column": "Escalate now"
+      "correct_column": "Escalate now",
+      "correct": 0
      },
      {
       "text": "A client's new confusion with a rising respiratory rate",
-      "correct_column": "Escalate now"
+      "correct_column": "Escalate now",
+      "correct": 0
      },
      {
       "text": "A client who wants help with a shower",
-      "correct_column": "Manage within the nursing plan"
+      "correct_column": "Manage within the nursing plan",
+      "correct": 1
      }
     ]
    },

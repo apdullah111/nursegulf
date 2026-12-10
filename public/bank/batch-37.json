@@ -56,19 +56,23 @@
     "rows": [
      {
       "text": "Assess a client who has become short of breath in the last hour",
-      "correct_column": "Registered nurse"
+      "correct_column": "Registered nurse",
+      "correct": 0
      },
      {
       "text": "Record the intake and output of clients who are eating normally",
-      "correct_column": "Assistant"
+      "correct_column": "Assistant",
+      "correct": 2
      },
      {
       "text": "Give the scheduled oral antibiotics to a stable client",
-      "correct_column": "LPN"
+      "correct_column": "LPN",
+      "correct": 1
      },
      {
       "text": "Assist a stable client with a shower",
-      "correct_column": "Assistant"
+      "correct_column": "Assistant",
+      "correct": 2
      }
     ]
    },
@@ -105,19 +109,23 @@
     "rows": [
      {
       "text": "A client with a dressing that needs changing today",
-      "correct_column": "Within the hour"
+      "correct_column": "Within the hour",
+      "correct": 1
      },
      {
       "text": "A client with central chest pain and sweating that started 20 minutes ago",
-      "correct_column": "Immediately"
+      "correct_column": "Immediately",
+      "correct": 0
      },
      {
       "text": "A client asking for a repeat prescription for a knee support",
-      "correct_column": "Next available slot"
+      "correct_column": "Next available slot",
+      "correct": 2
      },
      {
       "text": "A client with a temperature of 38.4 C and a productive cough",
-      "correct_column": "Within the hour"
+      "correct_column": "Within the hour",
+      "correct": 1
      }
     ]
    },
@@ -154,19 +162,23 @@
     "rows": [
      {
       "text": "Baseline of 138/min with accelerations during movement",
-      "correct_column": "Continue routine monitoring"
+      "correct_column": "Continue routine monitoring",
+      "correct": 1
      },
      {
       "text": "A single deceleration that resolves with a position change",
-      "correct_column": "Reassess in 30 minutes"
+      "correct_column": "Reassess in 30 minutes",
+      "correct": 2
      },
      {
       "text": "Late decelerations after every contraction with reduced variability",
-      "correct_column": "Report immediately"
+      "correct_column": "Report immediately",
+      "correct": 0
      },
      {
       "text": "Baseline of 140/min with moderate variability and early decelerations",
-      "correct_column": "Continue routine monitoring"
+      "correct_column": "Continue routine monitoring",
+      "correct": 1
      }
     ]
    },
@@ -203,19 +215,23 @@
     "rows": [
      {
       "text": "A healing wound with a clean granulating base and no odour",
-      "correct_column": "Continue the current dressing plan"
+      "correct_column": "Continue the current dressing plan",
+      "correct": 1
      },
      {
       "text": "A pressure injury in a client who is eating very little",
-      "correct_column": "Request a dietitian review"
+      "correct_column": "Request a dietitian review",
+      "correct": 2
      },
      {
       "text": "A dry, intact incision with the sutures in place",
-      "correct_column": "Continue the current dressing plan"
+      "correct_column": "Continue the current dressing plan",
+      "correct": 1
      },
      {
       "text": "A surgical wound with spreading redness, warmth and purulent discharge",
-      "correct_column": "Report to the provider today"
+      "correct_column": "Report to the provider today",
+      "correct": 0
      }
     ]
    },

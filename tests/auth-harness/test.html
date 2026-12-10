@@ -42,7 +42,7 @@
       onAuthStateChange: function (cb) { listeners.push(cb); return { data: { subscription: { unsubscribe: function () {} } } }; },
       signUp: function (args) {
         window.__sent.push({ call: 'signUp', args: args, at: Date.now() });
-        if (window.__params.get('confirm') === '1') {
+        if (window.__params.get('confirm') === '1' || window.__params.get('nosession') === '1') {
           return Promise.resolve({ data: { user: { id: 'u2', email: args.email, identities: [{}] }, session: null }, error: null });
         }
         session = makeSession(args.email);
@@ -422,6 +422,24 @@
     document.title = 'done';
   }
 
+  async function nosession() {
+    /* The project says a code is needed, the config flag says nothing about it: the person must
+       still land on the code screen rather than on a dead-end sentence. */
+    localStorage.clear(); sessionStorage.clear();
+    window.NurseGulfAuth.open('signup');
+    await wait(150);
+    fill('#ng-name', 'Ahmed Hassan'); fill('#ng-email', 'nosession@example.com');
+    fill('#ng-phone', '1001234567'); fill('#ng-password', 'NurseGulf2026');
+    $('#ng-consent').checked = true;
+    submit();
+    await wait(400);
+    var t = cardText();
+    pass('no session from the project lands on the code screen even with the flag off', t.indexOf('Check your email') !== -1, t.split('\n')[0]);
+    pass('the code screen says to check spam', t.indexOf('Check your spam folder') !== -1);
+    say('DONE nosession');
+    document.title = 'done';
+  }
+
   async function tries() {
     localStorage.clear(); sessionStorage.clear();
     await reachCodeScreen('tries@example.com');
@@ -436,6 +454,7 @@
     else if (mode === 'timing') timing();
     else if (mode === 'realtime') realtime();
     else if (mode === 'measure') measure();
+    else if (mode === 'nosession') nosession();
     else if (mode === 'refresh') refreshRun();
     else if (mode === 'after-reload') afterReload();
     else if (mode === 'resume') resume();

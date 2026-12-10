@@ -787,15 +787,18 @@
     "rows": [
      {
       "text": "A blood pressure of 118/72 mmHg with no dizziness",
-      "correct_column": "Continue as prescribed"
+      "correct_column": "Continue as prescribed",
+      "correct": 1
      },
      {
       "text": "Swelling of the lips and tongue with a hoarse voice",
-      "correct_column": "Hold and report"
+      "correct_column": "Hold and report",
+      "correct": 0
      },
      {
       "text": "A potassium of 6.1 mEq/L",
-      "correct_column": "Hold and report"
+      "correct_column": "Hold and report",
+      "correct": 0
      }
     ]
    },

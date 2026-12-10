@@ -758,19 +758,23 @@
     "rows": [
      {
       "text": "Note the disagreement in the handover so the next shift is aware",
-      "correct_column": "Neutral"
+      "correct_column": "Neutral",
+      "correct": 2
      },
      {
       "text": "Bring both nurses together, hear each view and agree the division of work",
-      "correct_column": "Helpful step"
+      "correct_column": "Helpful step",
+      "correct": 0
      },
      {
       "text": "Ignore the disagreement and hope it settles",
-      "correct_column": "Step to avoid"
+      "correct_column": "Step to avoid",
+      "correct": 1
      },
      {
       "text": "Tell them to sort it out between themselves and walk away",
-      "correct_column": "Step to avoid"
+      "correct_column": "Step to avoid",
+      "correct": 1
      }
     ]
    },
@@ -807,19 +811,23 @@
     "rows": [
      {
       "text": "Leaving the room after emptying a urinary catheter bag",
-      "correct_column": "After client contact"
+      "correct_column": "After client contact",
+      "correct": 1
      },
      {
       "text": "Walking past the door of a client's room to reach the store cupboard",
-      "correct_column": "Not required"
+      "correct_column": "Not required",
+      "correct": 2
      },
      {
       "text": "About to help a client out of bed onto a chair",
-      "correct_column": "Before client contact"
+      "correct_column": "Before client contact",
+      "correct": 0
      },
      {
       "text": "After removing gloves that were worn while cleaning a wound",
-      "correct_column": "After client contact"
+      "correct_column": "After client contact",
+      "correct": 1
      }
     ]
    },

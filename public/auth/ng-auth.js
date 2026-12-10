@@ -31,6 +31,10 @@
      no page asks for a code, which is what every signup today depends on. It goes true only
      when the mailbox lane says the sender is live: a code that cannot arrive is a signup that
      cannot finish. */
+  /* Whether the signup and sign-in screens should expect a code. The flow itself follows what the
+     project answers - a signup that comes back with a session is in, one that comes back without
+     is on the code screen - so this flag can be wrong without stranding anybody. It only decides
+     whether a reload reopens a code screen that was already open. */
   var CONFIRM = CFG.emailConfirmationEnabled === true;
 
   var client = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {
@@ -651,17 +655,12 @@
              Either answer is one line on the welcome screen, never a reason to start again. */
           return;
         }
-        /* No session means the project asked for the emailed code before the account can be used.
-           That is true only once the sender is live, so the code screen appears only when
-           emailConfirmationEnabled says it should. With the flag off the line below is what the
-           person sees, and it is only reachable if confirmation were switched on in the dashboard
-           without the flag: the code screen is then the honest next step, not a note to sign in. */
-        if (CONFIRM) {
-          setView('code', { email: mail });
-          return;
-        }
-        error.textContent = 'Account created. Check your email to confirm it, then sign in.';
-        error.hidden = false;
+        /* No session means the project wants the emailed code before the account can be used. The
+           answer comes from the project, not from the flag in config.js, so the two can never be
+           half on: if confirmation is on in the dashboard the code screen appears even if the flag
+           is still false, and if it is off the signup has already signed the person in above. */
+        setView('code', { email: mail });
+        return;
       } catch (err) {
         error.textContent = mapError(err);
         error.hidden = false;
@@ -716,11 +715,10 @@
         if (res.error) {
           var msg = String(res.error.message || '').toLowerCase();
           if (msg.indexOf('email not confirmed') !== -1) {
-            /* The address has an account that never finished confirming. With confirmation on,
-               the way forward is the code screen, not a note to write to support. */
-            if (CONFIRM) { setView('code', { email: mail }); return; }
-            error.textContent = 'This account cannot sign in yet. Write to ' + SUPPORT + ' and we will sort it out.';
-            error.hidden = false;
+            /* The address has an account that never finished confirming. The server just said so,
+               so the way forward is the code screen whatever the flag says, not a note to write to
+               support about something the person can finish themselves. */
+            setView('code', { email: mail });
             return;
           }
           error.textContent = mapError(res.error);
@@ -955,7 +953,9 @@
     var left = manualLeft();
     ui.resend.disabled = left <= 0;
     ui.resend.hidden = left <= 0;
-    ui.note.firstChild.nodeValue = left > 0 ? 'Nothing yet? ' : 'No more codes for now. ';
+    /* Where it will sometimes land: a mailbox provider sending on behalf of the site is not the
+       same as the site's own domain, so say the word spam rather than leave her guessing. */
+    ui.note.firstChild.nodeValue = left > 0 ? 'Nothing yet? Check your spam folder, or ' : 'No more codes for now. Check your spam folder.';
     ui.status.textContent = state.sentLabel || 'Code sent';
     if (state.tries >= TRIES_MAX) {
       ui.btn.disabled = true;

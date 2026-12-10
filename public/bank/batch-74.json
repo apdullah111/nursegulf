@@ -704,19 +704,23 @@
     "rows": [
      {
       "text": "Pulmonary tuberculosis with a productive cough",
-      "correct_column": "Airborne"
+      "correct_column": "Airborne",
+      "correct": 2
      },
      {
       "text": "Clostridioides difficile diarrhoea",
-      "correct_column": "Contact"
+      "correct_column": "Contact",
+      "correct": 0
      },
      {
       "text": "Influenza with fever and cough",
-      "correct_column": "Droplet"
+      "correct_column": "Droplet",
+      "correct": 1
      },
      {
       "text": "A wound colonised with a resistant organism",
-      "correct_column": "Contact"
+      "correct_column": "Contact",
+      "correct": 0
      }
     ]
    },

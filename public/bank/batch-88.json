@@ -770,19 +770,23 @@
     "rows": [
      {
       "text": "A wound infection",
-      "correct_column": "Later in recovery"
+      "correct_column": "Later in recovery",
+      "correct": 1
      },
      {
       "text": "Bleeding from the operation site",
-      "correct_column": "First 24 hours"
+      "correct_column": "First 24 hours",
+      "correct": 0
      },
      {
       "text": "A chest infection from poor breathing and coughing",
-      "correct_column": "Later in recovery"
+      "correct_column": "Later in recovery",
+      "correct": 1
      },
      {
       "text": "Airway obstruction from anaesthesia and sedation",
-      "correct_column": "First 24 hours"
+      "correct_column": "First 24 hours",
+      "correct": 0
      }
     ]
    },

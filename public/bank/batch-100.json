@@ -906,15 +906,18 @@
     "rows": [
      {
       "text": "New severe pain with a rigid abdomen after abdominal surgery",
-      "correct_column": "Needs immediate review"
+      "correct_column": "Needs immediate review",
+      "correct": 0
      },
      {
       "text": "Pain at the wound site that is worse when he moves",
-      "correct_column": "Expected and keep monitoring"
+      "correct_column": "Expected and keep monitoring",
+      "correct": 1
      },
      {
       "text": "Pain that settles from 7 to 3 out of 10 after the prescribed analgesia",
-      "correct_column": "Expected and keep monitoring"
+      "correct_column": "Expected and keep monitoring",
+      "correct": 1
      }
     ]
    },
