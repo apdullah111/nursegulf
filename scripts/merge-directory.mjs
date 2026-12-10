@@ -194,7 +194,11 @@ if (missing.length) stop(missing.map((id) => `${id} is in ${dir} and has no reco
 
 if (allow) {
   const outside = (bank.collections || [])
-    .filter((c) => c && c.kind === 'hospital' && c.id && !allow.has(c.id))
+    /* A retired record is not served: src/interview.ts and scripts/routes.mjs both refuse to publish
+       it (no card, no page, no sitemap entry), so it cannot be a card outside the allowlist. It stays
+       in the bank so the record, its photographs and its galleries survive and the card can come back.
+       This is the guard's own subject - the cards that are served - not a hole in it. */
+    .filter((c) => c && c.kind === 'hospital' && c.id && !c.retired && !allow.has(c.id))
     .map((c) => c.id);
   if (outside.length) stop([`served hospital card outside the roster allowlist: ${outside.join(', ')}`]);
   console.log(`merge-directory: roster allowlist holds ${allow.size} ids; ${retired.length} fragment(s) name retired ids and were left alone${retired.length ? ` (${retired.join(', ')})` : ''}`);
