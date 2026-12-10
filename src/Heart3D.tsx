@@ -628,9 +628,9 @@ export function Heart3D({ onReady, onFirstFrame }: { onReady?: () => void; onFir
          smaller than they were, because the root now carries the size of the movement. */
       root.scale.set(1 + 0.055 * vent, 1 - 0.085 * vent, 1 + 0.055 * vent);
       for (const v of ventricles) {
-        /* the coronary branches sit in the wall rather than proud of it: 0.975 about the muscle
+        /* the coronary branches sit in the wall rather than proud of it: 0.99 about the muscle
            anchor sinks them without moving their attachments */
-        const k = v.coro ? 0.975 : 1;
+        const k = v.coro ? 0.99 : 1;
         /* base to apex: the pivot's local Y is the long axis, so a shorter Y with a wider X/Z is
            the wall thickening as the chamber empties. */
         v.pivot.scale.set(k * (1 + 0.032 * vent), k * (1 - 0.055 * vent), k * (1 + 0.032 * vent));
