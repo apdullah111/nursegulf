@@ -184,14 +184,47 @@ jobs:
           git commit -m "scholarships: carry the feed the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
           git push origin HEAD:source
 
-      - name: does the served file carry this sweep yet
+      - name: keep the pages.dev tree in step
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git fetch origin cf-root:refs/remotes/origin/cf-root
+          # The workflow used to write main and source only, so pages.dev fell behind every time the
+          # cron ran and the two origins served different feeds until the next deploy. Same rule as
+          # the other two branches: never push a feed older than the one cf-root already holds.
+          ours=$(python3 -c "import json;print(json.load(open('scholarships/index.json'))['generated_at'])")
+          git show origin/cf-root:public/scholarships/index.json > /tmp/cfroot-feed.json 2>/dev/null || true
+          theirs=$(python3 -c "import json;print(json.load(open('/tmp/cfroot-feed.json')).get('generated_at','') or '')" 2>/dev/null || true)
+          if [ -n "${theirs:-}" ] && [ "$theirs" \> "$ours" ]; then
+            echo "::notice::cf-root already carries a newer feed (${theirs}); nothing pushed there."
+            exit 0
+          fi
+          rm -rf /tmp/cfroot && git worktree add --detach /tmp/cfroot origin/cf-root
+          cp scholarships/index.json /tmp/cfroot/public/scholarships/index.json
+          [ -d /tmp/cfroot/dist/scholarships ] && cp scholarships/index.json /tmp/cfroot/dist/scholarships/index.json
+          cd /tmp/cfroot
+          git config user.name "nursegulf scholarships bot"
+          git config user.email "scholarships-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The pages.dev tree already carries this feed."
+            exit 0
+          fi
+          git commit -m "scholarships: carry the feed the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
+          git push origin HEAD:cf-root
+
+      - name: does the served file carry this sweep on both origins
         run: |
           want=$(python3 -c "import json;print(json.load(open('scholarships/index.json'))['sweep']['at'])")
           echo "committed sweep: $want"
-          for i in $(seq 1 10); do
-            got=$(curl -fsS "https://apdullah111.github.io/nursegulf/scholarships/index.json?cb=$RANDOM" | python3 -c "import json,sys;print(json.load(sys.stdin).get('sweep',{}).get('at',''))" || true)
-            echo "served sweep:    ${got:-<none>}"
-            [ "$got" = "$want" ] && { echo "The served feed carries this sweep."; exit 0; }
+          for i in $(seq 1 16); do
+            gh=$(curl -fsS "https://apdullah111.github.io/nursegulf/scholarships/index.json?cb=$RANDOM" | python3 -c "import json,sys;print(json.load(sys.stdin).get('sweep',{}).get('at',''))" || true)
+            cf=$(curl -fsS "https://nursegulf.pages.dev/scholarships/index.json?cb=$RANDOM" | python3 -c "import json,sys;print(json.load(sys.stdin).get('sweep',{}).get('at',''))" || true)
+            echo "github.io: ${gh:-<none>}   pages.dev: ${cf:-<none>}"
+            if [ "$gh" = "$want" ] && [ "$cf" = "$want" ]; then
+              echo "Both origins carry this sweep."
+              exit 0
+            fi
             sleep 30
           done
-          echo "::warning::The served feed does not carry this sweep yet. Pages can lag; check the live JSON before believing the deploy."
+          echo "::warning::The two origins do not both carry this sweep yet. Pages can lag; check the live JSON on both before believing the deploy."
