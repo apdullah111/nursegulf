@@ -631,11 +631,18 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
             <div className="sn-dlg-hd">Confirm Finish section</div>
             <div className="sn-dlg-body">
               <p>If you select <b>Finish Section</b>, you will not be able to return to the section.</p>
-              <p>Are you sure you would like to <b>finish this section</b>?</p>
-              {yes('Yes, I would like to finish this section', () => {
-                if (unanswered > 0 || flagged > 0) setDialog('sec2');
-                else { setDialog(null); finishSection(); }
-              }, 'tick')}
+              {/* One confirm, and it says the number in words. This used to be two dialogs: the
+                  first asked, the second warned, and the affirmative sat second in that second
+                  row. A reader (or a test) that pressed Finish twice could leave the section
+                  unfinishable, because the first button in the warning row is Cancel. Unanswered
+                  questions are allowed and count as skipped, so the confirm says so here. */}
+              {unanswered > 0 || flagged > 0 ? (
+                <p className="sn-dlg-sub">
+                  {unanswered > 0 ? `${unanswered} of ${blockItems.length} in this section ${unanswered === 1 ? 'is' : 'are'} unanswered; ${unanswered === 1 ? 'it' : 'they'} will count as skipped, not as wrong. ` : ''}
+                  {flagged > 0 ? `${flagged} flagged.` : ''}
+                </p>
+              ) : null}
+              {yes('Yes, I would like to finish this section', () => { setDialog(null); finishSection(); }, 'tick')}
               {yes('No, I would like to return to this section', () => setDialog(null), 'cross')}
             </div>
           </div>
@@ -693,11 +700,14 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
             <div className="sn-dlg-body center">
               <div className="sn-qmark" aria-hidden="true">?</div>
               <p>Are you sure you would like to finish the test?</p>
+              {unanswered > 0 || flagged > 0 ? (
+                <p className="sn-dlg-sub">
+                  {unanswered > 0 ? `${unanswered} of ${blockItems.length} in this section ${unanswered === 1 ? 'is' : 'are'} unanswered; ${unanswered === 1 ? 'it' : 'they'} will count as skipped, not as wrong. ` : ''}
+                  {flagged > 0 ? `${flagged} flagged.` : ''}
+                </p>
+              ) : null}
               <div className="sn-dlg-row">
-                {yes('Finish', () => {
-                  if (unanswered > 0 || flagged > 0) setDialog('test2');
-                  else { setDialog(null); finishNow('submitted'); }
-                }, 'tick')}
+                {yes('Finish', () => { setDialog(null); finishNow('submitted'); }, 'tick')}
                 {yes('Cancel', () => setDialog(null), 'cross')}
               </div>
             </div>
