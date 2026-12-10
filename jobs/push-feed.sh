@@ -23,7 +23,7 @@ echo "carrying $STAMP total=$TOTAL"
 push_branch() { # $1 branch, $2 worktree, $3 source dir under branch, $4 label
   local br=$1 wt=$2 dest=$3 label=$4
   git -C "$REPO" fetch -q origin "$br" || { echo "FAIL fetch $br"; return 1; }
-  rm -rf "$wt"; git -C "$REPO" worktree add -q --detach "$wt" "origin/$br" || { echo "FAIL worktree $br"; return 1; }
+  rm -rf "$wt"; git -C "$REPO" worktree prune >/dev/null 2>&1; git -C "$REPO" worktree add -q -f --detach "$wt" "origin/$br" || { echo "FAIL worktree $br"; return 1; }
   mkdir -p "$wt/$dest/countries"
   cp "$REPO/jobs/index.json" "$REPO/jobs/manifest.json" "$wt/$dest/"
   cp "$REPO"/jobs/countries/*.json "$wt/$dest/countries/"
@@ -41,7 +41,7 @@ push_cv() {
   [ "${NG_PUSH_CV:-0}" = "1" ] || { echo "cv: skipped (NG_PUSH_CV not set)"; return 0; }
   git -C "$SRC" fetch -q origin source || { echo "FAIL fetch source"; return 1; }
   local wt=/tmp/ng/push-src
-  rm -rf "$wt"; git -C "$SRC" worktree add -q --detach "$wt" origin/source || { echo "FAIL worktree source"; return 1; }
+  rm -rf "$wt"; git -C "$SRC" worktree prune >/dev/null 2>&1; git -C "$SRC" worktree add -q -f --detach "$wt" origin/source || { echo "FAIL worktree source"; return 1; }
   mkdir -p "$wt/public/cv"
   cp "$REPO"/cv/req-*.json "$wt/public/cv/"
   # The feed's cv/ directory is the truth about which countries have records: a file in the tree
