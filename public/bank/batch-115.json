@@ -53,9 +53,9 @@
    "stem": "In what order does the nurse use barcode scanning at the bedside?",
    "options": [
     "Scan the wristband once a shift and give the medications from the drawer without scanning them",
-    "Scan the medication only and skip the wristband altogether",
+    "Scan the medication only and skip the wristband altogether today",
     "Scan the identification wristband, then scan each medication to be given",
-    "Scan each medication, then the wristband, then the chart"
+    "Scan each medication, then the wristband, then the chart as well"
    ],
    "correct_index": 2,
    "correct_indices": [
@@ -120,10 +120,10 @@
    "item_type": "mcq",
    "stem": "A nurse needs a second identifier for a client. Which choice is unacceptable?",
    "options": [
-    "The client's room number",
-    "The client's full name",
+    "The client's room number only",
+    "The client's full name and address",
     "The client's date of birth",
-    "An identification number assigned by the hospital"
+    "An identification number from the hospital"
    ],
    "correct_index": 0,
    "correct_indices": [
