@@ -85,7 +85,13 @@ const HospitalMark = ({ c }: { c: Collection }) => (
     </span>
     <figcaption>
       <b>{c.name}</b>
-      <span>{(c as any).mark_reason || 'Its own mark.'}</span>
+      {/* The line explains an absence, so it appears only where the absence is real: a card whose
+          page loads a photograph of the building shows the mark as its cover and says nothing about
+          it, because "its own mark" under a photograph of the building is a caption contradicting
+          the picture directly above it. */}
+      {(c.photos || []).filter((p: any) => p && p.src).length === 0 ? (
+        <span>{(c as any).mark_reason || 'Its own mark.'}</span>
+      ) : null}
     </figcaption>
   </figure>
 );
@@ -566,9 +572,9 @@ const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection;
           non-hospital collections with no questions would get a sentence about a hospital. */}
       {c.kind === 'hospital' && shownQuestions(c) === 0 ? (
         <p className="iv-plain">
-          {c.profile || c.note || inside.length || c.hiring
-            ? 'There are no interview questions for this hospital yet. This page carries what the hospital publishes about itself.'
-            : 'There are no interview questions for this hospital yet.'}
+          {(c.photos || []).filter((p: any) => p && p.src).length === 0
+            ? 'No interview questions yet, and no photograph of the building we can use; this page carries what the hospital publishes about itself.'
+            : 'There are no interview questions for this hospital yet. This page carries what the hospital publishes about itself.'}
         </p>
       ) : null}
 
