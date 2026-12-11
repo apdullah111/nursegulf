@@ -500,7 +500,11 @@ if (thin.length) {
      site stylesheet the page names at the one this build actually wrote, and fail if the page names
      none, because then it would ship unstyled and nothing else would notice. */
   const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
-  const cssMatch = homeHtml.match(/\/nursegulf\/assets\/index-[A-Za-z0-9_-]+\.css/);
+  /* The hashed stylesheet sits under the build's own base, and the two trees differ: '/nursegulf/'
+     on GitHub Pages, '/' on Cloudflare Pages. Deriving the pattern from BASE keeps this check
+     honest in both trees; the literal path passed in one and failed in the other. */
+  const cssPattern = (base) => new RegExp(base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + 'assets/index-[A-Za-z0-9_-]+\\.css');
+  const cssMatch = homeHtml.match(cssPattern(BASE));
   if (!cssMatch) {
     console.error('prerender: FAILED - dist/index.html names no hashed site stylesheet, so the forms page cannot be pointed at one');
     process.exit(1);
