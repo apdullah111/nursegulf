@@ -122,6 +122,7 @@ const siteTags = () =>
     '<link rel="icon" type="image/png" sizes="32x32" href="' + SITE_URL + 'favicon-32.png" />',
     '<link rel="icon" type="image/png" sizes="48x48" href="' + SITE_URL + 'favicon-48.png" />',
     '<link rel="apple-touch-icon" sizes="180x180" href="' + SITE_URL + 'apple-touch-icon.png" />',
+    '<link rel="manifest" href="' + SITE_URL + 'manifest.webmanifest" />',
     '<meta property="og:type" content="website" />',
     '<meta property="og:site_name" content="NurseGulf" />',
     '<meta property="og:image" content="' + SITE_URL + 'og-image-1200x630.jpg" />',
