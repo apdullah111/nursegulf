@@ -18,6 +18,10 @@ export type Course = {
   online: boolean;
   level: string;
   language: string;
+  /** the language the course page shows, from the feed's card_language */
+  cardLanguage: string;
+  /** true only when the feed marks the row to show it; absent means nothing renders */
+  showLanguageOnCard: boolean;
   duration: string;
   durationHours: number | null;
   topics: string[];
@@ -148,6 +152,8 @@ export function normaliseCourses(raw: any): Course[] {
       durationHours: num(c?.duration_hours),
       topics: topicsOf(c?.topics),
       certificate: str(c?.certificate) || str(c?.certificate_note),
+      cardLanguage: str(c?.card_language) || str(c?.language),
+      showLanguageOnCard: c?.show_language_on_card === true,
       certificateFree: c?.certificate_free === true,
       accreditedBy: str(c?.accredited_by) || str(c?.accreditation),
       snleDomain: str(c?.snle_domain),

@@ -170,7 +170,13 @@ export function Plan({ onGo }: { onGo: (name: string) => void }) {
 
       {!complete && (
         <p className="plan-wait">
-          Answer all three and the plan appears here. {answers.stage || answers.path || answers.aim ? 'Two to go.' : ''}
+          Answer all three and the plan appears here.{' '}
+          {(() => {
+            /* The number left is the number actually unset. The old line printed "Two to go."
+               for any answer at all, so it still said two after the second one. */
+            const left = 3 - [answers.stage, answers.path, answers.aim].filter(Boolean).length;
+            return left === 2 ? 'Two to go.' : left === 1 ? 'One to go.' : '';
+          })()}
         </p>
       )}
 
