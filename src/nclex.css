@@ -91,6 +91,11 @@
   background: var(--nc-gutter);
   padding: 8px;
 }
+/* The column holds one thing: the case-study chip. On an ordinary item there is no chip, so it was
+   200px of empty grey at a desktop width and 68px at a phone width - a third column down the left
+   of every NCLEX item, taking 17 per cent of a 390 screen from the question and its options. It
+   still renders wherever it has something to show, which is the case set. */
+.nc-gutter:empty { display: none; }
 .nc-case {
   display: block;
   font-size: 10.5px;
