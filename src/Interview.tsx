@@ -558,6 +558,20 @@ const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection;
         </div>
       </header>
 
+      {/* A hospital card with no questions said nothing about it: the page rendered as a profile
+          with a gallery and stopped, so a reader could not tell a hospital nobody has written up
+          from a page that had failed to load its questions. The line is derived from the record
+          rather than stored on it, so it appears on every card that lands without questions and
+          cannot be forgotten on the next one. Gated on the card being a hospital: the two
+          non-hospital collections with no questions would get a sentence about a hospital. */}
+      {c.kind === 'hospital' && shownQuestions(c) === 0 ? (
+        <p className="iv-plain">
+          {c.profile || c.note || inside.length || c.hiring
+            ? 'There are no interview questions for this hospital yet. This page carries what the hospital publishes about itself.'
+            : 'There are no interview questions for this hospital yet.'}
+        </p>
+      ) : null}
+
       {c.profile ? <p className="iv-lede">{c.profile}</p> : null}
 
       {inside.length ? <PhotoGallery photos={inside} name={c.name} /> : null}
