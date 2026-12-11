@@ -25,6 +25,9 @@ export type TeachingRow = {
   source: string;
   sector: string;
   /* the academic track carries four more fields than the teaching one */
+  /* the announcement's own Arabic heading, when the feed carries one; rendered under the English
+     gloss only when the two differ */
+  title_native?: string;
   level?: string;
   department?: string;
   eligibility?: string;
