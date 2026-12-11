@@ -982,6 +982,10 @@ export function App() {
         initial={attempt}
         onPersist={(s) => setExam(s)}
         onFinish={async (r) => {
+          /* The attempt is finished the moment it is submitted, not when grading completes: the
+             stored exam is cleared first so the landing cannot offer to resume a paper that has
+             already been handed in, whatever the reader does in the second the grading takes. */
+          setExam(null);
           /* The correct index is not in the served bank: an item has none until its key is fetched
              (bank.ts applyKey), and the exam shells fetch nothing themselves. Grading at submit
              therefore read an empty key and called every right answer wrong, then stored that
@@ -1014,7 +1018,6 @@ export function App() {
           });
           record.mistakes = mistakes;
           setStore(record);
-          setExam(null);
           writeResult(r);
           setResult(r);
           go('results');
@@ -2338,9 +2341,18 @@ function Results({ bank, result, go }: any) {
       />
     );
   }
-  const items = result.itemIds.map((id: string) => bank.items.find((i: Item) => i.id === id)).filter(Boolean) as Item[];
-  const rows = items.map((it) => ({ it, ok: isCorrect(it, result.answers[it.id] ?? null), a: result.answers[it.id] ?? null }));
-  const score = rows.filter((r) => r.ok).length;
+  /* The population is the paper the candidate sat, not the slice of the bank that happens to be
+     loaded. Every id in the stored record becomes a row; an item whose text has not arrived yet is
+     a row with no item, never a row that disappears. Filtering the ids by what the bank holds is
+     what made a reload shrink a twenty-item paper to two and take the wrong count with it. */
+  const rows = result.itemIds.map((id: string) => {
+    const it = bank.items.find((i: Item) => i.id === id) || null;
+    const a = result.answers[id] ?? null;
+    return { it, a, ok: it ? isCorrect(it, a) : false };
+  });
+  const items = rows.map((r) => r.it).filter(Boolean) as Item[];
+  const score = rows.filter((r) => r.it && r.ok).length;
+  const unread = rows.filter((r) => !r.it).length;
   const pct = Math.round((score / Math.max(1, rows.length)) * 100);
   const secs = Math.round((result.finishedAt - result.startedAt) / 1000);
   // never let a short attempt call itself a full simulation, even from an older saved result
@@ -2349,6 +2361,7 @@ function Results({ bank, result, go }: any) {
     : result.title;
   const bySection = new Map<string, { n: number; ok: number; name: string }>();
   rows.forEach((r) => {
+    if (!r.it) return;
     const meta = sectionMeta(result.track, r.it.section);
     const cur = bySection.get(meta.id) || { n: 0, ok: 0, name: meta.name };
     cur.n += 1; cur.ok += r.ok ? 1 : 0;
@@ -2366,6 +2379,13 @@ function Results({ bank, result, go }: any) {
           <Ring value={pct} label="score" size={150} />
           <div className="score-meta">
             <b>{score} of {rows.length} correct</b>
+            {unread > 0 && (
+              <span>
+                {unread} question{unread === 1 ? '' : 's'} could not be loaded, so
+                {unread === 1 ? ' it is' : ' they are'} counted in the paper but not marked. Reloading
+                the page once the bank has arrived shows {unread === 1 ? 'it' : 'them'}.
+              </span>
+            )}
             <span>{pct >= 70 ? 'At or above the usual pass line.' : 'Below the usual pass line. Review the wrong answers below.'}</span>
           </div>
         </div>
