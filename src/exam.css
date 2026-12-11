@@ -57,8 +57,13 @@
 
 /* ---------- body ---------- */
 .ex-body { flex: 1; display: flex; overflow: hidden; min-height: 0; }
+/* The gutter is a column of the delivery client this shell reproduces, and the element stays in the
+   markup so the body's structure still matches the reference. Nothing of ours has ever been put in
+   it, though, and from 900px up it was rendered: a 155px empty #F2F2F2 band down the left of every
+   NCLEX attempt, with the item pushed 155px right of the page's centre. The SNLE shell hides it
+   already (.ex-shell.snle .ex-gutter in motion.css); this stops the NCLEX shell drawing an empty
+   column at all, which is how it looked before the band was visible. */
 .ex-gutter { display: none; width: 155px; flex: none; background: #f2f2f2; }
-@media (min-width: 900px) { .ex-gutter { display: block; } }
 .ex-main { flex: 1; overflow: auto; padding: 22px 28px 36px; min-width: 0; }
 @media (min-width: 900px) { .ex-main { padding: 24px 34px 40px 30px; } }
 .ex-single { max-width: 880px; }
