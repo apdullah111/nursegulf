@@ -6,6 +6,9 @@ import './gallery.css';
 const DWELL = 4000;
 /** The scale a photograph drifts to across its hold. Small enough to read as breathing. */
 const DRIFT = 0.045;
+/** The crossfade, in milliseconds. It is declared in gallery.css; this is the same number so the
+    phase the DOM reports and the transition the eye sees cannot drift apart. */
+const FADE = 1000;
 
 type Shot = { src: string; alt?: string; credit?: string };
 
@@ -62,6 +65,8 @@ export function PhotoGallery({ photos, name }: { photos: Shot[]; name: string })
     document.addEventListener('visibilitychange', vis);
     let raf = 0;
     let last = performance.now();
+    let shownStep = -1;
+    let shownRunning: boolean | null = null;
     const tick = (now: number) => {
       const dt = Math.min(64, now - last);
       last = now;
@@ -70,6 +75,32 @@ export function PhotoGallery({ photos, name }: { photos: Shot[]; name: string })
       if (bar.current) bar.current.style.transform = `scaleX(${p.toFixed(3)})`;
       const im = imgs.current[idxRef.current];
       if (im) im.style.transform = `scale(${(1 + DRIFT * p).toFixed(4)})`;
+
+      /* Say what it is doing, on the element, so the motion can be confirmed without knowing which
+         node carries it. The first check of this component looked for a CSS animation inside .gal,
+         found none, and reported the gallery as motionless: the motion is written per frame, so it
+         has to be readable from the DOM or every future check repeats that. Written on the step
+         rather than the frame - a hundred writes a hold instead of four hundred - and no stylesheet
+         selects on these, so nothing is invalidated by them.
+           data-gal-moving    "1" while the loop is advancing, "0" when paused or off screen
+           data-gal-phase     "hold" or "dissolve" (the crossfade's last FADE milliseconds)
+           data-gal-progress  0 to 1 through the hold
+           data-gal-index     the photograph on show
+           data-gal-scale     the drift currently applied to it */
+      const step = Math.round(p * 100);
+      if (step !== shownStep) {
+        shownStep = step;
+        el.dataset.galIndex = String(idxRef.current);
+        el.dataset.galPhase = acc.current > DWELL - FADE ? 'dissolve' : 'hold';
+        el.dataset.galProgress = p.toFixed(2);
+        el.dataset.galScale = (1 + DRIFT * p).toFixed(3);
+      }
+      const running = onScreen.current && !paused.current && !document.hidden;
+      if (running !== shownRunning) {
+        shownRunning = running;
+        el.dataset.galMoving = running ? '1' : '0';
+      }
+
       if (acc.current >= DWELL) {
         acc.current = 0;
         const next = (idxRef.current + 1) % photos.length;
@@ -111,6 +142,7 @@ export function PhotoGallery({ photos, name }: { photos: Shot[]; name: string })
 
   return (
     <div className="gal" ref={frame} role="group" aria-roledescription="carousel" aria-label={`Photographs of ${name}`}
+      data-gal-moving="0" data-gal-phase="hold" data-gal-progress="0.00" data-gal-index="0"
       onPointerEnter={() => { paused.current = true; }} onPointerLeave={() => { paused.current = false; }}
       onFocusCapture={() => { paused.current = true; }} onBlurCapture={() => { paused.current = false; }}>
       {photos.map((p, i) => (

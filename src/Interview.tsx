@@ -216,7 +216,10 @@ function useInterviewKeys(items: any[]) {
     ensureInterviewKeys(latest.current);
     bump();
   }), []);
-  useEffect(() => { ensureInterviewKeys(items); }, [ids]);
+  /* One request for the page's keys is the page's job, not each card's: this hook runs once per
+     card, so calling the batch endpoint here asked for a batch of one, fifty times. The card asks
+     for its own key only, and the batch call below marks them pending so this costs nothing. */
+  useEffect(() => { items.forEach((i) => ensureInterviewKey(i)); }, [ids]);
 }
 
 /* ------------------------------------------------------------------ read */
@@ -469,6 +472,11 @@ const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection;
      collections carry items with options; the rest carry reported questions and no options, so
      there is nothing to ask and nothing to offer. Read stays everywhere. */
   const testCount = testable(c).length;
+  /* One request for the whole page's keys. Every card below asks for its own key, and this marks
+     them all pending before the cards mount, so a fifty-question collection is one POST rather than
+     fifty - the thing the batch endpoint exists for. */
+  const keyIds = (c.items || []).map((i: any) => interviewKeyOf(i)).join('|');
+  useEffect(() => { ensureInterviewKeys(c.items || []); }, [c.id, keyIds]);
   const tab = mode === 'test' && testCount > 0 ? 'test' : 'read';
   const n = itemsOf(c).length;
   /* The head a visitor ends up with carries the same numbers the page renders: the count comes from

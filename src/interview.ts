@@ -385,6 +385,10 @@ export function hydrateInterviewKey(item: any): boolean {
  * If that function is not deployed yet the first call says so, and this falls back to the
  * single-item path for the rest of the session - once, not once per card. */
 let batchUnavailable = false;
+/* A refusal is not a transport error. Signed out, ng_reveal answers 401, and falling back to one
+   request per item on a refusal is what turned a no into a flood: fifty more calls that can only be
+   refused again. The answer is remembered for the session and nothing else is asked. */
+let keysDenied = false;
 
 export function ensureInterviewKeys(items: any[]): Promise<void> {
   const want: any[] = [];
@@ -410,9 +414,13 @@ export function ensureInterviewKeys(items: any[]): Promise<void> {
     .then((r) => {
       /* 404 is PostgREST's "no such function": the batch is not deployed on this project yet. */
       if (r.status === 404) { batchUnavailable = true; return null; }
+      /* 401 and 403 are the project saying this reader may not have the keys. Asking again per item
+         cannot change that answer, so it is recorded and the rest of the session stays quiet. */
+      if (r.status === 401 || r.status === 403) { keysDenied = true; return null; }
       return r.ok ? r.json() : null;
     })
     .then((rows: any) => {
+      if (keysDenied) return undefined;
       if (!Array.isArray(rows)) return each();
       const byId = new Map<string, any>();
       for (const row of rows) {
@@ -441,6 +449,7 @@ export function ensureInterviewKeys(items: any[]): Promise<void> {
 }
 
 export function ensureInterviewKey(item: any): Promise<void> {
+  if (keysDenied) return Promise.resolve();
   const id = interviewKeyOf(item);
   if (!item || !item.id || ikeyLoaded.has(id)) {
     const held = ikeyCache.get(id);
