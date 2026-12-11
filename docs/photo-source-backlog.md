@@ -17,3 +17,10 @@ that clears it; nothing here is a build fault.
 
 Measured on the files in the tree on 11 Dec 2026, from the webp headers. When a wider
 source replaces one of these, regenerate its 320 and 640 variants and strike the row.
+
+## How a row is cleared
+
+A wider frame has to be the same building and traceable to the hospital. A stock photograph of a
+similar ward, or a frame from an unrelated hospital's page, is not a replacement: the card names
+this hospital, so the picture has to be this hospital. If no traceable wider frame exists, the row
+stays and the card keeps the honest smaller image.

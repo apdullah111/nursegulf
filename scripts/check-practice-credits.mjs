@@ -6,11 +6,12 @@
    usage: check-practice-credits.mjs [--selftest] */
 import fs from 'node:fs';
 import path from 'node:path';
+import { practiceSourcesHtml, PRACTICE_CREDIT_SENTENCE } from '../src/credits-practice.mjs';
 
-const SENTENCE = 'NurseGulf question developed with reference to this source.';
+const SENTENCE = PRACTICE_CREDIT_SENTENCE;
 const FORBIDDEN = /Adapted and rewritten|Adapted from/;
 
-export function problemsOf({ credits, bankIds, component, sources }) {
+export function problemsOf({ credits, bankIds, component, sources, shared, shell }) {
   const out = [];
   const anchors = new Set(credits.pages.map((p) => p.anchor));
   if (anchors.size !== credits.pages.length) out.push('duplicate anchors in the credit pages');
@@ -42,7 +43,19 @@ export function problemsOf({ credits, bankIds, component, sources }) {
   }
   credits.pages.forEach((p, i) => { if (!used.has(i)) out.push(`${p.anchor}: no item points at this page`); });
   for (const id of credits.held_out.items) if (id in credits.by_item) out.push(`${id}: held out of the credit build but credited`);
-  if (!component.includes(SENTENCE)) out.push('practiceCredit.tsx does not carry the fixed sentence');
+  /* The sentence lives in src/credits-practice.mjs, which both the React section and the served HTML
+     are built from. The component must take it from there rather than keep a second copy, and the
+     generated block must actually carry it. */
+  if (!String(shared || '').includes(SENTENCE)) out.push('src/credits-practice.mjs does not carry the fixed sentence');
+  if (!/from '\.\/credits-practice\.mjs'/.test(String(component || ''))) out.push('practiceCredit.tsx does not take the sentence from src/credits-practice.mjs');
+  if (!String(shell || '').includes(SENTENCE)) out.push('the served block does not carry the fixed sentence');
+  /* The block is generated from the same records the practice items are joined against, so a page
+     with no card in the served HTML is a reader being told nothing about work the site credits. */
+  const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  for (const p of credits.pages) {
+    if (!String(shell || '').includes(`id="${esc(p.anchor)}"`)) out.push(`${p.anchor}: the served block carries no card for this page`);
+    if (!String(shell || '').includes(esc(p.title))) out.push(`${p.anchor}: the served block does not name this page's title`);
+  }
   for (const [file, text] of Object.entries(sources)) if (FORBIDDEN.test(text)) out.push(`${file}: carries a forbidden modification sentence`);
   return out;
 }
@@ -55,16 +68,20 @@ function main() {
     for (const v of Object.values(b)) if (Array.isArray(v)) for (const it of v) if (it && it.id) bankIds.add(it.id);
   }
   const component = fs.readFileSync('src/practiceCredit.tsx', 'utf8');
+  const shared = fs.readFileSync('src/credits-practice.mjs', 'utf8');
+  const shell = practiceSourcesHtml(credits);
   const sources = {
     'src/credits-practice.json': JSON.stringify(credits),
     'src/practiceCredit.tsx': component,
     'src/Credits.tsx': fs.readFileSync('src/Credits.tsx', 'utf8'),
   };
-  const args = { credits, bankIds, component, sources };
+  const args = { credits, bankIds, component, sources, shared, shell };
   if (process.argv.includes('--selftest')) {
     const bad = [
       ['an id missing from the bank', { ...args, bankIds: new Set() }],
-      ['the sentence changed', { ...args, component: 'x' }],
+      ['the sentence changed', { ...args, shared: 'x' }],
+      ['the component keeping its own copy', { ...args, component: 'no import here' }],
+      ['a page with no card in the served block', { ...args, shell: practiceSourcesHtml({ pages: credits.pages.slice(1) }) }],
       ['the forbidden sentence', { ...args, sources: { f: 'Adapted and rewritten for NurseGulf.' } }],
       ['a held-out item credited', { ...args, credits: { ...credits, held_out: { ...credits.held_out, items: [Object.keys(credits.by_item)[0]] } } }],
       /* The public-domain allowance is narrow on purpose: no deed is allowed, but the claim still has

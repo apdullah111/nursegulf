@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "note": "One object per collection under collections. Adding a hospital is adding an object here and a logo file under logos/ - the app reads this file at runtime, so the live site picks it up without a rebuild. Every item carries origin ('account' when it comes from a published account of that hospital's interview, 'generic' when it is general preparation) and a source. See INTERVIEW-BANK.md.",
  "collections": [
   {
@@ -3559,23 +3559,25 @@
      },
      "judgment": "The algorithm carries the non-shockable branch and the adrenaline interval. It also lists the reversible causes to work through, and which of them is being treated at the bedside is the team leader's call."
     },
-    {
+        {
      "id": "al-nas-a3",
      "origin": "account",
      "prompt": "Return of spontaneous circulation is achieved after a shock. Which targets does the algorithm set for the period that follows?",
      "options": [
       "Ventilate to a saturation of 100% and a low carbon dioxide, to protect the brain",
-      "Aim for a saturation of 94 to 98% and a normal carbon dioxide, with a 12-lead ECG and treatment of the cause",
+      "Aim for a saturation of 94 to 98% and a carbon dioxide of 35 to 45 mmHg",
       "Aim for a saturation of 88 to 92% and keep the carbon dioxide high",
       "No blood gas targets apply: the blood pressure is the only thing to watch"
      ],
      "correct": 1,
-     "why": "After ROSC the algorithm asks for an ABCDE approach, a saturation of 94 to 98% with a normal PaCO2, a 12-lead ECG, identification and treatment of the cause, and targeted temperature management. Hyperoxia and a low carbon dioxide are the two errors that target range exists to prevent, and neither the blood pressure alone nor a deliberately low saturation is what the algorithm sets.",
+     "why": "After return of spontaneous circulation the oxygen target is a saturation of 94 to 98 per cent, or a PaO2 of 75 to 100 mmHg, and in a patient who needs mechanical ventilation the carbon dioxide is kept between 35 and 45 mmHg. Both hypoxaemia and hyperoxaemia are treated as harmful in this period, which is what the range exists to prevent: ventilating to 100 per cent with a low carbon dioxide is the error it is written against, and neither a deliberately low saturation nor watching the blood pressure alone meets the target.",
      "source": {
-      "label": "Resuscitation Council UK, Adult advanced life support algorithm (2021), p1, the after-ROSC box: \"Use an ABCDE approach\", \"Aim for SpO2 of 94–98% and normal PaCO2\", \"12-lead ECG\", \"Identify and treat cause\", \"Targeted temperature management\"; read 10 Dec 2026 (algorithm published for clinical use, no reuse terms stated)",
-      "url": "https://www.resus.org.uk/sites/default/files/2021-04/Adult%20Advanced%20Life%20Support%20Algorithm%202021.pdf"
+      "label": "Developments in Post-Resuscitation Care for Out-of-Hospital Cardiac Arrests in Adults (2023), open access under CC BY 4.0 as stated on the article page: \"it is recommended that patients maintain normoxaemia with an SpO2 of 94-98% or PaO2 of 75 to 100 mm Hg\" and \"Carbon dioxide is recommended to be kept from 35 to 45 mm Hg in patients requiring mechanical ventilation after ROSC\"; and Critical Care 2022, Ten rules for optimizing ventilatory settings and targets in post-cardiac arrest patients (https://link.springer.com/article/10.1186/s13054-022-04268-7), CC BY 4.0: \"recommended to titrate peripheral saturation of oxygen (SpO2) between 94 and 98%\"; read 11 Dec 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10143439/",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
      },
-     "judgment": "The algorithm carries the saturation range, the normal PaCO2 and the post-arrest checks. The temperature target, the sedation and the blood pressure target are set by the local post-arrest protocol, and the algorithm leaves them to it."
+     "judgment": "Both documents carry the saturation range and the carbon dioxide range for a ventilated post-arrest patient, and the second carries early PCI and temperature management as part of the same care. The temperature target, the sedation and the blood pressure target are set by the treating team, and the nurse titrates to what is prescribed and escalates when a target is not met."
     },
     {
      "id": "al-nas-a4",
@@ -3981,8 +3983,10 @@
      "correct": 1,
      "why": "The guideline runs a fixed-rate infusion at 0.1 units/kg/hour, and once the glucose falls below 14 mmol/L it adds a 10% dextrose infusion and considers reducing the insulin to 0.05 units/kg/hour, to avoid hypoglycaemia and hypokalaemia while the ketones are still being cleared. The infusion continues until the ketones are under 0.6 mmol/L with the venous pH above 7.3 or the bicarbonate over 18 mmol/L, so a normal glucose is not the end point: stopping the insulin there, increasing it, or moving to a sliding scale all lose the ketone clearance the infusion exists for.",
      "source": {
-      "label": "Joint British Diabetes Societies for Inpatient Care, The Management of Diabetic Ketoacidosis in Adults, JBDS 02, revised March 2023 (RCN endorsement ran to November 2023), p13: \"A fixed rate intravenous insulin infusion (FRIII) calculated on 0.1 units/per kilogram body weight is recommended\"; p14: \"Once the glucose drops to <14 mmol/L then in addition to adding a 10% dextrose infusion consider reducing the rate of intravenous insulin infusion to 0.05 units/kg/hr to avoid the risk of developing hypoglycaemia and hypokalaemia\"; p9: \"Continue FRIII until ketones less than 0.6 mmol/L, venous pH >7.3 and/or venous bicarbonate over 18 mmol/L\"; read 10 Dec 2026 (national guideline, no reuse terms stated)",
-      "url": "https://www.diabetes.org.uk/sites/default/files/2023-03/JBDS%2002%20DKA%20Guideline%20with%20qr%20code.pdf"
+      "label": "Joint British Diabetes Societies for Inpatient Care, The Management of Diabetic Ketoacidosis in Adults, JBDS 02, revised March 2023 (RCN endorsement ran to November 2023), p13: \"A fixed rate intravenous insulin infusion (FRIII) calculated on 0.1 units/per kilogram body weight is recommended\"; p14: \"Once the glucose drops to <14 mmol/L then in addition to adding a 10% dextrose infusion consider reducing the rate of intravenous insulin infusion to 0.05 units/kg/hr to avoid the risk of developing hypoglycaemia and hypokalaemia\"; p9: \"Continue FRIII until ketones less than 0.6 mmol/L, venous pH >7.3 and/or venous bicarbonate over 18 mmol/L\"; read 10 Dec 2026 (national guideline, CC BY-NC 4.0)",
+      "url": "https://www.diabetes.org.uk/sites/default/files/2023-03/JBDS%2002%20DKA%20Guideline%20with%20qr%20code.pdf",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/"
      },
      "judgment": "The guideline carries the rate, the dextrose trigger and the criteria for saying the DKA has resolved. The fluid rate and the potassium replacement are set by the same document's treatment boxes and by the prescriber; the nurse's part is the hourly glucose and ketones, the two-hourly potassium, and adding the dextrose at the right number."
     },
@@ -4053,7 +4057,7 @@
      "correct": 1,
      "why": "The chart sets the response by score: a total of 7 or more is the emergency response threshold, which means the registered nurse immediately informs the medical team at specialist registrar level or above, the patient gets an emergency assessment by a team with critical care competencies including advanced airway skills, the vital signs are monitored continuously, and transfer to a level 2 or 3 facility is considered. A total of 5 or more is the lower urgent response threshold with hourly observations and an urgent assessment, and a single parameter scoring 3 also requires the medical team to be told and to review, so no score of 7 is answered by a routine round or a four-hourly recheck.",
      "source": {
-      "label": "Royal College of Physicians, National Early Warning Score (NEWS) 2, Chart 4: clinical response to the NEWS trigger thresholds, p1: \"Total 7 or more Emergency response threshold ... Continuous monitoring of vital signs ... Registered nurse to immediately inform the medical team caring for the patient - this should be at least at specialist registrar level ... Emergency assessment by a team with critical care competencies, including practitioner(s) with advanced airway management skills ... Consider transfer of care to a level 2 or 3 clinical care facility, ie higher-dependency unit or ICU\"; \"Total 5 or more Urgent response threshold ... Minimum 1 hourly\"; \"3 in single parameter Minimum 1 hourly\"; read 10 Dec 2026 (Royal College of Physicians standard, no reuse terms stated)",
+      "label": "Royal College of Physicians, National Early Warning Score (NEWS) 2, Chart 4: clinical response to the NEWS trigger thresholds, p1: \"Total 7 or more Emergency response threshold ... Continuous monitoring of vital signs ... Registered nurse to immediately inform the medical team caring for the patient - this should be at least at specialist registrar level ... Emergency assessment by a team with critical care competencies, including practitioner(s) with advanced airway management skills ... Consider transfer of care to a level 2 or 3 clinical care facility, ie higher-dependency unit or ICU\"; \"Total 5 or more Urgent response threshold ... Minimum 1 hourly\"; \"3 in single parameter Minimum 1 hourly\"; read 10 Dec 2026 (Royal College of Physicians standard, no copyright restriction; acknowledgement required)",
       "url": "https://rcp.ac.uk/media/mrllczrj/news2-chart-4_clinical-response-to-news-trigger-thresholds_0.pdf"
      },
      "judgment": "The chart carries the score bands and the response each one requires. Which team is called, and how quickly it arrives, is set by the hospital's own escalation policy and by the rapid response team's calling criteria."
@@ -7000,7 +7004,7 @@
      },
      "judgment": "The protocol carries the signs that make rejection suspected, that a biopsy follows, and that treatment is decided with the consultant; that the nurse takes cultures and observations first and escalates is the nursing application, and no document in front of me carries that order as a sentence."
     },
-    {
+        {
      "id": "kfshrc-a2",
      "origin": "account",
      "prompt": "Forty-eight hours into treatment for lymphoma the potassium is 6.4, the uric acid is high and the urine output has fallen. What is your priority?",
@@ -7011,12 +7015,14 @@
       "Give allopurinol alone, because rasburicase cannot be used once treatment has started"
      ],
      "correct": 2,
-     "why": "A potassium of 6.4 with a high uric acid and falling urine output 48 hours into treatment is tumour lysis, and it kills through hyperkalaemia and acute kidney injury. The guideline's management of established clinical TLS is IV fluids, rasburicase and cardiac monitoring, and it says explicitly not to add potassium to the hydration fluids.",
+     "why": "A potassium of 6.4 mmol/L with a high uric acid and a falling urine output 48 hours into treatment is tumour lysis syndrome, and it is the hyperkalaemia that kills, through arrhythmia. The review recommends cardiac monitoring once the potassium rises more than 25 per cent above baseline or reaches 6 mmol/L, alongside the standard treatment for hyperkalaemia, and puts hydration and rasburicase at the centre of managing established tumour lysis. Giving potassium-containing fluid in that picture adds to the abnormality being treated, and waiting for the next scheduled bloods delays treatment that is already indicated.",
      "source": {
-      "label": "NHS Scotland North SACT Guidelines, NOS-STG-007 Management of Tumour Lysis Syndrome in Adult Patients (version 2), p4: \"Management of established clinical TLS involves: IV fluids, rasburicase, cardiac monitoring\" and p6: \"Do not add potassium to hydration fluids\"; read 10 Dec 2026 (NHS guideline, no reuse terms stated)",
-      "url": "https://www.nhsscotlandnorth.scot/uploads/tinymce/NCA/SACT%20Guidelines/NOS-STG-007_Tumour%20lysis%20syndrome_version%202.pdf"
+      "label": "Biomedicines 2022, Tumor Lysis Syndrome: An Endless Challenge in Onco-Nephrology, open access under CC BY 4.0 as stated on the article page: \"When potassium value increases with more than 25% compared to baseline value or when kalemia reaches 6 mmol/L, cardiac monitoring is recommended, altogether with the standard treatment\"; hyperkalaemia is described as inducing \"life threatening arrhythmias\"; hydration and rasburicase are set out as the prophylactic and treatment mainstays; read 11 Dec 2026",
+      "url": "https://www.mdpi.com/2227-9059/10/5/1012",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
      },
-     "judgment": "The guideline carries the laboratory thresholds, the management of established TLS and the instruction not to add potassium; that the nurse escalates and monitors rather than prescribing is the scope line, and the drug choice and dose are the prescriber's."
+     "judgment": "The review carries the monitoring threshold, the standard treatment for hyperkalaemia and the place of hydration and rasburicase. Which agent is given and at what dose is the prescriber's decision; the nurse's part is to recognise the threshold, start the monitoring, keep the fluid balance and escalate."
     },
     {
      "id": "kfshrc-a3",
@@ -7031,12 +7037,14 @@
      "correct": 1,
      "why": "The grading puts fever alone at grade 1. Hypotension that does not require a vasopressor, with hypoxia that needs only low-flow nasal cannula, is grade 2; grade 3 begins when a vasopressor or high-flow oxygen is needed. The grade is set by the more severe of the two events, hypotension or hypoxia.",
      "source": {
-      "label": "Cancer Institute NSW, eviQ, Cytokine release syndrome (CRS) ASTCT grading table, reproducing Lee DW et al., ASTCT Consensus Grading for Cytokine Release Syndrome and Neurologic Toxicity Associated with Immune Effector Cells, Biol Blood Marrow Transplant 2019;25(4):625-638: grade 1 fever with no hypotension or hypoxia, grade 2 hypotension not requiring vasopressors and/or hypoxia requiring low-flow nasal cannula, grade 3 a vasopressor or high-flow oxygen; read 10 Dec 2026 (web table, no reuse terms stated)",
-      "url": "https://www.eviq.org.au/dose-mod-gradings/standard-ctcae/cytokine-release-syndrome-crs-astct"
+      "label": "Cancer Institute NSW, eviQ, Cytokine release syndrome (CRS) ASTCT grading table, reproducing Lee DW et al., ASTCT Consensus Grading for Cytokine Release Syndrome and Neurologic Toxicity Associated with Immune Effector Cells, Biol Blood Marrow Transplant 2019;25(4):625-638: grade 1 fever with no hypotension or hypoxia, grade 2 hypotension not requiring vasopressors and/or hypoxia requiring low-flow nasal cannula, grade 3 a vasopressor or high-flow oxygen; read 10 Dec 2026 (web table, CC BY-NC 4.0)",
+      "url": "https://www.eviq.org.au/dose-mod-gradings/standard-ctcae/cytokine-release-syndrome-crs-astct",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/"
      },
      "judgment": "The table carries the grade definitions and the rule that the more severe event sets the grade; which treatment follows a given grade is set by the local CAR-T protocol, not by the grading table, and this item does not test that."
     },
-    {
+        {
      "id": "kfshrc-a4",
      "origin": "account",
      "prompt": "A ventilated patient's peak pressures are climbing, the trachea is deviated, breath sounds are absent on one side and the blood pressure is falling. What do you do?",
@@ -7047,12 +7055,14 @@
       "Turn the patient and recheck the blood pressure before escalating"
      ],
      "correct": 2,
-     "why": "Tension pneumothorax is a clinical diagnosis that should not need a chest X-ray, and the guideline says it mandates prompt decompression. Waiting for imaging, or treating it as a blocked tube and suctioning first, costs the patient time in an arrest that is often a PEA arrest.",
+     "why": "The findings in the stem are the picture of a tension pneumothorax, and the recommended immediate management is needle decompression followed by the insertion of an intercostal chest drain. Waiting for a portable film, or treating it as a blocked tube and suctioning, spends time the patient does not have.",
      "source": {
-      "label": "Irish Association for Emergency Medicine, Clinical Guideline: Management of patients with tension pneumothorax in the emergency department, version 1 January 2019, p3: \"Tension pneumothorax is a clinical diagnosis and should not require a chest X-ray to diagnose. This is a respiratory emergency and mandates prompt decompression\"; read 10 Dec 2026 (clinical guideline, no reuse terms stated)",
-      "url": "https://iaem.ie/wp-content/uploads/2019/04/IAEM-Clinical-Guideline-PTx-18042019.pdf"
+      "label": "World Journal of Emergency Surgery 2025, Meta-analysis of the optimal needle length and decompression site for tension pneumothorax, open access under CC BY 4.0 as stated on the article page: \"Tension pneumothorax (TP) is a life-threatening condition. The immediate recommended management is needle decompression (ND), followed by the insertion of an intercostal chest drain\"; read 11 Dec 2026",
+      "url": "https://link.springer.com/article/10.1186/s13017-025-00613-7",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
      },
-     "judgment": "The guideline carries the clinical-diagnosis rule and the mandate for prompt decompression; that the nurse calls for help, prepares the equipment and stays rather than performing the decompression is the scope line between nursing and medical practice."
+     "judgment": "The review carries needle decompression as the immediate management with the chest drain after it. That the nurse calls for urgent help, prepares for the decompression and stays with the patient rather than performing it is the scope line between nursing and medical practice; the site and the needle length are the operator's decision."
     },
     {
      "id": "kfshrc-a5",
@@ -7067,7 +7077,7 @@
      "correct": 1,
      "why": "The immediate interventions are performed by the nurse and in this order: sit the patient up with the head of the bed at least 45 degrees, loosen or remove clothing and binders, then survey for the trigger, starting with the bladder. With a catheter in place that means checking the whole length for kinks, folds and obstruction and correcting it. Removing the trigger is the treatment, and lying the patient flat makes the pressure worse.",
      "source": {
-      "label": "Washington State Department of Health, Trauma Rehabilitation Clinical Guideline: Autonomic Dysreflexia, p4, \"Immediate initial interventions (performed by nurse, family, or provider)\": \"Sit the patient up if supine... head of bed elevated at least 45 degrees\", \"loosen or remove any clothing, diaper, abdominal binder\", and for a catheter in place \"check the system along the entire length for kinks, folds, constrictions or obstructions, and correct problem if found\"; read 10 Dec 2026 (state health department guideline, no reuse terms stated)",
+      "label": "Washington State Department of Health, Trauma Rehabilitation Clinical Guideline: Autonomic Dysreflexia, p4, \"Immediate initial interventions (performed by nurse, family, or provider)\": \"Sit the patient up if supine... head of bed elevated at least 45 degrees\", \"loosen or remove any clothing, diaper, abdominal binder\", and for a catheter in place \"check the system along the entire length for kinks, folds, constrictions or obstructions, and correct problem if found\"; read 10 Dec 2026 (state health department guideline, public information, credit requested)",
       "url": "https://doh.wa.gov/sites/default/files/legacy/Documents/Pubs/530237.pdf"
      },
      "judgment": "The guideline carries the position, the loosening and the bladder-first survey in that order, and assigns those steps to the nurse; which antihypertensive is given and when is the prescriber's decision, and the guideline lists first-line medicines separately."
@@ -7642,7 +7652,7 @@
    "photo_page": "https://royalehayat.com/",
    "photo_what": "an anaesthetist at work beside a patient",
    "photos": [
-        {
+    {
      "src": "photos/royale-hayat-hospital.webp",
      "caption": "The Royale Hayat Hospital building in Jabriya, the hospital's name on the blue glass front",
      "alt": "A hospital building of blue glass and white panels carrying the Royale Hayat Hospital name and logo, cars parked in front under a clear sky",
@@ -8919,7 +8929,7 @@
    "notes": [],
    "rank": 6,
    "photos": [
-        {
+    {
      "src": "photos/al-seef-hospital.webp",
      "caption": "Al Seef Hospital’s tower on Belajat Street in Salmiya, photographed from the street",
      "alt": "A curved tower with a dark glass sweep up one side and white balcony floors on the other, a palm and the road in front",
@@ -11655,23 +11665,25 @@
      },
      "judgment": "The guideline carries the order of the primary survey and the bleeding-control steps. Who does what in the team, and which patients are taken to a major trauma centre, are set by the trauma network's protocol rather than by this recommendation."
     },
-    {
+        {
      "id": "kamc-riyadh-a2",
      "origin": "account",
      "prompt": "A patient arrives with central chest pain and the ECG shows ST-segment elevation. What does the guideline direct?",
      "options": [
       "Wait for the troponin result before starting any treatment",
-      "Assess eligibility for reperfusion immediately, deliver it as quickly as possible, and give a single loading dose of 300 mg aspirin unless there is clear evidence of allergy",
+      "Assess eligibility for reperfusion immediately, deliver it as quickly as possible, and start aspirin",
       "Give aspirin 75 mg daily and admit for a ward bed",
       "Give a fibrinolytic before arrival at the catheter laboratory to everyone with ST elevation"
      ],
      "correct": 1,
-     "why": "The guideline says to assess eligibility for coronary reperfusion therapy immediately, to deliver that reperfusion as quickly as possible, and to offer a single loading dose of 300 mg aspirin as soon as possible unless there is clear evidence of allergy. It also says not to offer routine glycoprotein IIb/IIIa inhibitors or fibrinolytic drugs before arrival at the catheter laboratory to people with acute STEMI for whom primary PCI is planned. So a troponin is not the gate to treatment, 75 mg is a maintenance dose rather than the loading dose, and a fibrinolytic is not given to everyone on the way to primary PCI.",
+     "why": "The review's position is that mechanical reperfusion with primary PCI is preferred over fibrinolysis when PCI can be performed within 120 minutes of diagnosis, and that fibrinolysis is used when the time from first medical contact to PCI is expected to exceed that window. The review names aspirin and a P2Y12 inhibitor as the antiplatelet agents used during primary angioplasty. So a troponin is not the gate to treatment, giving 75 mg daily and admitting for a ward bed is neither reperfusion nor acute treatment, and a fibrinolytic is not given to everyone on the way to the catheter laboratory.",
      "source": {
-      "label": "NICE NG185, Acute coronary syndromes, p6: \"1.1.1 Immediately assess eligibility (irrespective of age, ethnicity or sex) for coronary reperfusion therapy ... in people with acute ST-segment elevation myocardial infarction (STEMI)\"; \"1.1.3 Deliver coronary reperfusion therapy ... as quickly as possible for eligible people with acute STEMI\"; \"1.1.4 Offer people with acute STEMI a single loading dose of 300 mg aspirin as soon as possible unless there is clear evidence that they are allergic to it\"; \"1.1.5 Do not offer routine glycoprotein IIb/IIIa inhibitors or fibrinolytic drugs before arrival at the catheter laboratory to people with acute STEMI for whom primary PCI is planned\"; read 10 Dec 2026 (NICE guideline, UK, no reuse terms stated)",
-      "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477"
+      "label": "Journal of Clinical Medicine 2025, State of the Art of Primary PCI: Present and Future, open access under CC BY 4.0 as stated on the article page: \"Mechanical reperfusion with a pPCI strategy is preferred over fibrinolysis given PCI can be performed within 120 min from diagnosis\"; \"When the point from first medical contact to PCI is anticipated to surpass the time window, reperfusion using fibrinolytics is recommended\"; aspirin named as the antiplatelet used during primary angioplasty; read 11 Dec 2026",
+      "url": "https://www.mdpi.com/2077-0383/14/2/653",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
      },
-     "judgment": "The guideline carries the reperfusion assessment, the aspirin loading dose and the instruction not to give a fibrinolytic before the catheter laboratory when primary PCI is planned. Which reperfusion route is chosen, and the rest of the drug therapy, are the cardiology team's decisions."
+     "judgment": "The review carries the 120-minute preference for primary PCI, the fibrinolytic fallback when the window cannot be met, and aspirin as the antiplatelet backbone. Which route is chosen, the loading dose and the rest of the drug therapy are the cardiology team's decisions; the nurse's part is to get the patient assessed and treated without delay."
     },
     {
      "id": "kamc-riyadh-a3",
@@ -17512,7 +17524,7 @@
      },
      "judgment": "The guideline carries the definition, the 60-minute rule and the instruction not to wait for the count; that the family is told to come in now rather than treat at home is the nursing application of it."
     },
-    {
+        {
      "id": "h57357-a2",
      "origin": "generic",
      "prompt": "Halfway through a vincristine infusion through a peripheral cannula the child cries out that the arm is burning and the site is swollen. What do you do first?",
@@ -17523,12 +17535,14 @@
       "Take the cannula out at once and put a warm pack on the site"
      ],
      "correct": 1,
-     "why": "The sequence is to stop the drug immediately, leave the cannula or line in place, disconnect the tubing and aspirate as much of the drug as possible with a new syringe, and only then remove a peripheral cannula. Flushing pushes more drug into the tissue, and taking the cannula out first throws away the route for aspiration.",
+     "why": "The algorithm in the review runs in this order: stop the infusion immediately and leave the cannula or catheter in place, aspirate as much of the extravasated drug as possible through the existing cannula with a syringe, then disconnect the tubing while keeping the cannula in place, mark the area and apply the compress the drug calls for. Slowing the infusion and carrying on does not stop the leakage, flushing pushes more drug into the tissue, and taking the cannula out first throws away the route the aspiration needs.",
      "source": {
-      "label": "Royal Cornwall Hospitals NHS Trust, Extravasation of Systemic Anti-Cancer Therapy (SACT) in Children Clinical Guideline v5.0 (May 2025), p7: \"Stop the administration of the cytotoxic drug immediately, leaving the cannula/line in place\" and \"Attempt to aspirate as much drug as possible with a new syringe\"; read 10 Dec 2026 (NHS trust guideline, no reuse terms stated)",
-      "url": "https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/Clinical/Paediatrics/Chemotherapy/ExtravasationOfSystemicAntiCancerTherapySACTInChildrenClinicalGuideline.pdf"
+      "label": "Cancers 2024, Exploring Extravasation in Cancer Patients, open access under CC BY 4.0 as stated on the article page, Vesicant Extravasation Management Algorithm: \"Stop the infusion: Immediately stop the infusion and leave the IV cannula or catheter in place. Aspirate the vesicant: Use a syringe to gently aspirate as much of the extravasated drug as possible through the existing IV cannula. Disconnect IV tubing: Disconnect the IV tubing while keeping the needle or cannula in place. Mark the area\"; read 11 Dec 2026",
+      "url": "https://www.mdpi.com/2072-6694/16/13/2308",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
      },
-     "judgment": "The guideline carries the sequence and the reason for each step; which antidote and whether heat or cold follows is set by the drug's classification in the same document, not by nursing judgment."
+     "judgment": "The review carries the sequence and the reason for each step. Which antidote follows and whether heat or cold is used is set by the drug's classification, which the same document defers to a table rather than to nursing judgment; the nurse stops the infusion, aspirates, marks the area and escalates."
     },
     {
      "id": "h57357-a3",

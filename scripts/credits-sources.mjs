@@ -11,7 +11,7 @@
  * its own. A set can be half sourced, which is why an entry with no label is skipped rather than
  * rendered as an empty row.
  */
-const TERMS = /(cc\s*by|cc0|public domain|open government licen[cs]e|licen[cs]e|copyright|\u00a9|all rights|reuse|prohibit|duplication|terms unresolved)/i;
+const TERMS = /(cc\s*by|cc0|public domain|open government licen[cs]e|licen[cs]e|copyright|\u00a9|all rights|reuse|prohibit|duplication|terms unresolved|public information|no copyright restriction)/i;
 
 export function licenceOf(label) {
   for (const g of label.match(/\(([^()]*)\)/g) || []) if (TERMS.test(g)) return g.slice(1, -1);
