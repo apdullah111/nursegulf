@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { PracticeCredit } from './practiceCredit';
+import { InHouseNote, PracticeCredit, practiceCreditOf } from './practiceCredit';
 import { Answer, Item, bowtieBuckets, isCorrect, matrixColumns, matrixRows } from './bank';
 import { ItemView } from './ItemView';
 import { useItemKeys } from './keys';
@@ -333,7 +333,11 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
         </section>
       )}
 
-      <PracticeCredit id={it.id} />
+      {practiceCreditOf(it.id) || (it.sources || []).some((s: any) => String(s?.url || '').trim()) ? (
+        <PracticeCredit id={it.id} />
+      ) : (
+        <InHouseNote />
+      )}
 
       <p className="rv-foot">
         {title ? title + ' · ' : ''}Question {n} of {total} · {it.section.replace(/_/g, ' ')}

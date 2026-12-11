@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { PracticeCredit, practiceCreditOf } from './practiceCredit';
+import { InHouseNote, PracticeCredit, practiceCreditOf } from './practiceCredit';
 import { Answer, Item, bowtieBuckets, bowtieColumns, highlightAsked, isCorrect, matrixColumns, matrixRows } from './bank';
 import { useItemKeys } from './keys';
 
@@ -619,10 +619,12 @@ export function Explanations({ item }: { item: Item }) {
       )}
       {/* Where this item came from, when it came from somewhere: one quiet line under the
           explanation, because the reader wants the answer first and the provenance second. An item
-          with no source renders nothing here at all - no empty line, no placeholder - since a gap
-          printed on every unsourced item would announce an unfinished bank on every question.
-          The shape and the licence rule live in scripts/source-line.mjs. */}
-      {credited ? <PracticeCredit id={item.id} /> : null}
+          with no external source now says that in one line instead of rendering nothing: the bank is
+          mostly written in-house, and a reader shown nothing cannot tell an in-house item from a
+          sourced one whose credit failed to arrive. The in-house line carries no link and no licence,
+          because there is nothing to link to. The shape and the licence rule for the sourced tier
+          live in scripts/source-line.mjs. */}
+      {credited ? <PracticeCredit id={item.id} /> : realSources.length ? null : <InHouseNote />}
       {realSources.map((s, i) => (
         <p className="note expl-src" key={i}>
           {s.kind === 'policy' ? 'Local policy \u00b7 ' : realSources.length > 1 ? `Source ${i + 1}: ` : 'Source: '}

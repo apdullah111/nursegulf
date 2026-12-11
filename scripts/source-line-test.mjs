@@ -154,14 +154,26 @@ if (!fs.existsSync(SSR)) {
   const files = fs.readdirSync(bankDir).filter((f) => /^batch-.*\.json$/.test(f)).sort();
   let items = 0, declaredTotal = 0, renderedTotal = 0, sourcedItems = 0, emptyRendered = 0;
   const mismatched = [];
+  const unlabelled = [];
   const firstSingle = [];
   let twoSource = null;
-  const count = (html) => (html.match(/class="note expl-src"/g) || []).length;
+  /* Two kinds of line share the .expl-src block since the provenance tiers landed: a real citation,
+     which carries the credit and the licence, and the in-house statement, which carries neither and
+     is marked data-practice-inhouse. They are counted apart, because the rule this check enforces is
+     about citations: a cited item must print exactly the blocks its data declares, and an item with
+     no source must print the in-house line instead of nothing. An item that declares a source object
+     but has no credit record is the one exception - it prints neither, because labelling it in-house
+     would be a claim about its origin that nobody has checked. */
+  const count = (html) => (html.match(/class="note expl-src"(?![^>]*data-practice-inhouse)/g) || []).length;
+  const countInHouse = (html) => (html.match(/data-practice-inhouse/g) || []).length;
   for (const f of files) {
     for (const it of JSON.parse(fs.readFileSync(path.join(bankDir, f), 'utf8')).items || []) {
       items++;
       const declared = declaredSourceCount(it);
-      const rendered = count(renderExplanations(it));
+      const html = renderExplanations(it);
+      const rendered = count(html);
+      const inHouse = countInHouse(html);
+      const declaresSourceObject = !!(it.source || it.sources || it.licence);
       declaredTotal += declared;
       renderedTotal += rendered;
       if (declared) {
@@ -171,12 +183,17 @@ if (!fs.existsSync(SSR)) {
       if (it.id === 'nclex-0007') twoSource = `${it.id} ${rendered} rendered / ${declared} declared`;
       if (rendered !== declared) mismatched.push(`${it.id}: ${rendered} rendered, ${declared} declared`);
       if (!declared && rendered) emptyRendered++;
+      /* The in-house statement belongs on the unsourced items and nowhere else. */
+      if (!declared && !declaresSourceObject && inHouse !== 1) unlabelled.push(`${it.id}: ${inHouse} in-house line(s) on an item with no source`);
+      if (!declared && declaresSourceObject && inHouse) unlabelled.push(`${it.id}: in-house line on an item that declares a source but has no credit record`);
+      if (declared && inHouse) unlabelled.push(`${it.id}: in-house line on a cited item`);
     }
   }
   if (mismatched.length) {
     fail('coverage', `${mismatched.length} of ${items} item(s) render a different number of source blocks than their data declares: ${mismatched.slice(0, 8).join('; ')}${mismatched.length > 8 ? '; ...' : ''}`);
   }
   if (declaredTotal !== renderedTotal) fail('coverage-total', `${declaredTotal} source block(s) declared across the bank, ${renderedTotal} rendered`);
+  if (unlabelled.length) fail('tier-line', `${unlabelled.length} item(s) print the wrong provenance line: ${unlabelled.slice(0, 8).join('; ')}${unlabelled.length > 8 ? '; ...' : ''}`);
   console.log(`source-line: the item page renders ${renderedTotal} source block(s) for the ${declaredTotal} the bank declares, over ${items} item(s) and ${sourcedItems} with a citation`);
   if (firstSingle.length) console.log(`  single-source items: ${firstSingle.join(', ')}`);
   if (twoSource) console.log(`  two-source test case: ${twoSource}`);
@@ -189,4 +206,4 @@ if (failures.length) {
   console.error(`\nsource-line: FAILED - ${failures.length} problem(s).`);
   process.exit(1);
 }
-console.log(`source-line: ok - ${fixtureCount} fixture(s) pinned, and every source block the bank declares is a block the item page renders, with nothing printed for an item that has none.`);
+console.log(`source-line: ok - ${fixtureCount} fixture(s) pinned, every source block the bank declares is a block the item page renders, and every item with no source says so in-house instead of printing nothing.`);

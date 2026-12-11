@@ -1925,6 +1925,15 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
           here, because it is already in the chooser directly below. */}
       <h1 className="sr-only">{sectionId === 'all' ? 'Practice questions' : 'Practice questions · ' + meta.name}</h1>
       {chooser}
+      {/* The practice page is where a reader meets both tiers of item, so it says which is which
+          once, in the reader's line of sight rather than in a footer. A question either credits the
+          source it was developed with reference to, or says it was written in-house to the SNLE
+          blueprint; neither half claims a citation for the in-house tier. */}
+      <p className="note practice-tier">
+        Every question here is one of two kinds: developed with reference to a cited source, credited
+        under that source's licence where the question is answered, or written in-house to the SNLE
+        blueprint with no external source. The question itself says which.
+      </p>
       {/* The section name was repeated here and in the chooser directly above it, and the item type
           was the raw field value ("mcq", "sata"), which reads as a database dump. The row now says
           where you are in the set, how hard the item is, and what kind of item it is, in words. */}
