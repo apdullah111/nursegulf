@@ -21,6 +21,9 @@ unknown the card says so. An unknown date is honest; a wrong one costs a student
 | `deadline_date` | ISO date, only when the cited page states that exact date. |
 | `deadline_source` | the page that states the deadline. Defaults to `url` when absent. |
 | `deadline_quote` | the sentence on that page that carries the claim, copied exactly. The daily job looks for it. |
+| `link_state` | `live` when the cited page answered this sweep, `dead` when it answered 404 or 410. A dead page keeps the date it last stated and loses the outbound link: the card says the funder's page no longer exists rather than sending a reader to it. A refusal (401/403/406/429/451/503) is not a death and changes neither field. |
+| `link_dead_url` | the page that answered 404 or 410, cleared as soon as it answers 200 again. |
+| `link_checked` | the day `link_state` was last set, either way. |
 | `last_checked` | the last sweep that confirmed the entry. The detail page prints it as "Page checked <date>". It only moves when a sweep actually confirmed something. |
 | `check_status` | the last sweep's verdict: `verified`, `no_date`, `blocked`, `unreachable`, `unparsed`, `date_mismatch`, `quote_missing`. |
 | `deadline_previous` | set when a date is withdrawn: the text, date and quote as they were, and when they were last seen. |
@@ -31,6 +34,12 @@ unknown the card says so. An unknown date is honest; a wrong one costs a student
 is before 5 a.m. in Cairo all year (04:00 in winter, 05:00 in summer). It commits `main` only
 when an entry's state or check date moved, then copies the same file to `public/scholarships/`
 on the `source` branch so a rebuild cannot revert it.
+
+A page that answers 404 or 410 has gone, not refused. The entry keeps the date it last stated, its
+old `last_checked`, and it carries `link_state: dead` with the url and the date. The card then shows
+the date and no outbound link, because a reader sent to a page that no longer exists learns nothing
+and the site promised him a source. A 401/403/406/429/451/503 is a refusal and is retried with the
+link intact; a timeout is not a death either. Only 404 and 410 take the link away.
 
 One rule for every file in this feed, and it is the rule that cost a day on 8 December: the two
 copies move in the same change, and a change that leaves them different is incomplete.
