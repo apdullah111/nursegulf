@@ -108,9 +108,9 @@
    "stem": "A 72-year-old man with heart failure is breathless, cannot lie flat and has pink frothy sputum. Which cues are the priority?",
    "options": [
     "SpO2 of 84% with pink frothy sputum and a respiratory rate of 34/min",
-    "A blood pressure of 168/96 mmHg",
-    "A weight gain of 3 kg since the last clinic visit",
-    "A heart rate of 118/min"
+    "A blood pressure of 168/96 mmHg with a heart rate of 118/min and a 3 kg weight gain",
+    "A weight gain of 3 kg since the last clinic visit with pitting oedema",
+    "A heart rate of 118/min with a pressure of 168/96 mmHg and pitting oedema"
    ],
    "explanation_correct": "Severe hypoxaemia with frothy sputum and a high respiratory rate means fluid is filling the alveoli, which is immediately life threatening. The raised pressure, the weight gain and the tachycardia are important parts of the picture but not the cue that demands the fastest action.",
    "explanations_wrong": {
@@ -135,10 +135,10 @@
    "item_type": "case_study",
    "stem": "The client is sitting upright, gasping and producing pink frothy sputum after a high-salt meal. What do these findings show?",
    "options": [
-    "He has developed pneumonia from aspiration",
+    "He has developed pneumonia from aspirating his meal, so antibiotics should start",
     "Fluid has moved into the alveoli because of volume overload in heart failure",
-    "He is having a panic attack after the celebration",
-    "His beta blocker has caused bronchospasm"
+    "He is having a panic attack after the celebration, which explains the frothy sputum",
+    "His beta blocker has caused bronchospasm, which is why he cannot lie flat"
    ],
    "explanation_correct": "A salty meal increased volume, the failing heart could not move it forward, and the pressure backed up into the lungs, producing alveolar fluid with frothy pink sputum. Pneumonia gives fever and purulent sputum, panic does not produce frothy sputum at 84% saturation, and bronchospasm gives wheeze rather than crackles with pink froth.",
    "explanations_wrong": {
@@ -219,10 +219,10 @@
    "item_type": "case_study",
    "stem": "One hour later the SpO2 is 93% on 4 L/min, the respiratory rate is 24/min and the urine output is 300 mL since the diuretic. Which action does the nurse take?",
    "options": [
-    "Giving a further bolus of IV fluid for the tachycardia",
+    "Giving a further bolus of intravenous fluid because the heart rate is still above 100/min",
     "Continuing the treatment and monitoring the response with output and repeat observations",
-    "Removing the catheter because the output is adequate",
-    "Stopping the oxygen because the saturation has improved"
+    "Removing the urinary catheter now that the output is adequate and measurement can stop",
+    "Stopping the oxygen now that the saturation is above 90% and he is less breathless"
    ],
    "explanation_correct": "Improving saturation with a good diuretic response shows the treatment is working, so it continues with monitoring of output, weight and observations. Stopping oxygen removes support he still needs, a fluid bolus would undo the diuresis, and the catheter is still needed for accurate output measurement.",
    "explanations_wrong": {
@@ -247,10 +247,10 @@
    "item_type": "case_study",
    "stem": "The next morning he is breathless only on exertion, SpO2 is 96% on 2 L/min, he has lost 2.5 kg and the crackles are at the bases only. Which evaluation is correct?",
    "options": [
-    "The weight loss means the diuretic should be stopped",
-    "The crackles mean he has developed pneumonia",
+    "The weight loss shows the diuretic has worked, so it can be stopped and his diet resumed",
+    "The crackles at the bases mean he has developed a chest infection on top of the heart failure",
     "The fluid overload is resolving, and teaching about sodium and daily weights is the next priority",
-    "He is cured and can return to his usual diet"
+    "He is back to his usual state, so he can return to his usual diet and stop daily weights"
    ],
    "explanation_correct": "A 2.5 kg diuresis with clearing crackles and better oxygenation shows resolution, and preventing a recurrence depends on sodium awareness and daily weights at home. A return to his usual diet invites another episode, stopping the diuretic would allow reaccumulation, and basal crackles are consistent with resolving oedema rather than a new infection.",
    "explanations_wrong": {

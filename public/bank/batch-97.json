@@ -65,9 +65,9 @@
    "item_type": "case_study",
    "stem": "Which findings show that this is anaphylaxis rather than a local reaction?",
    "options": [
-    "A heart rate of 128/min with a temperature of 36.9 C",
-    "Widespread raised hives over the chest and arms",
-    "Restlessness and fear after the sting",
+    "A heart rate of 128/min with a temperature of 36.9 C and a respiratory rate of 28/min",
+    "Widespread raised hives over the chest and arms with itching at the sting site",
+    "Restlessness and fear after the sting with a heart rate of 128/min",
     "Swelling of the lips and tongue with a hoarse voice and a falling blood pressure"
    ],
    "correct_index": 3,
@@ -93,10 +93,10 @@
    "item_type": "case_study",
    "stem": "Which explanation fits the falling blood pressure and the wheeze?",
    "options": [
-    "Her blood pressure fell because she has been lying in the garden",
+    "Her blood pressure fell because she lay in the garden in the sun and became dehydrated",
     "A widespread immune reaction has dilated the blood vessels and narrowed the airways",
-    "She is hyperventilating because she is frightened of bees",
-    "The sting has caused a local infection that is now spreading"
+    "She is hyperventilating because she is frightened of bees, which explains the wheeze",
+    "The sting has caused a local infection that is spreading and dropping her pressure"
    ],
    "correct_index": 1,
    "explanation_correct": "Anaphylaxis releases mediators that widen vessels throughout the body and constrict the airways, which explains both findings together.",
@@ -178,9 +178,9 @@
    "stem": "After the first dose her voice is quieter and the wheeze is louder, with an SpO2 of 86%. What should the nurse do first?",
    "options": [
     "Call for urgent airway help and prepare for a repeat dose as prescribed",
-    "Sit her fully upright and encourage slow breathing",
-    "Give the antihistamine and reassess in ten minutes",
-    "Document the response and continue to monitor"
+    "Sit her upright and encourage her to breathe slowly until the wheeze settles",
+    "Give the prescribed antihistamine and reassess her voice in ten minutes",
+    "Document the response to the dose and continue to monitor her saturation"
    ],
    "correct_index": 0,
    "explanation_correct": "A quieter voice with a louder wheeze and falling saturation means the airway is worsening, so help is called and repeat treatment prepared.",
@@ -205,9 +205,9 @@
    "item_type": "case_study",
    "stem": "Two hours later her lips are normal, the wheeze has gone and her pressure is 118/72 mmHg. Which evaluation is correct?",
    "options": [
-    "She is fully recovered and can go home without advice",
-    "The reaction has failed to respond and more adrenaline is needed now",
-    "She needs no further teaching because the sting was accidental",
+    "She is fully recovered now the swelling has gone and can go home without advice",
+    "The reaction has failed to respond, so a further dose of adrenaline is needed now",
+    "She needs no further teaching because the sting was accidental and unpreventable",
     "The reaction is controlled, but she needs observation because symptoms can return"
    ],
    "correct_index": 3,
@@ -627,10 +627,10 @@
    "item_type": "cloze",
    "stem": "A client is given a rapid acting insulin at mealtime. The nurse watches most closely for hypoglycaemia:",
    "options": [
-    "Only when he skips his evening walk",
-    "Two days later",
+    "Only when he skips his evening walk or eats later than usual",
+    "Two days later, once the dose has built up in the blood",
     "Within the hours that this insulin acts most strongly",
-    "Only at bedtime"
+    "Only at bedtime, when the long acting insulin peaks"
    ],
    "explanation_correct": "Hypoglycaemia risk follows the time when the insulin is working hardest, which for a rapid acting insulin is within a few hours of the dose.",
    "explanations_wrong": {
