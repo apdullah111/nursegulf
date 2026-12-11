@@ -7,6 +7,9 @@ jobs/*.json
 # jobs/demonstrator/index.json was carried by every publish from source's stale copy over the 21 rows
 # the collector had committed to main, so a green check sat on a file nobody served. 11 Dec.
 jobs/**/index.json
+# and the directory itself: rsync lists the directory's own mtime change even when the file inside is
+# excluded, which tripped the bot-owned refusal on a publish that would have written nothing.
+jobs/demonstrator/
 jobs/*.py
 jobs/*.md
 jobs/countries/**
