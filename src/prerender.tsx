@@ -254,6 +254,12 @@ export const APP_PATHS: string[] = [
      with a page of its own: a path that exists only as a client-side route gets the host's 404 on a
      direct GET, which is what a shared link and a crawler see. */
   'practice/all',
+  /* /results/ is the one route a candidate lands on by finishing an exam, and until now it was the
+     one route with no page: the host's 404 document happens to mount the router and render it, so it
+     worked by accident of the shell. That is a route that answers 404 at the edge for a page a
+     candidate may paste to a friend, and it stops working the day the shell changes. It gets a page
+     like the others, unlisted and noindex: it renders one visitor's own attempt. */
+  'results',
   'mock', 'learn', 'study', 'mistakes', 'progress', 'exam', 'diplomas', 'cases', 'cv', 'credits', 'sim', 'books',
   ...SECTIONS.map((s) => `practice/${s.id}`),
   ...SECTIONS.map((s) => `learn/${s.id}`),

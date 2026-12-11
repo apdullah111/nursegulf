@@ -116,6 +116,7 @@ export const EXCLUDED_FROM_SITEMAP = {
   admin: 'The owner activation-code desk. Noindex, disallowed in robots.txt, not linked from the site, and refused by the database to anyone but the owner.',
   pay: 'The free page: what used to be the transfer page now says nothing is sold and an account opens everything. Noindex on purpose - it is reached from a saved link or the account, not from a search result.',
   diplomas: 'Its feed has never been published, so the page states one fact - there are none yet - and measures 112 characters of its own text, under the sitemap content floor. Served for the footer and for a direct link, unlisted until the feed publishes.',
+  results: 'Noindex state page: the score and review for the attempt this visitor just finished, rendered from the record in their own browser. Served so a direct GET answers with the app instead of the host 404 - it used to be the only route reached by finishing an exam and the only one with no page - and unlisted because there is nothing here for anyone but the person who sat it.',
 };
 
 /**
