@@ -44,6 +44,11 @@ push_cv() {
   rm -rf "$wt"; git -C "$SRC" worktree prune >/dev/null 2>&1; git -C "$SRC" worktree add -q -f --detach "$wt" origin/source || { echo "FAIL worktree source"; return 1; }
   mkdir -p "$wt/public/cv"
   cp "$REPO"/cv/req-*.json "$wt/public/cv/"
+  # sets.json travels with the files it describes (owner, 2026-12-11). It is the list the page reads
+  # to decide which countries have a set, so a mirror that carried the records and left the list
+  # behind would reintroduce the fault that put it in the build: a list that describes a directory
+  # that has moved on.
+  [ -f "$REPO/cv/sets.json" ] && cp "$REPO/cv/sets.json" "$wt/public/cv/"
   # The feed's cv/ directory is the truth about which countries have records: a file in the tree
   # with no counterpart here is a country whose records are gone (Qatar and Oman today), and a
   # correct header on a file that should not exist is the tidier version of the same fault.
