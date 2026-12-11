@@ -1,4 +1,4 @@
-import{f as a}from"./index-CyXCLs0J.js";/**
+import{j as a}from"./index-B8WCNXJx.js";/**
  * @license @tabler/icons-react v3.55.0 - MIT
  *
  * This source code is licensed under the MIT license.
