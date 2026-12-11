@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T02:38:31+00:00",
+  "generated_at": "2026-12-11T17:43:41+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -636,14 +636,14 @@
       "last_checked": "2026-12-11",
       "deadline_source": "https://studieninteressierte.uni-koeln.de/range_of_courses/index_eng.html?app=true&id=438",
       "deadline_quote": "The application deadline is July 15, 2027.",
-      "check_status": "verified",
+      "check_status": "unreachable",
       "stage": "registration",
       "stage_quote": "To enroll in the Master of Science in Advanced Nursing Practice program, you must have completed vocational training as a registered nurse and hold a relevant bachelor's degree, such as in nursing science, clinical nursing, or nursing education.",
       "stage_source": "https://studieninteressierte.uni-koeln.de/range_of_courses/index_eng.html?app=true&id=438",
       "stage_state": "stated",
       "stage_checked": "2026-12-08",
       "quote_misses": 0,
-      "check_note": ""
+      "check_note": "HTTP 404"
     },
     {
       "id": "hiu-msc-nursing-de",
@@ -673,7 +673,7 @@
       "funding_type": "none",
       "info_url": "https://www.hi-university.de/en/programs/nursing-master",
       "last_checked": "2026-12-11",
-      "check_status": "no_date",
+      "check_status": "blocked",
       "hand_checked": "2026-12-08",
       "hand_note": "Read by hand on 8 Dec 2026: the page shows \"1 April\" in its key facts with no label saying it is an application deadline, so no date is claimed here. The host answers 429 to automated requests.",
       "stage": "bachelor",
@@ -681,7 +681,7 @@
       "stage_source": "https://www.hi-university.de/en/programs/nursing-master",
       "stage_state": "stated",
       "stage_checked": "2026-12-08",
-      "check_note": ""
+      "check_note": "HTTP 429 to an automated request"
     },
     {
       "id": "metropolia-apn-fi",
@@ -1958,27 +1958,27 @@
     }
   ],
   "sweep": {
-    "at": "2026-12-11T02:38:31+00:00",
+    "at": "2026-12-11T17:43:41+00:00",
     "entries": 52,
-    "verified": 20,
-    "no_date": 21,
-    "blocked": 8,
-    "unreachable": 2,
+    "verified": 19,
+    "no_date": 20,
+    "blocked": 9,
+    "unreachable": 3,
     "unparsed": 1,
     "date_mismatch": 0,
     "quote_missing": 0,
-    "unverified": 11,
+    "unverified": 13,
     "stale": 0,
-    "by": "a run by an agent",
+    "by": "scholarships refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-10T16:28:04+00:00",
+      "at": "2026-12-11T02:38:31+00:00",
       "verified": 20,
-      "no_date": 19,
-      "blocked": 9,
-      "unreachable": 3,
+      "no_date": 21,
+      "blocked": 8,
+      "unreachable": 2,
       "unparsed": 1,
-      "unverified": 13
+      "unverified": 11
     }
   }
 }
