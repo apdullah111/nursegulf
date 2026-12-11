@@ -1,0 +1,271 @@
+{
+  "rules": "see RULES.md in this directory, six rules that apply to every country file here",
+  "rule_no_country_level_figures": "no country-level figure where the country sets the figure per category: every figure in this file carries the category it belongs to. See RULES.md rule 1.",
+  "country": "AE",
+  "profession": "Registered nurse",
+  "built_at": "2026-12-09T11:53:07Z",
+  "method": "Country facts are read from the regulator and cited. Where a regulator's page was not read, or was read only at the level of its title and headings, the fact is marked unverified in the same object. Nothing is carried from one jurisdiction to another.",
+  "renderer_constraints": [
+    "A fact with verified false is not printed as a fact. The page says the requirement is not verified yet rather than implying there is none.",
+    "No jurisdiction's rule is applied to another. Where the answer is per emirate, per Land or per province, the file says so and the page must not name a rule for a posting it cannot place.",
+    "Registration and licensing are conditions of working at all, not things to score against a CV.",
+    "The UAE is presented as one national qualification document applied by four authorities, each assessing within its own jurisdiction, with the deciding authority named per emirate where it is verified. The page must not say the UAE has six independent rules, nor that it has a single rule with no per-authority assessment.",
+    "No posting is shown as being in a regulator category its advert does not name. Where the advert's title family is not one of the regulator's categories, the page shows the advert's title and the country note, not an inferred category.",
+    "The licensing examination and the English language proof are conditions of getting a licence, so they sit in the licensing gate beside registration and the degree. They are never scored against a CV. Same rule as Germany and the United Kingdom.",
+    "The UAE experience question is exemptions, not a threshold: a Registered Nurse needs no experience, a Specialty Nurse needs one or two years depending on the route, a Registered Midwife needs two. No filter may assume a minimum for the country."
+  ],
+  "claims_the_page_may_make": [
+    "this post fits your qualification and clinical area"
+  ],
+  "claims_the_page_may_not_make": [
+    "that a nurse can be hired in this country without the licensing route stated, or that one emirate's rule covers the country"
+  ],
+  "country_layer": {
+    "regulated": {
+      "value": true,
+      "verified": true,
+      "statement": "the UAE regulates nurses and licensing is held per emirate: Abu Dhabi through DoH, Dubai through DHA, Sharjah and the northern emirates through the Sharjah Health Authority, all four applying the unified PQR document.",
+      "cite": "https://www.doh.gov.ae/en/pqr",
+      "verified_at": "2026-12-09"
+    },
+    "emirates": [
+      {
+        "emirate": "Dubai",
+        "verified": true,
+        "authority": "Dubai Health Authority (DHA), Sheryan",
+        "route": "Registration confirms the applicant meets the requirements for the category, title and specialty and enters them in the Dubai Medical Registry; it is valid one year and a healthcare facility must activate it into a licence to practise. The process lists primary source verification by Dataflow and a CBT assessment by Prometric where required.",
+        "cite": "https://dha.gov.ae/sheryan/wps/portal/home/services-professional/service-description?CATALOGUE_TYPE=PROFESSIONAL&scode=NRG",
+        "verified_at": "2026-12-09",
+        "language": "unverified",
+        "regulated": "regulated"
+      },
+      {
+        "emirate": "Abu Dhabi",
+        "verified": true,
+        "authority": "Department of Health (DoH), Abu Dhabi",
+        "route": "Abu Dhabi applies the UAE Unified Healthcare Professionals Qualification Requirements (PQR), third version, published jointly by the Ministry of Health and Prevention, the Department of Health Abu Dhabi, the Dubai Health Authority and the Sharjah Health Authority. The document is the base the four authorities use to assess documents submitted by applicants within their geographical jurisdiction, and it sets educational standards, experience and licensure requirements for a healthcare professional to be licensed in the UAE. The DoH eServices page was read first and does not state the nurse route; the DoH PQR page does, and points to the PQR document itself.",
+        "language": "unverified",
+        "caveat": "the PQR page and its introduction are read; the nursing tables inside the PQR document are not, so no qualification, experience or exam threshold is claimed here. This matters: 81 of the 87 UAE postings in the feed are in Abu Dhabi.",
+        "cite": "https://www.doh.gov.ae/en/pqr",
+        "regulated": "regulated",
+        "route_published": true,
+        "route_document_read": false,
+        "urls_tried": [
+          "https://www.doh.gov.ae/en/eservices",
+          "https://www.doh.gov.ae/en/pqr"
+        ],
+        "verified_at": "2026-12-09"
+      },
+      {
+        "emirate": "Sharjah and the northern emirates",
+        "verified": false,
+        "authority": "unverified",
+        "route": "unverified",
+        "language": "unverified",
+        "caveat": "not read",
+        "regulated": "unverified"
+      }
+    ],
+    "postings_note": "the feed's UAE rows carry a city, not an emirate: Abu Dhabi 81, Dubai 4, Sharjah 2 as of 2026-12-09",
+    "licensing_structure": {
+      "verified": true,
+      "qualification_requirements": "national: one document, the UAE Unified Healthcare Professionals Qualification Requirements (PQR), third version, issued jointly by the Ministry of Health and Prevention, the Department of Health Abu Dhabi, the Dubai Health Authority and the Sharjah Health Authority",
+      "assessment": "per authority: each of the four authorities assesses the documents an applicant submits within its own geographical jurisdiction, against that one document",
+      "deciding_authority_by_emirate": {
+        "Abu Dhabi": "Department of Health (DoH), Abu Dhabi",
+        "Dubai": "Dubai Health Authority (DHA)",
+        "Sharjah and the northern emirates": "the Sharjah Health Authority is one of the four authorities named in the PQR; that it decides for the northern emirates is not stated in what was read, so it stays unverified"
+      },
+      "note": "so the UAE is neither six independent rules nor one rule: the qualification requirements are national and the assessment is per authority. A page that says either of those alone is wrong.",
+      "cite": "https://www.doh.gov.ae/en/pqr",
+      "verified_at": "2026-12-09"
+    },
+    "nursing_levels": {
+      "verified": true,
+      "statement": "the DoH nursing scope document sets four nursing levels: Assistant Nurse, Registered Nurse, Specialty Nurse (oncology, community, critical care, dialysis, emergency, home care, infection control, mental health, neonatal, pediatric, school) and Advanced Practice Nurse (for example Certified Anesthesia Nurse and Nurse Practitioner). A DoH licensed Registered Nurse is one who completed a nursing science degree from an accredited nursing programme as per the PQR.",
+      "cite": "https://www.doh.gov.ae/-/media/59C71DCFBE58464E9DBCE9463F05DA88.ashx",
+      "verified_at": "2026-12-09",
+      "caveat": "this is the scope-of-practice document, which describes what each level does. The qualification table is in the PQR document itself and is recorded separately under nursing_qualification_table."
+    },
+    "nursing_qualification_table": {
+      "verified": true,
+      "source_document": "Unified Healthcare Professional Qualification Requirements, section 14 'Qualification and Experience Requirements for Nursing Licensure', page 71 of the 150-page PDF served at the DoH media URL below",
+      "cite": "https://www.doh.gov.ae/-/media/D112FF75EF0140439A733B16081292DF.ashx",
+      "verified_at": "2026-12-09",
+      "categories": [
+        {
+          "category": "Registered Nurse",
+          "qualification": "Bachelor's degree in nursing",
+          "experience": "no experience required, subject to the Discontinuity of Practice (Gap of Practice) criteria"
+        },
+        {
+          "category": "Assistant Nurse",
+          "qualification": "Diploma of Nursing, course duration not less than eighteen (18) months",
+          "experience": "no experience required, subject to the Discontinuity of Practice (Gap of Practice) criteria"
+        },
+        {
+          "category": "Specialty Nurse",
+          "qualification": "qualification as a Registered Nurse and a clinical Master's degree or post-graduate clinical nursing specialty qualification in one of the nursing specialties (minimum one year course duration); or a Bachelor's degree in one of the nursing specialties (minimum three years course duration)",
+          "experience": "one year post qualification in the related specialty field on the Master's or post-graduate route; two years post qualification in the related field on the Bachelor's route"
+        },
+        {
+          "category": "Nurse Practitioner",
+          "qualification": "the Registered Nurse requirements and a clinical Master's or Doctoral degree in nursing or equivalent covering pharmacology for prescribing as a nurse practitioner, differential diagnosis and ordering and interpreting diagnostic tests, and advanced health assessment; or the Registered Nurse requirements and a national certification or licence as a Nurse Practitioner",
+          "experience": "two years of experience post qualification as a Nurse Practitioner"
+        }
+      ],
+      "caveat": "the examination requirement, primary source verification and the English language requirement sit in other sections of the same document and are recorded under nursing_licensure_requirements.",
+      "specialty_titles": {
+        "verified": true,
+        "source_section": "section 15 Recognized Specialty Titles for Nursing Licensure, page 72",
+        "count": 19,
+        "titles": [
+          "Adult Health Care Nurse",
+          "Anesthesia Nurse",
+          "Cardiovascular Nurse",
+          "Clinical Informatics Nurse",
+          "Community Health Nurse",
+          "Critical Care Nurse",
+          "Diabetic Foot Nurse",
+          "Diabetic Health Nurse",
+          "Emergency Nurse",
+          "Infection Prevention Nurse",
+          "Maternal Health Nurse",
+          "Mental Health Nurse",
+          "Neonatal Nurse",
+          "Neonatology Critical Care Nurse",
+          "Oncology Nurse",
+          "Palliative Care Nurse",
+          "Pediatric Nurse",
+          "Pediatric Critical Care Nurse",
+          "Wound Care Nurse"
+        ],
+        "note": "the document closes the list with: the Authorities can grant specialisation privileges approval on the licence of a Registered Nurse with experience in one of the specialties listed for a period of no less than four years.",
+        "privilege_vs_title": {
+          "verified": true,
+          "statement": "two different things are being measured. A Specialty Nurse title needs a clinical Master's or a post-graduate specialty qualification with one year post-qualification experience, or a specialty bachelor's with two years. A specialisation privilege approval on the licence is a separate grant the Authorities may make to a Registered Nurse with no less than four years of experience in the specialty.",
+          "consequence": "a nurse can hold a specialty title on 1-2 years and still not qualify for the privilege, and the page must not treat the four years as the title requirement or the one-to-two years as the privilege threshold."
+        }
+      }
+    },
+    "feed_title_mapping": {
+      "verified": false,
+      "observed": {
+        "Staff Nurse": 38,
+        "Practical Nurse": 11,
+        "Registered Nurse": 11,
+        "Registered Midwife": 2,
+        "managerial nursing titles": 2,
+        "other": 23
+      },
+      "statement": "the UAE adverts in the feed use Staff Nurse, Practical Nurse and Registered Nurse as title families, and Registered Midwife. The regulator's nursing categories are Assistant Nurse, Registered Nurse, Specialty Nurse and Nurse Practitioner, and midwifery has its own chapter. Only Registered Nurse and Nurse Practitioner appear in both lists as written.",
+      "note": "so the page must not label a posting with a regulator category the advert does not use. A mapping from Staff Nurse or Practical Nurse to a category would be our inference, not the advert's word, and it is not made here.",
+      "cite": "https://www.doh.gov.ae/-/media/D112FF75EF0140439A733B16081292DF.ashx",
+      "advert_words": {
+        "verified": true,
+        "method": "all 87 UAE adverts fetched in full from the boards' own Oracle requisition API on 2026-12-09 (Sheikh Shakhbout Medical City 68, NMC Healthcare 19), text searched with word boundaries so 'Dhabi' cannot be read as 'DHA'. Texts kept outside the repo at /downloads/nursegulf/cvtext/AE/ with a .src file holding each URL.",
+        "counts": {
+          "total_adverts": 87,
+          "states_a_bachelors_degree_in_nursing": 62,
+          "names_a_uae_health_authority": {
+            "DoH": 19,
+            "DHA": 2,
+            "HAAD": 1,
+            "MOH": 2
+          },
+          "mentions_a_licence_in_any_form": 87,
+          "requires_BLS_or_basic_life_support": 86,
+          "states_a_minimum_number_of_years": 20,
+          "minimum_years_stated": {
+            "1": 11,
+            "2": 9
+          }
+        },
+        "what_it_settles": "for the 62 adverts that require a Bachelor's degree in nursing, the advert's own words already match the PQR's education requirement for a Registered Nurse, so no inference is needed on the education side. The title family does not change that: an advert titled Staff Nurse that requires a Bachelor's in nursing is stating the RN education requirement in its own words.",
+        "what_it_does_not_settle": "which regulator category an advert belongs to when it states no degree requirement (25 adverts), and whether the 20 adverts that state a minimum number of years are stating the regulator's requirement or the employer's preference. Both stay unverified.",
+        "patterns": {
+          "states_a_bachelors_degree_in_nursing": "bachelor[^.\\n]{0,60}nurs (case-insensitive, word-adjacent, per advert)",
+          "names_a_uae_health_authority": "\\bdha\\b, \\bdoh\\b, \\bhaad\\b, \\bmoh\\b (case-insensitive, word boundaries; a substring match overstates DHA by 80 because 'Dhabi' contains it)",
+          "requires_BLS_or_basic_life_support": "\\bbls\\b|basic life support (case-insensitive)",
+          "states_a_minimum_number_of_years": "(minimum( of)?|at least|min\\.?) \\(?(\\d+(-\\d+)?)\\)? year (case-insensitive)"
+        },
+        "note_on_patterns": "these are the patterns, not the concepts. The degree count measures adverts that write a Bachelor's in nursing requirement, not adverts whose role needs one."
+      }
+    },
+    "nursing_licensure_requirements": {
+      "verified": true,
+      "cite": "https://www.doh.gov.ae/-/media/D112FF75EF0140439A733B16081292DF.ashx",
+      "source_section": "Chapter Three: Nurses and Midwives, section 13.1 Nurses and Midwives Licensure Requirements, pages 69-70; section 1.4 Primary Source Verification and section 1.5 Examination apply to all professions",
+      "verified_at": "2026-12-09",
+      "requirements": [
+        "graduate of a nationally or internationally recognised nursing college or university",
+        "for UAE graduates, the programme and university accredited by the Ministry of Education (MOE/NQC)",
+        "qualifications acquired through honorary nature, correspondence or distance learning do not count towards the PQR requirements",
+        "the required bachelor's degree must be a minimum of three years full-time course duration",
+        "UAE nationals and Children of Emirati Women are exempt from the experience and clinical training requirements for the applied title",
+        "non-UAE national graduates of UAE universities must complete six months clinical training post-graduation in an APS health facility, except for the Registered Nurse and Assistant Nurse titles",
+        "GCC nationals must complete six months clinical training post-graduation in an APS health facility, except for the Registered Nurse and Assistant Nurse titles",
+        "a valid licence or registration to practise in the home country and/or country of last employment, where applicable",
+        "school nurse experience is accepted for the Registered Nurse and Assistant Nurse titles provided the facility ensures the minimum skills and competencies for the title",
+        "Assistant Nurses and Assistant Midwives cannot work independently and work under a Registered Nurse or Registered Midwife",
+        "a valid Basic Life Support certification or equivalent according to the scope of practice",
+        "the academic transcript must be submitted for credentialing",
+        "a nurse qualified with a Bachelor's degree in nursing but licensed as an Assistant Nurse may apply for a title upgrade provided experience as an assistant nurse has not exceeded five years"
+      ],
+      "primary_source_verification": "documents required for licensing are verified directly from the original or primary source: educational qualifications, experience certificates, professional licences and other documents the Authorities require",
+      "examination": "healthcare professionals must pass the Authority's examination to obtain a professional licence; UAE nationals and Children of Emirati Women are exempt; the mode depends on the title and may be written, oral or an OSCE; all examinations are in English with no translator at the oral examination; the oral examination has at least five scenarios; three attempts are granted across the Authorities, with one final attempt permitted at a different authority after failing three times elsewhere, and the applicant must declare attempts already taken",
+      "english_language": "where university studies were not completed in English, or the licence was issued by a non-English speaking country, one of: TOEFL not less than 500 or equivalent, IELTS not less than 5.0, OET not less than C, Cambridge Assessment English not less than 169",
+      "experience_exemption": {
+        "statement": "nurses holding a valid licence or registration from the countries listed in the table in 13.1.15 are exempt from the required experience, provided the qualification was obtained within the recent two years or there is no gap of practice since the last day of employment, a valid Good Standing Certificate is submitted, primary source verification is completed, and one of the English proficiency proofs above is provided",
+        "countries_seen": [
+          "Austria",
+          "Australia",
+          "Belgium",
+          "Canada",
+          "Denmark",
+          "Finland",
+          "France",
+          "Germany",
+          "Iceland",
+          "Ireland",
+          "Luxembourg",
+          "Netherlands",
+          "New Zealand",
+          "Norway",
+          "Singapore",
+          "South Africa",
+          "Sweden",
+          "Switzerland",
+          "United Kingdom",
+          "United States"
+        ],
+        "caveat": "the table was read in full: twenty countries, transcribed above in the document's order. The exemption is conditional and those conditions are recorded in the statement."
+      }
+    },
+    "midwifery_table": {
+      "verified": true,
+      "source_section": "section 16 Qualification and Experience Requirements for Midwifery Licensure, page 73",
+      "cite": "https://www.doh.gov.ae/-/media/D112FF75EF0140439A733B16081292DF.ashx",
+      "categories": [
+        {
+          "category": "Registered Midwife",
+          "qualification": "Bachelor's degree in Midwifery or equivalent qualification in midwifery, minimum three years course duration; or a BSc in Nursing or equivalent (minimum three years) and a Midwifery Certificate (minimum one year)",
+          "experience": "two years of experience post qualification as a midwife in a maternity hospital or related setting"
+        },
+        {
+          "category": "Midwife Practitioner",
+          "qualification": "the Registered Midwife requirements and a postgraduate qualification: a Clinical Master in Midwife Practitioner of not less than one year including supervised clinical practice for advanced midwifery, or a Doctoral degree in Midwife Practitioner including supervised clinical practice",
+          "experience": "not stated in the row read"
+        }
+      ],
+      "note": "a Registered Midwife carries a two-year experience requirement where a Registered Nurse carries none. Two of the 87 UAE adverts are Registered Midwife postings."
+    }
+  },
+  "regulated_states": {
+    "regulated": "a regulator for the profession exists and the licensing route is published and has been read",
+    "regulated_route_not_published": "a regulator exists, the route was sought on the authority's own pages and not found there; the urls tried are recorded so a reader can retry them",
+    "unregulated": "no regulator for the profession in that jurisdiction",
+    "unverified": "not yet read"
+  },
+  "regulated_states_note": "the regulated field takes one of these four values. 'regulated_route_not_published' is not the same as unregulated and not the same as unread: it is a finding, with the urls tried."
+}

@@ -1,0 +1,113 @@
+{
+  "rules": "see RULES.md in this directory, six rules that apply to every country file here",
+  "rule_no_country_level_figures": "no country-level figure where the country sets the figure per category: every figure in this file carries the category it belongs to. See RULES.md rule 1.",
+  "country": "QA",
+  "profession": "Registered nurse",
+  "built_at": "2026-12-09T11:53:07Z",
+  "method": "Country facts are read from the regulator and cited. Where a regulator's page was not read, or was read only at the level of its title and headings, the fact is marked unverified in the same object. Nothing is carried from one jurisdiction to another.",
+  "renderer_constraints": [
+    "A fact with verified false is not printed as a fact. The page says the requirement is not verified yet rather than implying there is none.",
+    "No jurisdiction's rule is applied to another. Where the answer is per emirate, per Land or per province, the file says so and the page must not name a rule for a posting it cannot place.",
+    "Registration and licensing are conditions of working at all, not things to score against a CV.",
+    "The qualifying examination and the primary source verification are conditions of licensing and sit in the gate beside registration, never as a score against a CV.",
+    "Qatar's experience requirement differs by scope of practice (two years for a Registered General Nurse with a bachelor's or diploma, three for an associate degree holder, three as a midwife). No sentence may state one figure for the country."
+  ],
+  "claims_the_page_may_make": [
+    "this post fits your qualification and clinical area"
+  ],
+  "claims_the_page_may_not_make": [
+    "that a nurse can be hired in this country without the licensing route stated, or that one emirate's rule covers the country"
+  ],
+  "country_layer": {
+    "regulated": {
+      "value": "regulated",
+      "verified": true,
+      "statement": "Qatar licenses healthcare practitioners: the Department of Healthcare Professions publishes nursing guidelines that set out registration and evaluation, a temporary licence, licensing and renewal.",
+      "cite": "https://dhp.moph.gov.qa/en/Documents/Guidelines%20for%20Nurses.pdf",
+      "verified_at": "2026-12-09"
+    },
+    "route": {
+      "verified": true,
+      "regulated": "regulated",
+      "statement": "a nurse applies through the registration and licensing electronic system on the Department of Healthcare Professions website, submits an application for evaluation and pays the fee, uploading a valid passport, a valid QID or national ID, a recent photograph to the stated criteria, an up to date CV, all academic certificates required for the scope of practice with official transcripts, recent work experience certificates with issue dates, valid registration or licences covering the required years of experience, a primary source verification report, and the qualifying exam passing certificate where one applies.",
+      "caveat": "read from the registration and evaluation section and from Table 1 of the nursing guidelines, including the Nurse Practitioner and Nurse Trainee rows. The temporary licence and the renewal conditions are not read here.",
+      "cite": "https://dhp.moph.gov.qa/en/Documents/Guidelines%20for%20Nurses.pdf",
+      "verified_at": "2026-12-09"
+    },
+    "language": {
+      "verified": false,
+      "level": null,
+      "caveat": "not read"
+    },
+    "eligibility_table": {
+      "verified": true,
+      "cite": "https://dhp.moph.gov.qa/en/Documents/Guidelines%20for%20Nurses.pdf",
+      "source_section": "section 1.3 Table 1 Eligibility Requirements, in the Guidelines for Nurses document",
+      "verified_at": "2026-12-09",
+      "categories": [
+        {
+          "scope_of_practice": "Registered General Nurse",
+          "education": "Bachelor's degree in nursing (four years); or a Diploma in nursing (three years after graduation from 12 years of high school); or an Associate degree in nursing on condition of being licensed as a Registered General Nurse, either in the country of origin or in the country of graduation",
+          "experience": "two years of clinical experience after registration and licensing as a registered general nurse for holders of bachelor's degrees and diplomas; three years of clinical experience after registration and licensing as a registered general nurse for holders of an associate degree in nursing",
+          "qualifying_exam": "Prometric"
+        },
+        {
+          "scope_of_practice": "Clinical Nurse Specialist",
+          "education": "the requirements for a registered general nurse and a Master's degree in nursing relevant to the specialty, or a one-year postgraduate degree in nursing relevant to the specialty from a recognised educational institution",
+          "experience": "three years of clinical experience after registration as a registered general nurse, and one year of clinical experience in the same specialisation after the Master's degree",
+          "qualifying_exam": "not required"
+        },
+        {
+          "scope_of_practice": "Nurse Educator",
+          "education": "the requirements for a registered general nurse and a one-year postgraduate degree in nursing from a recognised educational institution, or a Master's degree in nursing",
+          "experience": "three years of clinical experience as a registered general nurse after registration and licensing, and one year of experience as a Nurse Educator after obtaining the postgraduate or Master's degree",
+          "qualifying_exam": "not required"
+        },
+        {
+          "scope_of_practice": "Midwife",
+          "education": "Bachelor's degree in midwifery or equivalent; or a Bachelor's degree in nursing and a recognised post-graduate programme in midwifery",
+          "experience": "three years as a midwife after registration and licensing as a Registered Midwife",
+          "qualifying_exam": "not required"
+        },
+        {
+          "scope_of_practice": "Assistant Nurse / Assistant Midwife",
+          "education": "Diploma in nursing with a course duration of 18 months to 2 years after graduation from 12 years of high school, or a two-year midwifery programme from a recognised institution",
+          "experience": "two years as a Nurse Assistant or Midwife Assistant after registration and licensing as a Nurse Assistant or Midwife Assistant",
+          "qualifying_exam": "Prometric"
+        },
+        {
+          "scope_of_practice": "Licensed Practical Nurse",
+          "education": "an accredited licensed practical nurse training programme or certification of two years after high school, or a Diploma in Practical Nursing",
+          "experience": "not captured in what was read",
+          "qualifying_exam": "not captured in what was read"
+        },
+        {
+          "scope_of_practice": "Nurse Practitioner",
+          "education": "the requirements for a Registered General Nurse and a Master's degree in nursing, or a PhD in nursing",
+          "experience": "three years of clinical experience after registration and licensing as a Registered General Nurse, and two years of experience in the same specialisation after obtaining the Master's degree or PhD",
+          "qualifying_exam": "not required",
+          "note": "the Nurse Practitioner should hold a licence in the same scope of practice after the post-graduate degree"
+        },
+        {
+          "scope_of_practice": "Nurse Trainee",
+          "education": "Bachelor's degree in nursing (four years); or a Diploma in nursing (three years after graduation from 12 years of high school); or an Associate degree in nursing if the applicant was licensed as a Registered General Nurse in the country of origin or the country of graduation",
+          "experience": "no experience required",
+          "qualifying_exam": "not required"
+        }
+      ],
+      "exam_exemption": "holders of the National Council Licensure Examination (NCLEX) are exempted from the qualifying examination (Prometric) provided the applicant successfully completed the NCLEX within the previous five years (Circular No. 15/2022 and No. 14/2023)",
+      "caveat": "read from the PDF layout text of the Guidelines for Nurses, page 7 of 21, so every cell above is legible in the document itself rather than inferred from a web extraction. The overseas midwife route (seven years of clinical experience after registration plus two years in a stated setting) is recorded in the midwife row only as far as the row read; the document's remaining pages on the temporary licence and renewal are not read.",
+      "further_notes": [
+        "nursing is a clinical practice discipline, so online and distance-learning programmes are not accepted",
+        "evaluation requests with a lack of experience are evaluated on a case-by-case basis"
+      ]
+    }
+  },
+  "regulated_states": {
+    "regulated": "a regulator for the profession exists and the licensing route is published and has been read",
+    "regulated_route_not_published": "a regulator exists, the route was sought on the authority's own pages and not found there; the urls tried are recorded so a reader can retry them",
+    "unregulated": "no regulator for the profession in that jurisdiction",
+    "unverified": "not yet read"
+  },
+  "regulated_states_note": "the regulated field takes one of these four values. 'regulated_route_not_published' is not the same as unregulated and not the same as unread: it is a finding, with the urls tried."
+}

@@ -1,0 +1,30 @@
+{
+  "rules": "see RULES.md in this directory, seven rules that apply to every country file here",
+  "rule_no_country_level_figures": "no country-level figure where the country sets the figure per category: every figure in this file carries the category it belongs to. See RULES.md rule 1.",
+  "country": "KW",
+  "profession": "nursing",
+  "built_at": "2026-12-09T11:53:07Z",
+  "country_layer": {
+    "regulated": {
+      "value": "regulated",
+      "verified": true,
+      "statement": "Kuwait licenses nurses through the Ministry of Health's medical licensing machinery: a professional nursing licence is issued for the private sector through the Medical License Department, with an interview before the Medical License Committee and a medical fitness check-up.",
+      "cite": "https://e.gov.kw/sites/kgoenglish/Pages/Services/MOH/IssueLicensesPracticingProfessionNursing.aspx",
+      "verified_at": "2026-12-09"
+    },
+    "route": {
+      "verified": true,
+      "regulated": "regulated",
+      "statement": "on the government service page for issuing professional nursing licences to work in the private sector: the applicant must hold a scientific certificate in nursing from an accredited institute and have at least one year of field experience; must not be younger than 21; the period of study at the institute must be at least three years following the intermediate certificate. The applicant visits the Medical License Department of the Ministry of Health with the required documents, including a certificate of experience in nursing, fills the application form, attends a personal interview, appears before the Medical License Committee and completes a medical fitness check-up.",
+      "cite": "https://e.gov.kw/sites/kgoenglish/Pages/Services/MOH/IssueLicensesPracticingProfessionNursing.aspx",
+      "verified_at": "2026-12-09",
+      "caveat": "this is the private-sector service page. Whether the public-sector route differs, whether an examination applies, and any language requirement are not stated on the page read."
+    },
+    "language": {
+      "verified": false,
+      "level": null,
+      "caveat": "not read"
+    },
+    "postings_note": "2 postings in the feed"
+  }
+}

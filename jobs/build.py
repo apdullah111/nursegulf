@@ -1744,6 +1744,186 @@ def verify_live(rows,probe=False):
         print(f'liveness: dropping {len(dropped)} removed urls {bysrc}',file=sys.stderr)
     return [r for r in rows if (r.get('url') or '') not in dead]
 
+# ---------------- what left the feed, and why ----------------
+# The user's rule (2026-12-11): the site must update every day - add what is new and remove what has
+# closed or filled. A rebuilt feed already only carries what its sources returned today, so closed
+# postings fall out by themselves; the fault was that nothing said why one left. A removal that
+# cannot be explained later looks arbitrary, so every posting that leaves gets one reason out of
+# four, its whole record goes to a retired bank (a removal must be reversible), and the run prints
+# the arithmetic before anything is written.
+# What each source did this run, recorded where it is fetched rather than guessed afterwards.
+# "Not returned by its source" is only a valid removal reason when that source answered in the same
+# run: a source that timed out has not closed 40 vacancies, it has told us nothing (owner, 2026-12-11).
+SOURCE_RUN={}
+
+
+def source_fetched(source_name):
+    """Did the collector that produces this source string fetch fresh this run?"""
+    for name,st in SOURCE_RUN.items():
+        if source_name in (st.get('sources') or []):
+            return st.get('fetch')
+    return None
+
+
+RETIRED_PATH=os.path.join(os.path.dirname(os.path.abspath(__file__)),'retired.json')
+REMOVALS_PATH=os.path.join(os.path.dirname(os.path.abspath(__file__)),'removals.jsonl')
+
+
+def _removal_reason(row, gone, lh_removed, today):
+    """One of four reasons, in the order that decides: the source's own verdict first."""
+    url=row.get('url') or ''
+    if url and url in gone:
+        return 'page gone (HTTP %s)' % (gone[url].get('status') if isinstance(gone[url],dict) else 'gone'), 'gone'
+    ent=lh_removed.get('jobs:'+str(row.get('id'))) or lh_removed.get(str(row.get('id')))
+    if ent:
+        return 'link health: %s' % (ent.get('failure_type') or ent.get('reason') or 'removed'), 'gone'
+    dl=row.get('deadline')
+    if dl and str(dl)[:10]<today:
+        return 'closing date passed (%s)' % str(dl)[:10], 'deadline'
+    return 'not returned by its source this run (%s)' % (row.get('source') or 'unknown source'), 'missing'
+
+
+def retire(countries, base, now, dry=False):
+    """Diff this generation against the last one and record every posting that left."""
+    today=datetime.date.today().isoformat()
+    prev_path=os.path.join(base,'index.json')
+    try:
+        prev=json.load(open(prev_path))
+    except Exception:
+        print('retire: no previous generation to diff against',file=sys.stderr)
+        return {'added':0,'removed':0,'prev':0}
+    prev_rows={}
+    for c in prev.get('countries') or []:
+        for r in c.get('jobs') or []:
+            prev_rows[r.get('id')]=dict(r,country=c.get('code'))
+    new_rows={r.get('id'):r for c in countries for r in c.get('jobs') or []}
+    # A source that did not fetch fresh this run has not told us anything: every posting it carried
+    # last time is carried forward untouched, whatever its closing date says (owner, 2026-12-11).
+    by_code={c.get('code'):c for c in countries}
+    carried=[]
+    for i,r in prev_rows.items():
+        if i in new_rows:
+            continue
+        st=source_fetched(r.get('source'))
+        if st in (None,'fresh'):
+            continue
+        code=r.get('country') or ''
+        c=by_code.get(code)
+        if c is None:
+            continue
+        row={k:v for k,v in r.items() if k!='country'}
+        c['jobs'].append(row); c['count']=len(c['jobs'])
+        new_rows[i]=row; carried.append(i)
+    if carried:
+        print('retire: %d posting(s) carried forward because their source did not fetch this run: %s'
+              % (len(carried),sorted({prev_rows[i].get('source') for i in carried})[:6]),file=sys.stderr)
+    added=[i for i in new_rows if i not in prev_rows]
+    removed=[i for i in prev_rows if i not in new_rows]
+    # The inverse assertion. "added - removed = total" passes a diff that removed the right NUMBER
+    # of the WRONG postings, so this checks the other direction too: a posting the previous
+    # generation had and whose page answered today must still be here. A source that dropped a row
+    # it still serves is the shape of a bug, not of a closed vacancy (owner, 2026-12-11).
+    gone=load_gone()
+    try:
+        lh_removed=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                               '..','linkhealth','removed.json')))
+    except Exception:
+        lh_removed={}
+    today_checked=[i for i,r in prev_rows.items()
+                   if i not in new_rows and str(r.get('last_checked') or '')[:10]==today
+                   and (r.get('url') or '') not in gone]
+    reasons={}
+    for i in removed:
+        why,kind=_removal_reason(prev_rows[i],gone,lh_removed,today)
+        reasons[i]=(why,kind)
+    by_kind={}
+    for i,(why,kind) in reasons.items():
+        by_kind[kind]=by_kind.get(kind,0)+1
+    print('retire: previous %d, this %d, added %d, removed %d %s'
+          % (len(prev_rows),len(new_rows),len(added),len(removed),
+             ' '.join('%s=%d'%(k,v) for k,v in sorted(by_kind.items()))),file=sys.stderr)
+    if len(added)-len(removed)!=len(new_rows)-len(prev_rows):
+        raise SystemExit('retire: the diff does not balance: %d added, %d removed, %d -> %d rows'
+                         % (len(added),len(removed),len(prev_rows),len(new_rows)))
+    if today_checked:
+        print('retire: %d posting(s) left the feed although their page answered today: %s'
+              % (len(today_checked),today_checked[:5]),file=sys.stderr)
+        raise SystemExit('retire: refusing to write a generation that drops postings whose pages '
+                         'answered today (%d of them, first: %s)'%(len(today_checked),today_checked[0]))
+    # A cap that stops rather than warns. From inside the run, a source having a bad morning and our
+    # own diff being wrong look identical; a bad morning is recoverable tomorrow, a mass removal
+    # that publishes is what a reader sees (owner, 2026-12-11).
+    if prev_rows and len(removed)>max(200,len(prev_rows)//5):
+        raise SystemExit('retire: %d of %d postings would leave (over a fifth of the feed); not '
+                         'writing this generation. Reasons: %s'
+                         % (len(removed),len(prev_rows),
+                            ', '.join('%s x%d'%(k,v) for k,v in sorted(by_kind.items()))))
+    # A source that loses most of its rows in one run is the shape of a bad morning, not of a day of
+    # closures: one employer's board answering 503 for an hour looks exactly like 200 vacancies
+    # being withdrawn. The cap above counts the whole feed; this counts one source at a time.
+    prev_by_src={}
+    for i,r in prev_rows.items():
+        k=r.get('source') or 'unknown'
+        prev_by_src[k]=prev_by_src.get(k,0)+1
+    new_by_src={}
+    for i,r in new_rows.items():
+        k=r.get('source') or 'unknown'
+        new_by_src[k]=new_by_src.get(k,0)+1
+    collapsed=[(k,n,new_by_src.get(k,0)) for k,n in prev_by_src.items()
+               if n>=20 and new_by_src.get(k,0)<n*0.7]
+    if collapsed and not dry:
+        raise SystemExit('retire: %d source(s) lost more than 30%% of their rows in one run - %s. That is '
+                         'the shape of a source having a bad morning, so this generation is not written.'
+                         % (len(collapsed),', '.join('%s %d->%d'%c for c in collapsed[:6])))
+    if collapsed:
+        print('retire: WARNING would stop - %d source(s) lost over 30%% of their rows: %s'
+              % (len(collapsed),', '.join('%s %d->%d'%c for c in collapsed[:6])),file=sys.stderr)
+    if dry:
+        # One line per source: fetched or not, returned, carried, added, removed. This is the table
+        # that makes the shape of a bad morning visible in a few lines instead of a 300-row diff.
+        srcs=sorted(set(prev_by_src)|set(new_by_src))
+        print('SOURCE                  FETCH     RET  CAR  ADD  REM',file=sys.stderr)
+        for k in srcs:
+            st=source_fetched(k) or 'n/a'
+            car=sum(1 for i in carried if (prev_rows[i].get('source') or 'unknown')==k)
+            add=sum(1 for i in added if (new_rows[i].get('source') or 'unknown')==k)
+            rem=sum(1 for i in removed if (prev_rows[i].get('source') or 'unknown')==k)
+            print('%-22s %-8s %4d %4d %4d %4d' % (k[:22],st,new_by_src.get(k,0),car,add,rem),
+                  file=sys.stderr)
+        # The full diff goes to a file; the run log carries the head of it and the arithmetic, so a
+        # 300-line diff cannot bury the counts it is there to support.
+        out=os.path.join('/tmp','retire-dry.txt')
+        try:
+            with open(out,'w',encoding='utf-8') as f:
+                for i in removed:
+                    r=prev_rows[i]
+                    f.write('%s | %s | %s | %s | %s\n' % (i,r.get('country'),r.get('employer') or '',
+                                                          r.get('title') or '',reasons[i][0]))
+        except Exception:
+            out='(not written)'
+        for i in removed[:40]:
+            r=prev_rows[i]
+            print('DRY %s | %s | %s | %s | %s' % (i,r.get('country'),(r.get('employer') or '')[:30],
+                                                  (r.get('title') or '')[:44],reasons[i][0]))
+        print('DRY: %d would leave, %d would be added; nothing written. Full diff: %s'
+              % (len(removed),len(added),out))
+        return {'added':len(added),'removed':len(removed),'prev':len(prev_rows),'dry':True}
+    try:
+        bank=json.load(open(RETIRED_PATH))
+    except Exception:
+        bank={}
+    for i in removed:
+        bank[i]={'removed_at':now,'reason':reasons[i][0],'record':prev_rows[i]}
+    with open(RETIRED_PATH,'w',encoding='utf-8') as f:
+        json.dump(bank,f,ensure_ascii=False,indent=1)
+    with open(REMOVALS_PATH,'a',encoding='utf-8') as f:
+        for i in removed:
+            f.write(json.dumps({'at':now,'id':i,'country':prev_rows[i].get('country'),
+                                'employer':prev_rows[i].get('employer'),'url':prev_rows[i].get('url'),
+                                'reason':reasons[i][0]},ensure_ascii=False)+'\n')
+    return {'added':len(added),'removed':len(removed),'prev':len(prev_rows)}
+
+
 def emit(rows,probe=False):
     global CHECKED
     CHECKED={}
@@ -1915,6 +2095,8 @@ def emit(rows,probe=False):
     # checker's own report, which lags the feed and made a well-read feed look unread (owner,
     # 2026-12-08). Counted the same way the badge on each card is counted: a row is checked when
     # it carries a real reading in last_checked, and nothing here changes a row.
+    # What left this generation, and why, before anything is written (owner, 2026-12-11).
+    _ret=retire(countries,base,now,dry=os.environ.get('NG_RETIRE_DRY')=='1')
     _chk=[r['last_checked'] for c in countries for r in c['jobs'] if r.get('last_checked')]
     doc={'generated_at':now,
          'link_check':{'checked':len(_chk),'unchecked':_rows-len(_chk),'total':_rows,
@@ -2080,7 +2262,10 @@ def main():
         if os.path.exists(cf) and not os.environ.get('FORCE'):
             age=time.time()-os.path.getmtime(cf)
             if age<14400:
-                try: data=json.load(open(cf))
+                try:
+                    data=json.load(open(cf))
+                    SOURCE_RUN[fn.__name__]={'fetch':'cached','returned':len(data),
+                                             'sources':sorted({r.get('source') for r in data if r.get('source')})}
                 except Exception: data=None
         if data is None:
             if only and fn.__name__ not in only: continue
@@ -2098,11 +2283,16 @@ def main():
                 if prev is not None and len(prev)!=len(fresh):
                     print(f'source_delta {fn.__name__} {len(prev)} -> {len(fresh)}',file=sys.stderr)
                 data=fresh; json.dump(fresh,open(cf,'w'))
+                SOURCE_RUN[fn.__name__]={'fetch':'fresh','returned':len(data),
+                                         'sources':sorted({r.get('source') for r in data if r.get('source')})}
                 print(fn.__name__,len(data),file=sys.stderr)
             except Exception as e:
                 print(fn.__name__,'FAILED',e,file=sys.stderr)
                 try:
                     data=json.load(open(cf)); print(fn.__name__,'using stale cache',len(data),file=sys.stderr)
+                    SOURCE_RUN[fn.__name__]={'fetch':'failed','returned':0,
+                                             'sources':sorted({r.get('source') for r in data if r.get('source')}),
+                                             'error':type(e).__name__}
                 except Exception:
                     continue
         rows+=data

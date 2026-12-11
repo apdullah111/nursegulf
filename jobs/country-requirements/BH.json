@@ -1,0 +1,63 @@
+{
+  "rules": "see RULES.md in this directory, seven rules that apply to every country file here",
+  "rule_no_country_level_figures": "no country-level figure where the country sets the figure per category: every figure in this file carries the category it belongs to. See RULES.md rule 1.",
+  "country": "BH",
+  "profession": "nursing",
+  "built_at": "2026-12-09T11:53:07Z",
+  "country_layer": {
+    "regulated": {
+      "value": "regulated",
+      "verified": true,
+      "statement": "Bahrain licenses nurses through the National Health Regulatory Authority (NHRA), which publishes Nursing Professional Qualification Requirements and a Healthcare Professional Licensing Standard for Nurses, and sets a Bahrain Nursing Licensing Examination (BNLE).",
+      "cite": "https://www.nhra.bh/Departments/HCP/MediaHandler/GenericHandler/documents/departments/HCP/Qualifications_Requirements/Nursing%20Professional%20Qualification%20Requirements%202020%20(edited)-%20April%2022.pdf",
+      "verified_at": "2026-12-09"
+    },
+    "route": {
+      "verified": true,
+      "regulated": "regulated",
+      "statement": "the NHRA Nursing Professional Qualification Requirements (2020, edition of April 2022) state that all applicants must fulfil all of its requirements to qualify for licensure; a non-Bahraini nurse applying for a licence must be no more than 65 years of age; the applicant must show evidence of meeting the minimum required experience for the title applied for, and that experience must be relevant to the category and gained in a setting licensed by the NHRA or by a professional regulatory and licensing body; Bahraini nationals who are new graduates are exempt from the experience requirement at the basic entry level. Section 1.5 sets the Bahrain Nursing Licensing Examination (BNLE).",
+      "cite": "https://www.nhra.bh/Departments/HCP/MediaHandler/GenericHandler/documents/departments/HCP/Qualifications_Requirements/Nursing%20Professional%20Qualification%20Requirements%202020%20(edited)-%20April%2022.pdf",
+      "verified_at": "2026-12-09",
+      "caveat": "section 1 read in full (all applicants must fulfil every requirement, the 65-year limit for non-Bahrainis, experience relevant to the category, the exemption for Bahraini new graduates at the basic entry level, and that other applicants follow the PQR by title) and section 5 read for General Nurse, Practical Nurse, Specialist Nurse and Midwife. Titles after the Midwife row and the approved specialty list are not read."
+    },
+    "language": {
+      "verified": false,
+      "level": null,
+      "caveat": "not read"
+    },
+    "postings_note": "5 postings in the feed",
+    "eligibility_table": {
+      "verified": true,
+      "cite": "https://www.nhra.bh/Departments/HCP/MediaHandler/GenericHandler/documents/departments/HCP/Qualifications_Requirements/Nursing%20Professional%20Qualification%20Requirements%202020%20(edited)-%20April%2022.pdf",
+      "source_section": "section 5, Specific Licensure Requirements and Considerations for Nursing and Midwifery, page 13 onwards, read from the PDF layout text",
+      "verified_at": "2026-12-09",
+      "categories": [
+        {
+          "title": "General Nurse",
+          "qualification": "Bachelor's degree in nursing, minimum four academic years; or a Diploma or Associate Degree in nursing, minimum three academic years; or a Diploma in Nursing and Midwifery of at least three and a half academic years for graduates of overseas programmes",
+          "experience": "for non-Bahraini graduates, a minimum of one year of clinical experience post qualification and registration"
+        },
+        {
+          "title": "Practical Nurse",
+          "qualification": "a practical nursing programme of at least 18 months; or a nursing programme of 18 months to less than three academic years that does not meet the General Nurse qualification requirements, for graduates of overseas programmes",
+          "experience": "for non-Bahraini applicants, a minimum of one year post qualification and registration"
+        },
+        {
+          "title": "Specialist Nurse",
+          "qualification": "the General Nurse requirements and a post-graduate diploma in one of the approved clinical nursing specialties of at least one academic year; or a Master's (at least two academic years) or doctoral degree in a clinical nursing specialty that does not meet the Advanced Practice Nurse or Midwife qualification requirements",
+          "experience": "for non-Bahraini applicants, a minimum of one year of experience in the related specialty post qualification and registration"
+        },
+        {
+          "title": "Midwife",
+          "qualification": "Bachelor's degree in midwifery, minimum four years; or a Bachelor's degree in nursing and midwifery, minimum four years with midwifery content of at least nine months, for graduates of overseas programmes; or the General Nurse requirements and a post-graduate diploma in midwifery of at least one academic year, or of at least nine months taken immediately after a general nursing programme for overseas graduates",
+          "experience": "for non-Bahraini applicants, three years of clinical practice in labour and delivery, ante-natal, intra-natal and post-natal care post qualification and registration as a midwife"
+        }
+      ],
+      "caveat": "the table continues past the Midwife row into further titles and into the approved specialty list; those pages are not read here, so no figure is claimed for the titles that follow. The document states elsewhere that all other applicants must fulfil experience per their relevant titles according to the PQR."
+    }
+  },
+  "renderer_constraints": [
+    "The Bahrain card must show that the Specialist Nurse route can be a one-year post-graduate diploma as well as a Master's or a doctorate. A reader who sees only the Master's will rule herself out of a route she can afford.",
+    "Bahrain states one year of experience for General Nurse, Practical Nurse and Specialist Nurse and three years for Midwife. The figure belongs to the title, never to the country."
+  ]
+}

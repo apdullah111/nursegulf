@@ -1,0 +1,80 @@
+{
+  "rules": "see RULES.md in this directory, six rules that apply to every country file here",
+  "rule_no_country_level_figures": "no country-level figure where the country sets the figure per category: every figure in this file carries the category it belongs to. See RULES.md rule 1.",
+  "country": "SA",
+  "profession": "Registered nurse",
+  "built_at": "2026-12-09T11:53:07Z",
+  "method": "Country facts are read from the regulator and cited. Where a regulator's page was not read, or was read only at the level of its title and headings, the fact is marked unverified in the same object. Nothing is carried from one jurisdiction to another.",
+  "renderer_constraints": [
+    "A fact with verified false is not printed as a fact. The page says the requirement is not verified yet rather than implying there is none.",
+    "No jurisdiction's rule is applied to another. Where the answer is per emirate, per Land or per province, the file says so and the page must not name a rule for a posting it cannot place.",
+    "Registration and licensing are conditions of working at all, not things to score against a CV."
+  ],
+  "claims_the_page_may_make": [
+    "this post fits your qualification and clinical area"
+  ],
+  "claims_the_page_may_not_make": [
+    "that a nurse can be hired in this country without the licensing route stated, or that one emirate's rule covers the country"
+  ],
+  "country_layer": {
+    "regulated": {
+      "value": "regulated",
+      "verified": true,
+      "statement": "Saudi Arabia regulates health practitioners through the Saudi Commission for Health Specialties, which publishes professional classification requirements that a practitioner must meet.",
+      "cite": "https://scfhs.org.sa/en/professional-classification-requirements",
+      "verified_at": "2026-12-09"
+    },
+    "route": {
+      "verified": true,
+      "regulated": "regulated",
+      "statement": "classification by the Saudi Commission for Health Specialties is applied for with the official qualification, showing its date of issue, date of graduation, certificate title and specialisation, plus every qualification held before the one submitted; qualifications issued outside the Kingdom need a verification result from a verification company approved by the SCFHS (the bachelor's certificate is authenticated when the application rests on it); an official description of the training or the passed subjects, including the clinical training, and an academic record showing programme details, duration and internship; and the professional registration certificate with its verification letter.",
+      "what_the_page_states": [
+        "official qualification with issue date, graduation date, title and specialisation, and all earlier qualifications",
+        "verification result from an SCFHS-approved verification company for qualifications issued outside the Kingdom",
+        "official description of training or passed subjects, including clinical training, and an academic record with programme duration and internship specification",
+        "professional registration certificate with a verification letter",
+        "equalisation certificate from the Ministry of Education for Saudis holding academic qualifications from outside the Kingdom"
+      ],
+      "caveat": "read from the classification requirements page (document list) and the scope-of-practice document (categories). The experience thresholds per category and the classification examination's own eligibility rules are not stated on the pages read.",
+      "cite": "https://scfhs.org.sa/en/professional-classification-requirements",
+      "verified_at": "2026-12-09"
+    },
+    "language": {
+      "verified": false,
+      "level": null,
+      "caveat": "not read"
+    },
+    "experience_rule": {
+      "verified": true,
+      "statement": "experience must not be below one year for non-Saudis, with the exception of non-Saudis who hold a bachelor's degree in nursing and have a valid professional registration from their country",
+      "cite": "https://scfhs.org.sa/en/requirements-re-classification-based-new-qualifications",
+      "verified_at": "2026-12-09",
+      "caveat": "read on the page for re-classification based on new qualifications. It is the only years-of-experience figure found on the Commission's own pages so far; the classification categories themselves (technician, specialist, senior specialist, consultant) and their experience thresholds are not on the pages read."
+    },
+    "classification_categories": {
+      "verified": true,
+      "cite": "https://scfhs.org.sa/sites/default/files/2024-08/The%20Scope%20of%20Nursing%20and%20Midwifery%20Practice%20in%20Saudi%20Arabia%20%282%29_0.pdf",
+      "source_document": "The Scope of Nursing and Midwifery Practice in Saudi Arabia, SCFHS, August 2024, glossary",
+      "verified_at": "2026-12-09",
+      "categories": [
+        {
+          "category": "Nurse/Midwife Technician",
+          "requirement": "a minimum of three years of a nursing or midwifery diploma programme, the assessments required by the SCFHS, and continuing to meet the national standards of the nurse/midwife technician. National nurses and midwives who completed and were classified as technicians after two years of education fall under this category."
+        },
+        {
+          "category": "Nurse/Midwife Specialist",
+          "requirement": "a bachelor's degree in nursing or midwifery or its equivalent, the SCFHS assessments for entry into practice, and continuing to meet the national standards of the nurse/midwife specialist. Works autonomously and in collaboration with others."
+        }
+      ],
+      "registered_nurse_definition": "a self-regulated healthcare professional who graduated from a university or college of nursing or midwifery and passed the licensure examination set by the nursing and midwifery body; the document treats Registered Nurse as covering both classification levels",
+      "caveat": "the document sets the two categories and what each needs to qualify, and names the SCFHS assessments. It does not state years of experience for either category, so no experience threshold is claimed here. A third, advanced level (advanced practice) is noted in the document as not yet established."
+    }
+  },
+  "regulated_states": {
+    "regulated": "a regulator for the profession exists and the licensing route is published and has been read",
+    "regulated_route_not_published": "a regulator exists, the route was sought on the authority's own pages and not found there; the urls tried are recorded so a reader can retry them",
+    "unregulated": "no regulator for the profession in that jurisdiction",
+    "unverified": "not yet read"
+  },
+  "regulated_states_note": "the regulated field takes one of these four values. 'regulated_route_not_published' is not the same as unregulated and not the same as unread: it is a finding, with the urls tried."
+}
