@@ -38,8 +38,12 @@ try { ledger = JSON.parse(fs.readFileSync(LEDGER, 'utf8')); } catch (e) { fail([
 
 const recorded = new Map();
 for (const row of ledger) {
-  if (!row || !row.asset) continue;
-  const asset = String(row.asset).replace(/^\.?\//, '');
+  /* The ledger's own key for the file is `file`; `asset` was this guard's guess at it and matched
+     nothing, so every image read as unrecorded. Read both, so an older row still joins. */
+  if (!row) continue;
+  const key = row.file || row.asset;
+  if (!key) continue;
+  const asset = String(key).replace(/^\.?\//, '');
   const src = typeof row.source_url === 'string' && /^https?:\/\//i.test(row.source_url.trim()) ? row.source_url.trim() : null;
   if (!recorded.has(asset) || (!recorded.get(asset) && src)) recorded.set(asset, src);
 }
@@ -61,7 +65,7 @@ const unique = [...new Set(missing)].sort();
 if (unique.length) {
   const lines = unique.map((base) => {
     const variants = files.filter((f) => baseOf(path.posix.join('photos', f)) === base).length;
-    const row = ledger.find((r) => r && String(r.asset || '').replace(/^\.?\//, '') === base);
+    const row = ledger.find((r) => r && String(r.file || r.asset || '').replace(/^\.?\//, '') === base);
     return row
       ? `${base} has a ledger row with no source URL (${variants} file${variants === 1 ? '' : 's'} served)`
       : `${base} has no ledger row at all (${variants} file${variants === 1 ? '' : 's'} served)`;

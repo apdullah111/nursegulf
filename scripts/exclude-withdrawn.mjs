@@ -24,8 +24,12 @@ if (existsSync(CREDITS)) {
   const rows = JSON.parse(readFileSync(CREDITS, 'utf8'));
   for (const row of Array.isArray(rows) ? rows : []) {
     if (!row || row.carries_image !== false) continue;
-    const found = String(row.decision || '').match(FILE) || [];
-    for (const rel of found) named.add(rel);
+    /* The decision is the first place a row names its file, and it is not the only one: four rows
+       record the frame in `what` and never repeat it in the decision, so the build could not see
+       them and their frames stayed served. Read both, and `file` when a row carries it. */
+    const found = [...String(row.decision || '').matchAll(FILE), ...String(row.what || '').matchAll(FILE)];
+    for (const m of found) named.add(m[0]);
+    if (typeof row.file === 'string' && FILE.test(row.file)) named.add(row.file);
   }
 }
 
