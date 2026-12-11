@@ -653,6 +653,10 @@ const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection;
         </div>
       ) : null}
 
+      {tab === 'read' && testCount > 0 ? (
+        <p className="iv-switch-note">Reading the answers is free. Test yourself needs an account.</p>
+      ) : null}
+
       {tab === 'test' && testCount > 0 ? <Test c={c} go={go} store={store} setStore={setStore} /> : <Read c={c} find={find} />}
     </div>
   );

@@ -49,6 +49,11 @@ export const INLINE_OMIT = [
   'link_content_type',
   'free_statement',
   'free_evidence',
+  /* The 119-row feed with the Indian Nursing Council rows took the tag to 216,133 bytes against
+     the 200 KB ceiling. provider_rank_note is 16 KB of prose about why a provider sits where it
+     sits; the catalogue renders the rank, not the note, and nothing in src reads it. It stays in
+     the served feed. The ceiling is unchanged. */
+  'provider_rank_note',
 ];
 
 /** Refuse an omit list that names something src/ reads: the tag would then be missing a field a
