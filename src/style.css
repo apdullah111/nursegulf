@@ -1009,3 +1009,78 @@ body.exam-live .ng-auth-user{display:none !important}
   border:1px solid var(--line);border-radius:var(--r-pill);padding:5px 11px;background:var(--surface-2)}
 .ng-snav a:hover{color:var(--ink);border-color:var(--c-accent-line)}
 .ng-snav a[aria-current="page"]{color:var(--c-accent-ink);border-color:var(--c-accent-line);font-weight:600}
+
+/* ---- certificate standing, start-here routes, and the local finished record --------------------
+   Three additions on the courses page. The certificate line is the one that matters: a reader
+   sees the named body, or the words "no named accrediting body", without opening the course. It
+   is deliberately the loudest small thing on the card, because a quiet grey label would read as
+   decoration and the point is that nothing can be assumed by omission. */
+.cert-standing{display:flex;align-items:center;gap:8px;margin:2px 0 0;font:600 var(--fs-meta) 'Inter Variable';line-height:1.45;flex-wrap:wrap}
+.cert-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;border-radius:50%;font-size:11px;font-weight:700}
+.cert-text{overflow-wrap:anywhere}
+.cert-standing b{font:700 var(--fs-micro) 'Inter Variable';letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:var(--r-pill);background:rgba(45,212,191,.14);color:#5eead4;border:1px solid rgba(45,212,191,.3)}
+.cert-standing.accredited{color:#5eead4}
+.cert-standing.accredited .cert-mark{background:rgba(45,212,191,.18);color:#5eead4;border:1px solid rgba(45,212,191,.4)}
+.cert-standing.provider{color:#f5d08a}
+.cert-standing.provider .cert-mark{background:rgba(245,183,97,.16);color:#f5b761;border:1px solid rgba(245,183,97,.38)}
+.cert-standing.completion{color:#f5d08a}
+.cert-standing.completion .cert-mark{background:rgba(245,183,97,.16);color:#f5b761;border:1px solid rgba(245,183,97,.38)}
+.cert-standing.unstated{color:#f2a4a4}
+.cert-standing.unstated .cert-mark{background:rgba(248,113,113,.16);color:#f2a4a4;border:1px solid rgba(248,113,113,.4)}
+
+.cert-block{margin:16px 0 4px;padding:14px 16px;border-radius:var(--r-4);border:1px solid var(--line);background:var(--surface-2)}
+.cert-block.accredited{border-color:rgba(45,212,191,.36);background:rgba(45,212,191,.07)}
+.cert-block.provider,.cert-block.completion{border-color:rgba(245,183,97,.32);background:rgba(245,183,97,.06)}
+.cert-block.unstated{border-color:rgba(248,113,113,.34);background:rgba(248,113,113,.07)}
+.cert-block-head{margin:0 0 4px;font:700 var(--fs-card) 'Inter Variable'}
+.cert-block-body{margin:0;font-size:var(--fs-small);line-height:1.6;color:var(--ink-2)}
+
+.cert-track{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:8px;justify-items:start}
+.cert-track-head{margin:0;font:700 var(--fs-card) 'Inter Variable'}
+.cert-track-line{margin:0;font-size:var(--fs-small);line-height:1.6;color:var(--ink-2);overflow-wrap:anywhere}
+.cert-track-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cert-track-note{margin:0;font-size:var(--fs-micro);line-height:1.6;color:var(--ink-3);max-width:62ch}
+
+.tag.done{background:rgba(45,212,191,.16);border:1px solid rgba(45,212,191,.34);color:#5eead4}
+
+.routes{margin:6px 0 18px}
+.routes-h{margin:0 0 4px;font:700 var(--fs-card) 'Inter Variable'}
+.routes-line{margin:0 0 12px;font-size:var(--fs-small);line-height:1.6;color:var(--ink-2);max-width:70ch}
+.routes-grid{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:760px){.routes-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1180px){.routes-grid{grid-template-columns:repeat(4,1fr)}}
+.route-card{display:grid;gap:6px;justify-items:start;text-align:start;padding:14px 15px;border-radius:var(--r-4);background:var(--surface);border:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.route-card:hover{border-color:rgba(45,212,191,.45);background:rgba(255,255,255,.05);transform:translateY(-1px)}
+.route-card.on{border-color:rgba(45,212,191,.6);background:rgba(45,212,191,.08)}
+.route-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:var(--r-pill);background:rgba(45,212,191,.16);color:#5eead4;font:700 var(--fs-micro) 'Inter Variable'}
+.route-t{font:700 var(--fs-card) 'Inter Variable';line-height:1.35}
+.route-l{font-size:var(--fs-small);line-height:1.55;color:var(--ink-3)}
+.route-open{display:grid;gap:8px;margin-top:12px}
+.route-row{display:grid;gap:4px;justify-items:start;text-align:start;padding:12px 14px;border-radius:var(--r-3);background:var(--surface);border:1px solid var(--line);color:inherit;font:inherit;cursor:pointer}
+.route-row:hover{border-color:rgba(45,212,191,.45);background:rgba(255,255,255,.05)}
+.route-row-t{font:600 var(--fs-body) 'Inter Variable';line-height:1.4}
+.route-row-w{font-size:var(--fs-micro);color:var(--ink-3)}
+.route-row-c{font:600 var(--fs-micro) 'Inter Variable';color:#5eead4}
+.route-row-c.unstated,.route-row-c.completion,.route-row-c.provider{color:#f5b761}
+
+.done-strip{margin:0 0 18px;padding:14px 16px;border-radius:var(--r-4);border:1px solid rgba(45,212,191,.28);background:rgba(45,212,191,.06)}
+.done-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.done-head h2{margin:0;font:700 var(--fs-card) 'Inter Variable'}
+.done-head h2 b{margin-inline-start:8px;color:#5eead4}
+.done-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.done-list li{display:grid;gap:2px}
+.done-t{font:600 var(--fs-small) 'Inter Variable';line-height:1.4}
+.done-m{font-size:var(--fs-micro);color:var(--ink-3)}
+.done-more{margin:8px 0 0;font-size:var(--fs-micro);color:var(--ink-3)}
+.done-note{margin:10px 0 0;font-size:var(--fs-micro);color:var(--ink-3)}
+.acct-line{margin:2px 0 0;font:600 var(--fs-micro) 'Inter Variable';letter-spacing:.02em}
+.acct-line.no{color:#9fe8c9}
+.acct-line.yes{color:var(--ink-3)}
+@media(min-width:1180px){.routes-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+/* On a phone the four routes become one swipeable row: stacked, they pushed the first course
+   below the fold, which is the opposite of what a "start here" strip is for. */
+@media(max-width:759px){
+  .routes-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .route-card{flex:0 0 78%;scroll-snap-align:start}
+  .route-l{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+}
