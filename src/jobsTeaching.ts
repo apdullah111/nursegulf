@@ -28,6 +28,8 @@ export type TeachingRow = {
   /* the announcement's own Arabic heading, when the feed carries one; rendered under the English
      gloss only when the two differ */
   title_native?: string;
+  /* an open pool with no closing date: the page writes the sentence, the file carries the flag */
+  pool?: boolean;
   level?: string;
   department?: string;
   eligibility?: string;

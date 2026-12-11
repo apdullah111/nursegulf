@@ -92,7 +92,13 @@ if (existsSync(DEMO)) {
        pages.dev the built copy was the one served, so nine Oman rows survived where seventeen existed.
        The filter is the jobs lane's rule to apply where it builds the feed; here it only reports. */
   }
-  console.log(`jobs-nursing-guard: demonstrator feed ${rows.length} post(s) as published, ${kept.length} nursing, ${dropped.length} would be dropped by the nursing rule - not written (the jobs lane owns this file)`);
+  /* Two intents, two behaviours, deliberately not unified: on the MAIN jobs feed a nursing rule is a
+     real constraint and a violation must stop the build, because a post that is not nursing has no
+     business on a nursing site. On the ACADEMIC feed a medicine-college post is legitimate - the tab
+     exists to carry teaching posts, including the ones outside a college of nursing - so a drop here
+     is expected and is only reported. Printing alone is how the earlier silent reduction went
+     unnoticed: it was in the build log every time, and nobody reads a build that passes. */
+  console.log(`jobs-nursing-guard: demonstrator feed ${rows.length} post(s) as published, ${kept.length} nursing, ${dropped.length} outside the nursing rule (academic feed: reported, not dropped, not written - the jobs lane owns this file)`);
 } else {
   console.log('jobs-nursing-guard: no demonstrator feed in the tree, nothing to filter');
 }

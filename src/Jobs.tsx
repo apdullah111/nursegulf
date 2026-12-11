@@ -420,8 +420,15 @@ function TeachingTrack({
               {/* The announcement's own Arabic heading, under the English gloss, only when the two
                   differ: an English reader gets the post and an Arabic reader can check it against
                   the original on the same row. The field is the feed's, not ours to invent. */}
-              {academic && r.title_native && r.title_native !== r.title && (
-                <span className="jobs-teach-native" dir="rtl" lang="ar">{r.title_native}</span>
+              {academic && (r.title_native || r.pool) && (
+                <span className="jobs-teach-native">
+                  {r.title_native && r.title_native !== r.title && (
+                    <span dir="rtl" lang="ar">{r.title_native}</span>
+                  )}
+                  {r.title_native && r.title_native !== r.title && r.pool ? ' · ' : null}
+                  {/* the flag is the fact, the sentence is ours: the file never carries copy */}
+                  {r.pool ? 'Open pool, no closing date' : null}
+                </span>
               )}
               <span className="jobs-teach-emp">{r.employer}</span>
               {academic ? (
