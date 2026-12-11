@@ -193,8 +193,16 @@ export function PhotoGallery({ photos, name }: { photos: Shot[]; name: string })
               sizes={SIZES}
               draggable={false}
               onLoad={(e) => {
-                const fig = e.currentTarget.parentElement;
-                if (fig) fig.dataset.fit = fitOf(e.currentTarget);
+                /* The frame takes the photograph's own shape, clamped between 3:4 and 16:9, so the
+                   picture spans the card's full width at every viewport instead of sitting in a mat.
+                   Inside the clamp nothing is cropped; outside it the frame takes the nearest bound
+                   and the photograph covers it, because a modest crop of a wall is better than a
+                   small picture in a big empty box. The height cap is CSS (max-height 70vh) and the
+                   cover crop absorbs whatever that takes. */
+                const im = e.currentTarget;
+                const r = im.naturalWidth / (im.naturalHeight || 1);
+                if (!r || !frame.current) return;
+                frame.current.style.setProperty('--gal-ar', Math.min(16 / 9, Math.max(3 / 4, r)).toFixed(4));
               }}
               alt={p.alt ?? ''} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
           </figure>

@@ -2,7 +2,7 @@
    The frame's aspect ratio is fixed so nothing shifts while photographs arrive, and every
    slide is painted inside it, so a late image cannot push the page around. */
 .gal{position:relative;margin:0 0 var(--sp-4);border:1px solid var(--line);border-radius:var(--r-3);
-  overflow:hidden;background:var(--surface-2);width:100%;aspect-ratio:4/3;touch-action:pan-y;
+  overflow:hidden;background:var(--surface-2);width:100%;aspect-ratio:var(--gal-ar,4/3);touch-action:pan-y;
   /* Full card width, but the frame stops at 70vh: at 1280 the card is 1064 wide and 4:3 made it 798
      tall, which is 87 per cent of a 900 px viewport and turns the gallery into the page rather than
      part of it. The width still fills the card, so the photograph is the same size across the card
@@ -34,7 +34,12 @@
    panel is the frame's own surface, and the photograph is inset from it by the same margin on all
    four sides, so a wide photograph reads as deliberately framed instead of as an image that failed to
    fill the frame. */
-.gal-slide[data-fit="whole"] img{object-fit:contain;padding:3.2%}
+/* The frame now takes the photograph's own shape, clamped in the component, so a source never sits in
+   a mat: the picture spans the card's full width and covers the frame, and a source outside the clamp
+   is cropped rather than shrunk. The rule that inset a "whole" photograph is gone with the mat it
+   described - at 1280 it drew a 334-wide portrait inside a 1064 frame, a small picture in a big
+   empty box, which is the opposite of what the strip is for. */
+.gal-slide[data-fit="whole"] img{object-fit:cover;padding:0}
 /* One photograph is not a carousel: the frame takes the photograph's own height instead of the
    16:10 slide shape, so a portrait frame is not letterboxed inside a landscape one. */
 .gal.gal-one{aspect-ratio:auto}
@@ -47,10 +52,11 @@
    pointer or the focus is on them, so the photograph is what a reader sees first. */
 .gal-ctl{position:absolute;top:50%;transform:translateY(-50%);width:clamp(26px,3.6vw,40px);
   height:clamp(26px,3.6vw,40px);display:grid;place-items:center;border:0;border-radius:50%;
-  background:rgb(0 0 0 / .38);color:#fff;cursor:pointer;opacity:.6;font-size:clamp(15px,2.2vw,22px);
+  background:rgb(0 0 0 / .78);color:#fff;cursor:pointer;opacity:1;font-size:clamp(15px,2.2vw,22px);
+  border:1px solid rgb(255 255 255 / .45);box-shadow:0 2px 10px rgb(0 0 0 / .5);
   line-height:1;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   transition:opacity .18s var(--ease-out),background .18s var(--ease-out)}
-.gal-ctl:hover,.gal-ctl:focus-visible{opacity:1;background:rgb(0 0 0 / .62)}
+.gal-ctl:hover,.gal-ctl:focus-visible{opacity:1;background:rgb(0 0 0 / .92)}
 .gal-prev{left:clamp(6px,1.4%,12px)}.gal-next{right:clamp(6px,1.4%,12px)}
 /* The dots sit on the photograph, so they sit on a scrim: over a white atrium, white dots on white
    floor are not a control, they are a smudge. */
