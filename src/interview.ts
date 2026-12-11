@@ -82,6 +82,9 @@ export type Collection = {
   photos?: PhotoRec[];
   /** a published listing the hospital appears in, shown as a link under the heading */
   listed?: { label: string; url: string } | null;
+  /** the hospital's own published capacity and founding year, where the roster holds them */
+  bed_count?: string | null;
+  opening_year?: string | number | null;
   /** one plain line about what this hospital is, when that is not obvious from the name */
   note?: string | null;
   hiring?: Hiring | null;

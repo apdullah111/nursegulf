@@ -628,6 +628,22 @@ const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection;
 
       {c.profile ? <p className="iv-lede">{c.profile}</p> : null}
 
+      {/* The facts the roster holds and the page used to keep to itself: the hospital's own capacity,
+          the year it opened, and the published listing it appears in. Prose keeps its place - a
+          card that already says its size in a sentence still says it, and this line adds the figure
+          beside it rather than replacing the sentence. */}
+      {(c.bed_count || c.opening_year || (c.listed && c.listed.url)) ? (
+        <p className="iv-facts">
+          {c.bed_count ? <span className="iv-fact"><span className="iv-fact-k">Capacity</span> {c.bed_count}</span> : null}
+          {c.opening_year ? <span className="iv-fact"><span className="iv-fact-k">Opened</span> {c.opening_year}</span> : null}
+          {c.listed && c.listed.url ? (
+            <a className="iv-fact iv-fact-link" href={c.listed.url} target="_blank" rel="noopener noreferrer">
+              {c.listed.label || 'The hospital on its own site'}
+            </a>
+          ) : null}
+        </p>
+      ) : null}
+
       {inside.length ? <PhotoGallery photos={inside} name={c.name} /> : null}
 
       {c.note ? <p className="iv-note">{c.note}</p> : null}
