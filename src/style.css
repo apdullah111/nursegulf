@@ -94,7 +94,15 @@ main.wrap,.ui-head{min-width:0}
    real container keeps the footer below the fold while the page is empty, so the rows arrive without
    moving anything a reader can see. Nothing is lazy-loaded to get this: the content loads exactly
    as it did. */
-main.wrap{min-height:calc(100dvh - var(--nav-h) - 96px)}
+main.wrap{min-height:calc(100dvh - 65px)}
+/* The number has to be the header's own height, not a round guess. The first version reserved
+   calc(100dvh - var(--nav-h) - 96px), which is 689px on a 390x844 phone against a 75px header, so
+   the footer's top started at 764 and its first 80px sat inside the viewport: 80/844 is exactly the
+   0.0948 the edge measured on /interview/al-nas/, where the empty state lasts long enough for that
+   strip to be painted and then emptied. /learn/adult/ showed 0.038 on the same rule only because its
+   rows arrived before the footer was ever on screen. Reserving the header as well puts the footer at
+   the fold instead of across it. Measured header heights: 75px at a phone width, 65px above it. */
+@media (max-width:819px){main.wrap{min-height:calc(100dvh - 75px)}}
 @media(min-width:820px){.wrap{padding:40px 28px 56px}}
 
 /* ---------- type ---------- */
