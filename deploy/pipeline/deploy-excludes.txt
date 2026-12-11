@@ -3,6 +3,10 @@
 # Pattern-based on purpose: the bot adds files (countries/, desc/, new .json) without
 # telling us, and a list of names would silently miss them.
 jobs/*.json
+# The jobs lane owns nested feeds too, and the flat jobs/*.json pattern above did not reach them:
+# jobs/demonstrator/index.json was carried by every publish from source's stale copy over the 21 rows
+# the collector had committed to main, so a green check sat on a file nobody served. 11 Dec.
+jobs/**/index.json
 jobs/*.py
 jobs/*.md
 jobs/countries/**

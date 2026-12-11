@@ -34,6 +34,10 @@ ROUTES=${ROUTES:-"/ /interview/dar-al-fouad/ /diplomas/ /courses/ /forms/"}
 FEEDS=${FEEDS:-"courses events"}
 # Files that must be identical on both hosts and that a crawler can fetch inside the build window.
 FILES=${FILES:-"sitemap.xml 9f17365a7c1dde671d73b1e5e5286d9b.txt interview/bank.json"}
+# A file the publish must CARRY and never rebuild, checked against the tree it just published. The two
+# hosts agreeing does not prove the right file reached either of them: on 11 Dec both were consistent
+# with a stale copy that a second writer had put there. Pairs are "served-path:local-path".
+TREE_FILES=${TREE_FILES:-"jobs/demonstrator/index.json"}
 
 page_text_hash() {
   curl -sL -m 30 "$1?cb=$2" | python3 -c '
@@ -86,6 +90,16 @@ waited=0
 for i in $(seq 1 "$ATTEMPTS"); do
   CF_TABLE=$(read_all "$CF" "$(date +%s)")
   bad=$(diff <(printf '%s\n' "$REF_TABLE") <(printf '%s\n' "$CF_TABLE") | grep '^[<>]' || true)
+  # A file the publish only carries must reach the edge unchanged. Two hosts can agree and both be
+  # wrong: on 11 Dec a second writer replaced the collector's 21-row feed with a stale 9-row copy and
+  # every route stayed green. This compares what main carries with what the reference host serves.
+  for path in $TREE_FILES; do
+    want=$(git -C /downloads/ng-final show "HEAD:$path" 2>/dev/null | sha256sum | cut -c1-16)
+    [ -n "$want" ] || continue
+    got=$(curl -sL -m 30 "$REF/$path?cb=$(date +%s)" | sha256sum | cut -c1-16)
+    [ "$want" = "$got" ] || bad="$bad
+  tree $path: published $want, served $got"
+  done
   if [ -z "$bad" ]; then
     echo "hosts agree: $(printf '%s\n' "$REF_TABLE" | wc -l | tr -d ' ') comparison(s), pages.dev caught up after ${waited}s"
     exit 0

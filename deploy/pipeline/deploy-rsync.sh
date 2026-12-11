@@ -36,7 +36,7 @@ hash_feeds() {
 echo "== bot-owned files before"
 hash_feeds
 dry=$(rsync -an --itemize-changes "${args[@]}" "$DIST/" ./ 2>&1)
-bad=$(printf '%s\n' "$dry" | grep -E 'jobs/(index|manifest|benchmarks|egypt)\.json|jobs/(countries|desc)/|jobs/[^/]*\.(py|md)|(scholarships|diplomas)/index\.json' || true)
+bad=$(printf '%s\n' "$dry" | grep -E 'jobs/(index|manifest|benchmarks|egypt)\.json|jobs/(countries|desc|demonstrator)/|jobs/[^/]*\.(py|md)|(scholarships|diplomas)/index\.json' || true)
 if [ -n "$bad" ]; then
   echo "REFUSED: the dry run would write bot-owned paths:"
   printf '%s\n' "$bad" | head -20

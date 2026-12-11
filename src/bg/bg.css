@@ -15,6 +15,15 @@
 html.ngfx-field-live .bg{background:#050d0e}
 html.ngfx-field-live .bg .aurora,
 html.ngfx-field-live .bg .grid{display:none}
+/* The static tier (a weak device, or reduced motion) never creates the field, and the poster
+   index.html paints with the first paint is the field's own still frame. Two things follow.
+   The .bg ground has to get out of the way, because it is an opaque gradient and it would cover
+   the poster completely - measured, that path came out a third darker with half the variation of
+   the live one, which reads as a background that was never there rather than one that stopped.
+   And the washes and the dot field stay: they are pure CSS, they cost nothing, and they are where
+   most of the colour in the cheap frame comes from. The cheap path keeps the artwork and the
+   colour and gives up only the drift. */
+html[data-ng-field="static"] .bg{background:transparent}
 
 /* The header must fully occlude whatever passes under it. It is already opaque; this pins it to a
    variable so a later theme change cannot quietly make it translucent over a live field. */

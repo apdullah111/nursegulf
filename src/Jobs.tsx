@@ -417,6 +417,12 @@ function TeachingTrack({
           {open.map((r) => (
             <a key={r.id} className="jobs-teach-row" href={r.url} target="_blank" rel="noreferrer">
               <span className="jobs-teach-title">{r.title}</span>
+              {/* The announcement's own Arabic heading, under the English gloss, only when the two
+                  differ: an English reader gets the post and an Arabic reader can check it against
+                  the original on the same row. The field is the feed's, not ours to invent. */}
+              {academic && r.title_native && r.title_native !== r.title && (
+                <span className="jobs-teach-native" dir="rtl" lang="ar">{r.title_native}</span>
+              )}
               <span className="jobs-teach-emp">{r.employer}</span>
               {academic ? (
                 /* four things and nothing else: the post, the university, the country, the city.
