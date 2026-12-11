@@ -12,6 +12,8 @@ export type Course = {
   id: string;
   title: string;
   provider: string;
+  /** the provider's spoken name: no domain, no programme title, for the card's second line */
+  providerDisplay: string;
   country: string;
   online: boolean;
   level: string;
@@ -137,6 +139,7 @@ export function normaliseCourses(raw: any): Course[] {
       id,
       title,
       provider,
+      providerDisplay: str(c?.provider_display) || provider,
       country: str(c?.country),
       online: isOnline(c),
       level: str(c?.level).toLowerCase(),
@@ -150,7 +153,9 @@ export function normaliseCourses(raw: any): Course[] {
       snleDomain: str(c?.snle_domain),
       accountRequired: accountOf(c),
       awardedBy: str(c?.awarding_body) || str(c?.awarded_by),
-      prestige: rank(c?.prestige_rank),
+      /* the feed's provider_rank is the order the list sorts on; prestige_rank is the older name
+         for the same number and is kept so an older feed still sorts rather than flattening */
+      prestige: rank(c?.provider_rank ?? c?.prestige_rank),
       covers: str(c?.covers) || str(c?.summary),
       whoCanApply: str(c?.who_can_apply) || str(c?.eligibility),
       cost: str(c?.cost) || str(c?.fee),
