@@ -144,6 +144,13 @@ const drugRoutes = () => {
 
 export const EXTRA_ROUTES = [
   { id: 'forms', path: 'forms', priority: '0.8', changefreq: 'monthly' },
+  /* /about/ is a static file, not a route: public/about/index.html, written by the lane that owns the
+     page and copied into the build by vite like any other public file. It is listed because it is a
+     real destination with its own words in the served HTML - the founder's page, reached from every
+     footer - which is exactly what the two lists below are for. Without an entry here the coverage
+     check fails the build rather than letting the page ship orphaned, which is how this entry came to
+     be written. */
+  { id: 'about', path: 'about', priority: '0.5', changefreq: 'monthly' },
   ...drugRoutes(),
 ];
 

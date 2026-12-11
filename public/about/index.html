@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="../favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+<title>About Abdullah Hassan · NurseGulf</title>
+<meta name="description" content="Abdullah Hassan is a Bachelor of Science in Nursing student in the English track at the Faculty of Nursing, Egyptian Chinese University, with two years of practical experience in nursing and healthcare and clinical training at El Demerdash Hospital." />
+<link rel="canonical" href="https://nursegulf.pages.dev/about/" />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="About Abdullah Hassan · NurseGulf" />
+<meta property="og:description" content="Nursing student at the Faculty of Nursing, Egyptian Chinese University. Two years of practical experience in nursing and healthcare, clinical training at El Demerdash Hospital." />
+<meta property="og:image" content="https://nursegulf.pages.dev/about/abdullah-900.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" as="image" href="abdullah-900.webp" type="image/webp"
+      imagesrcset="abdullah-480.webp 480w, abdullah-640.webp 640w, abdullah-900.webp 900w"
+      imagesizes="(min-width: 900px) 420px, 78vw" fetchpriority="high" />
+<link rel="preload" as="font" type="font/woff2" href="../fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="../fonts/inter-latin-wght-normal.woff2" crossorigin />
+<script>document.documentElement.className += ' ab-js';</script>
+<style>
+/* ---------------------------------------------------------------------------
+   The page borrows NurseGulf's own scale: the same colour tokens, the same
+   type steps, the same spacing, radii, shadows and motion tokens, copied from
+   the site stylesheet rather than re-invented, so the About page cannot drift
+   away from the pages around it. Only two durations are used for interaction
+   (180ms colour, 260ms movement) and one for entrance (420ms).
+--------------------------------------------------------------------------- */
+@font-face{font-family:"Inter Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Plus Jakarta Sans Variable";font-style:normal;font-display:swap;font-weight:200 800;src:url(../fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2-variations")}
+
+:root{
+  color-scheme:dark;
+  --c-bg:#070d10;--c-bg-2:#0a1418;
+  --c-surface:rgba(220,238,242,.045);--c-surface-2:rgba(220,238,242,.07);
+  --c-line:rgba(220,238,242,.1);--c-line-strong:rgba(220,238,242,.18);
+  --c-ink:#dceef2;--c-ink-2:#aac4c8;--c-ink-3:#7f979b;
+  --c-accent:#139487;--c-accent-bright:#2dd4bf;--c-accent-deep:#0f766e;
+  --c-accent-soft:rgba(19,148,135,.16);--c-accent-line:rgba(45,212,191,.32);--c-accent-ink:#8ff2e2;
+  --surface:var(--c-surface);--line:var(--c-line);--ink:var(--c-ink);--ink-2:var(--c-ink-2);--ink-3:var(--c-ink-3);
+  --fs-micro:11px;--fs-meta:12px;--fs-small:13px;--fs-body:15px;--fs-lead:16px;--fs-card:17px;--fs-sec:20px;
+  --fs-read-min:19px;--fs-read:22px;--fs-page:30px;--fs-page-l:36px;
+  --lh-tight:1.15;--lh-snug:1.35;--lh-body:1.6;--ls-tight:-.02em;--ls-head:-.03em;--ls-micro:.1em;
+  --ff-body:"Inter Variable",system-ui,-apple-system,sans-serif;
+  --ff-head:"Plus Jakarta Sans Variable","Inter Variable",sans-serif;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
+  --r-1:6px;--r-2:10px;--r-3:14px;--r-4:18px;--r-pill:999px;
+  --sh-inset:inset 0 1px 0 rgba(255,255,255,.05);
+  --sh-card:0 24px 60px -34px rgba(0,0,0,.95),var(--sh-inset);
+  --dur-1:.12s;--dur-2:.18s;--dur-3:.26s;--dur-4:.42s;
+  --ease-out:cubic-bezier(.22,.61,.36,1);--ease-soft:cubic-bezier(.4,0,.2,1);
+  --gutter:var(--sp-4);--wrap:1120px;
+}
+@media (min-width:820px){:root{--gutter:var(--sp-5)}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c-bg);color:var(--c-ink);font:400 var(--fs-body)/var(--lh-body) var(--ff-body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid rgba(19,148,135,.45);outline-offset:2px;border-radius:var(--r-1)}
+a{color:var(--c-accent-ink)}
+
+/* The site's wave field, still frame: the same two poster files the app paints
+   before its canvas takes over, so this page sits on the same ground as /courses/ */
+.ab-ground{position:fixed;inset:0;z-index:0;pointer-events:none;background:#050d0e url("../bg-poster-phone.webp") center/cover no-repeat}
+@media (min-width:900px){.ab-ground{background-image:url("../bg-poster-wide.webp")}}
+.ab-ground::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(120% 70% at 50% -10%,rgba(19,148,135,.05),transparent 60%),
+  linear-gradient(180deg,rgba(7,13,16,.62) 0%,rgba(7,13,16,.84) 45%,var(--c-bg) 88%)}
+
+.ab-rail{position:fixed;top:0;left:0;right:0;height:2px;z-index:20;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--c-accent),var(--c-accent-bright));opacity:.9}
+.ab-js .ab-rail{will-change:transform}
+
+.ab-top{position:relative;z-index:2;border-bottom:1px solid var(--line);background:rgba(7,13,16,.35)}
+.ab-top-in{max-width:var(--wrap);margin:0 auto;padding:var(--sp-3) var(--gutter);display:flex;align-items:center;gap:var(--sp-4)}
+.ab-brand{display:inline-flex;align-items:center;gap:var(--sp-2);color:var(--ink);text-decoration:none;
+  font-family:var(--ff-head);font-weight:800;font-size:var(--fs-lead);letter-spacing:var(--ls-tight);border-radius:var(--r-3)}
+.ab-mark{width:28px;height:28px;border-radius:var(--r-1);display:grid;place-items:center;color:#04100f;
+  background:linear-gradient(140deg,#5eead4,#2dd4bf 45%,#0f766e);box-shadow:0 6px 18px -10px #2dd4bfe6}
+.ab-back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 var(--sp-3);
+  border:1px solid var(--line);border-radius:var(--r-3);background:var(--surface);color:var(--c-ink-2);
+  font-size:var(--fs-small);font-weight:600;text-decoration:none;
+  transition:color var(--dur-2) var(--ease-soft),border-color var(--dur-2) var(--ease-soft),background var(--dur-2) var(--ease-soft)}
+.ab-back:hover{color:var(--ink);border-color:var(--c-accent-line);background:var(--c-surface-2)}
+
+main{position:relative;z-index:1}
+
+/* ---- hero: the photograph, then the name, then the one-sentence version ---- */
+.ab-hero{max-width:var(--wrap);margin:0 auto;padding:var(--sp-7) var(--gutter) var(--sp-6);text-align:center}
+.ab-portrait{position:relative;width:min(420px,78vw);margin:0 auto;aspect-ratio:4/5;isolation:isolate}
+.ab-portrait img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:50% 0;
+  /* the jacket leaves the studio frame at the bottom of the crop, so the plate is
+     dissolved into the page there instead of ending in a cut */
+  -webkit-mask-image:linear-gradient(180deg,#000 84%,rgba(0,0,0,.35) 95%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 84%,rgba(0,0,0,.35) 95%,transparent 100%)}
+.ab-glow{position:absolute;inset:-2% -5% 6%;z-index:0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(45,212,191,.13),rgba(19,148,135,.05) 58%,transparent 80%);
+  opacity:.75;animation:ab-breathe 16s var(--ease-soft) infinite alternate}
+@keyframes ab-breathe{from{opacity:.6;transform:scale(.985)}to{opacity:.85;transform:scale(1.015)}}
+
+.ab-name{margin:var(--sp-5) 0 0;font:800 var(--fs-page)/var(--lh-tight) var(--ff-head);letter-spacing:var(--ls-head);color:var(--c-ink)}
+@media (min-width:820px){.ab-name{font-size:var(--fs-page-l)}}
+.ab-role{margin:var(--sp-3) auto 0;max-width:56ch;color:var(--c-ink-2);font-size:var(--fs-lead);line-height:var(--lh-snug)}
+.ab-role b{color:var(--c-ink);font-weight:600}
+.ab-lede{margin:var(--sp-4) auto 0;max-width:64ch;color:var(--c-ink-2);font-size:var(--fs-read-min);line-height:var(--lh-body)}
+
+.ab-facts{list-style:none;margin:var(--sp-6) auto 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1px;max-width:760px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-4);overflow:hidden}
+@media (min-width:760px){.ab-facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ab-facts li{background:rgba(10,20,24,.72);padding:var(--sp-4) var(--sp-3);text-align:left}
+.ab-facts .k{display:block;font-size:var(--fs-micro);letter-spacing:var(--ls-micro);text-transform:uppercase;color:var(--c-ink-3);font-weight:600}
+.ab-facts .v{display:block;margin-top:6px;font-size:var(--fs-small);color:var(--c-ink);font-weight:600;line-height:var(--lh-snug)}
+
+/* ---- sections ---- */
+.ab-sec{max-width:820px;margin:0 auto;padding:var(--sp-7) var(--gutter) 0}
+.ab-sec>h2{font:800 var(--fs-sec)/var(--lh-snug) var(--ff-head);letter-spacing:-.4px;margin:0;color:var(--c-ink)}
+.ab-sec>h2::after{content:"";display:block;height:1px;margin-top:var(--sp-3);
+  background:linear-gradient(90deg,var(--c-accent-line),rgba(45,212,191,.06) 60%,transparent);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform var(--dur-3) var(--ease-out)}
+.ab-sec.ab-in>h2::after{transform:scaleX(1)}
+.ab-note{margin:var(--sp-3) 0 0;color:var(--c-ink-3);font-size:var(--fs-small);line-height:var(--lh-snug);max-width:62ch}
+
+.ab-card{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-4);padding:var(--sp-4);
+  box-shadow:var(--sh-inset);transition:border-color var(--dur-2) var(--ease-soft),background var(--dur-2) var(--ease-soft),box-shadow var(--dur-3) var(--ease-out)}
+.ab-card:hover{border-color:var(--c-accent-line);background:var(--c-surface-2);box-shadow:var(--sh-card)}
+.ab-stack{display:grid;gap:var(--sp-3);margin-top:var(--sp-4)}
+.ab-card .h{margin:0 0 var(--sp-2)}
+.ab-card .h b{font-family:var(--ff-head);font-size:var(--fs-card);font-weight:800;letter-spacing:var(--ls-tight);color:var(--c-ink)}
+.ab-card .h b{display:block}
+.ab-card .h span{display:block;margin-top:2px;font-size:var(--fs-meta);color:var(--c-ink-3);letter-spacing:.02em}
+.ab-card p{margin:0;color:var(--c-ink-2);font-size:var(--fs-body);line-height:var(--lh-body)}
+
+/* certificate groups */
+.ab-group{margin-top:var(--sp-6)}
+.ab-group:first-of-type{margin-top:var(--sp-5)}
+.ab-group>h3{margin:0;font-family:var(--ff-head);font-size:var(--fs-small);font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--c-accent-ink)}
+.ab-list{list-style:none;margin:var(--sp-2) 0 0;padding:0;border-top:1px solid var(--line)}
+.ab-item{padding:var(--sp-3) 0;border-bottom:1px solid var(--line)}
+.ab-item .t{margin:0;font-size:var(--fs-body);font-weight:600;color:var(--c-ink);line-height:var(--lh-snug)}
+.ab-item .w{margin:5px 0 0;font-size:var(--fs-small);color:var(--c-ink-3);line-height:var(--lh-snug)}
+.ab-item .w i{font-style:normal;color:var(--c-ink-2)}
+.ab-item .n{margin:5px 0 0;font-size:var(--fs-small);color:var(--c-ink-3);line-height:var(--lh-body)}
+
+.ab-close{max-width:820px;margin:0 auto;padding:var(--sp-7) var(--gutter) var(--sp-7);display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+.ab-btn{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;padding:0 var(--sp-5);border-radius:var(--r-3);
+  background:linear-gradient(140deg,#2dd4bf,#139487);color:#04100f;font-weight:700;font-size:var(--fs-body);text-decoration:none;
+  box-shadow:0 12px 26px -14px rgba(45,212,191,.85);transition:transform var(--dur-3) var(--ease-out),box-shadow var(--dur-3) var(--ease-out)}
+.ab-btn:hover{transform:translateY(-1px);box-shadow:0 16px 30px -14px rgba(45,212,191,.9)}
+.ab-btn.s{background:var(--surface);color:var(--c-ink);border:1px solid var(--line);box-shadow:none;font-weight:600}
+.ab-btn.s:hover{border-color:var(--c-accent-line);background:var(--c-surface-2);transform:none}
+
+/* footer: the site's own */
+.foot{position:relative;z-index:1;margin-top:auto;border-top:1px solid var(--line);background:linear-gradient(180deg,#dceef203,#dceef20d)}
+.foot-in{width:100%;max-width:var(--wrap);margin:0 auto;padding:var(--sp-6) var(--gutter);display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4) var(--sp-5)}
+.foot-brand{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;color:var(--ink);text-decoration:none;font-family:var(--ff-head);font-weight:800;font-size:var(--fs-lead);letter-spacing:var(--ls-tight);border-radius:var(--r-3)}
+.foot-mark{width:28px;height:28px;border-radius:var(--r-1);display:grid;place-items:center;color:#04100f;background:linear-gradient(140deg,#5eead4,#2dd4bf 45%,#0f766e);box-shadow:0 6px 18px -10px #2dd4bfe6}
+.foot-name{transition:color var(--dur-2) var(--ease-soft)}
+.foot-line{flex:1 1 260px;margin:0;color:var(--c-ink-3);font-size:var(--fs-small);line-height:var(--lh-snug)}
+.foot-founder{margin:6px 0 0;font:500 var(--fs-small) "Inter Variable";color:var(--ink-2);letter-spacing:.005em}
+.foot-links{display:flex;align-items:center;gap:var(--sp-2);margin-left:auto}
+.foot-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--sp-4);border-radius:var(--r-3);border:1px solid var(--line);background:var(--surface);color:var(--c-ink-2);font-size:var(--fs-small);font-weight:600;text-decoration:none;transition:color var(--dur-2) var(--ease-soft),background var(--dur-2) var(--ease-soft),border-color var(--dur-2) var(--ease-soft)}
+.foot-links a:hover{color:var(--ink);border-color:var(--c-accent-line);background:var(--c-surface-2)}
+
+/* ---- the reveal: opacity and transform only, space reserved from the start ---- */
+.ab-js [data-rv]{opacity:0;transform:translateY(14px);
+  transition:opacity var(--dur-4) var(--ease-out),transform var(--dur-4) var(--ease-out);
+  transition-delay:calc(var(--i,0) * 60ms)}
+.ab-js .ab-portrait[data-rv]{transform:translateY(10px) scale(1.03)}
+.ab-js [data-rv].ab-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .ab-js [data-rv]{opacity:1!important;transform:none!important;transition:none!important}
+  .ab-sec>h2::after{transform:scaleX(1)!important;transition:none!important}
+  .ab-glow{animation:none}
+  .ab-rail{display:none}
+  .ab-btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="ab-ground" aria-hidden="true"></div>
+<div class="ab-rail" id="ab-rail" aria-hidden="true"></div>
+
+<header class="ab-top">
+  <div class="ab-top-in">
+    <a class="ab-brand" href="../" aria-label="NurseGulf home">
+      <span class="ab-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572"></path><path d="M3 13h2l2 3l2 -6l1 3h3"></path></svg></span>
+      <span>NurseGulf</span>
+    </a>
+    <a class="ab-back" href="../">Back to the site
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="ab-hero">
+    <figure class="ab-portrait" data-rv style="--i:0">
+      <span class="ab-glow" aria-hidden="true"></span>
+      <picture>
+        <source type="image/avif" srcset="abdullah-480.avif 480w, abdullah-640.avif 640w, abdullah-900.avif 900w" sizes="(min-width: 900px) 420px, 78vw" />
+        <source type="image/webp" srcset="abdullah-480.webp 480w, abdullah-640.webp 640w, abdullah-900.webp 900w" sizes="(min-width: 900px) 420px, 78vw" />
+        <img src="abdullah-640.webp" width="900" height="1125" alt="Abdullah Hassan" fetchpriority="high" decoding="async" />
+      </picture>
+    </figure>
+
+    <h1 class="ab-name" data-rv style="--i:1">Abdullah Hassan</h1>
+    <p class="ab-role" data-rv style="--i:2">Bachelor of Science in Nursing (BSN) Student (English Track)<br /><b>Faculty of Nursing, Egyptian Chinese University (ECU)</b></p>
+    <p class="ab-lede" data-rv style="--i:3">Two years of practical experience in nursing and healthcare, clinical training at El Demerdash Hospital, and remote AI training and evaluation work.</p>
+
+    <ul class="ab-facts" data-rv style="--i:4">
+      <li><span class="k">Studying</span><span class="v">BSN, English track</span></li>
+      <li><span class="k">Faculty</span><span class="v">Nursing, ECU</span></li>
+      <li><span class="k">Practical experience</span><span class="v">Two years</span></li>
+      <li><span class="k">Clinical training</span><span class="v">El Demerdash Hospital</span></li>
+    </ul>
+  </section>
+
+  <section class="ab-sec" data-rv>
+    <h2>Education and experience</h2>
+    <div class="ab-stack">
+      <article class="ab-card">
+        <p class="h"><b>Academic education</b><span>Faculty of Nursing, Egyptian Chinese University</span></p>
+        <p>BSN student on the English-taught program, Faculty of Nursing, Egyptian Chinese University (ECU).</p>
+      </article>
+      <article class="ab-card">
+        <p class="h"><b>Clinical and practical experience</b><span>Two years</span></p>
+        <p>Two years of practical experience in the nursing and medical fields, complemented by clinical nursing training at El Demerdash Hospital in Cairo.</p>
+      </article>
+      <article class="ab-card">
+        <p class="h"><b>Remote AI and tech work</b><span>DataAnnotation, Alignerr</span></p>
+        <p>Remote AI task creation and evaluation on platforms including DataAnnotation and Alignerr.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="ab-sec" data-rv>
+    <h2>Certificates and continuing education</h2>
+    <p class="ab-note">Grouped by subject, so the shape of the work is visible at a glance. Each course is listed with the provider that issued it.</p>
+
+    <div class="ab-group">
+      <h3>Emergency and resuscitation</h3>
+      <ul class="ab-list">
+        <li class="ab-item">
+          <p class="t">Basic Life Support Course</p>
+          <p class="w">Advanced Medical Certification <i>· aligned with the Save a Life curriculum and ILCOR standards</i></p>
+        </li>
+        <li class="ab-item">
+          <p class="t">RevivR CPR Training</p>
+          <p class="w">British Heart Foundation (BHF)</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="ab-group">
+      <h3>Infection prevention and control</h3>
+      <ul class="ab-list">
+        <li class="ab-item">
+          <p class="t">The Concept of Infection Control</p>
+          <p class="w">American Nurses Association (ANA) <i>· 0.50 ANCC contact hours</i></p>
+        </li>
+        <li class="ab-item">
+          <p class="t">Leadership and Programme Management in Infection Prevention and Control</p>
+          <p class="w">World Health Organization (WHO) <i>· Infection Prevention and Control Unit and Hub</i></p>
+        </li>
+        <li class="ab-item">
+          <p class="t">Introduction to Tickborne Diseases and Disease Prevention</p>
+          <p class="w">Centers for Disease Control and Prevention (CDC) <i>· web-based, WB4984, 1.25 contact hours</i></p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="ab-group">
+      <h3>HIV and sexual health</h3>
+      <ul class="ab-list">
+        <li class="ab-item">
+          <p class="t">Screening and Diagnosis (4th Edition)</p>
+          <p class="w">University of Washington and National HIV Curriculum</p>
+          <p class="n">Covering HIV epidemiology, screening recommendations, diagnostic testing, acute and recent HIV infection, and linkage to care.</p>
+        </li>
+        <li class="ab-item">
+          <p class="t">Combined HIV Prevention with Emphasis on Oral and Long-Acting PrEP</p>
+          <p class="w">Pan American Health Organization (PAHO) <i>· Virtual Campus for Public Health</i></p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="ab-group">
+      <h3>Clinical skills and care transitions</h3>
+      <ul class="ab-list">
+        <li class="ab-item">
+          <p class="t">Essential Clinical Skills Training Program</p>
+          <p class="w">American Association of Continuing Medical Education (AACME) <i>· provided by Police Continuing Medical Education Center, Cairo, and ZMK Training Center, Egypt · 15.50 Category 1 Credits</i></p>
+        </li>
+        <li class="ab-item">
+          <p class="t">Advance Care Planning and Transitions of Care</p>
+          <p class="w">University of Chicago Medicine and Biological Sciences <i>· 0.50 contact hours</i></p>
+        </li>
+        <li class="ab-item">
+          <p class="t">Deciding about DMTs for Multiple Sclerosis</p>
+          <p class="w">Menzies Institute for Medical Research, University of Tasmania <i>· 6 recommended CPD hours</i></p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="ab-group">
+      <h3>Nutrition</h3>
+      <ul class="ab-list">
+        <li class="ab-item">
+          <p class="t">Food as Medicine: Care Management and Nursing Role in Preventing and Remission of Chronic Disease</p>
+          <p class="w">Sigma Theta Tau International Honor Society of Nursing <i>· 1 NCPD credit</i></p>
+        </li>
+        <li class="ab-item">
+          <p class="t">Nutrition in Nursing</p>
+          <p class="w">NextGenU <i>· sponsored by AICF, Nurses International and the Frank Foundation</i></p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="ab-group">
+      <h3>Research, systems and further study</h3>
+      <ul class="ab-list">
+        <li class="ab-item">
+          <p class="t">An Introduction to Pandemic Preparedness Research Skills</p>
+          <p class="w">The Global Health Network <i>· Global Health Training Centre · 100% score</i></p>
+        </li>
+        <li class="ab-item">
+          <p class="t">So, you want to be a nurse? A brief introduction to nursing</p>
+          <p class="w">OpenLearn, The Open University <i>· 6-hour course</i></p>
+        </li>
+        <li class="ab-item">
+          <p class="t">HMIS. Health Management Information System</p>
+          <p class="w">Médecins Sans Frontières (MSF)</p>
+        </li>
+        <li class="ab-item">
+          <p class="t">Artificial Intelligence Fundamentals</p>
+          <p class="w">IBM SkillsBuild</p>
+        </li>
+        <li class="ab-item">
+          <p class="t">ECG reading and nursing skills</p>
+          <p class="w">Maaref, EgyNursology</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ab-sec" data-rv>
+    <h2>Memberships and affiliations</h2>
+    <ul class="ab-list" style="margin-top:var(--sp-4)">
+      <li class="ab-item">
+        <p class="t">Educational Society of Bedside Intensive Care Medicine (ESBICM)</p>
+        <p class="w">Certificate of Lifetime Membership</p>
+      </li>
+      <li class="ab-item">
+        <p class="t">American Nephrology Nurses Association (ANNA)</p>
+        <p class="w">Active Member</p>
+      </li>
+      <li class="ab-item">
+        <p class="t">Fact-Finding Committee, Human Rights Organization</p>
+        <p class="w">Member</p>
+      </li>
+      <li class="ab-item">
+        <p class="t">Professional, academic and cultural memberships</p>
+        <p class="w">American Nurses Association (ANA), World Health Organization (OpenWHO), FISLA, EgyNursology, American Center Cairo (ACC) Digital Library</p>
+      </li>
+    </ul>
+  </section>
+
+  <div class="ab-close" data-rv>
+    <a class="ab-btn" href="../">Back to NurseGulf
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg>
+    </a>
+    <a class="ab-btn s" href="../interview/">The interview bank</a>
+    <a class="ab-btn s" href="../courses/">Courses and certificates</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <a class="foot-brand" href="../">
+      <span class="foot-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572"></path><path d="M3 13h2l2 3l2 -6l1 3h3"></path></svg></span>
+      <span class="foot-name">NurseGulf</span>
+    </a>
+    <p class="foot-line">Nursing exam practice for the Gulf and NCLEX tracks.
+      <span class="foot-founder">Abdullah Hassan — Founder, NurseGulf</span>
+    </p>
+    <nav class="foot-links" aria-label="Site">
+      <a href="./" aria-current="page">About</a>
+      <a href="../privacy">Privacy</a>
+      <a href="../credits/">Credits</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Abdullah Hassan",
+  "description": "Bachelor of Science in Nursing (BSN) student in the English track at the Faculty of Nursing, Egyptian Chinese University (ECU), with two years of practical experience in nursing and healthcare and clinical training at El Demerdash Hospital in Cairo.",
+  "image": "https://nursegulf.pages.dev/about/abdullah-900.webp",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Egyptian Chinese University"
+  },
+  "knowsAbout": ["Nursing", "Infection prevention and control", "Basic life support", "HIV prevention", "Nutrition in nursing"]
+}
+</script>
+
+<script>
+/* Two motions, both of them opacity and transform, so nothing reflows and a
+   mid-range phone is never asked to lay the page out again while it scrolls.
+   The space every block will occupy exists before it is revealed: a reader who
+   scrolls fast sees the page hold still, and a reader who has asked for reduced
+   motion gets the text simply there, from the stylesheet, before this runs. */
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rail = document.getElementById('ab-rail');
+  var blocks = [].slice.call(document.querySelectorAll('[data-rv]'));
+
+  function showAll() {
+    for (var i = 0; i < blocks.length; i++) blocks[i].classList.add('ab-in');
+    var secs = document.querySelectorAll('.ab-sec');
+    for (var j = 0; j < secs.length; j++) secs[j].classList.add('ab-in');
+  }
+
+  if (reduce || !('IntersectionObserver' in window)) { showAll(); return; }
+
+  var io = new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      if (!entries[i].isIntersecting) continue;
+      entries[i].target.classList.add('ab-in');
+      io.unobserve(entries[i].target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+  for (var i = 0; i < blocks.length; i++) io.observe(blocks[i]);
+
+  /* the hairline under a section heading draws when the section arrives */
+  var secs = [].slice.call(document.querySelectorAll('.ab-sec'));
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (!entries[i].isIntersecting) continue;
+        entries[i].target.classList.add('ab-in');
+        io2.unobserve(entries[i].target);
+      }
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
+    for (var k = 0; k < secs.length; k++) io2.observe(secs[k]);
+  }
+
+  /* reading rail: one transform per frame, no layout read inside the handler */
+  if (rail) {
+    var ticking = false;
+    function paint() {
+      ticking = false;
+      var max = root.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.pageYOffset / max)) : 0;
+      rail.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    }
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(paint);
+    }, { passive: true });
+    window.addEventListener('resize', paint, { passive: true });
+    paint();
+  }
+})();
+</script>
+</body>
+</html>
