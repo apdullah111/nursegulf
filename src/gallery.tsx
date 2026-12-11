@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { photoFileHref, photoFileSrcSet } from './interview';
 import './gallery.css';
 
@@ -11,6 +11,19 @@ const DRIFT = 0.045;
 const FADE = 1000;
 
 type Shot = { src: string; alt?: string; credit?: string };
+
+/* The frame is 4:3. A photograph within these bounds fills it; one far outside them is shown whole
+   and centred, so a panorama or a tall phone frame keeps its shape instead of being cropped to the
+   frame's. Read from the file when it arrives, because a shape guessed before the file does is a
+   shape that jumps when it does - and a cropped panorama is also the one case where filling costs
+   resolution: at 390 the frame asks for 700 device pixels, and a 3.1-wide photograph cropped to the
+   frame's shape has only 411 of its own to give. */
+const FIT_MIN = 1.1;
+const FIT_MAX = 2;
+const fitOf = (im: HTMLImageElement) => {
+  const r = im.naturalWidth / (im.naturalHeight || 1);
+  return r >= FIT_MIN && r <= FIT_MAX ? 'fill' : 'whole';
+};
 
 const reduced = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -45,6 +58,10 @@ export function PhotoGallery({ photos, name }: { photos: Shot[]; name: string })
 
   useEffect(() => {
     idxRef.current = idx;
+    /* The frame says which photograph is on show whenever the index moves, not only when the drift
+       loop's step happens to change: while a pointer rests on the frame the loop stops advancing, so
+       a step-driven write left data-gal-index reporting the photograph before the one on screen. */
+    if (frame.current) frame.current.dataset.galIndex = String(idx);
     setMounted((m) => {
       const next = new Set(m);
       next.add(idx);
@@ -115,12 +132,17 @@ export function PhotoGallery({ photos, name }: { photos: Shot[]; name: string })
 
   if (photos.length === 0) return null;
 
+  /* The largest file the record carries is the fallback source, so a browser without srcset gets the
+     photograph rather than a 640 crop of it stretched across a full-width frame. */
+  const srcOf = (p: Shot) => photoFileHref(p.src);
+  const SIZES = '(min-width: 720px) calc(100vw - 216px), calc(100vw - 42px)';
+
   if (still) {
     return (
       <div className="gal-static">
         {photos.map((p) => (
-          <img key={p.src} src={photoFileHref(p.src, 640)} srcSet={photoFileSrcSet(p.src) || undefined}
-            sizes="(min-width: 1140px) 1062px, calc(100vw - 42px)" alt={p.alt ?? ''} loading="lazy" decoding="async" />
+          <img key={p.src} src={srcOf(p)} srcSet={photoFileSrcSet(p.src) || undefined}
+            sizes={SIZES} alt={p.alt ?? ''} loading="lazy" decoding="async" />
         ))}
       </div>
     );
@@ -129,8 +151,8 @@ export function PhotoGallery({ photos, name }: { photos: Shot[]; name: string })
   if (photos.length === 1) {
     return (
       <figure className="gal gal-one">
-        <img src={photoFileHref(photos[0].src, 640)} srcSet={photoFileSrcSet(photos[0].src) || undefined}
-          sizes="(min-width: 1140px) 1062px, calc(100vw - 42px)" alt={photos[0].alt ?? name} decoding="async" />
+        <img src={srcOf(photos[0])} srcSet={photoFileSrcSet(photos[0].src) || undefined}
+          sizes={SIZES} alt={photos[0].alt ?? name} decoding="async" />
       </figure>
     );
   }
@@ -140,17 +162,40 @@ export function PhotoGallery({ photos, name }: { photos: Shot[]; name: string })
     setIdx((i) => (i + d + photos.length) % photos.length);
   };
 
+  /* A swipe is a step, not a scroll: the frame owns horizontal movement (touch-action: pan-y in
+     gallery.css) and gives back anything under the threshold, so a tap on a control is still a tap
+     and a vertical scroll over the photographs still scrolls the page. */
+  const SWIPE = 40;
+  const from = useRef<number | null>(null);
+  const onDown = (e: ReactPointerEvent) => {
+    if ((e.target as Element).closest('.gal-ctl, .gal-dots')) return;
+    from.current = e.clientX;
+  };
+  const onUp = (e: ReactPointerEvent) => {
+    const x = from.current;
+    from.current = null;
+    if (x === null) return;
+    const dx = e.clientX - x;
+    if (Math.abs(dx) > SWIPE) go(dx < 0 ? 1 : -1);
+  };
+
   return (
     <div className="gal" ref={frame} role="group" aria-roledescription="carousel" aria-label={`Photographs of ${name}`}
       data-gal-moving="0" data-gal-phase="hold" data-gal-progress="0.00" data-gal-index="0"
       onPointerEnter={() => { paused.current = true; }} onPointerLeave={() => { paused.current = false; }}
+      onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => { from.current = null; }}
       onFocusCapture={() => { paused.current = true; }} onBlurCapture={() => { paused.current = false; }}>
       {photos.map((p, i) => (
         mounted.has(i) ? (
           <figure className={'gal-slide' + (i === idx ? ' on' : '')} key={p.src} aria-hidden={i !== idx}>
             <img ref={(el) => { imgs.current[i] = el; }}
-              src={photoFileHref(p.src, 640)} srcSet={photoFileSrcSet(p.src) || undefined}
-              sizes="(min-width: 1140px) 1062px, calc(100vw - 42px)"
+              src={srcOf(p)} srcSet={photoFileSrcSet(p.src) || undefined}
+              sizes={SIZES}
+              draggable={false}
+              onLoad={(e) => {
+                const fig = e.currentTarget.parentElement;
+                if (fig) fig.dataset.fit = fitOf(e.currentTarget);
+              }}
               alt={p.alt ?? ''} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
           </figure>
         ) : null
