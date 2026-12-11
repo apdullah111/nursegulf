@@ -219,7 +219,15 @@ function useInterviewKeys(items: any[]) {
   /* One request for the page's keys is the page's job, not each card's: this hook runs once per
      card, so calling the batch endpoint here asked for a batch of one, fifty times. The card asks
      for its own key only, and the batch call below marks them pending so this costs nothing. */
-  useEffect(() => { items.forEach((i) => ensureInterviewKey(i)); }, [ids]);
+  useEffect(() => {
+    /* Children mount before their parent, so this effect runs before the page's batch call. It used
+       to fire one request per card at that moment, which then left the page's batch with nothing to
+       ask for: the served page made fifty ng_reveal calls and never one ng_reveal_many. Deferring a
+       tick lets the page's batch register itself as each item's pending request, and the cards' asks
+       then return that promise instead of firing. */
+    const t = setTimeout(() => { items.forEach((i) => ensureInterviewKey(i)); }, 0);
+    return () => clearTimeout(t);
+  }, [ids]);
 }
 
 /* ------------------------------------------------------------------ read */
