@@ -266,6 +266,11 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     };
     setEnded(result);
     onPersist(state);
+    /* Straight to the score, whether the section was finished or the clock ran out on it. The
+       "Test: complete / Exit Test" screen that used to sit here read like leaving rather than
+       finishing, so a reader who had just submitted pressed nothing and concluded the mock ended
+       with no score. The submit is the finish; the result is the next screen. */
+    onFinish(result);
   }
 
   const setAnswer = (a: Answer) => {
