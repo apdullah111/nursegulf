@@ -40,7 +40,9 @@ export const INLINE_OMIT = [
   'credit_expires',
   'credit_expires_note',
   'snle_note',
-  'snle_domain',
+  /* snle_domain stays in the tag: the courses page reads it to say which SNLE blueprint domain a
+     row maps to, and a route built on a field the page cannot see would only work on the fallback
+     path. 23 rows carry it, a few words each. */
   'direct_link_status',
   'direct_link_content_type',
   'link_status',

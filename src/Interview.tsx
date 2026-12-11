@@ -225,7 +225,13 @@ function useInterviewKeys(items: any[]) {
        ask for: the served page made fifty ng_reveal calls and never one ng_reveal_many. Deferring a
        tick lets the page's batch register itself as each item's pending request, and the cards' asks
        then return that promise instead of firing. */
-    const t = setTimeout(() => { items.forEach((i) => ensureInterviewKey(i)); }, 0);
+    /* Only items whose payload is thin are asked for. The served bank carries the explanation and the
+       grounds for every item, so a card in read mode has everything it renders and the key would only
+       be a second copy of it - and signed out that call answers 401, which is a console full of
+       refusals for a call that buys nothing. A thin payload still asks, which is what the batch is
+       for. */
+    const thin = items.filter((i) => !(i && (i.why || i.judgment)));
+    const t = setTimeout(() => { thin.forEach((i) => ensureInterviewKey(i)); }, 0);
     return () => clearTimeout(t);
   }, [ids]);
 }
@@ -484,7 +490,11 @@ const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection;
      them all pending before the cards mount, so a fifty-question collection is one POST rather than
      fifty - the thing the batch endpoint exists for. */
   const keyIds = (c.items || []).map((i: any) => interviewKeyOf(i)).join('|');
-  useEffect(() => { ensureInterviewKeys(c.items || []); }, [c.id, keyIds]);
+  useEffect(() => {
+    /* Same rule one level up: ask for the whole page's keys only for the items the payload left thin. */
+    const thin = (c.items || []).filter((i: any) => !(i && (i.why || i.judgment)));
+    if (thin.length) ensureInterviewKeys(thin);
+  }, [c.id, keyIds]);
   const tab = mode === 'test' && testCount > 0 ? 'test' : 'read';
   const n = itemsOf(c).length;
   /* The head a visitor ends up with carries the same numbers the page renders: the count comes from

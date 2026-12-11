@@ -25,6 +25,11 @@ export type Course = {
   accreditedBy: string;
   /** a diploma's awarding body; empty on a course */
   awardedBy: string;
+  /** the SNLE blueprint domain this row maps to, empty when the feed maps none */
+  snleDomain: string;
+  /** true when the provider needs an account to start, false when a browser is enough,
+      null when the feed says nothing either way - and null is never printed as either */
+  accountRequired: boolean | null;
   /** the standing of the issuing body, 1 strongest to 5 weakest; null when the file has none */
   prestige: number | null;
   covers: string;
@@ -101,6 +106,22 @@ const isOnline = (raw: any) => {
   return /\bonline\b|\bremote\b|\bvirtual\b|\bwebinar\b/.test(where);
 };
 
+/**
+ * Whether the provider needs an account before a person can start.
+ *
+ * null means the feed did not say, and null is drawn as nothing: a card that guessed "no account
+ * needed" for a course sitting behind a sign-up wall would send a reader into a form they did not
+ * expect, which is the small version of the same fault as claiming an accreditation nobody gave.
+ */
+const accountOf = (c: any): boolean | null => {
+  if (c?.no_account_required === true) return false;
+  if (c?.account_required === true) return true;
+  if (c?.account_required === false) return false;
+  if (c?.signup_required === true) return true;
+  if (c?.signup_required === false) return false;
+  return null;
+};
+
 export function normaliseCourses(raw: any): Course[] {
   const out: Course[] = [];
   const seen = new Set<string>();
@@ -126,6 +147,8 @@ export function normaliseCourses(raw: any): Course[] {
       certificate: str(c?.certificate) || str(c?.certificate_note),
       certificateFree: c?.certificate_free === true,
       accreditedBy: str(c?.accredited_by) || str(c?.accreditation),
+      snleDomain: str(c?.snle_domain),
+      accountRequired: accountOf(c),
       awardedBy: str(c?.awarding_body) || str(c?.awarded_by),
       prestige: rank(c?.prestige_rank),
       covers: str(c?.covers) || str(c?.summary),
@@ -422,3 +445,178 @@ export const DASH = '—';
  */
 export const prestigeOf = (row: { prestige: number | null }) => (row.prestige === null ? 6 : row.prestige);
 export const byPrestige = (a: { prestige: number | null }, b: { prestige: number | null }) => prestigeOf(a) - prestigeOf(b);
+
+/* ---------------------------------------------------------------------------------------------
+   What a card may say about the certificate
+   --------------------------------------------------------------------------------------------- */
+
+export type CertificateStanding = {
+  kind: 'accredited' | 'provider' | 'completion' | 'unstated';
+  /** the short phrase a card carries, never longer than a chip */
+  label: string;
+  /** one plain sentence for the detail view, in the file's own terms */
+  sentence: string;
+};
+
+/**
+ * The certificate, described by who accredits it.
+ *
+ * The site's rule is that a certificate is named by its accrediting body, and where the file names
+ * none the page says so. That is the difference between this and a page that prints "accredited"
+ * over a collection: a reader can check this phrase against the provider, and a row with nothing
+ * behind it is not dressed up as a row that has something behind it.
+ *
+ * Only bodies the file itself names are ever printed. No body is inferred from a provider's
+ * reputation, and "ANCC" appears only when the row's own accredited_by field says ANCC.
+ */
+export function certificateStanding(row: {
+  accreditedBy: string;
+  certificate: string;
+  provider: string;
+}): CertificateStanding {
+  const by = stated(row.accreditedBy);
+  const cert = stated(row.certificate);
+
+  if (!by) {
+    if (/certificate of (completion|attendance|participation)/i.test(cert)) {
+      return {
+        kind: 'completion',
+        label: 'Certificate of completion',
+        sentence: `${row.provider} issues a certificate of completion. The file names no accrediting body for it, and this page does not add one.`,
+      };
+    }
+    return {
+      kind: 'unstated',
+      label: 'No named accrediting body',
+      sentence: 'The file names no accrediting body for this certificate. Read the provider page before counting it as continuing education.',
+    };
+  }
+
+  if (/no separate|issuing body|names no/i.test(by)) {
+    return {
+      kind: 'provider',
+      label: 'Provider-issued',
+      sentence: `${issuerName(by) || row.provider} issues it, and the file names no separate nursing accreditor behind it.`,
+    };
+  }
+
+  const bodies: string[] = [];
+  if (/ancc/i.test(by)) bodies.push('ANCC');
+  if (/accme/i.test(by)) bodies.push('ACCME');
+  if (/acpe/i.test(by)) bodies.push('ACPE');
+
+  if (bodies.length) {
+    return {
+      kind: 'accredited',
+      label: `${bodies.join('/')} accredited`,
+      sentence: `${issuerName(by) || row.provider} issues the certificate as a provider accredited by ${bodies.join(', ')}. The row carries the provider's own accreditation wording under "Certificate issued by".`,
+    };
+  }
+
+  return {
+    kind: 'accredited',
+    label: 'Accredited provider',
+    sentence: `${issuerName(by) || row.provider} issues it. The file names an accreditation in the row's own words: ${by}.`,
+  };
+}
+
+/** the chip on a card: the standing, and whether the certificate itself costs nothing */
+export const certificateChip = (row: {
+  accreditedBy: string;
+  certificate: string;
+  provider: string;
+  certificateFree: boolean;
+}): string => certificateStanding(row).label;
+
+/* ---------------------------------------------------------------------------------------------
+   Start here: four ways into a hundred and ten courses
+   --------------------------------------------------------------------------------------------- */
+
+export type StartRoute = {
+  id: string;
+  title: string;
+  /** one line on what the route is for, in the site's own words */
+  line: string;
+  pick: (rows: Course[]) => Course[];
+};
+
+export const ROUTE_SIZE = 4;
+
+const hasTopic = (c: Course, re: RegExp) => re.test(`${c.topics.join(' ')} ${c.title} ${c.covers}`);
+
+/** the ground a first job stands on, named as the feed names it */
+const BASIC = { hasTopic: (c: Course) => hasTopic(c, /fundamental|basic|essent|introduction|foundation|safety|infection|hygiene|medication|assessment/i) };
+
+/**
+ * Routes are selections over the rows the feed already carries, not a hand-written curriculum.
+ * Every course on a route comes from courses/index.json, keeps its own provider and certificate,
+ * and is on the route for a reason the reader can see in the line under it: its level, its
+ * length, its topic, or the fact that its certificate is free. A route with no rows is not drawn
+ * at all, so a route can never advertise a course that is not there.
+ */
+export const START_ROUTES: StartRoute[] = [
+  {
+    id: 'first',
+    title: 'Your first certificate',
+    /* A start-here route has to be small enough to be a choice. The first version of this was
+       every row with a free certificate - 107 of 110 - which is the list with a different label
+       and tells a beginner nothing. The rule is now narrow enough to defend in one sentence:
+       free, an hour or less, on the basics a first job asks for, and nothing written for
+       advanced practice. */
+    line: 'Free, one contact hour or less, and on the basics a first job asks for: safety, infection, medication, assessment.',
+    pick: (rows) => rows
+      .filter((c) => c.certificateFree && c.level !== 'advanced')
+      .filter((c) => (c.durationHours ?? 99) <= 1)
+      .filter((c) => BASIC.hasTopic(c))
+      .sort((a, b) => {
+        const sa = a.level === 'student' ? 0 : 1;
+        const sb = b.level === 'student' ? 0 : 1;
+        return sa - sb || (a.durationHours ?? 99) - (b.durationHours ?? 99) || byPrestige(a, b);
+      }),
+  },
+  {
+    id: 'browser',
+    title: 'Nothing to sign up for',
+    line: 'Courses a reader can start with nothing but a browser. No account, no licence number, no employer.',
+    pick: (rows) => rows
+      .filter((c) => c.accountRequired === false)
+      .sort(byPrestige),
+  },
+  {
+    id: 'hour',
+    title: 'An hour of CE tonight',
+    line: 'One contact hour or less, certificate included. Finish one between two shifts.',
+    pick: (rows) => rows
+      .filter((c) => c.certificateFree && c.durationHours !== null && c.durationHours <= 1)
+      .sort((a, b) => (a.durationHours ?? 99) - (b.durationHours ?? 99) || byPrestige(a, b)),
+  },
+  {
+    id: 'gulf',
+    title: 'Aimed at the Gulf licence',
+    line: 'Courses the feed already maps to an SNLE blueprint domain, for the licence you are actually sitting.',
+    pick: (rows) => rows
+      .filter((c) => Boolean(c.snleDomain) || hasTopic(c, /\bsnle\b|saudi|gulf|prometric/i))
+      .sort(byPrestige),
+  },
+  {
+    id: 'critical',
+    title: 'Critical care and the ICU',
+    line: 'Rows that name critical care, intensive care or emergencies. The sections that hire fastest.',
+    pick: (rows) => rows
+      .filter((c) => hasTopic(c, /\bicu\b|critical care|intensive care|emergency|resuscitat/i))
+      .sort(byPrestige),
+  },
+];
+
+/** why a course sits on a route, from the row's own facts and nothing else */
+export function routeWhy(c: Course): string {
+  if (c.snleDomain) return `SNLE: ${c.snleDomain}`;
+  const bits: string[] = [];
+  if (c.level === 'student') bits.push('Student level');
+  else if (c.level === 'advanced') bits.push('Advanced');
+  else if (c.level) bits.push(levelLabel(c.level));
+  if (c.duration) bits.push(c.duration);
+  if (c.certificateFree) bits.push('free certificate');
+  if (!bits.length) bits.push(levelLabel(c.level) || 'Course');
+  return bits.join(' · ');
+}
