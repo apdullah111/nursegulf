@@ -576,9 +576,9 @@
   /* --------------------------------------------------------------- views */
 
   function signupForm() {
-    var name = field({ id: 'ng-name', name: 'name', label: 'Full name', autocomplete: 'name', placeholder: 'Ahmed Hassan', value: state.name });
+    var name = field({ id: 'ng-name', name: 'name', label: 'Full name', autocomplete: 'name', placeholder: 'Your full name', value: state.name });
     var email = field({ id: 'ng-email', name: 'email', label: 'Email', type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'you@example.com', value: state.email });
-    var phone = field({ id: 'ng-phone', name: 'phone', label: 'Phone number', type: 'tel', autocomplete: 'tel-national', inputmode: 'tel', placeholder: '100 123 4567', hint: 'Used only for your account. It is not your sign-in.' });
+    var phone = field({ id: 'ng-phone', name: 'phone', label: 'Phone number', type: 'tel', autocomplete: 'tel-national', inputmode: 'tel', placeholder: 'Your number', hint: 'Used only for your account. It is not your sign-in.' });
     /* The country picker sits inside the same field, in front of the number, so the country is
        never guessed from the length of what was typed. Egypt is the default and can be changed. */
     var dial = countrySelect();
@@ -811,7 +811,7 @@
      wrong or expired code is a sentence on the form and nothing else: the account is untouched
      and the code can be asked for again. */
   function recoveryCodeForm() {
-    var code = field({ id: 'ng-rst-code', name: 'resetcode', label: 'Six-digit code', type: 'text', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: '8', placeholder: '123456' });
+    var code = field({ id: 'ng-rst-code', name: 'resetcode', label: 'Six-digit code', type: 'text', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: '8', placeholder: 'Six digits' });
     code.input.className += ' ng-code-input';
     var error = formError();
     var btn = submitBtn('Confirm the code');
@@ -883,7 +883,7 @@
      emailConfirmationEnabled is on: with the flag off nothing sends a code and no signup waits
      for one. */
   function codeForm() {
-    var code = field({ id: 'ng-code', name: 'code', label: 'Six-digit code', type: 'text', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: '8', placeholder: '123456' });
+    var code = field({ id: 'ng-code', name: 'code', label: 'Six-digit code', type: 'text', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: '8', placeholder: 'Six digits' });
     code.input.className += ' ng-code-input';
     var error = formError();
     var btn = submitBtn('Confirm email');
