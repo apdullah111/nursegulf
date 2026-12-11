@@ -22,6 +22,12 @@ name: cv requirement sets
 #     did lives with the run rather than in a message.
 
 on:
+  # The right ordering is the feed refresh itself, not a clock: this runs when "jobs feed carry"
+  # completes, so the sets are built from the generation that just landed. The cron is the fallback
+  # for a day when that job does not run at all.
+  workflow_run:
+    workflows: ["jobs feed carry"]
+    types: [completed]
   schedule:
     # 04:15 UTC. The jobs feed is refreshed by the 05:00 Cairo run, which lands around 03:00Z in
     # winter (03:39Z on 11 December), so this sits after it with room for the refresh to finish.
