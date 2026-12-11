@@ -3,7 +3,7 @@ import {
   IconArrowLeft, IconCalendarEvent, IconClock, IconExternalLink, IconRefresh, IconSearch, IconX,
 } from '@tabler/icons-react';
 import {
-  Course, DASH, EventItem, Loaded, START_ROUTES, StartRoute, certificateStanding, routeWhy, seedCourses, seedEvents, seedDiplomas, byPrestige, cardIssuer, dateRange, feeChip, fmtDay, fmtStamp, issuerName, levelLabel,
+  Course, DASH, EventItem, Loaded, ROUTE_SIZE, START_ROUTES, StartRoute, certificateStanding, routeWhy, seedCourses, seedEvents, seedDiplomas, byPrestige, cardIssuer, dateRange, feeChip, fmtDay, fmtStamp, issuerName, levelLabel,
   loadCourses, loadDiplomas, loadEvents, stated,
 } from './courses';
 import { COURSES_EVENT, CourseDone, cvLine, doneDay, markDone, readDone, unmarkDone } from './courseProgress';
@@ -54,25 +54,27 @@ function cardIssuerName(c: Course): string {
  * the route with it. A route with no rows draws nothing at all.
  */
 function Routes({
-  rows, open, onOpen, onCourse,
+  rows, open, onOpen, onCourse, onFilter,
 }: {
   rows: Course[];
   open: string | null;
   onOpen: (id: string | null) => void;
   onCourse: (id: string) => void;
+  onFilter: (ids: string[]) => void;
 }) {
   const built = useMemo(
-    () => START_ROUTES.map((route: StartRoute) => ({ route, picks: route.pick(rows) })).filter((b) => b.picks.length > 0),
+    () => START_ROUTES.map((route: StartRoute) => ({ route, eligible: route.pick(rows) })).filter((b) => b.eligible.length > 0),
     [rows],
   );
   if (!built.length) return null;
   const active = built.find((b) => b.route.id === open) || null;
+  const activePicks = active ? active.eligible.slice(0, ROUTE_SIZE) : [];
   return (
     <section className="routes" aria-label="Start here">
       <h2 className="routes-h">Start here</h2>
       <p className="routes-line">Every course on a route is in the list below, with the provider that runs it and the certificate it carries.</p>
       <div className="routes-grid">
-        {built.map(({ route, picks }) => (
+        {built.map(({ route, eligible }) => (
           <button
             key={route.id}
             className={'route-card' + (open === route.id ? ' on' : '')}
@@ -80,7 +82,7 @@ function Routes({
             aria-expanded={open === route.id}
             onClick={() => onOpen(open === route.id ? null : route.id)}
           >
-            <span className="route-n">{picks.length}</span>
+            <span className="route-n" aria-label={`${eligible.length} courses qualify`}>{eligible.length}</span>
             <span className="route-t">{route.title}</span>
             <span className="route-l">{route.line}</span>
           </button>
@@ -88,7 +90,7 @@ function Routes({
       </div>
       {active && (
         <div className="route-open">
-          {active.picks.map((c) => {
+          {activePicks.map((c) => {
             const st = certificateStanding(c);
             return (
               <button key={c.id} className="route-row" data-browse onClick={() => onCourse(c.id)}>
@@ -98,6 +100,14 @@ function Routes({
               </button>
             );
           })}
+          {active.eligible.length > activePicks.length && (
+            <p className="route-more">
+              Showing {activePicks.length} of the {active.eligible.length} courses that qualify.
+              <button className="jobs-clear-all" data-browse onClick={() => onFilter(active.eligible.map((c) => c.id))}>
+                See all {active.eligible.length} in the list
+              </button>
+            </p>
+          )}
         </div>
       )}
     </section>
@@ -377,6 +387,8 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
   const [doneMap, setDoneMap] = useState<Record<string, CourseDone>>(() => readDone());
   const [routeId, setRouteId] = useState<string | null>(null);
   const [onlyDone, setOnlyDone] = useState(false);
+  /* a route can hand the list its whole eligible set, not just the four it shows */
+  const [routeIds, setRouteIds] = useState<string[] | null>(null);
 
   useEffect(() => {
     const reread = () => setDoneMap(readDone());
@@ -384,7 +396,7 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
     return () => window.removeEventListener(COURSES_EVENT, reread);
   }, []);
 
-  useEffect(() => { setOpenId(null); setQ(''); setLevel('all'); setPlace('all'); setLanguage('all'); setMode('all'); setCountry('all'); setRouteId(null); setOnlyDone(false); }, [part]);
+  useEffect(() => { setOpenId(null); setQ(''); setLevel('all'); setPlace('all'); setLanguage('all'); setMode('all'); setCountry('all'); setRouteId(null); setOnlyDone(false); setRouteIds(null); }, [part]);
 
   const courseRows = courses.kind === 'ok' ? courses.rows : [];
   const diplomaRows = diplomas.kind === 'ok' ? diplomas.rows : [];
@@ -417,12 +429,13 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
 
   const needle = q.trim().toLowerCase();
   const courseShown = useMemo(() => rows
+    .filter((c) => !routeIds || routeIds.includes(c.id))
     .filter((c) => !onlyDone || Boolean(doneMap[c.id]))
     .filter((c) => level === 'all' || c.level === level)
     .filter((c) => place === 'all' || (place === ON ? c.online : c.country === place))
     .filter((c) => language === 'all' || c.language === language)
     .filter((c) => !needle || [c.title, c.provider, c.country, c.language, c.accreditedBy, c.awardedBy, c.certificate, c.topics.join(' ')].join(' ').toLowerCase().includes(needle)),
-  [rows, level, place, language, needle, onlyDone, doneMap]);
+  [rows, level, place, language, needle, onlyDone, doneMap, routeIds]);
 
   const eventShown = useMemo(() => eventRows
     .filter((e) => mode === 'all' || (e.mode === 'online' ? 'online' : 'in_person') === mode)
@@ -456,12 +469,12 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
 
   const filtering = isEvents
     ? mode !== 'all' || country !== 'all' || Boolean(needle)
-    : level !== 'all' || place !== 'all' || language !== 'all' || Boolean(needle) || onlyDone;
+    : level !== 'all' || place !== 'all' || language !== 'all' || Boolean(needle) || onlyDone || Boolean(routeIds);
   const matched = isEvents ? eventShown.length : courseShown.length;
 
   const clear = () => {
     setQ('');
-    if (isEvents) { setMode('all'); setCountry('all'); } else { setLevel('all'); setPlace('all'); setLanguage('all'); setOnlyDone(false); }
+    if (isEvents) { setMode('all'); setCountry('all'); } else { setLevel('all'); setPlace('all'); setLanguage('all'); setOnlyDone(false); setRouteIds(null); }
   };
 
   const tabs: { key: Part; label: string; count: number }[] = [
@@ -508,7 +521,7 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
       )}
 
       {part === 'courses' && !isEvents && courseRows.length > 0 && (
-        <Routes rows={courseRows} open={routeId} onOpen={setRouteId} onCourse={(id) => setOpenId(id)} />
+        <Routes rows={courseRows} open={routeId} onOpen={(id) => { setRouteId(id); setRouteIds(null); }} onCourse={(id) => setOpenId(id)} onFilter={(ids) => setRouteIds(ids)} />
       )}
 
       {part === 'courses' && Object.keys(doneMap).length > 0 && (
@@ -570,7 +583,16 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
             )}
           </div>
 
-          <div className="fund-row" data-browse role="group" aria-label={isEvents ? 'Format' : 'Level'}>
+          {/* The level field says who a course was written for, not who may take it, and a bare
+              "Students 1" reads as "this section is not for students". One line above the filters
+              says what the field means and what is true of every row here. */}
+          {!isEvents && (
+            <p className="filter-note">
+              <b>Written for</b> is who the course was written for, not who may take it. Every course here is open to students, and none needs a licence or a registration number.
+            </p>
+          )}
+
+          <div className="fund-row" data-browse role="group" aria-label={isEvents ? 'Format' : 'Written for'}>
             {!isEvents ? (
               <>
                 <button className={'fund-pill level' + (level === 'all' ? ' on' : '')} onClick={() => setLevel('all')}>

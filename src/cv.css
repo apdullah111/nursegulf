@@ -90,7 +90,10 @@
 .cv-verdict-fine{font-size:var(--fs-small) !important;color:var(--cv-ink-3) !important}
 
 .cv-block{display:flex;flex-direction:column;gap:12px}
-.cv-h2{font-size:clamp(18px,2.2vw,22px)}
+/* The same section rank as every other page: --fs-sec on the shared rhythm, not a clamp that
+   landed at 22px on a desktop and 18px on a phone. 22px is the reading step for a question stem;
+   a section heading borrowing it put two different jobs on one number. */
+.cv-h2{font-size:var(--fs-sec);line-height:var(--lh-snug);letter-spacing:var(--ls-tight);font-weight:800}
 .cv-h-sub{margin:0;color:var(--cv-ink-2);font-size:var(--fs-small);line-height:1.6;max-width:72ch}
 .cv-h-sub.cv-unranked{color:var(--cv-ink-3);font-size:var(--fs-small)}
 

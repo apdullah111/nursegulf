@@ -540,9 +540,12 @@ export type StartRoute = {
   pick: (rows: Course[]) => Course[];
 };
 
-const ROUTE_SIZE = 4;
+export const ROUTE_SIZE = 4;
 
 const hasTopic = (c: Course, re: RegExp) => re.test(`${c.topics.join(' ')} ${c.title} ${c.covers}`);
+
+/** the ground a first job stands on, named as the feed names it */
+const BASIC = { hasTopic: (c: Course) => hasTopic(c, /fundamental|basic|essent|introduction|foundation|safety|infection|hygiene|medication|assessment/i) };
 
 /**
  * Routes are selections over the rows the feed already carries, not a hand-written curriculum.
@@ -555,17 +558,21 @@ export const START_ROUTES: StartRoute[] = [
   {
     id: 'first',
     title: 'Your first certificate',
-    line: 'Student-level courses first, then the shortest nurse-level ones. Every one carries a free certificate.',
+    /* A start-here route has to be small enough to be a choice. The first version of this was
+       every row with a free certificate - 107 of 110 - which is the list with a different label
+       and tells a beginner nothing. The rule is now narrow enough to defend in one sentence:
+       free, an hour or less, on the basics a first job asks for, and nothing written for
+       advanced practice. */
+    line: 'Free, one contact hour or less, and on the basics a first job asks for: safety, infection, medication, assessment.',
     pick: (rows) => rows
-      .filter((c) => c.certificateFree)
+      .filter((c) => c.certificateFree && c.level !== 'advanced')
+      .filter((c) => (c.durationHours ?? 99) <= 1)
+      .filter((c) => BASIC.hasTopic(c))
       .sort((a, b) => {
         const sa = a.level === 'student' ? 0 : 1;
         const sb = b.level === 'student' ? 0 : 1;
-        return sa - sb
-          || (a.durationHours ?? 99) - (b.durationHours ?? 99)
-          || byPrestige(a, b);
-      })
-      .slice(0, ROUTE_SIZE),
+        return sa - sb || (a.durationHours ?? 99) - (b.durationHours ?? 99) || byPrestige(a, b);
+      }),
   },
   {
     id: 'browser',
@@ -573,8 +580,7 @@ export const START_ROUTES: StartRoute[] = [
     line: 'Courses a reader can start with nothing but a browser. No account, no licence number, no employer.',
     pick: (rows) => rows
       .filter((c) => c.accountRequired === false)
-      .sort(byPrestige)
-      .slice(0, ROUTE_SIZE),
+      .sort(byPrestige),
   },
   {
     id: 'hour',
@@ -582,8 +588,7 @@ export const START_ROUTES: StartRoute[] = [
     line: 'One contact hour or less, certificate included. Finish one between two shifts.',
     pick: (rows) => rows
       .filter((c) => c.certificateFree && c.durationHours !== null && c.durationHours <= 1)
-      .sort((a, b) => (a.durationHours ?? 99) - (b.durationHours ?? 99) || byPrestige(a, b))
-      .slice(0, ROUTE_SIZE),
+      .sort((a, b) => (a.durationHours ?? 99) - (b.durationHours ?? 99) || byPrestige(a, b)),
   },
   {
     id: 'gulf',
@@ -591,8 +596,7 @@ export const START_ROUTES: StartRoute[] = [
     line: 'Courses the feed already maps to an SNLE blueprint domain, for the licence you are actually sitting.',
     pick: (rows) => rows
       .filter((c) => Boolean(c.snleDomain) || hasTopic(c, /\bsnle\b|saudi|gulf|prometric/i))
-      .sort(byPrestige)
-      .slice(0, ROUTE_SIZE),
+      .sort(byPrestige),
   },
   {
     id: 'critical',
@@ -600,8 +604,7 @@ export const START_ROUTES: StartRoute[] = [
     line: 'Rows that name critical care, intensive care or emergencies. The sections that hire fastest.',
     pick: (rows) => rows
       .filter((c) => hasTopic(c, /\bicu\b|critical care|intensive care|emergency|resuscitat/i))
-      .sort(byPrestige)
-      .slice(0, ROUTE_SIZE),
+      .sort(byPrestige),
   },
 ];
 

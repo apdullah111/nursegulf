@@ -1084,3 +1084,6 @@ body.exam-live .ng-auth-user{display:none !important}
   .route-card{flex:0 0 78%;scroll-snap-align:start}
   .route-l{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 }
+.route-more{margin:6px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:var(--fs-micro);color:var(--ink-3)}
+.filter-note{margin:4px 0 8px;font-size:var(--fs-small);line-height:1.6;color:var(--ink-2);max-width:78ch}
+.filter-note b{color:var(--ink-1, var(--ink))}
