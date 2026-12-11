@@ -1688,7 +1688,11 @@
        signed-out visitor can even choose a file is a wall in front of the reading, which is the one
        thing this gate is not for. Exempting the route rather than adding selectors also covers any
        control the page grows later. */
-    if (r === 'privacy' || r === 'credits' || r === 'cv') return false;
+    /* The plan builder is three questions and a page of links, and it writes nothing to an account:
+       the answers go in the query string so the plan can be sent to a classmate. Gating it would put
+       an account card in front of the one thing a signed-out student came for. Exempted by route so
+       any control the page grows later is covered too. */
+    if (r === 'privacy' || r === 'credits' || r === 'cv' || r === 'plan') return false;
     return true;
   }
 
@@ -1700,7 +1704,12 @@
      country grid: a vacancy whose requisitions only open behind a sign-up is a section that
      does not work for the nurse reading it. Nothing in the list writes to an account - its
      only write-shaped control is the dead-link report, which is a mailto link. */
-  var BROWSING = 'header.top, nav.tabbar, nav.nav-d, .foot, a[href], .jobs-grid, .job-list, .sec-tabs, .fund-row, .jobs-filters, .sch-card, .sch-list, .sch-detail, .books-filters, .ui-empty-actions, [data-browse], .jobs-tracks, button.jobs-track';
+  /* .practice-bar is the section filter row on /practice/ - "all sections", "adult nursing",
+     "maternal-child" and the rest. It was the one control on the practice page that the gate
+     swallowed, and filtering a list is browsing: a reader choosing which section to look at is not
+     practising, and asking for an account there put the card in front of the list itself. The
+     controls that start a question are not in this list and stay gated. */
+  var BROWSING = 'header.top, nav.tabbar, nav.nav-d, .foot, a[href], .jobs-grid, .job-list, .sec-tabs, .fund-row, .jobs-filters, .sch-card, .sch-list, .sch-detail, .books-filters, .ui-empty-actions, [data-browse], .jobs-tracks, button.jobs-track, .practice-bar';
 
 
   function gate(e) {
