@@ -82,62 +82,81 @@ jobs:
           stamp() { python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('generated_at','') or '')" "$1"; }
 
           carried=0
-          for f in $FILES; do
-            if [ ! -f "$f" ]; then
-              echo "::notice::$f is not in this commit; skipped."
-              continue
+          # One commit per target, not one per file. This used to commit and push each of the 22 jobs
+          # files on its own, so a single feed generation landed as 22 commits and 22 pushes on each
+          # branch: on 11 December three generations in eight minutes put 66 commits on source, every
+          # one of them carrying the same message, and the whole storm produced one CI run. The guard
+          # is unchanged and still per file - a branch that already holds this stamp, or a newer one,
+          # is left alone - but everything that does need carrying goes in one commit per branch.
+          for target in cf-root source; do
+            git fetch -q origin "$target"
+            wt=$(mktemp -d)
+            if ! git worktree add -q --detach "$wt" "origin/$target"; then
+              echo "::error::could not check out $target"
+              exit 1
             fi
-            ours=$(stamp "$f" 2>/dev/null || true)
-            if [ -z "$ours" ]; then
-              echo "::warning::$f carries no generated_at, so no ordering can be checked; skipped."
-              continue
-            fi
-            for target in cf-root source; do
+            staged=0
+            for f in $FILES; do
+              if [ ! -f "$f" ]; then
+                echo "::notice::$f is not in this commit; skipped."
+                continue
+              fi
+              ours=$(stamp "$f" 2>/dev/null || true)
+              if [ -z "$ours" ]; then
+                echo "::warning::$f carries no generated_at, so no ordering can be checked; skipped."
+                continue
+              fi
               tpath="public/$f"
-              for attempt in 1 2 3; do
-                git fetch -q origin "$target"
-                theirs=""
-                if git show "origin/$target:$tpath" > /tmp/theirs.json 2>/dev/null; then
-                  theirs=$(stamp /tmp/theirs.json 2>/dev/null || true)
-                fi
-                if [ -n "$theirs" ] && [ "$theirs" \> "$ours" ]; then
-                  echo "::notice::$target already carries a newer $f (${theirs} > ${ours}); not overwritten."
-                  break
-                fi
-                if [ -n "$theirs" ] && [ "$theirs" = "$ours" ]; then
-                  echo "::notice::$target already carries $f at ${ours}."
-                  break
-                fi
-                wt=$(mktemp -d)
-                git worktree add -q --detach "$wt" "origin/$target"
-                mkdir -p "$wt/$(dirname "$tpath")"
-                cp "$f" "$wt/$tpath"
-                if [ -d "$wt/dist/jobs" ]; then
-                  mkdir -p "$wt/dist/$(dirname "$f")"
-                  cp "$f" "$wt/dist/$f"
-                fi
-                if [ -z "$(git -C "$wt" status --porcelain)" ]; then
-                  echo "::notice::$target has nothing to change for $f."
-                  git worktree remove --force "$wt"
-                  break
-                fi
-                git -C "$wt" add -A
-                git -C "$wt" commit -q -m "jobs: carry the feed the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
-                if git -C "$wt" push -q origin "HEAD:$target"; then
-                  echo "Carried $f (${ours}) to $target on attempt $attempt."
-                  carried=$((carried + 1))
-                  git worktree remove --force "$wt"
-                  break
-                fi
-                git worktree remove --force "$wt"
-                echo "Attempt $attempt to push $f to $target did not land; refetching and retrying."
-                sleep $((attempt * 5))
-                if [ "$attempt" = "3" ]; then
-                  echo "::error::could not carry $f to $target after three attempts."
-                  exit 1
-                fi
-              done
+              theirs=""
+              if git show "origin/$target:$tpath" > /tmp/theirs.json 2>/dev/null; then
+                theirs=$(stamp /tmp/theirs.json 2>/dev/null || true)
+              fi
+              if [ -n "$theirs" ] && [ "$theirs" \> "$ours" ]; then
+                echo "::notice::$target already carries a newer $f (${theirs} > ${ours}); not overwritten."
+                continue
+              fi
+              if [ -n "$theirs" ] && [ "$theirs" = "$ours" ]; then
+                echo "::notice::$target already carries $f at ${ours}."
+                continue
+              fi
+              mkdir -p "$wt/$(dirname "$tpath")"
+              cp "$f" "$wt/$tpath"
+              if [ -d "$wt/dist/jobs" ]; then
+                mkdir -p "$wt/dist/$(dirname "$f")"
+                cp "$f" "$wt/dist/$f"
+              fi
+              staged=$((staged + 1))
             done
+            if [ -z "$(git -C "$wt" status --porcelain)" ]; then
+              echo "::notice::$target has nothing to change."
+              git worktree remove --force "$wt"
+              continue
+            fi
+            git -C "$wt" add -A
+            git -C "$wt" commit -q -m "jobs: carry the feed the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
+            landed=0
+            for attempt in 1 2 3; do
+              if git -C "$wt" push -q origin "HEAD:$target"; then
+                landed=1
+                break
+              fi
+              echo "Attempt $attempt to push to $target did not land; refetching and rebasing."
+              sleep $((attempt * 5))
+              git -C "$wt" fetch -q origin "$target"
+              if ! git -C "$wt" rebase -q "origin/$target"; then
+                echo "::error::rebase onto $target failed"
+                git worktree remove --force "$wt"
+                exit 1
+              fi
+            done
+            if [ "$landed" != "1" ]; then
+              echo "::error::could not carry the feed to $target after three attempts."
+              git worktree remove --force "$wt"
+              exit 1
+            fi
+            echo "Carried $staged file(s) to $target in one commit."
+            carried=$((carried + staged))
+            git worktree remove --force "$wt"
           done
           # The collector writes country files into cf-root on its own push, and this carry used to
           # ignore them, so main's country files aged while main's index was carried: on 10 December
