@@ -23,9 +23,13 @@ export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nursegulf_pages -o IdentitiesOnly=yes 
 step() { printf '%s\n' "== $*" >> "$LOG"; }
 
 step "sync source into the root tree"
+# Collector-owned paths are not synced: the jobs lane pushes them to cf-root itself, and source's copy
+# is a stale mirror. Without this the pages.dev half of a publish put a 9-row demonstrator feed over the
+# 21 rows the collector had carried, which is the same fault the main-side exclude fixes, one host over.
+COLLECTOR_EXCLUDES=(--exclude=jobs/ --exclude=scholarships/ --exclude=diplomas/ --exclude=forms/manifest.json --exclude=forms/state.json --exclude=forms/files/)
 for d in public src scripts docs; do
   [ -d "$PUB/$d" ] || continue
-  rsync -a "$PUB/$d/" "$RT/$d/" >> "$LOG" 2>&1 || { echo "STOPPED: rsync $d failed" >&2; exit 1; }
+  rsync -a "${COLLECTOR_EXCLUDES[@]}" "$PUB/$d/" "$RT/$d/" >> "$LOG" 2>&1 || { echo "STOPPED: rsync $d failed" >&2; exit 1; }
 done
 # forms/ sits outside public/ in the source tree, so it was never synced and pages.dev kept serving
 # whatever page the root tree last had - on 11 Dec that was a forms page whose canonical and ten links

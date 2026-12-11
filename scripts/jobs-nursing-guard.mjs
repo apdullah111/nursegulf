@@ -87,11 +87,12 @@ if (existsSync(DEMO)) {
     for (const j of dropped.slice(0, 20)) {
       console.log(`  dropped: ${j.id} - ${j.sector || j.department || 'no faculty'} - ${String(j.title ?? '').slice(0, 70)}`);
     }
-    feed.jobs = kept;
-    feed.count = kept.length;
-    writeFileSync(DEMO, JSON.stringify(feed, null, 1) + '\n');
+    /* This used to write the filtered feed back into the tree, which made the build a second writer for
+       a file the jobs lane owns: every publish laid a reduced copy over the collector's rows, and on
+       pages.dev the built copy was the one served, so nine Oman rows survived where seventeen existed.
+       The filter is the jobs lane's rule to apply where it builds the feed; here it only reports. */
   }
-  console.log(`jobs-nursing-guard: demonstrator feed ${kept.length} post(s) kept of ${rows.length}, ${dropped.length} dropped`);
+  console.log(`jobs-nursing-guard: demonstrator feed ${rows.length} post(s) as published, ${kept.length} nursing, ${dropped.length} would be dropped by the nursing rule - not written (the jobs lane owns this file)`);
 } else {
   console.log('jobs-nursing-guard: no demonstrator feed in the tree, nothing to filter');
 }
