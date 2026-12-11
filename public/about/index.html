@@ -97,6 +97,18 @@ main{position:relative;z-index:1}
      dissolved into the page there instead of ending in a cut */
   -webkit-mask-image:linear-gradient(180deg,#000 84%,rgba(0,0,0,.35) 95%,transparent 100%);
   mask-image:linear-gradient(180deg,#000 84%,rgba(0,0,0,.35) 95%,transparent 100%)}
+/* At phone width the portrait fills its column, so its own studio backdrop meets the page only at
+   the bottom, which the rule above dissolves. From 900px it sits inside a wider column and the
+   backdrop ends in a visible vertical edge on both sides, which reads as a photograph pasted onto
+   the page. Those two edges fade out here. The crop, the matte and the subject are untouched: this
+   is only where the image stops being image. */
+@media(min-width:900px){
+  .ab-portrait img{
+    -webkit-mask-image:linear-gradient(180deg,#000 84%,rgba(0,0,0,.35) 95%,transparent 100%),linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(180deg,#000 84%,rgba(0,0,0,.35) 95%,transparent 100%),linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+    mask-composite:intersect}
+}
 .ab-glow{position:absolute;inset:-2% -5% 6%;z-index:0;border-radius:50%;
   background:radial-gradient(closest-side,rgba(45,212,191,.13),rgba(19,148,135,.05) 58%,transparent 80%);
   opacity:.75;animation:ab-breathe 16s var(--ease-soft) infinite alternate}
