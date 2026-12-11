@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "note": "One object per collection under collections. Adding a hospital is adding an object here and a logo file under logos/ - the app reads this file at runtime, so the live site picks it up without a rebuild. Every item carries origin ('account' when it comes from a published account of that hospital's interview, 'generic' when it is general preparation) and a source. See INTERVIEW-BANK.md.",
  "collections": [
   {
@@ -3501,7 +3501,7 @@
    "rank": 2,
    "logo": "logos/al-nas.png",
    "listed": null,
-   "note": "A non-profit charity hospital in Shubra El-Kheima, not a private group: cardiac and GI surgery, burns, liver transplant and critical care, with free care. It is not in the Newsweek ranking.",
+   "note": "A non-profit charity hospital in Shubra El-Kheima, not a private group: cardiac and GI surgery, burns, liver transplant and critical care, with free care. It is not in the Newsweek ranking. The keyed items are preparation on the clinical topics the recruitment post lists, each drawn from published guidance and resting on a sentence quoted in its own source label; they are not a claim about what this hospital asks.",
    "hiring": {
     "source": {
      "label": "Al Nas Hospital careers page and job ads; read 8 Dec 2026 (careers page, no reuse terms stated)",
@@ -3522,7 +3522,116 @@
      }
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "id": "al-nas-a1",
+     "origin": "account",
+     "prompt": "The monitor shows ventricular fibrillation and the patient has no pulse. The defibrillator is charged. What is the sequence?",
+     "options": [
+      "Give adrenaline 1 mg intravenously first, then deliver the shock",
+      "Deliver one shock, then immediately resume compressions for two minutes",
+      "Deliver three stacked shocks before starting compressions",
+      "Start compressions and give the first shock after two minutes of CPR"
+     ],
+     "correct": 1,
+     "why": "In the shockable branch of the algorithm the arrest is treated with one shock, and compressions resume immediately for two minutes before the rhythm is looked at again. Adrenaline is given every 3 to 5 minutes and amiodarone after three shocks, so neither comes before the first shock, and compressions are not held back to stack shocks or to wait out two minutes before the first one.",
+     "source": {
+      "label": "Resuscitation Council UK, Adult advanced life support algorithm (2021), p1: the shockable branch reads \"1 shock\" and then \"Immediately resume CPR for 2 min\", and the compression box reads \"Give adrenaline every 3–5 min\", \"Give amiodarone after 3 shocks\" and \"Minimise interruptions to compressions\"; read 10 Dec 2026 (algorithm published for clinical use, no reuse terms stated)",
+      "url": "https://www.resus.org.uk/sites/default/files/2021-04/Adult%20Advanced%20Life%20Support%20Algorithm%202021.pdf"
+     },
+     "judgment": "The algorithm carries the single shock, the immediate resumption of compressions, and the adrenaline and amiodarone timing. The energy setting, the pad position and who charges the machine are set by the defibrillator and the hospital's resuscitation policy, not by the algorithm."
+    },
+    {
+     "id": "al-nas-a2",
+     "origin": "account",
+     "prompt": "A patient in cardiac arrest has a flat trace on the monitor, confirmed on a second lead with the leads checked. What does the algorithm direct?",
+     "options": [
+      "Defibrillate at maximum energy and resume compressions",
+      "Continue compressions without a shock, and give adrenaline every three to five minutes",
+      "Apply pacing pads and pace at 60 a minute",
+      "Stop compressions to record a 12-lead ECG and confirm asystole"
+     ],
+     "correct": 1,
+     "why": "Asystole sits in the non-shockable branch with pulseless electrical activity, where the algorithm's action is to resume compressions immediately for two minutes and give adrenaline every 3 to 5 minutes. No shock and no pacing appears anywhere in that branch, and stopping compressions to record a 12-lead is the interruption the algorithm is written against.",
+     "source": {
+      "label": "Resuscitation Council UK, Adult advanced life support algorithm (2021), p1: the non-shockable branch is headed \"NON-SHOCKABLE (PEA/Asystole)\" and its only action is \"Immediately resume CPR for 2 min\", with \"Give adrenaline every 3–5 min\" and \"Minimise interruptions to compressions\" in the compression box; read 10 Dec 2026 (algorithm published for clinical use, no reuse terms stated)",
+      "url": "https://www.resus.org.uk/sites/default/files/2021-04/Adult%20Advanced%20Life%20Support%20Algorithm%202021.pdf"
+     },
+     "judgment": "The algorithm carries the non-shockable branch and the adrenaline interval. It also lists the reversible causes to work through, and which of them is being treated at the bedside is the team leader's call."
+    },
+    {
+     "id": "al-nas-a3",
+     "origin": "account",
+     "prompt": "Return of spontaneous circulation is achieved after a shock. Which targets does the algorithm set for the period that follows?",
+     "options": [
+      "Ventilate to a saturation of 100% and a low carbon dioxide, to protect the brain",
+      "Aim for a saturation of 94 to 98% and a normal carbon dioxide, with a 12-lead ECG and treatment of the cause",
+      "Aim for a saturation of 88 to 92% and keep the carbon dioxide high",
+      "No blood gas targets apply: the blood pressure is the only thing to watch"
+     ],
+     "correct": 1,
+     "why": "After ROSC the algorithm asks for an ABCDE approach, a saturation of 94 to 98% with a normal PaCO2, a 12-lead ECG, identification and treatment of the cause, and targeted temperature management. Hyperoxia and a low carbon dioxide are the two errors that target range exists to prevent, and neither the blood pressure alone nor a deliberately low saturation is what the algorithm sets.",
+     "source": {
+      "label": "Resuscitation Council UK, Adult advanced life support algorithm (2021), p1, the after-ROSC box: \"Use an ABCDE approach\", \"Aim for SpO2 of 94–98% and normal PaCO2\", \"12-lead ECG\", \"Identify and treat cause\", \"Targeted temperature management\"; read 10 Dec 2026 (algorithm published for clinical use, no reuse terms stated)",
+      "url": "https://www.resus.org.uk/sites/default/files/2021-04/Adult%20Advanced%20Life%20Support%20Algorithm%202021.pdf"
+     },
+     "judgment": "The algorithm carries the saturation range, the normal PaCO2 and the post-arrest checks. The temperature target, the sedation and the blood pressure target are set by the local post-arrest protocol, and the algorithm leaves them to it."
+    },
+    {
+     "id": "al-nas-a4",
+     "origin": "account",
+     "prompt": "You are checking the settings of a newly ventilated patient on the round. Which tidal volume and pressure target does the guideline set for protective ventilation?",
+     "options": [
+      "10 mL/kg of actual body weight, with no pressure target",
+      "4 to 6 mL/kg of ideal body weight, choosing the volume that keeps the plateau pressure below 30 cmH2O",
+      "Whatever volume keeps the saturation at 100%, whatever the pressure",
+      "8 mL/kg of actual body weight, and the plateau pressure is not measured"
+     ],
+     "correct": 1,
+     "why": "The guideline sets protective ventilation at 4 to 6 mL/kg of ideal body weight, with a tidal volume chosen so the plateau pressure stays below 30 cmH2O, and states that a plateau below 30 is the goal that prevents alveolar overdistension and lung injury. It also requires the plateau to be measured and recorded on intubation and every four hours, so the target cannot be met without measuring it, and the volume is indexed to ideal rather than actual body weight.",
+     "source": {
+      "label": "The University of Toledo Medical Center, Respiratory Care Clinical Practice Guideline, Mechanical Ventilation - Initiation, Management, Weaning, Appendix A p4: \"Protective: 4-6 ml/kg ideal body wt. A tidal volume should be chosen that maintains plateau pressure below 30\"; p7: \"Plateau Pressure (Pplat)of less than 30 cmH20 is the goal to prevent alveolar over distention and ALI\" and \"Measure and record plateau pressure upon intubation(at initial PEEP of 8 cmH2O) and every 4 hours\"; read 10 Dec 2026 (hospital clinical practice guideline, no reuse terms stated)",
+      "url": "https://www.utoledo.edu/policies/utmc/respiratory_care/pdfs/Mechanical%20Ventilation%20-%20Initiation%20Management%20Weaning.pdf"
+     },
+     "judgment": "The guideline carries the volume range, the plateau target and the measurement interval. The mode is the prescriber's or the respiratory therapist's decision, and the rate is set at 12 to 20 breaths a minute to hold the end-tidal CO2 at 35 to 45 mmHg."
+    },
+    {
+     "id": "al-nas-a5",
+     "origin": "account",
+     "prompt": "A patient in septic shock needs noradrenaline and there is no central line yet. The consultant decides to start it peripherally. What does the guideline require?",
+     "options": [
+      "One cannula anywhere that runs, with the blood pressure checked hourly",
+      "Two 20-gauge cannulae proximal to the wrist and away from flexion sites, three-lead ECG and saturation monitoring, blood pressure every 5 to 10 minutes without an arterial line, and the site watched for extravasation",
+      "A cannula in the antecubital fossa, because the infusion only runs for a few hours",
+      "No site monitoring, because extravasation only matters with the central preparation"
+     ],
+     "correct": 1,
+     "why": "A central line is the standard route for noradrenaline. The guideline describes the peripheral route as bridging therapy to a jugular or femoral line, or in specified circumstances, while central access is obtained, and it sets conditions on that bridging use: two 20-gauge cannulae proximal to the wrist and clear of flexion sites, the second as a contingency because the drug's short half-life makes an interrupted infusion a drop in pressure, three-lead ECG and saturation monitoring, a blood pressure every 5 to 10 minutes when there is no arterial line, and the site watched for extravasation. The concentration is a fifth of the central preparation.",
+     "source": {
+      "label": "NHS Scotland (NHS Greater Glasgow and Clyde), Guidance for Peripheral Noradrenaline, v1 approved Dec 2025, p2: \"Patient is adjudged by senior decision maker to need Peripheral Noradrenaline as bridging therapy to jugular/femoral line or in specified circumstances\"; \"Patient needs two 20gauge Cannulae located proximal to wrist and avoiding flexion sites\"; \"second cannula is a contingency due to the limited half-life of Noradrenaline and hypotension risk that occurs if infusion via first cannula is interrupted\"; \"Ensure blood pressure checked every 5-10minutes if arterial line is not placed\"; \"Ensure 3 lead ECG monitoring and oxygen saturations are monitored\"; \"Monitor for extravastation\"; read 10 Dec 2026 (NHS guideline, no reuse terms stated)",
+      "url": "https://www.rightdecisions.scot.nhs.uk/media/la2l5cfn/peripheral-noradrenaline-guideline.pdf"
+     },
+     "judgment": "The guideline carries the cannula sites, the second cannula, the monitoring and the extravasation watch, and it makes the decision to use the peripheral route the senior decision maker's, with the concentration at a fifth of the central preparation. The dose and titration come from the infusion chart and the prescriber, not from the nurse."
+    },
+    {
+     "id": "al-nas-a6",
+     "origin": "account",
+     "prompt": "A patient admitted with suspected pulmonary tuberculosis needs a room. What does the accreditation standard require?",
+     "options": [
+      "A single room with the door closed and contact precautions",
+      "Airborne precautions in a negative pressure room, and if that room is occupied, a room with a portable HEPA filter",
+      "Droplet precautions, with the patient in a surgical mask in a shared bay",
+      "Standard precautions only, because tuberculosis is not spread in hospital"
+     ],
+     "correct": 1,
+     "why": "The standard names three transmission-based categories, contact, droplet and airborne, and requires patients with known or suspected airborne infection to be placed in a negative pressure room (AIIR). Where the AIIR is occupied it requires a room with a portable HEPA filter, and if there is no filter the patient's surgical mask must be worn. It also requires staff in contact with the patient to wear appropriate respiratory protection, such as an N95 respirator, during all patient care time.",
+     "source": {
+      "label": "GAHAR Handbook for Hospital Accreditation Standards 2025, transmission-based precautions, p262: \"There are three main categories of Transmission-Based Precautions: Contact Precautions, Droplet Precautions, and Airborne Precautions\"; \"Patients with known or suspected airborne infections shall be identified. Such patients requiring airborne precautions are placed in a negative pressure room (AIIR). If a negative pressure room is occupied, place the patient in a room with a portable high-efficiency particulate air (HEPA) filter. If no portable HEPA filter is available, the hospital must ensure the patient's surgical mask is worn\"; \"the contacting staff must wear appropriate respiratory protection (such as an N95 respirator) during all patient care time\"; read 10 Dec 2026 (no reuse terms stated)",
+      "url": "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf"
+     },
+     "judgment": "The standard carries the room, the HEPA fallback, the mask fallback and the staff respirator, and it names tuberculosis among the infections for which airborne precautions are started while tests are pending. How long isolation lasts and which respirator is issued are set by local infection control policy."
+    }
+   ],
    "country": "Egypt",
    "logo_source": "https://alnas-hospital.com/storage/settings/01KDPWEBGCH01217J2DDVTJSF6.png",
    "photo_source": "https://alnas-hospital.com/storage/1131/01M5CQ3YHAZBFXWKNF1KSXX82H.jpg",
@@ -3837,7 +3946,7 @@
     "label": "Newsweek · Best Specialized Hospitals Middle East 2027",
     "url": "https://rankings.newsweek.com/best-specialized-hospitals-middle-east-2027"
    },
-   "note": null,
+   "note": "The keyed items are preparation on the clinical topics listed here, each drawn from published guidance and resting on a sentence quoted in its own source label; they are not a claim about what this hospital asks.",
    "hiring": {
     "source": {
      "label": "Saudi German Health careers, nursing opportunities; read 8 Dec 2026 (all rights reserved)",
@@ -3858,7 +3967,98 @@
      }
     }
    ],
-   "items": [],
+   "items": [
+    {
+     "id": "saudi-german-a1",
+     "origin": "account",
+     "prompt": "A patient in diabetic ketoacidosis is on a fixed-rate insulin infusion and the blood glucose has just come down to 12 mmol/L. What does the guideline direct now?",
+     "options": [
+      "Stop the insulin, because the glucose is no longer high",
+      "Add a 10% dextrose infusion, consider reducing the insulin to 0.05 units/kg/hour, and continue the infusion until the ketones have cleared",
+      "Increase the insulin to clear the ketones faster",
+      "Change to a variable-rate sliding-scale insulin regimen"
+     ],
+     "correct": 1,
+     "why": "The guideline runs a fixed-rate infusion at 0.1 units/kg/hour, and once the glucose falls below 14 mmol/L it adds a 10% dextrose infusion and considers reducing the insulin to 0.05 units/kg/hour, to avoid hypoglycaemia and hypokalaemia while the ketones are still being cleared. The infusion continues until the ketones are under 0.6 mmol/L with the venous pH above 7.3 or the bicarbonate over 18 mmol/L, so a normal glucose is not the end point: stopping the insulin there, increasing it, or moving to a sliding scale all lose the ketone clearance the infusion exists for.",
+     "source": {
+      "label": "Joint British Diabetes Societies for Inpatient Care, The Management of Diabetic Ketoacidosis in Adults, JBDS 02, revised March 2023 (RCN endorsement ran to November 2023), p13: \"A fixed rate intravenous insulin infusion (FRIII) calculated on 0.1 units/per kilogram body weight is recommended\"; p14: \"Once the glucose drops to <14 mmol/L then in addition to adding a 10% dextrose infusion consider reducing the rate of intravenous insulin infusion to 0.05 units/kg/hr to avoid the risk of developing hypoglycaemia and hypokalaemia\"; p9: \"Continue FRIII until ketones less than 0.6 mmol/L, venous pH >7.3 and/or venous bicarbonate over 18 mmol/L\"; read 10 Dec 2026 (national guideline, no reuse terms stated)",
+      "url": "https://www.diabetes.org.uk/sites/default/files/2023-03/JBDS%2002%20DKA%20Guideline%20with%20qr%20code.pdf"
+     },
+     "judgment": "The guideline carries the rate, the dextrose trigger and the criteria for saying the DKA has resolved. The fluid rate and the potassium replacement are set by the same document's treatment boxes and by the prescriber; the nurse's part is the hourly glucose and ketones, the two-hourly potassium, and adding the dextrose at the right number."
+    },
+    {
+     "id": "saudi-german-a2",
+     "origin": "account",
+     "prompt": "A patient's heart rate is 38, the systolic pressure 76, the skin is cold and clammy and he is drowsy. The monitor shows a sinus bradycardia. What does the algorithm direct first?",
+     "options": [
+      "Atropine 1 mg intravenously, then 2 mg, then 3 mg",
+      "Atropine 500 micrograms intravenously, repeated to a maximum of 3 mg, with the interim measures or pacing if the response is not satisfactory",
+      "Transcutaneous pacing before any drug",
+      "Observe and repeat the ECG in an hour, because sinus bradycardia is usually benign"
+     ],
+     "correct": 1,
+     "why": "This patient has two of the algorithm's life-threatening signs, shock and a reduced conscious level, and that branch starts with atropine 500 micrograms intravenously, repeated to a maximum of 3 mg. If the response is not satisfactory the algorithm moves to the interim measures, isoprenaline, adrenaline or the alternative drugs, or transcutaneous pacing, with expert help and transvenous pacing arranged. The first dose is 500 micrograms rather than 1 mg, pacing follows a failed drug response rather than preceding it, and a patient with a systolic of 76 and a falling conscious level is not one to observe.",
+     "source": {
+      "label": "Resuscitation Council UK, Adult bradycardia algorithm (2021), p1: \"Evidence of life threatening signs? • Shock • Syncope • Myocardial ischaemia • Heart failure\" leads to \"Atropine 500 mcg IV\", and the unsatisfactory-response box reads \"Interim measures: • Atropine 500 mcg IV repeat to maximum of 3 mg • Isoprenaline 5 mcg min-1 IV • Adrenaline 2-10 mcg min-1 IV • Alternative drugs or Transcutaneous pacing\", then \"Seek expert help / Arrange transvenous pacing\"; read 10 Dec 2026 (algorithm published for clinical use, no reuse terms stated)",
+      "url": "https://www.resus.org.uk/sites/default/files/2021%2D04/Bradycardia%20Algorithm%202021.pdf"
+     },
+     "judgment": "The algorithm carries the dose, the ceiling, the interim measures and the pacing step. Which alternative drug is used and how quickly pacing is arranged are the clinician's decisions; the nurse's part is recognising the life-threatening signs, giving the drug as directed and getting the trolley and the team."
+    },
+    {
+     "id": "saudi-german-a3",
+     "origin": "account",
+     "prompt": "Another patient is bradycardic at 46 with a normal blood pressure, no chest pain and no syncope. The trace shows Mobitz II second-degree block. What does the algorithm direct?",
+     "options": [
+      "Observe, because there are no life-threatening signs",
+      "Treat him as at risk of asystole: seek expert help and arrange transvenous pacing",
+      "Give atropine and send him to the ward once the rate improves",
+      "Start CPR, because Mobitz II is an arrest rhythm"
+     ],
+     "correct": 1,
+     "why": "The algorithm asks a second question of the patient without life-threatening signs: is there a risk of asystole? Recent asystole, Mobitz II block, complete heart block with a broad QRS and a ventricular pause over 3 seconds are the four features that make the answer yes, and a yes leads to expert help and transvenous pacing rather than to observation. Atropine sits on the life-threatening branch of this algorithm, so it is not the answer here, and Mobitz II is a block that can progress to arrest rather than an arrest rhythm to start compressions for.",
+     "source": {
+      "label": "Resuscitation Council UK, Adult bradycardia algorithm (2021), p1: after \"Evidence of life threatening signs?\" the NO branch asks \"Risk of asystole? • Recent asystole • Mobitz II AV block • Complete heart block with broad QRS • Ventricular pause > 3 s\", and a YES there leads to \"Seek expert help\" and \"Arrange transvenous pacing\", while only the NO leads to \"Observe\"; read 10 Dec 2026 (algorithm published for clinical use, no reuse terms stated)",
+      "url": "https://www.resus.org.uk/sites/default/files/2021%2D04/Bradycardia%20Algorithm%202021.pdf"
+     },
+     "judgment": "The algorithm carries the four risk features and the pacing step. How urgently pacing is arranged, and whether any drug is given meanwhile, are the clinician's decisions."
+    },
+    {
+     "id": "saudi-german-a4",
+     "origin": "account",
+     "prompt": "A ventilated patient has met the readiness criteria and you are about to start a spontaneous breathing trial. What does the guideline set?",
+     "options": [
+      "A T-piece trial lasting six hours, with the sedation continued",
+      "CPAP 5 cmH2O with pressure support 5 to 8 cmH2O for 30 minutes, abandoning the trial and returning to the previous settings if the respiratory rate goes above 35, the saturation below 90% or the patient becomes agitated",
+      "Extubate first and see whether the patient manages",
+      "Run the trial through a desaturation to 85%, because the patient has to be tested to the limit"
+     ],
+     "correct": 1,
+     "why": "The preferred method is CPAP 5 cmH2O with pressure support 5 to 8 cmH2O for 30 minutes, and a trial should not run longer than two hours unless the critical care physician says so. Signs of intolerance, a respiratory rate above 35 sustained, a saturation below 90%, a heart rate 20% over baseline, accessory muscle use, paradoxical breathing, agitation or diaphoresis, mean the trial is abandoned and the previous settings restored, so a trial is not run through desaturation and extubation is not the test itself.",
+     "source": {
+      "label": "The University of Toledo Medical Center, Respiratory Care Clinical Practice Guideline, Mechanical Ventilation - Initiation, Management, Weaning, p11: \"Begin spontaneous breathing trial. Methods may include: • CPAP 5 cmH2O and PS 5 - 8 cmH2O for 30 minutes (Preferred method unless otherwise instructed by physician)\"; \"Weaning trials should not last longer than two hours unless specified by the Critical Care physician\"; \"Signs of intolerance for SBT require abandonment of procedure and return to previous ventilator settings. These signs include: • RR greater than 35 breaths per minute sustained and/or MV greater than 15 L/min. • SpO2 less than 90%. • HR increase of 20% over baseline\"; read 10 Dec 2026 (hospital clinical practice guideline, no reuse terms stated)",
+      "url": "https://www.utoledo.edu/policies/utmc/respiratory_care/pdfs/Mechanical%20Ventilation%20-%20Initiation%20Management%20Weaning.pdf"
+     },
+     "judgment": "The guideline carries the method, the 30 minutes, the two-hour ceiling and the signs that end the trial. The readiness decision is shared with the physician and the respiratory therapist, and the sedation is weaned in the spontaneous awakening trial that comes before this one."
+    },
+    {
+     "id": "saudi-german-a5",
+     "origin": "account",
+     "prompt": "A ward patient's NEWS2 total is 7. What response does the chart require?",
+     "options": [
+      "Repeat the observations in four to six hours and tell the nurse in charge",
+      "An emergency assessment by a team with critical care competencies, continuous monitoring of the vital signs, and consideration of transfer to a higher-dependency unit or ICU",
+      "A review by the ward doctor on the next round",
+      "None, because the score is only a prompt to inform the medical team"
+     ],
+     "correct": 1,
+     "why": "The chart sets the response by score: a total of 7 or more is the emergency response threshold, which means the registered nurse immediately informs the medical team at specialist registrar level or above, the patient gets an emergency assessment by a team with critical care competencies including advanced airway skills, the vital signs are monitored continuously, and transfer to a level 2 or 3 facility is considered. A total of 5 or more is the lower urgent response threshold with hourly observations and an urgent assessment, and a single parameter scoring 3 also requires the medical team to be told and to review, so no score of 7 is answered by a routine round or a four-hourly recheck.",
+     "source": {
+      "label": "Royal College of Physicians, National Early Warning Score (NEWS) 2, Chart 4: clinical response to the NEWS trigger thresholds, p1: \"Total 7 or more Emergency response threshold ... Continuous monitoring of vital signs ... Registered nurse to immediately inform the medical team caring for the patient - this should be at least at specialist registrar level ... Emergency assessment by a team with critical care competencies, including practitioner(s) with advanced airway management skills ... Consider transfer of care to a level 2 or 3 clinical care facility, ie higher-dependency unit or ICU\"; \"Total 5 or more Urgent response threshold ... Minimum 1 hourly\"; \"3 in single parameter Minimum 1 hourly\"; read 10 Dec 2026 (Royal College of Physicians standard, no reuse terms stated)",
+      "url": "https://rcp.ac.uk/media/mrllczrj/news2-chart-4_clinical-response-to-news-trigger-thresholds_0.pdf"
+     },
+     "judgment": "The chart carries the score bands and the response each one requires. Which team is called, and how quickly it arrives, is set by the hospital's own escalation policy and by the rapid response team's calling criteria."
+    }
+   ],
    "country": "Egypt",
    "logo_source": "https://sgheg.com/images/logos/SGH-cairo-logo-02-min.webp",
    "photo_source": "https://sgheg.com/images/about/Cairo-min_result.webp",
@@ -4072,6 +4272,15 @@
    "kind": "hospital",
    "name": "Dar Al Fouad Hospital",
    "short": "Dar Al Fouad",
+   "profile": "Dar Al Fouad works through centres of excellence: cardiac sciences, oncology and onco-surgery, gastroenterology and liver disease including organ transplant, neurosciences, renal sciences and orthopaedics, and the 6th of October hospital's own pages list cardiothoracic and vascular surgery, endovascular therapy and endoscopy among its specialties. It has two hospitals, the one in 6th of October City and a second in Nasr City that began operating in 2018. Both are run by Alameda Healthcare, the Egyptian group established in 1999, and the group states that both Dar Al Fouad hospitals are accredited by the Joint Commission International.",
+   "profile_source": {
+    "label": "Alameda Healthcare, about us, and the Dar Al Fouad 6th of October site; read 10 Dec 2026",
+    "url": "https://alameda-hc.com/about-us/",
+    "urls": [
+     "https://alameda-hc.com/about-us/",
+     "https://daralfouadoctober.alameda-hc.com/"
+    ]
+   },
    "city": "Nasr City · 6th of October",
    "rank": 4,
    "logo": "logos/dar-al-fouad.png",
@@ -4112,7 +4321,7 @@
       "Increase the number of beds per nurse"
      ],
      "correct": 0,
-     "why": "The International Patient Safety Goals are about correct identification, effective communication, safe high-alert medications, safe surgery, infection control and falls risk. They are clinical safety aims, not operational targets.",
+     "why": "The International Patient Safety Goals are about correct identification, effective communication, safe high-alert medications, safe surgery and infection control. They are clinical safety aims, not operational targets.",
      "source": {
       "label": "Nursing recruitment channel (Telegram), reported Dar Al Fouad interview topics; read 8 Dec 2026 (platform post, no reuse terms stated)",
       "url": "https://t.me/nursingrecruitmentchannel/11496"
@@ -6770,8 +6979,154 @@
    ],
    "reported_title": null,
    "hiring_checked_at": "2026-12-09",
-   "note": "The hospital's own material comes first; everything under Practice is preparation on the specialties this hospital is known for, drawn from UK guidance, not a claim about what it asks. The last group is the questions asked in nursing interviews everywhere: nothing there is a claim about this employer.",
-   "photo_note": "Four photographs: the hospital at its Riyadh campus, the Biobank Centre, the Riyadh tower and its fountains, and the frontage of the hospital's Jeddah branch, labelled as the branch rather than the Riyadh campus."
+   "note": "The hospital's own material comes first; everything under Practice is preparation on the specialties this hospital is known for, drawn from UK guidance, not a claim about what it asks. The last group is the questions asked in nursing interviews everywhere: nothing there is a claim about this employer. Two of the hospital's own questions are answered by items on another page rather than repeated here: febrile neutropenia and extravasation are keyed once, on the Children's Cancer Hospital Egypt page, because the same item under two hospitals' names is a copy rather than a second question.",
+   "photo_note": "Four photographs: the hospital at its Riyadh campus, the Biobank Centre, the Riyadh tower and its fountains, and the frontage of the hospital's Jeddah branch, labelled as the branch rather than the Riyadh campus.",
+   "items": [
+    {
+     "id": "kfshrc-a1",
+     "origin": "account",
+     "prompt": "Day five after a liver transplant the patient has a temperature of 38.6, a rising bilirubin and tenderness over the graft. What do you do?",
+     "options": [
+      "Treat it as rejection and ask for methylprednisolone 1g daily for three days before anything else",
+      "Report it to the transplant team and prepare the patient for an urgent liver biopsy, with treatment decided by the consultant hepatologist",
+      "Record it as expected post-operative fever and recheck the temperature on the next round",
+      "Stop the immunosuppression until the cultures come back"
+     ],
+     "correct": 1,
+     "why": "Fever, jaundice and raised transaminases are what make acute rejection suspected, and the protocol says a liver biopsy is then performed with treatment decided by the consultant hepatologist. Fever with a rising bilirubin and graft tenderness is rejection or infection until proven otherwise, so the first move is cultures and observations with the team told, not a steroid decision and not a wait.",
+     "source": {
+      "label": "NHS Lothian Scottish Liver Transplant Unit, SLTU Inpatient Protocol 2020 v1, section 7.5 Graft rejection, p24: \"If acute (cellular) rejection is suspected, e.g. fever, jaundice, elevated transaminases; a liver biopsy will be performed\" and \"Decisions on treatment of rejection will be made in consultation with the consultant hepatologist\"; read 10 Dec 2026 (NHS unit protocol, no reuse terms stated)",
+      "url": "https://services.nhslothian.scot/scottishlivertransplantunit/wp-content/uploads/sites/72/2022/10/SLTU-Inpatient-Protocol-2020.pdf"
+     },
+     "judgment": "The protocol carries the signs that make rejection suspected, that a biopsy follows, and that treatment is decided with the consultant; that the nurse takes cultures and observations first and escalates is the nursing application, and no document in front of me carries that order as a sentence."
+    },
+    {
+     "id": "kfshrc-a2",
+     "origin": "account",
+     "prompt": "Forty-eight hours into treatment for lymphoma the potassium is 6.4, the uric acid is high and the urine output has fallen. What is your priority?",
+     "options": [
+      "Give potassium-containing fluids to protect the kidneys and repeat the bloods in four hours",
+      "Wait for the next scheduled bloods to confirm the trend before escalating",
+      "Escalate now for continuous cardiac monitoring, strict fluid balance, and the prescribed hypouricaemic therapy with electrolyte correction",
+      "Give allopurinol alone, because rasburicase cannot be used once treatment has started"
+     ],
+     "correct": 2,
+     "why": "A potassium of 6.4 with a high uric acid and falling urine output 48 hours into treatment is tumour lysis, and it kills through hyperkalaemia and acute kidney injury. The guideline's management of established clinical TLS is IV fluids, rasburicase and cardiac monitoring, and it says explicitly not to add potassium to the hydration fluids.",
+     "source": {
+      "label": "NHS Scotland North SACT Guidelines, NOS-STG-007 Management of Tumour Lysis Syndrome in Adult Patients (version 2), p4: \"Management of established clinical TLS involves: IV fluids, rasburicase, cardiac monitoring\" and p6: \"Do not add potassium to hydration fluids\"; read 10 Dec 2026 (NHS guideline, no reuse terms stated)",
+      "url": "https://www.nhsscotlandnorth.scot/uploads/tinymce/NCA/SACT%20Guidelines/NOS-STG-007_Tumour%20lysis%20syndrome_version%202.pdf"
+     },
+     "judgment": "The guideline carries the laboratory thresholds, the management of established TLS and the instruction not to add potassium; that the nurse escalates and monitors rather than prescribing is the scope line, and the drug choice and dose are the prescriber's."
+    },
+    {
+     "id": "kfshrc-a3",
+     "origin": "account",
+     "prompt": "Three days after a CAR-T infusion the patient has a temperature of 39, a blood pressure of 92/50 that has not needed a vasopressor, and needs 2 litres of nasal cannula oxygen. What does the ASTCT grading make this?",
+     "options": [
+      "Grade 1 cytokine release syndrome",
+      "Grade 2 cytokine release syndrome",
+      "Grade 3 cytokine release syndrome",
+      "Grade 4 cytokine release syndrome"
+     ],
+     "correct": 1,
+     "why": "The grading puts fever alone at grade 1. Hypotension that does not require a vasopressor, with hypoxia that needs only low-flow nasal cannula, is grade 2; grade 3 begins when a vasopressor or high-flow oxygen is needed. The grade is set by the more severe of the two events, hypotension or hypoxia.",
+     "source": {
+      "label": "Cancer Institute NSW, eviQ, Cytokine release syndrome (CRS) ASTCT grading table, reproducing Lee DW et al., ASTCT Consensus Grading for Cytokine Release Syndrome and Neurologic Toxicity Associated with Immune Effector Cells, Biol Blood Marrow Transplant 2019;25(4):625-638: grade 1 fever with no hypotension or hypoxia, grade 2 hypotension not requiring vasopressors and/or hypoxia requiring low-flow nasal cannula, grade 3 a vasopressor or high-flow oxygen; read 10 Dec 2026 (web table, no reuse terms stated)",
+      "url": "https://www.eviq.org.au/dose-mod-gradings/standard-ctcae/cytokine-release-syndrome-crs-astct"
+     },
+     "judgment": "The table carries the grade definitions and the rule that the more severe event sets the grade; which treatment follows a given grade is set by the local CAR-T protocol, not by the grading table, and this item does not test that."
+    },
+    {
+     "id": "kfshrc-a4",
+     "origin": "account",
+     "prompt": "A ventilated patient's peak pressures are climbing, the trachea is deviated, breath sounds are absent on one side and the blood pressure is falling. What do you do?",
+     "options": [
+      "Get a portable chest X-ray first to confirm it before anyone decompresses",
+      "Suction the airway and increase the oxygen while you wait for the medical team",
+      "Call for urgent help, prepare for immediate needle decompression, and stay with the patient",
+      "Turn the patient and recheck the blood pressure before escalating"
+     ],
+     "correct": 2,
+     "why": "Tension pneumothorax is a clinical diagnosis that should not need a chest X-ray, and the guideline says it mandates prompt decompression. Waiting for imaging, or treating it as a blocked tube and suctioning first, costs the patient time in an arrest that is often a PEA arrest.",
+     "source": {
+      "label": "Irish Association for Emergency Medicine, Clinical Guideline: Management of patients with tension pneumothorax in the emergency department, version 1 January 2019, p3: \"Tension pneumothorax is a clinical diagnosis and should not require a chest X-ray to diagnose. This is a respiratory emergency and mandates prompt decompression\"; read 10 Dec 2026 (clinical guideline, no reuse terms stated)",
+      "url": "https://iaem.ie/wp-content/uploads/2019/04/IAEM-Clinical-Guideline-PTx-18042019.pdf"
+     },
+     "judgment": "The guideline carries the clinical-diagnosis rule and the mandate for prompt decompression; that the nurse calls for help, prepares the equipment and stays rather than performing the decompression is the scope line between nursing and medical practice."
+    },
+    {
+     "id": "kfshrc-a5",
+     "origin": "account",
+     "prompt": "A patient with a T4 spinal cord injury, who has an indwelling urinary catheter, has a blood pressure of 190/110, a pounding headache and sweating. What do you do first?",
+     "options": [
+      "Lay the patient flat and give an antihypertensive, then look for the cause",
+      "Sit the patient upright, loosen tight clothing, and check the whole catheter for kinks or obstruction",
+      "Take the catheter out and insert a new one before anything else",
+      "Record the blood pressure again in fifteen minutes and escalate if it is still high"
+     ],
+     "correct": 1,
+     "why": "The immediate interventions are performed by the nurse and in this order: sit the patient up with the head of the bed at least 45 degrees, loosen or remove clothing and binders, then survey for the trigger, starting with the bladder. With a catheter in place that means checking the whole length for kinks, folds and obstruction and correcting it. Removing the trigger is the treatment, and lying the patient flat makes the pressure worse.",
+     "source": {
+      "label": "Washington State Department of Health, Trauma Rehabilitation Clinical Guideline: Autonomic Dysreflexia, p4, \"Immediate initial interventions (performed by nurse, family, or provider)\": \"Sit the patient up if supine... head of bed elevated at least 45 degrees\", \"loosen or remove any clothing, diaper, abdominal binder\", and for a catheter in place \"check the system along the entire length for kinks, folds, constrictions or obstructions, and correct problem if found\"; read 10 Dec 2026 (state health department guideline, no reuse terms stated)",
+      "url": "https://doh.wa.gov/sites/default/files/legacy/Documents/Pubs/530237.pdf"
+     },
+     "judgment": "The guideline carries the position, the loosening and the bladder-first survey in that order, and assigns those steps to the nurse; which antihypertensive is given and when is the prescriber's decision, and the guideline lists first-line medicines separately."
+    },
+    {
+     "id": "kfshrc-a6",
+     "origin": "account",
+     "prompt": "Six hours after a heart transplant the patient is bradycardic at 48, the blood pressure is 88/54 and the peripheries are cool. What do you do?",
+     "options": [
+      "Give atropine 500 micrograms intravenously and reassess in five minutes",
+      "Assess ABCDE, record a 12-lead ECG, check the epicardial pacing wires and prepare to pace, and tell the transplant team now",
+      "Record it as expected after transplant and recheck the rate on the next hourly round",
+      "Lay the patient flat and give a fluid bolus while you wait for the team"
+     ],
+     "correct": 1,
+     "why": "Temporary epicardial pacing wires are placed at the time of transplant, and temporary pacing is started for relative bradycardia to keep the rate above 90 beats a minute. Isoproterenol and pacing are the usual management of a bradyarrhythmia after heart transplant, and a denervated graft will not respond to atropine. Bradycardia with poor perfusion at six hours is graft dysfunction or rejection until it is assessed, so it is escalated now.",
+     "source": {
+      "label": "ISHLT Guidelines for the care of heart transplant recipients (2022), p19: \"Atrial and ventricular temporary epicardial pacing wires should be placed at the time of HT even if the initial rhythm is sinus\" and \"After HT, temporary pacing should be initiated in the setting of relative bradycardia to maintain heart rates of > 90 beats/min\"; p96: \"a relative, symptomatic, bradycardia that requires treatment will not respond to atropine. Isoproterenol infusion and pacing are the usual modes of management of HT bradyarrhythmias\"; read 10 Dec 2026 (society guideline, no reuse terms stated)",
+      "url": "https://www.ishlt.org/docs/default-source/standards-guidelines/2022_guideline_ishlt_careofhtxrecipients.pdf?sfvrsn=14983daa_1"
+     },
+     "judgment": "The guideline carries the pacing threshold, that atropine does not work in the denervated graft, and that isoproterenol and pacing are the usual management; which of the two is used and at what dose is the transplant team's decision, not the nurse's."
+    },
+    {
+     "id": "kfshrc-a7",
+     "origin": "account",
+     "prompt": "A transplant patient on tacrolimus, three months after surgery, arrives with a fever and a cold sore and asks for a flu vaccine. What do you advise?",
+     "options": [
+      "Give the live nasal flu vaccine, because influenza is dangerous in transplant patients",
+      "Explain that the live vaccine is not given on immunosuppression, refer to the team for the inactivated vaccine, and have the fever reviewed",
+      "Advise no vaccines at all while the patient is on tacrolimus",
+      "Give the inactivated vaccine today and treat the cold sore without telling the team"
+     ],
+     "correct": 1,
+     "why": "Live vaccines can cause severe or fatal infection in immunosuppressed people because the vaccine strain replicates, so they are not given, while inactivated vaccines cannot replicate and may be given even though the response can be lower. Vaccination in an immunosuppressed patient is done with the specialist team. The fever on immunosuppression is a separate reason to have the patient reviewed, and a cold sore does not make vaccination the priority.",
+     "source": {
+      "label": "UK Health Security Agency, Immunisation against infectious disease, Green Book chapter 6 (Contraindications and special considerations), p3: \"Live vaccines can, in some situations, cause severe or fatal infections in immunosuppressed individuals due to extensive replication of the vaccine strain... individuals with some types of severe primary or acquired immunodeficiency should not be given live vaccines, and vaccination in immunosuppressed individuals should only be conducted in consultation with an appropriate specialist. Inactivated vaccines cannot replicate and so may be administered to immunosuppressed individuals, although they may elicit a lower response\"; read 10 Dec 2026 (Open Government Licence v3.0)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a82ce28e5274a2e8ab5970f/Greenbook_chapter_6.pdf"
+     },
+     "judgment": "The Green Book carries the contraindication for live vaccines, that inactivated vaccines may be given with a lower response, and that vaccination in immunosuppressed people is done with a specialist; which vaccine is due and when is the transplant team's decision."
+    },
+    {
+     "id": "kfshrc-a8",
+     "origin": "account",
+     "prompt": "On day 18 after a stem cell transplant the patient has two litres of watery diarrhoea and a new rash on both palms. What do you suspect and what do you do?",
+     "options": [
+      "Infective diarrhoea: isolate the patient and wait for the stool cultures before telling the team",
+      "Acute graft-versus-host disease: report it now, keep strict fluid balance, and send the organ-targeted tests including a skin biopsy and stool studies",
+      "Give loperamide and encourage oral fluids, and review the rash on the next ward round",
+      "Withhold the immunosuppression until the biopsy result is back"
+     ],
+     "correct": 1,
+     "why": "Acute graft-versus-host disease is donor T cells acting against the skin, liver and gut, and its rash is maculopapular and often starts on the palms and soles, while the diarrhoea is staged by volume. The guideline says that when GVHD is suspected clinically, treatment should not be delayed for investigations, and the investigations are organ-targeted: a punch biopsy of the skin, a rectal biopsy or sigmoidoscopy, and stool studies that include C. difficile and cryptosporidium.",
+     "source": {
+      "label": "Oxford University Hospitals BMT/IEC Programme, B.2.14 Diagnosis and management of acute graft-versus-host disease (aGvHD), October 2026, p3: \"Erythematous maculopapular rash, often initially involving the palms and soles\", lower GI stage 2 as 1000 to 1500 mL diarrhoea a day and stage 3 as more than 1500 mL, and \"If a GvHD is suspected clinically, do not delay treatment for investigations\" with organ-targeted testing; read 10 Dec 2026 (NHS trust guideline, no reuse terms stated)",
+      "url": "https://nssg.oxford-haematology.org.uk/bmt/gvhd/B-2-14-acute-gvhd.pdf"
+     },
+     "judgment": "The guideline carries the presentation, the staging by volume, the instruction not to delay treatment for investigations and the organ-targeted tests; the immunosuppression decision is the transplant team's, and the nursing part is recognising, reporting, fluid balance and getting the tests taken."
+    }
+   ]
   },
   {
    "id": "kfmc",
@@ -11279,8 +11634,82 @@
     }
    ],
    "hiring_checked_at": "2026-12-09",
-   "note": "The hospital's own material comes first; everything under Practice is preparation on the specialties this hospital is known for, drawn from UK and WHO guidance, not a claim about what it asks. The last group is the questions asked in nursing interviews everywhere: nothing there is a claim about this employer.",
-   "photo_note": "Four photographs from the ministry's annual report: the medical city building in Riyadh, the National Guard's name over the entrance, a dental treatment room, and a CT scanner room."
+   "note": "The hospital's own material comes first; everything under Practice is preparation on the specialties this hospital is known for, drawn from UK and WHO guidance, not a claim about what it asks. The last group is the questions asked in nursing interviews everywhere: nothing there is a claim about this employer. The keyed items under Practice rest on sentences quoted in their own source labels, from the UK guidance named there; they are preparation on the specialties this hospital is known for, not a claim about what it asks.",
+   "photo_note": "Four photographs from the ministry's annual report: the medical city building in Riyadh, the National Guard's name over the entrance, a dental treatment room, and a CT scanner room.",
+   "items": [
+    {
+     "id": "kamc-riyadh-a1",
+     "origin": "account",
+     "prompt": "A major trauma call arrives. What is the first priority in the primary survey?",
+     "options": [
+      "Airway first, then breathing, then circulation, with the bleeding controlled once the patient is on the trolley",
+      "Catastrophic haemorrhage control first, then airway with spinal protection, breathing, circulation, disability, and exposure",
+      "A full set of observations and a secondary survey before anything else",
+      "Imaging first, because the injuries have to be found before they are treated"
+     ],
+     "correct": 1,
+     "why": "The guideline describes the rapid primary survey as a prioritising sequence, \"<C>ABCDE (catastrophic haemorrhage, airway with spinal protection, breathing, circulation, disability [neurological] and exposure and environment)\", so the catastrophic haemorrhage comes before the airway rather than after the circulation. The bleeding steps it then sets are simple dressings with direct pressure, a tourniquet for major limb trauma where direct pressure has failed to control life-threatening haemorrhage, and intravenous tranexamic acid as soon as possible. Imaging and the secondary survey come after the primary survey, not instead of it.",
+     "source": {
+      "label": "NICE NG39, Major trauma: assessment and initial management, p15: \"Clinicians conduct a rapid primary survey using a prioritising sequence, such as <C>ABCDE (catastrophic haemorrhage, airway with spinal protection, breathing, circulation, disability [neurological] and exposure and environment)\"; p8: \"1.5.1 Use simple dressings with direct pressure to control external haemorrhage\" and \"1.5.2 In patients with major limb trauma use a tourniquet if direct pressure has failed to control life-threatening haemorrhage\"; p9: \"1.5.4 Use intravenous tranexamic acid as soon as possible in patients with major trauma and active or suspected active bleeding\"; read 10 Dec 2026 (NICE guideline, UK, no reuse terms stated)",
+      "url": "https://www.nice.org.uk/guidance/ng39/resources/major-trauma-assessment-and-initial-management-pdf-1837400761285"
+     },
+     "judgment": "The guideline carries the order of the primary survey and the bleeding-control steps. Who does what in the team, and which patients are taken to a major trauma centre, are set by the trauma network's protocol rather than by this recommendation."
+    },
+    {
+     "id": "kamc-riyadh-a2",
+     "origin": "account",
+     "prompt": "A patient arrives with central chest pain and the ECG shows ST-segment elevation. What does the guideline direct?",
+     "options": [
+      "Wait for the troponin result before starting any treatment",
+      "Assess eligibility for reperfusion immediately, deliver it as quickly as possible, and give a single loading dose of 300 mg aspirin unless there is clear evidence of allergy",
+      "Give aspirin 75 mg daily and admit for a ward bed",
+      "Give a fibrinolytic before arrival at the catheter laboratory to everyone with ST elevation"
+     ],
+     "correct": 1,
+     "why": "The guideline says to assess eligibility for coronary reperfusion therapy immediately, to deliver that reperfusion as quickly as possible, and to offer a single loading dose of 300 mg aspirin as soon as possible unless there is clear evidence of allergy. It also says not to offer routine glycoprotein IIb/IIIa inhibitors or fibrinolytic drugs before arrival at the catheter laboratory to people with acute STEMI for whom primary PCI is planned. So a troponin is not the gate to treatment, 75 mg is a maintenance dose rather than the loading dose, and a fibrinolytic is not given to everyone on the way to primary PCI.",
+     "source": {
+      "label": "NICE NG185, Acute coronary syndromes, p6: \"1.1.1 Immediately assess eligibility (irrespective of age, ethnicity or sex) for coronary reperfusion therapy ... in people with acute ST-segment elevation myocardial infarction (STEMI)\"; \"1.1.3 Deliver coronary reperfusion therapy ... as quickly as possible for eligible people with acute STEMI\"; \"1.1.4 Offer people with acute STEMI a single loading dose of 300 mg aspirin as soon as possible unless there is clear evidence that they are allergic to it\"; \"1.1.5 Do not offer routine glycoprotein IIb/IIIa inhibitors or fibrinolytic drugs before arrival at the catheter laboratory to people with acute STEMI for whom primary PCI is planned\"; read 10 Dec 2026 (NICE guideline, UK, no reuse terms stated)",
+      "url": "https://www.nice.org.uk/guidance/ng185/resources/acute-coronary-syndromes-pdf-66142023361477"
+     },
+     "judgment": "The guideline carries the reperfusion assessment, the aspirin loading dose and the instruction not to give a fibrinolytic before the catheter laboratory when primary PCI is planned. Which reperfusion route is chosen, and the rest of the drug therapy, are the cardiology team's decisions."
+    },
+    {
+     "id": "kamc-riyadh-a3",
+     "origin": "account",
+     "prompt": "At the start of your shift you take over a ventilated patient with an endotracheal tube. What does the critical care network's guidance say you assess and document?",
+     "options": [
+      "The ventilator settings only, because the tube was checked on the night shift",
+      "The tube's security and its length at the lips, its size and type, the secretions, the cuff pressure at least four-hourly, and the skin at the mouth, with a bag-valve-mask, working suction and capnography available",
+      "The cuff pressure once a day, and the tube position only if the patient desaturates",
+      "Nothing beyond the routine observations, because tube care belongs to the doctor"
+     ],
+     "correct": 1,
+     "why": "The guidance lists what is assessed and documented each shift: the tube's security, its length at the lips, its size and type, the type, amount, consistency and colour of secretions, the closed suction change date, the subglottic aspirate, the cuff pressure and the skin of the mouth and lips. It sets the cuff pressure at 20 to 30 mmHg checked at least four-hourly with a manometer or an automated constant-pressure device, asks for the tube to be repositioned at least four-hourly with the skin checked, and requires a bag-valve-mask, emergency intubation equipment, working suction and continuous capnography to be available. A shift handover that looks only at the ventilator settings misses the tube itself, which is where the airway is lost.",
+     "source": {
+      "label": "West Yorkshire Critical Care Network, ETT Care in Critical Care, V3 2024, p1: \"Each shift assess and document: • ETT security • ETT length at lips • ETT size/type • Type, amount and consistency and colour of secretions • Closed suction: check change date • Subglottic aspirate • Cuff pressure 4 hourly • Skin integrity of mouth/lips\"; \"Maintain cuff pressure between 20 - 30mmHg using automated constant cuff pressure device or with manometer, checking at least 4 hourly\"; \"Reposition ETT as a minimum 4 hourly\"; \"Availability of Bag Valve Mask/Emergency Intubation Equipment • Availability of working suction\"; \"Continuous capnography\"; read 10 Dec 2026 (NHS critical care network guidance, no reuse terms stated)",
+      "url": "https://www.wyccn.org/uploads/6/5/1/9/65199375/crbg_best_practice_ed_tool_ett_v3_jan_2024.pdf"
+     },
+     "judgment": "The guidance carries the shift assessment, the cuff pressure and the safety equipment that must be at the bedside. The sedation plan, the weaning plan and any decision to change the tube are the medical and respiratory therapy decisions."
+    },
+    {
+     "id": "kamc-riyadh-a4",
+     "origin": "account",
+     "prompt": "A patient with major trauma and active bleeding reaches the emergency department four hours after the injury. What does the guideline say about tranexamic acid?",
+     "options": [
+      "Give it, because tranexamic acid is indicated in all major trauma whatever the time",
+      "Do not give it more than three hours after injury unless there is evidence of hyperfibrinolysis",
+      "Give it only after the bleeding has been controlled surgically",
+      "Give a double dose, because the delay has reduced its effect"
+     ],
+     "correct": 1,
+     "why": "The guideline recommends intravenous tranexamic acid as soon as possible in major trauma with active or suspected active bleeding, and says not to use it more than three hours after injury unless there is evidence of hyperfibrinolysis. The time of injury is what the decision turns on, so this patient is outside the window, and a larger dose does not bring the window back. The item on the primary survey covers starting the drug early, in the bleeding step of <C>ABCDE; this one covers the ceiling on when it still helps.",
+     "source": {
+      "label": "NICE NG39, Major trauma: assessment and initial management, p9: \"1.5.4 Use intravenous tranexamic acid as soon as possible in patients with major trauma and active or suspected active bleeding\" and \"1.5.5 Do not use intravenous tranexamic acid more than 3 hours after injury in patients with major trauma unless there is evidence of hyperfibrinolysis\" (the guideline notes that in February 2016 this was an off-label use of tranexamic acid); read 10 Dec 2026 (NICE guideline, UK, no reuse terms stated)",
+      "url": "https://www.nice.org.uk/guidance/ng39/resources/major-trauma-assessment-and-initial-management-pdf-1837400761285"
+     },
+     "judgment": "The guideline carries the timing and the exception for hyperfibrinolysis. Judging hyperfibrinolysis, and the dose, are clinical decisions; the nurse's part is knowing the time of injury and saying it out loud when the drug is being drawn up."
+    }
+   ]
   },
   {
    "id": "international-medical-center",
@@ -17062,6 +17491,98 @@
        "answer": "The money comes from donations rather than tariffs, so the equipment can be better than the public sector and the care is free to the patient. It also means the hospital answers to its donors: outcomes are published, protocols are tight, and the family's experience is treated as part of the treatment rather than as a courtesy. Staff are expected to take part in that, not only in the clinical work."
       }
      ]
+    }
+   ],
+   "items": [
+    {
+     "id": "h57357-a1",
+     "origin": "generic",
+     "prompt": "A child on chemotherapy rings the ward from home with a temperature of 38.2C, no other symptoms, and asks whether to give paracetamol and come in tomorrow morning. What do you tell them?",
+     "options": [
+      "Come in now: suspected febrile neutropenia is an emergency and antibiotics are due within 60 minutes of arrival",
+      "Give paracetamol, recheck the temperature in four hours, and come in if it is still up",
+      "Wait for the next clinic appointment, because there are no other signs of infection",
+      "Come in tomorrow morning, because a single temperature in a child who seems well is not significant"
+     ],
+     "correct": 0,
+     "why": "The guideline treats suspected febrile neutropenia as a medical emergency and says antibiotics must be given within 60 minutes of arrival, without waiting for the neutrophil count to confirm it. Paracetamol treats the number and not the infection, and no other symptoms is the usual picture: most children with febrile neutropenia appear well and still need treating, because the infection can progress quickly.",
+     "source": {
+      "label": "Wessex Paediatric Oncology Supportive Care Guidelines: Management of Febrile Neutropenia (v1.1, March 2024), p4: \"Treat suspected febrile neutropenia as a medical emergency and offer empiric antibiotics immediately... Antibiotics MUST be administered within 60 minutes of arrival to hospital\"; read 10 Dec 2026 (NHS network guideline, no reuse terms stated)",
+      "url": "https://www.piernetwork.org/uploads/4/7/8/1/47810883/paedonc_febrile_neutropenia_version_1.1_240316.pdf"
+     },
+     "judgment": "The guideline carries the definition, the 60-minute rule and the instruction not to wait for the count; that the family is told to come in now rather than treat at home is the nursing application of it."
+    },
+    {
+     "id": "h57357-a2",
+     "origin": "generic",
+     "prompt": "Halfway through a vincristine infusion through a peripheral cannula the child cries out that the arm is burning and the site is swollen. What do you do first?",
+     "options": [
+      "Slow the infusion down and continue it while you call the doctor",
+      "Stop the infusion, leave the cannula in place and aspirate as much of the drug as you can",
+      "Flush the cannula with saline to dilute the drug, then take the cannula out",
+      "Take the cannula out at once and put a warm pack on the site"
+     ],
+     "correct": 1,
+     "why": "The sequence is to stop the drug immediately, leave the cannula or line in place, disconnect the tubing and aspirate as much of the drug as possible with a new syringe, and only then remove a peripheral cannula. Flushing pushes more drug into the tissue, and taking the cannula out first throws away the route for aspiration.",
+     "source": {
+      "label": "Royal Cornwall Hospitals NHS Trust, Extravasation of Systemic Anti-Cancer Therapy (SACT) in Children Clinical Guideline v5.0 (May 2025), p7: \"Stop the administration of the cytotoxic drug immediately, leaving the cannula/line in place\" and \"Attempt to aspirate as much drug as possible with a new syringe\"; read 10 Dec 2026 (NHS trust guideline, no reuse terms stated)",
+      "url": "https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/Clinical/Paediatrics/Chemotherapy/ExtravasationOfSystemicAntiCancerTherapySACTInChildrenClinicalGuideline.pdf"
+     },
+     "judgment": "The guideline carries the sequence and the reason for each step; which antidote and whether heat or cold follows is set by the drug's classification in the same document, not by nursing judgment."
+    },
+    {
+     "id": "h57357-a3",
+     "origin": "generic",
+     "prompt": "A doxorubicin extravasation has been stopped and aspirated. Which local treatment does the guideline set for this drug?",
+     "options": [
+      "Warm pack for an hour and then 20 minutes every four hours, with hyaluronidase around the site",
+      "Cold pack every four hours for 24 to 48 hours, with topical DMSO 50% every six hours",
+      "No local treatment, because aspiration is the whole treatment for a vesicant",
+      "Cold pack only and no DMSO, because DMSO is an unlicensed medicine"
+     ],
+     "correct": 1,
+     "why": "Doxorubicin sits in the vesicant column, and the treatment set for that column is a cold pack every four hours for 24 to 48 hours with topical DMSO 50% at the site, followed by hydrocortisone cream. Warm packs and hyaluronidase belong to the vinca alkaloids, so applying them to an anthracycline is the wrong treatment given confidently.",
+     "source": {
+      "label": "Royal Cornwall Hospitals NHS Trust, Extravasation of Systemic Anti-Cancer Therapy (SACT) in Children Clinical Guideline v5.0 (May 2025), p2 vesicant column (DMSO 50% every 6 hours, cold pack every 4 hours for 24-48 hours) with section 2.7 on DMSO at p8; read 10 Dec 2026 (NHS trust guideline, no reuse terms stated)",
+      "url": "https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/Clinical/Paediatrics/Chemotherapy/ExtravasationOfSystemicAntiCancerTherapySACTInChildrenClinicalGuideline.pdf"
+     },
+     "judgment": "The table carries the drug classes and the treatment for each; matching a named drug to its column is the application. The guideline records that DMSO is unlicensed, so its use is a local policy decision as well as a clinical one."
+    },
+    {
+     "id": "h57357-a4",
+     "origin": "generic",
+     "prompt": "A child on chemotherapy has painful mouth ulcers and the parent asks for a chlorhexidine mouthwash, which a relative used during their own treatment. What is the accurate answer?",
+     "options": [
+      "Chlorhexidine four times a day is the first-line treatment for mucositis in children",
+      "Chlorhexidine is for mucositis that has already ulcerated, not for early soreness",
+      "There is no guideline supporting chlorhexidine here: a combination oral care protocol is what is suggested, with bland saline or bicarbonate rinses for comfort",
+      "Any mouthwash works the same way, so the choice does not matter"
+     ],
+     "correct": 2,
+     "why": "The MASCC/ISOO panel suggests that chlorhexidine not be used to prevent oral mucositis in patients having radiotherapy to the head and neck, and for every other cancer population it found no guideline possible, in both prevention and treatment. What it does suggest is a multi-agent combination oral care protocol for prevention during chemotherapy, and it records the expert view that saline and bicarbonate are inert rinses that increase oral clearance and may improve comfort.",
+     "source": {
+      "label": "MASCC/ISOO Clinical Practice Guidelines for the Management of Mucositis, Short Summary #2 Basic oral care (2019/2020): \"The panel suggests that implementation of multi-agent combination oral care protocols is beneficial for the prevention of OM during CT\" and, on chlorhexidine outside head and neck radiotherapy, \"No Guideline Possible\"; read 10 Dec 2026 (summary document, no reuse terms stated)",
+      "url": "https://mascc.memberclicks.net/assets/Guidelines-Tools/Mucositis/Mucositis_Guidelines_Basic_Oral_Care_Doc.pdf"
+     },
+     "judgment": "The guideline carries the suggestion for combination oral care and the absence of any recommendation for chlorhexidine; that a bland rinse is the practical alternative rests on the panel's expert opinion, which the summary records as opinion rather than as a graded recommendation."
+    },
+    {
+     "id": "h57357-a5",
+     "origin": "generic",
+     "prompt": "A child with a central line arrives with a temperature of 38.5C and is known to be neutropenic. Where are the blood cultures taken before the antibiotics?",
+     "options": [
+      "From one lumen of the line only, to keep the other lumens sterile",
+      "From a peripheral vein only, because line cultures are usually contaminated",
+      "From the line after the first dose of antibiotics, so the drug does not affect the sample",
+      "From each lumen of the central line, at least 1 to 2 mL from each and no more than 4 mL in total"
+     ],
+     "correct": 3,
+     "why": "The assessment set takes cultures from each lumen of the central line, at least 1 to 2 mL from each and no more than 4 mL in total, and a peripheral culture where there is no line. Taking them does not delay the antibiotics, which are still due within 60 minutes of arrival.",
+     "source": {
+      "label": "Wessex Paediatric Oncology Supportive Care Guidelines: Management of Febrile Neutropenia (v1.1, March 2024), p5 assessment table: \"From each lumen of central line take at least 1-2mls (max 4 mls), peripheral culture if no central line\"; read 10 Dec 2026 (NHS network guideline, no reuse terms stated)",
+      "url": "https://www.piernetwork.org/uploads/4/7/8/1/47810883/paedonc_febrile_neutropenia_version_1.1_240316.pdf"
+     },
+     "judgment": "The guideline carries the volumes and the lumens; that the cultures are taken without delaying the antibiotics is the guideline's own ordering, not an addition."
     }
    ]
   },

@@ -30,7 +30,7 @@ const CREDITS_NOTE = JSON.parse(fs.readFileSync('src/credits-note.json', 'utf8')
    nodes, so the last one built is kept here rather than duplicated. */
 let SITE_GRAPH_OUT = null;
 
-const BASE = '/'; // root-base variant for Cloudflare Pages, this tree only (vite.config.ts); the public address lives in scripts/site.mjs
+const BASE = '/'; // the build-time path base (vite.config.ts); the public address lives in scripts/site.mjs
 const DIST = 'dist';
 
 /* prerender is not idempotent: a second run on the same dist takes the previous run's landing page
@@ -500,16 +500,18 @@ if (thin.length) {
      site stylesheet the page names at the one this build actually wrote, and fail if the page names
      none, because then it would ship unstyled and nothing else would notice. */
   const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
-  /* Base-agnostic: source builds at '/nursegulf/' and this tree builds at '/', so the reference is
-     read from the page the build just wrote rather than assumed. */
-  const cssMatch = homeHtml.match(/\/[A-Za-z0-9_.-]*\/?assets\/index-[A-Za-z0-9_-]+\.css/);
+  /* The hashed stylesheet sits under the build's own base, and the two trees differ: '/nursegulf/'
+     on GitHub Pages, '/' on Cloudflare Pages. Deriving the pattern from BASE keeps this check
+     honest in both trees; the literal path passed in one and failed in the other. */
+  const cssPattern = (base) => new RegExp(base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + 'assets/index-[A-Za-z0-9_-]+\\.css');
+  const cssMatch = homeHtml.match(cssPattern(BASE));
   if (!cssMatch) {
     console.error('prerender: FAILED - dist/index.html names no hashed site stylesheet, so the forms page cannot be pointed at one');
     process.exit(1);
   }
   const formsPath = path.join(destDir, 'index.html');
   const rawForms = fs.readFileSync(formsPath, 'utf8');
-  const staleRefs = rawForms.match(/\/[A-Za-z0-9_.-]*\/?assets\/index-[A-Za-z0-9_-]+\.css/g) || [];
+  const staleRefs = rawForms.match(/\/nursegulf\/assets\/index-[A-Za-z0-9_-]+\.css/g) || [];
   if (!staleRefs.length) {
     console.error('prerender: FAILED - forms/index.html names no site stylesheet to re-point at ' + cssMatch[0]);
     process.exit(1);

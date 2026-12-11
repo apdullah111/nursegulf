@@ -40,6 +40,17 @@ export const DESTINATIONS: Destination[] = [
     note: 'This site has no guide to Lebanon registration yet, so what the Ministry of Public Health requires is not scored here. Licensed nurses belong to the Order of Nurses in Lebanon. Everything else is scored against what the Lebanon postings in the feed actually ask for.' },
   { code: 'GB', name: 'United Kingdom', route: 'NMC registration', documented: false,
     note: 'This site has no guide to UK registration yet, so what the NMC requires is not scored here. Everything else is scored against what the UK postings in the feed actually ask for.' },
+  // Three destinations with a requirement set published in cv/ and no chip, so nothing on the page
+  // could ask for them: content a reader could not reach. The sets exist (Egypt 4 postings, New
+  // Zealand 232, Ireland 42) and are built from the employers' own adverts, so the chips follow.
+  // Ireland's and New Zealand's regulators are the ones this site already names elsewhere; Egypt's
+  // is left unnamed rather than guessed.
+  { code: 'EG', name: 'Egypt', route: 'Egyptian nursing registration', documented: false,
+    note: 'This site has no guide to Egyptian registration yet, so what the Ministry of Health and Population requires is not scored here. Everything else is scored against what the Egyptian postings in the feed actually ask for.' },
+  { code: 'NZ', name: 'New Zealand', route: 'Nursing Council of New Zealand registration', documented: false,
+    note: 'This site has no guide to New Zealand registration yet, so what the Nursing Council requires is not scored here. Everything else is scored against what the New Zealand postings in the feed actually ask for.' },
+  { code: 'IE', name: 'Ireland', route: 'NMBI registration', documented: false,
+    note: 'This site has no guide to Irish registration yet, so what the NMBI requires is not scored here. Everything else is scored against what the Irish postings in the feed actually ask for.' },
   { code: 'SG', name: 'Singapore', route: 'Singapore Nursing Board registration', documented: false,
     note: 'This site has no guide to Singapore registration yet, so what the Singapore Nursing Board requires is not scored here. Everything else is scored against what the Singapore postings in the feed actually ask for.' },
   // Germany has the most postings of any country outside the Gulf, and it has no requirement set
@@ -52,6 +63,14 @@ export const DESTINATIONS: Destination[] = [
   // the file rather than promising one.
   { code: 'DE', name: 'Germany', route: 'Anerkennung of the nursing qualification', documented: false,
     note: 'This site has no guide to German recognition yet, so what the Anerkennung requires is not scored here.' },
+  // Australia and the United States have requirement sets in cv/ too (475 and 1,366 records, built
+  // from the employers' own adverts). Without a chip the sets are unreachable: the picker is
+  // DESTINATIONS filtered by the countries the feed carries. Egypt, New Zealand and Ireland are
+  // added in the same commit; these two are kept separate because they landed after it.
+  { code: 'AU', name: 'Australia', route: 'Australian nursing registration', documented: false,
+    note: 'This site has no guide to Australian registration yet, so what the regulator requires is not scored here. Everything else is scored against what the Australian postings in the feed actually ask for.' },
+  { code: 'US', name: 'United States', route: 'state board of nursing licence', documented: false,
+    note: 'This site has no guide to US licensure yet, so what a state board requires is not scored here. Everything else is scored against what the US postings in the feed actually ask for.' },
 ];
 
 export type Requirement = {
