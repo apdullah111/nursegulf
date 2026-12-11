@@ -68,6 +68,13 @@ export type Entry = {
   /** stated: the page states a minimum and stageQuote carries it. none_stated: the page was read
       and states no minimum. unverified: the page could not be read this time. */
   stageState: string;
+  /** live: the cited page answered on the last sweep. dead: it answered 404 or 410, so the card
+      keeps the date it stated and offers no link to a page that no longer exists. A refusal
+      (403, 429 and the rest) leaves this alone and is retried with the link intact. */
+  linkState: string;
+  /** the page that was found gone, and the day it was found */
+  linkDeadUrl: string;
+  linkChecked: string;
   /** the page has not been re-read in STALE_DAYS, so the card says when and why */
   stale: boolean;
   /** how many days ago the page was read, in words on the card when it is stale */
@@ -223,6 +230,9 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
       sourceChecked: str(e?.source_checked),
       checkStatus: str(e?.check_status),
       checkNote: str(e?.check_note),
+      linkState: str(e?.link_state),
+      linkDeadUrl: httpUrl(e?.link_dead_url),
+      linkChecked: str(e?.link_checked),
       staleDays: ageDays(str(e?.last_checked)),
       stale: (ageDays(str(e?.last_checked)) ?? 0) > STALE_DAYS,
       stage: str(e?.stage),
