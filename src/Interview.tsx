@@ -577,6 +577,15 @@ const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection;
             alt={`${c.name}`}
             loading="eager"
             decoding="async"
+            onLoad={(e) => {
+              /* Same rule as the hero below: the frame takes the photograph's own shape, clamped, so the
+                 picture spans the card instead of sitting in a 4:5 mat with empty surface either side. */
+              const im = e.currentTarget;
+              const r = im.naturalWidth / (im.naturalHeight || 1);
+              const fig = im.parentElement;
+              if (!r || !fig) return;
+              fig.style.setProperty('--iv-ph-ar', Math.min(16 / 9, Math.max(3 / 4, r)).toFixed(4));
+            }}
           />
         </figure>
       ) : null}
