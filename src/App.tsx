@@ -536,6 +536,16 @@ export function App() {
   // An attempt reopens by itself only when it is live, the route is the mock route and this load
   // was a reload. Leaving the exam, or coming back by the back or forward button, cannot silently
   // drop a candidate into a timed exam; the mock screen still offers the attempt back.
+  /* Dev-only companion to devExam below: the shell needs items and the home route loads none, so
+     under the flag the whole bank is fetched once. Dead code in a production build, like devExam. */
+  const [devBank, setDevBank] = useState<Bank | null>(null);
+  useEffect(() => {
+    if (!import.meta.env.DEV || !new URLSearchParams(location.search).has('examshell')) return;
+    let alive = true;
+    loadBank().then((b) => { if (alive) setDevBank(b); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
   const [exam, setExam] = useState<ExamState | null>(() => {
     const e = readExam();
     if (!e || e.paused || !e.live) return null;
@@ -933,13 +943,42 @@ export function App() {
     );
   }
 
-  if (exam) {
-    const which = exam.shell ?? (exam.track === 'gulf' ? 'snle' : 'app');
+  /* Dev-only: the NCLEX shell with a synthetic attempt, so its layout can be measured without an
+     account and without touching a real user. import.meta.env.DEV is replaced with false in a
+     production build, so this branch is dead code in anything that ships and can never reach a
+     reader or a database. Reached at /?examshell=1 on the dev server only. */
+  const devExam: ExamState | null = import.meta.env.DEV && new URLSearchParams(location.search).has('examshell')
+    ? {
+        key: 'dev-shell',
+        track: 'nclex',
+        title: 'Dev shell',
+        itemIds: (() => {
+          const pool = (devBank ?? bank).items;
+          const wantCase = new URLSearchParams(location.search).get('examshell') === 'case';
+          const picked = pool.filter((i) => (wantCase ? !!i.caseId : !i.caseId));
+          return (picked.length ? picked : pool).slice(0, 3).map((i) => i.id);
+        })(),
+        index: 0,
+        answers: {},
+        flags: {},
+        startedAt: Date.now(),
+        deadline: Date.now() + 3600 * 1000,
+        breakUsed: false,
+        phase: 'exam',
+        part: 0,
+        shell: 'nclex',
+        live: false,
+      }
+    : null;
+  const attempt = exam ?? devExam;
+
+  if (attempt) {
+    const which = attempt.shell ?? (attempt.track === 'gulf' ? 'snle' : 'app');
     const ExamShell = which === 'snle' ? SnleExam : which === 'nclex' ? NclexExam : Exam;
     return (
       <React.Suspense fallback={null}><ExamShell
         bank={bank}
-        initial={exam}
+        initial={attempt}
         onPersist={(s) => setExam(s)}
         onFinish={async (r) => {
           /* The correct index is not in the served bank: an item has none until its key is fetched

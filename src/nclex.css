@@ -91,6 +91,17 @@
   background: var(--nc-gutter);
   padding: 8px;
 }
+/* The column holds one thing: the case-study chip. On an ordinary item there is no chip, so it was
+   200px of empty grey at a desktop width and 68px at a phone width - a third column down the left
+   of every NCLEX item, taking 17 per cent of a 390 screen from the question and its options. It
+   still renders wherever it has something to show, which is the case set. */
+.nc-gutter:empty { display: none; }
+/* The full phrase "Case Study Screen 1 of 3" set in a 56px column ran to three lines. The count is
+   what the column is for; the rest of the sentence is still in the accessibility tree. */
+.nc-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
 .nc-case {
   display: block;
   font-size: 10.5px;
@@ -323,7 +334,12 @@
 @media (max-width: 700px) {
   .nc-exhibit { max-height: 34vh; font-size: 13px; }
   /* one scrollable strip, never a stack of half-tabs down the page */
-  .nc-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+  /* It scrolls, and nothing said so: at 390 the strip is 294px wide with 347px of tabs in it, and
+     "Respiratory assessment" was cut mid-word at the right edge with no affordance at all. On a case
+     study this strip is the only way to reach the other screens, so the fade is the same cue the
+     site's own header uses at this width rather than a new idiom. */
+  .nc-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin;
+    mask-image: linear-gradient(to right, #000 86%, transparent); -webkit-mask-image: linear-gradient(to right, #000 86%, transparent); }
   .nc-tab { font-size: 12px; padding: 3px 9px; white-space: nowrap; flex: 0 0 auto; }
 }
 
