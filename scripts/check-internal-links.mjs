@@ -70,7 +70,15 @@ for (const page of pages) {
     }
     if (SERVER_ONLY.has(path.relative(DIST, target).split(path.sep).join('/'))) continue;
     followed += 1;
-    if (!exists(target)) { broken.push({ page: rel, link: raw, looked: path.relative(DIST, target) || '.' }); continue; }
+    if (!exists(target)) {
+      /* Cloudflare serves a flat X.html at the extensionless address X and 308s the .html away, so an
+         internal link to /privacy is served by privacy.html. Without this the checker called 213
+         footer links broken the moment the privacy link stopped naming the .html - the same clean-URL
+         mapping the served-tree audit and the sitemap needed. */
+      const flat = target + '.html';
+      if (exists(flat)) target = flat;
+      else { broken.push({ page: rel, link: raw, looked: path.relative(DIST, target) || '.' }); continue; }
+    }
     const file = fs.statSync(target).isDirectory() ? path.join(target, 'index.html') : target;
     const key = path.relative(DIST, file).split(path.sep).join('/');
     if (inbound.has(key)) inbound.set(key, inbound.get(key) + 1);

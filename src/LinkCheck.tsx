@@ -7,7 +7,15 @@ import type { HealthLine, LinkHealth, Noun } from './linkhealth';
 let cache: LinkHealth | null = null;
 let inflight: Promise<LinkHealth | null> | null = null;
 
+/* The sweep that writes linkhealth/report.json does not write into this repo, so the file has never
+   been published and this fetch 404s on every visit to /jobs/ and /scholarships/ - a request that
+   cannot succeed, visible in any console. Until the sweep's output is part of the build, the page
+   does not ask: the line is simply absent, which is what the comment above already calls the honest
+   reading of "no report". Flip this to true in the same change that publishes the file. */
+const REPORT_PUBLISHED = false;
+
 export function loadLinkHealth(): Promise<LinkHealth | null> {
+  if (!REPORT_PUBLISHED) return Promise.resolve(null);
   if (cache) return Promise.resolve(cache);
   if (inflight) return inflight;
   const base = (import.meta as any).env?.BASE_URL || '/';

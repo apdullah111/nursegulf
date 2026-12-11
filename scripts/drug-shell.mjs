@@ -98,7 +98,7 @@ export function footer() {
   return `<footer class="foot"><div class="foot-in">`
     + `<p class="foot-line">Nursing exam practice for the Gulf and NCLEX tracks. Progress is kept on this device, and in your account when you are signed in.</p>`
     + `<p class="foot-founder">Abdullah Hassan — Founder &amp; CEO, NurseGulf</p>`
-    + `<p class="foot-links"><a href="../privacy.html">Privacy</a> <a href="../credits/">Credits</a></p>`
+    + `<p class="foot-links"><a href="../privacy">Privacy</a> <a href="../credits/">Credits</a></p>`
     + `</div></footer>`;
 }
 
