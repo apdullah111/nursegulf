@@ -43,6 +43,21 @@ if (existsSync(BANK)) {
   }
 }
 
+/* A frame a card still shows is not withdrawn, whatever a row says about it. Two ledger rows name
+   a file that is the cover of a live card - cleopatra's and magdi-yacoub's - and the withdrawal
+   step must never trade a photograph a reader is looking at for the placeholder. */
+const inUse = new Set();
+if (existsSync(BANK)) {
+  const b = JSON.parse(readFileSync(BANK, 'utf8'));
+  for (const rec of Array.isArray(b) ? b : b.collections || []) {
+    if (!rec) continue;
+    if (rec.logo) inUse.add(rec.logo.replace(/^\/+/, ''));
+    for (const photo of rec.photos || []) if (photo && photo.src) inUse.add(photo.src.replace(/^\/+/, ''));
+    if (rec.hero && typeof rec.hero === 'string') inUse.add(rec.hero.replace(/^\/+/, ''));
+  }
+}
+for (const rel of [...named]) if (inUse.has(rel)) { named.delete(rel); console.log(`exclude-withdrawn: ${rel} is on a card, so it is not withdrawn`); }
+
 /* The same frame at another size is the same frame. */
 const wanted = new Set();
 for (const rel of named) {
