@@ -147,7 +147,7 @@ function printRows(rows) {
    source.licence wins when an item has one, so the day the field is added this reads it with no
    second edit. Nothing here holds a list of strings that are allowed: the licence is taken from the
    item and then classified by what it says, the way check-licences reads the practice bank. */
-const TERMS = /(cc\s*by|cc0|public domain|open government licen[cs]e|licen[cs]e|copyright|\u00a9|all rights|reuse|prohibit|duplication|terms unresolved)/i;
+const TERMS = /(cc\s*by|cc0|public domain|open government licen[cs]e|licen[cs]e|copyright|\u00a9|all rights|reuse|prohibit|duplication|terms unresolved|public information|no copyright restriction)/i;
 
 export function licenceOf(source) {
   if (!isPlainObject(source)) return null;
@@ -179,6 +179,14 @@ const LICENCE_FAMILIES = [
   ['cc by', /cc\s*by/i, true],
   ['cc0 or public domain', /(cc0|public domain)/i, true],
   ['open government licence', /open government licen[cs]e/i, true],
+  /* Two documents state terms that are neither a Creative Commons licence nor a reservation of
+     rights, and reading them as "no terms stated" would be a false record: the RCP chart carries no
+     copyright restriction with an acknowledgement required, and Washington State DOH material is
+     public information with credit requested. They are families of their own rather than a shrug,
+     because a reader of the credits table has to be able to tell "free to use with credit" from
+     "nobody wrote down the terms". */
+  ['no copyright restriction', /no copyright restriction/i, true],
+  ['public information', /public information/i, true],
   ['no terms stated', /(no reuse terms|terms not stated|licence statement not captured|not captured in the copy read)/i, true],
   /* A document whose terms could not be read is recorded as unresolved. That is a state a person
      put there on purpose after opening the document, and it is not the same as no terms stated -
