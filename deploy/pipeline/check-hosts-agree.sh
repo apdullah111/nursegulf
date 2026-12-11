@@ -32,6 +32,8 @@ while [ $# -gt 0 ]; do
 done
 ROUTES=${ROUTES:-"/ /interview/dar-al-fouad/ /diplomas/ /courses/"}
 FEEDS=${FEEDS:-"courses events"}
+# Files that must be identical on both hosts and that a crawler can fetch inside the build window.
+FILES=${FILES:-"sitemap.xml 9f17365a7c1dde671d73b1e5e5286d9b.txt"}
 
 page_text_hash() {
   curl -sL -m 30 "$1?cb=$2" | python3 -c '
@@ -47,6 +49,14 @@ t = " ".join(h.split())
 t = re.sub(r"\b\d{1,2}:\d{2}(:\d{2})?\b", "T", t)
 t = re.sub(r"\b\d{4}-\d{2}-\d{2}T?[0-9:+.-]*", "T", t)
 print(__import__("hashlib").sha256(t.encode()).hexdigest()[:16], len(t))
+'
+}
+
+file_hash() {
+  curl -sL -m 30 "$1?cb=$2" | python3 -c '
+import sys, hashlib
+b = sys.stdin.buffer.read()
+print(hashlib.sha256(b).hexdigest()[:16] if b else "EMPTY 0", len(b))
 '
 }
 
@@ -68,6 +78,7 @@ read_all() { # $1 = host, $2 = cb -> "name value value" lines
   local host=$1 cb=$2
   for r in $ROUTES; do printf 'route %s %s\n' "$r" "$(page_text_hash "$host$r" "$cb")"; done
   for f in $FEEDS; do printf 'feed %s %s\n' "$f" "$(feed_hash "$host/$f/index.json" "$cb")"; done
+  for f in $FILES; do printf 'file %s %s\n' "$f" "$(file_hash "$host/$f" "$cb")"; done
 }
 
 REF_TABLE=$(read_all "$REF" "$(date +%s)")

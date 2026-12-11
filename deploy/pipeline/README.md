@@ -41,6 +41,15 @@ commit it was built from.
 | `push-*-feed-to-main.sh`, `pull-*-state.sh`, `scholarships-sweep.sh` | the collector-side feed writers |
 | `retired-ids.txt`, `withdrawn-assets.txt` | the recorded exceptions the guards read |
 
+## The sitemap is generated AND committed
+
+`scripts/sitemap.mjs` writes `public/sitemap.xml` during the build, but the pipeline restores that
+file from the committed source copy before publishing, so a sitemap that was generated and never
+committed does not ship. On 11 Dec that cost hours: the generator had stopped emitting `.html` drug
+URLs, the build wrote the new sitemap every time, and the site kept serving the old one because the
+committed copy was stale. If you touch the route table, regenerate and commit `public/sitemap.xml` in
+the same change, and do not `git checkout` it before committing.
+
 ## Rules that are not obvious from the code
 
 - The publisher commits everything in the working tree. Stash unrelated work first.
