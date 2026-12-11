@@ -21,6 +21,7 @@ import { heroMode } from './interview';
 import INTERVIEW_BANK from '../public/interview/bank.json';
 import { SiteFooter } from './SiteFooter';
 import { Courses } from './Courses';
+import { Diplomas } from './Diplomas';
 import { setInlineFeed } from './courses';
 import { Books } from './Books';
 import { normalizeItem, sectionCounts } from './bank';
@@ -115,9 +116,9 @@ export function appRouteBlock(id: string): string | null {
      is seeded by setCatalogueFeeds below, so this render has the rows the client will have. */
   if (id === 'courses') return renderToStaticMarkup(<Courses part="courses" onPart={() => {}} />);
   if (id === 'events') return renderToStaticMarkup(<Courses part="events" onPart={() => {}} />);
-  /* /diplomas/ is a redirect to /courses/: the HTML carries the courses list, so no URL ever prints
-     "there are none yet" and then flips to the not-found page once JavaScript runs. */
-  if (id === 'diplomas') return renderToStaticMarkup(<Courses part="courses" onPart={() => {}} />);
+  /* /diplomas/ carries its own copy in the served HTML: the page is one honest paragraph, and a
+     crawler that cannot run JavaScript is exactly who it is written for. */
+  if (id === 'diplomas') return renderToStaticMarkup(<Diplomas />);
   return null;
 }
 
@@ -137,9 +138,10 @@ function routeBody(id: string, summary?: any): string | null {
   if (id === 'home') return home(summary);
   /* The catalogue's three tabs render from feeds. Their rows are seeded by setCatalogueFeeds, so
      this is the same component with the same data the client gets on its first render. */
-  if (id === 'courses' || id === 'events' || id === 'diplomas') {
+  if (id === 'courses' || id === 'events') {
     return staticNav(id) + renderToStaticMarkup(<Courses part={id as any} onPart={noop} />);
   }
+  if (id === 'diplomas') return staticNav('diplomas') + renderToStaticMarkup(<Diplomas />);
   if (FEED_PAGES[id]) {
     return staticNav(id) + renderToStaticMarkup(
       <main className="wrap">

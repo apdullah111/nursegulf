@@ -23,6 +23,7 @@ const Cv = React.lazy(() => import('./Cv').then((m) => ({ default: m.Cv })));
 const Scholarships = React.lazy(() => import('./Scholarships').then((m) => ({ default: m.Scholarships })));
 const Books = React.lazy(() => import('./Books').then((m) => ({ default: m.Books })));
 const Courses = React.lazy(() => import('./Courses').then((m) => ({ default: m.Courses })));
+const Diplomas = React.lazy(() => import('./Diplomas').then((m) => ({ default: m.Diplomas })));
 const Documents = React.lazy(() => import('./Documents').then((m) => ({ default: m.Documents })));
 const Interview = React.lazy(() => import('./Interview').then((m) => ({ default: m.Interview })));
 const PathwayRoute = React.lazy(() => import('./PathwayRoute'));
@@ -77,11 +78,6 @@ const trackTotal = (bank: Bank, track: TrackId) =>
 
 // Routes that show nothing but counts, so they never need a batch file. Everything else asks for
 // the bank when you open it, which is what keeps the landing page down to one small manifest.
-/* /diplomas/ lands on the courses list and rewrites the address to /courses/ in place. */
-function DiplomasRedirect({ go }: { go: (k: string) => void }) {
-  useEffect(() => { go('courses'); }, [go]);
-  return <Courses part="courses" onPart={(p) => go(p)} />;
-}
 
 const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'cv', 'scholarships', 'pathways', 'documents', 'courses', 'events', 'diplomas', 'credits', 'sim', 'interview']);
 const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'cv', 'scholarships', 'pathways', 'pathway', 'credits', 'sim']);
@@ -1097,13 +1093,11 @@ export function App() {
         return <Courses part="courses" onPart={(p) => go(p)} />;
       case 'events':
         return <Courses part="events" onPart={(p) => go(p)} />;
-      /* /diplomas/ is a redirect to /courses/, not a page of its own: there is no free diploma supply
-         with a free certificate, so a tab would be an empty tab. The address a shared link points at
-         still works, it lands on the courses list, and it never says "there are none yet" and then
-         flips to the not-found page. The route stays out of the not-found component so the day real
-         supply exists it lands on a list. */
+      /* /diplomas/ is its own page and it says what it is: a section with nothing in it yet, why,
+         and what is free instead. It used to render the courses list, which showed a hundred
+         courses to a reader who had followed a link promising diplomas. */
       case 'diplomas':
-        return <DiplomasRedirect go={go} />;
+        return <Diplomas />;
       case 'credits':
         return <Credits />;
       case 'sim':
