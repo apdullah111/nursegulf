@@ -387,7 +387,8 @@ for (const rel of APP_PATHS || []) {
   const htmlWithGraph = appGraph
     ? html.replace('</head>', '  <script type="application/ld+json">' + appGraph + '</script>\n</head>')
     : html;
-  const FOUNDER = '<footer class="foot"><div class="foot-in"><p class="foot-founder">Abdullah Hassan \u2014 Founder &amp; CEO, NurseGulf</p></div></footer>';
+  /* The inquiry line sits in the generated footer too, so a reader on any page the prerender writes - credits among them - has the address in front of them, in the same shape the app footer uses: the address as the link's own visible text, mailto to the same. */
+  const FOUNDER = '<footer class="foot"><div class="foot-in"><p class="foot-founder">Abdullah Hassan \u2014 Founder &amp; CEO, NurseGulf</p><p class="foot-line">Questions about the site go to <a href="mailto:nursegulf.eg@gmail.com">nursegulf.eg@gmail.com</a>.</p></div></footer>';
   /* The licence line is a condition of the CC BY anatomy models, so it is never dropped and it never
      stands in for the page's block: it goes in front of it. It used to be the whole answer for
      /credits/, which meant scripts/page-blocks.mjs wrote that page's block and the build threw it

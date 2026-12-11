@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="../favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+<title>Privacy note · NurseGulf</title>
+<link rel="canonical" href="https://nursegulf.pages.dev/privacy" />
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0;
+    padding: 48px 20px 80px;
+    background: #070d10;
+    color: #e8f2f4;
+    font-family: "Inter Variable", Inter, system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+  }
+  main { max-width: 680px; margin: 0 auto; }
+  a { color: #7fe3d6; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { margin: 0 0 30px; color: #93a7ab; font-size: 14px; }
+  h2 { font-size: 16px; margin: 30px 0 8px; }
+  p, li { font-size: 15px; color: #cfdde0; }
+  ul { padding-left: 20px; }
+  .card { margin-top: 34px; padding: 16px 18px; border: 1px solid rgba(220,238,242,.14); border-radius: 14px; background: rgba(220,238,242,.04); }
+  .back { display: inline-block; margin-bottom: 26px; font-size: 14px; color: #93a7ab; text-decoration: none; }
+  .back:hover { color: #e8f2f4; }
+  .sf { margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(220,238,242,.12); display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+  .sf-brand { display: inline-flex; align-items: center; gap: 9px; font-family: "Plus Jakarta Sans Variable", Inter, sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; color: #e8f2f4; text-decoration: none; }
+  .sf-mark { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: #04100f; background: linear-gradient(140deg,#5eead4,#2dd4bf 45%,#0f766e); }
+  .sf-links { display: flex; gap: 8px; margin-left: auto; }
+  .sf-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1px solid rgba(220,238,242,.14); border-radius: 14px; background: rgba(220,238,242,.04); color: #aac4c8; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .sf-links a:hover { color: #e8f2f4; border-color: rgba(45,212,191,.32); }
+  .sf-links a[aria-current] { color: #e8f2f4; }
+  @media (max-width: 560px) { .sf-links { width: 100%; margin-left: 0; } .sf-links a { flex: 1 1 0; } }
+  code { font-size: 13.5px; background: rgba(220,238,242,.08); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← NurseGulf</a>
+  <h1>Privacy note</h1>
+  <p class="sub">Last updated 8 December 2026. This page says what NurseGulf keeps, where it is, and what you can do about it. It describes what the site does today, not what it might do later.</p>
+
+  <h2>If you use the site without an account</h2>
+  <p>Nothing leaves your browser. Your answers, your mock results, the questions you got wrong and your place in a session are stored in this browser only. We cannot see them and no one else can. Clearing your browser's data deletes them.</p>
+
+  <h2>If you create an account</h2>
+  <ul>
+    <li>Your <b>name</b>, so the site can greet you and so we know whose account it is.</li>
+    <li>Your <b>email address</b>, to sign you in and to contact you about your account.</li>
+    <li>Your <b>phone number</b>, as a second way to reach you about your account.</li>
+    <li>The <b>date you signed up</b>, the <b>date you verified your email</b>, and the <b>last time you signed in</b>.</li>
+  </ul>
+  <p>Your password is never stored by NurseGulf. The authentication provider keeps a one-way hash of it and cannot read it back.</p>
+
+  <h2>Your practice history</h2>
+  <p>Once you are signed in and your email is verified, your practice history is kept with your account so it follows you to another device. That history is:</p>
+  <ul>
+    <li>which questions you answered, whether you got each one right, and when;</li>
+    <li>your mock exam results: the score, how many questions, how long it took, and which exam;</li>
+    <li>the questions you have got wrong, how many times, and which days you got them right.</li>
+  </ul>
+  <p>It is used to draw your own analytics screen and to move your progress between your devices. It is not used for advertising, it is not sold, it is not shown to anyone else, and it is not used to compare you with other people.</p>
+
+  <h2>Who can see it</h2>
+  <p>You, when you are signed in. The NurseGulf administrator can read it through the database console, and so can the database provider that stores it. Another signed-in visitor cannot read your account or your practice history through the site, and neither can anyone who is not signed in. That is enforced by the database itself rather than by this page: a signed-in visitor who asks for someone else's row gets nothing back.</p>
+
+  <h2>Where it is stored</h2>
+  <p>In a managed Postgres database run by Supabase, in the European Union (Ireland, eu-west-1). Data is encrypted in transit.</p>
+  <p>Verification emails are sent from the NurseGulf mailbox (<a href="mailto:nursegulf.eg@gmail.com">nursegulf.eg@gmail.com</a>), by the site itself.</p>
+
+  <h2>What stays on your device</h2>
+  <p>A sign-in token, so the site can remember you between visits. It holds no password, and signing out removes it.</p>
+  <p>Also kept in this browser: your progress, the questions you have already seen, your motion and sound preferences, and a copy of any exam you have in progress. If someone signs in with a different account on this browser, the previous account's progress is set aside on the device rather than merged into the new account or deleted, so it is still there if that person signs back in.</p>
+
+  <h2>Cookies and trackers</h2>
+  <p>We do not use advertising cookies or third-party trackers. The site loads no analytics service, no advertising network and no social plugin. Its fonts and 3D models are served from this site rather than from another company.</p>
+
+  <h2>How long</h2>
+  <p>For as long as your account exists, and your practice history with it. If you ask us to delete your account, your name, email, phone, sign-in record and practice history are deleted from the database and the account stops working. There is no delete button yet: the request goes to the address below.</p>
+
+  <h2>Your choices</h2>
+  <p>You can ask to see, correct or delete everything we hold about you by writing to <a href="mailto:nursegulf.eg@gmail.com">nursegulf.eg@gmail.com</a>. We answer from that address.</p>
+
+  <div class="card">
+    <p style="margin:0"><b>The short line shown at signup:</b> NurseGulf keeps my name, email and phone to run my account, and never sells or posts them. If I sign in, my practice history is saved to my account so it follows me between devices. <a href="../privacy.html">Privacy note</a>.</p>
+  </div>
+
+  <footer class="sf">
+    <a class="sf-brand" href="../"><span class="sf-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572"/><path d="M3 13h2l2 3l2 -6l1 3h3"/></svg></span>NurseGulf</a>
+    <nav class="sf-links" aria-label="Site">
+      <a href="../privacy.html" aria-current="page">Privacy</a>
+      <a href="../credits/">Credits</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>
