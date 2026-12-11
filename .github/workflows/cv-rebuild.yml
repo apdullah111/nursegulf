@@ -120,6 +120,16 @@ jobs:
                        'fresh set, so nothing is committed.' % (carried, total))
           EOF
 
+      - name: save the advert text cache even if the commit below fails
+        # The first run rebuilt all thirteen sets and then lost the whole thirty-minute fetch because
+        # the commit step failed and a failed job does not run actions/cache's own save. A rebuild
+        # that has to start cold every time is a rebuild that will eventually time out instead.
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cvtext
+          key: cvtext-${{ github.run_id }}
+
       - name: commit main when the sets moved
         id: commit
         run: |
@@ -150,12 +160,17 @@ jobs:
           cat /tmp/msg.txt
           git commit -F /tmp/msg.txt
           echo "changed=true" >> "$GITHUB_OUTPUT"
+          # The site's own build writes cv/sets.json on every publish, so by the time a thirty-minute
+          # rebuild finishes, main has usually moved and a plain pull --rebase conflicts on that file.
+          # Our rebuilt version is the one that carries the new stamps, so a conflict resolves to ours
+          # (-X theirs during a rebase means the commit being replayed).
           for attempt in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+            if git fetch origin main && git rebase -X theirs origin/main && git push origin HEAD:main; then
               echo "Pushed on attempt $attempt."
               exit 0
             fi
             echo "Attempt $attempt did not push; retrying."
+            git rebase --abort 2>/dev/null || true
             sleep $((attempt * 10))
           done
           echo "Could not push after three attempts." >&2
