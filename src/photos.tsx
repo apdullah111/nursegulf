@@ -53,7 +53,18 @@ export function HospitalHero({ src, srcSet, sizes, alt, credit, maxWidth }: {
   return (
     <figure className="ph-hero" style={maxWidth ? { maxWidth: `${maxWidth}px`, marginInline: 'auto' } : undefined}>
       <img className="ph-hero-img" src={src} srcSet={srcSet || undefined} sizes={srcSet ? sizes : undefined}
-        alt={alt} loading="eager" decoding="async" />
+        alt={alt} loading="eager" decoding="async"
+        onLoad={(e) => {
+          /* The frame takes the photograph's own shape, clamped between 3:4 and 16:9, so the picture
+             spans the card's full width at every viewport instead of shrinking to a small block with
+             empty surface either side. Inside the clamp nothing is cropped; outside it the frame takes
+             the nearest bound and the photograph covers it. */
+          const im = e.currentTarget;
+          const r = im.naturalWidth / (im.naturalHeight || 1);
+          const fig = im.parentElement;
+          if (!r || !fig) return;
+          fig.style.setProperty('--ph-ar', Math.min(16 / 9, Math.max(3 / 4, r)).toFixed(4));
+        }} />
     </figure>
   );
 }

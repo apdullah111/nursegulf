@@ -184,10 +184,14 @@
 }
 
 /* ---------- hospital hero ---------- */
-/* The frame takes the photograph's own width instead of the page's: at a fixed height the photo
-   keeps its proportions, the frame shrinks to it, and there is no surface left over beside it. */
-.ph-hero{margin:0 auto var(--sp-4);width:fit-content;max-width:100%;border:1px solid var(--line);border-radius:var(--r-3);overflow:hidden;background:var(--surface-2)}
-.ph-hero-img{display:block;width:auto;max-width:100%;height:auto;max-height:min(52vh,420px);margin:0 auto}
+/* The frame is the page's width and takes the photograph's own shape, clamped in the component, so
+   the picture spans the card at every viewport. It used to be `width:fit-content` with a 420px height
+   cap, which on a portrait file shrank the frame to about 334 px at 1280 and left the card's surface
+   empty either side - the same fault the gallery frame had. The 70vh cap holds the frame's height on
+   a tall file, and the cover crop absorbs what that costs; a file narrower than the slot still keeps
+   its own width, because the component caps the frame at the widest file that exists. */
+.ph-hero{margin:0 auto var(--sp-4);width:100%;max-width:100%;border:1px solid var(--line);border-radius:var(--r-3);overflow:hidden;background:var(--surface-2);aspect-ratio:var(--ph-ar,4/3);max-height:70vh}
+.ph-hero-img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;margin:0 auto}
 
 /* ---------- the wall on the landing page ---------- */
 /* Equal columns and full rows: the count is chosen to divide by the column count, so no row is ever
