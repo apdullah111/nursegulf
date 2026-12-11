@@ -284,6 +284,14 @@ else
   export CFROOT_LOG="${CFROOT_LOG:-/tmp/publish-cfroot.log}"
   if bash /downloads/publish-cfroot.sh "$MSG"; then
     echo "PUBLISHED (pages.dev): $(git -C /downloads/root-tree log --oneline -1)"
+    # Both trees are pushed. That is not the same as both hosts serving the same site: pages.dev is
+    # built by Cloudflare after the push, and twice on 11 Dec a publish reported success while the
+    # two hosts were on different builds. So the last thing a publish does is read what a reader
+    # receives on both, with a bounded wait for the Cloudflare build.
+    if ! bash /downloads/nightly/check-hosts-agree.sh; then
+      echo "STOPPED: both trees were pushed but the two hosts do not serve the same site; the table above says which file and what each host said." >&2
+      exit 1
+    fi
   else
     echo "STOPPED: main was published but the pages.dev tree was not; the two hosts are now on different generations." >&2
     exit 1
