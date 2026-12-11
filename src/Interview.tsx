@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } 
 import {
   IconAlertTriangle, IconArrowLeft, IconBook, IconCheck, IconChevronRight, IconRefresh, IconTarget, IconX,
 } from '@tabler/icons-react';
-import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode , ensureInterviewKey, onInterviewKeyReady, interviewKeyOf, hydrateInterviewKey, hasInterviewKey, correctIndexOf, gradesRight } from './interview';
+import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode , ensureInterviewKey, ensureInterviewKeys, onInterviewKeyReady, interviewKeyOf, hydrateInterviewKey, hasInterviewKey, correctIndexOf, gradesRight } from './interview';
 import { writeStore, type Store } from './progress';
 import { HospitalHero } from './photos';
 import { PhotoGallery } from './gallery';
@@ -213,10 +213,10 @@ function useInterviewKeys(items: any[]) {
   const latest = useRef(items);
   latest.current = items;
   useEffect(() => onInterviewKeyReady(() => {
-    latest.current.forEach((i) => ensureInterviewKey(i));
+    ensureInterviewKeys(latest.current);
     bump();
   }), []);
-  useEffect(() => { items.forEach((i) => ensureInterviewKey(i)); }, [ids]);
+  useEffect(() => { ensureInterviewKeys(items); }, [ids]);
 }
 
 /* ------------------------------------------------------------------ read */
