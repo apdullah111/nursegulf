@@ -1,9 +1,9 @@
 {
- "built_at": "2026-12-11T03:36:16.224865Z",
+ "built_at": "2026-12-11T17:54:09.918591Z",
  "country": "US",
- "source": "advert pages on the employers' own boards",
+ "source": "advert pages on the employers' own boards; 9 of 1338 read earlier and not re-read in this build",
  "full_text": false,
- "note": "1338 postings recorded for this country. 1338 were read from their own advert text and 1333 of those carry requirement items. 5 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
+ "note": "1338 postings recorded for this country. 1329 were read from their own advert text and 1324 of those carry requirement items. 5 were read and the advert stated no requirement we could assign, so they carry no items. 9 of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read. A posting with no record here cannot be ranked.",
  "postings_with_items": 1333,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
@@ -420,55 +420,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn or clinical coordinator|statesboro",
-   "posting_id": "us-chs-3a4767e6da",
-   "id": "us-chs-3a4767e6da",
-   "title": "RN OR Clinical Coordinator",
-   "employer": "CHS",
-   "city": "Statesboro",
-   "url": "https://jobs.chs.net/jobs/rn-or-clinical-coordinator-statesboro-ga-167276-jobs--nursing--",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_infection",
-    "sk_wound"
-   ],
-   "chars": 6014,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn er nights|corsicana",
-   "posting_id": "us-chs-a54439dfe1",
-   "id": "us-chs-a54439dfe1",
-   "title": "RN ER Nights",
-   "employer": "CHS",
-   "city": "Corsicana",
-   "url": "https://jobs.chs.net/jobs/rn-er-nights-corsicana-tx-172601-jobs--nursing--",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_triage",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 8539,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|mayo clinic|nurse practitioner or physician assistant i sleep medicine|jacksonville",
    "posting_id": "us-mayo-clinic-fb26e001c2",
    "id": "us-mayo-clinic-fb26e001c2",
@@ -528,30 +479,6 @@
     "sk_emr"
    ],
    "chars": 2951,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|mayo clinic|registered nurse pre op pacu rn|jacksonville",
-   "posting_id": "us-mayo-clinic-c19e15e45c",
-   "id": "us-mayo-clinic-c19e15e45c",
-   "title": "Registered Nurse - Pre-Op/PACU - RN",
-   "employer": "Mayo Clinic",
-   "city": "Jacksonville",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397212",
-   "posted": "2026-12-09",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "cert_acls",
-    "edu_bsn",
-    "sk_emr",
-    "sk_medication"
-   ],
-   "chars": 4265,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2143,7 +2070,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 6896,
+   "chars": 6904,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2220,7 +2147,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 12753,
+   "chars": 12751,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2325,34 +2252,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|mayo clinic|registered nurse cardiac main or rn|phoenix",
-   "posting_id": "us-mayo-clinic-4e84987f6b",
-   "id": "us-mayo-clinic-4e84987f6b",
-   "title": "Registered Nurse - Cardiac, Main OR - RN",
-   "employer": "Mayo Clinic",
-   "city": "Phoenix",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396125",
-   "posted": "2026-12-03",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 2763,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-mayo-clinic-1c8425c3ef",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/393549",
-     "posted": "2026-10-21"
-    }
-   ]
-  },
-  {
    "key": "US|mayo clinic|registered nurse ambulatory float pool rn|scottsdale",
    "posting_id": "us-mayo-clinic-34e17d6e22",
    "id": "us-mayo-clinic-34e17d6e22",
@@ -2371,28 +2270,6 @@
     "sk_emr"
    ],
    "chars": 3165,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|mayo clinic|registered nurse float pool nights rn|phoenix",
-   "posting_id": "us-mayo-clinic-9f0317a197",
-   "id": "us-mayo-clinic-9f0317a197",
-   "title": "Registered Nurse - Float Pool, Nights - RN",
-   "employer": "Mayo Clinic",
-   "city": "Phoenix",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/395472",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 3261,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2658,7 +2535,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8135,
+   "chars": 8113,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2735,7 +2612,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9378,
+   "chars": 9398,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2790,7 +2667,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 14841,
+   "chars": 14814,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2875,7 +2752,7 @@
     "cert_bls",
     "edu_bsn"
    ],
-   "chars": 4941,
+   "chars": 4858,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2902,7 +2779,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 9486,
+   "chars": 9579,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2978,7 +2855,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7860,
+   "chars": 7853,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3003,7 +2880,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7361,
+   "chars": 7344,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3104,7 +2981,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 9387,
+   "chars": 9400,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3129,7 +3006,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8455,
+   "chars": 8548,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3184,7 +3061,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8055,
+   "chars": 8075,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3235,7 +3112,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7793,
+   "chars": 7813,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3339,7 +3216,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 9428,
+   "chars": 9448,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3365,7 +3242,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 9412,
+   "chars": 9432,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3582,7 +3459,7 @@
     "cl_paeds",
     "soft_shift"
    ],
-   "chars": 8667,
+   "chars": 8659,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -3623,7 +3500,7 @@
     "cl_paeds",
     "soft_shift"
    ],
-   "chars": 8667,
+   "chars": 8659,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -3686,7 +3563,7 @@
     "cl_paeds",
     "soft_shift"
    ],
-   "chars": 8667,
+   "chars": 8659,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -3727,7 +3604,7 @@
     "cl_paeds",
     "soft_shift"
    ],
-   "chars": 8667,
+   "chars": 8659,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -3897,12 +3774,13 @@
    "level": "entry",
    "years": null,
    "items": [
+    "reg_nclex",
     "cert_acls",
     "edu_bsn",
     "cl_cardiac",
     "soft_shift"
    ],
-   "chars": 6504,
+   "chars": 6619,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -3926,12 +3804,13 @@
    "level": "entry",
    "years": null,
    "items": [
+    "reg_nclex",
     "cert_acls",
     "edu_bsn",
     "cl_cardiac",
     "soft_shift"
    ],
-   "chars": 6504,
+   "chars": 6619,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -4424,7 +4303,7 @@
     "sk_emr",
     "sk_medication"
    ],
-   "chars": 5375,
+   "chars": 5350,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4449,7 +4328,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7949,
+   "chars": 7962,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4497,9 +4376,10 @@
     "cert_infection",
     "cert_iv",
     "sk_ventilator",
+    "sk_wound",
     "sk_medication"
    ],
-   "chars": 6734,
+   "chars": 6736,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4522,9 +4402,10 @@
     "cert_infection",
     "cert_iv",
     "sk_ventilator",
+    "sk_wound",
     "sk_medication"
    ],
-   "chars": 6842,
+   "chars": 6844,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4550,7 +4431,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8333,
+   "chars": 8314,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4575,7 +4456,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6566,
+   "chars": 6555,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4625,7 +4506,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7043,
+   "chars": 7016,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4831,7 +4712,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8570,
+   "chars": 8575,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4881,7 +4762,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8768,
+   "chars": 8777,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4984,7 +4865,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 10050,
+   "chars": 10000,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5228,7 +5109,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7084,
+   "chars": 6997,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5356,7 +5237,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 6595,
+   "chars": 6597,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5379,9 +5260,10 @@
     "cert_infection",
     "cert_iv",
     "sk_ventilator",
+    "sk_wound",
     "sk_medication"
    ],
-   "chars": 7022,
+   "chars": 7024,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5591,7 +5473,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7112,
+   "chars": 7085,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5616,7 +5498,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7120,
+   "chars": 7093,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5723,7 +5605,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 7279,
+   "chars": 7226,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6062,7 +5944,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7409,
+   "chars": 7429,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6088,7 +5970,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7590,
+   "chars": 7610,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6175,7 +6057,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8299,
+   "chars": 8392,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6203,7 +6085,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 13830,
+   "chars": 13777,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6247,7 +6129,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8466,
+   "chars": 8447,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6328,7 +6210,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 6941,
+   "chars": 6954,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6380,7 +6262,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 6984,
+   "chars": 6939,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6537,7 +6419,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9285,
+   "chars": 9290,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6562,7 +6444,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9266,
+   "chars": 9271,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6679,7 +6561,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 10382,
+   "chars": 10332,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6912,7 +6794,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8169,
+   "chars": 8150,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7085,7 +6967,7 @@
     "sk_wound",
     "soft_shift"
    ],
-   "chars": 7002,
+   "chars": 6948,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7187,7 +7069,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 9094,
+   "chars": 9103,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7212,7 +7094,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9061,
+   "chars": 9070,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7237,7 +7119,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7229,
+   "chars": 7322,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7263,7 +7145,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 9212,
+   "chars": 9221,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7291,7 +7173,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13519,
+   "chars": 13537,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7319,7 +7201,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 13711,
+   "chars": 13658,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7575,7 +7457,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7619,
+   "chars": 7632,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7646,7 +7528,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9772,
+   "chars": 9865,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7696,7 +7578,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6879,
+   "chars": 6868,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7721,7 +7603,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6521,
+   "chars": 6494,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7746,7 +7628,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7128,
+   "chars": 7101,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7851,7 +7733,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 9006,
+   "chars": 9099,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7879,7 +7761,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7533,
+   "chars": 7531,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7907,7 +7789,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7547,
+   "chars": 7545,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7930,7 +7812,7 @@
     "sk_wound",
     "soft_shift"
    ],
-   "chars": 5662,
+   "chars": 5668,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7952,7 +7834,7 @@
     "cert_infection",
     "sk_wound"
    ],
-   "chars": 5727,
+   "chars": 5730,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -8119,7 +8001,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 13711,
+   "chars": 13658,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -8463,7 +8345,7 @@
    "items": [
     "cert_infection"
    ],
-   "chars": 5371,
+   "chars": 5361,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -8551,7 +8433,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6730,
+   "chars": 6680,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -8601,7 +8483,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9196,
+   "chars": 9177,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -8626,7 +8508,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8251,
+   "chars": 8229,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -8651,7 +8533,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8448,
+   "chars": 8468,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -8703,7 +8585,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8517,
+   "chars": 8537,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -8731,7 +8613,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 14757,
+   "chars": 14850,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -8926,27 +8808,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6574,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|mayo clinic|licensed practical nurse same day clinic lpn|onalaska",
-   "posting_id": "us-mayo-clinic-18e8ed815c",
-   "id": "us-mayo-clinic-18e8ed815c",
-   "title": "Licensed Practical Nurse - Same Day Clinic - LPN",
-   "employer": "Mayo Clinic",
-   "city": "Onalaska",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/394803",
-   "posted": "2026-11-20",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "sk_emr"
-   ],
-   "chars": 2145,
+   "chars": 6563,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9075,7 +8937,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8811,
+   "chars": 8822,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9100,7 +8962,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8343,
+   "chars": 8324,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9152,7 +9014,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7399,
+   "chars": 7492,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9175,7 +9037,7 @@
     "cl_cardiac",
     "sk_wound"
    ],
-   "chars": 5630,
+   "chars": 5590,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9201,7 +9063,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 9425,
+   "chars": 9434,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9385,7 +9247,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 11248,
+   "chars": 11341,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9408,7 +9270,7 @@
     "edu_bsn",
     "edu_diploma"
    ],
-   "chars": 5977,
+   "chars": 6070,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9727,7 +9589,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 6600,
+   "chars": 6547,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9825,7 +9687,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8286,
+   "chars": 8274,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9853,7 +9715,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 9075,
+   "chars": 9088,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9879,7 +9741,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7368,
+   "chars": 7310,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9932,7 +9794,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8768,
+   "chars": 8781,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9962,7 +9824,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8491,
+   "chars": 8584,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -10036,7 +9898,7 @@
     "cl_midwifery",
     "sk_wound"
    ],
-   "chars": 5754,
+   "chars": 5757,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -10058,7 +9920,7 @@
     "cert_infection",
     "sk_wound"
    ],
-   "chars": 5720,
+   "chars": 5723,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -10136,7 +9998,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8096,
+   "chars": 8109,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -10158,7 +10020,7 @@
     "cert_infection",
     "sk_wound"
    ],
-   "chars": 7403,
+   "chars": 7438,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -10185,7 +10047,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13700,
+   "chars": 13650,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -10648,7 +10510,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6870,
+   "chars": 6859,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -10673,7 +10535,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7063,
+   "chars": 7036,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -10725,7 +10587,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7900,
+   "chars": 7850,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -10751,7 +10613,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7607,
+   "chars": 7605,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -10777,7 +10639,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8713,
+   "chars": 8726,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -11138,7 +11000,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9177,
+   "chars": 9165,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -11254,7 +11116,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 9449,
+   "chars": 9542,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -11277,9 +11139,10 @@
     "cert_infection",
     "cert_iv",
     "sk_ventilator",
+    "sk_wound",
     "sk_medication"
    ],
-   "chars": 8278,
+   "chars": 8280,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -11370,7 +11233,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8913,
+   "chars": 8922,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -11423,7 +11286,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 10396,
+   "chars": 10409,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -11473,7 +11336,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9228,
+   "chars": 9237,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -11522,7 +11385,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13831,
+   "chars": 15122,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -11550,7 +11413,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 13744,
+   "chars": 13691,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -11714,9 +11577,10 @@
     "cert_iv",
     "cl_icu",
     "sk_ventilator",
+    "sk_wound",
     "sk_medication"
    ],
-   "chars": 8275,
+   "chars": 8277,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -11747,9 +11611,10 @@
     "cert_iv",
     "cl_icu",
     "sk_ventilator",
+    "sk_wound",
     "sk_medication"
    ],
-   "chars": 8275,
+   "chars": 8277,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -11780,9 +11645,10 @@
     "cert_iv",
     "cl_icu",
     "sk_ventilator",
+    "sk_wound",
     "sk_medication"
    ],
-   "chars": 8247,
+   "chars": 8249,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -11807,7 +11673,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8767,
+   "chars": 8717,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -11858,7 +11724,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13583,
+   "chars": 8430,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -11883,7 +11749,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6542,
+   "chars": 6515,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -11933,7 +11799,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7054,
+   "chars": 7027,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -11956,9 +11822,10 @@
     "cert_infection",
     "cert_iv",
     "sk_ventilator",
+    "sk_wound",
     "sk_medication"
    ],
-   "chars": 7081,
+   "chars": 7083,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -11983,7 +11850,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7324,
+   "chars": 7307,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -12008,7 +11875,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7352,
+   "chars": 7335,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -12031,9 +11898,10 @@
     "cert_infection",
     "cert_iv",
     "sk_ventilator",
+    "sk_wound",
     "sk_medication"
    ],
-   "chars": 7124,
+   "chars": 7126,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -12135,7 +12003,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 10074,
+   "chars": 10057,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -12213,7 +12081,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13811,
+   "chars": 15103,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -12240,7 +12108,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13813,
+   "chars": 15105,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -12268,7 +12136,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13632,
+   "chars": 13620,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -12558,7 +12426,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8567,
+   "chars": 8545,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -12633,7 +12501,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6498,
+   "chars": 6471,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -12683,7 +12551,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6871,
+   "chars": 6869,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -12708,7 +12576,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7235,
+   "chars": 7233,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -12762,7 +12630,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8718,
+   "chars": 8729,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -12816,7 +12684,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 9695,
+   "chars": 9683,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -13144,7 +13012,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8130,
+   "chars": 8223,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -13294,7 +13162,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8429,
+   "chars": 8440,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -13562,7 +13430,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9177,
+   "chars": 9165,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -13639,7 +13507,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8396,
+   "chars": 8384,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -13664,7 +13532,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6973,
+   "chars": 6923,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -13689,7 +13557,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8216,
+   "chars": 8209,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -13898,7 +13766,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7798,
+   "chars": 7818,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -13924,7 +13792,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8574,
+   "chars": 8667,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -14073,7 +13941,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8601,
+   "chars": 8582,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -14100,7 +13968,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 7954,
+   "chars": 8003,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -14142,7 +14010,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6519,
+   "chars": 6508,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -14286,7 +14154,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8953,
+   "chars": 8946,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -14311,7 +14179,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8976,
+   "chars": 8969,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -14363,7 +14231,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7769,
+   "chars": 7757,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -14585,7 +14453,7 @@
     "cert_infection",
     "sk_wound"
    ],
-   "chars": 5736,
+   "chars": 5739,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -14767,7 +14635,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6529,
+   "chars": 6518,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -14792,7 +14660,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7612,
+   "chars": 7601,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -14818,7 +14686,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8651,
+   "chars": 8621,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -14840,7 +14708,7 @@
     "cert_infection",
     "sk_wound"
    ],
-   "chars": 5717,
+   "chars": 5711,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -15238,7 +15106,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6901,
+   "chars": 6890,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -15488,7 +15356,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 11351,
+   "chars": 11342,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -15554,7 +15422,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6712,
+   "chars": 6662,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -15605,7 +15473,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6524,
+   "chars": 6497,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -15631,7 +15499,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7164,
+   "chars": 7153,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -15708,34 +15576,7 @@
     "sk_emr",
     "sk_medication"
    ],
-   "chars": 9118,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn nicu prn nights|birmingham",
-   "posting_id": "us-chs-28435fc6c0",
-   "id": "us-chs-28435fc6c0",
-   "title": "RN NICU PRN Nights",
-   "employer": "CHS",
-   "city": "Birmingham",
-   "url": "https://jobs.chs.net/jobs/rn-nicu-prn-nights-birmingham-al-164025-jobs--nursing--",
-   "posted": "2026-11-05",
-   "spec": "paeds",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "cl_paeds",
-    "cl_nicu",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 7038,
+   "chars": 9211,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -15882,7 +15723,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7635,
+   "chars": 7611,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -15932,7 +15773,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7685,
+   "chars": 7673,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -16417,7 +16258,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8166,
+   "chars": 8164,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -16498,7 +16339,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6875,
+   "chars": 6873,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -16603,7 +16444,7 @@
     "cert_infection",
     "sk_wound"
    ],
-   "chars": 5674,
+   "chars": 5680,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -16840,7 +16681,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6893,
+   "chars": 6913,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -16969,7 +16810,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9091,
+   "chars": 9100,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -16994,7 +16835,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7955,
+   "chars": 7948,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17099,7 +16940,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7763,
+   "chars": 7856,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17124,7 +16965,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9410,
+   "chars": 9388,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17340,7 +17181,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7888,
+   "chars": 7877,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17393,7 +17234,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8047,
+   "chars": 8025,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17629,7 +17470,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 6511,
+   "chars": 6458,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17655,7 +17496,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6870,
+   "chars": 6859,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17681,7 +17522,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8531,
+   "chars": 8536,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17731,7 +17572,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8716,
+   "chars": 8725,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17804,7 +17645,7 @@
     "cert_infection",
     "sk_wound"
    ],
-   "chars": 5634,
+   "chars": 5640,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17827,7 +17668,7 @@
     "cl_dialysis",
     "sk_wound"
    ],
-   "chars": 5632,
+   "chars": 5592,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17853,7 +17694,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 9257,
+   "chars": 9266,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17878,7 +17719,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 10070,
+   "chars": 10053,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17906,7 +17747,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 13732,
+   "chars": 13679,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17933,7 +17774,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13683,
+   "chars": 13633,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18111,7 +17952,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6720,
+   "chars": 6673,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18138,7 +17979,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8391,
+   "chars": 8372,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18164,7 +18005,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6526,
+   "chars": 6499,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18190,7 +18031,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6532,
+   "chars": 6505,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18236,7 +18077,7 @@
     "cert_infection",
     "sk_wound"
    ],
-   "chars": 5680,
+   "chars": 5674,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18319,7 +18160,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 13667,
+   "chars": 13614,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18430,7 +18271,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9413,
+   "chars": 9401,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18480,7 +18321,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6659,
+   "chars": 6612,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18505,7 +18346,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6522,
+   "chars": 6495,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18556,7 +18397,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6917,
+   "chars": 6867,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18581,7 +18422,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8318,
+   "chars": 8296,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18608,7 +18449,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8439,
+   "chars": 8444,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18633,7 +18474,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 10064,
+   "chars": 10047,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18663,7 +18504,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 13778,
+   "chars": 13725,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18692,7 +18533,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 13770,
+   "chars": 13717,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18719,7 +18560,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13672,
+   "chars": 13622,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18880,7 +18721,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8973,
+   "chars": 8993,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18934,7 +18775,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9066,
+   "chars": 9086,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18984,7 +18825,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6872,
+   "chars": 6861,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -19031,7 +18872,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8026,
+   "chars": 8119,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -19496,7 +19337,7 @@
     "edu_bsn",
     "sk_emr"
    ],
-   "chars": 2665,
+   "chars": 2663,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -19525,7 +19366,7 @@
     "edu_bsn",
     "sk_emr"
    ],
-   "chars": 2665,
+   "chars": 2663,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -19672,7 +19513,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9034,
+   "chars": 9022,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -19870,7 +19711,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 14278,
+   "chars": 14228,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -19934,7 +19775,7 @@
     "cert_infection",
     "cl_cardiac"
    ],
-   "chars": 5451,
+   "chars": 5396,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -19959,7 +19800,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9630,
+   "chars": 9723,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -19986,7 +19827,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 9132,
+   "chars": 9225,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -20012,7 +19853,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6856,
+   "chars": 6845,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -20039,7 +19880,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 6875,
+   "chars": 6895,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -20065,7 +19906,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 9339,
+   "chars": 9289,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -20163,7 +20004,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13643,
+   "chars": 13663,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -20360,14 +20201,7 @@
    ],
    "chars": 2763,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-mayo-clinic-4e84987f6b",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396125",
-     "posted": "2026-12-03"
-    }
-   ]
+   "cv_indexable": true
   },
   {
    "key": "US|mayo clinic|registered nurse medical surgical rn|osseo",
@@ -20436,7 +20270,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8421,
+   "chars": 8432,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -20486,7 +20320,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8969,
+   "chars": 8950,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -20514,7 +20348,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 6945,
+   "chars": 6934,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -20540,7 +20374,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7272,
+   "chars": 7292,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -20565,7 +20399,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8174,
+   "chars": 8162,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -20594,7 +20428,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8177,
+   "chars": 8270,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -20810,7 +20644,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8859,
+   "chars": 8806,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -20866,30 +20700,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|lpn ortho nights|gadsden",
-   "posting_id": "us-chs-0a4f504e57",
-   "id": "us-chs-0a4f504e57",
-   "title": "LPN Ortho Nights",
-   "employer": "CHS",
-   "city": "Gadsden",
-   "url": "https://jobs.chs.net/jobs/lpn-ortho-nights-gadsden-al-167618-jobs--nursing--",
-   "posted": "2026-10-20",
-   "spec": "general",
-   "level": "entry",
-   "years": 1,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 8109,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|rn icu nights|palmer",
    "posting_id": "us-chs-04c8a47082",
    "id": "us-chs-04c8a47082",
@@ -20940,7 +20750,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13684,
+   "chars": 13634,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -21023,7 +20833,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 14516,
+   "chars": 14609,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -21179,7 +20989,7 @@
    "items": [
     "cert_infection"
    ],
-   "chars": 5374,
+   "chars": 5364,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -21238,7 +21048,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6548,
+   "chars": 6521,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -21263,7 +21073,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6536,
+   "chars": 6509,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -21914,7 +21724,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6537,
+   "chars": 6510,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -21963,7 +21773,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9200,
+   "chars": 9181,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -21992,7 +21802,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8185,
+   "chars": 8278,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -22167,7 +21977,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7581,
+   "chars": 7594,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -22341,7 +22151,7 @@
     "cert_infection",
     "sk_wound"
    ],
-   "chars": 5952,
+   "chars": 5912,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -22402,7 +22212,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8750,
+   "chars": 8738,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -22431,7 +22241,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8748,
+   "chars": 8736,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -22484,7 +22294,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 9602,
+   "chars": 9695,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -22511,7 +22321,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 9626,
+   "chars": 9719,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -22537,7 +22347,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 10395,
+   "chars": 10378,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -22776,7 +22586,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7928,
+   "chars": 7917,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -22824,7 +22634,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 7981,
+   "chars": 8074,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -22849,7 +22659,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8040,
+   "chars": 8133,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -22876,7 +22686,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13637,
+   "chars": 13730,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -22903,7 +22713,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 15074,
+   "chars": 15062,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -23227,7 +23037,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9614,
+   "chars": 9707,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -23252,7 +23062,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9478,
+   "chars": 9571,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -23277,7 +23087,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9329,
+   "chars": 9563,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -23655,7 +23465,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 13650,
+   "chars": 13597,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -23763,7 +23573,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 9009,
+   "chars": 9020,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -23811,10 +23621,9 @@
     "cert_infection",
     "cert_iv",
     "sk_ventilator",
-    "sk_wound",
     "sk_medication"
    ],
-   "chars": 7442,
+   "chars": 6957,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -23869,7 +23678,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 13707,
+   "chars": 13654,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -23967,7 +23776,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8474,
+   "chars": 8494,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -24014,7 +23823,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6540,
+   "chars": 6513,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -24065,7 +23874,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7242,
+   "chars": 7184,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -24091,7 +23900,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8039,
+   "chars": 8032,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -24118,7 +23927,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8700,
+   "chars": 8711,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -24220,7 +24029,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 14826,
+   "chars": 14824,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -24347,7 +24156,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6519,
+   "chars": 6508,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -24379,7 +24188,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7211,
+   "chars": 7200,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -24404,7 +24213,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7202,
+   "chars": 7191,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -24429,7 +24238,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9383,
+   "chars": 9388,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -24572,7 +24381,7 @@
    "items": [
     "cert_infection"
    ],
-   "chars": 5453,
+   "chars": 5398,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -24595,9 +24404,10 @@
     "cert_infection",
     "cert_iv",
     "sk_ventilator",
+    "sk_wound",
     "sk_medication"
    ],
-   "chars": 8278,
+   "chars": 8280,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -24656,7 +24466,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13706,
+   "chars": 13656,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -24818,7 +24628,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 13644,
+   "chars": 13591,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -24846,7 +24656,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 13721,
+   "chars": 13668,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -24929,7 +24739,7 @@
     "cert_infection",
     "cl_ed"
    ],
-   "chars": 6500,
+   "chars": 6490,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -24978,7 +24788,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6940,
+   "chars": 6890,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -25003,7 +24813,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7091,
+   "chars": 7064,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -25028,7 +24838,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7310,
+   "chars": 7293,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -25053,7 +24863,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7888,
+   "chars": 7838,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -25104,7 +24914,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8041,
+   "chars": 8134,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -25202,7 +25012,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7572,
+   "chars": 7570,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -25339,7 +25149,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9225,
+   "chars": 9206,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -25392,7 +25202,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7384,
+   "chars": 7334,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -25496,7 +25306,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9665,
+   "chars": 9674,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -25842,7 +25652,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6499,
+   "chars": 6487,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -25869,7 +25679,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 6913,
+   "chars": 6911,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -25896,7 +25706,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7162,
+   "chars": 7160,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -25947,7 +25757,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7018,
+   "chars": 7038,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26023,7 +25833,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7191,
+   "chars": 7189,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26126,7 +25936,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8033,
+   "chars": 8031,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26151,7 +25961,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8021,
+   "chars": 8019,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26226,7 +26036,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13590,
+   "chars": 13588,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26253,7 +26063,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13833,
+   "chars": 13831,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26303,7 +26113,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6921,
+   "chars": 6934,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26350,7 +26160,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6552,
+   "chars": 6533,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26376,7 +26186,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7531,
+   "chars": 7551,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26402,7 +26212,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 9227,
+   "chars": 9215,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26626,7 +26436,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7178,
+   "chars": 7128,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26651,7 +26461,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7050,
+   "chars": 7023,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26677,7 +26487,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 7302,
+   "chars": 7252,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26753,7 +26563,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7946,
+   "chars": 7939,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26859,7 +26669,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 13702,
+   "chars": 13652,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26953,7 +26763,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 14794,
+   "chars": 14767,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -27029,7 +26839,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 7954,
+   "chars": 8003,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -27073,7 +26883,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 7954,
+   "chars": 8003,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -27117,7 +26927,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 7954,
+   "chars": 8003,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -27202,7 +27012,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8327,
+   "chars": 8320,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -27225,7 +27035,7 @@
     "cl_icu",
     "sk_wound"
    ],
-   "chars": 5999,
+   "chars": 5945,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -27275,7 +27085,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8461,
+   "chars": 8449,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -27367,9 +27177,10 @@
     "cert_iv",
     "sk_ventilator",
     "sk_wound",
-    "sk_medication"
+    "sk_medication",
+    "soft_shift"
    ],
-   "chars": 8114,
+   "chars": 8176,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -27537,7 +27348,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8994,
+   "chars": 9014,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -27638,7 +27449,7 @@
    "items": [
     "cert_infection"
    ],
-   "chars": 5274,
+   "chars": 5243,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -27664,7 +27475,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9054,
+   "chars": 9147,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -27711,7 +27522,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6523,
+   "chars": 6521,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -27760,7 +27571,7 @@
     "cl_ed",
     "sk_wound"
    ],
-   "chars": 7414,
+   "chars": 7449,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -27807,7 +27618,7 @@
     "cert_infection",
     "sk_wound"
    ],
-   "chars": 7057,
+   "chars": 7051,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -27960,7 +27771,7 @@
     "sk_emr",
     "sk_medication"
    ],
-   "chars": 9157,
+   "chars": 9145,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -27987,7 +27798,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8830,
+   "chars": 8841,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -28040,29 +27851,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|mayo clinic|registered nurse abdominal transplant operating room rn|jacksonville",
-   "posting_id": "us-mayo-clinic-04861032f2",
-   "id": "us-mayo-clinic-04861032f2",
-   "title": "Registered Nurse - Abdominal Transplant Operating Room - RN",
-   "employer": "Mayo Clinic",
-   "city": "Jacksonville",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/386589",
-   "posted": "2026-09-15",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "edu_bsn",
-    "cl_theatre",
-    "sk_emr"
-   ],
-   "chars": 3831,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|registered nurse inpatient ortho nights|fort wayne",
    "posting_id": "us-chs-a772477b7d",
    "id": "us-chs-a772477b7d",
@@ -28084,7 +27872,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 6916,
+   "chars": 6858,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -28156,7 +27944,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 7609,
+   "chars": 7598,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -28402,7 +28190,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 14860,
+   "chars": 14858,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -28427,7 +28215,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6530,
+   "chars": 6503,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -28454,7 +28242,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 15077,
+   "chars": 15065,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -28480,7 +28268,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9400,
+   "chars": 9378,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -28552,7 +28340,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8612,
+   "chars": 8705,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -28698,7 +28486,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7574,
+   "chars": 7527,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -28838,7 +28626,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8738,
+   "chars": 8751,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -28865,7 +28653,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 6893,
+   "chars": 6881,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -28941,7 +28729,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6848,
+   "chars": 6837,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -29155,7 +28943,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6500,
+   "chars": 6508,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -29180,7 +28968,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6838,
+   "chars": 6827,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -29206,7 +28994,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 9891,
+   "chars": 9984,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -29250,7 +29038,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8090,
+   "chars": 8088,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -29394,7 +29182,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 6893,
+   "chars": 6881,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -29420,7 +29208,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8705,
+   "chars": 8716,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -29512,7 +29300,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8024,
+   "chars": 8012,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -29605,7 +29393,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8020,
+   "chars": 8001,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -29824,7 +29612,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8390,
+   "chars": 8383,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -29991,7 +29779,7 @@
    "items": [
     "cert_infection"
    ],
-   "chars": 6269,
+   "chars": 6294,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -30115,7 +29903,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9033,
+   "chars": 9126,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -30167,7 +29955,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8887,
+   "chars": 8980,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -30215,7 +30003,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7141,
+   "chars": 7124,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -30261,7 +30049,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6919,
+   "chars": 6932,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -30287,7 +30075,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8245,
+   "chars": 8238,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -30409,7 +30197,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 14237,
+   "chars": 14235,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -30455,7 +30243,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8093,
+   "chars": 8086,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -30685,7 +30473,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6478,
+   "chars": 6486,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -30968,7 +30756,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8067,
+   "chars": 8087,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -31063,7 +30851,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9361,
+   "chars": 9374,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -31230,7 +31018,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7843,
+   "chars": 7841,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -31257,7 +31045,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8077,
+   "chars": 8075,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -31442,7 +31230,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 15003,
+   "chars": 15096,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -31540,7 +31328,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 9262,
+   "chars": 9355,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -31566,7 +31354,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8783,
+   "chars": 8796,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -31638,7 +31426,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 9060,
+   "chars": 9121,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -31660,7 +31448,7 @@
     "cert_infection",
     "sk_wound"
    ],
-   "chars": 5698,
+   "chars": 5692,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -32026,7 +31814,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 7102,
+   "chars": 7093,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -32076,7 +31864,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 9211,
+   "chars": 9224,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -32191,7 +31979,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6498,
+   "chars": 6479,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -32257,7 +32045,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8020,
+   "chars": 8008,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -32282,7 +32070,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6667,
+   "chars": 6680,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -32379,7 +32167,7 @@
     "cert_infection",
     "sk_wound"
    ],
-   "chars": 7255,
+   "chars": 7261,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -32430,7 +32218,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 9026,
+   "chars": 9014,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -32501,7 +32289,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6542,
+   "chars": 6515,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -32651,7 +32439,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6534,
+   "chars": 6515,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -32698,7 +32486,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6523,
+   "chars": 6521,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -32725,7 +32513,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 6892,
+   "chars": 6900,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -32867,7 +32655,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9130,
+   "chars": 9118,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -32960,7 +32748,7 @@
     "cert_infection",
     "sk_wound"
    ],
-   "chars": 5763,
+   "chars": 5732,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -33280,7 +33068,7 @@
     "cert_infection",
     "sk_wound"
    ],
-   "chars": 5658,
+   "chars": 5664,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -33385,6 +33173,232 @@
    "chars": 1992,
    "text_source": "advert body",
    "cv_indexable": true
+  },
+  {
+   "key": "US|chs|rn or clinical coordinator|statesboro",
+   "posting_id": "us-chs-3a4767e6da",
+   "id": "us-chs-3a4767e6da",
+   "title": "RN OR Clinical Coordinator",
+   "employer": "CHS",
+   "city": "Statesboro",
+   "url": "https://jobs.chs.net/jobs/rn-or-clinical-coordinator-statesboro-ga-167276-jobs--nursing--",
+   "posted": "2026-12-10",
+   "spec": "general",
+   "level": "entry",
+   "years": 2,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "cert_infection",
+    "sk_wound"
+   ],
+   "chars": 6014,
+   "text_source": "carried forward, not re-read in this build (was: advert body)",
+   "cv_indexable": true,
+   "not_reread": "2026-12-11"
+  },
+  {
+   "key": "US|chs|rn er nights|corsicana",
+   "posting_id": "us-chs-a54439dfe1",
+   "id": "us-chs-a54439dfe1",
+   "title": "RN ER Nights",
+   "employer": "CHS",
+   "city": "Corsicana",
+   "url": "https://jobs.chs.net/jobs/rn-er-nights-corsicana-tx-172601-jobs--nursing--",
+   "posted": "2026-12-10",
+   "spec": "general",
+   "level": "entry",
+   "years": 2,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "cert_pals",
+    "cert_infection",
+    "cert_iv",
+    "sk_ventilator",
+    "sk_triage",
+    "sk_wound",
+    "sk_medication"
+   ],
+   "chars": 8539,
+   "text_source": "carried forward, not re-read in this build (was: advert body)",
+   "cv_indexable": true,
+   "not_reread": "2026-12-11"
+  },
+  {
+   "key": "US|mayo clinic|registered nurse pre op pacu rn|jacksonville",
+   "posting_id": "us-mayo-clinic-c19e15e45c",
+   "id": "us-mayo-clinic-c19e15e45c",
+   "title": "Registered Nurse - Pre-Op/PACU - RN",
+   "employer": "Mayo Clinic",
+   "city": "Jacksonville",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397212",
+   "posted": "2026-12-09",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "cert_acls",
+    "edu_bsn",
+    "sk_emr",
+    "sk_medication"
+   ],
+   "chars": 4265,
+   "text_source": "carried forward, not re-read in this build (was: advert body)",
+   "cv_indexable": true,
+   "not_reread": "2026-12-11"
+  },
+  {
+   "key": "US|mayo clinic|registered nurse cardiac main or rn|phoenix",
+   "posting_id": "us-mayo-clinic-4e84987f6b",
+   "id": "us-mayo-clinic-4e84987f6b",
+   "title": "Registered Nurse - Cardiac, Main OR - RN",
+   "employer": "Mayo Clinic",
+   "city": "Phoenix",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396125",
+   "posted": "2026-12-03",
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 2763,
+   "text_source": "carried forward, not re-read in this build (was: advert body)",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-mayo-clinic-1c8425c3ef",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/393549",
+     "posted": "2026-10-21"
+    }
+   ],
+   "not_reread": "2026-12-11"
+  },
+  {
+   "key": "US|mayo clinic|registered nurse float pool nights rn|phoenix",
+   "posting_id": "us-mayo-clinic-9f0317a197",
+   "id": "us-mayo-clinic-9f0317a197",
+   "title": "Registered Nurse - Float Pool, Nights - RN",
+   "employer": "Mayo Clinic",
+   "city": "Phoenix",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/395472",
+   "posted": "2026-12-03",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 3261,
+   "text_source": "carried forward, not re-read in this build (was: advert body)",
+   "cv_indexable": true,
+   "not_reread": "2026-12-11"
+  },
+  {
+   "key": "US|mayo clinic|licensed practical nurse same day clinic lpn|onalaska",
+   "posting_id": "us-mayo-clinic-18e8ed815c",
+   "id": "us-mayo-clinic-18e8ed815c",
+   "title": "Licensed Practical Nurse - Same Day Clinic - LPN",
+   "employer": "Mayo Clinic",
+   "city": "Onalaska",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/394803",
+   "posted": "2026-11-20",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "sk_emr"
+   ],
+   "chars": 2145,
+   "text_source": "carried forward, not re-read in this build (was: advert body)",
+   "cv_indexable": true,
+   "not_reread": "2026-12-11"
+  },
+  {
+   "key": "US|chs|rn nicu prn nights|birmingham",
+   "posting_id": "us-chs-28435fc6c0",
+   "id": "us-chs-28435fc6c0",
+   "title": "RN NICU PRN Nights",
+   "employer": "CHS",
+   "city": "Birmingham",
+   "url": "https://jobs.chs.net/jobs/rn-nicu-prn-nights-birmingham-al-164025-jobs--nursing--",
+   "posted": "2026-11-05",
+   "spec": "paeds",
+   "level": "entry",
+   "years": 2,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "cert_pals",
+    "cert_infection",
+    "cert_iv",
+    "cl_paeds",
+    "cl_nicu",
+    "sk_ventilator",
+    "sk_medication"
+   ],
+   "chars": 7038,
+   "text_source": "carried forward, not re-read in this build (was: advert body)",
+   "cv_indexable": true,
+   "not_reread": "2026-12-11"
+  },
+  {
+   "key": "US|chs|lpn ortho nights|gadsden",
+   "posting_id": "us-chs-0a4f504e57",
+   "id": "us-chs-0a4f504e57",
+   "title": "LPN Ortho Nights",
+   "employer": "CHS",
+   "city": "Gadsden",
+   "url": "https://jobs.chs.net/jobs/lpn-ortho-nights-gadsden-al-167618-jobs--nursing--",
+   "posted": "2026-10-20",
+   "spec": "general",
+   "level": "entry",
+   "years": 1,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "cert_pals",
+    "cert_infection",
+    "sk_wound",
+    "sk_medication"
+   ],
+   "chars": 8109,
+   "text_source": "carried forward, not re-read in this build (was: advert body)",
+   "cv_indexable": true,
+   "not_reread": "2026-12-11"
+  },
+  {
+   "key": "US|mayo clinic|registered nurse abdominal transplant operating room rn|jacksonville",
+   "posting_id": "us-mayo-clinic-04861032f2",
+   "id": "us-mayo-clinic-04861032f2",
+   "title": "Registered Nurse - Abdominal Transplant Operating Room - RN",
+   "employer": "Mayo Clinic",
+   "city": "Jacksonville",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/386589",
+   "posted": "2026-09-15",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "cl_theatre",
+    "sk_emr"
+   ],
+   "chars": 3831,
+   "text_source": "carried forward, not re-read in this build (was: advert body)",
+   "cv_indexable": true,
+   "not_reread": "2026-12-11"
   }
  ]
 }
