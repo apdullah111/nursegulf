@@ -1,0 +1,169 @@
+name: cv requirement sets
+
+# The thirteen requirement sets (cv/req-*.json) are stamped with the time their adverts were read,
+# and the page states an age from that stamp. Until now the only thing that ever refreshed them was
+# a task agent's 05:00 Cairo wake, so a page making a freshness claim depended on one agent's
+# schedule surviving. This job is the producer of record instead.
+#
+# What it is not: the site's own build never fetched these files. scripts/cv/index-requirement-sets.mjs
+# re-indexes the committed req-*.json into sets.json and stamps sets.json with the build time, which
+# is why that stamp moves on every build and must never be read as an age. This workflow is the only
+# writer of req-*.json; the next build picks the new stamps up.
+#
+# Rules it keeps:
+#   * it stages cv/req-*.json and cv/sets.json and nothing else, whatever else looks dirty in the
+#     tree - cv/profile.json in particular belongs to the page's own build, not to this job;
+#   * it refuses a run that reached almost nothing. Every run moves built_at, so "something changed"
+#     proves nothing; the gate counts records actually read in this build and fails when most of them
+#     were carried forward from an earlier one;
+#   * the advert text cache is kept between runs, because a cold cache is ~3,000 page fetches and
+#     re-crawling every employer daily is how a feed gets itself blocked;
+#   * it prints the new stamps and the oldest of them into the run record, so the proof of what it
+#     did lives with the run rather than in a message.
+
+on:
+  schedule:
+    # 04:15 UTC. The jobs feed is refreshed by the 05:00 Cairo run, which lands around 03:00Z in
+    # winter (03:39Z on 11 December), so this sits after it with room for the refresh to finish.
+    # Not a round hour: GitHub delays or drops scheduled fires at the top of the hour.
+    - cron: '15 4 * * *'
+  workflow_dispatch:
+  # A push touching the builder or this file runs it once, which proves the job today rather than at
+  # 04:15Z. The job's own commit touches cv/req-*.json and cv/sets.json, which are not in this list,
+  # so a run cannot trigger itself.
+  push:
+    paths:
+      - 'cv/rebuild.py'
+      - '.github/workflows/cv-rebuild.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cv-requirement-sets
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    # A cold cache rebuilds ~2,900 adverts at about a second each, so the first run after a cache
+    # miss needs close to an hour; a warm run refreshes a slice and finishes in minutes.
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: the advert text cache, kept between runs
+        uses: actions/cache@v4
+        with:
+          path: .cvtext
+          key: cvtext-${{ github.run_id }}
+          restore-keys: |
+            cvtext-
+
+      - name: what the stamps say before this run
+        run: |
+          python3 - <<'EOF'
+          import glob, json, os
+          rows = []
+          for f in sorted(glob.glob('cv/req-*.json')):
+              d = json.load(open(f))
+              rows.append((os.path.basename(f), d.get('built_at') or 'NO STAMP'))
+          for name, stamp in rows:
+              print(name, stamp)
+          print('oldest before:', min(r[1] for r in rows) if rows else 'none')
+          EOF
+
+      - name: rebuild the sets from the refreshed feed
+        env:
+          # The countries the site carries a set for. A country added to the feed needs adding here
+          # too, or it silently keeps the set it had.
+          NG_CVCOUNTRIES: 'AE,AU,BH,DE,EG,GB,IE,JO,KW,LB,NZ,SA,US'
+          NG_WRITE_SETS: '1'
+        run: |
+          set -euo pipefail
+          # rebuild.py defaults to the collector's own paths; in this repository the feed is jobs/
+          # and the advert text cache is the one restored above.
+          NG_JOBS="$GITHUB_WORKSPACE/jobs" NG_CVTEXT="$GITHUB_WORKSPACE/.cvtext" \
+            python3 cv/rebuild.py "$GITHUB_WORKSPACE/cv"
+
+      - name: refuse a rebuild that reached almost nothing
+        run: |
+          python3 - <<'EOF'
+          import glob, json, sys
+          total = read = carried = 0
+          for f in sorted(glob.glob('cv/req-*.json')):
+              for r in json.load(open(f)).get('postings') or []:
+                  total += 1
+                  if 'not re-read' in str(r.get('text_source') or ''):
+                      carried += 1
+                  else:
+                      read += 1
+          print('records: %d total, %d read in this build, %d carried forward' % (total, read, carried))
+          if total == 0:
+              sys.exit('no requirement records at all: nothing committed.')
+          if read < total * 0.6:
+              sys.exit('%d of %d records were carried forward; a fetch that reaches almost nothing is not a '
+                       'fresh set, so nothing is committed.' % (carried, total))
+          EOF
+
+      - name: commit main when the sets moved
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "nursegulf cv bot"
+          git config user.email "cv-bot@users.noreply.github.com"
+          git add -- 'cv/req-*.json' cv/sets.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No requirement set changed; nothing committed."
+            exit 0
+          fi
+          python3 - > /tmp/msg.txt <<'EOF'
+          import glob, json, os
+          rows = []
+          for f in sorted(glob.glob('cv/req-*.json')):
+              d = json.load(open(f))
+              rows.append((os.path.basename(f), d.get('built_at') or 'NO STAMP',
+                           len(d.get('postings') or []), d.get('postings_with_items') or 0))
+          print('cv: rebuild the requirement sets from the refreshed feed')
+          print('')
+          print('%d sets, %d postings, %d carrying requirement items. Oldest stamp %s.'
+                % (len(rows), sum(r[2] for r in rows), sum(r[3] for r in rows),
+                   min(r[1] for r in rows) if rows else 'none'))
+          for name, stamp, n, items in rows:
+              print('  %-12s %s  %d postings, %d with items' % (name, stamp, n, items))
+          EOF
+          cat /tmp/msg.txt
+          git commit -F /tmp/msg.txt
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Attempt $attempt did not push; retrying."
+            sleep $((attempt * 10))
+          done
+          echo "Could not push after three attempts." >&2
+          exit 1
+
+      - name: say the new stamps, so the run record carries the proof
+        run: |
+          python3 - <<'EOF'
+          import glob, json, os
+          rows = []
+          for f in sorted(glob.glob('cv/req-*.json')):
+              d = json.load(open(f))
+              rows.append((os.path.basename(f), d.get('built_at') or 'NO STAMP'))
+          print('files:', len(rows))
+          for name, stamp in rows:
+              print(name, stamp)
+          print('oldest:', min(r[1] for r in rows) if rows else 'none')
+          EOF
