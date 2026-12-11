@@ -85,6 +85,11 @@ const HospitalMark = ({ c }: { c: Collection }) => (
     </span>
     <figcaption>
       <b>{c.name}</b>
+      {/* The caption belongs to the plate directly above it, not to the gallery further down: it
+          says what the image in the cover slot is, and the short line is true whether or not the
+          page also carries photographs of the building below. What it must never say again is that
+          the hospital publishes no usable photograph - that claim is the one that was false on 33
+          live pages, and it is gone from the records rather than merely shortened here. */}
       <span>{(c as any).mark_reason || 'Its own mark.'}</span>
     </figcaption>
   </figure>
@@ -566,9 +571,7 @@ const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection;
           non-hospital collections with no questions would get a sentence about a hospital. */}
       {c.kind === 'hospital' && shownQuestions(c) === 0 ? (
         <p className="iv-plain">
-          {c.profile || c.note || inside.length || c.hiring
-            ? 'There are no interview questions for this hospital yet. This page carries what the hospital publishes about itself.'
-            : 'There are no interview questions for this hospital yet.'}
+          There are no interview questions for this hospital yet. This page carries what the hospital publishes about itself.
         </p>
       ) : null}
 
