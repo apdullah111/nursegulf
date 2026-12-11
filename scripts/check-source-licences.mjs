@@ -46,6 +46,23 @@ const urlOf = (it) => {
   return typeof s.url === 'string' ? s.url.trim() : '';
 };
 const licenceOf = (it) => String((it.source && it.source.licence) || '').trim();
+/* A source that states no terms can still be cited as the grounds for a question written in our own
+   words, but only when the absence was actually checked and recorded: the basis, what was searched,
+   and when. A bare url with nothing behind it still fails, and so does an empty licence_url with no
+   basis. The basis must never cover an item that reproduces the source's text, so any item carrying
+   an adaptation or quote field is refused by name rather than passed. */
+const basisOf = (it) => String((it.source && it.source.licence_basis) || '').trim();
+const checkOf = (it) => String((it.source && it.source.licence_check) || '').trim();
+const checkedAtOf = (it) => String((it.source && it.source.licence_checked_at) || '').trim();
+const REPRODUCES = ['adaptation', 'adapted', 'quote', 'quoted', 'quoted_text', 'reproduces', 'reproduced', 'excerpt'];
+export const reproducesSource = (it) => {
+  for (const k of REPRODUCES) {
+    const v = it[k] !== undefined ? it[k] : (it.source ? it.source[k] : undefined);
+    if (typeof v === 'string' ? v.trim().length > 0 : v === true) return true;
+  }
+  return false;
+};
+export const noTermsAccepted = (it) => basisOf(it) === 'no-terms-stated' && !!checkOf(it) && !!checkedAtOf(it) && !reproducesSource(it);
 const licenceUrlOf = (it) => String((it.source && it.source.licence_url) || '').trim();
 
 /* An item is unlicensed when it names a source and cannot say what that source permits, or cannot
@@ -58,6 +75,11 @@ export function unlicensedOf(items) {
     const licence = licenceOf(it);
     const licenceUrl = licenceUrlOf(it);
     if (licence && /^https?:\/\//.test(licenceUrl)) continue;
+    if (noTermsAccepted(it)) continue;
+    if (basisOf(it) === 'no-terms-stated' && reproducesSource(it)) {
+      out.push({ id: String(it.id || ''), missing: 'licence - no-terms-stated refused on an item that reproduces its source' });
+      continue;
+    }
     out.push({ id: String(it.id || ''), missing: !licence ? (!licenceUrl ? 'licence and licence_url' : 'licence') : 'licence_url' });
   }
   return out;
