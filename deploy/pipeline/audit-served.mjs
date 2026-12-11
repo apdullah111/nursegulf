@@ -160,7 +160,10 @@ for (const p of pages) {
   if (own !== expected) {
     /* An alias (/study/ -> /learn/) is deliberate, and only wrong if its target is absent. */
     const target = own.replace(BASE.slice(0, -1), '').replace(/^\//, '').replace(/\/$/, '');
-    const served = target === '' ? onDisk.has('index.html') : onDisk.has(target + '/index.html') || onDisk.has(target);
+    /* the clean-URL mapping again: a canonical of drugs/<slug> is served by drugs/<slug>.html,
+       which Cloudflare answers at the extensionless address */
+    const served = target === '' ? onDisk.has('index.html')
+      : onDisk.has(target + '/index.html') || onDisk.has(target) || onDisk.has(target + '.html');
     if (served) softNote('page canonicalises to another page (alias)', `${p} -> ${own}`);
     else hardFail('canonical points at nothing that is served', `${p}: ${own}`);
   }
