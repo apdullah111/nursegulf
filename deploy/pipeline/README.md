@@ -58,6 +58,20 @@ generated bundles survives until the next build and then reads as done, which is
 Patch the batch JSONs (`apply_bank_patch.py` takes the same edit list the supply lane emits), then
 rebuild.
 
+## How the option-length tell is measured
+
+One definition, so two lanes cannot quote two numbers for one improvement. For every keyed
+single-answer item, take the correct option's length and the mean length of that item's distractors.
+The tell for a section is `(key mean - distractor mean) / distractor mean`.
+
+physiological_adaptation, 227 keyed single-answer items, before and after the 11 Dec distractor patch:
+distractor mean 47.4 -> 54.1, key mean unchanged at 61.0, so the tell reads 28.7% -> 12.7%.
+
+A second figure that gets quoted - the share of items whose key is uniquely the longest option - is a
+different question (where the tell sits, not how big it is): 42.7% -> 25.1% on the same section. Both
+lanes agree on that pair. Quote the first number for "the gap closed", the second for "the length no
+longer points at the answer", and never mix them.
+
 ## Rules that are not obvious from the code
 
 - The publisher commits everything in the working tree. Stash unrelated work first.
