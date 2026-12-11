@@ -30,7 +30,7 @@ while [ $# -gt 0 ]; do
     *) echo "unknown argument: $1" >&2; exit 2;;
   esac
 done
-ROUTES=${ROUTES:-"/ /interview/dar-al-fouad/ /diplomas/ /courses/"}
+ROUTES=${ROUTES:-"/ /interview/dar-al-fouad/ /diplomas/ /courses/ /forms/"}
 FEEDS=${FEEDS:-"courses events"}
 # Files that must be identical on both hosts and that a crawler can fetch inside the build window.
 FILES=${FILES:-"sitemap.xml 9f17365a7c1dde671d73b1e5e5286d9b.txt"}
