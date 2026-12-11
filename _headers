@@ -1,16 +1,12 @@
-# Cache rules for the two origins.
-#
-# One rule, short, on purpose. Cloudflare Pages does not pick the first matching rule for a
-# header: it concatenates every matching rule into a single value, so a long rule for /assets/*
-# plus a short rule for /* produced one malformed header carrying both TTLs. A malformed
-# cache-control is worse than a short one, so this file carries a single rule and every path
-# gets a minute of shared cache.
-#
-# Why a minute: on 9 December a deleted page and six deleted photographs kept answering 200 from
-# the edge for a week, because these paths carried s-maxage=604800. A minute means a deletion is
-# gone from the edge a minute after the deploy, while the browser still revalidates every time.
-# Hashed assets under /assets/ lose nothing that matters: they are revalidated against the edge,
-# which holds them, not against the visitor.
+# Cloudflare Pages honours this file. The build's chunk names are content-hashed, so a chunk never
+# changes meaning and can be cached for a year; the HTML that names them must not be held at all,
+# because a reader holding yesterday's HTML asks for chunks that the new deployment no longer
+# carries. Set together with the previous build's assets being kept in the tree.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
 
-/*
-  Cache-Control: public, max-age=0, s-maxage=60, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
