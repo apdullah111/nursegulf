@@ -39,7 +39,7 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
 .logo{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans Variable';font-weight:800;font-size:var(--fs-card);letter-spacing:-.02em;cursor:pointer;border:0;background:none;color:var(--ink);padding:0}
 .logo-mark{width:32px;height:32px;border-radius:var(--r-2);display:grid;place-items:center;color:#04100f;background:linear-gradient(140deg,#5eead4,#2dd4bf 45%,#0f766e);box-shadow:0 6px 18px -8px rgba(45,212,191,.9)}
 .nav-d{display:none;gap:0}
-.nav-d button{border:0;background:none;padding:9px 8px;border-radius:var(--r-2);font:500 var(--fs-small) 'Inter Variable';color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:color .15s,background .15s}
+.nav-d button{border:0;background:none;padding:9px 8px;border-radius:var(--r-2);font:500 var(--fs-small) 'Inter Variable';color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:color var(--dur-2),background var(--dur-2)}
 .nav-d button:hover{color:var(--ink);background:var(--surface-2)}
 .nav-d button.on{color:var(--ink);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
 .tabbar.is-off{display:none}
@@ -47,7 +47,7 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
 .tabbar{position:fixed;bottom:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px 2px calc(6px + env(safe-area-inset-bottom));
   /* solid, not translucent: nothing behind the bar can read through the icons or labels */
   background:#080e0f;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 -16px 36px -24px rgba(0,0,0,.95)}
-.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0 3px;min-height:46px;min-width:0;width:100%;font:600 var(--fs-micro) 'Inter Variable';letter-spacing:-.2px;white-space:nowrap;color:var(--ink-3);cursor:pointer;border-radius:var(--r-3);transition:color .15s}
+.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0 3px;min-height:46px;min-width:0;width:100%;font:600 var(--fs-micro) 'Inter Variable';letter-spacing:-.2px;white-space:nowrap;color:var(--ink-3);cursor:pointer;border-radius:var(--r-3);transition:color var(--dur-2)}
 .tabbar button .lbl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
 .tabbar button.on{color:var(--teal)}
 .tabbar button:active{background:rgba(255,255,255,.05)}
@@ -71,7 +71,7 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
 .more-group + .more-group{border-top:1px solid var(--line);margin-top:6px}
 .more-group h4{font:700 var(--fs-micro) 'Inter Variable';letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:6px 4px 8px}
 .more-item{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);
-  padding:11px 12px;border-radius:var(--r-3);cursor:pointer;margin-bottom:8px;min-height:56px;transition:background .15s,border-color .15s}
+  padding:11px 12px;border-radius:var(--r-3);cursor:pointer;margin-bottom:8px;min-height:56px;transition:background var(--dur-2),border-color var(--dur-2)}
 .more-item:hover{background:var(--surface-2);border-color:var(--line-strong)}
 .more-item.on{border-color:rgba(45,212,191,.45);background:var(--teal-soft)}
 .more-item .more-ic{width:34px;height:34px;flex:none;border-radius:var(--r-2);display:grid;place-items:center;background:rgba(45,212,191,.12);color:var(--teal);box-shadow:inset 0 0 0 1px rgba(45,212,191,.2)}
@@ -87,6 +87,14 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
    the section tabs - stretched main.wrap to 382px at a 320px viewport while overflow-x:clip hid the
    right 62px with no way to scroll to it. The column is fluid; its children are told so here. */
 main.wrap,.ui-head{min-width:0}
+/* A route's content arrives after the shell does, and an empty main left the footer sitting in the
+   middle of the first screen until it landed: measured on /learn/adult/ at 390 the footer was at
+   548px in a 844px viewport for the length of the bank fetch, then dropped to 1633 when the rows
+   arrived, which is a 0.25 layout shift on a page nobody had scrolled. Reserving the viewport on the
+   real container keeps the footer below the fold while the page is empty, so the rows arrive without
+   moving anything a reader can see. Nothing is lazy-loaded to get this: the content loads exactly
+   as it did. */
+main.wrap{min-height:calc(100dvh - var(--nav-h) - 96px)}
 @media(min-width:820px){.wrap{padding:40px 28px 56px}}
 
 /* ---------- type ---------- */
@@ -185,7 +193,7 @@ main.wrap,.ui-head{min-width:0}
 .qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:var(--fs-small);color:var(--ink-2);margin-bottom:14px}
 .qtext{font-size:clamp(var(--fs-read-min),3.3vw,var(--fs-read));font-weight:700;line-height:1.35;letter-spacing:-.02em;margin:20px 0 22px}
 .opts{display:grid;gap:10px}
-.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;padding:14px 16px;min-height:58px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:var(--r-4);font:400 var(--fs-lead)/1.5 'Inter Variable';color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .12s}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;padding:14px 16px;min-height:58px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:var(--r-4);font:400 var(--fs-lead)/1.5 'Inter Variable';color:var(--ink);cursor:pointer;transition:border-color var(--dur-2),background var(--dur-2),transform .12s}
 .opt:hover:not([disabled]){border-color:var(--line-strong);background:rgba(255,255,255,.05)}
 .opt .l{flex:none;width:30px;height:30px;border-radius:var(--r-2);background:rgba(255,255,255,.07);display:grid;place-items:center;font:700 var(--fs-small) 'Inter Variable';color:var(--ink-2)}
 .opt.sel{border-color:rgba(45,212,191,.6);background:var(--teal-soft)}
@@ -210,7 +218,7 @@ main.wrap,.ui-head{min-width:0}
 .exam-grid{display:grid;gap:18px}
 @media(min-width:980px){.exam-grid{grid-template-columns:1fr 300px;align-items:start}}
 .navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px}
-.nq{min-height:42px;border-radius:var(--r-2);border:1px solid var(--line);background:var(--surface);font:600 var(--fs-small) 'Inter Variable';color:var(--ink-2);cursor:pointer;position:relative;transition:all .15s}
+.nq{min-height:42px;border-radius:var(--r-2);border:1px solid var(--line);background:var(--surface);font:600 var(--fs-small) 'Inter Variable';color:var(--ink-2);cursor:pointer;position:relative;transition:all var(--dur-2)}
 .nq:hover{border-color:var(--line-strong);color:var(--ink)}
 .nq.ans{background:var(--teal-soft);border-color:rgba(45,212,191,.4);color:var(--teal)}
 .nq.cur{border-color:var(--teal);color:var(--ink);box-shadow:var(--ring)}
@@ -350,7 +358,7 @@ header.top .more-btn::after {
 .iv-app .iv-arrow{flex:none;font-size:var(--fs-micro);line-height:1.8}
 .iv-app .iv-opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .iv-app .iv-opts>li{list-style:none;margin:0;padding:0}
-.iv-app .iv-opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 15px;min-height:54px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:var(--r-3);font:400 var(--fs-body)/1.5 'Inter Variable';color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.iv-app .iv-opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 15px;min-height:54px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:var(--r-3);font:400 var(--fs-body)/1.5 'Inter Variable';color:var(--ink);cursor:pointer;transition:border-color var(--dur-2),background var(--dur-2)}
 .iv-app .iv-opt:hover{border-color:var(--line-strong);background:rgba(255,255,255,.05)}
 .iv-app .iv-opt input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:2px 0 0;border-radius:50%;border:1.5px solid var(--line-strong);flex:none;position:relative;background:none}
 .iv-app .iv-opt input[type='checkbox']{border-radius:var(--r-1)}
@@ -473,14 +481,14 @@ header.top .more-btn::after {
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.12);opacity:1}}
 
 /* ---------- tilt ---------- */
-.tilt{transition:transform .18s ease,box-shadow .3s ease;transform-style:preserve-3d;will-change:transform}
+.tilt{transition:transform var(--dur-2) var(--ease-soft),box-shadow var(--dur-3) var(--ease-soft);transform-style:preserve-3d;will-change:transform}
 .tilt::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
   background:radial-gradient(280px 200px at var(--mx,50%) var(--my,0%),rgba(45,212,191,.14),transparent 70%)}
 .tilt:hover::after{opacity:1}
 
 /* ---------- bars + options motion ---------- */
 .bar>i{transition:width .8s cubic-bezier(.22,.61,.36,1)}
-.iv-app .iv-opt{transition:border-color .15s,background .15s,transform .16s}
+.iv-app .iv-opt{transition:border-color var(--dur-2),background var(--dur-2),transform var(--dur-2)}
 @media (hover:hover){.iv-app .iv-opt:hover{transform:translateX(2px)}}
 .iv-app .iv-opt.sel,.iv-app .iv-opt.ok,.iv-app .iv-opt.bad{transform:none}
 
@@ -498,7 +506,7 @@ header.top .more-btn::after {
 .score-hero .actions .btn{white-space:nowrap}
 .rv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .rv-tabs{display:flex;gap:8px;flex-wrap:wrap}
-.rv-tab{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:var(--r-pill);padding:7px 13px;font:600 var(--fs-small) 'Inter Variable';cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.rv-tab{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:var(--r-pill);padding:7px 13px;font:600 var(--fs-small) 'Inter Variable';cursor:pointer;transition:background var(--dur-2),color var(--dur-2),border-color var(--dur-2)}
 .rv-tab b{font-weight:700;color:var(--ink);margin-left:2px}
 .rv-tab:hover{border-color:var(--line-strong);color:var(--ink)}
 .rv-tab.on{background:var(--teal-soft);border-color:rgba(45,212,191,.42);color:var(--ink)}
@@ -844,7 +852,7 @@ header.top .more-btn::after {
 /* ---------- multiple-response scoring ---------- */
 .sata-rule{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .sata-rule>span{font:600 var(--fs-micro) 'Inter Variable';letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-right:2px}
-.sata-rule button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:600 var(--fs-small) 'Inter Variable';padding:7px 12px;border-radius:var(--r-pill);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.sata-rule button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:600 var(--fs-small) 'Inter Variable';padding:7px 12px;border-radius:var(--r-pill);cursor:pointer;transition:background var(--dur-2),color var(--dur-2),border-color var(--dur-2)}
 .sata-rule button:hover{background:var(--surface-2);color:var(--ink)}
 .sata-rule button.on{background:var(--teal-soft);border-color:rgba(45,212,191,.45);color:var(--teal)}
 .sata-sum{margin:16px 0 0;padding:14px 16px;border-radius:var(--r-4);border:1px solid var(--line);background:var(--surface)}
