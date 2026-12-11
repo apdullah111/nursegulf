@@ -85,13 +85,12 @@ const HospitalMark = ({ c }: { c: Collection }) => (
     </span>
     <figcaption>
       <b>{c.name}</b>
-      {/* The line explains an absence, so it appears only where the absence is real: a card whose
-          page loads a photograph of the building shows the mark as its cover and says nothing about
-          it, because "its own mark" under a photograph of the building is a caption contradicting
-          the picture directly above it. */}
-      {(c.photos || []).filter((p: any) => p && p.src).length === 0 ? (
-        <span>{(c as any).mark_reason || 'Its own mark.'}</span>
-      ) : null}
+      {/* The caption belongs to the plate directly above it, not to the gallery further down: it
+          says what the image in the cover slot is, and the short line is true whether or not the
+          page also carries photographs of the building below. What it must never say again is that
+          the hospital publishes no usable photograph - that claim is the one that was false on 33
+          live pages, and it is gone from the records rather than merely shortened here. */}
+      <span>{(c as any).mark_reason || 'Its own mark.'}</span>
     </figcaption>
   </figure>
 );
@@ -572,9 +571,7 @@ const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection;
           non-hospital collections with no questions would get a sentence about a hospital. */}
       {c.kind === 'hospital' && shownQuestions(c) === 0 ? (
         <p className="iv-plain">
-          {(c.photos || []).filter((p: any) => p && p.src).length === 0
-            ? 'No interview questions yet, and no photograph of the building we can use; this page carries what the hospital publishes about itself.'
-            : 'There are no interview questions for this hospital yet. This page carries what the hospital publishes about itself.'}
+          There are no interview questions for this hospital yet. This page carries what the hospital publishes about itself.
         </p>
       ) : null}
 
