@@ -1,9 +1,9 @@
 /* ==========================================================================
    SiteFooter  ·  SiteFooter.tsx
 
-   The bottom of every page: the privacy note and the credits page, and nothing
-   else. No attribution is written here - the credits page this footer opens is
-   the one place on the site that carries it.
+   The bottom of every page: About, the privacy note and the credits page, and
+   nothing else. No attribution is written here - the credits page this footer
+   opens is the one place on the site that carries it.
 
    Markup and CSS only. No image, no icon font, no request of its own: the mark
    is the header's gradient tile with the same heartbeat drawn inline, and the
@@ -30,6 +30,7 @@ export function SiteFooter() {
         <p className="foot-line">Nursing exam practice for the Gulf and NCLEX tracks.</p>
         <p className="foot-founder">Abdullah Hassan — Founder, NurseGulf</p>
         <nav className="foot-links" aria-label="Site">
+          <a href={`${BASE}about/`}>About</a>
           <a href={`${BASE}privacy`}>Privacy</a>
           <a href={`${BASE}credits/`}>Credits</a>
         </nav>
