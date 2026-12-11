@@ -261,9 +261,9 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount, 
    no longer published. */
 type Track = 'bsc' | 'academic';
 
-const TRACKS: { key: Track; ar: string; en: string }[] = [
-  { key: 'bsc', ar: 'بكالوريوس', en: 'Nursing' },
-  { key: 'academic', ar: 'المعيدين', en: 'Academic' },
+const TRACKS: { key: Track; en: string }[] = [
+  { key: 'bsc', en: 'Nursing' },
+  { key: 'academic', en: 'Academic' },
 ];
 
 function JobsTabs({ track, onPick }: { track: Track; onPick: (t: Track) => void }) {
@@ -277,7 +277,6 @@ function JobsTabs({ track, onPick }: { track: Track; onPick: (t: Track) => void 
           className={'jobs-track' + (track === t.key ? ' on' : '')}
           onClick={() => onPick(t.key)}
         >
-          <span className="jobs-track-ar" lang="ar" dir="rtl">{t.ar}</span>
           <span className="jobs-track-en">{t.en}</span>
         </button>
       ))}
@@ -531,7 +530,7 @@ export function Jobs() {
         <TeachingTrack
           path="jobs/demonstrator/index.json"
           countryNames={Object.fromEntries(countries.map((c: any) => [c.code, c.name]))}
-          title="المعيدين"
+          title="Academic"
           lede="Nursing posts at universities: demonstrator, teaching assistant, lecturer and clinical instructor, in a college of nursing or a nursing department, in a country whose working language is English or Arabic."
           academic
         />

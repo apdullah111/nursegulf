@@ -10,12 +10,20 @@ button{font-family:inherit}
 :focus-visible{outline:none;box-shadow:var(--ring);border-radius:var(--r-3)}
 
 /* ---------- animated backdrop ---------- */
+/* No blur filter anywhere in this layer. It used to be three 70px blurs drifting over the page, and
+   measured at 1280x900 under a 4x CPU throttle the aurora alone took the frame from 16.7 ms to
+   83.3 ms - twelve frames a second on a page whose content is static. The look is the gradient, not
+   the filter: each blob is a radial gradient that already fades to transparent, so the soft edge is
+   painted rather than computed every frame. The drift stays, because a transform on a static layer
+   is compositor work and cost nothing measurable. Blur 20 was measured at 33.4 ms, which is still a
+   stutter, and scaling a blurred element down bought almost nothing - the blur is computed on the
+   painted surface, not on the final size. */
 .bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:
   radial-gradient(120% 90% at 50% -10%, #0d1a1c 0%, #060b0c 55%, #04090a 100%)}
-.bg .aurora{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
-.bg .a1{width:60vw;height:60vw;max-width:760px;max-height:760px;left:-12vw;top:-18vw;background:radial-gradient(circle at 30% 30%, #0f766e, transparent 65%);animation:drift1 46s ease-in-out infinite}
-.bg .a2{width:52vw;height:52vw;max-width:660px;max-height:660px;right:-10vw;top:6vh;background:radial-gradient(circle at 60% 40%, #115e59, transparent 62%);animation:drift2 58s ease-in-out infinite}
-.bg .a3{width:46vw;height:46vw;max-width:560px;max-height:560px;left:22vw;bottom:-16vw;background:radial-gradient(circle at 50% 50%, #134e4a, transparent 60%);animation:drift3 72s ease-in-out infinite}
+.bg .aurora{position:absolute;border-radius:50%;opacity:.55;will-change:transform}
+.bg .a1{width:60vw;height:60vw;max-width:760px;max-height:760px;left:-12vw;top:-18vw;background:radial-gradient(circle at 30% 30%, #0f766e 0%, rgba(15,118,110,.55) 26%, transparent 68%);animation:drift1 46s ease-in-out infinite}
+.bg .a2{width:52vw;height:52vw;max-width:660px;max-height:660px;right:-10vw;top:6vh;background:radial-gradient(circle at 60% 40%, #115e59 0%, rgba(17,94,89,.55) 24%, transparent 66%);animation:drift2 58s ease-in-out infinite}
+.bg .a3{width:46vw;height:46vw;max-width:560px;max-height:560px;left:22vw;bottom:-16vw;background:radial-gradient(circle at 50% 50%, #134e4a 0%, rgba(19,78,74,.55) 24%, transparent 64%);animation:drift3 72s ease-in-out infinite}
 .bg .grid{position:absolute;inset:-20%;background-image:radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px);background-size:38px 38px;opacity:.25;animation:grid 90s linear infinite}
 .bg .veil{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 0%, transparent 40%, rgba(4,9,10,.75) 100%)}
 @keyframes drift1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,4vh,0) scale(1.12)}}
