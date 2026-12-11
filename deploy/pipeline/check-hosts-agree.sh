@@ -33,7 +33,7 @@ done
 ROUTES=${ROUTES:-"/ /interview/dar-al-fouad/ /diplomas/ /courses/ /forms/"}
 FEEDS=${FEEDS:-"courses events"}
 # Files that must be identical on both hosts and that a crawler can fetch inside the build window.
-FILES=${FILES:-"sitemap.xml 9f17365a7c1dde671d73b1e5e5286d9b.txt"}
+FILES=${FILES:-"sitemap.xml 9f17365a7c1dde671d73b1e5e5286d9b.txt interview/bank.json"}
 
 page_text_hash() {
   curl -sL -m 30 "$1?cb=$2" | python3 -c '
