@@ -11,6 +11,7 @@ import './pathways.css';
  * licence.
  */
 
+export { procedureSteps } from './pathway-procedure';
 export type { Src } from './pathways-sources';
 import type { Src as _Src } from './pathways-sources';
 type Src = _Src;
@@ -30,9 +31,30 @@ export type Step = {
   intro?: string;
   note?: string;
 };
-export type Section = { id: string; title: string; intro?: string; steps?: Step[]; note?: string };
+export type Section = {
+  id: string;
+  title: string;
+  intro?: string;
+  steps?: Step[];
+  note?: string;
+};
 export type Page = {
   id: string;
+  /**
+   * How this page's ordered procedure is expressed. Two kinds, because two pages hold a sequence
+   * section and one holds the order across its sections.
+   *
+   * - { section: 'sequence' }: one section is the procedure, and its steps are the steps.
+   * - { sections: [...] }: the page is the procedure, and the listed sections are the steps in
+   *   that order. Listed, not derived from page order: the page also carries what it costs, how
+   *   it fails and the rejection reasons, and a plan that put "how it fails" at step four would be
+   *   the reference document again.
+   * - 'none': the page is not a procedure (the India page is a travel page).
+   *
+   * Declared by hand because four pages are few enough to be right by hand, and checked in the
+   * build because a fifth page would otherwise bring the 27-row route back in silence.
+   */
+  planProcedure: { section: string } | { sections: string[] } | 'none';
   kicker: string;
   title: string;
   lede: string;
@@ -53,6 +75,9 @@ import { usPage } from './pathways-us';
 
 const india: Page = {
   id: 'india',
+  /* A travel page: the licensing procedure it serves is the NCLEX page's, so a plan for this
+     destination takes its spine from there and uses this page for the trip itself. */
+  planProcedure: 'none',
   kicker: 'NCLEX-RN · getting to the exam',
   title: 'Flying to the NCLEX: Delhi or Mumbai, from the plane to the exam room',
   lede:
@@ -367,6 +392,7 @@ const india: Page = {
 export const PATHWAY_PAGES: Page[] = [egyptPage, snlePage, usPage, india];
 
 export const pathwayById = (id?: string) => PATHWAY_PAGES.find((p) => p.id === id);
+
 
 // ------------------------------------------------------------------ components
 

@@ -68,6 +68,11 @@ const FLOORS = {
      report's empty state and /mock/ is the shelf of lengths. Between them they carried one
      paragraph, and a verdict page with a sentence under it reads as a broken feature. */
   'ready': { floor: 170, group: 'single' },
+  /* The plan builder is mostly controls - three questions and eleven chips - so its prose is the
+     lede, the paragraph that says what the plan is composed from, and the footer. 150 is below what
+     it carries and high enough that a page which lost its explanation fails rather than shipping as
+     a form with a title. */
+  'plan': { floor: 150, group: 'single' },
   'mock': { floor: 200, group: 'index' },
 };
 for (const id of SECTIONS) {

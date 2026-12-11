@@ -11,6 +11,7 @@ import type { Page } from './pathways';
  */
 export const egyptPage: Page = {
   id: 'egypt',
+  planProcedure: { section: 'sequence' },
   kicker: 'Egypt · before either route',
   title: 'The Egyptian paperwork: the licence, the record, and the two verifications',
   lede:

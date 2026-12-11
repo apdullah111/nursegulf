@@ -32,6 +32,7 @@ const Ready = React.lazy(() => import('./Ready').then((m) => ({ default: m.Ready
 import { NotFound } from './NotFound';
 export { NotFound };
 import { probeSection } from './courses';
+import { Plan } from './Plan';
 const ItemView = React.lazy(() => import('./ItemView').then((m) => ({ default: m.ItemView })));
 const Explanations = React.lazy(() => import('./ItemView').then((m) => ({ default: m.Explanations })));
 import { COLLECTIONS, SPECS, SectionMeta, SECTIONS, TrackId, sectionMeta, trackCollections, trackSections } from './taxonomy';
@@ -79,7 +80,7 @@ const trackTotal = (bank: Bank, track: TrackId) =>
 // Routes that show nothing but counts, so they never need a batch file. Everything else asks for
 // the bank when you open it, which is what keeps the landing page down to one small manifest.
 
-const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'cv', 'scholarships', 'pathways', 'documents', 'courses', 'events', 'diplomas', 'credits', 'sim', 'interview']);
+const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'cv', 'scholarships', 'pathways', 'plan', 'documents', 'courses', 'events', 'diplomas', 'credits', 'sim', 'interview']);
 const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'cv', 'scholarships', 'pathways', 'pathway', 'credits', 'sim']);
 
 const dayKey = (ts: number) => {
@@ -1112,6 +1113,8 @@ export function App() {
         return <Analytics bank={bank} store={store} go={go} startExam={startExam} account={auth.phase === 'in' && auth.ready} pending={auth.phase === 'in' && (auth.state === 'loading' || auth.state === 'idle')} />;
       case 'mistakes':
         return <Mistakes bank={bank} track={track} store={store} startExam={startExam} go={go} />;
+      case 'plan':
+        return <Plan onGo={(n) => go(n)} />;
       case 'pathways':
         return <PathwayRoute go={go} />;
       case 'pathway':
@@ -1175,7 +1178,7 @@ export function App() {
                   Below that they fold into the More sheet, which the phone already has, instead of
                   pushing the last one past the edge: it was still painted there, under the clip, and
                   no longer clickable. */}
-              {([['mistakes', 'Mistakes'], ['progress', 'Analytics'], ['jobs', 'Jobs'], ['cv', 'CV check'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
+              {([['mistakes', 'Mistakes'], ['progress', 'Analytics'], ['jobs', 'Jobs'], ['plan', 'Plan'], ['cv', 'CV check'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
                 <button key={k} className={'nav-2' + (route.name === k || (k === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? ' on' : '')} onClick={() => go(k)}>{n}</button>
               ))}
               <button className={'nav-more' + (SECONDARY.has(route.name) ? ' on' : '')} onClick={() => setMoreOpen(true)} aria-haspopup="dialog" aria-expanded={moreOpen}>More</button>
@@ -1336,7 +1339,7 @@ function pathFor(name: string, arg?: string, mode?: string) {
    through to the landing page: a typo in a link somebody pasted into a lecture slide looked exactly
    like the site working. */
 const ROUTE_NAMES = new Set([
-  'home', 'learn', 'practice', 'cases', 'mock', 'progress', 'mistakes', 'pathways', 'pathway',
+  'home', 'learn', 'practice', 'cases', 'mock', 'progress', 'mistakes', 'pathways', 'pathway', 'plan',
   'jobs', 'cv', 'scholarships', 'documents', 'books', 'courses', 'events', 'diplomas', 'credits', 'sim', 'results', 'exam', 'interview', 'ready',
 ]);
 
