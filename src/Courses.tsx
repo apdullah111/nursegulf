@@ -159,17 +159,14 @@ function CourseCard({ course, onOpen, done }: { course: Course; onOpen: () => vo
         <span className="tag level">{levelLabel(course.level) || 'Course'}</span>
       </div>
       <div className="sch-card-line">
-        <span className="sch-where">{course.provider}</span>
+        <span className="sch-where">{course.providerDisplay || course.provider}</span>
         <span className="tag level">{course.online ? ON : course.country || ON}</span>
         {costTag(course.cost) && <span className="tag pay">{costTag(course.cost)}</span>}
         {done && <span className="tag done">Completed</span>}
       </div>
-      {course.duration && (
-        <span className="sch-dead text plain">
-          <IconClock size={14} stroke={1.9} />
-          <span className="sch-key">{course.duration}</span>
-        </span>
-      )}
+      {/* No hours on the card, by his instruction: the course name and the provider underneath it
+          are the card, and a duration or a CNE count is the thing he asked to stop seeing. The
+          figure is still on the course's own page for a reader who wants it. */}
       {/* The certificate is why most readers open a course at all, so the card answers it without
           the click: the named body, or the plain statement that the file names none. A reader
           never has to assume an accreditation the row does not carry. */}
@@ -441,7 +438,7 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
     .filter((e) => mode === 'all' || (e.mode === 'online' ? 'online' : 'in_person') === mode)
     .filter((e) => country === 'all' || (e.country || ON) === country)
     .filter((e) => !needle || [e.title, e.organiser, e.country, e.city, e.topics.join(' ')].join(' ').toLowerCase().includes(needle))
-    .sort((a, b) => byPrestige(a, b) || (Date.parse(a.starts) || 0) - (Date.parse(b.starts) || 0)), [eventRows, mode, country, needle]);
+    .sort((a, b) => (Date.parse(a.starts) || 0) - (Date.parse(b.starts) || 0)), [eventRows, mode, country, needle]);
 
   const openCourse = !isEvents && openId ? rows.find((c) => c.id === openId) || null : null;
   const openEvent = isEvents && openId ? eventRows.find((e) => e.id === openId) || null : null;
@@ -502,6 +499,13 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
         <h1 className="ui-title">{TITLES[part]}</h1>
         <p className="ui-lede">{part === 'courses' ? coursesSub(courses) : SUBS[part]}</p>
       </div>
+
+      {/* The one sentence the events list owes a reader: these are the events that could be
+          verified, not a claim to cover every country. It sits under the heading and above the
+          filters so it is read before the list rather than after it. */}
+      {part === 'events' && (
+        <p className="events-verified">Verified events with a real page and a real date. This is what could be checked, not every country.</p>
+      )}
 
       {shownTabs.length > 1 && (
         <div className="sec-tabs" data-browse role="tablist" aria-label="Courses, diplomas and events">
