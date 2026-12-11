@@ -1,0 +1,100 @@
+{
+ "built_at": "2026-12-11T03:34:53.628690Z",
+ "country": "EG",
+ "source": "advert pages on the employers' own boards",
+ "full_text": true,
+ "note": "Requirement records for 4 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked. 4 postings are a small sample: this file describes those adverts, not a national standard, and it states no frequency for any requirement.",
+ "postings_with_items": 4,
+ "title_only": 0,
+ "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
+ "postings": [
+  {
+   "key": "EG|andalusia group|er staff nurse|",
+   "posting_id": "eg-andalusia-gr-39b09d6d5c",
+   "id": "eg-andalusia-gr-39b09d6d5c",
+   "title": "ER Staff Nurse",
+   "employer": "Andalusia Group",
+   "city": "",
+   "url": "https://people.andalusiagroup.net/open-vacancies/er-staff-nurse",
+   "posted": "2025-07-28",
+   "spec": "general",
+   "level": "entry",
+   "years": 2,
+   "items": [
+    "cert_infection",
+    "edu_bsn",
+    "sk_ventilator"
+   ],
+   "chars": 5492,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "EG|andalusia group|nicu staff nurse|",
+   "posting_id": "eg-andalusia-gr-03751d1948",
+   "id": "eg-andalusia-gr-03751d1948",
+   "title": "NICU Staff Nurse",
+   "employer": "Andalusia Group",
+   "city": "",
+   "url": "https://people.andalusiagroup.net/open-vacancies/nicu-staff-nurse",
+   "posted": "2025-07-27",
+   "spec": "paeds",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_infection",
+    "cert_iv",
+    "edu_bsn",
+    "cl_paeds",
+    "cl_nicu",
+    "sk_medication"
+   ],
+   "chars": 4194,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "EG|andalusia group|nurse or|",
+   "posting_id": "eg-andalusia-gr-f8f05dd4f2",
+   "id": "eg-andalusia-gr-f8f05dd4f2",
+   "title": "Nurse OR",
+   "employer": "Andalusia Group",
+   "city": "",
+   "url": "https://people.andalusiagroup.net/open-vacancies/nurse-or",
+   "posted": "2025-07-27",
+   "spec": "general",
+   "level": "entry",
+   "years": 2,
+   "items": [
+    "cert_infection",
+    "edu_bsn",
+    "sk_medication"
+   ],
+   "chars": 6181,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "EG|andalusia group|nurse picu|",
+   "posting_id": "eg-andalusia-gr-248cb0fa94",
+   "id": "eg-andalusia-gr-248cb0fa94",
+   "title": "Nurse PICU",
+   "employer": "Andalusia Group",
+   "city": "",
+   "url": "https://people.andalusiagroup.net/open-vacancies/nurse-picu",
+   "posted": "2025-07-27",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_infection",
+    "cert_iv",
+    "edu_bsn",
+    "sk_medication"
+   ],
+   "chars": 3858,
+   "text_source": "advert body",
+   "cv_indexable": true
+  }
+ ]
+}
