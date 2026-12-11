@@ -199,26 +199,6 @@ const Card = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string
   );
 };
 
-/* Signed out, read from the same account layer the header reads (App.tsx reads it the same way).
-   The distinction matters: an answer that has not arrived yet and an answer the reader may not see
-   are different states, and telling a signed-in reader to sign in would be worse than the blank
-   line this replaces. The layer announces itself on ng:auth, and the interval is the same backstop
-   the header keeps for a bundle that never arms. */
-function useSignedOutHere() {
-  const read = () => {
-    const a = typeof window === 'undefined' ? null : (window as any).NurseGulfAuth;
-    return !a || typeof a.phase !== 'function' ? false : a.phase() === 'out';
-  };
-  const [out, setOut] = useState(read);
-  useEffect(() => {
-    const onAuth = () => setOut(read());
-    window.addEventListener('ng:auth', onAuth);
-    const ticker = setInterval(onAuth, 1000);
-    return () => { window.removeEventListener('ng:auth', onAuth); clearInterval(ticker); };
-  }, []);
-  return out;
-}
-
 /* The model answer for each question on screen comes from the account database, one item at a
    time; the component re-renders when it lands. */
 function useInterviewKeys(items: any[]) {
@@ -246,20 +226,13 @@ const QuestionCard = ({ item, index, sources = true }: { item: Item; index: numb
   /* The card renders the item it was handed, and that object is rebuilt on every render, so the key
      has to be put back on it here rather than only when it arrived. */
   hydrateInterviewKey(item);
-  const signedOut = useSignedOutHere();
-  const answer = answerOf(item);
   return (
   <article className="iv-q">
     <h3 className="iv-prompt">
       <span className="iv-qn">{index + 1}</span>
       {item.prompt}
     </h3>
-    {/* The answer is gated on an account, so signed out there is nothing to print. An empty
-        paragraph said nothing about why, which reads as a broken card; the note says it. */}
-    {answer ? <p className="iv-answer">{answer}</p> : null}
-    {!answer && signedOut ? (
-      <p className="iv-answer-note">Reading the model answer needs an account. Sign in to see it.</p>
-    ) : null}
+    <p className="iv-answer">{answerOf(item)}</p>
     {item.why ? <p className="iv-why">{item.why}</p> : null}
     {item.judgment ? <p className="iv-grounds">{item.judgment}</p> : null}
     {sources ? <SourceLine source={item.source} /> : null}
