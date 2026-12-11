@@ -75,17 +75,46 @@ def check_terms(base):
             errs.append(f'{fn}: {len(bad)} row(s) from a board excluded on its terms ({ex})')
     return errs
 
+def tree_sha(base):
+    """A hash of the exact bytes this check just read (owner, 2026-12-11).
+
+    The gate used to be satisfiable by an old tree: build.py ran it against the repo copy, which a
+    person had to refresh first, so a run that forgot to refresh validated yesterday's consistent
+    files and passed. An inconsistent index reached github.io that way. A check that names the tree
+    it checked can be compared with the tree being pushed, so the two cannot be different objects.
+    """
+    import hashlib, glob
+    h = hashlib.sha256()
+    names = ['index.json', 'manifest.json'] + ['countries/' + os.path.basename(f)
+                                               for f in sorted(glob.glob(os.path.join(base, 'countries', '*.json')))]
+    for n in names:
+        try:
+            h.update(n.encode())
+            h.update(open(os.path.join(base, n), 'rb').read())
+        except Exception:
+            h.update(n.encode() + b'missing')
+    return h.hexdigest()
+
+
 def main(argv):
     base = os.path.dirname(os.path.abspath(__file__))
     if '--base' in argv:
         base = argv[argv.index('--base') + 1]
+    expect = None
+    if '--expect-sha' in argv:
+        expect = argv[argv.index('--expect-sha') + 1]
     errs = check(base) + check_terms(base)
     if errs:
         print('feed check FAILED:', file=sys.stderr)
         for e in errs:
             print('  ' + e, file=sys.stderr)
         return 1
-    print('feed check ok: index and country files are one generation, no excluded board in the tree')
+    sha = tree_sha(base)
+    if expect and sha != expect:
+        print('feed check FAILED: this check read a different tree from the one being pushed', file=sys.stderr)
+        print('  checked %s, expected %s' % (sha, expect), file=sys.stderr)
+        return 1
+    print('feed check ok: index and country files are one generation, no excluded board in the tree tree_sha256=%s' % sha)
     return 0
 
 if __name__ == '__main__':

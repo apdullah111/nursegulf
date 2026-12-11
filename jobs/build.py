@@ -2765,4 +2765,8 @@ if __name__=='__main__':
     # Refuse to leave a tree that cannot be published: index and country files from two
     # generations, or a row from a board excluded on its terms (2026-12-09 defect).
     import check_feed
-    sys.exit(check_feed.main([]))
+    # The check runs against the directory emit has just written (owner, 2026-12-11). It used to run
+    # with no --base, which meant the repo copy: a run that had not refreshed it validated yesterday's
+    # consistent files and passed, and an index saying 0 rows beside a country file serving 10 went
+    # out. The gate now reads the bytes it is gating.
+    sys.exit(check_feed.main(['--base', '/downloads/nursegulf']))

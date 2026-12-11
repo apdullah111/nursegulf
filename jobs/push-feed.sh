@@ -28,6 +28,20 @@ push_branch() { # $1 branch, $2 worktree, $3 source dir under branch, $4 label
   cp "$REPO/jobs/index.json" "$REPO/jobs/manifest.json" "$wt/$dest/"
   cp "$REPO"/jobs/countries/*.json "$wt/$dest/countries/"
   if [ -z "$(git -C "$wt" status --porcelain)" ]; then echo "$label: nothing to push"; return 0; fi
+  # The gate reads the bytes being pushed (owner, 2026-12-11). It used to run in build.py with no
+  # --base, which meant the repo copy: a run that had not refreshed it validated yesterday's
+  # consistent files and passed, and an inconsistent index reached github.io that way. Three things
+  # now hold: the staged tree must be the tree that was built, the check must pass on the staged
+  # tree, and the check must report the hash of the staged tree it read.
+  sha_src=$(python3 -c "import sys;sys.path.insert(0,'$REPO/jobs');import check_feed;print(check_feed.tree_sha('$REPO/jobs'))")
+  sha_wt=$(python3 -c "import sys;sys.path.insert(0,'$REPO/jobs');import check_feed;print(check_feed.tree_sha('$wt/$dest'))")
+  if [ "$sha_src" != "$sha_wt" ]; then
+    echo "FAIL $label: staged tree is not the built tree ($sha_wt vs $sha_src)"; return 1
+  fi
+  if ! python3 "$REPO/jobs/check_feed.py" --base "$wt/$dest" --expect-sha "$sha_wt" > /tmp/check-feed-$label.log 2>&1; then
+    echo "FAIL $label: feed check refused the staged tree: $(tail -3 /tmp/check-feed-$label.log | tr '\n' ' ')"; return 1
+  fi
+  echo "$label: check ok on the staged tree $sha_wt"
   git -C "$wt" add "$dest/index.json" "$dest/manifest.json" "$dest/countries" >/dev/null
   git -C "$wt" commit -q -m "jobs: feed $STAMP" || { echo "FAIL commit $br"; return 1; }
   if ! git -C "$wt" push -q origin "HEAD:$br"; then
