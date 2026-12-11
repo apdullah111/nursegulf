@@ -62,15 +62,48 @@ const SourceLine = ({ source }: { source?: SourceRef | null }) => {
 const shownQuestions = (c: Collection) =>
   itemsOf(c).length + (c.reported || []).reduce((n, g) => n + (g.questions || []).length, 0);
 
-const Tile = ({ c, big }: { c: Collection; big?: boolean }) => (
-  <span className={big ? 'iv-tile is-lg' : 'iv-tile'}>
-    {c.logo ? (
-      <img src={logoHref(c)} alt="" loading={big ? 'eager' : 'lazy'} decoding="async" />
-    ) : (
-      <IconBook size={big ? 30 : 24} stroke={1.7} />
-    )}
-  </span>
+/* Two of the rows on the bank open with the same book, so a reader scrolling them reads the same row
+   twice: one is a bank of questions and the other is a licence regime, and neither is a document.
+   Each now says what it holds - a question put to you, and an authority that grants a licence - drawn
+   to the set the tiles already use: a 24 box, stroke 1.7, round caps and joins, currentColor. Both
+   were checked at the 24 px the tile really renders, which is where a cap over a globe collapsed
+   into a lamp and a globe with meridians into a barcode. */
+const GeneralGlyph = ({ size = 24 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7}
+    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z" />
+    <path d="M10.1 9.2a2 2 0 1 1 3.6 1.1c-.6 .8 -1.7 1.1 -1.7 2.3v.2" />
+    <path d="M12 14.9v.01" />
+  </svg>
 );
+const LicensingGlyph = ({ size = 24 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7}
+    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 3l7.5 3v6c0 4.5 -3.2 8.4 -7.5 9.6c-4.3 -1.2 -7.5 -5.1 -7.5 -9.6v-6z" />
+    <circle cx="12" cy="10.9" r="3.7" />
+    <path d="M8.3 10.9h7.4" />
+  </svg>
+);
+
+/* A hospital row shows its own mark when it has one and the book when it has none; the two general
+   rows name their own subject. */
+const rowGlyph = (c: Collection) =>
+  c.id === 'licensing' ? LicensingGlyph : c.id === 'general' ? GeneralGlyph : null;
+
+const Tile = ({ c, big }: { c: Collection; big?: boolean }) => {
+  const Glyph = rowGlyph(c);
+  return (
+    <span className={big ? 'iv-tile is-lg' : 'iv-tile'}>
+      {c.logo ? (
+        <img src={logoHref(c)} alt="" loading={big ? 'eager' : 'lazy'} decoding="async" />
+      ) : Glyph ? (
+        <Glyph size={big ? 30 : 24} />
+      ) : (
+        <IconBook size={big ? 30 : 24} stroke={1.7} />
+      )}
+    </span>
+  );
+};
 
 
 /* A hospital whose hero is its own mark rather than a photograph. A mark dropped into a picture
@@ -186,11 +219,20 @@ const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?
   );
 };
 
+/* The note a general row prints after its count. The licensing row said what it was not, in the
+   same words as the general row above it; it says what it is for instead. */
+const CARD_NOTE: Record<string, string> = {
+  licensing: "the same exam under each country's rules",
+};
+
 const Card = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string) => void }) => {
   const n = itemsOf(c).length;
   const shown = shownQuestions(c);
+  /* Both non-hospital rows are kind 'general', so both printed the general set's own note: true of
+     the first row, and on the second it repeated the first row's words and left the two reading as
+     the same thing twice. A row can say what it is for instead of what it is not. */
   const meta = c.kind === 'general'
-    ? `${shown} questions · general, not one hospital's`
+    ? `${shown} questions · ${CARD_NOTE[c.id] ?? "general, not one hospital's"}`
     : [c.city, shown ? `${shown} questions` : 'Hiring route'].filter(Boolean).join(' · ');
   return (
     <button className="iv-card" onClick={() => go('interview', c.id)}>
