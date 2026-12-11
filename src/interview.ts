@@ -402,11 +402,27 @@ export function ensureInterviewKeys(items: any[]): Promise<void> {
     want.push(it);
   }
   if (!want.length) return Promise.resolve();
-  const each = () => Promise.all(want.map((it) => ensureInterviewKey(it))).then(() => undefined);
+  /* A card asks for its own key the moment it mounts, which is before this answer arrives. Without a
+     pending entry for each id, that per-card call was a second request for a key this call was
+     already fetching: a fifty-question collection fired fifty ng_reveal calls alongside the one
+     ng_reveal_many, for content the served HTML already carries. Register this promise as each
+     item's pending request, so a card's call returns it instead of firing. */
+  let batch: Promise<void>;
+  const clearPending = () => {
+    for (const it of want) {
+      const id = interviewKeyOf(it);
+      if (ikeyPending.get(id) === batch) ikeyPending.delete(id);
+    }
+  };
+  const eachOf = (list: any[]) => {
+    clearPending();
+    return Promise.all(list.map((it) => ensureInterviewKey(it))).then(() => undefined);
+  };
+  const each = () => eachOf(want);
   if (batchUnavailable) return each();
   const api = ikeyEndpoint();
   const url = api.url.replace(/\/ng_reveal$/, '/ng_reveal_many');
-  return fetch(url, {
+  batch = fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', apikey: api.anon, Authorization: 'Bearer ' + (api.token || api.anon) },
     body: JSON.stringify({ p_items: want.map(interviewKeyOf) }),
@@ -439,13 +455,21 @@ export function ensureInterviewKeys(items: any[]): Promise<void> {
       }
       scheduleKeyNotify();
       /* A row the batch did not answer is asked for on its own, so one refusal cannot blank a card. */
-      return missing.length ? Promise.all(missing.map((it) => ensureInterviewKey(it))).then(() => undefined) : undefined;
+      return missing.length ? eachOf(missing) : undefined;
     })
     /* A rejected fetch is not the batch being absent, but the page still has to get its answers.
        Falling back to one request per item is what a 404 does, and it is the only safe reading of a
        network failure here: fifty small requests are better than a card with nothing behind it.
        Without this the batch's error was swallowed and every card on the page stayed empty. */
-    .catch(() => each());
+    .catch(() => each())
+    /* The pending entries exist only for the length of this call: a key that never arrived must be
+       askable again by the next render, or one failed batch blanks the page for the session. */
+    .then(() => { clearPending(); });
+  for (const it of want) {
+    const id = interviewKeyOf(it);
+    if (!ikeyPending.has(id)) ikeyPending.set(id, batch);
+  }
+  return batch;
 }
 
 export function ensureInterviewKey(item: any): Promise<void> {
