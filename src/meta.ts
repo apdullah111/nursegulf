@@ -113,7 +113,7 @@ const APP: Record<string, Meta> = {
   },
   diplomas: {
     title: 'Professional diplomas · NurseGulf',
-    desc: "Nursing diplomas and postgraduate programmes from the site's own feed, with the awarding body, the cost and the deadline.",
+    desc: 'There are no free postgraduate nursing diplomas here yet, and that is deliberate: every one we checked charges tuition. What is free is the courses, where the certificate comes from the issuer.',
   },
   credits: {
     title: 'Credits: what NurseGulf is built on · NurseGulf',
