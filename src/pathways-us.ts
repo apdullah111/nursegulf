@@ -8,6 +8,12 @@ import type { Page } from './pathways';
  */
 export const usPage: Page = {
   id: 'nclex',
+  /* The U.S. order is the order of seven of its sections: state board, TruMerit, English, the
+     NCLEX itself, VisaScreen, immigration, the licence. Listed rather than derived, because the
+     page also holds sections that are not steps. One step per section is the granularity that
+     fits in a head; one per line inside them would be forty steps and the reference document
+     again. */
+  planProcedure: { sections: ['board', 'trumerit', 'english', 'nclex', 'visascreen', 'immigration', 'licence'] },
   kicker: 'United States · NCLEX-RN',
   title: 'The U.S. licence, from the state board to the visa: what actually gates you',
   lede:

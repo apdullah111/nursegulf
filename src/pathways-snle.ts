@@ -8,6 +8,7 @@ import type { Page } from './pathways';
  */
 export const snlePage: Page = {
   id: 'snle',
+  planProcedure: { section: 'sequence' },
   kicker: 'Saudi Arabia · SNLE',
   title: 'From the Egyptian licence to a Saudi licence: the SNLE path, step by step',
   lede:

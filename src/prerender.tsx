@@ -11,6 +11,7 @@ import { ENTRIES as CREDIT_ENTRIES } from './Credits';
  */
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PathwayPage, PathwaysHub, PATHWAY_PAGES } from './pathways';
+import { Plan } from './Plan';
 import { Home } from './App';
 import { Documents } from './Documents';
 import { Ready } from './Ready';
@@ -158,6 +159,10 @@ function routeBody(id: string, summary?: any): string | null {
   /* The report with no sitting: it renders the explanation of what it does, which is what a
      crawler and a first-time visitor should see. A verdict needs a result held in memory. */
   if (id === 'ready') return staticNav('ready') + renderToStaticMarkup(<Ready bank={null} result={null} go={noop} />);
+  /* The builder with no answers: the three questions and the paragraph that says what a plan is
+     composed from. A plan needs answers, and answers live in the query string, so the served page
+     is the questions - which is exactly what a reader arriving cold should get. */
+  if (id === 'plan') return staticNav('plan') + renderToStaticMarkup(<Plan onGo={noop} />);
   if (id === 'interview') return staticNav('interview') + renderToStaticMarkup(<Interview initial={INTERVIEW_BANK as any} go={noop} />);
   if (id.startsWith('interview/')) {
     const one = (INTERVIEW_BANK as any).collections.find((c: any) => c.id === id.slice('interview/'.length));
@@ -276,5 +281,6 @@ export const PRERENDER_ROUTES: { id: string; path: string }[] = [
     .map((c: any) => ({ id: `interview/${c.id}`, path: `interview/${c.id}` })),
   ...Object.keys(FEED_PAGES).map((id) => ({ id, path: id })),
   ...PATHWAY_PAGES.map((p) => ({ id: p.id, path: `pathway/${p.id}` })),
+  { id: 'plan', path: 'plan' },
   { id: 'ready', path: 'ready' },
 ];

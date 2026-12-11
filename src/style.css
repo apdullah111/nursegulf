@@ -1107,3 +1107,48 @@ body.exam-live .ng-auth-user{display:none !important}
 .route-more{margin:6px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:var(--fs-micro);color:var(--ink-3)}
 .filter-note{margin:4px 0 8px;font-size:var(--fs-small);line-height:1.6;color:var(--ink-2);max-width:78ch}
 .filter-note b{color:var(--ink-1, var(--ink))}
+
+/* ---- the plan page ----------------------------------------------------------------------------
+   Nothing new in type or colour: the headings are the site's section heading step, the chips are
+   the existing pill shape and the cards the existing surface. A plan page that needed its own
+   visual language would be a plan page that does not belong here. */
+.plan-page{max-width:900px}
+.plan-q{margin:22px 0 0}
+.plan-q-h{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:20px;line-height:27px;font-weight:800;letter-spacing:-.4px}
+.plan-q-n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;border-radius:var(--r-pill);background:rgba(45,212,191,.16);border:1px solid rgba(45,212,191,.34);color:#5eead4;font-size:12px;font-weight:800}
+.plan-chips{display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:720px){.plan-chips{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.plan-chips{grid-template-columns:repeat(3,1fr)}}
+.plan-chip{display:grid;gap:3px;justify-items:start;text-align:start;padding:12px 14px;border-radius:var(--r-3);background:var(--surface);border:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;transition:border-color .18s,background .18s}
+.plan-chip:hover{border-color:rgba(45,212,191,.45);background:rgba(255,255,255,.05)}
+.plan-chip.on{border-color:rgba(45,212,191,.6);background:rgba(45,212,191,.08)}
+.plan-chip b{font-size:15px;line-height:20px;font-weight:700}
+.plan-chip span{font-size:12px;line-height:17px;color:var(--ink-3)}
+.plan-wait{margin:18px 0 0;font-size:13px;color:var(--ink-3)}
+.plan-refusal{margin:22px 0 0;padding:16px 18px;border-radius:var(--r-4);border:1px solid rgba(248,113,113,.34);background:rgba(248,113,113,.07);display:grid;gap:10px;justify-items:start}
+.plan-refusal-h{margin:0;font-size:20px;line-height:27px;font-weight:800;letter-spacing:-.4px}
+.plan-refusal p{margin:0;font-size:15px;line-height:22px;color:var(--ink-2)}
+.plan-out{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.plan-out-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.plan-out-head h2{margin:0;font-size:20px;line-height:27px;font-weight:800;letter-spacing:-.4px}
+.plan-out-from{margin:6px 0 16px;font-size:12px;line-height:17px;color:var(--ink-3)}
+.plan-prereq{margin:0 0 16px;padding:14px 16px;border-radius:var(--r-4);border:1px solid rgba(245,183,97,.32);background:rgba(245,183,97,.07)}
+.plan-prereq h3{margin:0 0 4px;font-size:13px;line-height:18px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:#f5b761}
+.plan-prereq p{margin:0;font-size:13px;line-height:19px;color:var(--ink-2)}
+.plan-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:none}
+.plan-step{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px 16px;border-radius:var(--r-4);background:var(--surface);border:1px solid var(--line)}
+.plan-step-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:var(--r-pill);background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.3);color:#5eead4;font-size:12px;font-weight:800}
+.plan-step-body h3{margin:0 0 3px;font-size:15px;line-height:20px;font-weight:700}
+.plan-step-body p{margin:0;font-size:13px;line-height:19px;color:var(--ink-2)}
+.plan-step-gap{margin-top:6px!important;color:#f5b761!important;font-size:12px!important}
+.plan-step-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.plan-step-go{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#5eead4;text-decoration:none}
+.plan-step-go:hover{text-decoration:underline}
+.plan-step-checked{font-size:11px;color:var(--ink-3)}
+.plan-standing{margin:16px 0 0;font-size:11px;line-height:16px;color:var(--ink-3);max-width:70ch}
+.plan-what{margin:12px 0 0;font-size:13px;line-height:20px;color:var(--ink-2);max-width:78ch}
+.plan-notes{margin:16px 0 0;padding:14px 16px;border-radius:var(--r-4);border:1px solid var(--line);background:var(--surface-2)}
+.plan-notes h3{margin:0 0 6px;font-size:13px;line-height:18px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-3)}
+.plan-notes p{margin:0 0 6px;font-size:13px;line-height:19px;color:var(--ink-2)}
+.plan-notes p:last-child{margin-bottom:0}
+.plan-notes b{color:var(--ink)}

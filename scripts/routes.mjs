@@ -66,6 +66,9 @@ export const ROUTES = [
   { id: 'india', path: 'pathway/india', priority: '0.8', changefreq: 'monthly' },
   /* The Gulf Ready report. Public as a page because it explains the product, but it renders a
      verdict only from a sitting held in memory, so a crawler sees the explanation and no scores. */
+  /* A builder, but a page a reader lands on from a shared link, so it needs its own HTML: the
+     answers live in the query string and the shell has to answer 200 before the app runs. */
+  { id: 'plan', path: 'plan', priority: '0.8', changefreq: 'monthly' },
   { id: 'ready', path: 'ready', priority: '0.8', changefreq: 'monthly' },
 ];
 
