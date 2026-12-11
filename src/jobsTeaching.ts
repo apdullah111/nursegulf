@@ -118,6 +118,10 @@ export function normaliseTeaching(raw: any): { doc: TeachingDoc; skipped: number
       department: str(j?.department),
       eligibility: str(j?.eligibility),
       qualification: str(j?.qualification),
+      /* The flag has to be carried into the row or the page cannot write the sentence: the type
+         alone renders nothing, which is how the first cut of this shipped - typed, printed in the
+         JSX, and never once shown, because this mapper is what the page actually reads. */
+      pool: j?.pool === true,
     });
   }
 
