@@ -1,10 +1,10 @@
 {
- "built_at": "2026-12-11T17:33:35.911374Z",
+ "built_at": "2026-12-11T03:31:28.041680Z",
  "country": "AU",
- "source": "advert pages on the employers' own boards; 4 of 461 read earlier and not re-read in this build",
+ "source": "advert pages on the employers' own boards",
  "full_text": false,
- "note": "461 postings recorded for this country. 457 were read from their own advert text and 351 of those carry requirement items. 106 were read and the advert stated no requirement we could assign, so they carry no items. 4 of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read. A posting with no record here cannot be ranked.",
- "postings_with_items": 353,
+ "note": "461 postings recorded for this country. 461 were read from their own advert text and 354 of those carry requirement items. 107 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
+ "postings_with_items": 354,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
@@ -2584,7 +2584,7 @@
     "edu_diploma",
     "sk_emr"
    ],
-   "chars": 8447,
+   "chars": 8437,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2976,7 +2976,7 @@
    "items": [
     "cl_theatre"
    ],
-   "chars": 855,
+   "chars": 7079,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2993,7 +2993,26 @@
    "level": "specialist",
    "years": null,
    "items": [],
-   "chars": 905,
+   "chars": 7175,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "AU|child and adolescent health service|registered nurse|king edward memorial hospital perth children s hospital",
+   "posting_id": "au-search-jobs-67ea129a2f",
+   "id": "au-search-jobs-67ea129a2f",
+   "title": "Registered Nurse",
+   "employer": "Child and Adolescent Health Service",
+   "city": "King Edward Memorial Hospital & Perth Children's Hospital",
+   "url": "https://search.jobs.wa.gov.au/jobs/registered-nurse-perth-metropolitan-western-australia-australia-b738128e-e382-4c5a-85e0-98fb94514fc0",
+   "posted": "2026-11-27",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "soft_shift"
+   ],
+   "chars": 12567,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3048,6 +3067,25 @@
      "posted": "2026-12-06"
     }
    ]
+  },
+  {
+   "key": "AU|south metropolitan health service|nurse unit manager trauma rehabilitation|murdoch",
+   "posting_id": "au-search-jobs-4d177e7f35",
+   "id": "au-search-jobs-4d177e7f35",
+   "title": "Nurse Unit Manager - Trauma Rehabilitation",
+   "employer": "South Metropolitan Health Service",
+   "city": "Murdoch",
+   "url": "https://search.jobs.wa.gov.au/jobs/nurse-unit-manager-trauma-rehabilitation-perth-metropolitan-western-australia-australia",
+   "posted": "2026-11-27",
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "sk_wound"
+   ],
+   "chars": 8756,
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "AU|ramsay health care|perioperative anaesthetic nurse|windsor",
@@ -3285,11 +3323,10 @@
    "level": "entry",
    "years": null,
    "items": [
-    "cert_iv",
     "cl_mental",
-    "sk_triage"
+    "sk_wound"
    ],
-   "chars": 9147,
+   "chars": 10684,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3306,10 +3343,9 @@
    "level": "entry",
    "years": null,
    "items": [
-    "cert_iv",
-    "sk_triage"
+    "sk_wound"
    ],
-   "chars": 9147,
+   "chars": 10730,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3326,11 +3362,10 @@
    "level": "advanced",
    "years": null,
    "items": [
-    "cert_iv",
     "cl_midwifery",
-    "sk_triage"
+    "sk_wound"
    ],
-   "chars": 9147,
+   "chars": 10269,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3479,9 +3514,10 @@
    "level": "entry",
    "years": null,
    "items": [
+    "cert_iv",
     "cl_cardiac"
    ],
-   "chars": 442,
+   "chars": 5695,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5371,11 +5407,11 @@
    "posted": "2026-11-12",
    "spec": "periop_other",
    "level": "entry",
-   "years": null,
+   "years": 2,
    "items": [
     "cl_cardiac"
    ],
-   "chars": 432,
+   "chars": 4715,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5390,11 +5426,11 @@
    "posted": "2026-11-12",
    "spec": "theatre",
    "level": "entry",
-   "years": null,
+   "years": 2,
    "items": [
     "cl_theatre"
    ],
-   "chars": 462,
+   "chars": 4663,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5411,11 +5447,10 @@
    "level": "entry",
    "years": null,
    "items": [
-    "cert_iv",
     "cl_midwifery",
-    "sk_triage"
+    "sk_wound"
    ],
-   "chars": 9147,
+   "chars": 9534,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5447,9 +5482,11 @@
    "posted": "2026-11-11",
    "spec": "general",
    "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 462,
+   "years": 2,
+   "items": [
+    "sk_ventilator"
+   ],
+   "chars": 5206,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5504,7 +5541,7 @@
    "items": [
     "sk_ventilator"
    ],
-   "chars": 7410,
+   "chars": 7506,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6099,6 +6136,23 @@
    "cv_indexable": true
   },
   {
+   "key": "AU|wa country health service|enrolled nurse|various locations across country regional western australia",
+   "posting_id": "au-search-jobs-aa74bf60fc",
+   "id": "au-search-jobs-aa74bf60fc",
+   "title": "Enrolled Nurse",
+   "employer": "WA Country Health Service",
+   "city": "Various Locations Across Country/Regional Western Australia",
+   "url": "https://search.jobs.wa.gov.au/jobs/enrolled-nurse-great-southern-region-western-australia-australia-kimberley-region-mid-west-region-pilbara-region-south-west-region-wheatbelt-region-goldfields-esperance-region",
+   "posted": "2026-09-13",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 10857,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "AU|sa health|assistant in nursing midwifery port lincoln hospital casual talent pool|eyre and western",
    "posting_id": "au-careers-page-291d91862f",
    "id": "au-careers-page-291d91862f",
@@ -6397,6 +6451,23 @@
     "sk_wound"
    ],
    "chars": 8591,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "AU|wa country health service|clinical nurse|various locations across country regional western australia",
+   "posting_id": "au-search-jobs-9cf4b6e55e",
+   "id": "au-search-jobs-9cf4b6e55e",
+   "title": "Clinical Nurse",
+   "employer": "WA Country Health Service",
+   "city": "Various Locations Across Country/Regional Western Australia",
+   "url": "https://search.jobs.wa.gov.au/jobs/clinical-nurse-great-southern-region-western-australia-australia-kimberley-region-mid-west-region-pilbara-region-south-west-region-wheatbelt-region-goldfields-esperance-region",
+   "posted": "2026-07-13",
+   "spec": "general",
+   "level": "entry",
+   "years": 10,
+   "items": [],
+   "chars": 11364,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7790,10 +7861,10 @@
    "level": "entry",
    "years": null,
    "items": [
-    "cert_iv",
-    "sk_triage"
+    "cl_icu",
+    "sk_wound"
    ],
-   "chars": 9147,
+   "chars": 9208,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7954,9 +8025,10 @@
    "level": "entry",
    "years": null,
    "items": [
+    "cert_acls",
     "cl_theatre"
    ],
-   "chars": 1227,
+   "chars": 7643,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7973,9 +8045,10 @@
    "level": "entry",
    "years": null,
    "items": [
+    "cert_acls",
     "cl_theatre"
    ],
-   "chars": 1227,
+   "chars": 7604,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -8583,7 +8656,7 @@
    "level": "advanced",
    "years": null,
    "items": [],
-   "chars": 6801,
+   "chars": 6799,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -8849,82 +8922,6 @@
    "chars": 5658,
    "text_source": "advert body",
    "cv_indexable": true
-  },
-  {
-   "key": "AU|child and adolescent health service|registered nurse|king edward memorial hospital perth children s hospital",
-   "posting_id": "au-search-jobs-67ea129a2f",
-   "id": "au-search-jobs-67ea129a2f",
-   "title": "Registered Nurse",
-   "employer": "Child and Adolescent Health Service",
-   "city": "King Edward Memorial Hospital & Perth Children's Hospital",
-   "url": "https://search.jobs.wa.gov.au/jobs/registered-nurse-perth-metropolitan-western-australia-australia-b738128e-e382-4c5a-85e0-98fb94514fc0",
-   "posted": "2026-11-27",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "soft_shift"
-   ],
-   "chars": 12567,
-   "text_source": "carried forward, not re-read in this build (was: advert body)",
-   "cv_indexable": true,
-   "not_reread": "2026-12-11"
-  },
-  {
-   "key": "AU|south metropolitan health service|nurse unit manager trauma rehabilitation|murdoch",
-   "posting_id": "au-search-jobs-4d177e7f35",
-   "id": "au-search-jobs-4d177e7f35",
-   "title": "Nurse Unit Manager - Trauma Rehabilitation",
-   "employer": "South Metropolitan Health Service",
-   "city": "Murdoch",
-   "url": "https://search.jobs.wa.gov.au/jobs/nurse-unit-manager-trauma-rehabilitation-perth-metropolitan-western-australia-australia",
-   "posted": "2026-11-27",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "sk_wound"
-   ],
-   "chars": 8756,
-   "text_source": "carried forward, not re-read in this build (was: advert body)",
-   "cv_indexable": true,
-   "not_reread": "2026-12-11"
-  },
-  {
-   "key": "AU|wa country health service|enrolled nurse|various locations across country regional western australia",
-   "posting_id": "au-search-jobs-aa74bf60fc",
-   "id": "au-search-jobs-aa74bf60fc",
-   "title": "Enrolled Nurse",
-   "employer": "WA Country Health Service",
-   "city": "Various Locations Across Country/Regional Western Australia",
-   "url": "https://search.jobs.wa.gov.au/jobs/enrolled-nurse-great-southern-region-western-australia-australia-kimberley-region-mid-west-region-pilbara-region-south-west-region-wheatbelt-region-goldfields-esperance-region",
-   "posted": "2026-09-13",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 10857,
-   "text_source": "carried forward, not re-read in this build (was: advert body)",
-   "cv_indexable": true,
-   "not_reread": "2026-12-11"
-  },
-  {
-   "key": "AU|wa country health service|clinical nurse|various locations across country regional western australia",
-   "posting_id": "au-search-jobs-9cf4b6e55e",
-   "id": "au-search-jobs-9cf4b6e55e",
-   "title": "Clinical Nurse",
-   "employer": "WA Country Health Service",
-   "city": "Various Locations Across Country/Regional Western Australia",
-   "url": "https://search.jobs.wa.gov.au/jobs/clinical-nurse-great-southern-region-western-australia-australia-kimberley-region-mid-west-region-pilbara-region-south-west-region-wheatbelt-region-goldfields-esperance-region",
-   "posted": "2026-07-13",
-   "spec": "general",
-   "level": "entry",
-   "years": 10,
-   "items": [],
-   "chars": 11364,
-   "text_source": "carried forward, not re-read in this build (was: advert body)",
-   "cv_indexable": true,
-   "not_reread": "2026-12-11"
   }
  ]
 }

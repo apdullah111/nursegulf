@@ -1,10 +1,10 @@
 {
- "built_at": "2026-12-11T17:47:52.139179Z",
+ "built_at": "2026-12-11T03:35:21.808365Z",
  "country": "NZ",
  "source": "advert pages on the employers' own boards",
  "full_text": false,
- "note": "235 postings recorded for this country. 235 were read from their own advert text and 159 of those carry requirement items. 76 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
- "postings_with_items": 159,
+ "note": "235 postings recorded for this country. 235 were read from their own advert text and 171 of those carry requirement items. 64 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
+ "postings_with_items": 171,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
@@ -305,11 +305,9 @@
    "posted": "2026-12-11",
    "spec": "mental",
    "level": "advanced",
-   "years": 5,
-   "items": [
-    "cl_mental"
-   ],
-   "chars": 6004,
+   "years": null,
+   "items": [],
+   "chars": 1008,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1315,8 +1313,11 @@
    "spec": "icu",
    "level": "entry",
    "years": null,
-   "items": [],
-   "chars": 1008,
+   "items": [
+    "cl_icu",
+    "sk_ventilator"
+   ],
+   "chars": 4714,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1477,9 +1478,9 @@
    "posted": "2026-12-07",
    "spec": "general",
    "level": "entry",
-   "years": null,
+   "years": 2,
    "items": [],
-   "chars": 1008,
+   "chars": 3785,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1647,7 +1648,7 @@
    "items": [
     "cl_theatre"
    ],
-   "chars": 4768,
+   "chars": 4798,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1666,7 +1667,7 @@
    "items": [
     "cl_theatre"
    ],
-   "chars": 4768,
+   "chars": 4798,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2411,7 +2412,7 @@
     "cl_community",
     "sk_wound"
    ],
-   "chars": 6641,
+   "chars": 5766,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2468,7 +2469,7 @@
     "cl_community",
     "sk_wound"
    ],
-   "chars": 6641,
+   "chars": 5766,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2618,8 +2619,12 @@
    "spec": "community",
    "level": "entry",
    "years": null,
-   "items": [],
-   "chars": 1008,
+   "items": [
+    "cl_community",
+    "sk_wound",
+    "sk_medication"
+   ],
+   "chars": 4426,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2635,8 +2640,10 @@
    "spec": "general",
    "level": "entry",
    "years": null,
-   "items": [],
-   "chars": 1008,
+   "items": [
+    "soft_shift"
+   ],
+   "chars": 5052,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2712,8 +2719,10 @@
    "spec": "general",
    "level": "entry",
    "years": null,
-   "items": [],
-   "chars": 1008,
+   "items": [
+    "soft_shift"
+   ],
+   "chars": 5042,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3385,9 +3394,11 @@
    "posted": "2026-11-27",
    "spec": "mental",
    "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 1008,
+   "years": 2,
+   "items": [
+    "cl_mental"
+   ],
+   "chars": 5415,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3423,7 +3434,7 @@
    "level": "specialist",
    "years": null,
    "items": [],
-   "chars": 1008,
+   "chars": 6621,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3535,7 +3546,7 @@
    "items": [
     "cl_mental"
    ],
-   "chars": 4982,
+   "chars": 4980,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -3566,7 +3577,7 @@
    "items": [
     "cl_mental"
    ],
-   "chars": 4982,
+   "chars": 4980,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -3597,7 +3608,7 @@
    "items": [
     "cl_mental"
    ],
-   "chars": 4982,
+   "chars": 4980,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
@@ -3717,9 +3728,12 @@
    "posted": "2026-11-20",
    "spec": "community",
    "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 1008,
+   "years": 5,
+   "items": [
+    "edu_postbasic",
+    "cl_community"
+   ],
+   "chars": 4040,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3770,9 +3784,11 @@
    "posted": "2026-11-19",
    "spec": "paeds",
    "level": "advanced",
-   "years": null,
-   "items": [],
-   "chars": 1008,
+   "years": 5,
+   "items": [
+    "cl_paeds"
+   ],
+   "chars": 4598,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3848,8 +3864,10 @@
    "spec": "renal",
    "level": "entry",
    "years": null,
-   "items": [],
-   "chars": 1008,
+   "items": [
+    "cl_dialysis"
+   ],
+   "chars": 5639,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3939,8 +3957,10 @@
    "spec": "general",
    "level": "advanced",
    "years": null,
-   "items": [],
-   "chars": 1008,
+   "items": [
+    "edu_postbasic"
+   ],
+   "chars": 5560,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4013,8 +4033,10 @@
    "spec": "ed",
    "level": "entry",
    "years": null,
-   "items": [],
-   "chars": 1008,
+   "items": [
+    "cl_ed"
+   ],
+   "chars": 4795,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4030,8 +4052,10 @@
    "spec": "ed",
    "level": "entry",
    "years": null,
-   "items": [],
-   "chars": 1008,
+   "items": [
+    "cl_ed"
+   ],
+   "chars": 4772,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4223,9 +4247,11 @@
    "posted": "2026-10-28",
    "spec": "mental",
    "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 1008,
+   "years": 2,
+   "items": [
+    "cl_mental"
+   ],
+   "chars": 4994,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4282,8 +4308,10 @@
    "spec": "mental",
    "level": "entry",
    "years": null,
-   "items": [],
-   "chars": 1008,
+   "items": [
+    "cl_mental"
+   ],
+   "chars": 4713,
    "text_source": "advert body",
    "cv_indexable": true
   },
