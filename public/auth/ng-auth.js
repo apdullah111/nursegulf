@@ -1664,8 +1664,14 @@
     if (!raw) {
       try { raw = String(location.pathname || '').replace(/^.*?\/nursegulf\//, ''); } catch (e) { raw = ''; }
     }
-    raw = raw.replace(/\/+$/, '').toLowerCase();
-    return raw.split('/')[0] || '';
+    /* Leading slashes are not a segment. On pages.dev the path is '/plan/', so the prefix strip
+       above does not match, the split gives ['', 'plan'] and the first segment was the empty string -
+       routeName() returned '' for every route on that host, gatedHere() was true everywhere, and the
+       route exemptions below never matched. github.io hid it because '/nursegulf/plan/' strips to
+       'plan'. Strip both ends and drop empty segments, so '/plan/' and '/nursegulf/plan/' both give
+       'plan'. */
+    raw = raw.replace(/^\/+/, '').replace(/\/+$/, '').toLowerCase();
+    return raw.split('/').filter(Boolean)[0] || '';
   }
 
   /* The allowance is the answers this browser has recorded, which is exactly
