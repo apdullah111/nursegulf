@@ -191,7 +191,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     if (ended || intro || state.phase !== 'exam') return;
     if (left > 0) return;
     if (block === 0 && twoBlocks) startBreak();
-    else finishNow('timeout');
+    else endSection('timeout');
   }, [left, state.phase, intro, ended]);
 
   // the break pool runs down on its own; when it empties, block two starts and the overrun
@@ -289,6 +289,14 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
   const back = () => { if (localIndex > 0) goTo(localIndex - 1); };
   const next = () => { if (localIndex < blockItems.length - 1) goTo(localIndex + 1); };
   const toggleFlag = () => { if (item) update({ flags: { ...state.flags, [item.id]: !state.flags[item.id] } }); };
+
+  /* One way to end the section, called by the clock and by the confirm buttons alike. Two entry
+     points that each decide for themselves is how a dialog button can end up declining while the
+     clock submits cleanly; with one function there is nothing for them to disagree about. */
+  const endSection = (reason: 'submitted' | 'timeout') => {
+    if (reason === 'submitted' && block === 0 && twoBlocks) startBreak();
+    else finishNow(reason);
+  };
 
   const finishSection = () => {
     if (block === 0 && twoBlocks) startBreak();
@@ -612,7 +620,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
         </div>
       )}
 
-      {dialog && dialogOverlay()}
+      {dialog && <React.Fragment key={dialog}>{dialogOverlay()}</React.Fragment>}
       {prefs && preferencesOverlay()}
       {helpOpen && helpOverlay()}
     </div>
@@ -639,7 +647,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
               <p>Are you sure you would like to <b>finish this section</b>?</p>
               {yes('Yes, I would like to finish this section', () => {
                 if (unanswered > 0 || flagged > 0) setDialog('sec2');
-                else { setDialog(null); finishSection(); }
+                else { setDialog(null); endSection('submitted'); }
               }, 'tick')}
               {yes('No, I would like to return to this section', () => setDialog(null), 'cross')}
             </div>
@@ -663,7 +671,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
               </p>
               <div className="sn-dlg-row">
                 {yes('Cancel', () => setDialog(null), 'cross')}
-                {yes('Finish Section', () => { setDialog(null); finishSection(); }, 'tick')}
+                {yes('Finish Section', () => { setDialog(null); endSection('submitted'); }, 'tick')}
               </div>
             </div>
           </div>
