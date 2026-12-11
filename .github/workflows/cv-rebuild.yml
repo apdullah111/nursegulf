@@ -40,6 +40,7 @@ on:
   push:
     paths:
       - 'cv/rebuild.py'
+      - 'cv/vocabulary.json'
       - '.github/workflows/cv-rebuild.yml'
 
 permissions:
