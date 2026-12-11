@@ -1,10 +1,10 @@
 {
- "built_at": "2026-12-11T16:38:29.235545Z",
+ "built_at": "2026-12-11T03:34:59.792647Z",
  "country": "IE",
- "source": "advert pages on the employers' own boards; 13 of 41 are the board's summary page, the advert itself being behind a JavaScript application form",
+ "source": "advert pages on the employers' own boards",
  "full_text": false,
- "note": "41 postings recorded for this country. 28 were read from their own advert text and 23 of those carry requirement items. 5 were read and the advert stated no requirement we could assign, so they carry no items. 13 were read on the board's own page, which carries the post's grade, category and location and links the advert itself to a JavaScript application form at api.occupop.com, careers-hsedne.icims.com, www.rezoomo.com that was not read. 5 of those records carry items that page alone supports, so their items are thin and they are not indexed for ranking. A posting with no record here cannot be ranked.",
- "postings_with_items": 28,
+ "note": "41 postings recorded for this country. 41 were read from their own advert text and 19 of those carry requirement items. 22 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
+ "postings_with_items": 19,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
@@ -22,9 +22,8 @@
    "years": null,
    "items": [],
    "chars": 2040,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/r.jsp?p=5624"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|residential leader mflwmrl002|westmeath",
@@ -54,12 +53,13 @@
    "posted": "2026-12-09",
    "spec": "general",
    "level": "advanced",
-   "years": null,
+   "years": 5,
    "items": [
-    "lang_english"
+    "reg_nmbi_ie",
+    "cert_iv"
    ],
-   "chars": 5681,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "chars": 3463,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -73,12 +73,10 @@
    "posted": "2026-12-09",
    "spec": "general",
    "level": "entry",
-   "years": 5,
-   "items": [
-    "reg_nmbi_ie"
-   ],
-   "chars": 8102,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "years": null,
+   "items": [],
+   "chars": 2151,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -92,12 +90,10 @@
    "posted": "2026-12-09",
    "spec": "general",
    "level": "entry",
-   "years": 1,
-   "items": [
-    "reg_nmbi_ie"
-   ],
-   "chars": 8322,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "years": null,
+   "items": [],
+   "chars": 2195,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -113,14 +109,10 @@
    "level": "specialist",
    "years": null,
    "items": [
-    "reg_nmbi_ie",
-    "edu_bsn",
-    "edu_masters",
-    "cl_mental",
-    "lang_english"
+    "cl_mental"
    ],
-   "chars": 8816,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "chars": 1671,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -137,9 +129,8 @@
    "years": null,
    "items": [],
    "chars": 1906,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5820/enhanced-nurse-general/job?mode=view"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|advanced nurse practitioner candidate canp in diabetes 107479|dublin south",
@@ -153,13 +144,9 @@
    "spec": "general",
    "level": "specialist",
    "years": null,
-   "items": [
-    "reg_nmbi_ie",
-    "edu_bsn",
-    "lang_english"
-   ],
-   "chars": 9433,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "items": [],
+   "chars": 1560,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -176,9 +163,8 @@
    "years": null,
    "items": [],
    "chars": 2934,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/company/community-healthcare-mid-west/jobs/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager 2 neoc clinical hub manager nrs15661|dublin",
@@ -208,14 +194,10 @@
    "posted": "2026-12-08",
    "spec": "general",
    "level": "advanced",
-   "years": 5,
-   "items": [
-    "reg_nmbi_ie",
-    "cert_iv",
-    "lang_english"
-   ],
-   "chars": 3690,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "years": null,
+   "items": [],
+   "chars": 1729,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -253,8 +235,8 @@
    "items": [
     "cl_mental"
    ],
-   "chars": 5997,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "chars": 2471,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -269,11 +251,9 @@
    "spec": "general",
    "level": "advanced",
    "years": null,
-   "items": [
-    "lang_english"
-   ],
-   "chars": 3042,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "items": [],
+   "chars": 1792,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -289,11 +269,10 @@
    "level": "advanced",
    "years": null,
    "items": [
-    "cl_theatre",
-    "lang_english"
+    "cl_theatre"
    ],
-   "chars": 3262,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "chars": 1746,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -308,12 +287,9 @@
    "spec": "general",
    "level": "entry",
    "years": null,
-   "items": [
-    "reg_nmbi_ie",
-    "lang_english"
-   ],
-   "chars": 8985,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "items": [],
+   "chars": 1630,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -330,9 +306,8 @@
    "years": null,
    "items": [],
    "chars": 2752,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5721/job"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|community mental health nurse lucdec2602|dublin south",
@@ -351,9 +326,8 @@
     "cl_mental"
    ],
    "chars": 4580,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at api.occupop.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://api.occupop.com/job/application/community-mental-health-nurse-e73f6"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager 1 specialist spinal services 107349|dublin south",
@@ -366,13 +340,10 @@
    "posted": "2026-12-03",
    "spec": "general",
    "level": "specialist",
-   "years": 1,
-   "items": [
-    "reg_nmbi_ie",
-    "lang_english"
-   ],
-   "chars": 6467,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "years": null,
+   "items": [],
+   "chars": 1562,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -389,9 +360,8 @@
    "years": null,
    "items": [],
    "chars": 1921,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5692/job"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|nurse practice development coordinator nrs15650|dublin",
@@ -423,13 +393,10 @@
    "level": "advanced",
    "years": null,
    "items": [
-    "reg_nmbi_ie",
-    "cert_infection",
-    "cl_midwifery",
-    "lang_english"
+    "cl_midwifery"
    ],
-   "chars": 12130,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "chars": 1648,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -448,9 +415,8 @@
     "sk_ventilator"
    ],
    "chars": 2079,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5591/job"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager 1 medical 2127cnm126|louth",
@@ -468,9 +434,8 @@
     "sk_ventilator"
    ],
    "chars": 2107,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5590/job"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager 2 perioperative trauma 2119cnm212|louth",
@@ -488,9 +453,8 @@
     "cl_theatre"
    ],
    "chars": 2633,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5623/job"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager 3 general medical division 233xcnm312|louth",
@@ -506,9 +470,8 @@
    "years": null,
    "items": [],
    "chars": 3690,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5622/job"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager 2 medical directorate sligo0741|sligo",
@@ -523,8 +486,8 @@
    "level": "advanced",
    "years": null,
    "items": [],
-   "chars": 1669,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "chars": 1749,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -540,13 +503,11 @@
    "level": "entry",
    "years": null,
    "items": [
-    "reg_nmbi_ie",
     "cl_midwifery",
-    "sk_medication",
-    "lang_english"
+    "sk_medication"
    ],
-   "chars": 4625,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "chars": 2548,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -561,11 +522,9 @@
    "spec": "general",
    "level": "entry",
    "years": null,
-   "items": [
-    "sk_ventilator"
-   ],
-   "chars": 4826,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "items": [],
+   "chars": 2312,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -582,9 +541,8 @@
    "years": null,
    "items": [],
    "chars": 1529,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5158/job"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff nurse theatre anaesthetics recovery supplementary campaign altra foirne amharclann aineisteiseach tearnamh feachtas forliontach 26uhwnroll amended|waterford",
@@ -599,13 +557,10 @@
    "level": "entry",
    "years": null,
    "items": [
-    "reg_nmbi_ie",
-    "cert_infection",
-    "cl_theatre",
-    "lang_english"
+    "cl_theatre"
    ],
-   "chars": 10738,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "chars": 2073,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -621,8 +576,8 @@
    "level": "entry",
    "years": null,
    "items": [],
-   "chars": 3590,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "chars": 1573,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -640,8 +595,8 @@
    "items": [
     "cl_midwifery"
    ],
-   "chars": 3861,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "chars": 2117,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -679,9 +634,8 @@
     "cl_mental"
    ],
    "chars": 2156,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/company/community-healthcare-mid-west/jobs/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff nurse disability services rolling campaign 5026chcm|monaghan",
@@ -697,9 +651,8 @@
    "years": null,
    "items": [],
    "chars": 1636,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/4958/staff-nurse-intellectual-disability-services-rolling-campaign/job"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff midwife acute services bean chabhrach foirne seirbhisi gearmhiochaine 26uhwsmrol amended|waterford",
@@ -714,13 +667,10 @@
    "level": "entry",
    "years": null,
    "items": [
-    "reg_nmbi_ie",
-    "cert_infection",
-    "cl_midwifery",
-    "lang_english"
+    "cl_midwifery"
    ],
-   "chars": 11546,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "chars": 1925,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -735,11 +685,9 @@
    "spec": "general",
    "level": "entry",
    "years": null,
-   "items": [
-    "lang_english"
-   ],
-   "chars": 4517,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "items": [],
+   "chars": 2842,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -755,11 +703,10 @@
    "level": "entry",
    "years": null,
    "items": [
-    "cl_midwifery",
-    "lang_english"
+    "cl_midwifery"
    ],
-   "chars": 3291,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "chars": 1830,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -775,11 +722,10 @@
    "level": "advanced",
    "years": null,
    "items": [
-    "cl_ed",
-    "lang_english"
+    "cl_ed"
    ],
-   "chars": 3421,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "chars": 1357,
+   "text_source": "advert body",
    "cv_indexable": true
   },
   {
@@ -797,8 +743,8 @@
    "items": [
     "cl_midwifery"
    ],
-   "chars": 3087,
-   "text_source": "advert body (the page rendered in a browser: the advert sits behind a JavaScript application and a plain fetch returned a shell)",
+   "chars": 1276,
+   "text_source": "advert body",
    "cv_indexable": true
   }
  ]
