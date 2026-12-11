@@ -31,7 +31,7 @@ export function SiteFooter() {
         <p className="foot-founder">Abdullah Hassan — Founder, NurseGulf</p>
         {/* The mailbox the site answers from. The address is the link's own text, so a reader can
             read it and copy it, not only tap it, and the line says what it is for. */}
-        <p className="foot-line">Questions about the site go to <a href="mailto:nursegulf@mailfence.com">nursegulf@mailfence.com</a>.</p>
+        <p className="foot-line">Questions about the site go to <a href="mailto:nursegulf.eg@gmail.com">nursegulf.eg@gmail.com</a>.</p>
         <nav className="foot-links" aria-label="Site">
           <a href={`${BASE}about/`}>About</a>
           <a href={`${BASE}privacy`}>Privacy</a>
