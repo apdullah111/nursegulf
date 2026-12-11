@@ -446,7 +446,7 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
         <p className="iv-result-line">{pct}% right. Every answer above is explained, so read the ones you missed.</p>
         <div className="iv-result-actions">
           <button className="btn s" onClick={reset}>Test again</button>
-          <button className="btn s ghost" onClick={() => go('interview', c.id, 'read')}>Read the answers</button>
+          <button className="btn s ghost" data-browse="" onClick={() => go('interview', c.id, 'read')}>Read the answers</button>
         </div>
       </section>
     );
@@ -635,6 +635,7 @@ const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection;
         <div className="iv-switch" role="tablist" aria-label="How to use this set">
           <button
             role="tab"
+            data-browse=""
             aria-selected={tab === 'read'}
             className={'iv-switch-btn' + (tab === 'read' ? ' on' : '')}
             onClick={() => go('interview', c.id, 'read')}
