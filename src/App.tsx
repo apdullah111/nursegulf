@@ -1946,6 +1946,9 @@ const GULF_WEIGHTS = SECTIONS.filter((s: SectionMeta) => s.track === 'gulf').map
 
 function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
   const spec = SPECS[track as TrackId];
+  /* The account line below is for a reader who has no account. A signed-in reader was being told
+     that sitting a mock needs one, which is false for the person reading it. */
+  const signedOut = useSignedOut();
   const [starting, setStarting] = useState<string | null>(null);
   // The SNLE simulation is four-option single-best-answer only. Varied gulf types live in
   // practice, never here, so no mock can carry a cloze, matrix or case screen into the exam shell.
@@ -1996,8 +1999,11 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
       <div style={{ marginBottom: 18 }}>
         <h1>Mock exam</h1>
         {/* said before the click, not at the click: the mock is behind the account, and a
-            visitor who is told here signs up; one who is surprised at Start leaves */}
-        <p className="sub" style={{ margin: '8px 0 0' }}>Sitting a mock needs an account. It is free, and it is what keeps your score and your progress.</p>
+            visitor who is told here signs up; one who is surprised at Start leaves. Signed in, the
+            sentence is false, so it is not rendered at all. */}
+        {signedOut ? (
+          <p className="sub" style={{ margin: '8px 0 0' }}>Sitting a mock needs an account. It is free, and it is what keeps your score and your progress.</p>
+        ) : null}
       </div>
 
       {resume && (

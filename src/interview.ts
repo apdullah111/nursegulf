@@ -374,6 +374,72 @@ export function hydrateInterviewKey(item: any): boolean {
   return !!held;
 }
 
+/* One request for a page's keys.
+ *
+ * ng_reveal takes a single item, so a fifty-question collection opened with fifty POSTs, each
+ * preceded by its own OPTIONS preflight: a hundred round trips fired inside one 8ms window,
+ * still draining two and a half seconds later, with a two-second main-thread stall on a phone -
+ * on a page whose explanations were already in the served HTML. ng_reveal_many takes the whole
+ * list and answers once (supabase/migrations/0009_ng_reveal_many.sql).
+ *
+ * If that function is not deployed yet the first call says so, and this falls back to the
+ * single-item path for the rest of the session - once, not once per card. */
+let batchUnavailable = false;
+
+export function ensureInterviewKeys(items: any[]): Promise<void> {
+  const want: any[] = [];
+  const seen = new Set<string>();
+  for (const it of items) {
+    if (!it || !it.id) continue;
+    const id = interviewKeyOf(it);
+    if (ikeyLoaded.has(id) || seen.has(id)) { hydrateInterviewKey(it); continue; }
+    if (ikeyPending.has(id)) continue;
+    seen.add(id);
+    want.push(it);
+  }
+  if (!want.length) return Promise.resolve();
+  const each = () => Promise.all(want.map((it) => ensureInterviewKey(it))).then(() => undefined);
+  if (batchUnavailable) return each();
+  const api = ikeyEndpoint();
+  const url = api.url.replace(/\/ng_reveal$/, '/ng_reveal_many');
+  return fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: api.anon, Authorization: 'Bearer ' + (api.token || api.anon) },
+    body: JSON.stringify({ p_items: want.map(interviewKeyOf) }),
+  })
+    .then((r) => {
+      /* 404 is PostgREST's "no such function": the batch is not deployed on this project yet. */
+      if (r.status === 404) { batchUnavailable = true; return null; }
+      return r.ok ? r.json() : null;
+    })
+    .then((rows: any) => {
+      if (!Array.isArray(rows)) return each();
+      const byId = new Map<string, any>();
+      for (const row of rows) {
+        const id = row && (row.item ?? row.id);
+        if (id) byId.set(String(id), row);
+      }
+      const missing: any[] = [];
+      for (const it of want) {
+        const id = interviewKeyOf(it);
+        const row = byId.get(id);
+        if (!row) { missing.push(it); continue; }
+        const k = { c: typeof row.c === 'number' ? row.c : undefined, w: row.w, j: row.j };
+        applyInterviewKey(it, k);
+        ikeyCache.set(id, k);
+        ikeyLoaded.add(id);
+      }
+      scheduleKeyNotify();
+      /* A row the batch did not answer is asked for on its own, so one refusal cannot blank a card. */
+      return missing.length ? Promise.all(missing.map((it) => ensureInterviewKey(it))).then(() => undefined) : undefined;
+    })
+    /* A rejected fetch is not the batch being absent, but the page still has to get its answers.
+       Falling back to one request per item is what a 404 does, and it is the only safe reading of a
+       network failure here: fifty small requests are better than a card with nothing behind it.
+       Without this the batch's error was swallowed and every card on the page stayed empty. */
+    .catch(() => each());
+}
+
 export function ensureInterviewKey(item: any): Promise<void> {
   const id = interviewKeyOf(item);
   if (!item || !item.id || ikeyLoaded.has(id)) {
