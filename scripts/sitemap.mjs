@@ -19,10 +19,15 @@ const BASE = SITE_URL;
 const today = new Date().toISOString().slice(0, 10);
 const all = SITEMAP_ROUTES;
 const body = all.map((r) => {
-  /* A path that names a file keeps its name: the drug library serves drugs/<slug>.html, and a
-     trailing slash would advertise a directory the build never writes. */
-  const suffix = !r.path || r.path.endsWith('.html') ? '' : '/';
-  const loc = r.path ? `${BASE}${r.path}${suffix}` : BASE;
+  /* A route may name its public address separately from the file it writes: the drug library writes
+     drugs/<slug>.html and Cloudflare 308s that to drugs/<slug>, so the loc is the extensionless one
+     and the file path is only what the link checker looks for. Everything else gets a trailing
+     slash, because those are directories with an index.html. */
+  const target = r.loc || r.path;
+  /* A route that names its own public address states it exactly: the drug loc is
+     drugs/<slug> with no trailing slash, because a slash there is another redirect. */
+  const suffix = r.loc || !target || target.endsWith('.html') ? '' : '/';
+  const loc = target ? `${BASE}${target}${suffix}` : BASE;
   return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`;
 }).join('\n');
 

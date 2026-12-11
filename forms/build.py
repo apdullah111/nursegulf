@@ -861,7 +861,7 @@ def render_page(m):
 <link rel="icon" type="image/svg+xml" href="/nursegulf/favicon.svg" />
 <title>Official forms and documents, mirrored and re-checked · NurseGulf</title>
 <meta name="description" content="Every official form and document on the Saudi SNLE and US NCLEX paths, served from NurseGulf with the date it was last verified and a link to the body that publishes it. Re-checked every five hours." />
-<link rel="canonical" href="/nursegulf/forms/" />
+<link rel="canonical" href="https://nursegulf.pages.dev/forms/" />
 <link rel="stylesheet" href="''' + site_stylesheet() + '''" />
 <link rel="stylesheet" href="/nursegulf/forms/forms.css" />
 </head>

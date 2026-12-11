@@ -134,9 +134,11 @@ const drugRoutes = () => {
   const pages = fs.readdirSync(DRUG_DIR)
     .filter((f) => f.endsWith('.html'))
     .sort()
-    /* The library writes flat files, drugs/<slug>.html, so the URL carries the .html: a trailing
-       slash would name a directory the build never creates. */
-    .map((f) => ({ id: `drugs/${f.slice(0, -5)}`, path: `drugs/${f}`, priority: '0.6', changefreq: 'yearly' }));
+    /* The library writes flat files, drugs/<slug>.html, and Cloudflare answers a request for that
+       file with a 308 to the extensionless URL - so the .html is a file name, not a public address.
+       `path` stays the file (the link checker needs to find it), `loc` is what the sitemap prints:
+       139 of the 246 entries pointed at a redirect before this. */
+    .map((f) => ({ id: `drugs/${f.slice(0, -5)}`, path: `drugs/${f}`, loc: `drugs/${f.slice(0, -5)}`, priority: '0.6', changefreq: 'yearly' }));
   return [index, ...pages];
 };
 
