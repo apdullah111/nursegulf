@@ -218,10 +218,13 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit, 
 
   // the case study chip: how far into this client's six screens we are
   let caseChip: string | null = null;
+  /* what the 56px column can hold; caseChip stays for the accessibility tree */
+  let caseShort: string | null = null;
   if (item.caseId) {
     const first = items.findIndex((i) => i.caseId === item.caseId);
     const total = items.filter((i) => i.caseId === item.caseId).length;
     caseChip = `Case Study Screen ${index - first + 1} of ${total}`;
+    caseShort = `${index - first + 1} of ${total}`;
   }
 
   return (
@@ -243,7 +246,12 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit, 
       </div>
 
       <div className="nc-body">
-        <div className="nc-gutter">{caseChip && <span className="nc-case">{caseChip}</span>}</div>
+        <div className="nc-gutter">{caseChip && (
+          <span className="nc-case">
+            <span aria-hidden="true">{caseShort}</span>
+            <span className="nc-sr">{caseChip}</span>
+          </span>
+        )}</div>
         <div className="nc-main">
           {kase && (
             <div className="nc-case-hd">
