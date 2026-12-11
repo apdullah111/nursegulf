@@ -89,6 +89,7 @@
 .iv-answer{margin:9px 0 0 32px;font:600 var(--fs-small)/1.55 var(--ff-body);color:var(--c-accent-ink)}
 .iv-why{margin:7px 0 0 32px;font:400 var(--fs-small)/1.65 var(--ff-body);color:var(--ink-2);max-width:72ch}
 .iv-grounds{margin:6px 0 0 32px;font:400 var(--fs-micro)/1.55 var(--ff-body);color:var(--ink-3);max-width:72ch}
+.iv-answer-note{margin:9px 0 0 32px;font:400 var(--fs-small)/1.55 var(--ff-body);color:var(--ink-3);max-width:72ch}
 .iv-src{margin:8px 0 0 32px;font:500 var(--fs-micro)/1.4 var(--ff-body);color:var(--ink-3)}
 .iv-src a{color:var(--ink-3);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
 .iv-src a:hover{color:var(--c-accent-ink)}
@@ -127,7 +128,7 @@
   .iv-tile img{max-height:38px}
   .iv-tile.is-lg{width:76px;height:64px}
   .iv-tile.is-lg img{max-height:46px}
-  .iv-answer,.iv-why,.iv-grounds,.iv-src{margin-left:0}
+  .iv-answer,.iv-answer-note,.iv-why,.iv-grounds,.iv-src{margin-left:0}
 }
 
 /* The mark hero: a plate, the hospital's name, and a line that says what it is. White, because a
