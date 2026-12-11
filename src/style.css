@@ -781,6 +781,8 @@ header.top .more-btn::after {
 .sch-dead-note{margin-top:9px!important;font-size:var(--fs-small)!important;color:var(--ink-3)!important}
 .sch-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
 .sch-checked{font-size:var(--fs-small);color:var(--ink-3)}
+.sch-gone{margin:10px 0 0;max-width:56ch;font-size:var(--fs-small);line-height:1.55;color:var(--ink-2)}
+.sch-gone b{font-weight:600;color:var(--ink)}
 @media(max-width:640px){
   .fund-row{gap:6px}
   .fund-pill{flex:1 1 calc(50% - 6px);justify-content:center;padding:0 10px;font-size:var(--fs-small);white-space:nowrap}

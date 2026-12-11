@@ -113,6 +113,12 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
   const applyUrl = entry.applyUrl || entry.url;
   const infoUrl = entry.infoUrl;
   const differentInfo = infoUrl && infoUrl !== applyUrl;
+  /* A page that answered 404 or 410 has gone rather than refused: the card keeps the date it
+     stated and stops offering the link, because a reader sent to a dead page learns nothing. Only
+     the link that is known dead is dropped; a second, different link stays. */
+  const goneUrl = entry.linkState === 'dead' ? entry.linkDeadUrl : '';
+  const primaryGone = !!goneUrl && applyUrl === goneUrl;
+  const infoGone = !!goneUrl && infoUrl === goneUrl;
   return (
     <section className="sch-detail">
       <button className="jobs-back" onClick={onBack}><IconArrowLeft size={16} stroke={2} />All scholarships</button>
@@ -172,11 +178,20 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
         <Fact label="Language of instruction" value={entry.language} />
       </div>
 
+      {primaryGone && (
+        <p className="sch-gone">
+          <b>The funder's page no longer exists.</b> The deadline above is the last one it stated
+          {entry.linkChecked ? `, on ${fmtDate(entry.linkChecked)}` : ''}.
+        </p>
+      )}
+
       <div className="sch-actions">
-        <a className="btn p" href={applyUrl} target="_blank" rel="noopener noreferrer">
-          Open the official page <IconExternalLink size={16} stroke={2} />
-        </a>
-        {differentInfo && (
+        {!primaryGone && (
+          <a className="btn p" href={applyUrl} target="_blank" rel="noopener noreferrer">
+            Open the official page <IconExternalLink size={16} stroke={2} />
+          </a>
+        )}
+        {differentInfo && !infoGone && (
           <a className="btn s" href={infoUrl} target="_blank" rel="noopener noreferrer">
             More on the official site <IconExternalLink size={15} stroke={2} />
           </a>

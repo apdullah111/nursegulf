@@ -13,7 +13,12 @@ States it can leave an entry in (field `check_status`):
                 last_checked moves.
   blocked       the site refused an automated request (401/403/406/429/451/503). This is not
                 evidence the deadline changed: state is kept, last_checked does not move.
-  unreachable   timeout or network error. Same treatment as blocked.
+  unreachable   timeout, network error, or a page that answered 404/410. Same treatment as
+                blocked for the date, but a 404/410 is a page that has gone rather than one that
+                will not talk to us, so the entry also carries link_state 'dead' with the url and
+                the date it was found dead. That field is what stops the card offering a link to
+                a page that no longer exists: the date stays, the link goes. A page that answers
+                200 again sets link_state 'live' and clears it. A refusal never does either way.
   unparsed      the page answered but is not readable as text (a PDF). Liveness only.
   date_mismatch the page is up and the sentence is there, but the date the entry displays is no
                 longer written on it. Flagged for a human; nothing is rewritten.
@@ -49,6 +54,9 @@ TIMEOUT = 30
 MAX_BYTES = 4_000_000
 PARALLEL = 6
 BLOCKED_CODES = (401, 403, 406, 429, 451, 503)
+# 404 and 410 are not refusals: the page is gone. The card keeps the date it last stated
+# and stops offering the link, because a reader sent to a dead page learns nothing.
+DEAD_CODES = (404, 410)
 CONFIRM_MISSES = 2          # consecutive misses before a date is withdrawn
 
 socket.setdefaulttimeout(TIMEOUT)
@@ -140,9 +148,15 @@ def check(entry, today):
     if code in BLOCKED_CODES:
         out.update(check_status='blocked', check_note='HTTP %s to an automated request' % code)
         return out
+    if code in DEAD_CODES:
+        out.update(check_status='unreachable', check_note='HTTP %s: the page is gone' % code,
+                   link_state='dead', link_dead_url=url, link_checked=today)
+        return out
     if code != 200:
         out.update(check_status='unreachable', check_note='HTTP %s' % code)
         return out
+    # the page answered, so whatever it said, the link is alive again
+    out.update(link_state='live', link_checked=today, link_dead_url=None)
     if note == 'pdf':
         out.update(check_status='unparsed', check_note='PDF, not read as text',
                    last_checked=today)
