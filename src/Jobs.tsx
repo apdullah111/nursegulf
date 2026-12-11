@@ -99,10 +99,12 @@ function JobRow({ job }: { job: Job }) {
   );
 }
 
-function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }: {
+function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount, countries, onPickCountry }: {
   country: Country;
   stamp: string;
   onBack: () => void;
+  countries: Country[];
+  onPickCountry: (code: string) => void;
   onShowWithJobs: () => void;
   withJobsCount: number;
 }) {
@@ -143,7 +145,22 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount }
 
   return (
     <section className="jobs-detail">
-      <button className="jobs-back" onClick={onBack}><IconArrowLeft size={16} stroke={2} />All countries</button>
+      {/* The breadcrumb scrolls away, and a reader who lands on a country view then has nothing on
+          screen saying other countries exist - one reader concluded the section was Oman only when it
+          covers eighteen countries with listings. This bar stays put while scrolling and answers
+          "where am I, and where else can I go". */}
+      <div className="jobs-country-bar">
+        <label htmlFor="jobs-country">Country</label>
+        <select id="jobs-country" value={country.code} onChange={(e) => onPickCountry(e.target.value)}>
+          {countries
+            .slice()
+            .sort((a, b) => b.jobs.length - a.jobs.length || a.name.localeCompare(b.name))
+            .map((c) => (
+              <option key={c.code} value={c.code}>{c.name} ({c.jobs.length})</option>
+            ))}
+        </select>
+        <button className="jobs-back" onClick={onBack}><IconArrowLeft size={16} stroke={2} />All countries</button>
+      </div>
 
       <div className="jobs-detail-head">
         <div>
@@ -433,7 +450,14 @@ function TeachingTrack({
 export function Jobs() {
   const [track, setTrack] = useState<Track>('bsc');
   const [state, setState] = useState<JobsState>({ kind: 'loading' });
-  const [picked, setPicked] = useState<string | null>(null);
+  /* The country lives in the URL, so a country view can be shared, bookmarked, reloaded and reached
+     with the back button. Without it /jobs/ was the only address and a reload returned to the grid. */
+  const [picked, setPicked] = useState<string | null>(() => {
+    try {
+      const v = new URLSearchParams(window.location.search).get('country');
+      return v ? v.toUpperCase() : null;
+    } catch { return null; }
+  });
   const [q, setQ] = useState('');
 
   const load = useCallback(() => {
@@ -466,6 +490,21 @@ export function Jobs() {
   const shownNone = withNone.filter(match);
 
   const selected = picked ? countries.find((c) => c.code === picked) || null : null;
+
+  /* Write the pick into the address, and follow the browser's back and forward buttons back out of it. */
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (picked) url.searchParams.set('country', picked); else url.searchParams.delete('country');
+    window.history.replaceState(null, '', url.toString());
+  }, [picked]);
+  useEffect(() => {
+    const onPop = () => {
+      const v = new URLSearchParams(window.location.search).get('country');
+      setPicked(v ? v.toUpperCase() : null);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
   const stamp = feed ? fmtStamp(feed.generatedAt) || 'an undated feed' : '';
   const age = feed ? feedAgeHours(feed.generatedAt) : null;
 
@@ -544,6 +583,8 @@ export function Jobs() {
         onBack={() => setPicked(null)}
         withJobsCount={withJobs.length}
         onShowWithJobs={() => setPicked(null)}
+        countries={countries}
+        onPickCountry={(code) => setPicked(code)}
       />
     );
   }
