@@ -158,6 +158,16 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
   const offFormat = mode !== 'exam' && item.track === 'gulf' && item.itemType !== 'mcq';
   const offTag = offFormat ? <p className="iv-off">Not exam format</p> : null;
   const correctSet = new Set(item.correctIndices);
+  /* No key, no verdict. The key arrives per item from the account database; when it does not
+     arrive there is nothing to grade against, and grading anyway compares the pick with an empty
+     set, so every answer is marked wrong in silence while the explanation still shows. The matrix
+     branch already refuses this way; this is the same rule carried to the shapes that carry most
+     of the bank. A key that has not arrived is not the same as a wrong answer. */
+  const keyMissing = reveal === true && item.correctIndices.length === 0;
+  const showVerdict = reveal === true && !keyMissing;
+  const keyNotice = keyMissing ? (
+    <p className="iv-note iv-nokey">The answer key for this question did not arrive, so it is not graded. This is not your answer being marked wrong.</p>
+  ) : null;
   // Any item whose answer is a set keeps its own list. This used to name only sata and bowtie, so a
   // highlight item compared `answer === i` against an array and could never show as selected: every
   // click looked like it replaced the last one, aria-pressed stayed false, and after submit only the
@@ -184,7 +194,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
       }
     };
     return (
-      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}
+      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}{keyNotice}
         {!isCase && !hideContext && ask.context && <p className="iv-stem">{ask.context}</p>}
         {!isCase && (
           <p className="iv-instr">
@@ -195,19 +205,19 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
         <ul className="iv-opts" role={multi ? 'group' : 'radiogroup'} aria-label="Answer choices">
           {item.options.map((opt, i) => {
             const sel = chosen(i);
-            const ok = reveal && correctSet.has(i);
-            const bad = reveal && sel && !correctSet.has(i);
+            const ok = showVerdict && correctSet.has(i);
+            const bad = showVerdict && sel && !correctSet.has(i);
             // a multiple-response item earns or costs per option, so the mark says which
-            const mark = multi && reveal ? (ok && sel ? '+1' : sel ? '-1' : ok ? 'missed' : '') : '';
+            const mark = multi && showVerdict ? (ok && sel ? '+1' : sel ? '-1' : ok ? 'missed' : '') : '';
             return (
               <li key={i}>
                 <label
                   onContextMenu={onStrike ? (e) => { e.preventDefault(); onStrike(i); } : undefined}
                   className={
                     'iv-opt' + (struck.includes(i) ? ' struck' : '') + (sel ? ' sel' : '') + (ok ? ' ok' : '') + (bad ? ' bad' : '')
-                    + (multi && reveal && ok && sel ? ' earned' : '')
-                    + (multi && reveal && ok && !sel ? ' missed' : '')
-                    + (multi && reveal && !ok && sel ? ' cost' : '')
+                    + (multi && showVerdict && ok && sel ? ' earned' : '')
+                    + (multi && showVerdict && ok && !sel ? ' missed' : '')
+                    + (multi && showVerdict && !ok && sel ? ' cost' : '')
                   }
                 >
                   <input
@@ -241,7 +251,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
       onChange(list.includes(i) ? list.filter((x) => x !== i) : [...list, i]);
     };
     return (
-      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}
+      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}{keyNotice}
         {!isCase && <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span>{instruction}</p>}
         {hideContext && found > 0 && (
           <ul className="iv-opts">
@@ -249,7 +259,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
               <li key={i}>
                 <button
                   type="button"
-                  className={'iv-opt' + (chosen(i) ? ' sel' : '') + (reveal && correctSet.has(i) ? ' ok' : '') + (reveal && chosen(i) && !correctSet.has(i) ? ' bad' : '')}
+                  className={'iv-opt' + (chosen(i) ? ' sel' : '') + (showVerdict && correctSet.has(i) ? ' ok' : '') + (showVerdict && chosen(i) && !correctSet.has(i) ? ' bad' : '')}
                   onClick={() => toggle(i)}
                   aria-pressed={chosen(i)}
                 >
@@ -271,7 +281,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
                   type="button"
                   key={k}
                   className={
-                    'iv-hl-seg' + (chosen(p.opt) ? ' sel' : '') + (reveal && correctSet.has(p.opt) ? ' ok' : '') + (reveal && chosen(p.opt) && !correctSet.has(p.opt) ? ' bad' : '')
+                    'iv-hl-seg' + (chosen(p.opt) ? ' sel' : '') + (showVerdict && correctSet.has(p.opt) ? ' ok' : '') + (showVerdict && chosen(p.opt) && !correctSet.has(p.opt) ? ' bad' : '')
                   }
                   onClick={() => toggle(p.opt)}
                   aria-pressed={chosen(p.opt)}
@@ -301,7 +311,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
                 <li key={i}>
                   <button
                     type="button"
-                    className={'iv-opt' + (chosen(i) ? ' sel' : '') + (reveal && correctSet.has(i) ? ' ok' : '')}
+                    className={'iv-opt' + (chosen(i) ? ' sel' : '') + (showVerdict && correctSet.has(i) ? ' ok' : '')}
                     onClick={() => toggle(i)}
                     aria-pressed={chosen(i)}
                   >
@@ -323,14 +333,14 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
     const before = blank ? item.stem.slice(0, blank.index) : item.stem;
     const after = blank ? item.stem.slice(blank.index + blank[0].length) : '';
     return (
-      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}
+      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}{keyNotice}
         {!isCase && <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span><span>{instruction}</span></p>}
         {isCase && <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span><span>{boldKey(item.stem)}</span></p>}
         {!isCase && (
           <p className="iv-stem iv-cloze">
             {before}
             <select
-              className={'iv-select' + (reveal ? (isCorrect(item, answer) ? ' ok' : ' bad') : '')}
+              className={'iv-select' + (showVerdict ? (isCorrect(item, answer) ? ' ok' : ' bad') : '')}
               value={typeof answer === 'number' ? answer : ''}
               disabled={disabled}
               onChange={(e) => onChange(e.target.value === '' ? null : Number(e.target.value))}
@@ -348,7 +358,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
           <ul className="iv-opts">
             {item.options.map((opt, i) => (
               <li key={i}>
-                <label className={'iv-opt' + (chosen(i) ? ' sel' : '') + (reveal && correctSet.has(i) ? ' ok' : '') + (reveal && chosen(i) && !correctSet.has(i) ? ' bad' : '')}>
+                <label className={'iv-opt' + (chosen(i) ? ' sel' : '') + (showVerdict && correctSet.has(i) ? ' ok' : '') + (showVerdict && chosen(i) && !correctSet.has(i) ? ' bad' : '')}>
                   <input type="radio" name={item.id} checked={chosen(i)} disabled={disabled} onChange={() => onChange(i)} />
                   <span className="iv-n">{letters ? String.fromCharCode(65 + i) : i + 1}.</span>
                   <span className="iv-text">{opt}</span>
@@ -357,7 +367,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
             ))}
           </ul>
         )}
-        {reveal && !isCorrect(item, answer) && item.correctIndex >= 0 && (
+        {showVerdict && !isCorrect(item, answer) && item.correctIndex >= 0 && (
           <p className="iv-note">Correct: {item.options[item.correctIndex]}</p>
         )}
       </div>
@@ -381,7 +391,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
       onChange(next);
     };
     return (
-      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}
+      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}{keyNotice}
         {!isCase && !hideContext && ask.context && <p className="iv-stem">{ask.context}</p>}
         <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span><span>{isCase ? item.stem : boldKey(ask.ask)}</span></p>
         <div className="iv-matrix-wrap">
@@ -441,13 +451,13 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
         onChange(picks.includes(i) ? picks.filter((x) => x !== i) : [...picks, i]);
       };
       return (
-        <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}
+        <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}{keyNotice}
           {!isCase && <p className="iv-stem">{item.stem}</p>}
           <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span>Select the {need} that apply.</p>
           <ul className="iv-opts">
             {item.options.map((opt, i) => (
               <li key={i}>
-                <label className={'iv-opt' + (picks.includes(i) ? ' sel' : '') + (reveal && correctSet.has(i) ? ' ok' : '') + (reveal && picks.includes(i) && !correctSet.has(i) ? ' bad' : '')}>
+                <label className={'iv-opt' + (picks.includes(i) ? ' sel' : '') + (showVerdict && correctSet.has(i) ? ' ok' : '') + (showVerdict && picks.includes(i) && !correctSet.has(i) ? ' bad' : '')}>
                   <input type="checkbox" checked={picks.includes(i)} disabled={disabled} onChange={() => toggle(i)} />
                   <span className="iv-n">{letters ? String.fromCharCode(65 + i) : i + 1}.</span>
                   <span className="iv-text">{opt}</span>
@@ -514,7 +524,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
         );
       });
     return (
-      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}
+      <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}{keyNotice}
         {!isCase && ask.context && <p className="iv-stem">{ask.context}</p>}
         <p className="iv-instr"><span className="iv-arrow" aria-hidden>➤</span><span>{isCase ? item.stem : boldKey(ask.ask)}</span></p>
         <BowtieDiagram version={picks.join(',') + cols.map((c) => c.name).join('|')}>
@@ -549,7 +559,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
 
   // ---------------------------------------------------------------- fallback
   return (
-    <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}
+    <div className={'iv iv-' + mode + (locked ? ' iv-locked' : '')}>{offTag}{keyNotice}
       <p className="iv-stem">{item.stem}</p>
       <ul className="iv-opts">
         {item.options.map((opt, i) => (

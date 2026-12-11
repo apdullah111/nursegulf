@@ -156,31 +156,14 @@ function CourseCard({ course, onOpen, done }: { course: Course; onOpen: () => vo
     <button className="sch-card" data-browse onClick={onOpen}>
       <div className="sch-card-top">
         <h3>{course.title}</h3>
-        <span className="tag level">{levelLabel(course.level) || 'Course'}</span>
       </div>
       <div className="sch-card-line">
         <span className="sch-where">{course.providerDisplay || course.provider}</span>
-        <span className="tag level">{course.online ? ON : course.country || ON}</span>
-        {costTag(course.cost) && <span className="tag pay">{costTag(course.cost)}</span>}
-        {done && <span className="tag done">Completed</span>}
       </div>
-      {/* No hours on the card, by his instruction: the course name and the provider underneath it
-          are the card, and a duration or a CNE count is the thing he asked to stop seeing. The
-          figure is still on the course's own page for a reader who wants it. */}
-      {/* The certificate is why most readers open a course at all, so the card answers it without
-          the click: the named body, or the plain statement that the file names none. A reader
-          never has to assume an accreditation the row does not carry. */}
-      <p className={'cert-standing ' + standing.kind}>
-        <span className="cert-mark" aria-hidden="true">{standing.kind === 'accredited' ? '✓' : '!'}</span>
-        <span className="cert-text">Certificate: {standing.label}</span>
-        {course.certificateFree && <b>Free</b>}
-      </p>
-      {course.accountRequired !== null && (
-        <p className={'acct-line ' + (course.accountRequired ? 'yes' : 'no')}>
-          {course.accountRequired ? 'Free account required' : 'No account needed'}
-        </p>
-      )}
-      {shortIssuer && <p className="sch-issuer">Issued by {shortIssuer}</p>}
+      {/* Two lines and nothing else, by his instruction: the course name, and the provider
+          underneath it. The certificate standing, the free marker, the hours, the level and the
+          account requirement all live on the course's own page, where a reader who has tapped in
+          is already asking those questions. */}
     </button>
   );
 }
