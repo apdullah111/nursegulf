@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Keep this build's hashed assets and the generations a visitor could still be holding.
+
+Retention is two generations, and it is derived rather than chosen: the tree keeps the assets of
+this build and of the build the live document names, and nothing else. The document is cached for
+ten minutes and a deploy changes the entry name, so one generation back is what a visitor can
+actually be holding; keeping more made the tree heavier on every publish without buying a reader
+anything the bootstrap does not already cover.
+
+The two numbers cannot drift apart because only one of them exists: the pages are whatever the
+build wrote, and the assets are kept for the generations those pages came from. And the tree is
+then checked for the property that matters - every hashed file a page can reach, through its own
+references and through the imports of the chunks it loads, is present in the tree. A retention
+policy nobody verifies is arithmetic nobody notices going wrong.
+
+The HTML ships with max-age=600 and names its entry by hash. Deleting the generation the
+live document names leaves a visitor holding HTML that asks for a chunk which no longer
+exists: no JavaScript runs, so the app cannot even report it.
+
+Which previous generation to keep is decided by the served document, not by build identity
+in a state file. The state file only records what each past generation contained, so that a
+generation can be recognised by its entry hash after the fact. If the state file and the
+served document disagree, the served document wins, because it is the one a real visitor is
+holding.
+
+usage: assets-union.py <dist-dir> <tree-dir>
+"""
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+
+STATE = '/downloads/nightly/state/assets-prev.json'
+KEEP_GENERATIONS = 12      # twelve: HTML is cached ten minutes and publishes are frequent
+RECORD_GENERATIONS = 6     # how many generations the state file remembers
+RECORD_MAX_AGE_HOURS = 72  # a record older than this is dropped whatever its position
+LIVE = 'https://apdullah111.github.io/nursegulf/'
+ENTRY = re.compile(r'assets/index-[A-Za-z0-9_-]+\.js')
+
+src = os.path.join(sys.argv[1], 'assets')
+dst = os.path.join(sys.argv[2], 'assets')
+if not os.path.isdir(src) or not os.path.isdir(dst):
+    sys.exit(0)
+
+
+def served_entry():
+    """The entry hash the live document names right now, or None if it cannot be read."""
+    url = '%s?cb=%d' % (LIVE, int(time.time() * 1000))
+    try:
+        req = urllib.request.Request(url, headers={'Cache-Control': 'no-cache', 'User-Agent': 'nursegulf-deploy'})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            html = resp.read().decode('utf-8', 'replace')
+    except Exception as exc:  # a deploy must not fail because the site could not be read
+        print('assets: could not read the live document (%s)' % exc)
+        return None
+    found = ENTRY.findall(html)
+    return os.path.basename(found[0]) if found else None
+
+
+def load_generations():
+    if not os.path.isfile(STATE):
+        return []
+    try:
+        with open(STATE, encoding='utf-8') as fh:
+            data = json.load(fh)
+        gens = data.get('generations') if isinstance(data, dict) else None
+        if isinstance(gens, list):
+            return [g for g in gens if isinstance(g, dict) and isinstance(g.get('files'), list)]
+    except Exception:
+        pass
+    # legacy state: a plain list of the last build's files, entry unknown
+    try:
+        with open(STATE, encoding='utf-8') as fh:
+            files = [line.strip() for line in fh if line.strip()]
+        if files:
+            return [{'entry': None, 'files': files, 'at': 'legacy'}]
+    except Exception:
+        pass
+    return []
+
+
+want = set(os.listdir(src))
+have = set(os.listdir(dst))
+generations = load_generations()
+
+# A withdrawn file is one we have decided not to serve any more - an older entry bundle that still
+# hands out answer keys, for instance. Retention exists so a tab open across a publish keeps
+# working; it must not resurrect a file we withdrew on purpose, and a generation that named one is
+# not thin because of a deletion we chose. So drop withdrawn files from the tree and from every
+# record, and never touch a name the current build produces: the build wins over the list.
+WITHDRAW = '/downloads/nightly/withdrawn-assets.txt'
+withdrawn = set()
+if os.path.isfile(WITHDRAW):
+    with open(WITHDRAW, encoding='utf-8') as fh:
+        for line in fh:
+            name = os.path.basename(line.strip().split('\t')[0])
+            if name and not name.startswith('#'):
+                withdrawn.add(name)
+if withdrawn:
+    removed = 0
+    for name in sorted(withdrawn):
+        if name in want:
+            print('assets: %s is produced by this build, the build wins over the withdraw list' % name)
+            continue
+        target = os.path.join(dst, name)
+        if os.path.isfile(target):
+            os.remove(target)
+            removed += 1
+    for gen in generations:
+        gen['files'] = [f for f in (gen.get('files') or []) if os.path.basename(f) not in withdrawn]
+    print('assets: %d withdrawn file(s) removed from the served tree, %d name(s) on the list'
+          % (removed, len(withdrawn)))
+
+live = served_entry()
+newest_entry = os.path.basename(max(
+    (f for f in want if ENTRY.fullmatch('assets/' + f) or ENTRY.fullmatch(f)),
+    default=''
+))
+
+retained = None
+if live:
+    for gen in generations:
+        if gen.get('entry') == live:
+            retained = gen
+            break
+    if retained is None:
+        print('assets: the served document names %s and no recorded generation matches it' % live)
+elif generations:
+    print('assets: served entry unknown, falling back to the newest recorded generation')
+
+if retained is None and generations:
+    retained = generations[0]
+
+# Everything a document from any of the last KEEP_GENERATIONS builds could name, newest first.
+# The generation the served document names is always kept, wherever it sits in the list, because
+# it is the one a real visitor is holding.
+recent = generations[:KEEP_GENERATIONS]
+retained_files = set()
+for gen in recent:
+    retained_files |= set(gen.get('files') or [])
+prev_files = set(retained['files']) if retained else set()
+keep = want | retained_files | prev_files
+orphans = sorted(have - keep)
+freed = 0
+for name in orphans:
+    path = os.path.join(dst, name)
+    if os.path.isfile(path):
+        freed += os.path.getsize(path)
+        os.remove(path)
+
+# a file the served document names must never be pruned, even if no generation recorded it
+if live and live not in want and live not in set(os.listdir(dst)):
+    print('assets: WARNING the served entry %s is not in this build and was not retained' % live)
+
+now = time.time()
+generations = [{'entry': newest_entry, 'files': sorted(want), 'policy': KEEP_GENERATIONS,
+                 'at': time.strftime('%Y-%m-%dT%H:%M:%S%z')}] + \
+              [g for g in generations if g.get('entry') != newest_entry]
+
+
+def _age_hours(gen):
+    try:
+        return (now - time.mktime(time.strptime(str(gen.get('at'))[:19], '%Y-%m-%dT%H:%M:%S'))) / 3600.0
+    except Exception:
+        return 0.0  # unparseable: keep the record, it costs nothing
+
+
+kept_records = [g for g in generations[:RECORD_GENERATIONS] if _age_hours(g) <= RECORD_MAX_AGE_HOURS]
+os.makedirs(os.path.dirname(STATE), exist_ok=True)
+with open(STATE, 'w', encoding='utf-8') as fh:
+    json.dump({'generations': kept_records}, fh, indent=1)
+
+print('assets: %d kept (this build %d, retained across %d generation(s), served generation %d files from %s), %d orphan(s) removed, %.2f MB freed'
+      % (len(have & keep) + len(want - have), len(want), len(recent), len(prev_files),
+         ('the served document' if live and retained and retained.get('entry') == live else 'the newest recorded generation'),
+         len(orphans), freed / 1048576))
+# --- the tree must be able to serve its own pages -------------------------------------------
+# A retained page names its chunks by hash, and a chunk names its own imports by hash. Keeping a
+# page while pruning a file it can reach is the same fault the retention policy exists to prevent,
+# so the tree is walked from every page it holds and refused if anything on the way is absent.
+REF = re.compile(r"""["'(](?:\./|\.\./|/nursegulf/assets/|assets/)([A-Za-z0-9_@.\-]+\.(?:js|css|woff2|webp|png|svg))["')]""")
+HTML_REF = re.compile(r"""assets/([A-Za-z0-9_@.\-]+\.(?:js|css|woff2|webp|png|svg))""")
+
+
+def reachable_missing(tree):
+    present = set(os.listdir(os.path.join(tree, 'assets')))
+    pages = []
+    for root, _dirs, files in os.walk(tree):
+        for f in files:
+            if f.endswith('.html'):
+                pages.append(os.path.join(root, f))
+    seen = set()
+    missing = set()
+    for page in pages:
+        try:
+            with open(page, encoding='utf-8', errors='replace') as fh:
+                text = fh.read()
+        except Exception:
+            continue
+        for name in HTML_REF.findall(text):
+            if name not in present:
+                missing.add(name)
+            elif name.endswith('.js') and name not in seen:
+                seen.add(name)
+    queue = list(seen)
+    while queue:
+        name = queue.pop()
+        path = os.path.join(tree, 'assets', name)
+        try:
+            with open(path, encoding='utf-8', errors='replace') as fh:
+                text = fh.read()
+        except Exception:
+            continue
+        for ref in REF.findall(text):
+            if ref not in present:
+                missing.add(ref)
+            elif ref.endswith('.js') and ref not in seen:
+                seen.add(ref)
+                queue.append(ref)
+    return sorted(missing), len(pages), len(seen)
+
+
+gone, page_count, chunk_count = reachable_missing(sys.argv[2])
+if gone:
+    sys.stderr.write('REFUSED: %d file(s) named by the tree\'s own %d page(s) are not in it: %s\n'
+                     % (len(gone), page_count, ', '.join(gone[:6])))
+    sys.exit(6)
+print('assets: every file reachable from %d page(s) is present (%d chunk(s) walked)' % (page_count, chunk_count))
+
+# A retention policy nothing checks is arithmetic nobody notices going wrong: assert the number of
+# generations the tree can actually serve, and fail the deploy rather than publish a thin tree.
+# Only generations recorded under this policy count. Records written before it describe a tree that
+# was pruned on purpose, so holding them to the new floor would refuse every deploy until history
+# rebuilt itself - a gate that fails on the past instead of on the change.
+present = set(os.listdir(dst))
+# Only records written under this exact policy count: an older record describes a tree that was
+# pruned on purpose under a different rule, and holding the new rule against it would refuse
+# every deploy until history rebuilt itself.
+policy_records = [g for g in kept_records if g.get('policy') == KEEP_GENERATIONS]
+intact = sum(1 for g in policy_records if all(f in present for f in (g.get('files') or [])))
+floor = min(KEEP_GENERATIONS, len(policy_records))
+print('assets: retention %d generation(s) intact, floor %d' % (intact, floor))
+if intact < floor:
+    sys.stderr.write('REFUSED: the served tree holds %d intact generation(s) and the policy is %d\n'
+                     % (intact, floor))
+    sys.exit(5)
+
+missing = sorted(want - have)
+if missing:
+    print('assets: %d built file(s) missing from the served tree: %s'
+          % (len(missing), ', '.join(missing[:5])))

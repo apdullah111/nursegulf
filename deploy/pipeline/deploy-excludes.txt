@@ -1,0 +1,32 @@
+# Paths the jobs bot owns. A build writes its own stale copies of these into dist;
+# the deploy must never overwrite the bot's files with them.
+# Pattern-based on purpose: the bot adds files (countries/, desc/, new .json) without
+# telling us, and a list of names would silently miss them.
+jobs/*.json
+jobs/*.py
+jobs/*.md
+jobs/countries/**
+jobs/countries/
+jobs/desc/**
+scholarships/*.json
+diplomas/*.json
+
+# events/ was on this list until 11 Dec, on the theory that its collector owned it. It does not:
+# the collector wrote main and the publish was forbidden to, so the two hosts drifted (pages.dev
+# fresh, github.io a day old) and the same site told two visitors different things. The publish now
+# owns events the way it owns courses; the collector writes source instead. Verified 11 Dec.
+
+
+# The forms watcher owns its output on main: it rewrites the manifest, the
+# validators, the check log and files/ every five hours. A deploy that forgot
+# pull-forms-state.sh would otherwise publish an older copy over the newer one
+# and restore a document the watcher had quarantined. index.html stays deployable
+# on purpose: the generator owns its markup, and pull-forms-state.sh brings the
+# watcher's date back into the source tree before the build.
+forms/manifest.json
+forms/state.json
+forms/log.jsonl
+forms/files/**
+
+# The watcher's own workflow lives on main and is not built from source.
+.github/**
