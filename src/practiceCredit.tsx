@@ -15,7 +15,11 @@ export const practiceCreditOf = (id: string): PracticeCreditRec | null => {
   return typeof at === 'number' ? PAGES[at] || null : null;
 };
 
-export const PRACTICE_CREDIT_SENTENCE = 'NurseGulf question developed with reference to this source.';
+/* The sentence lives in src/credits-practice.mjs, which scripts/prerender.mjs imports to write the
+   same cards into the served HTML. One copy, so the static block and the hydrated page cannot say
+   different things. */
+import { PRACTICE_CREDIT_SENTENCE } from './credits-practice.mjs';
+export { PRACTICE_CREDIT_SENTENCE };
 
 export function PracticeCredit({ id }: { id: string }) {
   const c = practiceCreditOf(id);
