@@ -150,7 +150,6 @@ def main() -> int:
 
     feed["events"] = kept
     feed["generated_at"] = stamp
-    feed["written_by"] = "feeds-refresh.yml (refresh-events job)"
     with open(args.file, "w", encoding="utf-8") as fh:
         json.dump(feed, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
