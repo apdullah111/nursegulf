@@ -670,8 +670,8 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
                 {flagged > 0 ? `${flagged} flagged.` : ''}
               </p>
               <div className="sn-dlg-row">
-                {yes('Cancel', () => setDialog(null), 'cross')}
                 {yes('Finish Section', () => { setDialog(null); endSection('submitted'); }, 'tick')}
+                {yes('Cancel', () => setDialog(null), 'cross')}
               </div>
             </div>
           </div>
@@ -725,9 +725,13 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
           <div className="sn-dlg-body center">
             <div className="sn-qmark" aria-hidden="true">?</div>
             <p>If you select Finish, your answers will be submitted and you will not be able to return to the exam.</p>
+            {/* The affirmative sits in the same place in every confirm on this screen. It did not:
+                this one put Cancel first while the confirm before it put Finish first, so a reader who
+                tapped Finish twice in the same spot cancelled their own submission and got no
+                explanation. Two confirms in a row must not move the button under the finger. */}
             <div className="sn-dlg-row">
-              {yes('Cancel', () => setDialog(null), 'cross')}
               {yes('Finish', () => { setDialog(null); finishNow('submitted'); }, 'tick')}
+              {yes('Cancel', () => setDialog(null), 'cross')}
             </div>
           </div>
         </div>
