@@ -502,6 +502,8 @@ ORC_MAX_AGE_DAYS=int(os.environ.get('ORC_MAX_AGE_DAYS','365'))  # a requisition 
 # skipped it on the argument that a live APPLY action proved the job was open. It does not: it proves
 # the page is up. Qatar and Oman shipped 2022-2024 requisitions under that reading.
 POSTED_MAX_AGE_DAYS=int(os.environ.get('POSTED_MAX_AGE_DAYS','365'))
+AGED_OUT={}  # country -> rows dropped by the posting-age cap in this emit, so the silent-drop guard
+             # can tell "the cap did its job" (print, continue) from "a filter ate live rows" (stop).
 AGE_CAP_DAYS=int(os.environ.get('AGE_CAP_DAYS','730'))  # absolute, whatever else is true
 # Sources read from the employer's own current system rather than a board or a repost.
 EMPLOYER_OWN_SOURCES={'Andalusia Group'}
@@ -2212,7 +2214,17 @@ def _freshness(countries,fetched=None):
         for r in fetched:
             u=r.get('url') or ''
             if '://' in u: hosts.setdefault(r.get('country'),_C()).update([u.split('/')[2]])
-        empty=[c['code'] for c in countries if not (c.get('jobs') or []) and got.get(c['code'],0)>=5]
+        # A country whose every fetched row is past the posting-age cap is empty for a reason the cap
+        # names: the cap is doing its job, not a filter eating live rows. Those are reported, not
+        # blocked (2026-12-12: Qatar and Oman held only 2021-2024 Aster requisitions and the guard
+        # stopped the whole build over them).
+        _aged=[cc for cc in got if got[cc]>=5 and got[cc]<=AGED_OUT.get(cc,0)
+               and not ((next(c for c in countries if c['code']==cc)).get('jobs') or [])]
+        for cc in _aged:
+            print('aged_out %s: %d fetched, all past the %d-day cap - country empty by the cap, not by a filter'
+                  %(cc,got[cc],POSTED_MAX_AGE_DAYS),file=sys.stderr)
+        empty=[c['code'] for c in countries if not (c.get('jobs') or []) and got.get(c['code'],0)>=5
+               and c['code'] not in _aged]
         if empty:
             # The host is named because the host was the whole cause on 2026-12-10: the collector was
             # reading a tenant that held 2023 requisitions while the employer's live tenant had 36
@@ -2336,6 +2348,8 @@ def emit(rows,probe=False):
             dup_url_dropped.append((r['source'],r['title']))
             continue
         seen.add(k1); seen.add(k2); url_seen.add(r['url']); ded.append(r)
+    global AGED_OUT
+    AGED_OUT={}
     countries=[]
     for code,name,ar in COUNTRIES:
         js=[r for r in ded if r['country']==code]
@@ -2442,6 +2456,7 @@ def emit(rows,probe=False):
             _kept.append(r)
         js=_kept
         if _old:
+            AGED_OUT[code]=len(_old)
             print(f'stale rows dropped in {code}: {len(_old)} older than {POSTED_MAX_AGE_DAYS} days, '
                   f'oldest {min(x[0] for x in _old)}',file=sys.stderr)
         if _marked: print(f'possibly_closed marked in {code}: {_marked}',file=sys.stderr)
