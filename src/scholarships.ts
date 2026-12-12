@@ -90,7 +90,10 @@ export type Deadline =
   | { kind: 'none' }
   | { kind: 'text'; text: string };
 
-export type Feed = { generatedAt: string | null; sweepBy: string; entries: Entry[] };
+export type Feed = { generatedAt: string | null; sweepBy: string; entries: Entry[];
+  /** rows the collector holds out of the feed because they fund nothing; the page says so where a
+      reader sees the count, because a list that is shorter than it was needs its reason on the page */
+  heldOutUnfunded: number };
 
 export type ScholarshipsState =
   | { kind: 'loading' }
@@ -246,7 +249,9 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
       stageState: str(e?.stage_state),
     });
   }
-  return { feed: { generatedAt: str(raw?.generated_at) || null, sweepBy: str(raw?.sweep?.by), entries }, skipped };
+  const heldOut = Number(raw?.sweep?.held_out_unfunded);
+  return { feed: { generatedAt: str(raw?.generated_at) || null, sweepBy: str(raw?.sweep?.by), entries,
+                   heldOutUnfunded: Number.isFinite(heldOut) ? heldOut : 0 }, skipped };
 }
 
 export async function loadScholarships(): Promise<ScholarshipsState> {
