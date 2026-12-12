@@ -1825,6 +1825,18 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
     secs.forEach((sec) => preloadReview(track, sec));
   }, [set, track]);
 
+  /* The key for the question on screen, and for the one after it, asked for when they are dealt
+     rather than when Check is pressed. The fetch used to start at the press, so the reader waited a
+     round trip before the mark and the explanation appeared. Nothing is graded from a key that has
+     not arrived: the check still awaits ensureKey and still says so when it does not come. Practice
+     only - the exam paths are untouched. */
+  useEffect(() => {
+    const cur = set[i];
+    if (cur) ensureKey(cur);
+    const next = set[i + 1];
+    if (next) ensureKey(next);
+  }, [set, i]);
+
   const meta = collection ? { name: collection.name, blurb: collection.blurb } : sectionMeta(track, sectionId === 'all' ? 'all' : sectionId);
   const q = set[i];
 
