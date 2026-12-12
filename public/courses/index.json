@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T11:02:05+02:00",
+ "generated_at": "2026-12-12T11:28:59+02:00",
  "courses": [
   {
    "id": "unmc-npqic-obstetric-hemorrhage-beyond-atony",
@@ -4825,44 +4825,13 @@
  ],
  "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit.",
  "verification": {
-  "at": "2026-12-12T11:02:05+02:00",
+  "at": "2026-12-12T11:28:59+02:00",
   "rows": 119,
-  "ok": 103,
-  "blocked": 11,
+  "ok": 100,
+  "blocked": 19,
   "gone": 0,
-  "unreachable": 5,
+  "unreachable": 0,
   "note": "ok means the source URL answered. It does not mean the contact hours or the certificate wording were re-read; a row's own last_checked carries that date."
  },
- "written_by": "feeds-refresh.yml (refresh-courses job)",
- "needs_review": {
-  "at": "2026-12-12T11:02:05+02:00",
-  "gone": [],
-  "unreachable": [
-   {
-    "id": "medscape-app-anti-her2-gastroesophageal",
-    "url": "https://www.medscape.org/viewarticle/app-role-advancing-anti-her2-treatment-gastroesophageal-2026a10019uh",
-    "status": 302
-   },
-   {
-    "id": "medscape-cgm-type-2-diabetes",
-    "url": "https://www.medscape.org/viewarticle/redefining-continuous-glucose-monitoring-type-2-diabetes-2026a1001anp",
-    "status": 302
-   },
-   {
-    "id": "medscape-opioid-analgesics-safe-effective",
-    "url": "https://www.medscape.org/viewarticle/current-practice-use-opioid-analgesics-review-safe-and-2026a100064c",
-    "status": 302
-   },
-   {
-    "id": "medscape-iga-nephropathy-baff-april",
-    "url": "https://www.medscape.org/viewarticle/new-frontiers-iga-nephropathy-understanding-roles-baff-and-2026a10019o1",
-    "status": 302
-   },
-   {
-    "id": "medscape-mitral-regurgitation-structural-heart",
-    "url": "https://www.medscape.org/viewarticle/mitral-regurgitation-update-applying-latest-data-real-world-2026a100191l",
-    "status": 302
-   }
-  ]
- }
+ "written_by": "feeds-refresh.yml (refresh-courses job)"
 }
