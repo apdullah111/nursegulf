@@ -16,10 +16,15 @@
      * the floors are per section and written down, so a section cannot inherit another one's floor
      * a page the build did not write is a failure, not a skip
 */
+import fs from 'node:fs';
 import { contentWords } from './page-text.mjs';
 import { PAGES, measure } from './check-page-words.mjs';
 
-const FOUNDER = '<footer class="foot"><div class="foot-in"><p class="foot-founder">Abdullah Hassan \u2014 Founder &amp; CEO, NurseGulf</p></div></footer>';
+/* The founder line is read from the same file the app and the prerender write it from, so this
+   test cannot pass on a wording the site no longer uses. */
+const FOUNDER = '<footer class="foot"><div class="foot-in"><p class="foot-founder">'
+  + JSON.parse(fs.readFileSync('src/site-facts.json', 'utf8')).founder.replace(/&/g, '&amp;')
+  + '</p></div></footer>';
 const page = (root) => `<html><body><div id="root">${root}</div><script>window.x=1</script></body></html>`;
 const words = (n) => Array.from({ length: n }, (_, i) => `word${i}`).join(' ');
 

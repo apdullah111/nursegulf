@@ -32,6 +32,11 @@
  * dist/drugs/<id>.html plus one dist/drugs/drugs.css carrying the site tokens and the drug shapes.
  */
 import fs from 'node:fs';
+import fsx from 'fs';
+
+/* The founder line and the address: the same file the app and the prerender read. */
+const SITE_FACTS = JSON.parse(fsx.readFileSync('src/site-facts.json', 'utf8'));
+const escHtml = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 import path from 'node:path';
 
 import { SITE_URL } from './site.mjs';
@@ -97,7 +102,7 @@ export function header(current) {
 export function footer() {
   return `<footer class="foot"><div class="foot-in">`
     + `<p class="foot-line">Nursing exam practice for the Gulf and NCLEX tracks. Progress is kept on this device, and in your account when you are signed in.</p>`
-    + `<p class="foot-founder">Abdullah Hassan — Founder &amp; CEO, NurseGulf</p>`
+    + `<p class="foot-founder">${escHtml(SITE_FACTS.founder)}</p>`
     + `<p class="foot-links"><a href="../privacy">Privacy</a> <a href="../credits/">Credits</a></p>`
     + `</div></footer>`;
 }

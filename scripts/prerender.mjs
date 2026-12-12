@@ -10,8 +10,14 @@ import path from 'path';
 import { ROUTES, APP_ROUTES_WITH_CONTENT, EXCLUDED_FROM_SITEMAP, sitemapPaths } from './routes.mjs';
 import { checkCoverage } from './coverage.mjs';
 import { SITE_URL, ORG_ID, WEBSITE_ID, PERSON_ID } from './site.mjs';
+
+/* The founder line and the address, read from the one file the app reads too. They were typed into
+   three writers and had drifted, so the prerender said "Founder & CEO" while the app said
+   "Founder". */
+const SITE_FACTS = JSON.parse(fs.readFileSync('src/site-facts.json', 'utf8'));
+const escHtml = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 import { appBlock, BLOCK_ROUTES } from './app-blocks.mjs';
-import { sectionBlock } from './section-blocks.mjs';
+import { sectionBlock, writeLearnFacts } from './section-blocks.mjs';
 import { pageBlock } from './page-blocks.mjs';
 import { inlineSummaryTag } from './bank-inline.mjs';
 import { rootOwnText, MIN_CONTENT_TEXT } from './page-text.mjs';
@@ -388,7 +394,7 @@ for (const rel of APP_PATHS || []) {
     ? html.replace('</head>', '  <script type="application/ld+json">' + appGraph + '</script>\n</head>')
     : html;
   /* The inquiry line sits in the generated footer too, so a reader on any page the prerender writes - credits among them - has the address in front of them, in the same shape the app footer uses: the address as the link's own visible text, mailto to the same. */
-  const FOUNDER = '<footer class="foot"><div class="foot-in"><p class="foot-founder">Abdullah Hassan \u2014 Founder &amp; CEO, NurseGulf</p><p class="foot-line">Questions about the site go to <a href="mailto:nursegulf.eg@gmail.com">nursegulf.eg@gmail.com</a>.</p></div></footer>';
+  const FOUNDER = `<footer class="foot"><div class="foot-in"><p class="foot-founder">${escHtml(SITE_FACTS.founder)}</p><p class="foot-line">Questions about the site go to <a href="mailto:${SITE_FACTS.email}">${SITE_FACTS.email}</a>.</p></div></footer>`;
   /* The licence line is a condition of the CC BY anatomy models, so it is never dropped and it never
      stands in for the page's block: it goes in front of it. It used to be the whole answer for
      /credits/, which meant scripts/page-blocks.mjs wrote that page's block and the build threw it
@@ -601,6 +607,15 @@ console.log(`prerender: coverage ok - ${coverage.served} page(s) served, ${cover
    here rather than as another step on the build line. */
 await import('./check-browse-marks.mjs');
 
+
+/* The section screens' own words, written for the app to render. The block above and this file come
+   from the same function, so a reader with scripts on and a crawler without one are told the same
+   thing - the app used to render the sentence without its topic clause and the next steps without
+   the drug-library line, because it built them a second time from different data. */
+{
+  const n = writeLearnFacts(DIST, SECTION_FACTS);
+  console.log(`prerender: section facts for ${n} section screen(s) written to ${DIST}/bank/section-facts.json`);
+}
 
 /* Withdrawn images leave the artefact here, after every page is written and before the link
    check runs, so a page that still points at one fails the build instead of shipping a 404. */

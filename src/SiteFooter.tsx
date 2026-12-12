@@ -14,6 +14,12 @@
 
 const BASE = import.meta.env.BASE_URL; // '/nursegulf/', trailing slash
 
+/* The founder line and the address come from src/site-facts.json, which the build-time writers
+   (scripts/prerender.mjs and scripts/drug-shell.mjs) read too. They used to be typed in three
+   places and had drifted: the app said "Founder, NurseGulf" while every prerendered page said
+   "Founder & CEO, NurseGulf". One string, one source, so they cannot disagree again. */
+import siteFacts from './site-facts.json';
+
 export function SiteFooter() {
   return (
     <footer className="foot">
@@ -28,7 +34,7 @@ export function SiteFooter() {
           <span className="foot-name">NurseGulf</span>
         </a>
         <p className="foot-line">Nursing exam practice for the Gulf and NCLEX tracks.</p>
-        <p className="foot-founder">Abdullah Hassan — Founder, NurseGulf</p>
+        <p className="foot-founder">{siteFacts.founder}</p>
         {/* The mailbox the site answers from. The address is the link's own text, so a reader can
             read it and copy it, not only tap it, and the line says what it is for. */}
         <p className="foot-line">Questions about the site go to <a href="mailto:nursegulf.eg@gmail.com">nursegulf.eg@gmail.com</a>.</p>
