@@ -138,7 +138,11 @@ const HospitalMark = ({ c }: { c: Collection }) => (
           page also carries photographs of the building below. What it must never say again is that
           the hospital publishes no usable photograph - that claim is the one that was false on 33
           live pages, and it is gone from the records rather than merely shortened here. */}
-      <span>{(c as any).mark_reason || 'Its own mark.'}</span>
+      {/* Only when the record carries a reason. The fallback used to be the bare fragment "Its own
+          mark.", which on the 77 hospitals without a reason rendered as a stray line under the name -
+          visible on Royale Hayat's page. A caption with only the hospital's name is honest; a
+          sentence fragment is not. */}
+      {(c as any).mark_reason ? <span>{(c as any).mark_reason}</span> : null}
     </figcaption>
   </figure>
 );
@@ -515,8 +519,13 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
                 if (right) setRight((n) => n + 1);
               }}
             >
+              {/* The letter stays, and the mark joins it. The mark used to replace the letter, so the
+                  two options a reader most needs to re-read after answering - the one they picked and
+                  the right one - were the only two without a label. */}
               <span className="iv-opt-mark">
-                {answered && i === correctIndexOf(item) ? <IconCheck size={15} stroke={2.4} /> : answered && i === picked ? <IconX size={15} stroke={2.4} /> : String.fromCharCode(65 + i)}
+                <span className="iv-opt-letter">{String.fromCharCode(65 + i)}</span>
+                {answered && i === correctIndexOf(item) ? <IconCheck size={14} stroke={2.4} /> : null}
+                {answered && i === picked && i !== correctIndexOf(item) ? <IconX size={14} stroke={2.4} /> : null}
               </span>
               <span>{opt}</span>
             </button>
@@ -688,6 +697,13 @@ const CollectionPage = ({ c, go, mode, find, store, setStore }: { c: Collection;
         <p className="iv-switch-note">Reading the answers is free. Test yourself needs an account.</p>
       ) : null}
 
+      {/* /interview/<id>/test/ answers 200 on a hospital with no test questions, and this line used to
+          render the read page in place of the test with nothing said - a silent substitution, which is
+          the one thing a page must not do with a reader who asked for something specific. It says so
+          now, and the reading page underneath is the honest fallback. */}
+      {tab === 'test' && testCount === 0 ? (
+        <p className="iv-plain iv-notest">There are no test questions for this hospital yet. Everything below is the reading page.</p>
+      ) : null}
       {tab === 'test' && testCount > 0 ? <Test c={c} go={go} store={store} setStore={setStore} /> : <Read c={c} find={find} />}
     </div>
   );

@@ -1715,7 +1715,13 @@
      swallowed, and filtering a list is browsing: a reader choosing which section to look at is not
      practising, and asking for an account there put the card in front of the list itself. The
      controls that start a question are not in this list and stay gated. */
-  var BROWSING = 'header.top, nav.tabbar, nav.nav-d, .foot, a[href], .jobs-grid, .job-list, .sec-tabs, .fund-row, .jobs-filters, .sch-card, .sch-list, .sch-detail, .books-filters, .ui-empty-actions, [data-browse], .jobs-tracks, button.jobs-track, .practice-bar';
+  /* .iv-grid is the interview hub: the grid of hospital cards and the general sets. The page says
+     "Reading the answers is free. Test yourself needs an account", and the sets are readable signed
+     out at their own URLs - but the card that leads to that reading was a wall, because the grid was
+     the one browsing surface missing from this list. Adding the grid exempts the cards only: the
+     collection page and its Test yourself tab are outside .iv-grid and stay gated, which is what the
+     sentence on the page promises. */
+  var BROWSING = 'header.top, nav.tabbar, nav.nav-d, .foot, a[href], .jobs-grid, .job-list, .sec-tabs, .fund-row, .jobs-filters, .sch-card, .sch-list, .sch-detail, .books-filters, .ui-empty-actions, [data-browse], .jobs-tracks, button.jobs-track, .practice-bar, .iv-grid';
 
 
   function gate(e) {
