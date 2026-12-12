@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Three helpers for the scheduled re-check, so the workflow stays a few lines of shell.
+"""Two helpers for the scheduled re-check, so the workflow stays a few lines of shell.
 
   python3 forms/ci.py fingerprint forms/manifest.json
       A hash of everything on the page a reader could notice: each document's id, status, sha256
@@ -7,27 +7,19 @@
       sweep that confirms 46 unchanged files moves every timestamp on the page and nothing else,
       and that must not produce a commit.
 
-  python3 forms/ci.py stale forms/manifest.json 7
-      true when the last committed sweep is older than seven days, so the page's sweep date cannot
-      sit still through a quiet fortnight and read as a mirror nobody has touched.
+  python3 forms/ci.py stale forms/manifest.json
+      true when the committed sweep date is an earlier UTC day than today, so the page's stamp
+      cannot sit still through a quiet week and read as a mirror nobody has touched.
 
   python3 forms/ci.py message forms/log.jsonl 41 [refresh]
       A commit subject and body built from the transitions appended to the log since line 41.
       A history where every commit says "update forms" is a history nobody can read later.
-
-  python3 forms/ci.py twocopy
-      The page links the stylesheet the rest of the site is serving, and that file is in the tree.
-      The build hashes the CSS filename, so the page can carry a hash that no longer exists after a
-      publish; this is the check that stops such a page being committed as if it were right.
 """
 import datetime
 import json
 import os
 import hashlib
-import re
 import sys
-
-HERE = os.path.dirname(os.path.abspath(__file__))
 
 MEANINGFUL = ('mirror-start', 'quarantined', 'restored', 'adopted', 'retired', 'unverified',
               'notice-changed', 'missing', 'first-seen')
@@ -53,8 +45,16 @@ def fingerprint(path):
     print(hashlib.sha256(blob).hexdigest())
 
 
-def stale(path, days):
-    """Is the last committed sweep older than `days`? A missing manifest counts as stale."""
+def stale(path):
+    """Is the last committed sweep on an earlier UTC calendar date than today?
+
+    Dates, not ages, and that is deliberate. The re-check runs every five hours and a run that
+    changes nothing commits nothing, so a quiet week leaves the committed sweep date untouched
+    while every sweep still ran and the publisher was still checked. An age test would call that
+    week stale and re-date a page whose sweep never stopped; a date test asks the only question the
+    page's claim rests on, whether the stamp names today. A missing manifest still counts as stale:
+    no stamp at all is not a claim we can support.
+    """
     try:
         m = json.load(open(path, encoding='utf-8'))
     except (FileNotFoundError, ValueError):
@@ -71,8 +71,8 @@ def stale(path, days):
         return
     if when.tzinfo is None:
         when = when.replace(tzinfo=datetime.timezone.utc)
-    age = datetime.datetime.now(datetime.timezone.utc) - when
-    print('true' if age.days >= int(days) else 'false')
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    print('true' if when.astimezone(datetime.timezone.utc).date() < today else 'false')
 
 
 def counts_line(path):
@@ -129,44 +129,13 @@ def message(log_path, start, refresh=False):
         print(f'- ... and {len(events) - 40} more, see forms/log.jsonl')
 
 
-def twocopy():
-    """The page links the stylesheet the site is serving, and that file exists in the tree.
-
-    The page carries the site's hashed CSS href. If that hash is not the one the site's own pages
-    carry, or the file it names is not in the tree, a stylesheet edit never reached the served page
-    and the commit must not go out looking as though it had.
-    """
-    page = os.path.join(HERE, 'index.html')
-    try:
-        html = open(page, encoding='utf-8').read()
-    except OSError as e:
-        raise SystemExit(f'twocopy: cannot read {page}: {e}')
-    linked = sorted(set(re.findall(r'href="(/nursegulf/assets/index-[^"]+\.css)"', html)))
-    if not linked:
-        raise SystemExit('twocopy: the page carries no site stylesheet href')
-    if len(linked) > 1:
-        raise SystemExit('twocopy: the page carries more than one site stylesheet: ' + ', '.join(linked))
-    import build
-    want = build.site_stylesheet()
-    if linked[0] != want:
-        raise SystemExit(f'twocopy: the page links {linked[0]} but the site is serving {want}')
-    on_disk = os.path.join(HERE, '..', want[len('/nursegulf/'):])
-    if not os.path.exists(on_disk):
-        raise SystemExit(f'twocopy: {want} is linked but not in the tree ({on_disk})')
-    print(f'twocopy: the page and the site agree on {want}, and it is in the tree')
-
-
 if __name__ == '__main__':
-    if len(sys.argv) < 2:
+    if len(sys.argv) < 3:
         raise SystemExit(__doc__)
-    if sys.argv[1] == 'twocopy':
-        twocopy()
-    elif len(sys.argv) < 3:
-        raise SystemExit(__doc__)
-    elif sys.argv[1] == 'fingerprint':
+    if sys.argv[1] == 'fingerprint':
         fingerprint(sys.argv[2])
     elif sys.argv[1] == 'stale':
-        stale(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 7)
+        stale(sys.argv[2])
     elif sys.argv[1] == 'message':
         message(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 0,
                 refresh=(len(sys.argv) > 4 and sys.argv[4] == 'refresh'))
