@@ -143,6 +143,7 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
             ? <p className="sch-amount">{entry.fundingAmount}</p>
             : <p className="sch-dash">{DASH}</p>}
         </div>
+        <Fact label="Published minimum" value={entry.minGrade} />
         <div className="sch-fact wide">
           <h4>Who can apply</h4>
           {stated(entry.eligibility) ? <p>{entry.eligibility}</p> : <p className="sch-dash">{DASH}</p>}

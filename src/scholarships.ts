@@ -75,6 +75,10 @@ export type Entry = {
   /** the page that was found gone, and the day it was found */
   linkDeadUrl: string;
   linkChecked: string;
+  /** the minimum school average the provider publishes, word for word, or "none stated". He asked
+      twice for awards that do not need top marks, so this is the field that lets a reader judge
+      that himself instead of trusting a ranking. */
+  minGrade: string;
   /** the page has not been re-read in STALE_DAYS, so the card says when and why */
   stale: boolean;
   /** how many days ago the page was read, in words on the card when it is stale */
@@ -233,6 +237,7 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
       linkState: str(e?.link_state),
       linkDeadUrl: httpUrl(e?.link_dead_url),
       linkChecked: str(e?.link_checked),
+      minGrade: str(e?.min_grade),
       staleDays: ageDays(str(e?.last_checked)),
       stale: (ageDays(str(e?.last_checked)) ?? 0) > STALE_DAYS,
       stage: str(e?.stage),
