@@ -7,7 +7,11 @@
       "cadence_minutes": 300,
       "stale_after_minutes": 720,
       "gates": true,
-      "state": { "file": "forms/state.json", "field": "last_emit", "stale_after_minutes": 720 }
+      "state": {
+        "file": "forms/state.json",
+        "field": "last_emit",
+        "stale_after_minutes": 720
+      }
     },
     {
       "job": "documents-recheck.recheck",
@@ -15,7 +19,11 @@
       "cadence_minutes": 300,
       "stale_after_minutes": 720,
       "gates": true,
-      "state": { "file": "documents/state.json", "field": "last_emit", "stale_after_minutes": 720 }
+      "state": {
+        "file": "documents/state.json",
+        "field": "last_emit",
+        "stale_after_minutes": 720
+      }
     },
     {
       "job": "feeds-refresh.refresh-courses",
@@ -23,7 +31,11 @@
       "cadence_minutes": 300,
       "stale_after_minutes": 720,
       "gates": true,
-      "state": { "file": "courses/index.json", "field": "generated_at", "stale_after_minutes": 720 }
+      "state": {
+        "file": "courses/index.json",
+        "field": "generated_at",
+        "stale_after_minutes": 720
+      }
     },
     {
       "job": "feeds-refresh.refresh-events",
@@ -31,7 +43,11 @@
       "cadence_minutes": 300,
       "stale_after_minutes": 720,
       "gates": true,
-      "state": { "file": "events/index.json", "field": "generated_at", "stale_after_minutes": 720 }
+      "state": {
+        "file": "events/index.json",
+        "field": "generated_at",
+        "stale_after_minutes": 720
+      }
     },
     {
       "job": "feeds-refresh.refresh-scholarships",
@@ -39,7 +55,11 @@
       "cadence_minutes": 300,
       "stale_after_minutes": 720,
       "gates": true,
-      "state": { "file": "scholarships/index.json", "field": "generated_at", "stale_after_minutes": 720 }
+      "state": {
+        "file": "scholarships/index.json",
+        "field": "generated_at",
+        "stale_after_minutes": 720
+      }
     },
     {
       "job": "cv-rebuild.rebuild",
@@ -47,7 +67,14 @@
       "cadence_minutes": 1440,
       "stale_after_minutes": 2160,
       "gates": true,
-      "state": { "glob": "cv/req-*.json", "field": "built_at", "mode": "oldest", "stale_after_minutes": 2160 }
+      "state": {
+        "glob": "cv/req-*.json",
+        "field": "built_at",
+        "mode": "oldest",
+        "stale_after_minutes": 2160
+      },
+      "paused": true,
+      "note": "Paused 12 Dec 2026 by the deploy lane on main's decision. This job has never had the chance to write a stamp: the stamp step landed at 12:15Z today and its next scheduled run is 04:15Z on 13 Dec. Scoped to this job only - the other five earn their stamps this evening at 17:17, 17:23 and 17:29 EET and keep gating. Unpause the moment that run has stamped."
     },
     {
       "job": "publish.publish",
