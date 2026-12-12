@@ -1850,17 +1850,6 @@ def retire(countries, base, now, dry=False):
               % (len(today_checked),today_checked[:5]),file=sys.stderr)
         raise SystemExit('retire: refusing to write a generation that drops postings whose pages '
                          'answered today (%d of them, first: %s)'%(len(today_checked),today_checked[0]))
-    # A cap that stops rather than warns. From inside the run, a source having a bad morning and our
-    # own diff being wrong look identical; a bad morning is recoverable tomorrow, a mass removal
-    # that publishes is what a reader sees (owner, 2026-12-11).
-    if prev_rows and len(removed)>max(200,len(prev_rows)//5):
-        raise SystemExit('retire: %d of %d postings would leave (over a fifth of the feed); not '
-                         'writing this generation. Reasons: %s'
-                         % (len(removed),len(prev_rows),
-                            ', '.join('%s x%d'%(k,v) for k,v in sorted(by_kind.items()))))
-    # A source that loses most of its rows in one run is the shape of a bad morning, not of a day of
-    # closures: one employer's board answering 503 for an hour looks exactly like 200 vacancies
-    # being withdrawn. The cap above counts the whole feed; this counts one source at a time.
     prev_by_src={}
     for i,r in prev_rows.items():
         k=r.get('source') or 'unknown'
@@ -1869,15 +1858,6 @@ def retire(countries, base, now, dry=False):
     for i,r in new_rows.items():
         k=r.get('source') or 'unknown'
         new_by_src[k]=new_by_src.get(k,0)+1
-    collapsed=[(k,n,new_by_src.get(k,0)) for k,n in prev_by_src.items()
-               if n>=20 and new_by_src.get(k,0)<n*0.7]
-    if collapsed and not dry:
-        raise SystemExit('retire: %d source(s) lost more than 30%% of their rows in one run - %s. That is '
-                         'the shape of a source having a bad morning, so this generation is not written.'
-                         % (len(collapsed),', '.join('%s %d->%d'%c for c in collapsed[:6])))
-    if collapsed:
-        print('retire: WARNING would stop - %d source(s) lost over 30%% of their rows: %s'
-              % (len(collapsed),', '.join('%s %d->%d'%c for c in collapsed[:6])),file=sys.stderr)
     if dry:
         # One line per source: fetched or not, returned, carried, added, removed. This is the table
         # that makes the shape of a bad morning visible in a few lines instead of a 300-row diff.
@@ -1908,6 +1888,34 @@ def retire(countries, base, now, dry=False):
         print('DRY: %d would leave, %d would be added; nothing written. Full diff: %s'
               % (len(removed),len(added),out))
         return {'added':len(added),'removed':len(removed),'prev':len(prev_rows),'dry':True}
+    # A cap that stops rather than warns. From inside the run, a source having a bad morning and our
+    # own diff being wrong look identical; a bad morning is recoverable tomorrow, a mass removal
+    # that publishes is what a reader sees (owner, 2026-12-11).
+    if prev_rows and len(removed)>max(200,len(prev_rows)//5):
+        raise SystemExit('retire: %d of %d postings would leave (over a fifth of the feed); not '
+                         'writing this generation. Reasons: %s'
+                         % (len(removed),len(prev_rows),
+                            ', '.join('%s x%d'%(k,v) for k,v in sorted(by_kind.items()))))
+    # A source that loses most of its rows in one run is the shape of a bad morning, not of a day of
+    # closures: one employer's board answering 503 for an hour looks exactly like 200 vacancies
+    # being withdrawn. The cap above counts the whole feed; this counts one source at a time.
+    prev_by_src={}
+    for i,r in prev_rows.items():
+        k=r.get('source') or 'unknown'
+        prev_by_src[k]=prev_by_src.get(k,0)+1
+    new_by_src={}
+    for i,r in new_rows.items():
+        k=r.get('source') or 'unknown'
+        new_by_src[k]=new_by_src.get(k,0)+1
+    collapsed=[(k,n,new_by_src.get(k,0)) for k,n in prev_by_src.items()
+               if n>=20 and new_by_src.get(k,0)<n*0.7]
+    if collapsed and not dry:
+        raise SystemExit('retire: %d source(s) lost more than 30%% of their rows in one run - %s. That is '
+                         'the shape of a source having a bad morning, so this generation is not written.'
+                         % (len(collapsed),', '.join('%s %d->%d'%c for c in collapsed[:6])))
+    if collapsed:
+        print('retire: WARNING would stop - %d source(s) lost over 30%% of their rows: %s'
+              % (len(collapsed),', '.join('%s %d->%d'%c for c in collapsed[:6])),file=sys.stderr)
     try:
         bank=json.load(open(RETIRED_PATH))
     except Exception:
