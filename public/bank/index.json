@@ -130,10 +130,10 @@
   "notes": "notes.json",
   "counts": {
     "gulf": {
-      "adult": 554,
+      "adult": 559,
       "maternal_child": 508,
       "fundamentals": 338,
-      "management": 164
+      "management": 161
     },
     "nclex": {
       "physiological_adaptation": 277,
@@ -538,7 +538,7 @@
         "nasogastric_feed_care": 1,
         "new_pacemaker_discharge": 1,
         "tablet_count_calculation": 1,
-        "community_health": 20
+        "community_health": 25
       },
       "maternal_child": {
         "maternity": 39,
@@ -1057,7 +1057,7 @@
         "student_nurse_supervision": 1,
         "handover_content": 1,
         "responding_to_complaint": 1,
-        "nursing_informatics": 27,
+        "nursing_informatics": 24,
         "research_ebp": 12
       }
     },
@@ -2367,7 +2367,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1403,
+      "mcq": 1405,
       "sata": 71,
       "cloze": 18,
       "highlight": 18,
@@ -2385,19 +2385,19 @@
     }
   },
   "totals": {
-    "gulf": 1564,
+    "gulf": 1566,
     "nclex": 1723,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3287,
+    "items": 3289,
     "cases": 43,
-    "files": 24,
-    "counted_from": "src/generated/bank (24 emitted group file(s))"
+    "files": 125,
+    "counted_from": "public/bank (batch files)"
   },
   "standalone": {
-    "gulf": 1524,
+    "gulf": 1526,
     "nclex": 1513
   },
   "casesByTrack": {
