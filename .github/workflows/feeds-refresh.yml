@@ -34,7 +34,8 @@ on:
     # The two paths that do work are the publish dispatch (deploy-publish.sh writes
     # feeds-refresh.trigger as the last thing a publish does) and the supervisor's overdue check.
     # The minute is 29 rather than the other sweeps' 17 and 23 so the three never contend.
-    - cron: '29 */5 * * *'  workflow_dispatch:
+    - cron: '29 */5 * * *'
+  workflow_dispatch:
   # The publish path's entry point. It touches a file nothing else reads, so a run cannot trigger
   # itself and an ordinary commit cannot start a sweep.
   push:
