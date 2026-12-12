@@ -41,6 +41,16 @@ the date and no outbound link, because a reader sent to a page that no longer ex
 and the site promised him a source. A 401/403/406/429/451/503 is a refusal and is retried with the
 link intact; a timeout is not a death either. Only 404 and 410 take the link away.
 
+## What is not served, and why
+
+Only awards that are fully or partly funded are listed. A row whose `funding` is `none` funds nothing, so it is
+held out of `index.json` and kept word for word in `scholarships/held-out.json` with the date it was held out.
+Nothing is deleted: moving a row back into `index.json` and removing it from that file is the whole of the undo,
+and the next sweep checks it again. The sweep reports the count as `held_out_unfunded`, so a rise is visible on
+the feed's own record rather than silent. The same rule keeps post-graduate awards out of the bachelor's slice:
+those rows stay in the feed under their own level, because a master's or PhD award is part of what this section
+is for, but they are never counted as bachelor's rows.
+
 One rule for every file in this feed, and it is the rule that cost a day on 8 December: the two
 copies move in the same change, and a change that leaves them different is incomplete.
 

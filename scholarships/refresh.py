@@ -45,6 +45,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FEED = os.path.join(HERE, 'index.json')
+# Rows that fund nothing are held out of the served feed and kept here, word for word, so the
+# decision is reversible. The sweep reports their count so a rise is visible rather than silent.
+HELD_OUT = os.path.join(HERE, 'held-out.json')
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
       'Chrome/124.0 Safari/537.36')
 HEADERS = {'User-Agent': UA,
@@ -122,6 +125,15 @@ def fetch(url):
 
 
 # -------------------------------------------------------------------- check
+def held_out_count():
+    """How many rows are held out of the feed for funding nothing."""
+    try:
+        with open(HELD_OUT, encoding='utf-8') as fh:
+            return len(json.load(fh).get('entries') or [])
+    except (OSError, ValueError):
+        return 0
+
+
 def age_days(iso, today):
     """How many days ago the page was read, or None when the entry carries no date."""
     try:
@@ -332,6 +344,7 @@ def main():
                          quote_missing=counts.get('quote_missing', 0),
                          unverified=sum(counts.get(k, 0) for k in ('blocked', 'unreachable', 'unparsed')),
                          stale=len(stale),
+                         held_out_unfunded=held_out_count(),
                          by=(os.environ.get('GITHUB_WORKFLOW') or 'a run by an agent'),
                          oldest_read=min((x.get('last_checked') for x in entries if x.get('last_checked')), default=None),
                          previous=previous)
