@@ -45,6 +45,27 @@ def check(base):
             errs.append(f'{code}: index says {count} rows, country file says {ccount}')
         if len(cf.get('jobs', [])) != ccount:
             errs.append(f'{code}: country file count {ccount} but it holds {len(cf.get("jobs", []))} jobs')
+    # A total that is not the sum of its parts is a bug waiting for the day someone renders the
+    # total instead of the rows (2026-12-12: a carry rewrote the demonstrator file's jobs array and
+    # left country_counts at 34 while the file held 30 rows and no German row at all).
+    total = sum(c.get('count') or 0 for c in idx.get('countries', []))
+    mp = os.path.join(base, 'manifest.json')
+    if os.path.exists(mp):
+        mt = load(mp).get('total')
+        if isinstance(mt, int) and mt != total:
+            errs.append(f'manifest says {mt} rows but the country counts sum to {total}')
+    dp = os.path.join(base, 'demonstrator', 'index.json')
+    if os.path.exists(dp):
+        dem = load(dp)
+        jobs = dem.get('jobs') or []
+        dc = dem.get('count')
+        cc = dem.get('country_counts') or {}
+        ccsum = sum(cc.values())
+        if dc != len(jobs):
+            errs.append(f'demonstrator: count says {dc} but the file holds {len(jobs)} jobs')
+        if cc and ccsum != len(jobs):
+            errs.append(f'demonstrator: country_counts sum to {ccsum} but the file holds {len(jobs)} jobs'
+                        f' ({sorted(set(cc) - {j.get("country") for j in jobs})} carry a count with no rows)')
     return errs
 
 def check_terms(base):

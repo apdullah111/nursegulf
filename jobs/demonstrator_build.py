@@ -1298,6 +1298,13 @@ def main():
         ],
         'jobs': rows,
     }
+    # A count map computed before a filter and not recomputed after it is a bug that waits for the
+    # day someone renders the counts instead of the rows. Refuse to write a file that disagrees
+    # with itself.
+    _ccs = sum(doc['country_counts'].values())
+    if doc['count'] != len(doc['jobs']) or (_ccs and _ccs != len(doc['jobs'])):
+        raise SystemExit(f'demonstrator: refusing to write a file that disagrees with itself - '
+                         f'count {doc["count"]}, jobs {len(doc["jobs"])}, country_counts sum {_ccs}')
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     tmp = OUT + '.tmp'
     json.dump(doc, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
