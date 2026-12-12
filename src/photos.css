@@ -27,6 +27,9 @@
   aspect-ratio: 4 / 5;
   background: var(--c-surface-2);
 }
+/* <picture> is inline by default, which would leave the image sizing itself against a line box
+   instead of the slot. It takes the slot's box so .ph-img keeps filling the card. */
+.ph-shot > picture { display: block; width: 100%; height: 100%; }
 .ph-img {
   display: block;
   width: 100%;
