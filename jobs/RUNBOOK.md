@@ -59,6 +59,11 @@ Rows live in /downloads/nursegulf/egypt.json and are read by egypt() in build.py
 build.py probes links during emit: all Michigan Medicine rows every run, everything else on a rotating ~1/25 slice keyed to the day of year, skipping anything checked in the last 3 days. 404/410 rows are dropped; timeouts and 403/429/5xx are kept. Expect roughly 270 HTTP requests per daily run. If a run reports far more dead links than usual on one domain, stop and check that domain in a browser before trusting the drop.
 
 ## Staged daily run (no single step near the command cap)
+**One builder, and it is `jobs/build.py`.** That file is the only copy - it is run from the feed
+branch and `jobs/push-feed.sh` carries its output to main, cf-root and source. There is no
+second builder on this box or in another branch. If you are looking at a copy without the
+fan-out guard or the AGED_OUT distinction, it is not the builder and it must not be run.
+
 Run the stages one at a time; each writes its own file under cache/, so a stage that dies is simply re-run and nothing else has to be redone. A stage whose cache is under 4 hours old is skipped unless FORCE=1.
   jobbank 1.5s | mcf 42s (largest) | lifepoint 30s | chs 26s | umich 0.7s | kfshrc 0s | fakeeh 4s | jhah 11s | egypt 0s | italy 2s | hse 4s
   nhs1 11s (pages 1-8) | nhs2 11s (pages 9-16) | nhs3 11s (pages 17-24) | nhs4 11s (pages 25+)

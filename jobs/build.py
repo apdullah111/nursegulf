@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""NurseGulf jobs feed builder. Only real, fetched postings. No invented rows."""
+"""NurseGulf jobs feed builder. Only real, fetched postings. No invented rows.
+
+THIS FILE IS THE ONLY BUILDER. There is no other copy in this repo and none on this box: the old
+/downloads/nursegulf/build.py was deleted on 2026-12-12 and its 35 stages were merged here.
+It is run from the feed branch, and jobs/push-feed.sh carries its output to main, cf-root and source.
+On 2026-12-12 main still held a shorter copy (2,325 lines, 36 stages, 7 verified hosts, no fan-out
+guard) that nobody had exercised, and it took a morning to work out which one ran. If you are
+reading a copy that lacks the fan-out guard or the AGED_OUT distinction, it is not this file.
+"""
 import re,json,datetime,urllib.request,urllib.parse,sys,html,hashlib,socket,time,os
 socket.setdefaulttimeout(25)
 from concurrent.futures import ThreadPoolExecutor
