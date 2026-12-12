@@ -505,10 +505,18 @@ class RouteBoundary extends React.Component<{ children: any }, { error: any }> {
   static getDerivedStateFromError(error: any) { return { error }; }
   render() {
     if (this.state.error) {
+      /* What threw, on the card. A boundary that says only "could not load" costs a round trip with
+         whoever saw it: on 12 December a reader reported a page that "hangs and then tells me to
+         reload", and neither lane could tell which card he had seen or what had thrown. The message
+         and its name are the smallest thing that answers both, and they are already in memory here. */
+      const e: any = this.state.error;
+      const name = (e && (e.name || 'Error')) || 'Error';
+      const msg = String((e && (e.message || e)) || 'no message').replace(/\s+/g, ' ').slice(0, 160);
       return (
         <div className="card pad" role="alert">
           <h3>This page could not load</h3>
           <p className="sub">The rest of the site is fine. Reload the page, or pick another section from the menu.</p>
+          <p className="sub" data-route-error="">{name}: {msg}</p>
           <button className="btn p" onClick={() => location.reload()}>Reload the page</button>
         </div>
       );
