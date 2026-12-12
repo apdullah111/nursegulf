@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T10:10:25+00:00",
+  "generated_at": "2026-12-12T15:38:19+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -1194,13 +1194,13 @@
       "funding_type": "none",
       "info_url": "https://www.sharjah.ac.ae/en/academics/degree/graduate/master-of-sciences-in-advanced-nursing-practice",
       "last_checked": "2026-12-12",
-      "check_status": "no_date",
+      "check_status": "unreachable",
       "stage": null,
       "stage_quote": null,
       "stage_source": null,
       "stage_state": "none_stated",
       "stage_checked": "2026-12-08",
-      "check_note": "",
+      "check_note": "URLError",
       "link_state": "live",
       "link_checked": "2026-12-12",
       "link_dead_url": null
@@ -2081,27 +2081,27 @@
     }
   ],
   "sweep": {
-    "at": "2026-12-12T10:10:25+00:00",
+    "at": "2026-12-12T15:38:19+00:00",
     "entries": 52,
     "verified": 19,
-    "no_date": 20,
+    "no_date": 19,
     "blocked": 9,
-    "unreachable": 3,
+    "unreachable": 4,
     "unparsed": 1,
     "date_mismatch": 0,
     "quote_missing": 0,
-    "unverified": 13,
+    "unverified": 14,
     "stale": 0,
     "by": "feeds refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-12T09:28:46+00:00",
-      "verified": 18,
-      "no_date": 18,
+      "at": "2026-12-12T10:10:25+00:00",
+      "verified": 19,
+      "no_date": 20,
       "blocked": 9,
-      "unreachable": 6,
+      "unreachable": 3,
       "unparsed": 1,
-      "unverified": 16
+      "unverified": 13
     }
   },
   "written_by": "feeds-refresh.yml (refresh-scholarships job)"
