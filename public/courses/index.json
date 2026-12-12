@@ -279,16 +279,16 @@
    "topics": "Nephrology nursing; chronic kidney disease",
    "url": "https://www.annanurse.org/education/ckd-education-series/",
    "direct_link": "https://www.annanurse.org/education/ckd-education-series/",
-   "last_checked": "2026-12-10",
+   "last_checked": "2026-12-12",
    "prestige_rank": 4,
    "prestige_basis": "ANNA is a US specialty nursing association and an ANCC-accredited CE provider.",
    "credit_expires": "2027-12-15",
    "credit_expires_note": "Page prints 'Available until December 15, 2027' (read 10 Dec 2026).",
    "snle_domain": "Adult Nursing - medical nursing",
    "snle_note": "Chronic kidney disease care of the adult medical patient; the largest SNLE section at 40%.",
-   "link_status": "200",
-   "link_content_type": "text/html; charset=UTF-8",
-   "link_checked": "2026-12-10 via browser (curl 403: host blocks command-line clients)",
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
    "direct_link_status": "200",
    "direct_link_content_type": "text/html; charset=UTF-8",
    "free_statement": "ANNA: 'The content of these modules is available to everyone at no cost. Contact hours for Module 1 are also free for all participants.'",
@@ -302,7 +302,8 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Ranked tier 3: specialty professional association.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "nhc-module-1-screening-diagnosis",
@@ -347,7 +348,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": null,
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "nhc-module-2-basic-hiv-primary-care",
@@ -392,7 +395,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: the National HIV Curriculum, Hepatitis C Online and National STD Curriculum are University of Washington programmes accredited through UAB's joint accreditation. Ranked as a university on the programme owner, with UAB named on the card as the accrediting institution.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "nhc-module-3-antiretroviral-therapy",
@@ -437,7 +442,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": null,
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "nhc-module-4-co-occurring-conditions",
@@ -482,7 +489,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": null,
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "nhc-module-5-prevention-of-hiv",
@@ -527,7 +536,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: the National HIV Curriculum, Hepatitis C Online and National STD Curriculum are University of Washington programmes accredited through UAB's joint accreditation. Ranked as a university on the programme owner, with UAB named on the card as the accrediting institution.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "nhc-module-6-key-populations",
@@ -572,7 +583,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": null,
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "hepc-test-and-cure-module",
@@ -617,7 +630,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": null,
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "hepc-module-1-screening-diagnosis",
@@ -662,7 +677,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": null,
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "hepc-module-2-evaluation-staging-monitoring",
@@ -707,7 +724,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": null,
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "hepc-module-3-cirrhosis-complications",
@@ -752,7 +771,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": null,
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "hepc-module-6-key-populations",
@@ -797,7 +818,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": null,
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "std-curriculum-3rd-edition",
@@ -842,7 +865,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: the National HIV Curriculum, Hepatitis C Online and National STD Curriculum are University of Washington programmes accredited through UAB's joint accreditation. Ranked as a university on the programme owner, with UAB named on the card as the accrediting institution.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "cdc-tb-self-study-modules-1-5",
@@ -864,7 +889,7 @@
    "topics": "Public health nursing; continuing education",
    "url": "https://www.cdc.gov/tb/hcp/education/self-study-modules-1-5-continuing-education.html",
    "direct_link": "https://www.cdc.gov/tb/hcp/education/self-study-modules-1-5-continuing-education.html",
-   "last_checked": "2026-12-10",
+   "last_checked": "2026-12-12",
    "prestige_rank": 4,
    "prestige_basis": "Published by the US Centers for Disease Control and Prevention, jointly accredited with the ACCME, ACPE and ANCC.",
    "credit_expires": "2028-06-01",
@@ -880,7 +905,11 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: CDC is a national public-health agency, not a nursing regulator. Ranked with government bodies because it is an official federal agency that accredits through the ACCME/ANCC joint system; if you want tier 1 reserved for nursing regulators only, CDC drops to tier 2.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "cdc-alpha-gal-syndrome-providers",
@@ -902,7 +931,7 @@
    "topics": "Public health nursing; continuing education",
    "url": "https://www.cdc.gov/alpha-gal-syndrome/hcp/resources-training/index.html",
    "direct_link": "https://www.cdc.gov/alpha-gal-syndrome/hcp/resources-training/index.html",
-   "last_checked": "2026-12-10",
+   "last_checked": "2026-12-12",
    "prestige_rank": 4,
    "prestige_basis": "Published by the US Centers for Disease Control and Prevention, jointly accredited with the ACCME, ACPE and ANCC.",
    "credit_expires": "2027-07-08",
@@ -918,7 +947,11 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: CDC is a national public-health agency, not a nursing regulator. Ranked with government bodies because it is an official federal agency that accredits through the ACCME/ANCC joint system; if you want tier 1 reserved for nursing regulators only, CDC drops to tier 2.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "cdc-chagas-disease-us",
@@ -940,7 +973,7 @@
    "topics": "Public health nursing; continuing education",
    "url": "https://www.cdc.gov/chagas/hcp/training/chagas-disease-in-us.html",
    "direct_link": "https://www.cdc.gov/chagas/hcp/training/chagas-disease-in-us.html",
-   "last_checked": "2026-12-10",
+   "last_checked": "2026-12-12",
    "prestige_rank": 4,
    "prestige_basis": "Published by the US Centers for Disease Control and Prevention, jointly accredited with the ACCME, ACPE and ANCC.",
    "credit_expires": "2027-09-02",
@@ -956,7 +989,11 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: CDC is a national public-health agency, not a nursing regulator. Ranked with government bodies because it is an official federal agency that accredits through the ACCME/ANCC joint system; if you want tier 1 reserved for nursing regulators only, CDC drops to tier 2.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "cdc-rocky-mountain-spotted-fever",
@@ -978,7 +1015,7 @@
    "topics": "Public health nursing; continuing education",
    "url": "https://www.cdc.gov/rocky-mountain-spotted-fever/hcp/training/index.html",
    "direct_link": "https://www.cdc.gov/rocky-mountain-spotted-fever/hcp/training/index.html",
-   "last_checked": "2026-12-10",
+   "last_checked": "2026-12-12",
    "prestige_rank": 4,
    "prestige_basis": "Published by the US Centers for Disease Control and Prevention, jointly accredited with the ACCME, ACPE and ANCC.",
    "credit_expires": "2027-05-02",
@@ -994,7 +1031,11 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: CDC is a national public-health agency, not a nursing regulator. Ranked with government bodies because it is an official federal agency that accredits through the ACCME/ANCC joint system; if you want tier 1 reserved for nursing regulators only, CDC drops to tier 2.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "cdc-niosh-burnout-prevention-unit-1",
@@ -1016,7 +1057,7 @@
    "topics": "Public health nursing; continuing education",
    "url": "https://www.cdc.gov/niosh/learning/publichealthburnoutprevention/module-1/default.html",
    "direct_link": "https://www.cdc.gov/niosh/learning/publichealthburnoutprevention/module-1/default.html",
-   "last_checked": "2026-12-10",
+   "last_checked": "2026-12-12",
    "prestige_rank": 4,
    "prestige_basis": "Published by the US Centers for Disease Control and Prevention, jointly accredited with the ACCME, ACPE and ANCC.",
    "credit_expires": "2027-04-26",
@@ -1032,7 +1073,11 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: CDC is a national public-health agency, not a nursing regulator. Ranked with government bodies because it is an official federal agency that accredits through the ACCME/ANCC joint system; if you want tier 1 reserved for nursing regulators only, CDC drops to tier 2.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "cdc-ycts-vaccine-storage-handling-2026",
@@ -1202,7 +1247,7 @@
    "topics": "Occupational health; patient and worker safety; leadership",
    "url": "https://www.cdc.gov/niosh/learning/safetyculturehc/healthcare-workers.html",
    "direct_link": "https://www.cdc.gov/niosh/learning/safetyculturehc/healthcare-workers.html",
-   "last_checked": "2026-12-10",
+   "last_checked": "2026-12-12",
    "prestige_rank": 4,
    "prestige_basis": "Published by the US Centers for Disease Control and Prevention (NIOSH), jointly accredited with the ACCME, ACPE and ANCC.",
    "credit_expires": "2027-05-23",
@@ -1217,7 +1262,11 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: CDC is a national public-health agency, not a nursing regulator. Ranked with government bodies because it is an official federal agency that accredits through the ACCME/ANCC joint system; if you want tier 1 reserved for nursing regulators only, CDC drops to tier 2.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "mayo-clinic-care-textured-hair-skin-of-color",
@@ -1239,7 +1288,7 @@
    "topics": "Dermatology; skin and hair care; health equity",
    "url": "https://ce.mayo.edu/nursing/content/care-textured-hair-and-skin-color-free-online-cne-nursing-course",
    "direct_link": "https://ce.mayo.edu/nursing/content/care-textured-hair-and-skin-color-free-online-cne-nursing-course",
-   "last_checked": "2026-12-10",
+   "last_checked": "2026-12-12",
    "prestige_rank": 4,
    "prestige_basis": "Published by Mayo Clinic College of Medicine and Science, jointly accredited with the ACCME, ACPE and ANCC.",
    "credit_expires": "2027-02-14",
@@ -1255,7 +1304,11 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: Mayo Clinic is an academic medical centre rather than a university. Ranked tier 2 with universities because it is a teaching institution that accredits its own CPD, not a commercial platform.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "aacn-picu-hospital-acquired-conditions-rounding",
@@ -1478,7 +1531,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: an intergovernmental body (WHO regional office) whose certificates are its own completion certificates, not externally accredited. Ranked tier 1 on the body, and the row separately says no external nursing accreditor is named.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "paho-scientific-methodology-knowledge-nurses",
@@ -1516,7 +1571,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: an intergovernmental body (WHO regional office) whose certificates are its own completion certificates, not externally accredited. Ranked tier 1 on the body, and the row separately says no external nursing accreditor is named.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "paho-child-adolescent-mental-health-primary-care",
@@ -1554,7 +1611,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: an intergovernmental body (WHO regional office) whose certificates are its own completion certificates, not externally accredited. Ranked tier 1 on the body, and the row separately says no external nursing accreditor is named.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-09",
+   "review_cadence_days": 30
   },
   {
    "id": "achievece-bacillus-calmette-guerin-bcg-clinical-basics-for-healthcare-",
@@ -1994,7 +2053,7 @@
    "topics": "ADHD assessment and management",
    "url": "https://www.nurse.com/ce/attention-deficit-hyperactivity-disorder",
    "direct_link": "https://www.nurse.com/ce/attention-deficit-hyperactivity-disorder",
-   "last_checked": "2026-12-07",
+   "last_checked": "2026-12-12",
    "prestige_rank": 4,
    "prestige_basis": "ANCC-accredited nursing continuing education provider (Nurse.com, Relias LLC).",
    "credit_expires": "2027-12-31",
@@ -2010,7 +2069,11 @@
    "show_hours_on_card": false,
    "provider_rank_note": null,
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "nursecom-medication-and-food-interactions",
@@ -2032,7 +2095,7 @@
    "topics": "Drug and food interaction safety",
    "url": "https://www.nurse.com/ce/medication-and-food-interactions",
    "direct_link": "https://www.nurse.com/ce/medication-and-food-interactions",
-   "last_checked": "2026-12-07",
+   "last_checked": "2026-12-12",
    "prestige_rank": 4,
    "prestige_basis": "ANCC-accredited nursing continuing education provider (Nurse.com, Relias LLC).",
    "credit_expires": "2028-12-31",
@@ -2048,7 +2111,11 @@
    "show_hours_on_card": false,
    "provider_rank_note": null,
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "nursecom-preventing-violence-in-the-acute-setting",
@@ -2070,7 +2137,7 @@
    "topics": "Workplace violence prevention in acute care",
    "url": "https://www.nurse.com/ce/preventing-violence-in-the-acute-setting",
    "direct_link": "https://www.nurse.com/ce/preventing-violence-in-the-acute-setting",
-   "last_checked": "2026-12-07",
+   "last_checked": "2026-12-12",
    "prestige_rank": 4,
    "prestige_basis": "ANCC-accredited nursing continuing education provider (Nurse.com, Relias LLC).",
    "credit_expires": "2027-12-31",
@@ -2086,7 +2153,11 @@
    "show_hours_on_card": false,
    "provider_rank_note": null,
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "medscape-app-anti-her2-gastroesophageal",
@@ -2108,7 +2179,7 @@
    "topics": "Oncology",
    "url": "https://www.medscape.org/viewarticle/app-role-advancing-anti-her2-treatment-gastroesophageal-2026a10019uh",
    "direct_link": "https://www.medscape.org/viewarticle/app-role-advancing-anti-her2-treatment-gastroesophageal-2026a10019uh",
-   "last_checked": "2026-12-08",
+   "last_checked": "2026-12-12",
    "prestige_rank": 2,
    "prestige_basis": "Published by Medscape Education, an ACCME/ACPE/ANCC jointly accredited provider.",
    "credit_expires": "2027-12-03",
@@ -2124,7 +2195,11 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: Medscape is jointly accredited by ACCME/ACPE/ANCC, which is the strongest accreditation in the feed, but it is a commercial education platform. Ranked tier 4 on the business model; if accreditation strength should outrank business model it moves to tier 2.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "medscape-cgm-type-2-diabetes",
@@ -2146,7 +2221,7 @@
    "topics": "Diabetes care",
    "url": "https://www.medscape.org/viewarticle/redefining-continuous-glucose-monitoring-type-2-diabetes-2026a1001anp",
    "direct_link": "https://www.medscape.org/viewarticle/redefining-continuous-glucose-monitoring-type-2-diabetes-2026a1001anp",
-   "last_checked": "2026-12-08",
+   "last_checked": "2026-12-12",
    "prestige_rank": 2,
    "prestige_basis": "Published by Medscape Education, an ACCME/ACPE/ANCC jointly accredited provider.",
    "credit_expires": "2027-12-07",
@@ -2162,7 +2237,11 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: Medscape is jointly accredited by ACCME/ACPE/ANCC, which is the strongest accreditation in the feed, but it is a commercial education platform. Ranked tier 4 on the business model; if accreditation strength should outrank business model it moves to tier 2.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "elitelearning-nursing-ce-podcasts",
@@ -2184,7 +2263,7 @@
    "topics": "Nursing practice",
    "url": "https://www.elitelearning.com/nursing/free-ce/",
    "direct_link": "https://www.elitelearning.com/nursing/free-ce/",
-   "last_checked": "2026-12-08",
+   "last_checked": "2026-12-12",
    "prestige_rank": 3,
    "prestige_basis": "Published by Elite Learning, an ANCC-accredited provider; the free part is a subset of a paid catalogue.",
    "credit_expires": null,
@@ -2200,7 +2279,13 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: Elite Learning is an ANCC-accredited commercial provider. Ranked tier 4 on the business model.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-07",
+   "review_cadence_days": 30,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "medscape-opioid-analgesics-safe-effective",
@@ -2222,7 +2307,7 @@
    "topics": "Pain management / pharmacology",
    "url": "https://www.medscape.org/viewarticle/current-practice-use-opioid-analgesics-review-safe-and-2026a100064c",
    "direct_link": "https://www.medscape.org/viewarticle/current-practice-use-opioid-analgesics-review-safe-and-2026a100064c",
-   "last_checked": "2026-12-08",
+   "last_checked": "2026-12-12",
    "prestige_rank": 2,
    "prestige_basis": "Published by Medscape Education, an ACCME/ACPE/ANCC jointly accredited provider.",
    "credit_expires": "2027-02-27",
@@ -2238,7 +2323,11 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: Medscape is jointly accredited by ACCME/ACPE/ANCC, which is the strongest accreditation in the feed, but it is a commercial education platform. Ranked tier 4 on the business model; if accreditation strength should outrank business model it moves to tier 2.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "medscape-iga-nephropathy-baff-april",
@@ -2260,7 +2349,7 @@
    "topics": "Nephrology",
    "url": "https://www.medscape.org/viewarticle/new-frontiers-iga-nephropathy-understanding-roles-baff-and-2026a10019o1",
    "direct_link": "https://www.medscape.org/viewarticle/new-frontiers-iga-nephropathy-understanding-roles-baff-and-2026a10019o1",
-   "last_checked": "2026-12-08",
+   "last_checked": "2026-12-12",
    "prestige_rank": 2,
    "prestige_basis": "Published by Medscape Education, an ACCME/ACPE/ANCC jointly accredited provider.",
    "credit_expires": null,
@@ -2276,7 +2365,13 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: Medscape is jointly accredited by ACCME/ACPE/ANCC, which is the strongest accreditation in the feed, but it is a commercial education platform. Ranked tier 4 on the business model; if accreditation strength should outrank business model it moves to tier 2.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-07",
+   "review_cadence_days": 30,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "medscape-mitral-regurgitation-structural-heart",
@@ -2298,7 +2393,7 @@
    "topics": "Cardiology",
    "url": "https://www.medscape.org/viewarticle/mitral-regurgitation-update-applying-latest-data-real-world-2026a100191l",
    "direct_link": "https://www.medscape.org/viewarticle/mitral-regurgitation-update-applying-latest-data-real-world-2026a100191l",
-   "last_checked": "2026-12-08",
+   "last_checked": "2026-12-12",
    "prestige_rank": 2,
    "prestige_basis": "Published by Medscape Education, an ACCME/ACPE/ANCC jointly accredited provider.",
    "credit_expires": "2027-11-25",
@@ -2314,7 +2409,11 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: Medscape is jointly accredited by ACCME/ACPE/ANCC, which is the strongest accreditation in the feed, but it is a commercial education platform. Ranked tier 4 on the business model; if accreditation strength should outrank business model it moves to tier 2.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "link_status": 200,
+   "link_content_type": "text/html",
+   "link_checked": "2026-12-12",
+   "link_check_method": "browser (plain fetch returned 403/429)"
   },
   {
    "id": "achievece-angioplasty-in-the-modern-era-clinical-triage-and-risk-mitigatio",
@@ -2618,7 +2717,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: AchieveCE is an ANCC-accredited commercial provider. Ranked tier 4 on the business model.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-07",
+   "review_cadence_days": 30
   },
   {
    "id": "achievece-from-paycheck-to-prosperity-harnessing-the-power-of-financial-we",
@@ -2656,7 +2757,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: AchieveCE is an ANCC-accredited commercial provider. Ranked tier 4 on the business model.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-07",
+   "review_cadence_days": 30
   },
   {
    "id": "achievece-health-misinformation-on-social-media-recognize-appraise-respond",
@@ -4310,7 +4413,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Boundary: AWHONN is a professional association that also sells CE. Ranked tier 3 as an association; its free rows are the CDC Foundation-funded ones and the rows themselves carry the price evidence.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-10",
+   "review_cadence_days": 30
   },
   {
    "id": "inc-care-of-sick-newborn-aastrika",
@@ -4353,7 +4458,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Ranked tier 1: the Indian Nursing Council is India's national nursing regulator. Boundary: the course is hosted on Aastrika Sphere rather than on INC's own portal, and the INC-certified wording comes from the platform's page; INC's own e-learning portal could not be read without an account.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-10",
+   "review_cadence_days": 30
   },
   {
    "id": "inc-hypertension-in-pregnancy-aastrika",
@@ -4396,7 +4503,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Ranked tier 1: the Indian Nursing Council is India's national nursing regulator. Boundary: the course is hosted on Aastrika Sphere rather than on INC's own portal, and the INC-certified wording comes from the platform's page; INC's own e-learning portal could not be read without an account.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-10",
+   "review_cadence_days": 30
   },
   {
    "id": "inc-post-partum-haemorrhage-aastrika",
@@ -4439,7 +4548,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Ranked tier 1: the Indian Nursing Council is India's national nursing regulator. Boundary: the course is hosted on Aastrika Sphere rather than on INC's own portal, and the INC-certified wording comes from the platform's page; INC's own e-learning portal could not be read without an account.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-10",
+   "review_cadence_days": 30
   },
   {
    "id": "inc-newborn-resuscitation-aastrika",
@@ -4482,7 +4593,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Ranked tier 1: the Indian Nursing Council is India's national nursing regulator. Boundary: the course is hosted on Aastrika Sphere rather than on INC's own portal, and the INC-certified wording comes from the platform's page; INC's own e-learning portal could not be read without an account.",
    "card_language": "English",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-10",
+   "review_cadence_days": 30
   },
   {
    "id": "inc-care-of-sick-newborn-hi",
@@ -4525,7 +4638,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Ranked tier 1: the Indian Nursing Council is India's national nursing regulator. Boundary: the course is hosted on Aastrika Sphere rather than on INC's own portal, and the INC-certified wording comes from the platform's page; INC's own e-learning portal could not be read without an account.",
    "card_language": "Hindi",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-10",
+   "review_cadence_days": 30
   },
   {
    "id": "inc-normal-labour-amtsl-hi",
@@ -4568,7 +4683,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Ranked tier 1: the Indian Nursing Council is India's national nursing regulator. Boundary: the course is hosted on Aastrika Sphere rather than on INC's own portal, and the INC-certified wording comes from the platform's page; INC's own e-learning portal could not be read without an account.",
    "card_language": "Hindi",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-10",
+   "review_cadence_days": 30
   },
   {
    "id": "inc-post-partum-haemorrhage-hi",
@@ -4611,7 +4728,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Ranked tier 1: the Indian Nursing Council is India's national nursing regulator. Boundary: the course is hosted on Aastrika Sphere rather than on INC's own portal, and the INC-certified wording comes from the platform's page; INC's own e-learning portal could not be read without an account.",
    "card_language": "Hindi",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-10",
+   "review_cadence_days": 30
   },
   {
    "id": "inc-newborn-resuscitation-hi",
@@ -4654,7 +4773,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Ranked tier 1: the Indian Nursing Council is India's national nursing regulator. Boundary: the course is hosted on Aastrika Sphere rather than on INC's own portal, and the INC-certified wording comes from the platform's page; INC's own e-learning portal could not be read without an account.",
    "card_language": "Hindi",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-10",
+   "review_cadence_days": 30
   },
   {
    "id": "inc-hypertension-in-pregnancy-hi",
@@ -4697,7 +4818,9 @@
    "show_hours_on_card": false,
    "provider_rank_note": "Ranked tier 1: the Indian Nursing Council is India's national nursing regulator. Boundary: the course is hosted on Aastrika Sphere rather than on INC's own portal, and the INC-certified wording comes from the platform's page; INC's own e-learning portal could not be read without an account.",
    "card_language": "Hindi",
-   "show_language_on_card": true
+   "show_language_on_card": true,
+   "review_by": "2027-01-10",
+   "review_cadence_days": 30
   }
  ],
  "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit."
