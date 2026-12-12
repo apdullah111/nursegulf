@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""Write the liveness stamp for one scheduled job.
+
+A stamp answers one question: when did this job last succeed? It is written by the job itself, as
+its last step, after the work and after the content commit, and it is written on every successful
+run - a run that changed nothing still writes it, because the heartbeat is its own reason to commit.
+Only on success: a job that dies at step five leaves the previous stamp standing, and that is the
+signal.
+
+The time is the provider's run timestamp in UTC, never the runner's clock. The caller passes it with
+--timestamp; the workflows read it from the Actions API. If it cannot be read, the step fails and no
+stamp is written, because a stamp with the wrong time is worse than no stamp.
+
+The stamp also records the state the job owns - a file and a field inside it - and when that state
+was last written. One field cannot carry both meanings: last_success is about the job, state.as_of
+is about the data. A job can succeed every five hours while the page it owns has not moved since
+Tuesday, and that is the failure this catches.
+
+Contract: state/liveness/README.md. The registry of jobs is state/liveness/registry.json.
+
+    python3 scripts/liveness_stamp.py --job forms-recheck.recheck \
+        --timestamp 2026-12-12T06:13:24Z \
+        --run-url https://github.com/apdullah111/nursegulf/actions/runs/48940388826 \
+        --head-sha 40fde817f2 --commit
+"""
+import argparse
+import glob as globmod
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_ROOT = os.path.dirname(HERE)
+
+
+def die(msg):
+    print('liveness-stamp: ' + msg, file=sys.stderr)
+    raise SystemExit(1)
+
+
+def load_json(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def parse_utc(s):
+    try:
+        d = datetime.fromisoformat(str(s).strip().replace('Z', '+00:00'))
+    except Exception:
+        die('--timestamp %r is not an ISO 8601 time' % (s,))
+    if d.tzinfo is None:
+        die('--timestamp %r carries no offset; a stamp time is UTC and says so' % (s,))
+    return d.astimezone(timezone.utc)
+
+
+def iso(d):
+    return d.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def git(root, *args, check=True):
+    return subprocess.run(['git', '-C', root] + list(args),
+                          capture_output=True, text=True, check=check)
+
+
+def state_witness(root, spec):
+    """When was the state this job owns last written? None when the job owns no state."""
+    if not spec:
+        return None
+    field = spec['field']
+    allowed = spec.get('stale_after_minutes')
+    if spec.get('glob'):
+        values = []
+        for p in sorted(globmod.glob(os.path.join(root, spec['glob']))):
+            try:
+                v = load_json(p).get(field)
+            except Exception:
+                v = None
+            if v:
+                values.append((v, os.path.relpath(p, root)))
+        if not values:
+            return dict(file=spec['glob'], field=field, as_of=None, stale_after_minutes=allowed,
+                        error='no file matched %s with a %s value' % (spec['glob'], field))
+        as_of, rel = min(values) if spec.get('mode', 'oldest') == 'oldest' else max(values)
+        return dict(file=rel, field=field, as_of=as_of, stale_after_minutes=allowed)
+    path = os.path.join(root, spec['file'])
+    try:
+        as_of = load_json(path).get(field)
+    except Exception as exc:
+        return dict(file=spec['file'], field=field, as_of=None, stale_after_minutes=allowed,
+                    error='could not read %s: %s' % (spec['file'], exc))
+    return dict(file=spec['file'], field=field, as_of=as_of or None, stale_after_minutes=allowed,
+                **({} if as_of else {'error': '%s carries no %s' % (spec['file'], field)}))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument('--job', required=True, help='workflow.job-id, as named in registry.json')
+    ap.add_argument('--timestamp', required=True,
+                    help="the provider's run time, UTC (the workflow reads the run's created_at)")
+    ap.add_argument('--run-url', default=os.environ.get('NG_RUN_URL', ''))
+    ap.add_argument('--run-id', default=os.environ.get('GITHUB_RUN_ID', ''))
+    ap.add_argument('--head-sha', default=os.environ.get('GITHUB_SHA', ''))
+    ap.add_argument('--root', default=DEFAULT_ROOT)
+    ap.add_argument('--commit', action='store_true',
+                    help='commit and push the stamp; the step fails if it does not land')
+    ap.add_argument('--dry-run', action='store_true', help='print the stamp, write and commit nothing')
+    args = ap.parse_args()
+
+    root = os.path.abspath(args.root)
+    reg_path = os.path.join(root, 'state', 'liveness', 'registry.json')
+    if not os.path.exists(reg_path):
+        die('no %s; the registry is what says which jobs exist' % reg_path)
+    registry = load_json(reg_path)
+    entries = {e['job']: e for e in registry.get('jobs', [])}
+    if args.job not in entries:
+        die('%r is not in the registry; a job name that is not registered would write a stamp '
+            'nothing reads, which is the same silence as no stamp' % args.job)
+    entry = entries[args.job]
+
+    ts = parse_utc(args.timestamp)
+    now = datetime.now(timezone.utc)
+    if (ts - now).total_seconds() > 300:
+        die('the run timestamp %s is in the future; refusing to stamp it' % iso(ts))
+
+    out_path = os.path.join(root, 'state', 'liveness', args.job + '.json')
+    previous = None
+    if os.path.exists(out_path):
+        try:
+            previous = load_json(out_path)
+        except Exception:
+            previous = None
+
+    witness = state_witness(root, entry.get('state'))
+    # A job that cannot show the state it owns has not proved it did its work, and a stamp saying
+    # "succeeded" would be the crash-read-as-a-value failure with a signature on it: an empty or
+    # unreadable value consumed as a clean result. So this step fails, no stamp is written, and the
+    # previous stamp stands - which is what a dead job looks like to the checker and the gate.
+    if entry.get('state') and not (witness or {}).get('as_of'):
+        die('the state this job owns cannot be read (%s); no stamp written. %s'
+            % (witness.get('file') if witness else 'no state spec',
+               (witness or {}).get('error') or 'it carries no value'))
+    stamp = dict(
+        job=args.job,
+        workflow=entry.get('workflow'),
+        last_success=iso(ts),
+        previous_success=(previous or {}).get('last_success'),
+        run_id=args.run_id or None,
+        run_url=args.run_url or None,
+        head_sha=args.head_sha or None,
+        cadence_minutes=entry.get('cadence_minutes'),
+        stale_after_minutes=entry.get('stale_after_minutes'),
+        gates=bool(entry.get('gates', True)),
+        state=witness,
+        written_at=iso(now),
+    )
+    if witness is not None:
+        stamp['state']['previous_as_of'] = ((previous or {}).get('state') or {}).get('as_of')
+
+    body = json.dumps(stamp, indent=2, sort_keys=True) + '\n'
+    if args.dry_run:
+        print(body, end='')
+        return
+
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    tmp = out_path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        f.write(body)
+    os.replace(tmp, out_path)
+    rel = os.path.relpath(out_path, root)
+    print('liveness-stamp: wrote %s (%s, state %s)' %
+          (rel, stamp['last_success'], (witness or {}).get('as_of') or 'none'))
+
+    if not args.commit:
+        return
+
+    who = ['-c', 'user.name=nursegulf liveness bot',
+           '-c', 'user.email=liveness-bot@users.noreply.github.com']
+    git(root, *who, 'add', '--', rel)
+    staged = git(root, 'diff', '--cached', '--quiet', check=False)
+    if staged.returncode == 0:
+        print('liveness-stamp: nothing staged; the stamp on disk is already in the commit')
+        return
+    msg = 'liveness: %s succeeded at %s' % (args.job, stamp['last_success'])
+    detail = ['', 'Run: %s' % (stamp['run_url'] or 'unknown'),
+              'State this job owns: %s' % (
+                  ('%s %s = %s' % (witness['file'], witness['field'], witness['as_of']))
+                  if witness and witness.get('as_of') else 'none recorded')]
+    git(root, *who, 'commit', '-m', msg + '\n' + '\n'.join(detail))
+
+    # The stamp must land. A green job whose push failed leaves the previous stamp standing, which
+    # reads as a dead job - true enough, but only if the run is red so somebody looks.
+    for attempt in (1, 2, 3):
+        pull = git(root, 'pull', '--rebase', '--autostash', 'origin', 'main', check=False)
+        if pull.returncode == 0:
+            push = git(root, 'push', 'origin', 'HEAD:main', check=False)
+            if push.returncode == 0:
+                print('liveness-stamp: pushed on attempt %d' % attempt)
+                return
+        else:
+            git(root, 'rebase', '--abort', check=False)
+        print('liveness-stamp: attempt %d did not push; retrying' % attempt, file=sys.stderr)
+        git(root, 'fetch', 'origin', 'main', check=False)
+    die('the stamp did not reach main after three attempts; the job is red on purpose')
+
+
+if __name__ == '__main__':
+    main()

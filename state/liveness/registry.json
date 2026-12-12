@@ -1,0 +1,62 @@
+{
+  "note": "Every job that must prove it is alive, and the state it owns. One entry per job; state/liveness/README.md owns the contract. Edit an entry to pause a job, not the workflow.",
+  "jobs": [
+    {
+      "job": "forms-recheck.recheck",
+      "workflow": "forms-recheck.yml",
+      "cadence_minutes": 300,
+      "stale_after_minutes": 720,
+      "gates": true,
+      "state": { "file": "forms/state.json", "field": "last_emit", "stale_after_minutes": 720 }
+    },
+    {
+      "job": "documents-recheck.recheck",
+      "workflow": "documents-recheck.yml",
+      "cadence_minutes": 300,
+      "stale_after_minutes": 720,
+      "gates": true,
+      "state": { "file": "documents/state.json", "field": "last_emit", "stale_after_minutes": 720 }
+    },
+    {
+      "job": "feeds-refresh.refresh-courses",
+      "workflow": "feeds-refresh.yml",
+      "cadence_minutes": 300,
+      "stale_after_minutes": 720,
+      "gates": true,
+      "state": { "file": "courses/index.json", "field": "generated_at", "stale_after_minutes": 720 }
+    },
+    {
+      "job": "feeds-refresh.refresh-events",
+      "workflow": "feeds-refresh.yml",
+      "cadence_minutes": 300,
+      "stale_after_minutes": 720,
+      "gates": true,
+      "state": { "file": "events/index.json", "field": "generated_at", "stale_after_minutes": 720 }
+    },
+    {
+      "job": "feeds-refresh.refresh-scholarships",
+      "workflow": "feeds-refresh.yml",
+      "cadence_minutes": 300,
+      "stale_after_minutes": 720,
+      "gates": true,
+      "state": { "file": "scholarships/index.json", "field": "generated_at", "stale_after_minutes": 720 }
+    },
+    {
+      "job": "cv-rebuild.rebuild",
+      "workflow": "cv-rebuild.yml",
+      "cadence_minutes": 1440,
+      "stale_after_minutes": 2160,
+      "gates": true,
+      "state": { "glob": "cv/req-*.json", "field": "built_at", "mode": "oldest", "stale_after_minutes": 2160 }
+    },
+    {
+      "job": "publish.publish",
+      "workflow": null,
+      "cadence_minutes": 1440,
+      "stale_after_minutes": 2160,
+      "gates": false,
+      "note": "Written by the deploy lane at the end of a successful publish. It does not gate: the gate runs inside the publish, so a gate that refused on this stamp could never let a publish through again.",
+      "state": null
+    }
+  ]
+}

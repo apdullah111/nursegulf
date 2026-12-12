@@ -24,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  actions: read     # to read this run's own created_at: the stamp's time is the provider's, not the runner's
 
 concurrency:
   group: forms-recheck
@@ -122,3 +123,30 @@ jobs:
           done
           echo "Could not push after three attempts." >&2
           exit 1
+
+      # The liveness stamp, last step on purpose: it is written after the work and after the content
+      # commit, on every successful run including one that changed nothing, because the heartbeat is
+      # its own reason to commit. Its time is the provider's run timestamp, never the runner's clock;
+      # if that cannot be read the step fails rather than stamping a lie. state/liveness/README.md.
+      - name: liveness stamp
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          created=""
+          for attempt in 1 2 3; do
+            created=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .created_at 2>/dev/null || true)
+            [ -n "$created" ] && break
+            echo "attempt $attempt to read this run's created_at failed; retrying"
+            sleep $((attempt * 5))
+          done
+          if [ -z "$created" ]; then
+            echo "::error::could not read this run's created_at, so no stamp was written. A stamp with the runner's clock would be a lie."
+            exit 1
+          fi
+          python3 scripts/liveness_stamp.py \
+            --job forms-recheck.recheck \
+            --timestamp "$created" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --run-id "${{ github.run_id }}" --head-sha "${{ github.sha }}" \
+            --commit

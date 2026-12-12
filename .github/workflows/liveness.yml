@@ -1,0 +1,36 @@
+name: liveness check
+
+# One read-only check a day: is every scheduled job still proving it is alive?
+#
+# The stamps in state/liveness/ are written by the jobs themselves. This reads them and says, in the
+# run summary and in the exit code, which job has crossed its tolerance and which has recovered.
+# It is the piece that would have spoken on the morning of 10 December rather than at five in the
+# afternoon, when a publish stumbled into the same fault.
+#
+# It writes nothing, calls nothing and needs no token beyond the checkout. It is deliberately not in
+# its own registry: a messenger that needs a messenger is a loop. If this job stops, its own red run
+# is the message.
+on:
+  schedule:
+    - cron: '40 6 * * *'   # 06:40 UTC, not a round hour: GitHub delays or drops fires at the top of the hour
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: read every stamp
+        # --all prints every job with its ages, so the summary is a record even on a quiet day;
+        # --strict exits 1 only when a job has newly crossed, so a recovery is a line and not a red run.
+        run: |
+          set -o pipefail
+          python3 scripts/liveness_check.py --all --strict | tee -a "$GITHUB_STEP_SUMMARY"

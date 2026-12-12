@@ -44,6 +44,7 @@ on:
 
 permissions:
   contents: write
+  actions: read     # to read this run's own created_at: the stamp's time is the provider's, not the runner's
 
 concurrency:
   group: feeds-refresh
@@ -93,6 +94,34 @@ jobs:
       run: "python3 - <<'EOF'\nimport json, sys\nf = json.load(open('courses/index.json'))\nnr = f.get('needs_review') or {}\nbad = (nr.get('gone') or []) + (nr.get('unreachable') or [])\nif not bad:\n  \
         \  print('No course page needs review.')\n    sys.exit(0)\nfor r in bad:\n    print('::error::%s answered %s at %s' % (r['id'], r['status'], r['url']))\nsys.exit('%d course page(s) need a person to\
         \ re-read them. The rows are still in the feed, '\n         'with their original last_checked, until someone confirms what happened.' % len(bad))\nEOF\n"
+
+    # The liveness stamp, last step on purpose: it is written after the work and after the content
+    # commit, on every successful run including one that changed nothing, because the heartbeat is
+    # its own reason to commit. Its time is the provider's run timestamp, never the runner's clock;
+    # if that cannot be read the step fails rather than stamping a lie. state/liveness/README.md.
+    - name: liveness stamp
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        created=""
+        for attempt in 1 2 3; do
+          created=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .created_at 2>/dev/null || true)
+          [ -n "$created" ] && break
+          echo "attempt $attempt to read this run's created_at failed; retrying"
+          sleep $((attempt * 5))
+        done
+        if [ -z "$created" ]; then
+          echo "::error::could not read this run's created_at, so no stamp was written. A stamp with the runner's clock would be a lie."
+          exit 1
+        fi
+        python3 scripts/liveness_stamp.py \
+          --job feeds-refresh.refresh-courses \
+          --timestamp "$created" \
+          --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+          --run-id "${{ github.run_id }}" --head-sha "${{ github.sha }}" \
+          --commit
+
   # events: the only writer of this feed, copied unchanged from the workflow that ran it before.
   refresh-events:
     runs-on: ubuntu-latest
@@ -113,6 +142,34 @@ jobs:
     - name: keep the pages.dev tree in step
       if: steps.commit.outputs.changed == 'true'
       run: "set -euo pipefail\ngit fetch origin cf-root:refs/remotes/origin/cf-root\n# The workflow used to write main and source only, so pages.dev fell behind every time the\n# cron ran and the two origins served different feeds until the next deploy. Same rule as\n# the other two branches: never push a feed older than the one cf-root already holds.\nours=$(python3 -c \"import json;print(json.load(open('events/index.json'))['generated_at'])\")\ngit show origin/cf-root:public/events/index.json > /tmp/cfroot-feed.json 2>/dev/null || true\ntheirs=$(python3 -c \"import json;print(json.load(open('/tmp/cfroot-feed.json')).get('generated_at','') or '')\" 2>/dev/null || true)\nif [ -n \"${theirs:-}\" ] && [ \"$theirs\" \\> \"$ours\" ]; then\n  echo \"::notice::cf-root already carries a newer feed (${theirs}); nothing pushed there.\"\n  exit 0\nfi\nrm -rf /tmp/cfroot && git worktree add --detach /tmp/cfroot origin/cf-root\ncp events/index.json /tmp/cfroot/public/events/index.json\n[ -d /tmp/cfroot/dist/events ] && cp events/index.json /tmp/cfroot/dist/events/index.json\ncd /tmp/cfroot\ngit config user.name \"nursegulf events bot\"\ngit config user.email \"events-bot@users.noreply.github.com\"\ngit add -A\nif git diff --cached --quiet; then\n  echo \"The pages.dev tree already carries this feed.\"\n  exit 0\nfi\ngit commit -m \"events: carry the feed the site serves (main $(git -C \"$GITHUB_WORKSPACE\" rev-parse --short HEAD))\"\nfor attempt in 1 2 3; do\n  if git push origin HEAD:cf-root; then exit 0; fi\n  echo \"carry: attempt $attempt rejected, rebasing on cf-root\"\n  git fetch origin cf-root && git rebase origin/cf-root || { echo \"carry: could not rebase onto cf-root\"; exit 1; }\ndone\necho \"carry: cf-root kept moving after 3 attempts; the feed is on main and the next sweep carries it\"; exit 1\n"
+
+    # The liveness stamp, last step on purpose: it is written after the work and after the content
+    # commit, on every successful run including one that changed nothing, because the heartbeat is
+    # its own reason to commit. Its time is the provider's run timestamp, never the runner's clock;
+    # if that cannot be read the step fails rather than stamping a lie. state/liveness/README.md.
+    - name: liveness stamp
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        created=""
+        for attempt in 1 2 3; do
+          created=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .created_at 2>/dev/null || true)
+          [ -n "$created" ] && break
+          echo "attempt $attempt to read this run's created_at failed; retrying"
+          sleep $((attempt * 5))
+        done
+        if [ -z "$created" ]; then
+          echo "::error::could not read this run's created_at, so no stamp was written. A stamp with the runner's clock would be a lie."
+          exit 1
+        fi
+        python3 scripts/liveness_stamp.py \
+          --job feeds-refresh.refresh-events \
+          --timestamp "$created" \
+          --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+          --run-id "${{ github.run_id }}" --head-sha "${{ github.sha }}" \
+          --commit
+
   # scholarships: the only writer of this feed, copied unchanged from the workflow that ran it before.
   refresh-scholarships:
     runs-on: ubuntu-latest
@@ -179,3 +236,30 @@ jobs:
         \ -c \"import json,sys;print(json.load(sys.stdin).get('sweep',{}).get('at',''))\" || true)\n  echo \"github.io: ${gh:-<none>}   pages.dev: ${cf:-<none>}\"\n  if [ \"$gh\" = \"$want\" ] && [ \"$cf\"\
         \ = \"$want\" ]; then\n    echo \"Both origins carry this sweep.\"\n    exit 0\n  fi\n  sleep 30\ndone\necho \"::warning::The two origins do not both carry this sweep yet. Pages can lag; check the\
         \ live JSON on both before believing the deploy.\"\n"
+
+    # The liveness stamp, last step on purpose: it is written after the work and after the content
+    # commit, on every successful run including one that changed nothing, because the heartbeat is
+    # its own reason to commit. Its time is the provider's run timestamp, never the runner's clock;
+    # if that cannot be read the step fails rather than stamping a lie. state/liveness/README.md.
+    - name: liveness stamp
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        created=""
+        for attempt in 1 2 3; do
+          created=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .created_at 2>/dev/null || true)
+          [ -n "$created" ] && break
+          echo "attempt $attempt to read this run's created_at failed; retrying"
+          sleep $((attempt * 5))
+        done
+        if [ -z "$created" ]; then
+          echo "::error::could not read this run's created_at, so no stamp was written. A stamp with the runner's clock would be a lie."
+          exit 1
+        fi
+        python3 scripts/liveness_stamp.py \
+          --job feeds-refresh.refresh-scholarships \
+          --timestamp "$created" \
+          --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+          --run-id "${{ github.run_id }}" --head-sha "${{ github.sha }}" \
+          --commit
