@@ -22,6 +22,12 @@ on:
   schedule:
     - cron: '23 */5 * * *'   # minute 23, deliberately not the documents sweep's 17, so the two never contend
   workflow_dispatch:
+  # A dispatch path that needs no token, for the days the schedule does not arrive and the gate is
+  # waiting on this job's stamp. The publish writes this file on the feeds lane for the same reason;
+  # nothing reads its contents, only the path.
+  push:
+    paths:
+      - 'forms-recheck.trigger'
 
 permissions:
   contents: write
