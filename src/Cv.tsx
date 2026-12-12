@@ -24,6 +24,16 @@ const monthLabel = (iso: string) => {
   return `${MONTH_NAMES[i] || m} ${y}`;
 };
 
+/** A requirement set's build time as a date a person reads: "12 Dec 2026". The set is rebuilt from
+    the postings in the feed, so this is the day the text below was read from them - the freshness
+    fact the section was missing, and the one a reader needs before trusting a requirement. */
+const reqDate = (iso?: string | null) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso).slice(0, 10);
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+};
+
 /** The country card's heading. Counts at two or more checks, the single check by name at one,
     and the country's state at none: "0 of 0 checks pass" is not a sentence a reader should meet. */
 function countryHeading(e: Evaluation): string {
@@ -375,6 +385,12 @@ export function Cv() {
                     no ring to agree with, so the line carries the whole case. */}
                 <h2>{countryHeading(evaluation)}</h2>
                 <p>{destInfo?.note}</p>
+                {req?.built_at ? (
+                  <p className="cv-req-date">
+                    The requirement text on this page was read from the {destInfo?.name} postings in the feed on{' '}
+                    <b>{reqDate(req.built_at)}</b>.
+                  </p>
+                ) : null}
                 {evaluation.before.length > 0 && (
                   <ul className="cv-before">
                     {evaluation.before.map((b) => (
