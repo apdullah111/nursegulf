@@ -1174,7 +1174,9 @@ def germany():
     """Three routes, deduped on each advert's own identity (Charite Kennziffer in the URL,
     Vivantes slug, onlyfy job id), never on the title."""
     out=[]; seen=set()
-    for name,fn in (('charite',charite_de),('vivantes',vivantes_de),('onlyfy',onlyfy_de),('drk',drk_de),('asklepios',asklepios_de)):
+    subs=(('charite',charite_de),('vivantes',vivantes_de),('onlyfy',onlyfy_de),('drk',drk_de),('asklepios',asklepios_de))
+    failed=[]
+    for name,fn in subs:
         p=os.path.join(CACHE,'de_'+name+'.json')
         part=None
         if os.path.exists(p) and not os.environ.get('FORCE') and time.time()-os.path.getmtime(p)<21600:
@@ -1184,6 +1186,7 @@ def germany():
             try: part=fn()
             except Exception as e:
                 print(f'germany source {name} failed: {type(e).__name__}: {e}',file=sys.stderr)
+                failed.append(name)
                 continue
             json.dump(part,open(p,'w'))
         for r in part:
@@ -1194,6 +1197,12 @@ def germany():
             if lang: r['language']=lang
             out.append(r)
     print('germany rows',len(out),'from',len({r['source'] for r in out}),'sources',file=sys.stderr)
+    # A fan-out stage must know how many sub-sources it expects. If fewer answered, this is a partial
+    # Germany: raising here leaves the previous cache in place, so the country keeps yesterday's rows
+    # instead of publishing a smaller number as if the market had shrunk. 2026-12-12: a cut-off run
+    # emitted 244 DE rows (Charite only) and read as a real drop.
+    if failed:
+        raise RuntimeError(f'germany partial: {len(failed)} of {len(subs)} sub-sources failed: {failed} - keeping previous Germany')
     return out
 
 
@@ -1936,11 +1945,17 @@ GONE='/downloads/nursegulf/gone.json'  # urls confirmed gone for good; never emi
 WAF_HOSTS=('jobs.lifepointhealth.net','jobs.chs.net','www.laumcrh.com')  # LAU answers 404 to one request and 200 to the next
 # A board whose own terms forbid a third party from listing its postings. A row from one of these is a
 # defect, not a source: drop it and say so, so no later stage can quietly reintroduce it.
-EXCLUDED_HOSTS=('arbeitsagentur.de','rest.arbeitsagentur.de',
-                'jobs.nhs.uk','mycareersfuture.gov.sg','api.mycareersfuture.gov.sg',
-                'lifepointhealth.net')
+# Every entry carries the reason it is here and the date the reason was read, so the next reader
+# meets a decision rather than guessing at a stale mistake. Do not add a host or source without both.
+EXCLUDED_HOSTS=('arbeitsagentur.de',      # 2026-12-09 terms forbid third-party reuse of the listings
+                'rest.arbeitsagentur.de', # 2026-12-09 same board, API host
+                'jobs.nhs.uk',            # 2026-12-09 NHS Jobs terms forbid republication
+                'mycareersfuture.gov.sg',      # 2026-12-12 reproduces postings only with SWDA written permission
+                'api.mycareersfuture.gov.sg',  # 2026-12-12 same prohibition, API host
+                'lifepointhealth.net')    # 2026-12-12 Terms of Use: no robots/data extraction, no reproduction, personal non-commercial use only
 # Boards whose terms we have read and that fail the test (owner, 2026-12-09). They are dropped by
 # source name rather than host because SEHA, SSMC and AUBMC share Oracle tenants with each other.
+# All read 2026-12-09: each forbids third-party republication of its postings.
 EXCLUDED_SOURCES=('SEHA','Zulekha Hospital','AUBMC','Mediclinic',
                  'Wuzzuf','Badr Al Samaa Hospitals','American Hospital Dubai','Muscat Private Hospital',
                  'I Work for NSW (NSW public sector)','Job Bank Canada','Queensland Health (SmartJobs)','HMG')

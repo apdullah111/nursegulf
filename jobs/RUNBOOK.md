@@ -387,3 +387,20 @@ published from two generations, and nothing noticed it for a day. `cv/req-GB.jso
 Run it on the tree you are about to commit. `build.py` also runs it at the end of every build and
 exits non-zero if the tree it just wrote would not be publishable. Against origin/main on 9 Dec it
 reported 20 generation mismatches and 5,000+ rows from excluded boards.
+
+A cache that outlives its source is invisible to today's build but was loaded by an older one and can
+silently win over a live fetch (38 such orphans existed on 2026-12-12, including a 331-row
+`aster.json` from 7 December).
+
+**Cache deletion is manual, one line per file.** There is no automatic cleanup. On 2026-12-12 an
+automatic orphan test that matched cache names against stage names deleted five live caches -
+`de_charite`, `de_vivantes`, `de_drk`, `de_asklepios`, `de_onlyfy` - because `germany()` writes one
+cache per sub-source and names them after the sub-source, not after the stage. A cache name is not
+evidence that the cache is dead, and a cleanup that can delete live data is not worth the
+convenience: 38 dead files cost nothing, one deleted working cache costs a country. When a collector
+is removed, delete its cache by hand and say which stage used to own it.
+
+**A fan-out stage must know how many sub-sources it expects.** `germany()` aggregates five. If fewer
+than five answer, it raises, its previous cache stays, and the country keeps yesterday's rows. A
+partial stage must never emit a smaller country count as if the market had shrunk: on 2026-12-12 a
+run cut off after Charite published DE 244 and it read as a real drop from 617.
