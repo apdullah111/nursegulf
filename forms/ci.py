@@ -19,6 +19,7 @@ import datetime
 import json
 import os
 import hashlib
+import re
 import sys
 
 MEANINGFUL = ('mirror-start', 'quarantined', 'restored', 'adopted', 'retired', 'unverified',
@@ -129,13 +130,49 @@ def message(log_path, start, refresh=False):
         print(f'- ... and {len(events) - 40} more, see forms/log.jsonl')
 
 
+def twocopy():
+    """The page the build just wrote must carry the stylesheet the build resolved.
+
+    build.py writes forms/index.html from the href it resolves in the same run, so the only way the
+    two can disagree is if the page was not rewritten at all - and then the page is styled by a block
+    no one is editing, which no other check on this page would notice. The workflow step that calls
+    this was added on 8 December without the command behind it, so every scheduled run since died
+    here, and the liveness gate then refused every publish for want of the job's stamp. This is that
+    command: it reads the href out of the built page and compares it with the href the resolver
+    answers now, in this checkout, and names both when they differ.
+    """
+    here = os.path.dirname(os.path.abspath(__file__))
+    page = os.path.join(here, 'index.html')
+    if not os.path.exists(page):
+        raise SystemExit('REFUSED: forms/index.html is not there, so there is no built page to read '
+                         'back. The step that calls this runs after forms/build.py writes it.')
+    html = open(page, encoding='utf-8').read()
+    hrefs = re.findall(r'href="(/nursegulf/assets/index-[^"]+\.css)"', html)
+    if not hrefs:
+        raise SystemExit('REFUSED: the built page carries no site stylesheet link, so it would ship '
+                         'unstyled. Expected an href matching /nursegulf/assets/index-*.css.')
+    sys.path.insert(0, here)
+    import build as forms_build  # build.py guards its work behind __main__, so importing it is inert
+    want = forms_build.site_stylesheet()
+    got = sorted(set(hrefs))
+    if got != [want]:
+        raise SystemExit('REFUSED: the built page carries a stylesheet the build did not resolve.\n'
+                         f'  page holds:  {", ".join(got)}\n'
+                         f'  build holds: {want}\n'
+                         'The page is styled by a block no one is editing; rebuild it with forms/build.py.')
+    print(f'twocopy: the built page carries the stylesheet the build holds ({want})')
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 3:
+    # twocopy takes no argument: it reads the built page and the resolver, both already in the tree.
+    if len(sys.argv) < 3 and sys.argv[1:2] != ['twocopy']:
         raise SystemExit(__doc__)
     if sys.argv[1] == 'fingerprint':
         fingerprint(sys.argv[2])
     elif sys.argv[1] == 'stale':
         stale(sys.argv[2])
+    elif sys.argv[1] == 'twocopy':
+        twocopy()
     elif sys.argv[1] == 'message':
         message(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 0,
                 refresh=(len(sys.argv) > 4 and sys.argv[4] == 'refresh'))
