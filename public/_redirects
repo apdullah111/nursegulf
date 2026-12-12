@@ -1,0 +1,5 @@
+# Cloudflare Pages takes these; GitHub Pages ignores the file, which is why the alias is also a real
+# page (dist/learn/maternal-child/index.html) with a canonical and a meta refresh. A reader who types
+# what the section chip says should land on the section, not on our 404.
+/learn/maternal-child/   /learn/maternal_child/   301
+/learn/maternal-child    /learn/maternal_child/   301
