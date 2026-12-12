@@ -135,7 +135,7 @@ if __name__ == '__main__':
     if sys.argv[1] == 'fingerprint':
         fingerprint(sys.argv[2])
     elif sys.argv[1] == 'stale':
-        stale(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 7)
+        stale(sys.argv[2])
     elif sys.argv[1] == 'message':
         message(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 0,
                 refresh=(len(sys.argv) > 4 and sys.argv[4] == 'refresh'))

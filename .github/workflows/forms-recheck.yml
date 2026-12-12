@@ -55,6 +55,11 @@ jobs:
         run: |
           python3 forms/ci.py fingerprint forms/manifest.json > /tmp/before.txt
           python3 forms/ci.py stale forms/manifest.json > /tmp/stale.txt
+          # A check that produced nothing is not a check that said no: on 12 Dec this line was
+          # crashing with a TypeError (the command passed an argument the function did not take),
+          # the empty file read as 'not stale', and every green run quietly declined to re-date the
+          # page. An empty answer now fails the run instead of reading as a pass.
+          [ -s /tmp/stale.txt ] || { echo "the stale check wrote nothing; that is not a pass"; exit 1; }
           cat forms/log.jsonl 2>/dev/null | wc -l > /tmp/log-start.txt
 
       - name: re-check the publishers and rebuild the page
