@@ -33,6 +33,7 @@ const FROM_FILE = opt('from-file', null);
 const HTML_FILES = (opt('html-files') || '').split(/\s+/).filter(Boolean);
 const HTML_LIST = opt('html-list', null);
 const WAIT_S = Number(opt('wait', '0'));
+const ROUTE_CHUNKS = !args.includes('--no-route-chunks');
 // Relative hrefs resolve against the page's own public URL, not the site root: about/index.html
 // names ../fonts/x.woff2 and drugs/clopidogrel.html names drugs.css.
 const DIST_ROOT = (opt('dist-root', '') || '').replace(/\/+$/, '');
@@ -126,6 +127,21 @@ if (HTML_FILES.length || HTML_LIST) {
     }
   }
   if (bareFails) { console.error(`check-head-assets: ${bareFails} page(s) name no stylesheet at all; stopping before the HTML is published`); process.exit(1); }
+  // A route that fails on navigation, not on load, is the fault that survives a reload: the entry
+  // mounts, the reader taps a section, the lazy chunk it needs is not there, and the boundary shows
+  // its card. So every chunk the entry names is fetched too, not only what the head asks for.
+  if (ROUTE_CHUNKS) {
+    const entries = [...seen.keys()].filter((u) => /\.m?js($|\?)/.test(u));
+    for (const entry of entries) {
+      const r = await get(`${entry}${entry.includes('?') ? '&' : '?'}ngcachebust=${Date.now()}`);
+      if (r.status !== 200 || !r.text) continue;
+      const dir = entry.slice(0, entry.lastIndexOf('/') + 1);
+      for (const m of r.text.matchAll(/["'`](?:\.\/)?([A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8}\.m?js)["'`]/g)) {
+        const url = dir + m[1];
+        if (!seen.has(url)) seen.set(url, { from: 'a lazy route chunk named by ' + entry.split('/').pop(), w: want(m[1]), h: m[1], page: url });
+      }
+    }
+  }
   if (!seen.size) {
     if (bareAllowed) { console.log(`check-head-assets: ok, ${bareAllowed} page(s) bare by allowlist and no page names an asset to check on ${BASE}`); process.exit(0); }
     console.error(`check-head-assets: none of ${files.length} page(s) names a stylesheet or module script, so nothing could be checked`); process.exit(1);
