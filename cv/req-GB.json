@@ -1,9 +1,9 @@
 {
- "built_at": "2026-12-12T06:20:32.823398Z",
+ "built_at": "2026-12-12T06:24:20.414467Z",
  "country": "GB",
- "source": "advert pages on the employers' own boards; 30 of 165 read earlier and not re-read in this build",
+ "source": "advert pages on the employers' own boards; 25 of 165 read earlier and not re-read in this build",
  "full_text": false,
- "note": "165 postings recorded for this country. 135 were read from their own advert text and 132 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. 30 of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read. A posting with no record here cannot be ranked.",
+ "note": "165 postings recorded for this country. 140 were read from their own advert text and 137 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. 25 of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read. A posting with no record here cannot be ranked.",
  "postings_with_items": 160,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
@@ -893,6 +893,26 @@
    "cv_indexable": true
   },
   {
+   "key": "GB|ramsay health care uk|staff nurse ward nights|peterborough",
+   "posting_id": "gb-ramsay-healt-52ab647af9",
+   "id": "gb-ramsay-healt-52ab647af9",
+   "title": "Staff Nurse - Ward - Nights",
+   "employer": "Ramsay Health Care UK",
+   "city": "Peterborough",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Peterborough/Staff-Nurse---Ward---Nights_JR18127",
+   "posted": "2026-12-04",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "soft_shift"
+   ],
+   "chars": 4275,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "GB|hca uk|senior staff nurse outpatients|elstree dtc",
    "posting_id": "gb-hca-uk-66e664ca66",
    "id": "gb-hca-uk-66e664ca66",
@@ -994,6 +1014,27 @@
    "cv_indexable": true
   },
   {
+   "key": "GB|ramsay health care uk|staff nurse odp theatre|preston",
+   "posting_id": "gb-ramsay-healt-0c2a56fe6d",
+   "id": "gb-ramsay-healt-0c2a56fe6d",
+   "title": "Staff Nurse/ODP - Theatre",
+   "employer": "Ramsay Health Care UK",
+   "city": "Preston",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Preston/Staff-Nurse-ODP---Theatre_JR18079",
+   "posted": "2026-12-03",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_theatre",
+    "soft_shift"
+   ],
+   "chars": 5408,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "GB|ramsay health care uk|bank endometriosis clinical nurse specialist|colchester",
    "posting_id": "gb-ramsay-healt-33e89677c2",
    "id": "gb-ramsay-healt-33e89677c2",
@@ -1029,6 +1070,26 @@
     "soft_shift"
    ],
    "chars": 4280,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|ramsay health care uk|bank staff nurse odp anaesthetics and recovery|torquay",
+   "posting_id": "gb-ramsay-healt-f4f30528f0",
+   "id": "gb-ramsay-healt-f4f30528f0",
+   "title": "Bank Staff Nurse/ODP Anaesthetics and Recovery",
+   "employer": "Ramsay Health Care UK",
+   "city": "Torquay",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Torquay/Bank-Staff-Nurse-ODP-Anaesthetics-and-Recovery_JR17785",
+   "posted": "2026-12-03",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_theatre"
+   ],
+   "chars": 5160,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2103,6 +2164,26 @@
    "cv_indexable": true
   },
   {
+   "key": "GB|ramsay health care uk|bank ophthalmic scrub nurse odp|ashtead",
+   "posting_id": "gb-ramsay-healt-b10f91553c",
+   "id": "gb-ramsay-healt-b10f91553c",
+   "title": "Bank Ophthalmic Scrub Nurse/ODP",
+   "employer": "Ramsay Health Care UK",
+   "city": "Ashtead",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Ashtead/Bank-Ophthalmic-Scrub-Nurse-ODP_JR17383",
+   "posted": "2026-11-21",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_theatre"
+   ],
+   "chars": 3448,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "GB|ramsay health care uk|endoscopy theatre nurse odp bank|ashtead",
    "posting_id": "gb-ramsay-healt-2ff6fd85ef",
    "id": "gb-ramsay-healt-2ff6fd85ef",
@@ -2451,6 +2532,26 @@
     "reg_nmc_uk"
    ],
    "chars": 4340,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|ramsay health care uk|bank staff nurse ward|chelmsford",
+   "posting_id": "gb-ramsay-healt-f062797b7d",
+   "id": "gb-ramsay-healt-f062797b7d",
+   "title": "Bank Staff Nurse - Ward",
+   "employer": "Ramsay Health Care UK",
+   "city": "Chelmsford",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Chelmsford/Bank-Staff-Nurse---Ward_JR17881",
+   "posted": "2026-11-14",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "soft_shift"
+   ],
+   "chars": 3604,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2886,7 +2987,7 @@
     "cl_theatre"
    ],
    "chars": 4797,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -2908,7 +3009,7 @@
     "soft_shift"
    ],
    "chars": 5012,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -2929,7 +3030,7 @@
     "soft_shift"
    ],
    "chars": 4250,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -2950,7 +3051,7 @@
     "soft_shift"
    ],
    "chars": 4284,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -2971,7 +3072,7 @@
     "soft_shift"
    ],
    "chars": 3518,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -2992,50 +3093,7 @@
     "soft_shift"
    ],
    "chars": 4300,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|staff nurse ward nights|peterborough",
-   "posting_id": "gb-ramsay-healt-52ab647af9",
-   "id": "gb-ramsay-healt-52ab647af9",
-   "title": "Staff Nurse - Ward - Nights",
-   "employer": "Ramsay Health Care UK",
-   "city": "Peterborough",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Peterborough/Staff-Nurse---Ward---Nights_JR18127",
-   "posted": "2026-12-04",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 4275,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|staff nurse odp theatre|preston",
-   "posting_id": "gb-ramsay-healt-0c2a56fe6d",
-   "id": "gb-ramsay-healt-0c2a56fe6d",
-   "title": "Staff Nurse/ODP - Theatre",
-   "employer": "Ramsay Health Care UK",
-   "city": "Preston",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Preston/Staff-Nurse-ODP---Theatre_JR18079",
-   "posted": "2026-12-03",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre",
-    "soft_shift"
-   ],
-   "chars": 5408,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3057,28 +3115,7 @@
     "soft_shift"
    ],
    "chars": 5243,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|bank staff nurse odp anaesthetics and recovery|torquay",
-   "posting_id": "gb-ramsay-healt-f4f30528f0",
-   "id": "gb-ramsay-healt-f4f30528f0",
-   "title": "Bank Staff Nurse/ODP Anaesthetics and Recovery",
-   "employer": "Ramsay Health Care UK",
-   "city": "Torquay",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Torquay/Bank-Staff-Nurse-ODP-Anaesthetics-and-Recovery_JR17785",
-   "posted": "2026-12-03",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre"
-   ],
-   "chars": 5160,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3099,7 +3136,7 @@
     "soft_shift"
    ],
    "chars": 4293,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3120,7 +3157,7 @@
     "soft_shift"
    ],
    "chars": 4303,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3141,7 +3178,7 @@
     "soft_shift"
    ],
    "chars": 4884,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3163,7 +3200,7 @@
     "cl_ortho"
    ],
    "chars": 4253,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3186,7 +3223,7 @@
     "soft_shift"
    ],
    "chars": 6462,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3207,7 +3244,7 @@
     "sk_wound"
    ],
    "chars": 2744,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3230,7 +3267,7 @@
     "soft_shift"
    ],
    "chars": 4789,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3251,7 +3288,7 @@
     "soft_shift"
    ],
    "chars": 4360,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3272,28 +3309,7 @@
     "soft_shift"
    ],
    "chars": 4602,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|bank ophthalmic scrub nurse odp|ashtead",
-   "posting_id": "gb-ramsay-healt-b10f91553c",
-   "id": "gb-ramsay-healt-b10f91553c",
-   "title": "Bank Ophthalmic Scrub Nurse/ODP",
-   "employer": "Ramsay Health Care UK",
-   "city": "Ashtead",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Ashtead/Bank-Ophthalmic-Scrub-Nurse-ODP_JR17383",
-   "posted": "2026-11-21",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre"
-   ],
-   "chars": 3448,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3314,7 +3330,7 @@
     "cert_infection"
    ],
    "chars": 2535,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3332,7 +3348,7 @@
    "years": null,
    "items": [],
    "chars": 5167,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3353,7 +3369,7 @@
     "soft_shift"
    ],
    "chars": 3981,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3375,7 +3391,7 @@
     "soft_shift"
    ],
    "chars": 7850,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3393,28 +3409,7 @@
    "years": null,
    "items": [],
    "chars": 4232,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|bank staff nurse ward|chelmsford",
-   "posting_id": "gb-ramsay-healt-f062797b7d",
-   "id": "gb-ramsay-healt-f062797b7d",
-   "title": "Bank Staff Nurse - Ward",
-   "employer": "Ramsay Health Care UK",
-   "city": "Chelmsford",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Chelmsford/Bank-Staff-Nurse---Ward_JR17881",
-   "posted": "2026-11-14",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 3604,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3438,7 +3433,7 @@
     "soft_shift"
    ],
    "chars": 7076,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3459,7 +3454,7 @@
     "cl_theatre"
    ],
    "chars": 4096,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3480,7 +3475,7 @@
     "soft_shift"
    ],
    "chars": 4751,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3503,7 +3498,7 @@
     "soft_shift"
    ],
    "chars": 5459,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   }
