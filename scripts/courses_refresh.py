@@ -113,6 +113,7 @@ def main():
         return 0
 
     feed["generated_at"] = now
+    feed["written_by"] = "feeds-refresh.yml (refresh-courses job)"
     feed["verification"] = summary
     if gone or unreachable:
         feed["needs_review"] = {"at": now, "gone": gone, "unreachable": unreachable}
