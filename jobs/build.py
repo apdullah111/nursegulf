@@ -2708,6 +2708,20 @@ def load_caches():
                 seen[k]=r
     return [seen[k] for k in order]
 
+EMPTY_STREAK='/downloads/nursegulf/empty_streak.json'
+def _empty_streak(name, empty):
+    """How many consecutive runs a source has come back with nothing. "Kept the rows" is right for a
+    blip and wrong for a source that stopped publishing months ago, so the count is recorded and
+    printed on every build rather than sitting silently in a cache."""
+    try: st=json.load(open(EMPTY_STREAK))
+    except Exception: st={}
+    n=st.get(name,0)+1 if empty else 0
+    if empty: st[name]=n
+    else: st.pop(name,None)
+    try: json.dump(st,open(EMPTY_STREAK,'w'),indent=1)
+    except Exception: pass
+    return n
+
 def run_stage(name):
     t0=time.time()
     if name=='probe':
@@ -2721,7 +2735,17 @@ def run_stage(name):
         if os.path.exists(p) and not os.environ.get('FORCE') and time.time()-os.path.getmtime(p)<14400:
             print(name,'fresh, skipped',file=sys.stderr); return
         a,b=NHS_CHUNKS[name]; data=nhs(start=a,end=b)
-        json.dump(data,open(os.path.join(CACHE,name+'.json'),'w'))
+        _p=os.path.join(CACHE,name+'.json')
+        try: _prev=json.load(open(_p))
+        except Exception: _prev=None
+        if _prev and not data and not os.environ.get('ACCEPT_EMPTY'):
+            _n=_empty_streak(name,True)
+            print(f'source_empty_kept {name} fetched=0 kept={len(_prev)} streak={_n} - previous cache kept',
+                  file=sys.stderr)
+            print('stage',name,'ok (kept previous)',f'{time.time()-t0:.1f}s',file=sys.stderr)
+            return
+        _empty_streak(name, not data)
+        json.dump(data,open(_p,'w'))
         if not data:
             print(f'source_empty {name} fetched_rows=0 kept=0 previous={len(prev) if prev else 0} - a source that returns rows and keeps none must not read as an empty market',file=sys.stderr)
         print(name,len(data),f'{time.time()-t0:.1f}s',file=sys.stderr)
@@ -2740,12 +2764,14 @@ def run_stage(name):
         # sources answered with nothing removed 1,945 rows on 2026-12-12 while the postings were
         # still open. The previous cache is kept unless ACCEPT_EMPTY=1 says the source is really gone.
         if prev and not data and not os.environ.get('ACCEPT_EMPTY'):
-            print(f'source_empty_kept {name} fetched=0 kept={len(prev)} - a source that returns nothing '
+            _n=_empty_streak(name,True)
+            print(f'source_empty_kept {name} fetched=0 kept={len(prev)} streak={_n} - a source that returns nothing '
                   f'has not closed its postings; previous cache kept (ACCEPT_EMPTY=1 to accept the loss)',
                   file=sys.stderr)
             print(name,len(prev),f'{time.time()-t0:.1f}s',file=sys.stderr)
             print('stage',name,'ok (kept previous)',f'{time.time()-t0:.1f}s',file=sys.stderr)
             return
+        _empty_streak(name, not data)
         json.dump(data,open(os.path.join(CACHE,name+'.json'),'w'))
         print(name,len(data),f'{time.time()-t0:.1f}s',file=sys.stderr)
     else:
