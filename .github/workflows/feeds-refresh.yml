@@ -97,8 +97,27 @@ jobs:
     - name: Commit the refreshed feed
       id: commit
       if: always()
-      run: "set -e\nif git diff --quiet -- events/index.json; then\n  echo \"events/index.json unchanged\"\n  exit 0\nfi\ngit config user.name \"nursegulf-bot\"\ngit config user.email \"nursegulf-bot@users.noreply.github.com\"\
-        \ngit add events/index.json\ngit commit -m \"events: daily recheck $(date -u +%Y-%m-%d)\"\ngit push origin HEAD:main; then\n  echo \"changed=true\" >> \"$GITHUB_OUTPUT\"\n  exit 0\nfi\n  echo \"attempt $attempt rejected; main moved under this sweep\"\n  git pull --rebase --autostash origin main || { echo \"changed=false\" >> \"$GITHUB_OUTPUT\"; exit 1; }\ndone\necho \"changed=false\" >> \"$GITHUB_OUTPUT\"\necho \"the events feed could not be pushed after 3 attempts\"; exit 1\n"
+      run: "set -e
+if git diff --quiet -- events/index.json; then
+  echo \"events/index.json unchanged\"
+  echo \"changed=false\" >> \"$GITHUB_OUTPUT\"
+  exit 0
+fi
+git config user.name \"nursegulf-bot\"
+git config user.email \"nursegulf-bot@users.noreply.github.com\"
+git add events/index.json
+git commit -m \"events: daily recheck $(date -u +%Y-%m-%d)\"
+# main moves under this job: the publish pushes to it, and the plain push this step used to make
+# failed at 08:56Z on 12 Dec while its always() carry steps pushed the unlanded feed to cf-root.
+for attempt in 1 2 3; do
+  if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+    echo \"changed=true\" >> \"$GITHUB_OUTPUT\"
+    exit 0
+  fi
+  echo \"attempt $attempt rejected; main moved under this sweep\"
+done
+echo \"changed=false\" >> \"$GITHUB_OUTPUT\"
+echo \"the events feed could not be pushed after 3 attempts\"; exit 1"
     - name: keep the build's copy in step
       if: steps.commit.outputs.changed == 'true'
       run: "set -euo pipefail\ngit fetch origin source:refs/remotes/origin/source\n# Same rule as main: a source branch that already carries a newer feed is not overwritten.\nours=$(python3 -c \"import json;print(json.load(open('events/index.json'))['generated_at'])\")\ngit show origin/source:public/events/index.json > /tmp/source-feed.json 2>/dev/null || true\ntheirs=$(python3 -c \"import json;print(json.load(open('/tmp/source-feed.json')).get('generated_at','') or '')\" 2>/dev/null || true)\nif [ -n \"${theirs:-}\" ] && [ \"$theirs\" \\> \"$ours\" ]; then\n  echo \"::notice::source already carries a newer feed (${theirs}); nothing pushed there.\"\n  exit 0\nfi\nrm -rf /tmp/source && git worktree add --detach /tmp/source origin/source\ncp events/index.json /tmp/source/public/events/index.json\ncd /tmp/source\ngit config user.name \"nursegulf events bot\"\ngit config user.email \"events-bot@users.noreply.github.com\"\ngit add public/events/index.json\nif git diff --cached --quiet; then\n  echo \"The source branch already carries this feed.\"\n  exit 0\nfi\ngit commit -m \"events: carry the feed the site serves (main $(git -C \"$GITHUB_WORKSPACE\" rev-parse --short HEAD))\"\ngit push origin HEAD:source\n"
