@@ -142,7 +142,11 @@ export function readGeneral(p: ParsedCV): GeneralReading {
       id: 'phone_intl',
       label: 'A phone number written in international form',
       severity: 'minor',
-      ok: !p.identity.phone || phoneOk,
+      /* A check named "A phone number written in international form" cannot pass because there is
+         no phone: a CV with no digits in it was scoring a positive here, and the headline then told
+         its owner they "does show an international number" while the gap list below flagged contact
+         details as the blocker. Absence is not compliance. */
+      ok: !!p.identity.phone && phoneOk,
       missing: ['The country code on the number, written as +20 10 4220 4019'],
       where: 'the line under your name',
       why: 'A Gulf hospital calling from outside Egypt cannot dial a local number without it.',

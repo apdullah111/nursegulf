@@ -41,7 +41,10 @@ function countryHeading(e: Evaluation): string {
       ? `One check of ${poss} own: ${only.label}, and your CV meets it.`
       : `One check of ${poss} own: ${only.label} is missing.`;
   }
-  return `Nothing about ${name} could be checked yet.`;
+  /* "Nothing about Ireland could be checked yet" sat above a ranked list of its postings. What
+     has not been checked is the country's own registration rules; the postings are compared
+     below, and the heading should say the narrower true thing. */
+  return `No guide to ${poss} own registration rules is scored here yet.`;
 }
 
 function Ring({ pct }: { pct: number }) {
