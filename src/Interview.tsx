@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } 
 import {
   IconAlertTriangle, IconArrowLeft, IconBook, IconCheck, IconChevronRight, IconRefresh, IconTarget, IconX,
 } from '@tabler/icons-react';
-import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode , ensureInterviewKey, ensureInterviewKeys, onInterviewKeyReady, interviewKeyOf, hydrateInterviewKey, hasInterviewKey, correctIndexOf, gradesRight } from './interview';
+import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode , ensureInterviewKey, ensureInterviewKeys, onInterviewKeyReady, interviewKeyOf, hydrateInterviewKey, hasInterviewKey, correctIndexOf, gradesRight, photoTileHref, photoTileSrcSet, TILE_SIZES, TILE_SLOT } from './interview';
 import { writeStore, type Store } from './progress';
 import { HospitalHero } from './photos';
 import { PhotoGallery } from './gallery';
@@ -157,7 +157,7 @@ const hasPhotograph = (c: Collection): boolean => {
   return !!main && photoMaxWidth(main.src) >= PHOTO_FLOOR;
 };
 
-const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?: string) => void }) => {
+const HospitalCard = ({ c, go, eager = false }: { c: Collection; go: (n: string, a?: string, m?: string) => void; eager?: boolean }) => {
   const n = itemsOf(c).length;
   /* The card says where the hospital is, and how many questions it holds only when it holds some.
      It used to say "Hiring route" in the place the other cards say "20 questions", which on a card
@@ -201,15 +201,24 @@ const HospitalCard = ({ c, go }: { c: Collection; go: (n: string, a?: string, m?
       {shown ? (
         <>
           <span className="ph-shot">
-            <img
-              className="ph-img"
-              src={photoFileHref(shown.src, 320)}
-              srcSet={photoFileSrcSet(shown.src) || undefined}
-              sizes="(min-width: 1100px) calc((100vw - 100px) / 3), (min-width: 720px) calc((100vw - 50px) / 2), calc(100vw - 42px)"
-              alt={shown.alt || c.name}
-              loading="lazy"
-              decoding="async"
-            />
+            {/* The tile asks for the tile's own files: 350w and 700w, AVIF first, WebP for a browser
+                without it, and the two candidates are the 1x and 2x of the slot rather than the
+                photograph's full width. The <img> carries the slot's shape so the box is reserved
+                before the file arrives, and only the first screen of tiles is fetched eagerly. */}
+            <picture>
+              <source type="image/avif" srcSet={photoTileSrcSet(shown.src, 'avif')} sizes={TILE_SIZES} />
+              <source type="image/webp" srcSet={photoTileSrcSet(shown.src, 'webp')} sizes={TILE_SIZES} />
+              <img
+                className="ph-img"
+                src={photoTileHref(shown.src, 350, 'webp')}
+                width={TILE_SLOT.width}
+                height={TILE_SLOT.height}
+                alt={shown.alt || c.name}
+                loading={eager ? 'eager' : 'lazy'}
+                fetchPriority={eager ? 'high' : 'auto'}
+                decoding="async"
+              />
+            </picture>
           </span>
           <span className="ph-scrim">
             <span className="ph-name">{c.name}</span>
@@ -827,7 +836,7 @@ export const Interview = ({
         </section>
       ) : null}
 
-      {countries.map((country) => (
+      {countries.map((country, ci) => (
         <section className="iv-country" key={country}>
           <h2 className="iv-country-name">{country}</h2>
           <div className="iv-grid">
@@ -835,7 +844,12 @@ export const Interview = ({
               .filter((c) => (c.country || 'Other') === country)
               .slice()
               .sort((a, b) => Number(hasPhotograph(b)) - Number(hasPhotograph(a)))
-              .map((c) => <HospitalCard c={c} go={go} key={c.id} />)}
+              /* Eager means "above the fold on the first screen", and the wall is one grid per
+                 country, so a per-grid index made the first two tiles of all thirteen countries
+                 eager: twenty-five photographs fetched during parse, on a wall whose whole point is
+                 that only the first screen arrives up front. Only the first grid's first two are
+                 above the fold. */
+              .map((c, i) => <HospitalCard c={c} go={go} key={c.id} eager={ci === 0 && i < 2} />)}
           </div>
         </section>
       ))}

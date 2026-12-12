@@ -258,6 +258,26 @@ export const photoFileSrcSet = (src?: string | null): string => {
   return offers.length > 1 ? offers.map(([w, file]) => `${BASE}interview/${file} ${w}w`).join(', ') : '';
 };
 
+/** The wall tile's own files: 350w and 700w, AVIF with a WebP fallback, written by
+    scripts/make-tile-variants.mjs and guarded by scripts/check-tile-variants.mjs.
+    The fault this answers: the tile offered the photograph's full-width file as its largest
+    candidate - brigham-and-womens-hospital.webp, 1200x1500, 706,416 bytes - for a slot that renders
+    348x435 CSS pixels (696x870 device pixels at DPR 2). On a cold visit 12,451,074 of the page's
+    14,378,653 bytes were 59 photographs asked for at sizes the slot never drew. */
+export const TILE_WIDTHS = [350, 700];
+export const TILE_SIZES =
+  '(min-width: 1100px) calc((100vw - 100px) / 3), (min-width: 720px) calc((100vw - 50px) / 2), calc(100vw - 42px)';
+/* The slot's shape, so the browser reserves the box before the file arrives: 4:5 at the width the
+   grid gives a tile on a phone. */
+export const TILE_SLOT = { width: 350, height: 438 };
+export const photoTileHref = (src?: string | null, width = 350, ext: 'avif' | 'webp' = 'webp'): string => {
+  if (!src) return '';
+  const rel = String(src).replace(/^\.?\//, '').replace(/\.webp$/i, '');
+  return `${BASE}interview/${rel}-t${width}.${ext}`;
+};
+export const photoTileSrcSet = (src: string | null | undefined, ext: 'avif' | 'webp'): string =>
+  src ? TILE_WIDTHS.map((w) => `${photoTileHref(src, w, ext)} ${w}w`).join(', ') : '';
+
 /** A photograph is used only when the widest file that exists can fill the slot. Below this floor
     the page or the tile is type only: a stretched picture reads as a broken one. */
 export const PHOTO_FLOOR = 480;

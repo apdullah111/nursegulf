@@ -158,71 +158,6 @@
   /* Country codes the signup offers, Egypt first because most people who use this are in Egypt
      or the Gulf. A number typed in full international form (+...) is used exactly as typed and
      the picker is ignored, so the list never blocks anyone whose country is not on it. */
-  var DIAL = [
-    ['+20', 'Egypt'],
-    ['+966', 'Saudi'],
-    ['+971', 'UAE'],
-    ['+965', 'Kuwait'],
-    ['+974', 'Qatar'],
-    ['+973', 'Bahrain'],
-    ['+968', 'Oman'],
-    ['+962', 'Jordan'],
-    ['+961', 'Lebanon'],
-    ['+964', 'Iraq'],
-    ['+967', 'Yemen'],
-    ['+970', 'Palestine'],
-    ['+249', 'Sudan'],
-    ['+218', 'Libya'],
-    ['+216', 'Tunisia'],
-    ['+213', 'Algeria'],
-    ['+212', 'Morocco'],
-    ['+44', 'UK'],
-    ['+1', 'US/Canada'],
-    ['+49', 'Germany'],
-    ['+39', 'Italy'],
-    ['+33', 'France'],
-    ['+41', 'Switzerland'],
-    ['+353', 'Ireland'],
-    ['+90', 'Turkey'],
-    ['+91', 'India'],
-    ['+63', 'Philippines'],
-    ['+92', 'Pakistan'],
-    ['+880', 'Bangladesh'],
-    ['+60', 'Malaysia'],
-    ['+65', 'Singapore'],
-    ['+61', 'Australia'],
-    ['+27', 'South Africa'],
-    ['+254', 'Kenya'],
-    ['+234', 'Nigeria']
-  ];
-
-  /* A number as the person typed it, in international form. The trunk zero in front of a
-     national number is not part of it, so it is dropped, and the country code the picker shows
-     is put in front. The old version guessed Egypt for any number starting with 0, which
-     quietly turned a Saudi or Kuwaiti number into an Egyptian one. */
-  function cleanPhone(raw, dial) {
-    var v = String(raw || '').replace(/[\s()\-.]/g, '');
-    if (!v) return '';
-    if (v.slice(0, 2) === '00') v = '+' + v.slice(2);
-    if (v[0] === '+') return v;
-    v = v.replace(/^0+/, '');
-    if (!v) return '';
-    return (dial || DIAL[0][0]) + v;
-  }
-
-  function countrySelect() {
-    var select = h('select', { class: 'ng-dial', 'aria-label': 'Country code' });
-    DIAL.forEach(function (row) {
-      select.appendChild(h('option', { value: row[0], text: row[0] + ' ' + row[1] }));
-    });
-    select.value = DIAL[0][0];
-    return select;
-  }
-
-  function validPhone(v) {
-    return /^\+[1-9]\d{7,14}$/.test(v);
-  }
-
   function validEmail(v) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
   }
@@ -578,11 +513,6 @@
   function signupForm() {
     var name = field({ id: 'ng-name', name: 'name', label: 'Full name', autocomplete: 'name', placeholder: 'Your full name', value: state.name });
     var email = field({ id: 'ng-email', name: 'email', label: 'Email', type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'you@example.com', value: state.email });
-    var phone = field({ id: 'ng-phone', name: 'phone', label: 'Phone number', type: 'tel', autocomplete: 'tel-national', inputmode: 'tel', placeholder: 'Your number', hint: 'Used only for your account. It is not your sign-in.' });
-    /* The country picker sits inside the same field, in front of the number, so the country is
-       never guessed from the length of what was typed. Egypt is the default and can be changed. */
-    var dial = countrySelect();
-    phone.node.querySelector('.ng-input-wrap').insertBefore(dial, phone.input);
     var pw = field({ id: 'ng-password', name: 'password', label: 'Password', type: 'password', autocomplete: 'new-password', placeholder: 'At least 8 characters' });
     var strength = h('div', { class: 'ng-strength', 'data-score': '0', 'aria-hidden': 'true' }, [h('i'), h('i'), h('i'), h('i')]);
     pw.node.insertBefore(strength, pw.err);
@@ -597,7 +527,7 @@
       h('span', {}, [
         document.createTextNode('I agree to the '),
         h('a', { href: './privacy.html', target: '_blank', rel: 'noopener', text: 'privacy note' }),
-        document.createTextNode(': ' + BRAND + ' keeps my name, email and phone to run my account, saves my practice history to it so it follows me between devices, and never sells or posts either.')
+        document.createTextNode(': ' + BRAND + ' keeps my name and email to run my account, saves my practice history to it so it follows me between devices, and never sells or posts either.')
       ])
     ]);
 
@@ -606,27 +536,21 @@
 
     /* The consent line scrolls with the fields. Pinned with the button it sat on
        top of the last field on a phone and hid the field's own helper text. */
-    var form = formShell([name.node, email.node, phone.node, pw.node, consentWrap], [error, btn], 'on');
+    var form = formShell([name.node, email.node, pw.node, consentWrap], [error, btn], 'on');
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       if (state.busy) return;
-      clearErrs({ name: name, email: email, phone: phone, pw: pw });
+      clearErrs({ name: name, email: email, pw: pw });
       error.hidden = true;
 
       var fullName = name.input.value.trim().replace(/\s+/g, ' ');
       var mail = email.input.value.trim().toLowerCase();
-      var tel = cleanPhone(phone.input.value, dial.value);
       var pass = pw.input.value;
       var bad = false;
 
       if (fullName.length < 2) { setErr(name, 'Please write your name as it should appear.'); bad = true; }
       if (!validEmail(mail)) { setErr(email, 'Enter a valid email address.'); bad = true; }
-      /* An empty field is not a wrong number. Ask for one, and keep the "does not look right" line
-         for a number that is actually there and malformed: it is the first error a new account can
-         meet, and telling somebody their number is bad when they have not typed one is nonsense. */
-      if (!phone.input.value.trim()) { setErr(phone, 'Enter your phone number.'); bad = true; }
-      else if (!validPhone(tel)) { setErr(phone, 'That number does not look right. Check the country code and the digits.'); bad = true; }
       if (pass.length < 8) { setErr(pw, 'Use at least 8 characters.'); bad = true; }
       if (!consent.checked) { error.textContent = 'Please accept the privacy note to continue.'; error.hidden = false; bad = true; }
       if (bad) { var firstBad = ui.card.querySelector('[aria-invalid="true"]'); if (firstBad) firstBad.focus(); return; }
@@ -641,7 +565,6 @@
           options: {
             data: {
               full_name: fullName,
-              phone: tel,
               accepted_privacy_at: new Date().toISOString(),
               signup_source: 'web'
             }
@@ -1294,15 +1217,6 @@
     var emailLine = h('span', { text: emailText });
     emailLine.title = emailText;
     metaRow.appendChild(emailLine);
-    /* The number the account holds, shown back to the person it belongs to and nobody else. It is
-       not a sign-in and there is no way to change it yet: a new number would have to be confirmed
-       before it replaced the old one, and that step does not exist. */
-    var tel = state.profile && state.profile.phone;
-    if (tel) {
-      var phoneLine = h('span', { text: tel });
-      phoneLine.title = tel;
-      metaRow.appendChild(phoneLine);
-    }
     ui.menu.appendChild(metaRow);
     ui.menu.appendChild(h('button', {
       type: 'button', role: 'menuitem', text: 'Sign out',

@@ -168,9 +168,15 @@ export function evaluate(parsed: ParsedCV, destCode: string, profile: CvProfile 
        employers. It is only true where their adverts carry nothing (Qatar and Oman: Aster's tenant
        returns empty description, responsibilities and qualifications). For a country whose adverts
        we can read, the honest statement is about our own records, not about their postings. */
+    /* This said "we have not built requirement records for X yet, so the postings cannot be ranked
+       here", which on 12 December was false for Ireland: cv/req-IE.json held 39 postings that
+       morning and the section below ranked them. What is true, and all this function can know, is
+       that the country's own registration rules are not scored here - the postings are, by
+       rankPostings. A page that says nothing was checked above a ranking teaches the reader to
+       believe neither. */
     notes.push(dest.code === 'QA' || dest.code === 'OM'
       ? `We hold no readable posting text for ${dest.name} yet.`
-      : `We have not built requirement records for ${dest.name} yet, so the postings cannot be ranked here.`);
+      : `This site has no guide to ${dest.name}'s own registration rules yet, so those rules are not scored here.`);
   }
 
   for (const c of checks) {
