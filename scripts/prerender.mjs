@@ -464,9 +464,10 @@ fs.writeFileSync(path.join(DIST, '404.html'), notFoundDocument(shellWithTags));
 <meta name="robots" content="noindex, follow" />
 <link rel="canonical" href="${SITE_URL}learn/maternal_child/" />
 <meta http-equiv="refresh" content="0; url=${target}" />
-<style>body{margin:0;background:#080e0f;color:#e6f6f3;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;text-align:center}a{color:#5ee0c0}</style>
+<style>h1{font-size:22px;margin:0 0 12px;font-weight:700}body{margin:0;background:#080e0f;color:#e6f6f3;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;text-align:center}a{color:#5ee0c0}</style>
 </head>
 <body>
+<h1>Maternal-child nursing</h1>
 <p>This page has moved to <a href="${target}">Maternal-child nursing</a>.</p>
 <script>location.replace("${target}" + location.search + location.hash);</script>
 </body>
