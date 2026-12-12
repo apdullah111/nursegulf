@@ -1,9 +1,9 @@
 {
- "built_at": "2026-12-12T08:10:02.103163Z",
+ "built_at": "2026-12-12T10:15:51.593333Z",
  "country": "GB",
- "source": "advert pages on the employers' own boards; 22 of 165 read earlier and not re-read in this build",
+ "source": "advert pages on the employers' own boards; 18 of 165 read earlier and not re-read in this build",
  "full_text": false,
- "note": "165 postings recorded for this country. 143 were read from their own advert text and 139 of those carry requirement items. 4 were read and the advert stated no requirement we could assign, so they carry no items. 22 of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read. A posting with no record here cannot be ranked.",
+ "note": "165 postings recorded for this country. 147 were read from their own advert text and 143 of those carry requirement items. 4 were read and the advert stated no requirement we could assign, so they carry no items. 18 of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read. A posting with no record here cannot be ranked.",
  "postings_with_items": 160,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
@@ -1094,6 +1094,26 @@
    "cv_indexable": true
   },
   {
+   "key": "GB|ramsay health care uk|outpatient staff nurse|exeter medical",
+   "posting_id": "gb-ramsay-healt-016d4d8e7b",
+   "id": "gb-ramsay-healt-016d4d8e7b",
+   "title": "Outpatient Staff Nurse",
+   "employer": "Ramsay Health Care UK",
+   "city": "Exeter Medical",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Exeter-Medical/Outpatient-Staff-Nurse_JR18086",
+   "posted": "2026-12-03",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "soft_shift"
+   ],
+   "chars": 4293,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "GB|ramsay health care uk|bank staff nurse outpatients|kettering",
    "posting_id": "gb-ramsay-healt-ed565ed58d",
    "id": "gb-ramsay-healt-ed565ed58d",
@@ -1274,6 +1294,28 @@
     "sk_triage"
    ],
    "chars": 2964,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|ramsay health care uk|orthopaedic scrub nurse|kettering",
+   "posting_id": "gb-ramsay-healt-654255c463",
+   "id": "gb-ramsay-healt-654255c463",
+   "title": "Orthopaedic Scrub Nurse",
+   "employer": "Ramsay Health Care UK",
+   "city": "Kettering",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Kettering/Orthopaedic-Scrub-Nurse_JR18100",
+   "posted": "2026-12-02",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_theatre",
+    "cl_ortho",
+    "soft_shift"
+   ],
+   "chars": 6462,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1986,6 +2028,26 @@
    "cv_indexable": true
   },
   {
+   "key": "GB|ramsay health care uk|staff nurse ward|hitchin",
+   "posting_id": "gb-ramsay-healt-dbfcf6372b",
+   "id": "gb-ramsay-healt-dbfcf6372b",
+   "title": "Staff Nurse - Ward",
+   "employer": "Ramsay Health Care UK",
+   "city": "Hitchin",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Hitchin/Staff-Nurse---Ward_JR17956",
+   "posted": "2026-11-25",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "soft_shift"
+   ],
+   "chars": 4360,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "GB|ramsay health care uk|bank staff nurse outpatients|kettering",
    "posting_id": "gb-ramsay-healt-20bb78f1a5",
    "id": "gb-ramsay-healt-20bb78f1a5",
@@ -2665,6 +2727,26 @@
    "cv_indexable": true
   },
   {
+   "key": "GB|ramsay health care uk|theatre nurse odp anaesthetics recovery|2 locations",
+   "posting_id": "gb-ramsay-healt-4f19467430",
+   "id": "gb-ramsay-healt-4f19467430",
+   "title": "Theatre Nurse/ODP - Anaesthetics/Recovery",
+   "employer": "Ramsay Health Care UK",
+   "city": "2 Locations",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Preston/Theatre-Nurse-ODP---Anaesthetics-Recovery_JR17854",
+   "posted": "2026-11-14",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_theatre"
+   ],
+   "chars": 4096,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "GB|spire healthcare|registered nurse poa|gatwick",
    "posting_id": "gb-spire-health-29fff9da04",
    "id": "gb-spire-health-29fff9da04",
@@ -3048,7 +3130,7 @@
     "cl_theatre"
    ],
    "chars": 4797,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3070,7 +3152,7 @@
     "soft_shift"
    ],
    "chars": 5012,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3091,7 +3173,7 @@
     "soft_shift"
    ],
    "chars": 4250,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3112,7 +3194,7 @@
     "soft_shift"
    ],
    "chars": 4284,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3133,7 +3215,7 @@
     "soft_shift"
    ],
    "chars": 3518,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3154,7 +3236,7 @@
     "soft_shift"
    ],
    "chars": 4300,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3176,28 +3258,7 @@
     "soft_shift"
    ],
    "chars": 5243,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|outpatient staff nurse|exeter medical",
-   "posting_id": "gb-ramsay-healt-016d4d8e7b",
-   "id": "gb-ramsay-healt-016d4d8e7b",
-   "title": "Outpatient Staff Nurse",
-   "employer": "Ramsay Health Care UK",
-   "city": "Exeter Medical",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Exeter-Medical/Outpatient-Staff-Nurse_JR18086",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 4293,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3218,7 +3279,7 @@
     "soft_shift"
    ],
    "chars": 4303,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3239,30 +3300,7 @@
     "soft_shift"
    ],
    "chars": 4884,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|orthopaedic scrub nurse|kettering",
-   "posting_id": "gb-ramsay-healt-654255c463",
-   "id": "gb-ramsay-healt-654255c463",
-   "title": "Orthopaedic Scrub Nurse",
-   "employer": "Ramsay Health Care UK",
-   "city": "Kettering",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Kettering/Orthopaedic-Scrub-Nurse_JR18100",
-   "posted": "2026-12-02",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre",
-    "cl_ortho",
-    "soft_shift"
-   ],
-   "chars": 6462,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3283,7 +3321,7 @@
     "sk_wound"
    ],
    "chars": 2744,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3306,28 +3344,7 @@
     "soft_shift"
    ],
    "chars": 4789,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|staff nurse ward|hitchin",
-   "posting_id": "gb-ramsay-healt-dbfcf6372b",
-   "id": "gb-ramsay-healt-dbfcf6372b",
-   "title": "Staff Nurse - Ward",
-   "employer": "Ramsay Health Care UK",
-   "city": "Hitchin",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Hitchin/Staff-Nurse---Ward_JR17956",
-   "posted": "2026-11-25",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 4360,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3348,7 +3365,7 @@
     "soft_shift"
    ],
    "chars": 4602,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3369,7 +3386,7 @@
     "cert_infection"
    ],
    "chars": 2535,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3387,7 +3404,7 @@
    "years": null,
    "items": [],
    "chars": 5167,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3408,7 +3425,7 @@
     "soft_shift"
    ],
    "chars": 3981,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3430,28 +3447,7 @@
     "soft_shift"
    ],
    "chars": 7850,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|theatre nurse odp anaesthetics recovery|2 locations",
-   "posting_id": "gb-ramsay-healt-4f19467430",
-   "id": "gb-ramsay-healt-4f19467430",
-   "title": "Theatre Nurse/ODP - Anaesthetics/Recovery",
-   "employer": "Ramsay Health Care UK",
-   "city": "2 Locations",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Preston/Theatre-Nurse-ODP---Anaesthetics-Recovery_JR17854",
-   "posted": "2026-11-14",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre"
-   ],
-   "chars": 4096,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3472,7 +3468,7 @@
     "soft_shift"
    ],
    "chars": 4751,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   },
@@ -3495,7 +3491,7 @@
     "soft_shift"
    ],
    "chars": 5459,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
    "cv_indexable": true,
    "not_reread": "2026-12-12"
   }
