@@ -337,6 +337,7 @@ def main():
                          previous=previous)
     if counts.get('verified', 0) or counts.get('no_date', 0):
         feed['generated_at'] = now
+        feed['written_by'] = 'feeds-refresh.yml (refresh-scholarships job)'
 
     if a.report:
         for e in entries:
