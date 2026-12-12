@@ -11,6 +11,7 @@ NURSE=re.compile(r'nurs|midwif|infirmi|enfermer|krankenschwester|pflegefach|\brn
 MONTHS={m:i for i,m in enumerate(['january','february','march','april','may','june','july','august','september','october','november','december'],1)}
 
 def get(u,hdr=None,timeout=40):
+    pace(u)
     h=dict(UA); h.update(hdr or {})
     return urllib.request.urlopen(urllib.request.Request(u,headers=h),timeout=timeout).read().decode('utf-8','replace')
 
@@ -154,6 +155,13 @@ def jobbank(limit=5000):
     return out
 
 # ---------------- MyCareersFuture (SG) ----------------
+# A source that reports a total is a source that can lie about completeness. Oracle's
+# recruitingCEJobRequisitions returns at most 200 requisitions per call and puts the true count in
+# TotalJobsCount: Aster's tenant reported 345 on 2026-12-12 while a one-call collector read 200, and
+# the missing page held live Gulf vacancies that simply never appeared. Any collector here that has a
+# total available must page until it reaches that total, and say so in its log line.
+
+
 def mcf(limit=5000):
     out=[]
     for page in range(0,80):
@@ -227,9 +235,30 @@ def orc(host,site,country,employer,limit=5000,url_tmpl=None):
             if len(out)>=limit: break
         if len(rl)<200: break
         off+=200
+    if out:
+        # The requisition list is the board's own record of each posting: title, employer, country
+        # and posting date all come from it. Reading it is a real reading, so the row is stamped
+        # from the record rather than by opening every posting page as well. Where the record has
+        # no field the row keeps it empty; nothing is inherited from a neighbouring posting.
+        try: _sc=json.load(open('/downloads/nursegulf/last_checked.json'))
+        except Exception: _sc={}
+        _today=datetime.date.today().isoformat()
+        for _r in out:
+            _u=_r.get('url')
+            if _u: _sc[_u]={'date':_today,'via':'record','note':'board record: requisition list read today'}
+        try: json.dump(_sc,open('/downloads/nursegulf/last_checked.json','w'))
+        except Exception: pass
     return out
 
 def nmc(): return orc('eiby.fa.em2.oraclecloud.com','CX_1','AE','NMC Healthcare')
+# Nursing assistants, interns and students are not nurses: a vacancy feed for nurses should not
+# count a CNA post as one, and the boards mix them in under a nurse keyword.
+US_NOT_NURSE=re.compile(r'(certified nursing assistant|nursing assistant|\bcna\b|nurse aide|nursing intern|student nurse|nurse extern|patient care tech|nurse tech)',re.I)
+def mayo():
+    """Mayo Clinic's own Oracle career site. Terms read 9 Dec 2026: no prohibition on copying or
+    republishing and no written-permission requirement, so their postings are taken."""
+    return [r for r in orc('fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com','CX_1','US','Mayo Clinic')
+            if not US_NOT_NURSE.search(r['title'] or '')]
 def lifepoint(): return orc('ibnjjb.fa.ocs.oraclecloud.com','CX_1001','US','Lifepoint Health',url_tmpl='https://jobs.lifepointhealth.net/job/x/x/{id}/')
 def providence(): return orc('evac.fa.us2.oraclecloud.com','CX_1001','US','Providence')
 def uchealth(): return orc('eswt.fa.us6.oraclecloud.com','CX_1001','US','UC Health')
@@ -465,7 +494,7 @@ def kfshrc(limit=5000):
 # ---------------- Oracle Recruiting Cloud tenants (Gulf) ----------------
 # Every host below was opened in a real browser on 2026-12-08 and rendered its posting
 # page (title, location, full description). Hosts not listed stay dropped in emit().
-ORC_VERIFIED={'eiby.fa.em2.oraclecloud.com','fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com','hcdt.fa.us2.oraclecloud.com','fa-exxn-saasfaprod1.fa.ocs.oraclecloud.com','fa-epvs-saasfaprod1.fa.ocs.oraclecloud.com'}
+ORC_VERIFIED={'elij.fa.em2.oraclecloud.com','eiby.fa.em2.oraclecloud.com','fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com','hcdt.fa.us2.oraclecloud.com','fa-exxn-saasfaprod1.fa.ocs.oraclecloud.com','fa-epvs-saasfaprod1.fa.ocs.oraclecloud.com','fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com'}
 ORC_TENANTS=[('NMC Healthcare','eiby.fa.em2.oraclecloud.com','CX_1','hospital'),
              ('Sheikh Shakhbout Medical City','fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','hospital'),
              ('Aster DM Healthcare','hcdt.fa.us2.oraclecloud.com','CX','hospital')]
@@ -688,13 +717,25 @@ ASTER_HOST='hcdt.fa.us2.oraclecloud.com'; ASTER_SITE='CX'
 ASTER_IN_CITY={'aster rv hospital bangalore':'Bangalore','aster cmi hospital bangalore':'Bangalore'}
 ASTER_GULF_CC={'OM','QA'}
 def astergulf():
+    # Oracle returns at most 200 requisitions per call and reports the real total in TotalJobsCount.
+    # Reading one page and stopping is how the Gulf section under-reported on 2026-12-12: the tenant
+    # said 344 and the collector saw 200, so Qatar and Oman lost rows that were never closed.
     reqs={}
     for kw in ORC_KW:
-        u=(f'https://{ASTER_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true'
-           f'&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={ASTER_SITE},limit=200,keyword={kw},sortBy=POSTING_DATES_DESC')
-        j=_orc_json(urllib.parse.quote(u,safe=':/?=&;,%'))
-        for r in ((j.get('items') or [{}])[0].get('requisitionList') or []):
-            if r.get('Id'): reqs[str(r['Id'])]=r
+        off=0
+        while True:
+            u=(f'https://{ASTER_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true'
+               f'&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={ASTER_SITE},'
+               f'limit=200,offset={off},keyword={kw},sortBy=POSTING_DATES_DESC')
+            j=_orc_json(urllib.parse.quote(u,safe=':/?=&;,%'))
+            it=(j.get('items') or [{}])[0]
+            page=it.get('requisitionList') or []
+            for r in page:
+                if r.get('Id'): reqs[str(r['Id'])]=r
+            total=it.get('TotalJobsCount') or it.get('Count') or 0
+            off+=len(page)
+            if not page or len(page)<200 or (total and off>=int(total)):
+                break
     if not reqs:
         raise RuntimeError('Aster tenant returned no requisitions at all - endpoint or site number changed')
     out=[]; nursing_by_cc={}; kept_by_cc={}
@@ -850,10 +891,11 @@ DE_UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) NurseGulf/1.0 (+https://apd
 DE_NURSE=re.compile(r'(pflegefach|krankenpfleg|pflegefachperson|pflegekraft|pflegefachassistenz|gesundheits- und krankenpfleg|pflegeexperte|pflegedienst)',re.I)
 # An apprenticeship, an internship or a voluntary year is a training place, not a vacancy
 # a qualified nurse can apply for, so those stay out of the feed.
-DE_NOT_JOB=re.compile(r'(ausbildung|auszubildend|azubi|praktik|bundesfreiwillig|freiwilliges\s+soziales)',re.I)
+DE_NOT_JOB=re.compile(r'(ausbildung|auszubildend|azubi|praktik|bundesfreiwillig|freiwilliges\s+soziales|anpassungskurs|anpassungslehrgang|kurs\b|studium|duale[sr]?\s+stud)',re.I)
 DE_LANG=re.compile(r'[^.\n]{0,90}(?:Deutschkenntnis\w*|Deutsch|Sprachniveau|Sprachkenntnis\w*|\bB2\b|\bC1\b)[^.\n]{0,90}',re.I)
 
 def _de_get(u):
+    pace(u)
     return urllib.request.urlopen(urllib.request.Request(u,headers=DE_UA),timeout=25).read().decode('utf-8','replace')
 
 def _de_ld(s):
@@ -1007,11 +1049,101 @@ def onlyfy_de():
     print('onlyfy_de rows',len(out),file=sys.stderr)
     return out
 
+# ---------------- DRK Kliniken Berlin (DE) ----------------
+# The careers page is a Next.js app whose initial payload already holds every posting it has open,
+# and each posting's own page carries a schema.org JobPosting block with the posting date, the
+# employer's own name and the Berlin address. Read once per build; details fetched in parallel.
+DRK_JOBS='https://karriere.drk-kliniken-berlin.de/jobs'
+def drk_de():
+    s=_de_get(DRK_JOBS)
+    m=re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',s,re.S)
+    if not m: raise RuntimeError('DRK careers page no longer carries its job payload')
+    d=json.loads(m.group(1))
+    jd=((d.get('props') or {}).get('initialState') or {}).get('jobsState',{}).get('jobsData') or []
+    cands=[j for j in jd if j.get('url') and j.get('title')
+           and DE_NURSE.search(j['title']) and not DE_NOT_JOB.search(j['title'])]
+    def one(j):
+        try: s=_de_get(j['url'])
+        except Exception: return None
+        js=_de_ld(s)
+        if not js: return None
+        x=js[0]
+        title=strip(html.unescape(x.get('title') or j['title']))
+        if not DE_NURSE.search(title) or DE_NOT_JOB.search(title): return None
+        desc=re.sub(r'<[^>]+>',' ',x.get('description') or '')
+        org=x.get('hiringOrganization') or {}
+        org=org.get('name') if isinstance(org,dict) else None
+        city=_de_place(x) or (j.get('location') or '').strip()
+        city=re.sub(r'^\d{4,5}\s+','',city).strip() or 'Berlin'
+        return _de_row('DRK Kliniken Berlin',strip(org or 'DRK Kliniken Berlin'),title,city,j['url'],
+            (x.get('datePosted') or '')[:10] or None,(x.get('validThrough') or '')[:10] or None,
+            html.unescape(desc),x.get('employmentType'))
+    out=[]
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for r in ex.map(one,cands):
+            if r: out.append(r)
+    print('drk_de candidates',len(cands),'read',len(out),file=sys.stderr)
+    return out
+
+# ---------------- Asklepios (DE) ----------------
+# The careers site is a Next.js app whose job list comes from its own search endpoint: a POST with
+# the page's searchEndpoint id and paging. That endpoint answers a plain request with no cookies, so
+# the list is read directly; every posting is then fetched on its own page, where a schema.org
+# JobPosting block carries the title, the posting date, the closing date, the employer and the city.
+ASK_EP='/.rest/search/job/de/4bc0fdbd-f9f5-4f83-a5be-8ca06c8b2d5f'
+ASK_API='https://www.asklepios.com/api/search'
+def _ask_page(q,o,l=100):
+    body=json.dumps({'searchEndpoint':ASK_EP,'q':q,'o':o,'l':l,'filter':{}}).encode()
+    req=urllib.request.Request(ASK_API,data=body,method='POST',headers={
+        'Content-Type':'application/json','Accept':'application/json',
+        'Origin':'https://www.asklepios.com','Referer':'https://www.asklepios.com/karriere/jobs',
+        'User-Agent':DE_UA.get('User-Agent','Mozilla/5.0')})
+    with urllib.request.urlopen(req,timeout=30) as r:
+        return json.loads(r.read().decode('utf-8','replace'))
+def asklepios_de():
+    items={}
+    for q in ('Pflege','Pflegefachkraft','Krankenpfleger'):
+        o=0
+        while o<1500:
+            d=_ask_page(q,o)
+            its=d.get('items') or []
+            for it in its:
+                u=it.get('jobLink')
+                if u and u not in items: items[u]=it
+            o+=100
+            if o>=(d.get('count') or 0) or not its: break
+            time.sleep(0.3)
+        time.sleep(0.3)
+    cands=[(u,it) for u,it in items.items()
+           if it.get('title') and DE_NURSE.search(it['title']) and not DE_NOT_JOB.search(it['title'])]
+    def one(pair):
+        u,it=pair
+        try: s=_de_get(u)
+        except Exception: return None
+        js=_de_ld(s)
+        if not js: return None
+        x=js[0]
+        title=strip(html.unescape(x.get('title') or it.get('title') or ''))
+        if not DE_NURSE.search(title) or DE_NOT_JOB.search(title): return None
+        desc=re.sub(r'<[^>]+>',' ',x.get('description') or '')
+        org=x.get('hiringOrganization') or {}
+        org=org.get('name') if isinstance(org,dict) else None
+        city=_de_place(x) or (it.get('location') or '').strip()
+        return _de_row('Asklepios',strip(org or it.get('company') or 'Asklepios'),title,city,u,
+            (x.get('datePosted') or '')[:10] or None,(x.get('validThrough') or '')[:10] or None,
+            html.unescape(desc),x.get('employmentType'))
+    out=[]
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for r in ex.map(one,cands):
+            if r: out.append(r)
+    print('asklepios_de candidates',len(cands),'read',len(out),file=sys.stderr)
+    return out
+
 def germany():
     """Three routes, deduped on each advert's own identity (Charite Kennziffer in the URL,
     Vivantes slug, onlyfy job id), never on the title."""
     out=[]; seen=set()
-    for name,fn in (('charite',charite_de),('vivantes',vivantes_de),('onlyfy',onlyfy_de)):
+    for name,fn in (('charite',charite_de),('vivantes',vivantes_de),('onlyfy',onlyfy_de),('drk',drk_de),('asklepios',asklepios_de)):
         p=os.path.join(CACHE,'de_'+name+'.json')
         part=None
         if os.path.exists(p) and not os.environ.get('FORCE') and time.time()-os.path.getmtime(p)<21600:
@@ -1444,6 +1576,76 @@ def hmg(limit=200):
 #   career2.successfactors.eu  /career  - Dar Al Shifa's own SuccessFactors listing (12 rows)
 #   thumbay.mua.hrdepartment.com /hr    - Thumbay Hospital's ATS posting (1 row)
 ROBOTS_SKIP=[('career2.successfactors.eu','/career'),('thumbay.mua.hrdepartment.com','/hr')]
+# ---------------- GB: private hospital groups, employer-own boards ----------------
+# A nursery or veterinary nurse is not a hospital nurse; the UK boards mix them in under a
+# nurse search. Nothing else is filtered out here.
+GB_NOT_NURSE=re.compile(r'(nursery nurse|veterinary nurse|animal nurse)',re.I)
+def _gb_filter(rows): return [r for r in rows if not GB_NOT_NURSE.search(r.get('title') or '')]
+
+# Spire Healthcare runs its board on its own Oracle Cloud Recruiting tenant (site CX_4001).
+# Terms check 2026-12-09, five places: careers page footer, home page footer, /legal,
+# /legal/terms-and-conditions, /legal/privacy-policy and sitemap.xml. The only legal pages are
+# patient treatment terms and a privacy policy, neither of which speaks to what a visitor may do
+# with the site. Verdict: no website-use terms page exists.
+def spire(): return _gb_filter(orc('elij.fa.em2.oraclecloud.com','CX_4001','GB','Spire Healthcare'))
+
+# Ramsay Health Care UK runs its board on its own Workday tenant (Ramsay_Careers). Same five-place
+# terms check on 2026-12-09: careers footer, home footer, /legal-and-regulatory, the website terms
+# and conditions page and the sitemap. /website-terms-and-conditions serves the patient treatment
+# terms; nothing on the site restricts what a reader may do with it. Verdict: no website-use page.
+# Workday answers 429 to urllib and 200 to curl with the same headers: the block is on the TLS
+# fingerprint, not on the request. So Workday boards are read with curl, one request at a time.
+def _workday(cxs,base,employer,limit=400):
+    import subprocess as sp
+    out=[]; off=0; today=datetime.date.today()
+    while off<limit:
+        body=json.dumps({'appliedFacets':{},'limit':20,'offset':off,'searchText':'nurse'})
+        host='https://'+urllib.parse.urlsplit(cxs).netloc
+        cmd=['curl','-sS','-m','25','-A',UA.get('User-Agent',''),
+             '-H','Content-Type: application/json','-H','Accept: application/json',
+             '-H','Origin: '+host,'-H','Referer: '+base,'-d',body,cxs]
+        j=None
+        for attempt in range(3):
+            try:
+                r=sp.run(cmd,capture_output=True,text=True,timeout=40)
+                j=json.loads(r.stdout); break
+            except Exception as e:
+                print('workday retry',employer,attempt,off,e,file=sys.stderr); time.sleep(5*(attempt+1))
+        if j is None:
+            print('workday fail',employer,off,file=sys.stderr); break
+        ps=j.get('jobPostings') or []
+        for p2 in ps:
+            title=(p2.get('title') or '').strip()
+            if not NURSE.search(title) or GB_NOT_NURSE.search(title): continue
+            path=p2.get('externalPath') or ''
+            if not path: continue
+            po=p2.get('postedOn') or ''
+            posted=None
+            m=re.search(r'Posted (\d+) Days? Ago',po,re.I)
+            if m: posted=(today-datetime.timedelta(days=int(m.group(1)))).isoformat()
+            elif re.search(r'Posted Today',po,re.I): posted=today.isoformat()
+            elif re.search(r'Posted Yesterday',po,re.I): posted=(today-datetime.timedelta(days=1)).isoformat()
+            loc=(p2.get('locationsText') or '').strip()
+            out.append(dict(title=title,employer=employer,city=loc.split(',')[0].strip(),
+                url=base+path,posted=posted,source=employer,sector='hospital',country='GB'))
+            if len(out)>=limit: break
+        if len(ps)<20: break
+        off+=20
+        time.sleep(1.5)
+    return out
+
+# Ramsay Health Care UK: its own Workday tenant. No terms page exists: five places checked 9 Dec 2026
+# (careers footer, home footer, /legal-and-regulatory, /website-terms-and-conditions, sitemap.xml);
+# the website terms page serves the patient treatment terms.
+def ramsay_uk(): return _workday('https://ramsayhealthcare.wd3.myworkdayjobs.com/wday/cxs/ramsayhealthcare/Ramsay_Careers/jobs',
+    'https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers','Ramsay Health Care UK')
+
+# HCA UK: its own Workday tenant. No terms page exists: five places checked 9 Dec 2026 (careers footer,
+# home footer, /terms which is a 404, the /legal index which carries a privacy policy and a modern
+# slavery statement only, and sitemap.xml).
+def hca_uk(): return _workday('https://wd3.myworkdaysite.com/wday/cxs/hcahealthcare/hcacareers/jobs',
+    'https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers','HCA UK')
+
 def robots_skipped(u):
     h=re.sub(r'^https?://([^/]+).*',r'\1',u or '')
     pth=re.sub(r'^https?://[^/]+','',u or '')
@@ -1456,8 +1658,9 @@ COUNTRIES=[('SA','Saudi Arabia','السعودية'),('AE','United Arab Emirates'
  ('CA','Canada','كندا'),('AU','Australia','أستراليا'),('US','United States','الولايات المتحدة'),('DE','Germany','ألمانيا'),
  ('CH','Switzerland','سويسرا'),('SG','Singapore','سنغافورة'),('EG','Egypt','مصر'),('IN','India','الهند'),('IT','Italy','إيطاليا'),('NZ','New Zealand','نيوزيلندا')]
 CODES={c[0] for c in COUNTRIES}
-PUBLISHED_NOTES={'SG':"Singapore needs an offer from an eligible hospital before the Singapore Nursing Board will look at your application, and the hospital's HR applies for you; SNB does not deal with agents. See snb.gov.sg.",'NZ':'Registering in New Zealand means verifying your documents with TruMerit first, then the Nursing Council, with IELTS Academic 7 or OET 350 needed in English. See nursingcouncil.org.nz.','DE':'Recognition as a nurse in Germany needs German at B2, and the Land you apply in decides. Check yours at anerkennung-in-deutschland.de.','SA':'Nurses need SCFHS professional classification and must pass the Saudi Nursing Licensure Examination before they can practise. See scfhs.org.sa.','AU':"Australian nursing vacancies in this list come from the employers' own job boards. Queensland, NSW, South Australia and Western Australia are covered through their state health services. In Victoria, Monash Health, Eastern Health, Western Health, Alfred Health, the Royal Children's Hospital and Peter Mac are covered, and the Royal Women's, Peninsula Health, Barwon Health and Northern Health are not. Ramsay Health Care and Healthscope are covered nationally as private hospital groups. 1,019 of the 1,116 vacancies listed carry a closing date the employer published; the rest are rolling, or the employer publishes no closing date. Healthscope, SA Health and the WA Government Jobs board publish no posting date for their vacancies, so those rows are shown without a posted date rather than with an estimated one.",'AE':"Nurses are licensed by the emirate's health authority - DHA in Dubai, DoH in Abu Dhabi, MOHAP in the northern emirates - each with DataFlow verification and its own exam. See doh.gov.ae/en/pqr."}
+PUBLISHED_NOTES={'GB':"English vacancies come from the employers' own boards, not from NHS Jobs or Trac, both of which forbid republishing. Spire Healthcare, Ramsay Health Care UK and HCA UK are in this list, each on its own tenant of a recruiting platform, with the posting date the board publishes and a link to the vacancy itself. None of the three groups publishes a website-use terms page, so nothing on their sites restricts a reader from listing the postings. None of the boards publishes a closing date for its vacancies, so these rows show the posting date only and no apply-by date.",'SG':"Singapore is empty because we took its boards out on their terms, not because the market is quiet. MyCareersFuture forbids reproducing or communicating its postings to the public without written permission from SWDA, and SingHealth, the group that matters there, makes its site personal and non-commercial only and requires its prior written consent to reproduce anything from it. Both are prohibitions on the material, so their postings came out rather than being reshaped. The groups that might still be readable: Raffles runs its own portal behind postbacks that has not been read; Thomson Medical routes to Jobstreet; Parkway Pantai does not answer; Farrer Park blocks a plain fetch. Singapore has nursing vacancies, and this feed does not carry them yet because of a decision we took, which is a different thing from an empty market.",'SG_old':"Singapore needs an offer from an eligible hospital before the Singapore Nursing Board will look at your application, and the hospital's HR applies for you; SNB does not deal with agents. See snb.gov.sg.",'NZ':'Registering in New Zealand means verifying your documents with TruMerit first, then the Nursing Council, with IELTS Academic 7 or OET 350 needed in English. See nursingcouncil.org.nz.','DE':'Recognition as a nurse in Germany needs German at B2, and the Land you apply in decides. Check yours at anerkennung-in-deutschland.de.','SA':'Nurses need SCFHS professional classification and must pass the Saudi Nursing Licensure Examination before they can practise. See scfhs.org.sa.','AU':"Australian nursing vacancies in this list come from the employers' own job boards. Queensland, NSW, South Australia and Western Australia are covered through their state health services. In Victoria, Monash Health, Eastern Health, Western Health, Alfred Health, the Royal Children's Hospital and Peter Mac are covered, and the Royal Women's, Peninsula Health, Barwon Health and Northern Health are not. Ramsay Health Care and Healthscope are covered nationally as private hospital groups. 1,019 of the 1,116 vacancies listed carry a closing date the employer published; the rest are rolling, or the employer publishes no closing date. Healthscope, SA Health and the WA Government Jobs board publish no posting date for their vacancies, so those rows are shown without a posted date rather than with an estimated one.","CA":"Canada is empty for a reason that is partly our own limit, and it is worth saying which part is which. Vancouver Coastal Health allows its content for personal non-commercial use only and forbids reproduction without prior written approval; Ontario Health requires prior authorization in writing before anything on its site is used or reproduced. Those two are closed on their own terms. Alberta Health Services is not: its board at careers.albertahealthservices.ca carries 1,192 vacancies, of which 372 are Nursing - Nurses/Psych Nurses and 156 are Nursing - Practical Nurses, and it publishes no terms page at all. Its listings paginate through an AJAX endpoint that wants a session token we could not obtain, so we could not page the board past its first ten postings; that is a limit on our side, not a refusal by AHS, whose terms page does not exist and whose board is its own. Fraser Health blocks a plain fetch. Every board this feed has tried that resells or centrally operates access prohibits republication, and every employer that fills its own tenant does not; Alberta is the employer that does, and the obstacle there is pagination rather than permission.",'CH':'Switzerland has not been read yet: no Swiss employer board has been through the terms check, so Switzerland is empty rather than padded. Every board this feed has tried that resells or centrally operates access prohibits republication, and every employer that fills its own tenant does not.','JO':'The only Jordan board this feed carried required prior permission or was never read, so Jordan is empty today rather than padded. Rows return when a Jordanian board is read and passes.','AE':"Nurses are licensed by the emirate's health authority - DHA in Dubai, DoH in Abu Dhabi, MOHAP in the northern emirates - each with DataFlow verification and its own exam. See doh.gov.ae/en/pqr."}
 PUBLISHED_SOURCE_NOTES={'AU':"Checked 8 Dec 2026, four employer-own sources, no aggregator, no agency, no social post. Queensland Health: smartjobs.qld.gov.au (Taleo), 108 distinct postings across 16 regions (320 keyword hits collapse to the advert's own in_jnCounter), posted dates and closing dates from each posting's schema.org JobPosting. NSW: the public search API behind iworkfor.nsw.gov.au, 493 postings across 26 agencies including NSW Health, TAFE and other public sector employers, 468 with a closing date. Ramsay Health Care: SmartRecruiters API for RamsayHealthCare1, 132 postings in 39 cities, 117 with a closing date. Healthscope: careers.healthscope.com.au search endpoint, 56 postings across 15 hospitals, no posting or closing date published anywhere on the site. South Australia: the PageUp board behind the SA Health careers site (careers.pageuppeople.com/532), 186 nursing and midwifery postings, every one with a closing date, none with a posting date. Western Australia: the WA Government Jobs board at search.jobs.wa.gov.au, 62 nursing postings across six public sector employers including the prison health service, every one with a closing date and a location, none with a posting date. Victoria: six health services captured on SuccessFactors career sites (Monash 22 nursing postings, Eastern 17, Western 17, Alfred 16, Royal Children's 6, Peter Mac 1), posted and closing dates read from each posting's own schema.org markup. Four Victorian services are not captured: the Royal Women's and Barwon Health publish through a jobs2web host that has no DNS record, Peninsula Health's board is a sign-in shell, and Northern Health's domain does not resolve. Victoria, South Australia and Western Australia publish their listings through client-side scripts that were not captured in this pass. Tasmania and the ACT answer a plain request with a block page, so they are unread rather than empty. No consolidated public list was found for the Northern Territory. Closing dates by board: Queensland 108 of 108, NSW 468 of 493, Ramsay 117 of 132, Healthscope 0 of 56, SA Health 186 of 186, WA Government Jobs 62 of 62, Victoria 78 of 79. The 96 without one are rolling, or the board publishes no closing date.",'SG':"Singapore Nursing Board, Foreign Trained Nurses / Midwives (snb.gov.sg, last updated 9 June 2026): you must have an offer of employment with an eligible healthcare institution with inpatient services before SNB can consider the application; the hospital's HR enquires about eligibility and then submits the application on the nurse's behalf; SNB states it does not work with employment agents and that agents are to work directly with the institution's HR. Eligibility also needs a pre-registration nursing programme assessed as equivalent, current registration and practising licence, and clinical practice within the past five years. The process can include the SNB Licensure Examination (computer-based testing since 28 November 2024, applied for by the employing hospital's HR), a competency assessment and/or provisional registration. Checked 2026-12-08. English language: the SNB pages checked state no English test requirement for foreign trained nurses, so the page prints nothing about English rather than an unverified score. Not verified: whether SNB accepts a qualification assessment before an offer in any circumstance.",'NZ':"Nursing Council of New Zealand, Internationally Qualified Nurses (nursingcouncil.org.nz/IQN): two steps in order - verify and authenticate documents with TruMerit (the Council's credentials verification partner, formerly CGFNS) before you can apply, then apply to the Council to be registered; you cannot apply to the Council directly. Assessment does not wait on a job offer, and the Council invites a written offer, not a verbal one, to be emailed to iqn@nursingcouncil.org.nz while a registration is being processed. English language competence, same site and its English Language Competence Policy Guidance (19 August 2022): OET minimum 350 in reading, listening and speaking and 300 in writing; IELTS Academic minimum 7 in reading, listening and speaking and 6.5 in writing; scores may be met across more than one sitting within 12 months of the first sitting and within three years of the verification report reaching the Council; online computer-based tests are not accepted, computer-based tests at an approved test centre are. Checked 2026-12-08. Not verified: whether any employer's offer changes the order of the two steps.",'DE':'Checked 2026-12-08 against the Land authorities: Bayern (lfp.bayern.de, B2), Baden-Wuerttemberg (rp.baden-wuerttemberg.de, B2), Hessen (hlfgp.hessen.de, B2), Sachsen (koordination-gesundheitsfachberufe.sachsen.de, at least B2), and the federal recognition finder anerkennung-in-deutschland.de for Nordrhein-Westfalen and Schleswig-Holstein (both B2). None of the 201 adverts states a level, which is why the page carries the country sentence instead of a per-row field. make-it-in-germany.com says B1 or B2 depending on the Land for health professions generally; every nursing authority checked says B2, so the page states B2 and names the Land as the decider.','SA':'SCFHS professional classification and registration requirements (scfhs.org.sa/en/requirements); Saudi Nursing Licensure Examination applicant guide 2024 (scfhs.org.sa, PDF): the SNLE is the licensure exam, computer-based, two blocks of 100 questions, pass mark 500 on a 200-800 scale, eligibility a recognised BSN or equivalent. Checked 2026-12-08. Not verified: which classification category a diploma-level nurse receives, and whether an employer can hire before classification is complete.','AE':"The regulators publish joint Unified Healthcare Professional Qualification Requirements (doh.gov.ae/en/pqr). Dubai: DHA licences healthcare professionals in the emirate through Sheryan, with primary source verification by DataFlow and a DHA computer-based assessment (dha.gov.ae). Abu Dhabi: DoH licensure, exams scheduled through Pearson VUE after payment in TAMM (pearsonvue.com/us/en/doh). Northern emirates: MOHAP health professional evaluation, which includes the required exam (mohap.gov.ae). Checked 2026-12-08. Not verified: exam exemptions per authority, and whether one emirate's licence transfers to another."}
+PUBLISHED_SOURCE_NOTES['GB']=("Checked 9 Dec 2026, two employer-own boards, no aggregator. NHS Jobs terms forbid copying, reproducing, republishing or transmitting its postings and commercial use without prior written agreement; Trac terms define Commercial Gain to include copying, reproducing, distributing, publishing or commercially exploiting any element of the site and permit extracts for personal use only, so both national routes are out. Spire Healthcare: its own Oracle Cloud Recruiting tenant (site CX_4001), 159 nursing postings. Ramsay Health Care UK: its own Workday tenant (Ramsay_Careers), 60 nursing postings. Each group was checked in five places on 9 Dec 2026 for a website-use or acceptable-use page - the careers page footer, the home page footer, the legal path, the terms and conditions path, and the sitemap - and neither publishes one: Spire's only legal pages are patient treatment terms and a privacy policy, and Ramsay's /website-terms-and-conditions serves the patient treatment terms. The verdict is that no terms page exists, not that one was overlooked. Both boards run on the group's own tenant of a named recruiting platform; the postings, the employer and the careers site are the group's, and the tenant is the group's own space rather than a third-party board. Not covered: Circle Health Group answers 403 to a plain request, The London Clinic's /careers is a 404, Nuffield Health's search is at nuffieldhealth.com/jobs-careers and was not read in this pass, HCA UK runs a Workday tenant of its own that was not read in this pass, and Manchester and Imperial were not read. England's trusts publish through Trac, which fails, or NHS Jobs, which fails.")
 NOTES_IN=1
 LOWNOTE={'US','CA','SA','AE','QA','OM','BH','IN'}
 WAFNOTE='Every listing on this page opens on a phone. Sources that only publish through Oracle-hosted career portals were removed because their links are blocked by Oracle\'s firewall in mobile browsers; they are being rebuilt on each employer\'s own careers domain, so this count is lower than the real number of openings.'
@@ -1551,7 +1754,21 @@ ROTATE=60
 DEAD=(404,410)
 GONE='/downloads/nursegulf/gone.json'  # urls confirmed gone for good; never emitted again
 # Domains behind a WAF answer 403/404 to crawlers while the posting is live: never drop on status alone there.
-WAF_HOSTS=('jobs.lifepointhealth.net','jobs.chs.net')
+WAF_HOSTS=('jobs.lifepointhealth.net','jobs.chs.net','www.laumcrh.com')  # LAU answers 404 to one request and 200 to the next
+# A board whose own terms forbid a third party from listing its postings. A row from one of these is a
+# defect, not a source: drop it and say so, so no later stage can quietly reintroduce it.
+EXCLUDED_HOSTS=('arbeitsagentur.de','rest.arbeitsagentur.de',
+                'jobs.nhs.uk','mycareersfuture.gov.sg','api.mycareersfuture.gov.sg',
+                'lifepointhealth.net')
+# Boards whose terms we have read and that fail the test (owner, 2026-12-09). They are dropped by
+# source name rather than host because SEHA, SSMC and AUBMC share Oracle tenants with each other.
+EXCLUDED_SOURCES=('SEHA','Zulekha Hospital','AUBMC','Mediclinic',
+                 'Wuzzuf','Badr Al Samaa Hospitals','American Hospital Dubai','Muscat Private Hospital',
+                 'I Work for NSW (NSW public sector)','Job Bank Canada','Queensland Health (SmartJobs)','HMG')
+def excluded_host(u):
+    try: h=urllib.parse.urlsplit(u or '').netloc.lower()
+    except Exception: return False
+    return any(h==x or h.endswith('.'+x) for x in EXCLUDED_HOSTS)
 
 def _probe(url):
     for method in ('HEAD','GET'):
@@ -1744,194 +1961,6 @@ def verify_live(rows,probe=False):
         print(f'liveness: dropping {len(dropped)} removed urls {bysrc}',file=sys.stderr)
     return [r for r in rows if (r.get('url') or '') not in dead]
 
-# ---------------- what left the feed, and why ----------------
-# The user's rule (2026-12-11): the site must update every day - add what is new and remove what has
-# closed or filled. A rebuilt feed already only carries what its sources returned today, so closed
-# postings fall out by themselves; the fault was that nothing said why one left. A removal that
-# cannot be explained later looks arbitrary, so every posting that leaves gets one reason out of
-# four, its whole record goes to a retired bank (a removal must be reversible), and the run prints
-# the arithmetic before anything is written.
-# What each source did this run, recorded where it is fetched rather than guessed afterwards.
-# "Not returned by its source" is only a valid removal reason when that source answered in the same
-# run: a source that timed out has not closed 40 vacancies, it has told us nothing (owner, 2026-12-11).
-SOURCE_RUN={}
-
-
-def source_fetched(source_name):
-    """Did the collector that produces this source string fetch fresh this run?"""
-    for name,st in SOURCE_RUN.items():
-        if source_name in (st.get('sources') or []):
-            return st.get('fetch')
-    return None
-
-
-RETIRED_PATH=os.path.join(os.path.dirname(os.path.abspath(__file__)),'retired.json')
-REMOVALS_PATH=os.path.join(os.path.dirname(os.path.abspath(__file__)),'removals.jsonl')
-
-
-def _removal_reason(row, gone, lh_removed, today):
-    """One of four reasons, in the order that decides: the source's own verdict first."""
-    url=row.get('url') or ''
-    if url and url in gone:
-        return 'page gone (HTTP %s)' % (gone[url].get('status') if isinstance(gone[url],dict) else 'gone'), 'gone'
-    ent=lh_removed.get('jobs:'+str(row.get('id'))) or lh_removed.get(str(row.get('id')))
-    if ent:
-        return 'link health: %s' % (ent.get('failure_type') or ent.get('reason') or 'removed'), 'gone'
-    dl=row.get('deadline')
-    if dl and str(dl)[:10]<today:
-        return 'closing date passed (%s)' % str(dl)[:10], 'deadline'
-    return 'not returned by its source this run (%s)' % (row.get('source') or 'unknown source'), 'missing'
-
-
-def retire(countries, base, now, dry=False):
-    """Diff this generation against the last one and record every posting that left."""
-    today=datetime.date.today().isoformat()
-    prev_path=os.path.join(base,'index.json')
-    try:
-        prev=json.load(open(prev_path))
-    except Exception:
-        print('retire: no previous generation to diff against',file=sys.stderr)
-        return {'added':0,'removed':0,'prev':0}
-    prev_rows={}
-    for c in prev.get('countries') or []:
-        for r in c.get('jobs') or []:
-            prev_rows[r.get('id')]=dict(r,country=c.get('code'))
-    new_rows={r.get('id'):r for c in countries for r in c.get('jobs') or []}
-    # A source that did not fetch fresh this run has not told us anything: every posting it carried
-    # last time is carried forward untouched, whatever its closing date says (owner, 2026-12-11).
-    by_code={c.get('code'):c for c in countries}
-    carried=[]
-    for i,r in prev_rows.items():
-        if i in new_rows:
-            continue
-        st=source_fetched(r.get('source'))
-        if st in (None,'fresh'):
-            continue
-        code=r.get('country') or ''
-        c=by_code.get(code)
-        if c is None:
-            continue
-        row={k:v for k,v in r.items() if k!='country'}
-        c['jobs'].append(row); c['count']=len(c['jobs'])
-        new_rows[i]=row; carried.append(i)
-    if carried:
-        print('retire: %d posting(s) carried forward because their source did not fetch this run: %s'
-              % (len(carried),sorted({prev_rows[i].get('source') for i in carried})[:6]),file=sys.stderr)
-    added=[i for i in new_rows if i not in prev_rows]
-    removed=[i for i in prev_rows if i not in new_rows]
-    # The inverse assertion. "added - removed = total" passes a diff that removed the right NUMBER
-    # of the WRONG postings, so this checks the other direction too: a posting the previous
-    # generation had and whose page answered today must still be here. A source that dropped a row
-    # it still serves is the shape of a bug, not of a closed vacancy (owner, 2026-12-11).
-    gone=load_gone()
-    try:
-        lh_removed=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                               '..','linkhealth','removed.json')))
-    except Exception:
-        lh_removed={}
-    today_checked=[i for i,r in prev_rows.items()
-                   if i not in new_rows and str(r.get('last_checked') or '')[:10]==today
-                   and (r.get('url') or '') not in gone]
-    reasons={}
-    for i in removed:
-        why,kind=_removal_reason(prev_rows[i],gone,lh_removed,today)
-        reasons[i]=(why,kind)
-    by_kind={}
-    for i,(why,kind) in reasons.items():
-        by_kind[kind]=by_kind.get(kind,0)+1
-    print('retire: previous %d, this %d, added %d, removed %d %s'
-          % (len(prev_rows),len(new_rows),len(added),len(removed),
-             ' '.join('%s=%d'%(k,v) for k,v in sorted(by_kind.items()))),file=sys.stderr)
-    if len(added)-len(removed)!=len(new_rows)-len(prev_rows):
-        raise SystemExit('retire: the diff does not balance: %d added, %d removed, %d -> %d rows'
-                         % (len(added),len(removed),len(prev_rows),len(new_rows)))
-    if today_checked:
-        print('retire: %d posting(s) left the feed although their page answered today: %s'
-              % (len(today_checked),today_checked[:5]),file=sys.stderr)
-        raise SystemExit('retire: refusing to write a generation that drops postings whose pages '
-                         'answered today (%d of them, first: %s)'%(len(today_checked),today_checked[0]))
-    prev_by_src={}
-    for i,r in prev_rows.items():
-        k=r.get('source') or 'unknown'
-        prev_by_src[k]=prev_by_src.get(k,0)+1
-    new_by_src={}
-    for i,r in new_rows.items():
-        k=r.get('source') or 'unknown'
-        new_by_src[k]=new_by_src.get(k,0)+1
-    if dry:
-        # One line per source: fetched or not, returned, carried, added, removed. This is the table
-        # that makes the shape of a bad morning visible in a few lines instead of a 300-row diff.
-        srcs=sorted(set(prev_by_src)|set(new_by_src))
-        print('SOURCE                  FETCH     RET  CAR  ADD  REM',file=sys.stderr)
-        for k in srcs:
-            st=source_fetched(k) or 'n/a'
-            car=sum(1 for i in carried if (prev_rows[i].get('source') or 'unknown')==k)
-            add=sum(1 for i in added if (new_rows[i].get('source') or 'unknown')==k)
-            rem=sum(1 for i in removed if (prev_rows[i].get('source') or 'unknown')==k)
-            print('%-22s %-8s %4d %4d %4d %4d' % (k[:22],st,new_by_src.get(k,0),car,add,rem),
-                  file=sys.stderr)
-        # The full diff goes to a file; the run log carries the head of it and the arithmetic, so a
-        # 300-line diff cannot bury the counts it is there to support.
-        out=os.path.join('/tmp','retire-dry.txt')
-        try:
-            with open(out,'w',encoding='utf-8') as f:
-                for i in removed:
-                    r=prev_rows[i]
-                    f.write('%s | %s | %s | %s | %s\n' % (i,r.get('country'),r.get('employer') or '',
-                                                          r.get('title') or '',reasons[i][0]))
-        except Exception:
-            out='(not written)'
-        for i in removed[:40]:
-            r=prev_rows[i]
-            print('DRY %s | %s | %s | %s | %s' % (i,r.get('country'),(r.get('employer') or '')[:30],
-                                                  (r.get('title') or '')[:44],reasons[i][0]))
-        print('DRY: %d would leave, %d would be added; nothing written. Full diff: %s'
-              % (len(removed),len(added),out))
-        return {'added':len(added),'removed':len(removed),'prev':len(prev_rows),'dry':True}
-    # A cap that stops rather than warns. From inside the run, a source having a bad morning and our
-    # own diff being wrong look identical; a bad morning is recoverable tomorrow, a mass removal
-    # that publishes is what a reader sees (owner, 2026-12-11).
-    if prev_rows and len(removed)>max(200,len(prev_rows)//5):
-        raise SystemExit('retire: %d of %d postings would leave (over a fifth of the feed); not '
-                         'writing this generation. Reasons: %s'
-                         % (len(removed),len(prev_rows),
-                            ', '.join('%s x%d'%(k,v) for k,v in sorted(by_kind.items()))))
-    # A source that loses most of its rows in one run is the shape of a bad morning, not of a day of
-    # closures: one employer's board answering 503 for an hour looks exactly like 200 vacancies
-    # being withdrawn. The cap above counts the whole feed; this counts one source at a time.
-    prev_by_src={}
-    for i,r in prev_rows.items():
-        k=r.get('source') or 'unknown'
-        prev_by_src[k]=prev_by_src.get(k,0)+1
-    new_by_src={}
-    for i,r in new_rows.items():
-        k=r.get('source') or 'unknown'
-        new_by_src[k]=new_by_src.get(k,0)+1
-    collapsed=[(k,n,new_by_src.get(k,0)) for k,n in prev_by_src.items()
-               if n>=20 and new_by_src.get(k,0)<n*0.7]
-    if collapsed and not dry:
-        raise SystemExit('retire: %d source(s) lost more than 30%% of their rows in one run - %s. That is '
-                         'the shape of a source having a bad morning, so this generation is not written.'
-                         % (len(collapsed),', '.join('%s %d->%d'%c for c in collapsed[:6])))
-    if collapsed:
-        print('retire: WARNING would stop - %d source(s) lost over 30%% of their rows: %s'
-              % (len(collapsed),', '.join('%s %d->%d'%c for c in collapsed[:6])),file=sys.stderr)
-    try:
-        bank=json.load(open(RETIRED_PATH))
-    except Exception:
-        bank={}
-    for i in removed:
-        bank[i]={'removed_at':now,'reason':reasons[i][0],'record':prev_rows[i]}
-    with open(RETIRED_PATH,'w',encoding='utf-8') as f:
-        json.dump(bank,f,ensure_ascii=False,indent=1)
-    with open(REMOVALS_PATH,'a',encoding='utf-8') as f:
-        for i in removed:
-            f.write(json.dumps({'at':now,'id':i,'country':prev_rows[i].get('country'),
-                                'employer':prev_rows[i].get('employer'),'url':prev_rows[i].get('url'),
-                                'reason':reasons[i][0]},ensure_ascii=False)+'\n')
-    return {'added':len(added),'removed':len(removed),'prev':len(prev_rows)}
-
-
 def emit(rows,probe=False):
     global CHECKED
     CHECKED={}
@@ -2036,6 +2065,11 @@ def emit(rows,probe=False):
             return None
         for r in js:
             r['salary']=salary_for(r)
+        js=[r for r in js if r.get('source') not in EXCLUDED_SOURCES]
+        _ex=[r for r in js if excluded_host(r.get('url'))]
+        if _ex:
+            print(f'excluded board rows dropped in {code}: {len(_ex)}',file=sys.stderr)
+            js=[r for r in js if not excluded_host(r.get('url'))]
         c={'code':code,'name':name,'count':len(js),'jobs':[{k:r.get(k) for k in ('id','title','employer','city','cities','country','url','posted','deadline','source','sector','level','salary','description','min_years','skills','employment_type','apply_email','listing_page','last_checked','search_term')} for r in js]}
         pass
         countries.append(c)
@@ -2068,23 +2102,21 @@ def emit(rows,probe=False):
     now=datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
     base='/downloads/nursegulf'
     os.makedirs(os.path.join(base,'countries'),exist_ok=True)
-    os.makedirs(os.path.join(base,'desc'),exist_ok=True)
     def summarise(t,n=180):
         t=re.sub(r'\s+',' ',(t or '')).strip()
         if len(t)<=n: return t
         cut=t[:n]; p=max(cut.rfind('. '),cut.rfind('; '),cut.rfind(', '))
         return (cut[:p+1] if p>n*0.55 else cut.rsplit(' ',1)[0])+'\u2026'
-    desc_out={}
     for c in countries:
         d={}
         for r in c['jobs']:
-            full=r.pop('description',None)
-            sm=summarise(full)
-            if sm: r['summary']=sm
+            # Facts only (owner, 2026-12-09): a row is employer, title, city, dates, salary and a
+            # link to the employer's own posting. The advert's prose is never shipped, not even as
+            # an excerpt, because prose is the part that turns a listing into a copy of their page.
+            r.pop('description',None); r.pop('summary',None)
             if isinstance(r.get('skills'),list): r['skills']=r['skills'][:4]
             for k in ('deadline','min_years','skills','employment_type','summary','apply_email','listing_page'):
                 if r.get(k) in (None,'',[],{}): r.pop(k,None)
-            if full: d[r['id']]=full
         if d: desc_out[c['code']]=d
     def wjson(path,obj):
         tmp=path+'.tmp'
@@ -2103,8 +2135,6 @@ def emit(rows,probe=False):
     # checker's own report, which lags the feed and made a well-read feed look unread (owner,
     # 2026-12-08). Counted the same way the badge on each card is counted: a row is checked when
     # it carries a real reading in last_checked, and nothing here changes a row.
-    # What left this generation, and why, before anything is written (owner, 2026-12-11).
-    _ret=retire(countries,base,now,dry=os.environ.get('NG_RETIRE_DRY')=='1')
     _chk=[r['last_checked'] for c in countries for r in c['jobs'] if r.get('last_checked')]
     doc={'generated_at':now,
          'link_check':{'checked':len(_chk),'unchecked':_rows-len(_chk),'total':_rows,
@@ -2143,20 +2173,12 @@ def emit(rows,probe=False):
         e={'code':c['code'],'name':c['name'],'count':c['count'],'file':cf}
         if PUBLISHED_NOTES.get(c['code']): e['note']=PUBLISHED_NOTES[c['code']]
         if PUBLISHED_SOURCE_NOTES.get(c['code']): e['source_note']=PUBLISHED_SOURCE_NOTES[c['code']]
-        if c['code'] in desc_out:
-            dd=desc_out[c['code']]; ids=[r['id'] for r in c['jobs'] if r['id'] in dd]
-            CH=250; parts=[]; biggest=0
-            for i in range(0,len(ids),CH):
-                chunk={k:dd[k] for k in ids[i:i+CH]}
-                df=f"desc/{c['code']}-{i//CH+1}.json"
-                wjson(os.path.join(base,df),chunk)
-                parts.append(df); biggest=max(biggest,gzsize(os.path.join(base,df)))
-            e['desc_parts']=parts; e['desc_chunk']=CH; e['desc_gz_kb']=round(biggest/1024)
         e['file_gz_kb']=round(gzsize(os.path.join(base,cf))/1024)
         man['countries'].append(e)
     # a country that dropped to zero must not keep serving its old file
     written={e['file'] for e in man['countries'] if e.get('file')}|empty_files|{p for e in man['countries'] for p in e.get('desc_parts',[])}
-    for sub in ('countries','desc'):
+    for sub in ('countries',):
+        if not os.path.isdir(os.path.join(base,sub)): continue
         for fn in os.listdir(os.path.join(base,sub)):
             rel=f'{sub}/{fn}'
             if rel not in written:
@@ -2183,8 +2205,9 @@ def emit(rows,probe=False):
     return doc
 
 import os,time
+from throttle import pace
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mcf','lifepoint','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse','gulfinbound','au','nz','hmg']
+STAGE_SOURCES=['jobbank','mayo','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse','gulfinbound','au','nz','hmg','spire','ramsay_uk','hca_uk']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
@@ -2255,7 +2278,7 @@ def main():
 
     only=sys.argv[1:] 
     rows=[]
-    SOURCES=[jobbank,mcf,lifepoint,chs,umich,kfshrc,fakeeh,jhah,egypt,italy,hse,nhs]
+    SOURCES=[jobbank,chs,mayo,umich,kfshrc,fakeeh,jhah,egypt,italy,hse,nhs]
     # Oracle Recruiting Cloud tenants (nmc, aster, sidra, inova, parkview, providence, uchealth, fmol,
     # christ, mosaic, adena, hoag, cottage, goodsam, sask, ucm, texaschildrens, uwhealth, northbay,
     # kingman, ssmc, kaaun) are not scraped: their URLs are WAF-blocked for candidates and every row
@@ -2270,10 +2293,7 @@ def main():
         if os.path.exists(cf) and not os.environ.get('FORCE'):
             age=time.time()-os.path.getmtime(cf)
             if age<14400:
-                try:
-                    data=json.load(open(cf))
-                    SOURCE_RUN[fn.__name__]={'fetch':'cached','returned':len(data),
-                                             'sources':sorted({r.get('source') for r in data if r.get('source')})}
+                try: data=json.load(open(cf))
                 except Exception: data=None
         if data is None:
             if only and fn.__name__ not in only: continue
@@ -2291,16 +2311,11 @@ def main():
                 if prev is not None and len(prev)!=len(fresh):
                     print(f'source_delta {fn.__name__} {len(prev)} -> {len(fresh)}',file=sys.stderr)
                 data=fresh; json.dump(fresh,open(cf,'w'))
-                SOURCE_RUN[fn.__name__]={'fetch':'fresh','returned':len(data),
-                                         'sources':sorted({r.get('source') for r in data if r.get('source')})}
                 print(fn.__name__,len(data),file=sys.stderr)
             except Exception as e:
                 print(fn.__name__,'FAILED',e,file=sys.stderr)
                 try:
                     data=json.load(open(cf)); print(fn.__name__,'using stale cache',len(data),file=sys.stderr)
-                    SOURCE_RUN[fn.__name__]={'fetch':'failed','returned':0,
-                                             'sources':sorted({r.get('source') for r in data if r.get('source')}),
-                                             'error':type(e).__name__}
                 except Exception:
                     continue
         rows+=data

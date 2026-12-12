@@ -233,3 +233,15 @@ the live feed held 5,741 in 17, and nothing failed. Two rules now stop that shap
 
 The fixture is deleted. Do not reintroduce a static copy of the feed into the source tree: a fixture that is
 also a valid input is a loaded gun.
+
+## A source that returns nothing (2026-12-12)
+
+Carrying a failed source's postings forward is a one-day rule, not a habit. If a source returns
+nothing on two consecutive days it needs a decision - fix the collector or drop the source - rather
+than a third day of carried rows. The reason: a carried row is a claim we did not re-verify, and a
+source that has quietly died will otherwise keep 300 live-looking vacancies on the site forever.
+
+The same applies to a cache that outlives its source: `cache/<name>.json` is only read by the stage
+that owns it, so a file whose stage no longer exists (there were 38 such orphans on 2026-12-12,
+including a 331-row `aster.json` from 7 December) is invisible to today's build but was loaded by an
+older one and can silently win over a live fetch. When a collector is removed, delete its cache.
