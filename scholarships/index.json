@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T08:22:11+00:00",
+  "generated_at": "2026-12-12T08:31:19+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -150,14 +150,14 @@
       "last_checked": "2026-12-12",
       "deadline_source": "https://fulbright-egypt.org/program/student/",
       "deadline_quote": "Application for AY2028-2029 will open in February 2027",
-      "check_status": "verified",
+      "check_status": "quote_missing",
       "stage": "bachelor",
       "stage_quote": "Bachelor's degree: Minimum of “ Good ” for applicants in the humanities and social sciences. Minimum of “ Very Good ” for applicants in the sciences.",
       "stage_source": "https://fulbright-egypt.org/program/student/",
       "stage_state": "stated",
       "stage_checked": "2026-12-08",
-      "quote_misses": 0,
-      "check_note": "",
+      "quote_misses": 1,
+      "check_note": "quoted sentence not found; confirming next sweep",
       "link_state": "live",
       "link_checked": "2026-12-12",
       "link_dead_url": null
@@ -2081,27 +2081,28 @@
     }
   ],
   "sweep": {
-    "at": "2026-12-12T08:22:11+00:00",
+    "at": "2026-12-12T08:31:19+00:00",
     "entries": 52,
-    "verified": 19,
+    "verified": 18,
     "no_date": 19,
     "blocked": 9,
     "unreachable": 4,
     "unparsed": 1,
     "date_mismatch": 0,
-    "quote_missing": 0,
+    "quote_missing": 1,
     "unverified": 14,
     "stale": 0,
     "by": "feeds refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-12T08:16:21+00:00",
-      "verified": 18,
-      "no_date": 18,
+      "at": "2026-12-12T08:22:11+00:00",
+      "verified": 19,
+      "no_date": 19,
       "blocked": 9,
-      "unreachable": 5,
+      "unreachable": 4,
       "unparsed": 1,
-      "unverified": 15
+      "unverified": 14
     }
-  }
+  },
+  "written_by": "feeds-refresh.yml (refresh-scholarships job)"
 }
