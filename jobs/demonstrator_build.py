@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Track 2 (المعيدين): demonstrator and teaching posts at universities, nursing colleges.
 
+THIS FILE IS THE ONLY DEMONSTRATOR BUILDER. The 320-line copy that sat here on 12 December was a
+reduced version that produced 17 rows against the served file's 44; the full builder was recovered
+from history (3ed6cabcb) and is what runs. If a copy lacks egypt/united_states/canada/australia/
+germany_teaching/britain/britain_boards/ireland, it is not this file.
+
 Reads each university's own careers site and keeps the entry academic grades
 (demonstrator, lecturer, teaching assistant, clinical instructor, instructor).
 Professorial grades are a different job and are not taken.
@@ -1172,6 +1177,21 @@ def main():
             print(f'log: untruncate log not written ({e.__class__.__name__})')
         for rid, f, before, after in changed:
             print(f'untruncate: {rid} {f}: {before!r} -> {after!r}')
+    # A board that was only partly read has not closed anything: squ() reads 80 of 196 adverts a run,
+    # so a run that happens to read 80 non-entry-grade adverts produces zero rows and would wipe a
+    # board that still holds open posts (2026-12-12: a rebuild produced 0 rows). Carry the previous
+    # generation's still-open rows for anything this run did not produce.
+    try:
+        _prev = json.load(open(OUT, encoding='utf-8')).get('jobs') or []
+    except Exception:
+        _prev = []
+    _today = datetime.now(timezone.utc).date().isoformat()
+    _have = {r.get('url') for r in rows}
+    _carried = [r for r in _prev if r.get('url') and r['url'] not in _have
+                and (not r.get('deadline') or r['deadline'] >= _today)]
+    if _carried:
+        rows = rows + _carried
+        print(f'carried {len(_carried)} still-open rows from the previous generation (a board was not read in full this run)')
     rows.sort(key=_sort_key)
     doc = {
         'generated_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -1194,6 +1214,41 @@ def main():
                  'carries none rather than an estimated one.'),
         'sources': _sources(rows),  # noqa: F821  (defined below main's helpers)
         'sources_terms': [
+            {
+                'source': 'United Arab Emirates University careers',
+                'country': 'AE',
+                'url': 'https://jobs.uaeu.ac.ae/',
+                'rows': 0,
+                'terms': ('read 12 December 2026 at uaeu.ac.ae/en/website/terms_of_use.shtml: copying or '
+                          'downloading any data is permitted only for educational and administrative '
+                          'purposes within the University, or for personal and non-commercial use, and any '
+                          'other purpose needs written permission from the appropriate University unit. A '
+                          'prohibition on republication, so no row is taken. The board is readable - 105 '
+                          'current vacancies on 12 December - and none of them is a nursing post.'),
+            },
+            {
+                'source': 'Higher Colleges of Technology careers',
+                'country': 'AE',
+                'url': 'https://hct.ac.ae/en/careers/',
+                'rows': 0,
+                'terms': ('read 12 December 2026 at hct.ac.ae/en/website-information/terms-of-use/: no part '
+                          'of the site or its content may be copied, reproduced, republished or stored in a '
+                          'retrieval system, and data may be downloaded only for HCT educational and '
+                          'administrative use or personal non-commercial use, with written permission for '
+                          'anything else. Out on terms. Its Oracle board (iaavey.fa.ocs.oraclecloud.com, '
+                          'site CX_1) held 51 requisitions on 12 December, one of them Faculty - Health '
+                          'Sciences (Nursing) posted 9 April 2026: the post this track wants, and cannot take.'),
+            },
+            {
+                'source': 'University of Doha for Science and Technology careers',
+                'country': 'QA',
+                'url': 'https://www.udst.edu.qa/open-vacancies',
+                'rows': 0,
+                'terms': ('read 12 December 2026 at udst.edu.qa/terms-conditions: material may be '
+                          'downloaded, viewed and printed for personal non-commercial use, and no other use '
+                          'is permitted without prior written consent. Out on terms. Its academic board is '
+                          'an iCIMS tenant (academiccareers-udst.icims.com) that renders only in a browser.'),
+            },
             {
                 'source': 'Sultan Qaboos University careers',
                 'country': 'OM',
