@@ -181,7 +181,7 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
       {primaryGone && (
         <p className="sch-gone">
           <b>The funder's page no longer exists.</b> The deadline above is the last one it stated
-          {entry.linkChecked ? `, on ${fmtDate(entry.linkChecked)}` : ''}.
+          {entry.lastChecked ? `, when the page was read on ${fmtDate(entry.lastChecked)}` : ''}.
         </p>
       )}
 
