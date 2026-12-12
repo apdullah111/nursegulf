@@ -269,8 +269,29 @@ def dmu():
     return rows
 
 
+def _carry_previous(new_rows):
+    """A board that was only partly read has not closed anything. squ() reads 80 adverts a run out
+    of 196, so a run that happens to read 80 non-entry-grade adverts produces zero rows and would
+    wipe a board that still holds open posts. Carry the previous generation's still-open rows for
+    any board this run did not fully read. 2026-12-12: a rebuild produced 0 rows and would have
+    emptied the track; that is the same partial-stage trap the jobs feed closed the same morning."""
+    try:
+        prev = json.load(open(OUT, encoding='utf-8'))
+    except Exception:
+        return new_rows, 0
+    today = datetime.now(timezone.utc).date().isoformat()
+    have = {r.get('url') for r in new_rows}
+    carried = [r for r in (prev.get('jobs') or [])
+               if r.get('url') and r['url'] not in have
+               and (not r.get('deadline') or r['deadline'] >= today)]
+    return new_rows + carried, len(carried)
+
+
 def main():
     rows = squ() + dmu()
+    rows, carried = _carry_previous(rows)
+    if carried:
+        print(f'carried {carried} still-open rows from the previous generation (a board was not read in full this run)')
     rows.sort(key=lambda r: (r['deadline'] or '9999', r['title']))
     doc = {
         'generated_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -301,6 +322,44 @@ def main():
                 'terms': ('read 10 December 2026: its robots.txt names the careers pages as public and '
                           'meant to be read and indexed (applicant pages are disallowed and are not '
                           'touched). No separate terms page found; qa.dmu.ae/terms serves a shell.'),
+            },
+            {
+                'source': 'United Arab Emirates University careers',
+                'country': 'AE',
+                'url': 'https://jobs.uaeu.ac.ae/',
+                'rows': 0,
+                'terms': ('read 12 December 2026 at uaeu.ac.ae/en/website/terms_of_use.shtml: copying or '
+                          'downloading any data is permitted only for educational and administrative '
+                          'purposes within the University, or for personal and non-commercial use, and any '
+                          'other purpose needs written permission from the appropriate University unit. '
+                          'That is a prohibition on republication, so no row is taken. The board itself is '
+                          'readable - 105 current vacancies on 12 December - and none of them is a nursing '
+                          'post, so this university is both out on terms and empty of nursing today.'),
+            },
+            {
+                'source': 'Higher Colleges of Technology careers',
+                'country': 'AE',
+                'url': 'https://hct.ac.ae/en/careers/',
+                'rows': 0,
+                'terms': ('read 12 December 2026 at hct.ac.ae/en/website-information/terms-of-use/: no part '
+                          'of the site or its content may be copied, reproduced, republished or stored in a '
+                          'retrieval system, and copying or downloading data is permitted only for '
+                          'educational and administrative purposes within HCT, or for personal and '
+                          'non-commercial use, with written permission needed for anything else. Out on '
+                          'terms. Its Oracle board (iaavey.fa.ocs.oraclecloud.com, site CX_1) listed 51 '
+                          'requisitions on 12 December, one of them Faculty - Health Sciences (Nursing) '
+                          'posted 9 April 2026, which is exactly the post this track wants and cannot take.'),
+            },
+            {
+                'source': 'University of Doha for Science and Technology careers',
+                'country': 'QA',
+                'url': 'https://www.udst.edu.qa/open-vacancies',
+                'rows': 0,
+                'terms': ('read 12 December 2026 at udst.edu.qa/terms-conditions: material may be '
+                          'downloaded, viewed and printed for personal non-commercial use, and no other use '
+                          'is permitted without prior written consent. Out on terms. Its academic board is '
+                          'an iCIMS tenant (academiccareers-udst.icims.com) whose listing renders only in a '
+                          'browser, so nothing was taken from it either way.'),
             },
         ],
         'jobs': rows,
