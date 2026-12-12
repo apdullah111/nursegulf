@@ -309,13 +309,29 @@ const QuestionCard = ({ item, index, sources = true }: { item: Item; index: numb
   /* The card renders the item it was handed, and that object is rebuilt on every render, so the key
      has to be put back on it here rather than only when it arrived. */
   hydrateInterviewKey(item);
+  /* An answer frame with nothing in it is not a state this page may render. The answers are served to
+     an account, so a signed-out reader got 50 empty <p class="iv-answer"> on a hospital page: blank
+     answers with nothing saying why. The card asks for the key, waits for that ask to settle, and
+     then says what is missing instead of drawing an empty frame. */
+  const [keySettled, setKeySettled] = useState(false);
+  useEffect(() => {
+    let live = true;
+    setKeySettled(false);
+    ensureInterviewKeys([item]).then(() => { if (live) setKeySettled(true); }).catch(() => { if (live) setKeySettled(true); });
+    return () => { live = false; };
+  }, [item && item.id]);
+  const answerText = answerOf(item);
   return (
   <article className="iv-q">
     <h3 className="iv-prompt">
       <span className="iv-qn">{index + 1}</span>
       {item.prompt}
     </h3>
-    <p className="iv-answer">{answerOf(item)}</p>
+    {answerText
+      ? <p className="iv-answer">{answerText}</p>
+      : keySettled
+        ? <p className="iv-answer iv-answer-gate">The answer to this question is served to an account. Sign in, and the answer with the reasoning behind it is yours on any device.</p>
+        : null}
     {item.why ? <p className="iv-why">{item.why}</p> : null}
     {item.judgment ? <p className="iv-grounds">{item.judgment}</p> : null}
     {sources ? <SourceLine source={item.source} /> : null}
