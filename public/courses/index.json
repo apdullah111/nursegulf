@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T18:44:47+02:00",
+ "generated_at": "2026-12-12T10:16:49+02:00",
  "courses": [
   {
    "id": "unmc-npqic-obstetric-hemorrhage-beyond-atony",
@@ -4252,7 +4252,7 @@
    "level": "nurse",
    "language": "English",
    "duration": "1.0 nursing contact hours",
-   "duration_hours": 1.0,
+   "duration_hours": 1,
    "certificate": "Certificate with 1.0 nursing contact hours. The store prices it at $0.00; NCPD activity available through 2029-08-25. Not tagged free because the store files it under 'Free to Members'.",
    "certificate_free": false,
    "free_statement": "Store listing shows a price of $0.00 and the product page prints '1.0 nursing contact hours (NCPD activity available through 08/25/2029 23:59 EST)'.",
@@ -4295,7 +4295,7 @@
    "level": "nurse",
    "language": "English",
    "duration": "1.0 nursing contact hours",
-   "duration_hours": 1.0,
+   "duration_hours": 1,
    "certificate": "Certificate with 1.0 nursing contact hours. The store prices it at $0.00; NCPD activity available through 2029-03-24. Not tagged free because the store files it under 'Free to Members'.",
    "certificate_free": false,
    "free_statement": "Store listing shows a price of $0.00 and the product page prints '1.0 nursing contact hours (NCPD activity available through 03/24/2029 23:59 EST)'.",
@@ -4823,5 +4823,14 @@
    "review_cadence_days": 30
   }
  ],
- "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit."
+ "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit.",
+ "verification": {
+  "at": "2026-12-12T10:16:49+02:00",
+  "rows": 119,
+  "ok": 100,
+  "blocked": 19,
+  "gone": 0,
+  "unreachable": 0,
+  "note": "ok means the source URL answered. It does not mean the contact hours or the certificate wording were re-read; a row's own last_checked carries that date."
+ }
 }
