@@ -1,0 +1,144 @@
+NurseGulf served interview-path population
+anchor written 2026-12-13 01:39 EET; derived from the serving build, not from a saved list
+entry bundle read from https://nursegulf.pages.dev: assets/index-CYWYPG2S.js (cf-root 4137079d)
+deploy tree cross-check: origin/main 2b9bfec3, 60 interview pages shipped
+instrument: guardian/instruments/ivpop.sh (re-runs the whole derivation)
+
+DERIVATION
+  1. fetch the served entry and every assets/*.js it names (26 files), cache-busted
+  2. every /interview/<slug> string in those files is the population = 112 slugs
+  3. probe /interview/<slug>/ on both hosts, plain and cache-busted
+  4. bucket by shape:
+       live   200 plain and 200 busted on both hosts
+       stale  200 plain, 404 busted on pages.dev; 404/404 on github.io
+       dead   404 both ways on both hosts
+  5. cross-check against the deploy tree: referenced-and-shipped 58,
+     referenced-not-shipped 54 = 39 stale + 15 dead, shipped-not-referenced 2 (baheya, licensing,
+     reached from bank.json at runtime rather than from the bundle's list)
+
+TALLY (01:38-01:39 EET, two runs two minutes apart, identical lists)
+  referenced by the served bundles   112
+  live                                58
+  stale on pages.dev only             39   (29 of them still in interview/bank.json, all 29 retired:true)
+  dead on both hosts                  15   (none in interview/bank.json)
+
+RENDERED CHECK (390x844 DPR2 cold, /interview/ read 01:38 EET): 58 .ph-tile,
+  name-matched to bank collections; no stale or dead id among the tiles.
+
+== LIVE 58 ==
+addenbrookes-hospital
+al-nas
+al-seef-hospital
+american-mission-hospital
+brigham-and-womens-hospital
+changi-general-hospital
+cleopatra
+cleveland-clinic-abu-dhabi
+cleveland-clinic-ohio
+dar-al-fouad
+dsfh-jeddah
+dubai-hospital
+frankfurt-university-hospital
+general
+gleneagles-hospital
+guys-hospital
+heidelberg-university-hospital
+hospital-57357
+istishari-hospital
+johns-hopkins-aramco-healthcare
+kamc-makkah
+kamc-riyadh
+kfshrc
+khoula-hospital
+king-fahad-medical-city
+king-hussein-cancer-center
+kings-college-hospital
+kuwait-hospital
+lmu-klinikum-munich
+magdi-yacoub
+massachusetts-general-hospital
+mayo-clinic
+md-anderson
+montreal-general-hospital
+national-university-hospital-singapore
+nizwa-hospital
+rashid-hospital
+royal-bahrain-hospital
+royal-brompton-hospital
+royal-hospital
+royale-hayat-hospital
+salmaniya-medical-complex
+saudi-german
+sheikh-khalifa-medical-city
+sickkids
+sidra-doha
+singapore-general-hospital
+ssmc-abu-dhabi
+st-thomas-hospital
+stanford-hospital
+sunnybrook-health-sciences-centre
+taiba-hospital
+the-ottawa-hospital
+toronto-general-hospital
+uclh
+uke-hamburg
+university-hospital-cologne
+vancouver-general-hospital
+
+== STALE ON PAGES.DEV 39 ==
+abu-el-rish
+ain-shams
+al-hussein
+al-masarra-hospital
+al-nahdha-hospital
+al-salam
+al-salam-international-hospital
+al-wakra-hospital
+alexandria-university-hospitals
+american-hospital-dubai
+aspetar-doha
+badr-al-samaa-hospital
+burjeel-medical-city
+doha-clinic-hospital
+dr-sulaiman-al-habib-riyadh
+dusseldorf-university-hospital
+foothills-medical-centre
+hadi-clinic
+international-medical-center
+kasr-al-ainy
+kfmc
+kfsh-dammam
+manchester-royal-infirmary
+mediclinic-city-hospital
+mount-sinai-hospital
+muscat-private-hospital
+nasser-institute
+ncccr-doha
+nci-cairo
+new-mowasat-hospital
+ronald-reagan-ucla-medical-center
+royal-free-hospital
+royal-liverpool-university-hospital
+royal-victoria-hospital
+sohar-hospital
+sultan-qaboos-hospital
+tan-tock-seng-hospital
+tubingen-university-hospital
+ucsf-medical-center
+
+== DEAD ON BOTH HOSTS 15 ==
+al-khor-hospital
+al-kindi-hospital
+bahrain-specialist-hospital
+dr-sulaiman-al-habib
+hamad-general-hospital
+heart-hospital
+ibn-al-nafees-hospital
+king-abdulaziz-medical-city
+king-abdullah-medical-city
+king-fahad-specialist-hospital-dammam
+king-saud-university-medical-city
+rumailah-hospital
+sheikh-shakhbout-medical-city
+tawam-hospital
+womens-wellness-and-research-center
