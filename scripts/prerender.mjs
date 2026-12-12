@@ -442,6 +442,40 @@ for (const rel of ['diplomas/index.json']) {
 
 fs.writeFileSync(path.join(DIST, '404.html'), notFoundDocument(shellWithTags));
 
+/* The hyphenated spelling of a section route, as an alias page.
+ *
+ * The section chip on every study screen reads "Maternal-child", and the route id is maternal_child,
+ * so a reader who types what the chip says into the address bar lands on the 404 page. Nothing on the
+ * site links to the hyphenated form, so this is not a broken link - it is a spelling a reader can
+ * reasonably guess. The alias answers on the host that cannot redirect (GitHub Pages), pointing at
+ * the real page with a canonical and noindex so the duplicate never competes with it in an index; it
+ * is deliberately absent from the sitemap. Cloudflare Pages takes the 301 in public/_redirects
+ * instead, so pages.dev never serves this page at all. */
+{
+  const aliasDir = path.join(DIST, 'learn', 'maternal-child');
+  fs.mkdirSync(aliasDir, { recursive: true });
+  const target = '../maternal_child/';
+  const alias = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Maternal-child nursing · NurseGulf</title>
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="${SITE_URL}learn/maternal_child/" />
+<meta http-equiv="refresh" content="0; url=${target}" />
+<style>body{margin:0;background:#080e0f;color:#e6f6f3;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;text-align:center}a{color:#5ee0c0}</style>
+</head>
+<body>
+<p>This page has moved to <a href="${target}">Maternal-child nursing</a>.</p>
+<script>location.replace("${target}" + location.search + location.hash);</script>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(aliasDir, 'index.html'), alias);
+  console.log('prerender: alias page written for /learn/maternal-child/ -> ' + target);
+}
+
 /* A route that is in the sitemap and produced an empty #root is the defect this whole step exists to
    prevent: a crawler gets nothing and the sitemap told it the page was worth visiting. Fail loudly. */
 /* rootOwnText strips the footer as well as the inline scripts, which is the difference between a

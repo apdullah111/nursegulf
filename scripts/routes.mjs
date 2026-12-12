@@ -99,6 +99,7 @@ export const APP_ROUTES_WITH_BLOCKS = [
 export const EXCLUDED_FROM_SITEMAP = {
   'practice/all': 'Alias of /practice/: all is the default section id, so it is the same screen and canonicalises to /practice/. Served so a direct GET answers with the app instead of the host 404.',
   study: 'Alias of /learn/. The router pushes learn and /study/ canonicalises to it, so there is no separate content and no separate entry.',
+  'learn/maternal-child': 'Alias page for the hyphenated spelling of /learn/maternal_child/. The section chip reads "Maternal-child" and the route id is maternal_child, so a reader who types what the chip says gets the host 404. The page is a redirect stub - canonical to the real section, noindex, meta refresh - so it is deliberately not in the sitemap; Cloudflare Pages answers the same path with the 301 in public/_redirects instead.',
   mistakes: 'Noindex state page: the items this visitor missed.',
   progress: "Noindex state page: this visitor's own analytics.",
   'privacy.html': 'A static file, not a route: linked from every footer, and the content gate measures 0 characters of its own text, so the sitemap refuses it until the page carries real text of its own.',
