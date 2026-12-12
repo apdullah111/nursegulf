@@ -150,3 +150,8 @@
 .iv-mark figcaption span{color:var(--ink-2);font:400 var(--fs-small)/1.45 var(--ff-body)}
 @media (min-width:720px){.iv-mark-plate{min-height:260px}.iv-mark-plate img{max-height:210px;max-width:min(70%,520px)}}
 .iv-hiring-date{font-size:var(--fs-small);color:var(--ink-3);margin:6px 0 0}
+
+/* The pathway row on the interview hub. The served page carries a Pathways bar for a reader without
+   scripts and the app replaces it on mount, which left the app with no route from here to a pathway
+   page. Same destinations, in the app's own navigation. */
+.iv-pathways { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
