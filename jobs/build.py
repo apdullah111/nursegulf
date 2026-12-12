@@ -2735,6 +2735,17 @@ def run_stage(name):
         except Exception: prev=None
         if prev is not None and len(prev)!=len(data):
             print(f'source_delta {name} {len(prev)} -> {len(data)}',file=sys.stderr)
+        # A source that returns nothing has failed to fetch, not closed every vacancy it ever had.
+        # Writing an empty cache deletes its postings from the next emit, and a run where four big
+        # sources answered with nothing removed 1,945 rows on 2026-12-12 while the postings were
+        # still open. The previous cache is kept unless ACCEPT_EMPTY=1 says the source is really gone.
+        if prev and not data and not os.environ.get('ACCEPT_EMPTY'):
+            print(f'source_empty_kept {name} fetched=0 kept={len(prev)} - a source that returns nothing '
+                  f'has not closed its postings; previous cache kept (ACCEPT_EMPTY=1 to accept the loss)',
+                  file=sys.stderr)
+            print(name,len(prev),f'{time.time()-t0:.1f}s',file=sys.stderr)
+            print('stage',name,'ok (kept previous)',f'{time.time()-t0:.1f}s',file=sys.stderr)
+            return
         json.dump(data,open(os.path.join(CACHE,name+'.json'),'w'))
         print(name,len(data),f'{time.time()-t0:.1f}s',file=sys.stderr)
     else:
