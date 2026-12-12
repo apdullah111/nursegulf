@@ -1,0 +1,163 @@
+name: feeds refresh
+
+# One owner for the three feeds that have to stay fresh: courses, events and scholarships.
+#
+# Before this file there were three crons in two places - courses-refresh.yml at 02:40Z,
+# events-recheck.yml at 03:20Z, scholarships-refresh.yml at 02:00Z - and on 12 December none of them
+# was delivering: courses had not run since 9 December (it checks out main and called two scripts
+# that only exist on source, so it could not work at all), and the other two fired once a day,
+# twelve to sixteen hours later than their cron said.
+#
+# So freshness follows activity rather than a clock:
+#   * every publish starts this workflow, by touching feeds-refresh.trigger on main - the publish
+#     already has a git key, so no token and no secret is involved;
+#   * this cron is the floor for quiet hours, not the mechanism: '0 */5 * * *';
+#   * scripts/collector-supervisor.py keeps its overdue check as the safety net.
+#
+# Each job below is copied unchanged from the workflow that ran it before, including its own
+# commit-and-carry step, because those steps encode rules learned the hard way - never delete a row
+# a host refused to serve, never commit a sweep that reached almost nothing, and carry the feed to
+# the other branch or the next build puts the old one back.
+#
+# One writer per feed, named on the job:
+#   courses      - courses/index.json and the embed in courses/index.html
+#   events       - events/index.json
+#   scholarships - scholarships/index.json
+on:
+  schedule:
+    - cron: '0 */5 * * *'
+  workflow_dispatch:
+  # The publish path's entry point. It touches a file nothing else reads, so a run cannot trigger
+  # itself and an ordinary commit cannot start a sweep.
+  push:
+    paths:
+      - 'feeds-refresh.trigger'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: feeds-refresh
+  cancel-in-progress: false
+
+jobs:
+  # courses: the only writer of this feed, copied unchanged from the workflow that ran it before.
+  refresh-courses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: main
+        fetch-depth: 0
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: re-resolve every course source
+      run: python3 scripts/courses_refresh.py --file courses/index.json | tee /tmp/sweep.txt
+    - name: re-embed the feed in the page
+      run: python3 scripts/patch_courses_embed.py
+    - name: commit main when a reader would see a difference
+      id: commit
+      run: "set -euo pipefail\ngit config user.name \"nursegulf courses bot\"\ngit config user.email \"courses-bot@users.noreply.github.com\"\ngit add courses/index.json courses/index.html\nif git diff --cached\
+        \ --quiet; then\n  echo \"changed=false\" >> \"$GITHUB_OUTPUT\"\n  echo \"Nothing changed; nothing committed.\"\n  exit 0\nfi\npython3 - > /tmp/msg.txt <<'EOF'\nimport json\nf = json.load(open('courses/index.json'))\n\
+        v = f['verification']\nprint('courses: daily refresh, %d rows, %d links answered, %d refused, %d gone, %d unreachable'\n      % (v['rows'], v['ok'], v['blocked'], v['gone'], v['unreachable']))\nprint('')\n\
+        print('Built %s. generated_at is the build date; each row keeps the date its own facts were read.' % f['generated_at'])\nif v['gone'] or v['unreachable']:\n    print('')\n    print('Needs review:\
+        \ %d' % (len(f.get('needs_review', {}).get('gone', [])) + len(f.get('needs_review', {}).get('unreachable', []))))\nEOF\ncat /tmp/msg.txt\ngit commit -F /tmp/msg.txt\necho \"changed=true\" >> \"$GITHUB_OUTPUT\"\
+        \nfor attempt in 1 2 3; do\n  if git pull --rebase --autostash origin main && git push origin HEAD:main; then\n    echo \"Pushed on attempt $attempt.\"\n    exit 0\n  fi\n  echo \"Attempt $attempt\
+        \ did not push; retrying.\"\n  sleep $((attempt * 10))\ndone\necho \"Could not push after three attempts.\" >&2\nexit 1\n"
+    - name: keep the build's copy in step
+      if: steps.commit.outputs.changed == 'true'
+      run: "set -euo pipefail\ngit fetch origin source:refs/remotes/origin/source\nrm -rf /tmp/source && git worktree add --detach /tmp/source origin/source\nmkdir -p /tmp/source/public/courses\ncp courses/index.json\
+        \ /tmp/source/public/courses/index.json\ncd /tmp/source\ngit config user.name \"nursegulf courses bot\"\ngit config user.email \"courses-bot@users.noreply.github.com\"\ngit add public/courses/index.json\n\
+        if git diff --cached --quiet; then\n  echo \"The source branch already carries this feed.\"\n  exit 0\nfi\ngit commit -m \"courses: carry the feed the site serves (main $(git -C \"$GITHUB_WORKSPACE\"\
+        \ rev-parse --short HEAD))\"\ngit push origin HEAD:source\n"
+    - name: does the served file carry this build yet
+      if: steps.commit.outputs.changed == 'true'
+      run: "want=$(python3 -c \"import json;print(json.load(open('courses/index.json'))['generated_at'])\")\necho \"committed build: $want\"\nfor i in $(seq 1 10); do\n  got=$(curl -fsS \"https://apdullah111.github.io/nursegulf/courses/index.json?cb=$RANDOM\"\
+        \ | python3 -c \"import json,sys;print(json.load(sys.stdin).get('generated_at',''))\" || true)\n  echo \"served build:    ${got:-<none>}\"\n  [ \"$got\" = \"$want\" ] && { echo \"The served feed carries\
+        \ this build.\"; exit 0; }\n  sleep 30\ndone\necho \"::warning::The served feed does not carry this build yet. Pages can lag; check the live JSON before believing the deploy.\"\n"
+    - name: fail loudly when a course page needs a person
+      run: "python3 - <<'EOF'\nimport json, sys\nf = json.load(open('courses/index.json'))\nnr = f.get('needs_review') or {}\nbad = (nr.get('gone') or []) + (nr.get('unreachable') or [])\nif not bad:\n  \
+        \  print('No course page needs review.')\n    sys.exit(0)\nfor r in bad:\n    print('::error::%s answered %s at %s' % (r['id'], r['status'], r['url']))\nsys.exit('%d course page(s) need a person to\
+        \ re-read them. The rows are still in the feed, '\n         'with their original last_checked, until someone confirms what happened.' % len(bad))\nEOF\n"
+  # events: the only writer of this feed, copied unchanged from the workflow that ran it before.
+  refresh-events:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Re-check every event source
+      run: python3 scripts/events_recheck.py --file events/index.json
+    - name: Commit the refreshed feed
+      if: always()
+      run: "set -e\nif git diff --quiet -- events/index.json; then\n  echo \"events/index.json unchanged\"\n  exit 0\nfi\ngit config user.name \"nursegulf-bot\"\ngit config user.email \"nursegulf-bot@users.noreply.github.com\"\
+        \ngit add events/index.json\ngit commit -m \"events: daily recheck $(date -u +%Y-%m-%d)\"\ngit push\n"
+  # scholarships: the only writer of this feed, copied unchanged from the workflow that ran it before.
+  refresh-scholarships:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: main
+        fetch-depth: 0
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: no date without the sentence it came from
+      run: python3 scholarships/refresh.py --lint
+    - name: re-check every entry against the page it cites
+      run: python3 scholarships/refresh.py | tee /tmp/sweep.txt
+    - name: refuse a sweep that reached almost nothing
+      run: "python3 - <<'EOF'\nimport json, sys\ns = json.load(open('scholarships/index.json'))['sweep']\nprint(s)\nread = s['verified'] + s['no_date']\nif read < 12:\n    sys.exit('%d of %d entries could\
+        \ be read on this sweep; nothing committed.' % (read, s['entries']))\nEOF\n"
+    - name: refuse a sweep older than the feed main already carries
+      id: newer
+      run: "set -euo pipefail\nours=$(python3 -c \"import json;print(json.load(open('scholarships/index.json'))['generated_at'])\")\ngit fetch -q origin main\ngit show FETCH_HEAD:scholarships/index.json >\
+        \ /tmp/main-feed.json\ntheirs=$(python3 -c \"import json;print(json.load(open('/tmp/main-feed.json')).get('generated_at','') or '')\")\necho \"this sweep: ${ours:-none}\"\necho \"main:       ${theirs:-none}\"\
+        \nif [ -n \"$theirs\" ] && [ \"$theirs\" \\> \"$ours\" ]; then\n  echo \"::notice::main already carries a newer feed (${theirs}); this sweep was not committed.\"\n  echo \"newer=true\" >> \"$GITHUB_OUTPUT\"\
+        \nelse\n  echo \"newer=false\" >> \"$GITHUB_OUTPUT\"\nfi\n"
+    - name: commit main when a reader would see a difference
+      id: commit
+      if: steps.newer.outputs.newer != 'true'
+      run: "set -euo pipefail\ngit config user.name \"nursegulf scholarships bot\"\ngit config user.email \"scholarships-bot@users.noreply.github.com\"\ngit add scholarships/index.json\nif git diff --cached\
+        \ --quiet; then\n  echo \"changed=false\" >> \"$GITHUB_OUTPUT\"\n  echo \"No entry changed state; nothing committed.\"\n  exit 0\nfi\npython3 - > /tmp/msg.txt <<'EOF'\nimport json\ns = json.load(open('scholarships/index.json'))['sweep']\n\
+        print('scholarships: daily re-check, %d verified, %d with no date, %d blocked, %d unreachable'\n      % (s['verified'], s['no_date'], s['blocked'], s['unreachable']))\nprint('')\nprint('Sweep at %s.\
+        \ Only entries whose state or check date moved are in this diff.' % s['at'])\nEOF\ncat /tmp/msg.txt\ngit commit -F /tmp/msg.txt\n# changed is only reported true once the commit is actually on main,\
+        \ so the next step cannot\n# run on a commit this one decided not to push.\n# Main can gain a newer feed while this sweep runs: the deploy lane's nightly sweeps the\n# same file and commits it here,\
+        \ and a delayed cron can start before that commit and finish\n# after it. A rebase replays this sweep on top and, where the hunks happen to fit, writes the\n# older feed over the newer one - the 9\
+        \ December fault in reverse. So every attempt re-reads\n# what main carries and stops when main's feed is newer than this sweep.\nours=$(python3 -c \"import json;print(json.load(open('scholarships/index.json'))['generated_at'])\"\
+        )\nnewer_on_main() {\n  git fetch -q origin main || return 2\n  git show FETCH_HEAD:scholarships/index.json > /tmp/main-feed.json 2>/dev/null || return 2\n  theirs=$(python3 -c \"import json;print(json.load(open('/tmp/main-feed.json')).get('generated_at','')\
+        \ or '')\")\n  echo \"main now carries: ${theirs:-none}; this sweep: ${ours}\" >&2\n  [ -n \"$theirs\" ] && [ \"$theirs\" \\> \"$ours\" ]\n}\nfor attempt in 1 2 3; do\n  if newer_on_main; then\n \
+        \   echo \"::notice::main carries a newer feed than this sweep; nothing pushed.\"\n    git reset -q --hard FETCH_HEAD\n    echo \"changed=false\" >> \"$GITHUB_OUTPUT\"\n    exit 0\n  fi\n  if git\
+        \ pull --rebase --autostash origin main; then\n    if newer_on_main; then\n      echo \"::notice::main gained a newer feed during this attempt; nothing pushed.\"\n      git reset -q --hard FETCH_HEAD\n\
+        \      echo \"changed=false\" >> \"$GITHUB_OUTPUT\"\n      exit 0\n    fi\n    if git push origin HEAD:main; then\n      echo \"changed=true\" >> \"$GITHUB_OUTPUT\"\n      echo \"Pushed on attempt\
+        \ $attempt.\"\n      exit 0\n    fi\n  else\n    git rebase --abort 2>/dev/null || true\n  fi\n  echo \"Attempt $attempt did not push; retrying.\"\n  sleep $((attempt * 10))\ndone\necho \"Could not\
+        \ push after three attempts.\" >&2\nexit 1\n"
+    - name: keep the build's copy in step
+      if: steps.commit.outputs.changed == 'true'
+      run: "set -euo pipefail\ngit fetch origin source:refs/remotes/origin/source\n# Same rule as main: a source branch that already carries a newer feed is not overwritten.\nours=$(python3 -c \"import json;print(json.load(open('scholarships/index.json'))['generated_at'])\"\
+        )\ngit show origin/source:public/scholarships/index.json > /tmp/source-feed.json 2>/dev/null || true\ntheirs=$(python3 -c \"import json;print(json.load(open('/tmp/source-feed.json')).get('generated_at','')\
+        \ or '')\" 2>/dev/null || true)\nif [ -n \"${theirs:-}\" ] && [ \"$theirs\" \\> \"$ours\" ]; then\n  echo \"::notice::source already carries a newer feed (${theirs}); nothing pushed there.\"\n  exit\
+        \ 0\nfi\nrm -rf /tmp/source && git worktree add --detach /tmp/source origin/source\ncp scholarships/index.json /tmp/source/public/scholarships/index.json\ncd /tmp/source\ngit config user.name \"nursegulf\
+        \ scholarships bot\"\ngit config user.email \"scholarships-bot@users.noreply.github.com\"\ngit add public/scholarships/index.json\nif git diff --cached --quiet; then\n  echo \"The source branch already\
+        \ carries this feed.\"\n  exit 0\nfi\ngit commit -m \"scholarships: carry the feed the site serves (main $(git -C \"$GITHUB_WORKSPACE\" rev-parse --short HEAD))\"\ngit push origin HEAD:source\n"
+    - name: keep the pages.dev tree in step
+      if: steps.commit.outputs.changed == 'true'
+      run: "set -euo pipefail\ngit fetch origin cf-root:refs/remotes/origin/cf-root\n# The workflow used to write main and source only, so pages.dev fell behind every time the\n# cron ran and the two origins\
+        \ served different feeds until the next deploy. Same rule as\n# the other two branches: never push a feed older than the one cf-root already holds.\nours=$(python3 -c \"import json;print(json.load(open('scholarships/index.json'))['generated_at'])\"\
+        )\ngit show origin/cf-root:public/scholarships/index.json > /tmp/cfroot-feed.json 2>/dev/null || true\ntheirs=$(python3 -c \"import json;print(json.load(open('/tmp/cfroot-feed.json')).get('generated_at','')\
+        \ or '')\" 2>/dev/null || true)\nif [ -n \"${theirs:-}\" ] && [ \"$theirs\" \\> \"$ours\" ]; then\n  echo \"::notice::cf-root already carries a newer feed (${theirs}); nothing pushed there.\"\n  exit\
+        \ 0\nfi\nrm -rf /tmp/cfroot && git worktree add --detach /tmp/cfroot origin/cf-root\ncp scholarships/index.json /tmp/cfroot/public/scholarships/index.json\n[ -d /tmp/cfroot/dist/scholarships ] &&\
+        \ cp scholarships/index.json /tmp/cfroot/dist/scholarships/index.json\ncd /tmp/cfroot\ngit config user.name \"nursegulf scholarships bot\"\ngit config user.email \"scholarships-bot@users.noreply.github.com\"\
+        \ngit add -A\nif git diff --cached --quiet; then\n  echo \"The pages.dev tree already carries this feed.\"\n  exit 0\nfi\ngit commit -m \"scholarships: carry the feed the site serves (main $(git -C\
+        \ \"$GITHUB_WORKSPACE\" rev-parse --short HEAD))\"\ngit push origin HEAD:cf-root\n"
+    - name: does the served file carry this sweep on both origins
+      run: "want=$(python3 -c \"import json;print(json.load(open('scholarships/index.json'))['sweep']['at'])\")\necho \"committed sweep: $want\"\nfor i in $(seq 1 16); do\n  gh=$(curl -fsS \"https://apdullah111.github.io/nursegulf/scholarships/index.json?cb=$RANDOM\"\
+        \ | python3 -c \"import json,sys;print(json.load(sys.stdin).get('sweep',{}).get('at',''))\" || true)\n  cf=$(curl -fsS \"https://nursegulf.pages.dev/scholarships/index.json?cb=$RANDOM\" | python3\
+        \ -c \"import json,sys;print(json.load(sys.stdin).get('sweep',{}).get('at',''))\" || true)\n  echo \"github.io: ${gh:-<none>}   pages.dev: ${cf:-<none>}\"\n  if [ \"$gh\" = \"$want\" ] && [ \"$cf\"\
+        \ = \"$want\" ]; then\n    echo \"Both origins carry this sweep.\"\n    exit 0\n  fi\n  sleep 30\ndone\necho \"::warning::The two origins do not both carry this sweep yet. Pages can lag; check the\
+        \ live JSON on both before believing the deploy.\"\n"
