@@ -1648,16 +1648,32 @@ function sectionFacts(bank: any, track: string, meta: SectionMeta, n: number): s
 
 function Recap({ bank, track, sectionId, go, store }: any) {
   const [notes, setNotes] = useState<any[] | null>(null);
+  const [facts, setFacts] = useState<any[] | null>(null);
   const meta = sectionMeta(track, sectionId);
   useEffect(() => {
-    fetch(((import.meta as any).env?.BASE_URL || '/') + 'bank/notes.json', { cache: 'no-store' })
+    const base = (import.meta as any).env?.BASE_URL || '/';
+    fetch(base + 'bank/notes.json', { cache: 'no-store' })
       .then((r) => r.json()).then((d) => setNotes(d.sections || [])).catch(() => setNotes([]));
+    /* The same file the served block is built from, so the app and the prerender say one thing. */
+    fetch(base + 'bank/section-facts.json', { cache: 'no-store' })
+      .then((r) => r.json()).then((d) => setFacts(d.sections || [])).catch(() => setFacts([]));
   }, []);
   const note = (notes || []).find((n) => n.track === track && sectionMeta(track, n.section).id === meta.id);
   /* This route is count-only: it never loads a batch file, so counting bank.items always said zero
      and the page told every visitor the section had no items. The counts are written into the
      manifest at build time, which is where the Study list already reads them. */
   const n = sectionCounts(bank, track).get(meta.id) ?? 0;
+  /* The screen's own words come from bank/section-facts.json, which the prerender writes from the
+     same function that builds the served block (scripts/section-blocks.mjs). Rendering them a second
+     time here from different data is what lost the topic clause and the drug-library line: the app
+     had its own copy of the sentence and its own shorter list. */
+  const fact = (facts || []).find((f: any) => f.track === track && f.id === meta.id);
+  const stepAction = (key: string, label: string) => {
+    if (key === 'drugs') return <a href={`${(import.meta as any).env?.BASE_URL || '/'}drugs/`}>{label}</a>;
+    if (key === 'mock') return <button className="recap-step" onClick={() => go('mock')}>{label}</button>;
+    if (key === 'progress') return <button className="recap-step" onClick={() => go('progress')}>{label}</button>;
+    return <button className="recap-step" onClick={() => go('practice', meta.id)}>{label}</button>;
+  };
   return (
     <>
       <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
@@ -1679,7 +1695,7 @@ function Recap({ bank, track, sectionId, go, store }: any) {
           ))}
         </nav>
         <p className="sub">{note?.intro || meta.blurb}</p>
-        <p>{sectionFacts(bank, track, meta, n)}</p>
+        <p>{fact?.sentence || sectionFacts(bank, track, meta, n)}</p>
         {notes === null && <p className="note">Loading the study sheet…</p>}
         {notes !== null && !note && <div className="card pad"><p className="sub" style={{ margin: 0 }}>No study sheet for this section yet.</p></div>}
         {note && (
@@ -1688,12 +1704,18 @@ function Recap({ bank, track, sectionId, go, store }: any) {
           </ul>
         )}
         <h2>What to do with it</h2>
-        <p>Every item in the bank carries an explanation of the correct answer and, where a reason could be tied to an option, a reason for each wrong option. The sheet is that material condensed to what has to be recalled under a clock: eight rules rather than a summary of a chapter. Read it once, then open a ten-item set on the same section, because a rule that has not been tested is a rule that has been read.</p>
+        {fact?.whatToDo
+          ? <p>{fact.whatToDo}</p>
+          : <p>Every item in the bank carries an explanation of the correct answer and, where a reason could be tied to an option, a reason for each wrong option. The sheet is that material condensed to what has to be recalled under a clock: eight rules rather than a summary of a chapter. Read it once, then open a ten-item set on the same section, because a rule that has not been tested is a rule that has been read.</p>}
         <h2>Where to go next</h2>
         <ul className="recap-next">
-          <li><b>Practise this section</b>: ten items from the same section, marked as they are answered.</li>
-          <li><b>The mock exam</b>: a timed sitting on the whole blueprint, with a result per section.</li>
-          <li><b>Analytics</b>: which sections and topics the answers so far say are still weak.</li>
+          {(fact?.nextSteps || [
+            { key: 'practice', label: 'Practise this section', tail: 'ten items from the same section, marked as they are answered.' },
+            { key: 'mock', label: 'The mock exam', tail: 'a timed sitting on the whole blueprint, with a result per section.' },
+            { key: 'progress', label: 'Analytics', tail: 'which sections and topics the answers so far say are still weak.' },
+          ]).map((st: any) => (
+            <li key={st.key}>{stepAction(st.key, st.label)}: {st.tail}</li>
+          ))}
         </ul>
         <div className="actions">
           <button className="btn p" data-gate="" onClick={() => go('practice', meta.id)}>Practise this section <IconArrowRight size={18} /></button>

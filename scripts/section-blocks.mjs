@@ -295,29 +295,59 @@ function practiceBlock(f, facts) {
   return `<div class="wrap">\n${nav(f, 'practice', facts)}\n<h1>${esc(f.name)}</h1>\n${body.join('\n')}\n</div>`;
 }
 
-function learnBlock(f, facts) {
+
+/* The words a section screen says about itself, in one place.
+ *
+ * These were produced inline by learnBlock() for the served HTML and separately, in worse shape, by
+ * the app - which rendered the sentence without its topic clause and the next-step list without the
+ * drug-library line, so the two places that render one page disagreed about what it says. The
+ * prerender builds its HTML from this, and the app renders the JSON this writes, so there is one
+ * source and nothing to drift.
+ */
+const WHAT_TO_DO = 'Every item in the bank carries an explanation of the correct answer and, where a reason could be tied to an option, a reason for each wrong option. The sheet is that material condensed to what has to be recalled under a clock: eight rules rather than a summary of a chapter. Read it once, then open a ten-item set on the same section, because a rule that has not been tested is a rule that has been read.';
+
+export function learnFacts(f) {
   const d = sectionDetail(f);
   const c = COPY[f.id] || {};
-  const sheet = sheets().get(`${f.track}|${norm(f.id)}`);
   const count = d ? d.items : 0;
   const topics = d ? topicList(d, 5) : '';
-  const drugLine = d && d.drugs >= 10
-    ? `<li><a href="../../drugs/">The ICU drug library</a>: ${plural(d.drugs, 'item', 'items')} in this section name a drug the library carries, with the dose and the label behind each figure.</li>`
-    : '';
+  const sentence = `${f.name}${weightClause(f)} ${plural(count, 'item', 'items')} in the bank test it${topics ? `, filed under ${topics}` : ''}. ${stop(c.sheet || '')}`.trim();
+  const nextSteps = [
+    { key: 'practice', label: 'Practise this section', tail: 'ten items from the same section, marked as they are answered.' },
+    { key: 'mock', label: 'The mock exam', tail: 'a timed sitting on the whole blueprint, with a result per section.' },
+  ];
+  if (d && d.drugs >= 10) {
+    nextSteps.push({ key: 'drugs', label: 'The ICU drug library', tail: `${plural(d.drugs, 'item', 'items')} in this section name a drug the library carries, with the dose and the label behind each figure.` });
+  }
+  nextSteps.push({ key: 'progress', label: 'Analytics', tail: 'which sections and topics the answers so far say are still weak.' });
+  return { sentence, whatToDo: WHAT_TO_DO, nextSteps };
+}
+
+/** Write the section screens' words for the app to render. The app fetches bank/section-facts.json
+    the same way it fetches the study sheets, so both renderers read this one file. */
+export function writeLearnFacts(outDir, facts) {
+  const sections = (facts || []).filter((f) => f && f.track && f.id).map((f) => ({ track: f.track, id: f.id, ...learnFacts(f) }));
+  const file = path.join(outDir, 'bank', 'section-facts.json');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify({ sections }, null, 1) + '\n');
+  return sections.length;
+}
+
+function learnBlock(f, facts) {
+  const lf = learnFacts(f);
+  const sheet = sheets().get(`${f.track}|${norm(f.id)}`);
+  const href = { practice: `../../practice/${f.id}/`, mock: '../../mock/', drugs: '../../drugs/', progress: '../../progress/' };
   const sheetHtml = sheet
     ? `<h2>The sheet</h2>\n<p>${esc(sheet.intro)}</p>\n<ul>${sheet.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`
     : `<h2>The sheet</h2>\n<p>No study sheet has been written for this section yet.</p>`;
   const body = [
-    `<p>${esc(f.name)}${esc(weightClause(f))} ${plural(count, 'item', 'items')} in the bank test it${topics ? `, filed under ${esc(topics)}` : ''}. ${esc(stop(c.sheet || ''))}</p>`,
+    `<p>${esc(lf.sentence)}</p>`,
     sheetHtml,
     `<h2>What to do with it</h2>`,
-    `<p>Every item in the bank carries an explanation of the correct answer and, where a reason could be tied to an option, a reason for each wrong option. The sheet is that material condensed to what has to be recalled under a clock: eight rules rather than a summary of a chapter. Read it once, then open a ten-item set on the same section, because a rule that has not been tested is a rule that has been read.</p>`,
+    `<p>${esc(lf.whatToDo)}</p>`,
     `<h2>Where to go next</h2>`,
     `<ul>`,
-    `<li><a href="../../practice/${f.id}/">Practise this section</a>: ten items from the same section, marked as they are answered.</li>`,
-    `<li><a href="../../mock/">The mock exam</a>: a timed sitting on the whole blueprint, with a result per section.</li>`,
-    drugLine,
-    `<li><a href="../../progress/">Analytics</a>: which sections and topics the answers so far say are still weak.</li>`,
+    ...lf.nextSteps.map((st) => `<li><a href="${href[st.key]}">${esc(st.label)}</a>: ${esc(st.tail)}</li>`),
     `</ul>`,
   ].filter(Boolean);
   return `<div class="wrap">\n${nav(f, 'learn', facts)}\n<h1>${esc(f.name)}</h1>\n${body.join('\n')}\n</div>`;

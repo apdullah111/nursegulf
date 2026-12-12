@@ -15,9 +15,14 @@
      * a #root holding a real block is not empty, so the guard does not fire on every page
      * the floor rejects 148 characters and accepts 149, so it is a floor and not a mood
      * a page with no #root at all is empty rather than passing by accident */
+import fs from 'node:fs';
 import { rootOwnText, MIN_CONTENT_TEXT } from './page-text.mjs';
 
-const FOUNDER = '<footer class="foot"><div class="foot-in"><p class="foot-founder">Abdullah Hassan \u2014 Founder &amp; CEO, NurseGulf</p></div></footer>';
+/* The founder line is read from the same file the app and the prerender write it from, so this
+   test cannot pass on a wording the site no longer uses. */
+const FOUNDER = '<footer class="foot"><div class="foot-in"><p class="foot-founder">'
+  + JSON.parse(fs.readFileSync('src/site-facts.json', 'utf8')).founder.replace(/&/g, '&amp;')
+  + '</p></div></footer>';
 const page = (root) => `<html><body><div id="root">${root}</div><script>window.x=1</script></body></html>`;
 const fails = [];
 const check = (what, cond) => { if (!cond) fails.push(what); };
