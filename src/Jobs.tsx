@@ -531,7 +531,7 @@ export function Jobs() {
           path="jobs/demonstrator/index.json"
           countryNames={Object.fromEntries(countries.map((c: any) => [c.code, c.name]))}
           title="Academic"
-          lede="Nursing posts at universities: demonstrator, teaching assistant, lecturer and clinical instructor, in a college of nursing or a nursing department, in a country whose working language is English or Arabic."
+          lede="Nursing posts at universities: demonstrator, teaching assistant, lecturer and clinical instructor, in a college of nursing or a nursing department. Each card carries the employer, the country and the city."
           academic
         />
       </>

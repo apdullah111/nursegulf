@@ -1,110 +1,173 @@
 {
-  "counts_note": "Authored batch. This count is this file's own item count, not a bank total.",
-  "items": [
-    {
-      "id": "gulf-1602",
-      "track": "gulf",
-      "section": "management",
-      "topic": "nursing_informatics",
-      "difficulty": "easy",
-      "item_type": "mcq",
-      "stem": "A nurse uses the electronic record to manage and share client information with the team. Which QSEN competency does this work belong to?",
-      "options": [
-        "Informatics, which covers managing and sharing information",
-        "Safety, which covers reducing harm to clients",
-        "Teamwork and collaboration, which covers how members work together",
-        "Quality improvement, which covers measuring care"
-      ],
-      "correct_index": 0,
-      "correct_indices": [
-        0
-      ],
-      "explanation_correct": "QSEN lists informatics as its own competency, alongside patient-centred care, teamwork, evidence-based practice, quality improvement and safety, and it covers using information and technology to communicate and manage knowledge.",
-      "explanations_wrong": {
-        "1": "Safety covers avoiding harm to clients, not the management and sharing of information.",
-        "2": "Teamwork and collaboration covers how members work together, which is related but is a separate competency from the technology itself.",
-        "3": "Quality improvement covers measuring and improving care, not the information systems that carry it."
-      },
-      "key_point": "Informatics is one of the six QSEN competencies and covers using information and technology.",
-      "source": {
-        "title": "Nursing Management and Professional Concepts 2e (WisTech Open / Open RN)",
-        "url": "https://wtcs.pressbooks.pub/nursingmpc/",
-        "section": "QSEN competencies",
-        "licence": "CC BY 4.0",
-        "noncommercial": false,
-        "grounds": "The book lists the QSEN competencies as patient-centred care, teamwork and collaboration, evidence-based practice, quality improvement, safety and informatics.",
-        "adaptation": "Nothing is quoted; the grounds restate the book in our words. Text read from the local copy of the book on 9 December 2026; the book states CC BY 4.0 at book level."
-      }
-    },
-    {
-      "id": "gulf-1603",
-      "track": "gulf",
-      "section": "management",
-      "topic": "nursing_informatics",
-      "difficulty": "medium",
-      "item_type": "mcq",
-      "stem": "A ward begins using one shared record and a short daily huddle so that every discipline sees the same information. What does this use of technology achieve?",
-      "options": [
-        "It lets every team member work from the same information",
-        "It removes the need for team briefings, huddles and debriefs",
-        "It replaces clinical judgement with alerts and prompts",
-        "It keeps each discipline working from its own record"
-      ],
-      "correct_index": 0,
-      "correct_indices": [
-        0
-      ],
-      "explanation_correct": "The book says technology and informatics should be used to promote information sharing among team members, and a shared record with a huddle is that use: the same information reaching everyone.",
-      "explanations_wrong": {
-        "1": "The huddle is part of the practice described, so technology is added to briefings rather than replacing them.",
-        "2": "Alerts and prompts support decisions; they do not take over clinical judgement.",
-        "3": "Separate records per discipline is the opposite of sharing one record."
-      },
-      "key_point": "Technology serves teamwork by putting the same information in front of every team member.",
-      "source": {
-        "title": "Nursing Management and Professional Concepts 2e (WisTech Open / Open RN)",
-        "url": "https://wtcs.pressbooks.pub/nursingmpc/",
-        "section": "Teamwork and communication",
-        "licence": "CC BY 4.0",
-        "noncommercial": false,
-        "grounds": "The book says technology and informatics should also be used to promote information sharing among team members, in a passage that also lists checklists, briefings, huddles and debriefing as team tools.",
-        "adaptation": "Nothing is quoted; the grounds restate the book in our words. Text read from the local copy of the book on 9 December 2026; the book states CC BY 4.0 at book level."
-      }
-    },
-    {
-      "id": "gulf-1604",
-      "track": "gulf",
-      "section": "management",
-      "topic": "nursing_informatics",
-      "difficulty": "medium",
-      "item_type": "mcq",
-      "stem": "A nurse completes a full assessment record at the end of a shift. Beyond the record itself, what does that documentation support?",
-      "options": [
-        "It records the care given and supports safety standards",
-        "It is only needed when a client asks for a copy of the record",
-        "It replaces the need to report changes to the team",
-        "It is kept for billing rather than for care"
-      ],
-      "correct_index": 0,
-      "correct_indices": [
-        0
-      ],
-      "explanation_correct": "Assessment documentation both records what was done and feeds quality and safety standards, which the book ties to the informatics standard: the record is information the system uses, not a formality.",
-      "explanations_wrong": {
-        "1": "A client request is one use of a record, not the reason the record exists.",
-        "2": "Documentation does not replace reporting a change to the team; a note read later is not a handover.",
-        "3": "Billing is a secondary use; the clinical and safety record is the primary one."
-      },
-      "key_point": "Documentation is information practice: it records care and supports quality and safety standards.",
-      "source": {
-        "title": "Nursing Advanced Skills (WisTech Open / Open RN)",
-        "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/",
-        "section": "Assessment documentation",
-        "licence": "CC BY 4.0",
-        "noncommercial": false,
-        "grounds": "The advanced skills text in the same Open RN shelf states that assessment documentation helps support the QSEN or other quality and safety standard for informatics.",
-        "adaptation": "Nothing is quoted; the grounds restate the book in our words. Text read from the local copy of the book on 9 December 2026; the book states CC BY 4.0 at book level."
-      }
-    }
-  ]
+ "batch_id": "batch-126",
+ "generated_at": "2026-12-12T17:25:00+02:00",
+ "title": "NurseBank batch 126",
+ "counts_note": "Not a count of the bank. The bank size is the counts in bank/index.json.",
+ "items": [
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which statement best describes health equity in a community?",
+   "options": [
+    "Everyone has a fair and just opportunity to be as healthy as possible",
+    "Every person receives exactly the same services from the health system",
+    "Health services are offered free of charge to every resident of the area",
+    "Each family is responsible for its own health and for using the services"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Health equity means that everyone has a fair and just opportunity to be as healthy as possible, and reaching it requires removing obstacles such as lack of access to care, fair pay, education, housing and safe environments.",
+   "explanations_wrong": {
+    "1": "Identical services do not produce equity while the obstacles outside the service remain in place.",
+    "2": "Free services on their own leave every other obstacle exactly where it was.",
+    "3": "Placing the whole responsibility on the family ignores the conditions that shape its health."
+   },
+   "key_point": "Equity is a fair opportunity, not an identical service.",
+   "source": {
+    "title": "Nursing: Mental Health and Community Concepts, section 16.2 Community Health Concepts (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/16-2-community-health-concepts/",
+    "section": "Community Health",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "noncommercial": false,
+    "grounds": "The chapter defines health equity as everyone having a fair and just opportunity to be as healthy as possible, and names lack of access to health care, good jobs with fair pay, quality education and housing and safe environments as the obstacles that must be removed.",
+    "adaptation": "Nothing is quoted as a quotation; the grounds restate the chapter in our words. Page read by me on 12 December 2026 and the book states CC BY 4.0 at book level."
+   },
+   "id": "gulf-1605"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "According to the chapter, how much of a person's health outcome do social determinants of health account for?",
+   "options": [
+    "Between 30 and 55 per cent of health outcomes",
+    "Between 5 and 10 per cent of outcomes overall",
+    "Between 65 and 80 per cent of outcomes overall",
+    "Between 15 and 25 per cent of outcomes overall"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "The chapter reports that social determinants can matter more than health care or lifestyle choices and account for 30 to 55 per cent of health outcomes.",
+   "explanations_wrong": {
+    "1": "The chapter gives a far larger share than that for social determinants.",
+    "2": "The chapter gives a range, and does not put the share as high as that.",
+    "3": "The chapter gives a range, and does not put the share that low."
+   },
+   "key_point": "Social determinants carry a large share of health outcomes.",
+   "source": {
+    "title": "Nursing: Mental Health and Community Concepts, section 16.2 Community Health Concepts (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/16-2-community-health-concepts/",
+    "section": "Community Health",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "noncommercial": false,
+    "grounds": "The chapter states that research shows the social determinants of health can be more important than health care or lifestyle choices in influencing health and account for 30 to 55 per cent of health outcomes.",
+    "adaptation": "Nothing is quoted as a quotation; the grounds restate the chapter in our words. Page read by me on 12 December 2026 and the book states CC BY 4.0 at book level."
+   },
+   "id": "gulf-1606"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A community health nurse assesses a rural county before starting a screening programme. Which finding is an infrastructure factor?",
+   "options": [
+    "No bus route or rideshare service reaches the clinic site",
+    "Most households include three generations living under the same roof",
+    "A factory sits directly beside the housing estate",
+    "The county holds an annual agricultural fair each year"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Infrastructure covers the condition of local roads and public transport, and the availability of utilities such as internet, electricity and cellular service, because these decide whether residents can reach care.",
+   "explanations_wrong": {
+    "1": "Multigenerational households are a demographic finding, not infrastructure.",
+    "2": "Industry beside housing is part of the settlement, commerce and industry pattern.",
+    "3": "A recurring local event belongs to the community's history and culture."
+   },
+   "key_point": "Infrastructure is roads, transport and utilities, not who lives where.",
+   "source": {
+    "title": "Nursing: Mental Health and Community Concepts, section 16.2 Community Health Concepts (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/16-2-community-health-concepts/",
+    "section": "Community Health",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "noncommercial": false,
+    "grounds": "The chapter lists infrastructure as a community context factor: the condition of local roads, bridges and public transit, and the availability of utilities such as internet, electricity and cellular service, with the example of whether buses or rideshare services are available to reach health care.",
+    "adaptation": "Nothing is quoted as a quotation; the grounds restate the chapter in our words. Page read by me on 12 December 2026 and the book states CC BY 4.0 at book level."
+   },
+   "id": "gulf-1607"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which activity is part of the public health nurse's disease prevention and health promotion work?",
+   "options": [
+    "Running an immunisation clinic and a smoking cessation campaign",
+    "Managing the staff rota for the medical unit every month of the year",
+    "Auditing the drug chart entries of the surgical ward",
+    "Ordering the unit's stock of dressings and catheters"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "Public health nurses provide disease prevention and health promotion, including immunisation clinics, work with mothers and children on nutrition, and public health education such as smoking cessation campaigns.",
+   "explanations_wrong": {
+    "1": "A staff rota is a management task, not public health promotion.",
+    "2": "Auditing drug charts is a ward quality task rather than population prevention.",
+    "3": "Stock ordering is a supply task and does not promote population health."
+   },
+   "key_point": "Public health nursing works on populations through prevention and promotion.",
+   "source": {
+    "title": "Nursing: Mental Health and Community Concepts, section 16.2 Community Health Concepts (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/16-2-community-health-concepts/",
+    "section": "Community Health Nursing",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "noncommercial": false,
+    "grounds": "The chapter describes public health nurses providing disease prevention and health promotion services such as working with mothers and children to improve nutrition, operating immunisation clinics and leading public health education initiatives such as smoking cessation campaigns.",
+    "adaptation": "Nothing is quoted as a quotation; the grounds restate the chapter in our words. Page read by me on 12 December 2026 and the book states CC BY 4.0 at book level."
+   },
+   "id": "gulf-1608"
+  },
+  {
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which list gives the levels at which a community health needs assessment is carried out?",
+   "options": [
+    "National, state, county, local, and hospital assessments",
+    "Ward, theatre, outpatient department and pharmacy assessments",
+    "Only national and regional assessments each year",
+    "Only hospital and clinic assessments each quarter"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "The chapter sets out community health needs assessment at national, state, county, local and hospital level, and names the County Health Rankings among them.",
+   "explanations_wrong": {
+    "1": "Ward and theatre activity is not a level of community needs assessment.",
+    "2": "The assessment is not limited to national and regional levels.",
+    "3": "Hospitals carry out their own assessment, but they are not the only level."
+   },
+   "key_point": "Needs assessment runs from national down to the hospital's own community.",
+   "source": {
+    "title": "Nursing: Mental Health and Community Concepts, section 16.2 Community Health Concepts (WisTech Open / Open RN)",
+    "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/16-2-community-health-concepts/",
+    "section": "Community Health Needs Assessment",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "noncommercial": false,
+    "grounds": "The chapter sets out community health needs assessment at national, state, county, local and hospital levels, with the County Health Rankings named under the county level and hospitals carrying out their own community health needs assessment.",
+    "adaptation": "Nothing is quoted as a quotation; the grounds restate the chapter in our words. Page read by me on 12 December 2026 and the book states CC BY 4.0 at book level."
+   },
+   "id": "gulf-1609"
+  }
+ ]
 }

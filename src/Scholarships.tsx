@@ -143,6 +143,14 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
             ? <p className="sch-amount">{entry.fundingAmount}</p>
             : <p className="sch-dash">{DASH}</p>}
         </div>
+        <div className="sch-fact">
+          <h4>Minimum grade the funder publishes</h4>
+          {/* an empty one is not "no minimum": it means the funder publishes none, and the two
+              claims are different, so the dash carries its own words rather than the usual blank */}
+          {stated(entry.minGrade)
+            ? <p>{stated(entry.minGrade)}</p>
+            : <p className="sch-dash">Not published on the page</p>}
+        </div>
         <div className="sch-fact wide">
           <h4>Who can apply</h4>
           {stated(entry.eligibility) ? <p>{entry.eligibility}</p> : <p className="sch-dash">{DASH}</p>}
@@ -280,6 +288,7 @@ export function Scholarships() {
   // agent, or a file that names no run at all - rather than guessing at the sweep's name
   const sweepBy = state.kind === 'ok' ? (state.feed.sweepBy || '').trim() : '';
   const sweepByAgent = state.kind === 'ok' && (!sweepBy || /agent/i.test(sweepBy));
+  const heldOut = state.kind === 'ok' ? state.feed.heldOutUnfunded : 0;
   const filtered = level !== 'all' || funding !== 'all' || Boolean(needle);
 
   if (state.kind === 'loading') {
@@ -343,6 +352,9 @@ export function Scholarships() {
       <div className="jobs-meta">
         <span className="tag teal">{stamp ? `Updated ${stamp}${sweepByAgent ? ' · not the daily sweep' : ''}` : 'No timestamp in the file'}</span>
         <LinkCheck feed="scholarships" one="entry" many="entries" />
+        {heldOut > 0 && (
+          <span className="sch-held">{heldOut} unfunded {heldOut === 1 ? 'award is' : 'awards are'} held out of this list</span>
+        )}
         <span>
           {filtered ? `${matched.length} of ${c.all} entries` : `${c.all} ${c.all === 1 ? 'entry' : 'entries'}`} · {matchedCounts.yes} open to Egyptians ·{' '}
           {matchedCounts.conditional} with conditions · {matchedCounts.blocked} closed to Egyptians
