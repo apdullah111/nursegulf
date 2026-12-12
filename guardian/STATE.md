@@ -6,7 +6,7 @@ Owner of this file: the site guardian task agent. Written by it, read by it. Mai
 
 The guardian's working ledger: what is serving, what was measured, with which instrument, at what minute, and what is still open. Rebuilt from scratch at 11:11 EET on 12 December 2026 after the third workspace wipe of the day, which also destroyed the copy that had been treated as canonical.
 
-DURABILITY, main's order of 11:11 on 12 Dec: this file and the instruments belong in the nursegulf repo on a branch nothing else writes (a `guardian` branch), fetched at the start of a cycle and committed at the end. Until that branch is pushed this copy is as disposable as the last one.
+DURABILITY, main's orders of 11:11 and 11:15 on 12 Dec: this file and the instruments belong in the nursegulf repo on a branch nothing else writes (a `guardian` branch), so a wipe costs a clone instead of a rebuild. The branch is a FLOOR, not a live mirror: the local copy is the live ledger, and STATE.md goes to main only when it has materially changed or after a rebuild - not every cycle. Until the branch lands this copy is as disposable as the last one.
 
 ## REBUILD RECORD
 
@@ -14,6 +14,9 @@ DURABILITY, main's order of 11:11 on 12 Dec: this file and the instruments belon
 - 11 Dec 09:25-09:28: second rebuild. /home/sandbox/nursegulf came back empty, /tmp survived.
 - 12 Dec ~11:10: THIRD WIPE. Lost: /home/sandbox/nursegulf (boundary/STATE.md and README.md), the whole workspace /tmp (/tmp/ng, /tmp/ngrun, /tmp/mo, the repo clone), /downloads, and the tools-box copy /tmp/ngstate/STATE.md. The site itself was unaffected.
 - What survived every time: the tools CLI, /memory, and the workspace toolchain (Chrome, node 22, python3 with websocket-client 1.9.2 and PIL).
+- THE BRANCH LANDED 11:16 (main): `guardian`, cut from main at 04a39ce7, head 1aec9604, holding guardian/STATE.md, guardian/README.md and guardian/instruments/ (seven scripts at 0755, names intact so `from ex import Drv` resolves). Read-only clone works from this box over https with no credential: `git clone -b guardian https://github.com/apdullah111/nursegulf.git`. Push still has no credential here; main's lane pushes when needed.
+- AFTER A WIPE: `sh /tmp/guardian/guardian/instruments/bootstrap.sh` clones or pulls the branch and restores every instrument to /tmp/mo, /tmp/ngrun and /tmp/ng/uptime. Proved 11:16 by deleting /tmp/guardian and restoring from nothing: probe ran, entry index-D56pv8Yi.js.
+- Branch STATE.md is the 11:14 snapshot; the local copy here is the live ledger and is newer. Per main 11:15: the branch is a floor, not a mirror.
 
 ## HOSTS AND REFS
 
@@ -90,3 +93,15 @@ Read 10:02-10:05 on index-DhbRtJcQ.js, re-read 11:12 on index-D56pv8Yi.js (4,193
 ## CYCLE LOG (12 Dec, after the rebuild)
 
 - 11:11 rebuild begins; probe and feedsnap proved; 11:11 five-route counts and tile classes; 11:12 ACADEMIC tab read and /plan/ check.
+
+## DAILY PASS, 12 Dec 11:14-11:15 (fresh readings, no baseline comparison - main's 11:11 instruction)
+
+Live entry index-D56pv8Yi.js (the daily wake text expected index-DOIEJb1s.js, which is not serving).
+
+- Routes: all eleven 200 with their own h1 (/ 2,143 served visible chars; /pathways/ 1,548; /pathway/egypt/ 25,572; /pathway/snle/ 26,395; /pathway/nclex/ 55,005; /pathway/india/ 18,355; /courses/ 11,207; /events/ 3,398; /jobs/ 748; /scholarships/ 1,647; /sim/ 1,380). Unknown path 404. Sitemap 248 URLs, all 200. Instrument: plain fetch with a browser UA, script/style stripped, read 11:14.
+- Feeds parse: jobs 2026-12-12T06:35:35Z (20 countries), academic 08:07:46Z (34 rows), courses 11:03:01+02:00 (119), events 10:56:10+02:00 (17), scholarships 08:56:44Z (52).
+- Scripts: seven node --check'd (index-D56pv8Yi.js 2,913,846 B, react-vendor, auth/config.js, auth/ng-auth.js 91,311 B, auth/ng-redeem.js, auth/vendor/supabase.js, intro/ng-intro.js): all parse, zero conflict markers. The 8 Dec auth-marker class is clean on this build.
+- Secrets: no live secret. "service_role" only in the auth/config.js warning comment; "sb_secret_" only inside the vendored supabase key-prefix test. Anonymous-read 401 checks NOT-RUN (probe lost).
+- Licence prohibition scan over all 248 sitemap pages: three pages with restriction language, all known - /credits/ (WHO citation terms), /drugs/noradrenaline and /drugs/vasopressin (Springer "Not open access" over SSC 2021). A.D.A.M. notice on /interview/dar-al-fouad/ still absent. No new page.
+- CI smoke green: 48955948179 on e15b611 09:07Z; previous 48954722124 on 3a747e0 08:53Z.
+- NOT-RUN this pass, reasons: performance (throttle4.js and profiler harness lost), DMCA public-feed scan (dmca.py lost; gmail subscription alarm live, verified 05:49), unopenable-sources and notice-mismatch scans (scripts lost), interview-index over-promise check (ivcount.py lost), 39-id edge probe (population lost).
