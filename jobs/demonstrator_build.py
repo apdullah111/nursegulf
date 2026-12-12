@@ -1199,9 +1199,18 @@ def main():
     # the rule is the subject. A German nursing faculty post shows if one appears.
     NURSING_DEPTS = {'adult health & critical care', 'community & mental health',
                      'fundamentals & administration', 'maternal & child health'}
+    # The feed is multilingual, so an English-word test has a hole in every language we collect in.
+    # Each word below was read off a real posting in this feed on 2026-12-12, not guessed:
+    #   pflege     - "Pflegefachkraft (d/w/m) Intensivstation Herzmedizin", Charite Berlin (DE)
+    #   infirmier  - "Infirmier-ere a l'Unite hygiene, prevention et controle de l'infection", CHUV (CH)
+    #   infermier  - 30 inPA postings, Italy's public recruitment portal (IT)
+    #   mmarid     - "Registered Nurse (Emergency Department) - mmarid/a qanuni", Al Saudi Hospital (JO)
+    # Dutch, Polish and Spanish have no post in this feed yet, so no word is added for them: when one
+    # appears, read the word the employer used and add it here with that post named.
+    NURSING_WORDS = ('nurs', 'midwif', 'pflege', 'infirmier', 'infermier', '\u0645\u0645\u0631\u0636', '\u062a\u0645\u0631\u064a\u0636')
     def _nursing(j):
         hay = ' '.join(str(j.get(k) or '') for k in ('sector', 'department', 'title')).lower()
-        if 'nurs' in hay or 'midwifery' in hay:
+        if any(w in hay for w in NURSING_WORDS):
             return True
         return str(j.get('sector') or '').strip().lower() in NURSING_DEPTS
     _kept = [r for r in rows if _nursing(r)]
