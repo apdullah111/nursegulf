@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T15:53:32+00:00",
+  "generated_at": "2026-12-12T16:33:02+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -150,14 +150,14 @@
       "last_checked": "2026-12-12",
       "deadline_source": "https://fulbright-egypt.org/program/student/",
       "deadline_quote": "Application for AY2028-2029 will open in February 2027",
-      "check_status": "quote_missing",
+      "check_status": "verified",
       "stage": "bachelor",
       "stage_quote": "Bachelor's degree: Minimum of “ Good ” for applicants in the humanities and social sciences. Minimum of “ Very Good ” for applicants in the sciences.",
       "stage_source": "https://fulbright-egypt.org/program/student/",
       "stage_state": "stated",
       "stage_checked": "2026-12-08",
-      "quote_misses": 1,
-      "check_note": "quoted sentence not found; confirming next sweep",
+      "quote_misses": 0,
+      "check_note": "",
       "link_state": "live",
       "link_checked": "2026-12-12",
       "link_dead_url": null
@@ -1519,7 +1519,11 @@
       "source_checked": "2026-12-12",
       "check_status": "verified",
       "check_note": "",
-      "hand_note": "Read 2026-12-12. The page sets an age limit and an English requirement and states no school-leaving average. The 15 February 2026 closing date is the one it prints for the session it describes."
+      "hand_note": "Read 2026-12-12. The page sets an age limit and an English requirement and states no school-leaving average. The 15 February 2026 closing date is the one it prints for the session it describes.",
+      "link_state": "live",
+      "link_checked": "2026-12-12",
+      "link_dead_url": null,
+      "quote_misses": 0
     },
     {
       "id": "stipendium-hungaricum-ba-hu",
@@ -1559,7 +1563,11 @@
       "source_checked": "2026-12-12",
       "check_status": "verified",
       "check_note": "",
-      "hand_note": "Read 2026-12-12. The deadline is the one the programme's own 2026/2027 announcement prints; the page says a sending partner may set its own deadline as well."
+      "hand_note": "Read 2026-12-12. The deadline is the one the programme's own 2026/2027 announcement prints; the page says a sending partner may set its own deadline as well.",
+      "link_state": "live",
+      "link_checked": "2026-12-12",
+      "link_dead_url": null,
+      "quote_misses": 0
     },
     {
       "id": "mfa-romania-ba-ro",
@@ -1599,7 +1607,11 @@
       "source_checked": "2026-12-12",
       "check_status": "verified",
       "check_note": "",
-      "hand_note": "Read 2026-12-12. The 7 is on the Romanian marking scale, where 7 of 10 is 'Good'; the page states it that way and it is not converted here. Bachelor's study is in Romanian only."
+      "hand_note": "Read 2026-12-12. The 7 is on the Romanian marking scale, where 7 of 10 is 'Good'; the page states it that way and it is not converted here. Bachelor's study is in Romanian only.",
+      "link_state": "live",
+      "link_checked": "2026-12-12",
+      "link_dead_url": null,
+      "quote_misses": 0
     },
     {
       "id": "iu-madinah-sa",
@@ -1637,9 +1649,13 @@
       "stage_checked": "2026-12-12",
       "last_checked": "2026-12-12",
       "source_checked": "2026-12-12",
-      "check_status": "verified",
-      "check_note": "",
-      "hand_note": "Read 2026-12-12. The page gives the application window in the Hijri and the Gregorian calendar and the card uses the Gregorian closing date. It states no minimum school average for a full scholarship; the weighted percentages it prints are for the internal, partial scholarships."
+      "check_status": "date_mismatch",
+      "check_note": "page no longer writes 2026-05-21 the same way",
+      "hand_note": "Read 2026-12-12. The page gives the application window in the Hijri and the Gregorian calendar and the card uses the Gregorian closing date. It states no minimum school average for a full scholarship; the weighted percentages it prints are for the internal, partial scholarships.",
+      "link_state": "live",
+      "link_checked": "2026-12-12",
+      "link_dead_url": null,
+      "quote_misses": 0
     },
     {
       "id": "qu-international-qa",
@@ -1679,33 +1695,35 @@
       "source_checked": "2026-12-12",
       "check_status": "no_date",
       "check_note": "",
-      "hand_note": "Read 2026-12-12. Fully funded but it asks for a 95% high-school average, the highest minimum in this pass; listed and ranked low rather than dropped. The page says applications are taken during an announced period and prints no date."
+      "hand_note": "Read 2026-12-12. Fully funded but it asks for a 95% high-school average, the highest minimum in this pass; listed and ranked low rather than dropped. The page says applications are taken during an announced period and prints no date.",
+      "link_state": "live",
+      "link_checked": "2026-12-12",
+      "link_dead_url": null
     }
   ],
   "sweep": {
-    "at": "2026-12-12T15:53:32+00:00",
+    "at": "2026-12-12T16:33:02+00:00",
     "entries": 42,
-    "verified": 18,
-    "no_date": 20,
-    "blocked": 9,
-    "unreachable": 3,
+    "verified": 17,
+    "no_date": 15,
+    "blocked": 6,
+    "unreachable": 2,
     "unparsed": 1,
-    "date_mismatch": 0,
-    "quote_missing": 1,
-    "unverified": 13,
+    "date_mismatch": 1,
+    "quote_missing": 0,
+    "unverified": 9,
     "stale": 0,
     "by": "feeds refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-12T15:38:19+00:00",
-      "verified": 19,
-      "no_date": 19,
+      "at": "2026-12-12T15:53:32+00:00",
+      "verified": 18,
+      "no_date": 20,
       "blocked": 9,
-      "unreachable": 4,
+      "unreachable": 3,
       "unparsed": 1,
-      "unverified": 14
-    },
-    "held_out_unfunded": 15
+      "unverified": 13
+    }
   },
   "written_by": "feeds-refresh.yml (refresh-scholarships job)"
 }
