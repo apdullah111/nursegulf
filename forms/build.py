@@ -597,9 +597,22 @@ def stage_emit():
         raise SystemExit(f'counts do not add up: {accounted} rows against {len(entries)} documents '
                          f'({counts})')
 
+    fp = hashlib.sha256(json.dumps([(d.get("id"), d.get("sha256"), d.get("status"))
+                                   for d in sorted(entries, key=lambda x: str(x.get("id")))],
+                                  sort_keys=True).encode()).hexdigest()
+    # "last checked" is when this sweep ran; "last change" is when the set a reader sees last
+    # moved. They are different facts and the page used to print only the second one under a
+    # word that read like the first: on 12 Dec /forms/ said 9 Dec while the publisher had been
+    # checked that morning. A build that re-stamped every sweep would have said "today" over a
+    # mirror unchanged since the 9th, which is the same lie pointing the other way.
+    if st.get("last_change_fp") != fp:
+        st["last_change"] = ts
+        st["last_change_fp"] = fp
+    last_change = st.get("last_change") or ts
     manifest = dict(
         generated_at=ts,
         probe_at=probe_at,
+        last_change=last_change,
         policy=dict(recheck_hours=5, confirm_sweeps=CONFIRM_SWEEPS,
                     unverified_after=UNVERIFIED_AFTER,
                     changed='removed at once, restored when the new version survives a sweep'),
@@ -850,7 +863,8 @@ def render_page(m):
 
     stamp = (f'{total} documents · {ok} verified · {unver} awaiting re-check · '
              f'{changed} taken down · {removed} removed at the publisher · {retired} retired editions · '
-             f'last sweep {when(m.get("probe_at") or m["generated_at"])}')
+             f'last checked {when(m.get("probe_at") or m["generated_at"])}'
+             f' · last change {when(m.get("last_change") or m["generated_at"])}')
 
     return '''<!doctype html>
 <html lang="en">
