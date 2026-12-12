@@ -76,10 +76,20 @@ for (let i = 0; i < rows.length; i += 1) {
   }
 }
 const key = (r) => r.pair.join('+');
-const known = fs.existsSync(BASELINE) ? new Set((JSON.parse(fs.readFileSync(BASELINE, 'utf8')).pairs || []).map((p) => p.join('+'))) : new Set();
+const known = fs.existsSync(BASELINE)
+  ? new Set((JSON.parse(fs.readFileSync(BASELINE, 'utf8')).pairs || []).map((p) => (p.ids || p).join('+')))
+  : new Set();
 
 if (WRITE) {
-  const pairs = same.map((r) => r.pair).sort();
+  /* Each entry carries the date it was recorded and what would resolve it. A baseline that silently
+     persists is a way of keeping a defect rather than tracking it: the date says how long it has been
+     true, and the resolve line says what the next person has to do to take the pair out of this file. */
+  const pairs = same.map((r) => ({
+    ids: r.pair,
+    score: r.score,
+    added: '2026-12-12',
+    resolve: 'Rewrite one of the two, or retire it; the pair leaves this file on the commit that does.',
+  })).sort((a, b) => a.ids.join('+').localeCompare(b.ids.join('+')));
   fs.writeFileSync(BASELINE, JSON.stringify({
     note: 'Same-collection stem pairs at or above 0.80 that existed before scripts/check-duplicate-stems.mjs was added on 12 Dec 2026. This is a record of the debt, not a waiver: every pair here is printed on every build, and any pair not here fails the build.',
     threshold: LINE,
