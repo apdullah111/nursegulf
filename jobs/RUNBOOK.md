@@ -404,3 +404,27 @@ is removed, delete its cache by hand and say which stage used to own it.
 than five answer, it raises, its previous cache stays, and the country keeps yesterday's rows. A
 partial stage must never emit a smaller country count as if the market had shrunk: on 2026-12-12 a
 run cut off after Charite published DE 244 and it read as a real drop from 617.
+
+## Choosing a new source (the selection rule)
+
+**Employer tenants, not boards.** The sources that pass are employer-owned career sites - the
+employer's own Workday, Oracle Cloud Recruiting or SuccessFactors tenant - where either no terms page
+exists at all or the terms place no restriction on a reader. The sources that fail are aggregators and
+licensed systems: they license the material rather than own it, and their terms forbid exactly what
+this feed does.
+
+The cheap test, before any collector is written: open the careers site, follow the footer to a terms
+page, and read it. No terms page, or a permissive one, is a candidate. A page that forbids automated
+access, reproduction or public/commercial use is out, and the entry goes on `EXCLUDED_HOSTS` with the
+reason and the date.
+
+Two failures worth remembering, both 2026-12-12, both caught late and both real, verified postings:
+
+- **MyCareersFuture** (Singapore): reproduces postings only with written permission from SWDA.
+- **Lifepoint Health** (US): its Terms of Use forbid robots and data extraction, forbid reproduction
+  without prior written permission, and limit use to personal, non-commercial purposes.
+
+In both cases the postings were fetched, opened and correct, and both were still out. A row being real
+is not the same as the row being ours to publish. A correct exclusion that nobody documented looks
+exactly like a bug - Lifepoint's host sat in `EXCLUDED_HOSTS` for days while its rows disappeared
+between collector and file, and it took a morning to learn the guard was right.
