@@ -2207,7 +2207,7 @@ def emit(rows,probe=False):
 import os,time
 from throttle import pace
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mayo','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','muscat','laumc','mowasat','daralshifa','taiba','egypt','italy','hse','gulfinbound','au','nz','hmg','spire','ramsay_uk','hca_uk']
+STAGE_SOURCES=['jobbank', 'mayo', 'chs', 'umich', 'kfshrc', 'fakeeh', 'jhah', 'orc1', 'orc2', 'orc3', 'astergulf', 'asterin', 'germany', 'aubmc', 'ahd', 'jojobhub', 'saudihosp', 'juh', 'amh', 'ibnalnafees', 'muscat', 'laumc', 'mowasat', 'daralshifa', 'taiba', 'egypt', 'italy', 'hse', 'gulfinbound', 'au', 'nz', 'hmg', 'spire', 'ramsay_uk', 'hca_uk', 'lifepoint']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):

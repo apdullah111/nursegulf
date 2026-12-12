@@ -1,50 +1,29 @@
 {
- "built_at": "2026-12-12T06:16:19.844463Z",
+ "built_at": "2026-12-11T03:34:59.792647Z",
  "country": "IE",
- "source": "advert pages on the employers' own boards; 34 of 39 are the board's summary page, the advert itself being behind a JavaScript application form",
+ "source": "advert pages on the employers' own boards",
  "full_text": false,
- "note": "39 postings recorded for this country. 5 were read from their own advert text and 2 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. 34 were read on the board's own page, which carries the post's grade, category and location and links the advert itself to a JavaScript application form at api.occupop.com, careers-hsedne.icims.com, www.rezoomo.com that was not read. 17 of those records carry items that page alone supports, so their items are thin and they are not indexed for ranking. A posting with no record here cannot be ranked.",
+ "note": "41 postings recorded for this country. 41 were read from their own advert text and 19 of those carry requirement items. 22 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
  "postings_with_items": 19,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
   {
-   "key": "IE|health service executive|staff nurse residential services staff nurse residential services|dublin north",
-   "posting_id": "ie-hse-1b1832b94c",
-   "id": "ie-hse-1b1832b94c",
-   "title": "Staff Nurse - Residential Services Staff Nurse - Residential Services",
-   "employer": "Health Service Executive",
-   "city": "Dublin North",
-   "url": "https://about.hse.ie/jobs/job-search/staff-nurse-residential-services-staff-nurse-residential-services/",
-   "posted": "2026-12-11",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmbi_ie"
-   ],
-   "chars": 4458,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/107308/"
-  },
-  {
-   "key": "IE|health service executive|clinical nurse manager ii minor injury unit cnm2injury amended|louth",
+   "key": "IE|health service executive|clinical nurse manager ii minor injury unit cnm2injury|louth",
    "posting_id": "ie-hse-b1d4fa2689",
    "id": "ie-hse-b1d4fa2689",
-   "title": "Clinical Nurse Manager II Minor Injury Unit CNM2INJURY - Amended",
+   "title": "Clinical Nurse Manager II Minor Injury Unit CNM2INJURY",
    "employer": "Health Service Executive",
    "city": "Louth",
    "url": "https://about.hse.ie/jobs/job-search/clinical-nurse-manager-ii-minor-injury-unit-cnm2injury/",
-   "posted": "2026-12-11",
+   "posted": "2026-12-10",
    "spec": "general",
    "level": "advanced",
    "years": null,
    "items": [],
-   "chars": 2061,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5624/job"
+   "chars": 2040,
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|residential leader mflwmrl002|westmeath",
@@ -80,9 +59,8 @@
     "cert_iv"
    ],
    "chars": 3463,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/106820/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|cnm2 pic enable ireland disability services job106908|cork",
@@ -98,9 +76,8 @@
    "years": null,
    "items": [],
    "chars": 2151,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/106908/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff nurse or enhanced staff nurse enable ireland disability services job107337|cork",
@@ -116,9 +93,8 @@
    "years": null,
    "items": [],
    "chars": 2195,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/107337/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|advanced nurse practitioner candidate canp mental health in consultation liaison psychiatry 107491|dublin south",
@@ -136,9 +112,8 @@
     "cl_mental"
    ],
    "chars": 1671,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/107491/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|enhanced nurse general cavmon3739 amended|monaghan",
@@ -154,9 +129,8 @@
    "years": null,
    "items": [],
    "chars": 1906,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5820/enhanced-nurse-general/job?mode=view"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|advanced nurse practitioner candidate canp in diabetes 107479|dublin south",
@@ -172,9 +146,8 @@
    "years": null,
    "items": [],
    "chars": 1560,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/107479/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager 1 placement planning and review team bainisteoir altrai cliniciula 1 hsemw26189|tipperary north",
@@ -190,9 +163,8 @@
    "years": null,
    "items": [],
    "chars": 2934,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/company/community-healthcare-mid-west/jobs/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager 2 neoc clinical hub manager nrs15661|dublin",
@@ -225,9 +197,8 @@
    "years": null,
    "items": [],
    "chars": 1729,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/107443/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|student public health nurse recruitment scheme sponsorship programme nrs15689|all",
@@ -265,9 +236,8 @@
     "cl_mental"
    ],
    "chars": 2471,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/107395/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|director of nursing band 5 older persons residential services hsemw32026|tipperary north",
@@ -283,9 +253,8 @@
    "years": null,
    "items": [],
    "chars": 1792,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/107346/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager 1 theatre hsemw32126|tipperary north",
@@ -303,9 +272,8 @@
     "cl_theatre"
    ],
    "chars": 1746,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/107378/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff nurse enhanced nurse corlann disability services 107332|galway",
@@ -321,9 +289,8 @@
    "years": null,
    "items": [],
    "chars": 1630,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/107332/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager 1 surgical division 2127cnm112|louth",
@@ -339,9 +306,8 @@
    "years": null,
    "items": [],
    "chars": 2752,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5721/job"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|community mental health nurse lucdec2602|dublin south",
@@ -360,9 +326,8 @@
     "cl_mental"
    ],
    "chars": 4580,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at api.occupop.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://api.occupop.com/job/application/community-mental-health-nurse-e73f6"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager 1 specialist spinal services 107349|dublin south",
@@ -378,9 +343,8 @@
    "years": null,
    "items": [],
    "chars": 1562,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/107349/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager ii safe staffing co ordinator trendcare cavmon3937|cavan",
@@ -396,9 +360,8 @@
    "years": null,
    "items": [],
    "chars": 1921,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5692/job"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|nurse practice development coordinator nrs15650|dublin",
@@ -433,9 +396,8 @@
     "cl_midwifery"
    ],
    "chars": 1648,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/107230/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager ii medical cnm2med amended|louth",
@@ -453,9 +415,8 @@
     "sk_ventilator"
    ],
    "chars": 2079,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5591/job"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager 1 medical 2127cnm126|louth",
@@ -473,9 +434,61 @@
     "sk_ventilator"
    ],
    "chars": 2107,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5590/job"
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "IE|health service executive|clinical nurse manager 2 perioperative trauma 2119cnm212|louth",
+   "posting_id": "ie-hse-c7fd526867",
+   "id": "ie-hse-c7fd526867",
+   "title": "Clinical Nurse Manager 2 Perioperative Trauma 2119CNM212",
+   "employer": "Health Service Executive",
+   "city": "Louth",
+   "url": "https://about.hse.ie/jobs/job-search/clinical-nurse-manager-2-perioperative-trauma-2119cnm212/",
+   "posted": "2026-11-27",
+   "spec": "theatre",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "cl_theatre"
+   ],
+   "chars": 2633,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "IE|health service executive|clinical nurse manager 3 general medical division 233xcnm312|louth",
+   "posting_id": "ie-hse-9b465e220a",
+   "id": "ie-hse-9b465e220a",
+   "title": "Clinical Nurse Manager 3 – General Medical Division 233XCNM312",
+   "employer": "Health Service Executive",
+   "city": "Louth",
+   "url": "https://about.hse.ie/jobs/job-search/clinical-nurse-manager-3-general-medical-division-233xcnm312/",
+   "posted": "2026-11-27",
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": [],
+   "chars": 3690,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "IE|health service executive|clinical nurse manager 2 medical directorate sligo0741|sligo",
+   "posting_id": "ie-hse-b417781d43",
+   "id": "ie-hse-b417781d43",
+   "title": "Clinical Nurse Manager 2 Medical Directorate SLIGO0741",
+   "employer": "Health Service Executive",
+   "city": "Sligo",
+   "url": "https://about.hse.ie/jobs/job-search/clinical-nurse-manager-2-medical-directorate-sligo0741/",
+   "posted": "2026-11-27",
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": [],
+   "chars": 1749,
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff midwife cnaimhseach foirne dml126297|westmeath",
@@ -494,9 +507,8 @@
     "sk_medication"
    ],
    "chars": 2548,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/106992/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|general staff nurse medicalsurgical g11091 repost|galway",
@@ -512,9 +524,8 @@
    "years": null,
    "items": [],
    "chars": 2312,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/85116/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff nurse surgical hub dne26217|dublin north",
@@ -530,9 +541,8 @@
    "years": null,
    "items": [],
    "chars": 1529,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5158/job"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff nurse theatre anaesthetics recovery supplementary campaign altra foirne amharclann aineisteiseach tearnamh feachtas forliontach 26uhwnroll amended|waterford",
@@ -550,9 +560,8 @@
     "cl_theatre"
    ],
    "chars": 2073,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/100070/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff bank nurse hse mid west health region hsemw27026 amended|limerick",
@@ -568,9 +577,8 @@
    "years": null,
    "items": [],
    "chars": 1573,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/103035/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|nursing and midwifery staff bank hse southwest sbnmsw1 amended|kerry",
@@ -588,9 +596,8 @@
     "cl_midwifery"
    ],
    "chars": 2117,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/103540"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff nurse disability service kilkenny rolling campaign aursnur09|kilkenny",
@@ -627,9 +634,8 @@
     "cl_mental"
    ],
    "chars": 2156,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/company/community-healthcare-mid-west/jobs/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff nurse disability services rolling campaign 5026chcm|monaghan",
@@ -645,9 +651,8 @@
    "years": null,
    "items": [],
    "chars": 1636,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/4958/staff-nurse-intellectual-disability-services-rolling-campaign/job"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff midwife acute services bean chabhrach foirne seirbhisi gearmhiochaine 26uhwsmrol amended|waterford",
@@ -665,9 +670,8 @@
     "cl_midwifery"
    ],
    "chars": 1925,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/96670/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff nurse children s snchild26|galway",
@@ -683,9 +687,8 @@
    "years": null,
    "items": [],
    "chars": 2842,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/99637/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff midwife rolling campaign wgh202628|wexford",
@@ -703,9 +706,8 @@
     "cl_midwifery"
    ],
    "chars": 1830,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/98513/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|clinical nurse manager 1 emergency directorate hsemw05026|limerick",
@@ -723,9 +725,8 @@
     "cl_ed"
    ],
    "chars": 1357,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/92767/"
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff midwife hsemw1626|limerick",
@@ -743,9 +744,8 @@
     "cl_midwifery"
    ],
    "chars": 1276,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/92496/"
+   "text_source": "advert body",
+   "cv_indexable": true
   }
  ]
 }
