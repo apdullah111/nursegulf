@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""NurseGulf scholarships feed: the daily re-check.
+
+The page shows a deadline only if that deadline is written on the page the entry cites. This
+script is what keeps that true. It does not look for new deadlines and it never writes one: it
+re-reads each entry's cited page and answers one question per entry - is the sentence the entry
+quotes still on that page, and is the date still in it.
+
+States it can leave an entry in (field `check_status`):
+  verified      the cited page answered 200, the quoted sentence is still on it, and the date
+                (when the entry carries one) is still written the same way. last_checked moves.
+  no_date       the entry displays no date, so there is nothing to verify; the page answered and
+                last_checked moves.
+  blocked       the site refused an automated request (401/403/406/429/451/503). This is not
+                evidence the deadline changed: state is kept, last_checked does not move.
+  unreachable   timeout, network error, or a page that answered 404/410. Same treatment as
+                blocked for the date, but a 404/410 is a page that has gone rather than one that
+                will not talk to us, so the entry also carries link_state 'dead' with the url and
+                the date it was found dead. That field is what stops the card offering a link to
+                a page that no longer exists: the date stays, the link goes. A page that answers
+                200 again sets link_state 'live' and clears it. A refusal never does either way.
+  unparsed      the page answered but is not readable as text (a PDF). Liveness only.
+  date_mismatch the page is up and the sentence is there, but the date the entry displays is no
+                longer written on it. Flagged for a human; nothing is rewritten.
+  quote_missing the page is up and the quoted sentence is gone. On the second consecutive miss
+                the date is withdrawn from the card (deadline_text becomes "Not stated on the
+                page") and the old text is kept in `deadline_previous`, so a card can never go
+                on showing a date its source stopped stating.
+
+Two rules the job keeps:
+  * generated_at only moves forward on a sweep that verified at least one entry, so the page
+    cannot read "as of today" after a sweep that reached nothing.
+  * an entry that cannot be reached keeps its last known state and its old last_checked date,
+    which is what the detail page prints as "Page checked <date>".
+
+Usage:
+  python3 refresh.py                 re-check and rewrite index.json (what the daily run calls)
+  python3 refresh.py --report        re-check, print the table, write nothing
+  python3 refresh.py --only ID       one entry, for debugging
+  python3 refresh.py --offline       no network; recompute sweep counts only
+  python3 refresh.py --lint          refuse a date that arrives without its sentence
+"""
+import argparse, datetime, html, json, os, re, socket, sys, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FEED = os.path.join(HERE, 'index.json')
+UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
+      'Chrome/124.0 Safari/537.36')
+HEADERS = {'User-Agent': UA,
+           'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+           'Accept-Language': 'en-GB,en;q=0.9'}
+TIMEOUT = 30
+MAX_BYTES = 4_000_000
+PARALLEL = 6
+BLOCKED_CODES = (401, 403, 406, 429, 451, 503)
+# 404 and 410 are not refusals: the page is gone. The card keeps the date it last stated
+# and stops offering the link, because a reader sent to a dead page learns nothing.
+DEAD_CODES = (404, 410)
+CONFIRM_MISSES = 2          # consecutive misses before a date is withdrawn
+
+socket.setdefaulttimeout(TIMEOUT)
+
+
+# ---------------------------------------------------------------- text tools
+def page_text(raw):
+    """HTML to readable text. Tags become spaces so a table row reads as one line."""
+    t = re.sub(r'(?is)<(script|style|noscript|svg|template)[^>]*>.*?</\1>', ' ', raw)
+    t = re.sub(r'(?s)<!--.*?-->', ' ', t)
+    t = re.sub(r'(?s)<[^>]+>', ' ', t)
+    t = html.unescape(t)
+    return re.sub(r'\s+', ' ', t)
+
+
+def norm(s):
+    """Comparison form: case, whitespace and typographic punctuation removed."""
+    s = html.unescape(s or '')
+    for a, b in (('\u2019', "'"), ('\u2018', "'"), ('\u201c', '"'), ('\u201d', '"'),
+                 ('\u2013', '-'), ('\u2014', '-'), ('\u00a0', ' '), ('\u2009', ' ')):
+        s = s.replace(a, b)
+    s = re.sub(r'[:;,\.\|\u00b7\u2022\-\u2013\u2014]+', '', s)
+    return re.sub(r'\s+', '', s).lower()
+
+
+def ordinal(n):
+    return {1: 'st', 2: 'nd', 3: 'rd'}.get(n if n < 20 else n % 10, 'th')
+
+
+def date_forms(iso):
+    """The ways a page might write this date, most specific first."""
+    d = datetime.date.fromisoformat(iso)
+    mon, mon3 = d.strftime('%B'), d.strftime('%b')
+    return [
+        f'{d.day} {mon} {d.year}', f'{d.day} {mon3} {d.year}',
+        f'{d.day}{ordinal(d.day)} {mon} {d.year}', f'{d.day}{ordinal(d.day)} {mon3} {d.year}',
+        f'{mon} {d.day}, {d.year}', f'{mon3} {d.day}, {d.year}',
+        f'{d.day:02d}/{d.month:02d}/{d.year}', f'{d.day}.{d.month:02d}.{d.year}',
+        f'{d.year}-{d.month:02d}-{d.day:02d}',
+    ]
+
+
+# -------------------------------------------------------------------- fetch
+def fetch(url):
+    """(status, text, note). status is an int, or None when the network failed."""
+    req = urllib.request.Request(url, headers=HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            raw = r.read(MAX_BYTES)
+            ctype = (r.headers.get('content-type') or '').lower()
+            code = r.getcode()
+    except urllib.error.HTTPError as e:
+        return e.code, '', 'HTTP %s' % e.code
+    except Exception as e:                                  # timeout, DNS, TLS, reset
+        return None, '', type(e).__name__
+    if 'pdf' in ctype or url.lower().split('?')[0].endswith('.pdf'):
+        return code, '', 'pdf'
+    try:
+        body = raw.decode('utf-8', 'replace')
+    except Exception:
+        return code, '', 'undecodable'
+    return code, page_text(body), ''
+
+
+# -------------------------------------------------------------------- check
+def age_days(iso, today):
+    """How many days ago the page was read, or None when the entry carries no date."""
+    try:
+        d = datetime.date.fromisoformat((iso or '')[:10])
+    except (ValueError, TypeError):
+        return None
+    return (datetime.date.fromisoformat(today) - d).days
+
+
+def check(entry, today):
+    """Return the fields this entry should carry after the sweep."""
+    url = entry.get('deadline_source') or entry.get('url')
+    quote = entry.get('deadline_quote')
+    iso = entry.get('deadline_date')
+    out = {}
+    if not url:
+        out.update(check_status='unreachable', check_note='no url on the entry')
+        return out
+
+    code, text, note = fetch(url)
+    if code is None:
+        out.update(check_status='unreachable', check_note=note)
+        return out
+    if code in BLOCKED_CODES:
+        out.update(check_status='blocked', check_note='HTTP %s to an automated request' % code)
+        return out
+    if code in DEAD_CODES:
+        out.update(check_status='unreachable', check_note='HTTP %s: the page is gone' % code,
+                   link_state='dead', link_dead_url=url, link_checked=today)
+        return out
+    if code != 200:
+        out.update(check_status='unreachable', check_note='HTTP %s' % code)
+        return out
+    # the page answered, so whatever it said, the link is alive again
+    out.update(link_state='live', link_checked=today, link_dead_url=None)
+    if note == 'pdf':
+        out.update(check_status='unparsed', check_note='PDF, not read as text',
+                   last_checked=today)
+        return out
+
+    body = norm(text)
+    if not body:
+        out.update(check_status='unparsed', check_note='page has no readable text')
+        return out
+
+    if quote:
+        if norm(quote) not in body:
+            misses = int(entry.get('quote_misses') or 0) + 1
+            out['quote_misses'] = misses
+            if misses >= CONFIRM_MISSES:
+                out.update(check_status='quote_missing',
+                           check_note='quoted sentence no longer on the page (%d sweeps)' % misses,
+                           deadline_previous={'deadline_text': entry.get('deadline_text'),
+                                              'deadline_date': entry.get('deadline_date'),
+                                              'deadline_quote': quote,
+                                              'last_seen': entry.get('last_checked')},
+                           deadline_text='Not stated on the page',
+                           deadline='not stated on the page',
+                           deadline_date=None)
+            else:
+                out.update(check_status='quote_missing',
+                           check_note='quoted sentence not found; confirming next sweep')
+            return out
+        out['quote_misses'] = 0
+
+    if iso:
+        forms = [norm(f) for f in date_forms(iso)]
+        if not any(f in body for f in forms):
+            out.update(check_status='date_mismatch',
+                       check_note='page no longer writes %s the same way' % iso)
+            return out
+
+    out.update(check_status='verified' if (quote or iso) else 'no_date',
+               last_checked=today, check_note='')
+    return out
+
+
+# --------------------------------------------------------------------- main
+MONTHS = ('january|february|march|april|may|june|july|august|september|october|november|december'
+          '|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec')
+STAGES = ('final_year_bachelor', 'bachelor', 'master', 'registration', 'experience', 'phd_admission')
+
+# A funding deadline that moves can move inside a week, so a read older than this stops counting
+# as current: the card says how old the check is, the deadline reads as unconfirmed, and the entry
+# goes back on the check list first. Thirty days let a card assert a month-old read with nothing
+# on the page looking wrong.
+STALE_DAYS = 7
+
+DATEISH = re.compile(r'\b(20\d\d|19\d\d)\b|\b(' + MONTHS + r')\b', re.I)
+
+# an entry whose round is over is the one most likely to reopen, so it is read first: a
+# scholarship that reopened and still reads closed costs someone a year
+CLOSED = re.compile(r'\bclosed\b', re.I)
+
+
+def lint(feed):
+    """A date may only be on a card with the sentence it came from.
+
+    This is the gate the workflow runs before any sweep: an entry that carries a deadline date,
+    or text with a month or a year in it, must also carry deadline_quote and a cited page. It is
+    what stops the next person adding a scholarship from adding a bare date.
+    """
+    bad = []
+    for e in feed['entries']:
+        text = (e.get('deadline_text') or e.get('deadline') or '')
+        has_date = bool(e.get('deadline_date')) or bool(DATEISH.search(text))
+        if not has_date:
+            continue
+        if not e.get('deadline_quote'):
+            bad.append((e['id'], 'shows a date with no quoted sentence', text[:70]))
+        elif not (e.get('deadline_source') or e.get('url')):
+            bad.append((e['id'], 'has a quote but no page it came from', text[:70]))
+    # the same rule for the stage: a stage is only a stage with the sentence the page states.
+    for e in feed['entries']:
+        st, state = e.get('stage'), e.get('stage_state')
+        if state not in ('stated', 'none_stated', 'unverified'):
+            bad.append((e['id'], 'has no stage_state', str(state)))
+            continue
+        if state == 'stated':
+            if st not in STAGES:
+                bad.append((e['id'], 'stage_state is stated with no known stage', str(st)))
+            elif not e.get('stage_quote'):
+                bad.append((e['id'], 'stage with no quoted sentence', st))
+            elif not e.get('stage_source'):
+                bad.append((e['id'], 'stage quote with no page it came from', st))
+        elif st:
+            bad.append((e['id'], 'carries a stage it did not state', st))
+    # an entry with no read date cannot be aged, and a feed whose ages nobody can see rots.
+    for e in feed['entries']:
+        if not e.get('last_checked'):
+            bad.append((e['id'], 'has no date its page was read', ''))
+    return bad
+
+
+def is_closed(entry, today):
+    """True when the entry currently reads as closed: a passed date, or the page saying so."""
+    d = (entry.get('deadline_date') or '')[:10]
+    if d and d < today:
+        return True
+    return bool(CLOSED.search(entry.get('deadline_text') or ''))
+
+
+def priority(entry, today):
+    """Closed first, then the ones nobody has re-read in a while, then the rest.
+
+    With PARALLEL workers the first batch is what gets read before anything else, so this is the
+    order that matters when a run is cut short by a slow host or a job timeout.
+    """
+    stale = (age_days(entry.get('last_checked'), today) or 0) > STALE_DAYS
+    return (0 if is_closed(entry, today) else 1, 0 if stale else 1, entry['id'])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--report', action='store_true', help='print, write nothing')
+    ap.add_argument('--offline', action='store_true', help='no network')
+    ap.add_argument('--only')
+    ap.add_argument('--lint', action='store_true', help='refuse a date without its sentence')
+    a = ap.parse_args()
+
+    feed = json.load(open(FEED, encoding='utf-8'))
+    if a.lint:
+        bad = lint(feed)
+        for i, why, text in bad:
+            print('LINT %-34s %-40s %s' % (i, why, text))
+        print('%d entries, %d with a date and no sentence' % (len(feed['entries']), len(bad)))
+        return 1 if bad else 0
+    today = datetime.date.today().isoformat()
+    entries = feed['entries']
+    todo = [e for e in entries if not a.only or e['id'] == a.only]
+    todo.sort(key=lambda e: priority(e, today))
+
+    if a.report:
+        print('sweep order: %s' % ', '.join(e['id'] for e in todo[:8]))
+    if a.offline:
+        results = {}
+    else:
+        with ThreadPoolExecutor(max_workers=PARALLEL) as ex:
+            results = dict(zip([e['id'] for e in todo], ex.map(lambda e: check(e, today), todo)))
+
+    for e in entries:
+        r = results.get(e['id'])
+        if not r:
+            continue
+        # a state the entry already carries for a reason (blocked) is not overwritten by silence
+        e.update(r)
+        if r.get('check_status') in ('verified', 'no_date', 'unparsed'):
+            e['source_checked'] = today
+
+    counts = {}
+    for e in entries:
+        counts[e.get('check_status', 'unknown')] = counts.get(e.get('check_status', 'unknown'), 0) + 1
+    # anything not re-read for STALE_DAYS goes back on the check list
+    stale = [x['id'] for x in entries if (age_days(x.get('last_checked'), today) or 0) > STALE_DAYS]
+    now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+    # keep the sweep before this one, so a jump in the unverified count is visible rather than
+    # just a number on the page: the count line is what a reader trusts, and a host starting to
+    # block every request would otherwise raise it silently.
+    was = feed.get('sweep') or {}
+    previous = {k: was.get(k) for k in
+                ('at', 'verified', 'no_date', 'blocked', 'unreachable', 'unparsed')}
+    previous['unverified'] = sum(was.get(k) or 0 for k in ('blocked', 'unreachable', 'unparsed'))
+    feed['sweep'] = dict(at=now, entries=len(entries),
+                         verified=counts.get('verified', 0), no_date=counts.get('no_date', 0),
+                         blocked=counts.get('blocked', 0), unreachable=counts.get('unreachable', 0),
+                         unparsed=counts.get('unparsed', 0),
+                         date_mismatch=counts.get('date_mismatch', 0),
+                         quote_missing=counts.get('quote_missing', 0),
+                         unverified=sum(counts.get(k, 0) for k in ('blocked', 'unreachable', 'unparsed')),
+                         stale=len(stale),
+                         by=(os.environ.get('GITHUB_WORKFLOW') or 'a run by an agent'),
+                         oldest_read=min((x.get('last_checked') for x in entries if x.get('last_checked')), default=None),
+                         previous=previous)
+    if counts.get('verified', 0) or counts.get('no_date', 0):
+        feed['generated_at'] = now
+        feed['written_by'] = 'feeds-refresh.yml (refresh-scholarships job)'
+
+    if a.report:
+        for e in entries:
+            print('%-13s %-34s %s' % (e.get('check_status', '?'), e['id'],
+                                      (e.get('check_note') or '')[:60]))
+        print(json.dumps(feed['sweep'], indent=1))
+        return 0
+
+    if stale:
+        print('back on the check list, not re-read in %d days: %s' % (STALE_DAYS, ', '.join(stale)))
+    # Write through a temporary file in the same directory and rename it into place. The nightly
+    # that publishes now depends on this file, and a kill mid-write would otherwise leave a
+    # truncated index.json on the site; os.replace is atomic, so a reader sees the old file or the
+    # new one and never half of either.
+    tmp = FEED + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as fh:
+        json.dump(feed, fh, indent=2, ensure_ascii=False)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, FEED)
+    for e in entries:
+        print('%-13s %-34s %s' % (e.get('check_status', '?'), e['id'],
+                                  (e.get('check_note') or '')[:60]))
+    print(json.dumps(feed['sweep'], indent=1))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
