@@ -1618,6 +1618,34 @@ function Learn({ bank, track, go, counts }: any) {
   );
 }
 
+/**
+ * The section's share of the blueprint and what the bank holds for it, in the same words the
+ * prerendered block uses (scripts/section-blocks.mjs builds it there from the same manifest).
+ *
+ * It was served to a crawler and absent from the app: the one sentence that says how big the section
+ * is and how much of the bank covers it existed only in HTML that React replaces on mount, so a
+ * reader with scripts on never saw it. Both sides read the same manifest, so the numbers cannot
+ * drift; a count typed into prose is what went stale on these pages before.
+ */
+const TOPIC_WORDS: Record<string, string> = {
+  ebp: 'evidence-based practice', aki: 'acute kidney injury', icp: 'intracranial pressure',
+  copd: 'COPD', dvt: 'DVT', iv: 'IV', gi: 'GI', tb: 'TB', ckd: 'chronic kidney disease',
+};
+function sectionFacts(bank: any, track: string, meta: SectionMeta, n: number): string {
+  const label = track === 'gulf' ? 'SNLE' : 'NCLEX-RN';
+  const share = meta.weight === null || meta.weight === undefined
+    ? ''
+    : ` is ${meta.weight} per cent of the ${label} exam${meta.range ? `, published range ${meta.range[0]} to ${meta.range[1]}` : ''}.`;
+  const topics = (bank?.topics?.[track]?.[meta.id] || {}) as Record<string, number>;
+  const top = Object.entries(topics).filter(([, c]) => Number(c) > 1)
+    .sort((a, b) => Number(b[1]) - Number(a[1])).slice(0, 5)
+    .map(([k, c]) => `${k.split('_').map((w) => TOPIC_WORDS[w] || w).join(' ')} (${c})`);
+  const filed = top.length === 0
+    ? ''
+    : `, filed under ${top.length === 1 ? top[0] : `${top.slice(0, -1).join(', ')} and ${top[top.length - 1]}`}`;
+  return `${meta.name}${share} ${Number(n).toLocaleString('en-US')} ${n === 1 ? 'item' : 'items'} in the bank test it${filed}.`;
+}
+
 function Recap({ bank, track, sectionId, go, store }: any) {
   const [notes, setNotes] = useState<any[] | null>(null);
   const meta = sectionMeta(track, sectionId);
@@ -1636,7 +1664,22 @@ function Recap({ bank, track, sectionId, go, store }: any) {
       <div className="recap">
         <span className="tag teal">{track === 'gulf' ? 'SNLE' : 'NCLEX-RN'}</span>
         <h1>{meta.name}</h1>
+        {/* Every sibling on this screen, because the served block carries that nav and the app did
+            not: a reader with scripts on had no way from one section to the next except back through
+            Study, and "Management and leadership" was reachable from the HTML but not the DOM. */}
+        <nav className="recap-nav" aria-label="Sections">
+          <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> All sections</button>
+          {trackSections(track).map((s: SectionMeta) => (
+            <button
+              key={s.id}
+              className={'btn' + (s.id === meta.id ? ' p' : '')}
+              aria-current={s.id === meta.id ? 'page' : undefined}
+              onClick={() => go('learn', s.id)}
+            >{s.short || s.name}</button>
+          ))}
+        </nav>
         <p className="sub">{note?.intro || meta.blurb}</p>
+        <p>{sectionFacts(bank, track, meta, n)}</p>
         {notes === null && <p className="note">Loading the study sheet…</p>}
         {notes !== null && !note && <div className="card pad"><p className="sub" style={{ margin: 0 }}>No study sheet for this section yet.</p></div>}
         {note && (
@@ -1644,6 +1687,14 @@ function Recap({ bank, track, sectionId, go, store }: any) {
             {note.bullets.map((b: string) => <li key={b}>{b}</li>)}
           </ul>
         )}
+        <h2>What to do with it</h2>
+        <p>Every item in the bank carries an explanation of the correct answer and, where a reason could be tied to an option, a reason for each wrong option. The sheet is that material condensed to what has to be recalled under a clock: eight rules rather than a summary of a chapter. Read it once, then open a ten-item set on the same section, because a rule that has not been tested is a rule that has been read.</p>
+        <h2>Where to go next</h2>
+        <ul className="recap-next">
+          <li><b>Practise this section</b>: ten items from the same section, marked as they are answered.</li>
+          <li><b>The mock exam</b>: a timed sitting on the whole blueprint, with a result per section.</li>
+          <li><b>Analytics</b>: which sections and topics the answers so far say are still weak.</li>
+        </ul>
         <div className="actions">
           <button className="btn p" data-gate="" onClick={() => go('practice', meta.id)}>Practise this section <IconArrowRight size={18} /></button>
           {n === 0 && <span className="note">Items for this section are still being written.</span>}

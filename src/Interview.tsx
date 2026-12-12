@@ -21,6 +21,21 @@ import './interview.css';
 /** The countries in the order a nurse here looks for them; anything else follows alphabetically. */
 const COUNTRY_ORDER = ['Egypt', 'Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Kuwait', 'Oman', 'Bahrain', 'United Kingdom', 'Ireland', 'Germany', 'United States', 'Singapore', 'New Zealand'];
 
+/**
+ * The pathway pages, in the order the served Pathways bar lists them.
+ *
+ * The bar is written into the prerendered HTML for a reader without scripts, and the app replaces it
+ * on mount. So with scripts on there was no route from the interview bank to a pathway page: the
+ * link "Sitting the NCLEX in India" was in the file and nowhere in the DOM, and the page it names
+ * answers 200. These are the same destinations, in the app's own navigation.
+ */
+const PATHWAY_LINKS: [string, string][] = [
+  ['egypt', 'The Egyptian paperwork'],
+  ['snle', 'Saudi SNLE'],
+  ['nclex', 'US NCLEX-RN'],
+  ['india', 'Sitting the NCLEX in India'],
+];
+
 const countryRank = (c: string) => {
   const i = COUNTRY_ORDER.indexOf(c);
   return i < 0 ? COUNTRY_ORDER.length : i;
@@ -764,6 +779,13 @@ export const Interview = ({
           anywhere.
         </p>
       </header>
+
+      <nav className="iv-pathways" aria-label="Pathways">
+        <button className="btn s" onClick={() => go('pathways')}>Pathways</button>
+        {PATHWAY_LINKS.map(([id, label]) => (
+          <button key={id} className="btn s" onClick={() => go('pathway', id)}>{label}</button>
+        ))}
+      </nav>
 
       {general.length ? (
         <section className="iv-country">

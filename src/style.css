@@ -1162,3 +1162,11 @@ body.exam-live .ng-auth-user{display:none !important}
 .plan-notes p{margin:0 0 6px;font-size:13px;line-height:19px;color:var(--ink-2)}
 .plan-notes p:last-child{margin-bottom:0}
 .plan-notes b{color:var(--ink)}
+
+/* The section screen's own nav and its "where to go next" list. The nav is the app's answer to the
+   sibling links the prerendered block carries: without it a reader could not move between sections
+   from this screen, and "Management and leadership" existed in the HTML but nowhere in the DOM. */
+.recap-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+.recap-nav .btn { font-size: 13px; padding: 6px 12px; }
+.recap-next { margin: 0 0 18px; padding-left: 20px; }
+.recap-next li { margin: 0 0 8px; }
