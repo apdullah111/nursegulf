@@ -836,7 +836,7 @@ export const Interview = ({
         </section>
       ) : null}
 
-      {countries.map((country) => (
+      {countries.map((country, ci) => (
         <section className="iv-country" key={country}>
           <h2 className="iv-country-name">{country}</h2>
           <div className="iv-grid">
@@ -844,7 +844,12 @@ export const Interview = ({
               .filter((c) => (c.country || 'Other') === country)
               .slice()
               .sort((a, b) => Number(hasPhotograph(b)) - Number(hasPhotograph(a)))
-              .map((c, i) => <HospitalCard c={c} go={go} key={c.id} eager={i < 2} />)}
+              /* Eager means "above the fold on the first screen", and the wall is one grid per
+                 country, so a per-grid index made the first two tiles of all thirteen countries
+                 eager: twenty-five photographs fetched during parse, on a wall whose whole point is
+                 that only the first screen arrives up front. Only the first grid's first two are
+                 above the fold. */
+              .map((c, i) => <HospitalCard c={c} go={go} key={c.id} eager={ci === 0 && i < 2} />)}
           </div>
         </section>
       ))}
