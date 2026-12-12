@@ -1829,13 +1829,26 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
      rather than when Check is pressed. The fetch used to start at the press, so the reader waited a
      round trip before the mark and the explanation appeared. Nothing is graded from a key that has
      not arrived: the check still awaits ensureKey and still says so when it does not come. Practice
-     only - the exam paths are untouched. */
+     only - the exam paths are untouched.
+     Only for a reader who has a session: the key is served to an account, so for a signed-out
+     visitor every prefetch is a round trip that returns nothing, and most people who open this page
+     have not signed up yet. Measured on 12 Dec: four requests on render for a signed-out visitor
+     (two questions, each retried once, all empty). They get no prefetch until Check, which asks
+     only after the gate has told them they need an account. */
   useEffect(() => {
+    if (signedOut) return;
+    let hasToken = false;
+    try {
+      const auth = (window as any).NurseGulfAuth;
+      const session = auth && typeof auth.getSession === 'function' ? auth.getSession() : null;
+      hasToken = !!(session && session.access_token);
+    } catch { hasToken = false; }
+    if (!hasToken) return;
     const cur = set[i];
     if (cur) ensureKey(cur);
     const next = set[i + 1];
     if (next) ensureKey(next);
-  }, [set, i]);
+  }, [set, i, signedOut]);
 
   const meta = collection ? { name: collection.name, blurb: collection.blurb } : sectionMeta(track, sectionId === 'all' ? 'all' : sectionId);
   const q = set[i];
