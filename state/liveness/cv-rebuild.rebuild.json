@@ -1,20 +1,20 @@
 {
   "cadence_minutes": 1440,
   "gates": true,
-  "head_sha": "8800aaf151d96bba3b00a46ae4b9ff164be822eb",
+  "head_sha": "3f8d78aa275f42c5072b6164aa40cb84655a7e48",
   "job": "cv-rebuild.rebuild",
-  "last_success": "2026-12-12T10:14:27Z",
-  "previous_success": null,
-  "run_id": "48962032640",
-  "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/48962032640",
+  "last_success": "2026-12-12T16:20:26Z",
+  "previous_success": "2026-12-12T10:14:27Z",
+  "run_id": "48996904493",
+  "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/48996904493",
   "stale_after_minutes": 2160,
   "state": {
-    "as_of": "2026-12-12T10:14:42.837212Z",
+    "as_of": "2026-12-12T16:20:41.713790Z",
     "field": "built_at",
     "file": "cv/req-AE.json",
-    "previous_as_of": null,
+    "previous_as_of": "2026-12-12T10:14:42.837212Z",
     "stale_after_minutes": 2160
   },
   "workflow": "cv-rebuild.yml",
-  "written_at": "2026-12-12T10:16:41Z"
+  "written_at": "2026-12-12T16:22:53Z"
 }
