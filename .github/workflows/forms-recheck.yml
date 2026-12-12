@@ -9,7 +9,8 @@ name: forms recheck
 #   * it commits when a document or notice changed, or when the last committed sweep is over seven
 #     days old, so the page cannot read "last sweep 8 December" a fortnight into a fortnight of
 #     sweeps;
-#   * a run that changed nothing and is not stale commits nothing, so the history has no chatter;
+#   * a run that changed nothing a reader would see still commits the sweep's own state, because a
+#     state file thrown away with the runner is a page claiming a date the job no longer means;
 #   * if the build fails, the step fails and nothing is committed;
 #   * the page's CSS exists twice, as BASE_CSS in forms/build.py and inlined in the index.html that is
 #     served, and the second is checked against the first before anything is committed, so a stylesheet
@@ -83,13 +84,14 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "reason=events" >> "$GITHUB_OUTPUT"
             echo "The mirror changed: $fingerprint_moved"
-          elif [ "$stale" = true ]; then
+          else
+            # Every successful sweep persists the state this job owns. build.py writes generated_at
+            # and last_emit on every build; discarding them on a clean sweep is what left the page
+            # saying 9 Dec while the job had checked this morning, and it is the defect the liveness
+            # checker was built to find.
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "reason=refresh" >> "$GITHUB_OUTPUT"
-            echo "Nothing changed, but the committed sweep date is not today. Re-dating the page."
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Nothing changed and the sweep date is recent. Nothing committed."
+            echo "Nothing a reader would see changed; committing the sweep's own state."
           fi
 
       - name: commit

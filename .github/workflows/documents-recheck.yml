@@ -9,7 +9,8 @@ name: documents recheck
 #   * it commits when a document or notice changed, or when the last committed sweep is over seven
 #     days old, so the page cannot read "last sweep 8 December" a fortnight into a fortnight of
 #     sweeps;
-#   * a run that changed nothing and is not stale commits nothing, so the history has no chatter;
+#   * a run that changed nothing a reader would see still commits the sweep's own state, because a
+#     state file thrown away with the runner is a page claiming a date the job no longer means;
 #   * if the build fails, the step fails and nothing is committed;
 #   * the commit message names what changed, taken from documents/log.jsonl, and says plainly when the
 #     commit is only a re-date.
@@ -53,6 +54,9 @@ jobs:
         run: |
           python3 documents/ci.py fingerprint documents/manifest.json > /tmp/before.txt
           python3 documents/ci.py stale documents/manifest.json > /tmp/stale.txt
+          # An empty answer is not a pass: on 12 Dec the forms twin of this line was crashing with a
+          # TypeError, the empty file read as "not stale", and green runs quietly did nothing.
+          [ -s /tmp/stale.txt ] || { echo "the stale check wrote nothing; that is not a pass"; exit 1; }
           cat documents/log.jsonl 2>/dev/null | wc -l > /tmp/log-start.txt
 
       - name: re-check the publishers and rebuild the page
@@ -69,13 +73,14 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "reason=events" >> "$GITHUB_OUTPUT"
             echo "The mirror changed: $fingerprint_moved"
-          elif [ "$stale" = true ]; then
+          else
+            # Every successful sweep persists the state this job owns. build.py writes generated_at
+            # and last_emit on every build; discarding them on a clean sweep is what left the page
+            # saying 9 Dec while the job had checked this morning, and it is the defect the liveness
+            # checker was built to find.
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "reason=refresh" >> "$GITHUB_OUTPUT"
-            echo "Nothing changed, but the committed sweep date is not today. Re-dating the page."
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Nothing changed and the sweep date is recent. Nothing committed."
+            echo "Nothing a reader would see changed; committing the sweep's own state."
           fi
 
       - name: commit
