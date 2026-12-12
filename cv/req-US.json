@@ -1,13 +1,405 @@
 {
- "built_at": "2026-12-12T10:16:38.651744Z",
+ "built_at": "2026-12-12T16:22:50.094040Z",
  "country": "US",
- "source": "advert pages on the employers' own boards; 4 of 1476 read earlier and not re-read in this build",
+ "source": "advert pages on the employers' own boards",
  "full_text": false,
- "note": "1476 postings recorded for this country. 1472 were read from their own advert text and 1467 of those carry requirement items. 5 were read and the advert stated no requirement we could assign, so they carry no items. 4 of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read. A posting with no record here cannot be ranked.",
- "postings_with_items": 1471,
+ "note": "1456 postings recorded for this country. 1456 were read from their own advert text and 1450 of those carry requirement items. 6 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
+ "postings_with_items": 1450,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
+  {
+   "key": "US|mayo clinic|licensed practical nurse family medicine gate parkway lpn|jacksonville",
+   "posting_id": "us-mayo-clinic-37fd60c1ac",
+   "id": "us-mayo-clinic-37fd60c1ac",
+   "title": "Licensed Practical Nurse - Family Medicine Gate Parkway - LPN",
+   "employer": "Mayo Clinic",
+   "city": "Jacksonville",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397793",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "sk_emr"
+   ],
+   "chars": 2319,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse interventional radiology|jacksonville",
+   "posting_id": "us-mayo-clinic-b73e522b37",
+   "id": "us-mayo-clinic-b73e522b37",
+   "title": "Registered Nurse - Interventional Radiology",
+   "employer": "Mayo Clinic",
+   "city": "Jacksonville",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396836",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "cert_acls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 2901,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse vascular operating room rn|jacksonville",
+   "posting_id": "us-mayo-clinic-a7d51d9aec",
+   "id": "us-mayo-clinic-a7d51d9aec",
+   "title": "Registered Nurse - Vascular Operating Room - RN",
+   "employer": "Mayo Clinic",
+   "city": "Jacksonville",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397764",
+   "posted": "2026-12-11",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "cl_theatre",
+    "sk_emr"
+   ],
+   "chars": 3766,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse general operating room rn|jacksonville",
+   "posting_id": "us-mayo-clinic-2eb678df30",
+   "id": "us-mayo-clinic-2eb678df30",
+   "title": "Registered Nurse - General Operating Room - RN",
+   "employer": "Mayo Clinic",
+   "city": "Jacksonville",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397697",
+   "posted": "2026-12-11",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "cl_theatre",
+    "sk_emr"
+   ],
+   "chars": 3854,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-mayo-clinic-fb62ba67de",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/391857",
+     "posted": "2026-09-28"
+    }
+   ]
+  },
+  {
+   "key": "US|mayo clinic|registered nurse abdominal transplant operating room rn|jacksonville",
+   "posting_id": "us-mayo-clinic-4169bdb284",
+   "id": "us-mayo-clinic-4169bdb284",
+   "title": "Registered Nurse - Abdominal Transplant Operating Room - RN",
+   "employer": "Mayo Clinic",
+   "city": "Jacksonville",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397699",
+   "posted": "2026-12-11",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "cl_theatre",
+    "sk_emr"
+   ],
+   "chars": 3846,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse allergy clinic rn|eau claire",
+   "posting_id": "us-mayo-clinic-0be101f1bb",
+   "id": "us-mayo-clinic-0be101f1bb",
+   "title": "Registered Nurse - Allergy Clinic - RN",
+   "employer": "Mayo Clinic",
+   "city": "Eau Claire",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397762",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 2652,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse adult medical specialties and pediatrics|la crosse",
+   "posting_id": "us-mayo-clinic-90838deecf",
+   "id": "us-mayo-clinic-90838deecf",
+   "title": "Registered Nurse - Adult Medical Specialties and Pediatrics",
+   "employer": "Mayo Clinic",
+   "city": "La Crosse",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397549",
+   "posted": "2026-12-11",
+   "spec": "paeds",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 3026,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse med surg tcu rn|sparta",
+   "posting_id": "us-mayo-clinic-536416cd8d",
+   "id": "us-mayo-clinic-536416cd8d",
+   "title": "Registered Nurse - Med/Surg/TCU - RN",
+   "employer": "Mayo Clinic",
+   "city": "Sparta",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397557",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 3026,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse home health rn|eau claire",
+   "posting_id": "us-mayo-clinic-78b6d2ff3d",
+   "id": "us-mayo-clinic-78b6d2ff3d",
+   "title": "Registered Nurse - Home Health - RN",
+   "employer": "Mayo Clinic",
+   "city": "Eau Claire",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397553",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 2689,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse float pool nights rn part time|phoenix",
+   "posting_id": "us-mayo-clinic-4ecefc1d0a",
+   "id": "us-mayo-clinic-4ecefc1d0a",
+   "title": "Registered Nurse - Float Pool, Nights - RN Part Time",
+   "employer": "Mayo Clinic",
+   "city": "Phoenix",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397800",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 3431,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse adult medical specialties and pediatrics rn|la crosse",
+   "posting_id": "us-mayo-clinic-e0bbd74ddc",
+   "id": "us-mayo-clinic-e0bbd74ddc",
+   "title": "Registered Nurse - Adult Medical Specialties and Pediatrics - RN",
+   "employer": "Mayo Clinic",
+   "city": "La Crosse",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397678",
+   "posted": "2026-12-11",
+   "spec": "paeds",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 3026,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse pre post short stay rn|eau claire",
+   "posting_id": "us-mayo-clinic-e618563a60",
+   "id": "us-mayo-clinic-e618563a60",
+   "title": "Registered Nurse - Pre/Post/Short Stay - RN",
+   "employer": "Mayo Clinic",
+   "city": "Eau Claire",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397801",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 2950,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-mayo-clinic-e033857009",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/395276",
+     "posted": "2026-11-11"
+    }
+   ]
+  },
+  {
+   "key": "US|mayo clinic|registered nurse surgical services gonda 7 pre post rn|rochester",
+   "posting_id": "us-mayo-clinic-51cbad3cd2",
+   "id": "us-mayo-clinic-51cbad3cd2",
+   "title": "Registered Nurse - Surgical Services: Gonda 7 - Pre/post - RN",
+   "employer": "Mayo Clinic",
+   "city": "Rochester",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397521",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 4417,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse med onc bmt part time rn|jacksonville",
+   "posting_id": "us-mayo-clinic-ada65660db",
+   "id": "us-mayo-clinic-ada65660db",
+   "title": "Registered Nurse - Med/Onc/BMT, Part-Time - RN",
+   "employer": "Mayo Clinic",
+   "city": "Jacksonville",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397716",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "cert_acls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 2912,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse medical oncology melanoma sarcoma care team float rn|rochester",
+   "posting_id": "us-mayo-clinic-84040c8953",
+   "id": "us-mayo-clinic-84040c8953",
+   "title": "Registered Nurse – Medical Oncology - Melanoma/Sarcoma Care Team Float -RN",
+   "employer": "Mayo Clinic",
+   "city": "Rochester",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397282",
+   "posted": "2026-12-11",
+   "spec": "oncology",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "cl_oncology",
+    "sk_emr"
+   ],
+   "chars": 4407,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|rn case manager case management|jacksonville",
+   "posting_id": "us-mayo-clinic-e6eea7d77a",
+   "id": "us-mayo-clinic-e6eea7d77a",
+   "title": "RN Case Manager- Case Management",
+   "employer": "Mayo Clinic",
+   "city": "Jacksonville",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397558",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "advanced",
+   "years": 2,
+   "items": [
+    "reg_cgfns",
+    "cert_bls"
+   ],
+   "chars": 2681,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|staffing coordinator nursing|rochester",
+   "posting_id": "us-mayo-clinic-8a3e79a51b",
+   "id": "us-mayo-clinic-8a3e79a51b",
+   "title": "Staffing Coordinator - Nursing",
+   "employer": "Mayo Clinic",
+   "city": "Rochester",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397759",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 1057,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-mayo-clinic-a94228dbd6",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/395292",
+     "posted": "2026-12-01"
+    }
+   ]
+  },
   {
    "key": "US|chs|manager of women s services rn|flowood",
    "posting_id": "us-chs-7809b12c53",
@@ -28,6 +420,572 @@
    "chars": 9750,
    "text_source": "advert body",
    "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|staff nurse temp central staffing resources specialty cluster adult emergency services|ann arbor",
+   "posting_id": "us-michigan-med-85bea73d6a",
+   "id": "us-michigan-med-85bea73d6a",
+   "title": "STAFF NURSE (TEMP) Central Staffing Resources Specialty Cluster (Adult Emergency Services)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286841/staff-nurse-temp-central-staffing-resources-specialty-cluster-adult-emergency",
+   "posted": "2026-12-11",
+   "spec": "ed",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_acls",
+    "edu_bsn",
+    "cl_ed",
+    "sk_emr",
+    "soft_shift"
+   ],
+   "chars": 7800,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|staff nurse temp central staffing resource pediatric pain service|ann arbor",
+   "posting_id": "us-michigan-med-81b0fa7130",
+   "id": "us-michigan-med-81b0fa7130",
+   "title": "STAFF NURSE TEMP (Central Staffing Resource- Pediatric Pain Service)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286843/staff-nurse-temp-central-staffing-resource-pediatric-pain-service",
+   "posted": "2026-12-11",
+   "spec": "paeds",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "edu_bsn",
+    "cl_paeds",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 10153,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|nursing supervisor ambulatory care services specialty clinics|ann arbor",
+   "posting_id": "us-michigan-med-ada71031a3",
+   "id": "us-michigan-med-ada71031a3",
+   "title": "NURSING SUPERVISOR (Ambulatory Care Services, Specialty Clinics)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286845/nursing-supervisor-ambulatory-care-services-specialty-clinics",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "advanced",
+   "years": 2,
+   "items": [
+    "edu_bsn",
+    "edu_diploma",
+    "edu_masters",
+    "sk_triage"
+   ],
+   "chars": 10673,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-562a22d685",
+     "url": "https://careers.umich.edu/job_detail/284214/nursing-supervisor-ambulatory-care-services-specialty-clinics",
+     "posted": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|registered nurse ambulatory care resource pool procedure cluster|ann arbor",
+   "posting_id": "us-michigan-med-0f0c38add2",
+   "id": "us-michigan-med-0f0c38add2",
+   "title": "REGISTERED NURSE (Ambulatory Care Resource Pool - Procedure Cluster)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286830/registered-nurse-ambulatory-care-resource-pool-procedure-cluster",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_acls",
+    "cert_pals",
+    "cert_iv",
+    "edu_bsn",
+    "sk_triage",
+    "soft_shift"
+   ],
+   "chars": 10579,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse mott childrens hospital womens health unit|ann arbor",
+   "posting_id": "us-michigan-med-6f28194443",
+   "id": "us-michigan-med-6f28194443",
+   "title": "REGISTERED NURSE (Mott Childrens Hospital- Womens Health Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286833/registered-nurse-mott-childrens-hospital-womens-health-unit",
+   "posted": "2026-12-11",
+   "spec": "paeds",
+   "level": "entry",
+   "years": 1,
+   "items": [
+    "edu_bsn",
+    "cl_paeds",
+    "soft_shift"
+   ],
+   "chars": 6117,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-777fa4d8e8",
+     "url": "https://careers.umich.edu/job_detail/286829/registered-nurse-mott-childrens-hospital-womens-health-unit",
+     "posted": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|temp nurse practitioner np university health center uhc gynecology sexual health|ann arbor campus",
+   "posting_id": "us-michigan-med-bbc04b50a9",
+   "id": "us-michigan-med-bbc04b50a9",
+   "title": "TEMP Nurse Practitioner (NP) - University Health Center (UHC)- Gynecology & Sexual Health",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor Campus",
+   "url": "https://careers.umich.edu/job_detail/286835/temp-nurse-practitioner-np-university-health-center-uhc-gynecology-sexual-health",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": 2,
+   "items": [
+    "cert_bls",
+    "sk_emr"
+   ],
+   "chars": 10042,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse university hospital 6c medicine pulmonary|ann arbor",
+   "posting_id": "us-michigan-med-c21d7e3b42",
+   "id": "us-michigan-med-c21d7e3b42",
+   "title": "REGISTERED NURSE (University Hospital-6C, Medicine Pulmonary)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286837/registered-nurse-university-hospital-6c-medicine-pulmonary",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nclex",
+    "edu_bsn",
+    "soft_shift"
+   ],
+   "chars": 9021,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse d dan and betty kahn health care pavilion pav 12 adult cardiac telemetry stepdown unit|kahn health care pavilion",
+   "posting_id": "us-michigan-med-0aefaf06a0",
+   "id": "us-michigan-med-0aefaf06a0",
+   "title": "REGISTERED NURSE (D. Dan and Betty Kahn Health Care Pavilion: PAV 12 Adult Cardiac Telemetry/Stepdown unit)",
+   "employer": "Michigan Medicine",
+   "city": "Kahn Health Care Pavilion",
+   "url": "https://careers.umich.edu/job_detail/286801/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-pav-12-adult-cardiac",
+   "posted": "2026-12-11",
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nclex",
+    "cert_acls",
+    "edu_bsn",
+    "cl_cardiac",
+    "soft_shift"
+   ],
+   "chars": 6619,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|staff nurse temp central staffing resources specialty cluster care management|ann arbor",
+   "posting_id": "us-michigan-med-1a73446ff5",
+   "id": "us-michigan-med-1a73446ff5",
+   "title": "STAFF NURSE (TEMP): Central Staffing Resources Specialty Cluster, Care Management",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286839/staff-nurse-temp-central-staffing-resources-specialty-cluster-care-management",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "edu_bsn",
+    "edu_diploma",
+    "edu_masters",
+    "soft_shift"
+   ],
+   "chars": 11574,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse post acute care services decentralized float patient monitoring at home and house calls|ann arbor",
+   "posting_id": "us-michigan-med-62ce07792e",
+   "id": "us-michigan-med-62ce07792e",
+   "title": "REGISTERED NURSE- Post Acute Care Services (Decentralized Float- Patient Monitoring at Home and House Calls)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286818/registered-nurse-post-acute-care-services-decentralized-float-patient-monitoring",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_bsn",
+    "sk_emr",
+    "sk_triage",
+    "sk_wound",
+    "lang_english",
+    "soft_shift"
+   ],
+   "chars": 12272,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|advanced practice professional nurse practitioner rogel cancer center multiple myeloma clinic|ann arbor",
+   "posting_id": "us-michigan-med-07cfd25a8c",
+   "id": "us-michigan-med-07cfd25a8c",
+   "title": "Advanced Practice Professional (Nurse Practitioner) Rogel Cancer Center - Multiple Myeloma Clinic",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286819/advanced-practice-professional-nurse-practitioner-rogel-cancer-center-multiple",
+   "posted": "2026-12-11",
+   "spec": "oncology",
+   "level": "entry",
+   "years": 2,
+   "items": [
+    "cert_bls",
+    "cl_oncology"
+   ],
+   "chars": 9507,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse mott childrens hospital womens health unit|ann arbor",
+   "posting_id": "us-michigan-med-777fa4d8e8",
+   "id": "us-michigan-med-777fa4d8e8",
+   "title": "REGISTERED NURSE (Mott Childrens Hospital- Womens Health Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286829/registered-nurse-mott-childrens-hospital-womens-health-unit",
+   "posted": "2026-12-11",
+   "spec": "paeds",
+   "level": "entry",
+   "years": 1,
+   "items": [
+    "edu_bsn",
+    "cl_paeds",
+    "soft_shift"
+   ],
+   "chars": 6117,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-6f28194443",
+     "url": "https://careers.umich.edu/job_detail/286833/registered-nurse-mott-childrens-hospital-womens-health-unit",
+     "posted": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|registered nurse medical procedures unit call center|ann arbor",
+   "posting_id": "us-michigan-med-c5c7a76580",
+   "id": "us-michigan-med-c5c7a76580",
+   "title": "REGISTERED NURSE: Medical Procedures Unit - (Call Center)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286781/registered-nurse-medical-procedures-unit-call-center",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_bsn",
+    "sk_emr",
+    "soft_shift"
+   ],
+   "chars": 8134,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse university hospital 4a 1 adult medical surgical unit|ann arbor",
+   "posting_id": "us-michigan-med-f2cdf7dbd9",
+   "id": "us-michigan-med-f2cdf7dbd9",
+   "title": "REGISTERED NURSE: University Hospital 4A-1 Adult Medical Surgical Unit",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286783/registered-nurse-university-hospital-4a-1-adult-medical-surgical-unit",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nclex",
+    "edu_bsn",
+    "soft_shift"
+   ],
+   "chars": 6440,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse mott childrens hospital 8e child and adolescent psychiatry|ann arbor",
+   "posting_id": "us-michigan-med-d5b77ead07",
+   "id": "us-michigan-med-d5b77ead07",
+   "title": "REGISTERED NURSE (Mott Childrens Hospital- 8E-Child and Adolescent Psychiatry)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286772/registered-nurse-mott-childrens-hospital-8e-child-and-adolescent-psychiatry",
+   "posted": "2026-12-11",
+   "spec": "paeds",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_bsn",
+    "cl_paeds",
+    "cl_mental",
+    "soft_shift"
+   ],
+   "chars": 6602,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-11bb823a57",
+     "url": "https://careers.umich.edu/job_detail/286094/registered-nurse-mott-childrens-hospital-8e-child-and-adolescent-psychiatry",
+     "posted": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|registered nurse ambulatory care burlington building|ann arbor",
+   "posting_id": "us-michigan-med-37e234d52c",
+   "id": "us-michigan-med-37e234d52c",
+   "title": "REGISTERED NURSE (Ambulatory Care-Burlington Building)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286773/registered-nurse-ambulatory-care-burlington-building",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "sk_triage",
+    "soft_shift"
+   ],
+   "chars": 8215,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse mott childrens hospital 8e child and adolescent psychiatry|ann arbor",
+   "posting_id": "us-michigan-med-11bb823a57",
+   "id": "us-michigan-med-11bb823a57",
+   "title": "REGISTERED NURSE (Mott Childrens Hospital- 8E-Child and Adolescent Psychiatry)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286094/registered-nurse-mott-childrens-hospital-8e-child-and-adolescent-psychiatry",
+   "posted": "2026-12-11",
+   "spec": "paeds",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_bsn",
+    "cl_paeds",
+    "cl_mental",
+    "soft_shift"
+   ],
+   "chars": 6602,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-d5b77ead07",
+     "url": "https://careers.umich.edu/job_detail/286772/registered-nurse-mott-childrens-hospital-8e-child-and-adolescent-psychiatry",
+     "posted": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|advanced practice professional nurse practitioner d dan and betty kahn health care pavilion cardiac intensive critical care area|kahn health care pavilion",
+   "posting_id": "us-michigan-med-08f7976db1",
+   "id": "us-michigan-med-08f7976db1",
+   "title": "Advanced Practice Professional (Nurse Practitioner) D. Dan and Betty Kahn Health Care Pavilion: Cardiac Intensive Critical Care Area",
+   "employer": "Michigan Medicine",
+   "city": "Kahn Health Care Pavilion",
+   "url": "https://careers.umich.edu/job_detail/285215/advanced-practice-professional-nurse-practitioner-d-dan-and-betty-kahn-health",
+   "posted": "2026-12-11",
+   "spec": "icu",
+   "level": "entry",
+   "years": 1,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "cl_icu",
+    "cl_cardiac",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 11513,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse ambulatory care services dermatology adult and pediatric|ann arbor",
+   "posting_id": "us-michigan-med-477fd21bb5",
+   "id": "us-michigan-med-477fd21bb5",
+   "title": "REGISTERED NURSE: Ambulatory Care Services, Dermatology (Adult and Pediatric)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/285161/registered-nurse-ambulatory-care-services-dermatology-adult-and-pediatric",
+   "posted": "2026-12-11",
+   "spec": "paeds",
+   "level": "entry",
+   "years": 4,
+   "items": [
+    "edu_bsn",
+    "cl_paeds",
+    "sk_emr",
+    "sk_triage",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 9274,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse ambulatory care cardiovascular surgical decentralized float|ann arbor",
+   "posting_id": "us-michigan-med-6b1971e559",
+   "id": "us-michigan-med-6b1971e559",
+   "title": "REGISTERED NURSE (Ambulatory Care - Cardiovascular Surgical Decentralized Float)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284891/registered-nurse-ambulatory-care-cardiovascular-surgical-decentralized-float",
+   "posted": "2026-12-11",
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "sk_triage",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 8247,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse central staffing resources pediatric critical care cluster|ann arbor",
+   "posting_id": "us-michigan-med-5375dd7bb8",
+   "id": "us-michigan-med-5375dd7bb8",
+   "title": "REGISTERED NURSE: Central Staffing Resources (Pediatric Critical Care Cluster)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284235/registered-nurse-central-staffing-resources-pediatric-critical-care-cluster",
+   "posted": "2026-12-11",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_acls",
+    "cert_pals",
+    "cert_iv",
+    "edu_bsn",
+    "cl_icu",
+    "cl_paeds",
+    "sk_ventilator",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 8113,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-0dcdb593d0",
+     "url": "https://careers.umich.edu/job_detail/275823/registered-nurse-central-staffing-resources-pediatric-critical-care-cluster",
+     "posted": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|nursing supervisor tcsc advanced imaging interventional cross sectional interventional diagnostic radiology|troy medical campus",
+   "posting_id": "us-michigan-med-fc5065ac61",
+   "id": "us-michigan-med-fc5065ac61",
+   "title": "NURSING SUPERVISOR (TCSC Advanced Imaging - Interventional/Cross Sectional Interventional/Diagnostic Radiology)",
+   "employer": "Michigan Medicine",
+   "city": "Troy Medical Campus",
+   "url": "https://careers.umich.edu/job_detail/283176/nursing-supervisor-tcsc-advanced-imaging-interventionalcross-sectional",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "edu_bsn",
+    "edu_diploma",
+    "edu_masters"
+   ],
+   "chars": 12504,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse central staffing resources pediatric critical care cluster|ann arbor",
+   "posting_id": "us-michigan-med-0dcdb593d0",
+   "id": "us-michigan-med-0dcdb593d0",
+   "title": "REGISTERED NURSE: Central Staffing Resources (Pediatric Critical Care Cluster)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/275823/registered-nurse-central-staffing-resources-pediatric-critical-care-cluster",
+   "posted": "2026-12-11",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_acls",
+    "cert_pals",
+    "cert_iv",
+    "edu_bsn",
+    "cl_icu",
+    "cl_paeds",
+    "sk_ventilator",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 8113,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-5375dd7bb8",
+     "url": "https://careers.umich.edu/job_detail/284235/registered-nurse-central-staffing-resources-pediatric-critical-care-cluster",
+     "posted": "2026-12-11"
+    }
+   ]
   },
   {
    "key": "US|mayo clinic|licensed practical nurse orthopedics lpn|rochester",
@@ -286,30 +1244,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|mayo clinic|registered nurse emergency department swing rn|jacksonville",
-   "posting_id": "us-mayo-clinic-197f602788",
-   "id": "us-mayo-clinic-197f602788",
-   "title": "Registered Nurse - Emergency Department, Swing - RN",
-   "employer": "Mayo Clinic",
-   "city": "Jacksonville",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397536",
-   "posted": "2026-12-10",
-   "spec": "ed",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 2772,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|mayo clinic|registered nurse children s r r program rn|rochester",
    "posting_id": "us-mayo-clinic-5e8966c12b",
    "id": "us-mayo-clinic-5e8966c12b",
@@ -415,28 +1349,6 @@
     "sk_emr"
    ],
    "chars": 2772,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|mayo clinic|registered nurse care transition unit nights rn|jacksonville",
-   "posting_id": "us-mayo-clinic-1c3b37086e",
-   "id": "us-mayo-clinic-1c3b37086e",
-   "title": "Registered Nurse - Care Transition Unit, Nights - RN",
-   "employer": "Mayo Clinic",
-   "city": "Jacksonville",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397257",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 2871,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1456,584 +2368,6 @@
    "chars": 13541,
    "text_source": "advert body",
    "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|nursing supervisor ambulatory care services specialty clinics|ann arbor",
-   "posting_id": "us-michigan-med-ada71031a3",
-   "id": "us-michigan-med-ada71031a3",
-   "title": "NURSING SUPERVISOR (Ambulatory Care Services, Specialty Clinics)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286845/nursing-supervisor-ambulatory-care-services-specialty-clinics",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "advanced",
-   "years": 2,
-   "items": [
-    "edu_bsn",
-    "edu_diploma",
-    "edu_masters",
-    "sk_triage"
-   ],
-   "chars": 10673,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-562a22d685",
-     "url": "https://careers.umich.edu/job_detail/284214/nursing-supervisor-ambulatory-care-services-specialty-clinics",
-     "posted": "2026-11-29"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mott childrens hospital womens health unit|ann arbor",
-   "posting_id": "us-michigan-med-777fa4d8e8",
-   "id": "us-michigan-med-777fa4d8e8",
-   "title": "REGISTERED NURSE (Mott Childrens Hospital- Womens Health Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286829/registered-nurse-mott-childrens-hospital-womens-health-unit",
-   "posted": "2026-12-10",
-   "spec": "paeds",
-   "level": "entry",
-   "years": 1,
-   "items": [
-    "edu_bsn",
-    "cl_paeds",
-    "soft_shift"
-   ],
-   "chars": 6117,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-6f28194443",
-     "url": "https://careers.umich.edu/job_detail/286833/registered-nurse-mott-childrens-hospital-womens-health-unit",
-     "posted": "2026-12-10"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse ambulatory care resource pool procedure cluster|ann arbor",
-   "posting_id": "us-michigan-med-0f0c38add2",
-   "id": "us-michigan-med-0f0c38add2",
-   "title": "REGISTERED NURSE (Ambulatory Care Resource Pool - Procedure Cluster)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286830/registered-nurse-ambulatory-care-resource-pool-procedure-cluster",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "cert_pals",
-    "cert_iv",
-    "edu_bsn",
-    "sk_triage",
-    "soft_shift"
-   ],
-   "chars": 10579,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mott childrens hospital womens health unit|ann arbor",
-   "posting_id": "us-michigan-med-6f28194443",
-   "id": "us-michigan-med-6f28194443",
-   "title": "REGISTERED NURSE (Mott Childrens Hospital- Womens Health Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286833/registered-nurse-mott-childrens-hospital-womens-health-unit",
-   "posted": "2026-12-10",
-   "spec": "paeds",
-   "level": "entry",
-   "years": 1,
-   "items": [
-    "edu_bsn",
-    "cl_paeds",
-    "soft_shift"
-   ],
-   "chars": 6117,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-777fa4d8e8",
-     "url": "https://careers.umich.edu/job_detail/286829/registered-nurse-mott-childrens-hospital-womens-health-unit",
-     "posted": "2026-12-10"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|temp nurse practitioner np university health center uhc gynecology sexual health|ann arbor campus",
-   "posting_id": "us-michigan-med-bbc04b50a9",
-   "id": "us-michigan-med-bbc04b50a9",
-   "title": "TEMP Nurse Practitioner (NP) - University Health Center (UHC)- Gynecology & Sexual Health",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor Campus",
-   "url": "https://careers.umich.edu/job_detail/286835/temp-nurse-practitioner-np-university-health-center-uhc-gynecology-sexual-health",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "sk_emr"
-   ],
-   "chars": 10042,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse university hospital 6c medicine pulmonary|ann arbor",
-   "posting_id": "us-michigan-med-c21d7e3b42",
-   "id": "us-michigan-med-c21d7e3b42",
-   "title": "REGISTERED NURSE (University Hospital-6C, Medicine Pulmonary)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286837/registered-nurse-university-hospital-6c-medicine-pulmonary",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nclex",
-    "edu_bsn",
-    "soft_shift"
-   ],
-   "chars": 9021,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|staff nurse temp central staffing resources specialty cluster care management|ann arbor",
-   "posting_id": "us-michigan-med-1a73446ff5",
-   "id": "us-michigan-med-1a73446ff5",
-   "title": "STAFF NURSE (TEMP): Central Staffing Resources Specialty Cluster, Care Management",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286839/staff-nurse-temp-central-staffing-resources-specialty-cluster-care-management",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "edu_bsn",
-    "edu_diploma",
-    "edu_masters",
-    "soft_shift"
-   ],
-   "chars": 11574,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|staff nurse temp central staffing resources specialty cluster adult emergency services|ann arbor",
-   "posting_id": "us-michigan-med-85bea73d6a",
-   "id": "us-michigan-med-85bea73d6a",
-   "title": "STAFF NURSE (TEMP) Central Staffing Resources Specialty Cluster (Adult Emergency Services)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286841/staff-nurse-temp-central-staffing-resources-specialty-cluster-adult-emergency",
-   "posted": "2026-12-10",
-   "spec": "ed",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "edu_bsn",
-    "cl_ed",
-    "sk_emr",
-    "soft_shift"
-   ],
-   "chars": 7800,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|staff nurse temp central staffing resource pediatric pain service|ann arbor",
-   "posting_id": "us-michigan-med-81b0fa7130",
-   "id": "us-michigan-med-81b0fa7130",
-   "title": "STAFF NURSE TEMP (Central Staffing Resource- Pediatric Pain Service)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286843/staff-nurse-temp-central-staffing-resource-pediatric-pain-service",
-   "posted": "2026-12-10",
-   "spec": "paeds",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "edu_bsn",
-    "cl_paeds",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 10153,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse d dan and betty kahn health care pavilion pav 12 adult cardiac telemetry stepdown unit|kahn health care pavilion",
-   "posting_id": "us-michigan-med-0aefaf06a0",
-   "id": "us-michigan-med-0aefaf06a0",
-   "title": "REGISTERED NURSE (D. Dan and Betty Kahn Health Care Pavilion: PAV 12 Adult Cardiac Telemetry/Stepdown unit)",
-   "employer": "Michigan Medicine",
-   "city": "Kahn Health Care Pavilion",
-   "url": "https://careers.umich.edu/job_detail/286801/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-pav-12-adult-cardiac",
-   "posted": "2026-12-10",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nclex",
-    "cert_acls",
-    "edu_bsn",
-    "cl_cardiac",
-    "soft_shift"
-   ],
-   "chars": 6619,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-02b3de9e71",
-     "url": "https://careers.umich.edu/job_detail/286472/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-pav-12-adult-cardiac",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-5623ab42b8",
-     "url": "https://careers.umich.edu/job_detail/286469/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-pav-12-adult-cardiac",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse post acute care services decentralized float patient monitoring at home and house calls|ann arbor",
-   "posting_id": "us-michigan-med-62ce07792e",
-   "id": "us-michigan-med-62ce07792e",
-   "title": "REGISTERED NURSE- Post Acute Care Services (Decentralized Float- Patient Monitoring at Home and House Calls)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286818/registered-nurse-post-acute-care-services-decentralized-float-patient-monitoring",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "sk_emr",
-    "sk_triage",
-    "sk_wound",
-    "lang_english",
-    "soft_shift"
-   ],
-   "chars": 12272,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|advanced practice professional nurse practitioner rogel cancer center multiple myeloma clinic|ann arbor",
-   "posting_id": "us-michigan-med-07cfd25a8c",
-   "id": "us-michigan-med-07cfd25a8c",
-   "title": "Advanced Practice Professional (Nurse Practitioner) Rogel Cancer Center - Multiple Myeloma Clinic",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286819/advanced-practice-professional-nurse-practitioner-rogel-cancer-center-multiple",
-   "posted": "2026-12-10",
-   "spec": "oncology",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cl_oncology"
-   ],
-   "chars": 9507,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse medical procedures unit call center|ann arbor",
-   "posting_id": "us-michigan-med-c5c7a76580",
-   "id": "us-michigan-med-c5c7a76580",
-   "title": "REGISTERED NURSE: Medical Procedures Unit - (Call Center)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286781/registered-nurse-medical-procedures-unit-call-center",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "sk_emr",
-    "soft_shift"
-   ],
-   "chars": 8134,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse university hospital 4a 1 adult medical surgical unit|ann arbor",
-   "posting_id": "us-michigan-med-f2cdf7dbd9",
-   "id": "us-michigan-med-f2cdf7dbd9",
-   "title": "REGISTERED NURSE: University Hospital 4A-1 Adult Medical Surgical Unit",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286783/registered-nurse-university-hospital-4a-1-adult-medical-surgical-unit",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nclex",
-    "edu_bsn",
-    "soft_shift"
-   ],
-   "chars": 6440,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mott childrens hospital 8e child and adolescent psychiatry|ann arbor",
-   "posting_id": "us-michigan-med-d5b77ead07",
-   "id": "us-michigan-med-d5b77ead07",
-   "title": "REGISTERED NURSE (Mott Childrens Hospital- 8E-Child and Adolescent Psychiatry)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286772/registered-nurse-mott-childrens-hospital-8e-child-and-adolescent-psychiatry",
-   "posted": "2026-12-10",
-   "spec": "paeds",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "cl_paeds",
-    "cl_mental",
-    "soft_shift"
-   ],
-   "chars": 6602,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-11bb823a57",
-     "url": "https://careers.umich.edu/job_detail/286094/registered-nurse-mott-childrens-hospital-8e-child-and-adolescent-psychiatry",
-     "posted": "2026-12-10"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse ambulatory care burlington building|ann arbor",
-   "posting_id": "us-michigan-med-37e234d52c",
-   "id": "us-michigan-med-37e234d52c",
-   "title": "REGISTERED NURSE (Ambulatory Care-Burlington Building)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286773/registered-nurse-ambulatory-care-burlington-building",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "sk_triage",
-    "soft_shift"
-   ],
-   "chars": 8215,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mott childrens hospital 8e child and adolescent psychiatry|ann arbor",
-   "posting_id": "us-michigan-med-11bb823a57",
-   "id": "us-michigan-med-11bb823a57",
-   "title": "REGISTERED NURSE (Mott Childrens Hospital- 8E-Child and Adolescent Psychiatry)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286094/registered-nurse-mott-childrens-hospital-8e-child-and-adolescent-psychiatry",
-   "posted": "2026-12-10",
-   "spec": "paeds",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "cl_paeds",
-    "cl_mental",
-    "soft_shift"
-   ],
-   "chars": 6602,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-d5b77ead07",
-     "url": "https://careers.umich.edu/job_detail/286772/registered-nurse-mott-childrens-hospital-8e-child-and-adolescent-psychiatry",
-     "posted": "2026-12-10"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse ambulatory care services dermatology adult and pediatric|ann arbor",
-   "posting_id": "us-michigan-med-477fd21bb5",
-   "id": "us-michigan-med-477fd21bb5",
-   "title": "REGISTERED NURSE: Ambulatory Care Services, Dermatology (Adult and Pediatric)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/285161/registered-nurse-ambulatory-care-services-dermatology-adult-and-pediatric",
-   "posted": "2026-12-10",
-   "spec": "paeds",
-   "level": "entry",
-   "years": 4,
-   "items": [
-    "edu_bsn",
-    "cl_paeds",
-    "sk_emr",
-    "sk_triage",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 9274,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|advanced practice professional nurse practitioner d dan and betty kahn health care pavilion cardiac intensive critical care area|kahn health care pavilion",
-   "posting_id": "us-michigan-med-08f7976db1",
-   "id": "us-michigan-med-08f7976db1",
-   "title": "Advanced Practice Professional (Nurse Practitioner) D. Dan and Betty Kahn Health Care Pavilion: Cardiac Intensive Critical Care Area",
-   "employer": "Michigan Medicine",
-   "city": "Kahn Health Care Pavilion",
-   "url": "https://careers.umich.edu/job_detail/285215/advanced-practice-professional-nurse-practitioner-d-dan-and-betty-kahn-health",
-   "posted": "2026-12-10",
-   "spec": "icu",
-   "level": "entry",
-   "years": 1,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cl_icu",
-    "cl_cardiac",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 11513,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse ambulatory care cardiovascular surgical decentralized float|ann arbor",
-   "posting_id": "us-michigan-med-6b1971e559",
-   "id": "us-michigan-med-6b1971e559",
-   "title": "REGISTERED NURSE (Ambulatory Care - Cardiovascular Surgical Decentralized Float)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/284891/registered-nurse-ambulatory-care-cardiovascular-surgical-decentralized-float",
-   "posted": "2026-12-10",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "sk_triage",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 8247,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse central staffing resources pediatric critical care cluster|ann arbor",
-   "posting_id": "us-michigan-med-5375dd7bb8",
-   "id": "us-michigan-med-5375dd7bb8",
-   "title": "REGISTERED NURSE: Central Staffing Resources (Pediatric Critical Care Cluster)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/284235/registered-nurse-central-staffing-resources-pediatric-critical-care-cluster",
-   "posted": "2026-12-10",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "cert_pals",
-    "cert_iv",
-    "edu_bsn",
-    "cl_icu",
-    "cl_paeds",
-    "sk_ventilator",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 8113,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-0dcdb593d0",
-     "url": "https://careers.umich.edu/job_detail/275823/registered-nurse-central-staffing-resources-pediatric-critical-care-cluster",
-     "posted": "2026-12-10"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|nursing supervisor tcsc advanced imaging interventional cross sectional interventional diagnostic radiology|troy medical campus",
-   "posting_id": "us-michigan-med-fc5065ac61",
-   "id": "us-michigan-med-fc5065ac61",
-   "title": "NURSING SUPERVISOR (TCSC Advanced Imaging - Interventional/Cross Sectional Interventional/Diagnostic Radiology)",
-   "employer": "Michigan Medicine",
-   "city": "Troy Medical Campus",
-   "url": "https://careers.umich.edu/job_detail/283176/nursing-supervisor-tcsc-advanced-imaging-interventionalcross-sectional",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "edu_diploma",
-    "edu_masters"
-   ],
-   "chars": 12504,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse central staffing resources pediatric critical care cluster|ann arbor",
-   "posting_id": "us-michigan-med-0dcdb593d0",
-   "id": "us-michigan-med-0dcdb593d0",
-   "title": "REGISTERED NURSE: Central Staffing Resources (Pediatric Critical Care Cluster)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/275823/registered-nurse-central-staffing-resources-pediatric-critical-care-cluster",
-   "posted": "2026-12-10",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "cert_pals",
-    "cert_iv",
-    "edu_bsn",
-    "cl_icu",
-    "cl_paeds",
-    "sk_ventilator",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 8113,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-5375dd7bb8",
-     "url": "https://careers.umich.edu/job_detail/284235/registered-nurse-central-staffing-resources-pediatric-critical-care-cluster",
-     "posted": "2026-12-10"
-    }
-   ]
   },
   {
    "key": "US|mayo clinic|nurse practitioner or physician assistant i sleep medicine|jacksonville",
@@ -3438,6 +3772,27 @@
    "cv_indexable": true
   },
   {
+   "key": "US|michigan medicine|nursing services senior director psychiatric services|ann arbor",
+   "posting_id": "us-michigan-med-6a21ec01b3",
+   "id": "us-michigan-med-6a21ec01b3",
+   "title": "NURSING SERVICES SENIOR DIRECTOR (Psychiatric Services)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286602/nursing-services-senior-director-psychiatric-services",
+   "posted": "2026-12-09",
+   "spec": "mental",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "edu_bsn",
+    "edu_masters",
+    "cl_mental"
+   ],
+   "chars": 12454,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "US|mayo clinic|nurse practitioner or physician assistant behavioral neurology|rochester",
    "posting_id": "us-mayo-clinic-50c86a05bf",
    "id": "us-mayo-clinic-50c86a05bf",
@@ -4265,25 +4620,93 @@
    "cv_indexable": true
   },
   {
-   "key": "US|michigan medicine|nursing services senior director psychiatric services|ann arbor",
-   "posting_id": "us-michigan-med-6a21ec01b3",
-   "id": "us-michigan-med-6a21ec01b3",
-   "title": "NURSING SERVICES SENIOR DIRECTOR (Psychiatric Services)",
+   "key": "US|michigan medicine|registered nurse university hospital 5b medical surgical unit|ann arbor",
+   "posting_id": "us-michigan-med-8e362bb2f2",
+   "id": "us-michigan-med-8e362bb2f2",
+   "title": "REGISTERED NURSE: University Hospital (5B Medical/Surgical Unit)",
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286602/nursing-services-senior-director-psychiatric-services",
+   "url": "https://careers.umich.edu/job_detail/285146/registered-nurse-university-hospital-5b-medicalsurgical-unit",
    "posted": "2026-12-08",
-   "spec": "mental",
-   "level": "advanced",
+   "spec": "general",
+   "level": "entry",
    "years": null,
    "items": [
+    "reg_nclex",
     "edu_bsn",
-    "edu_masters",
-    "cl_mental"
+    "soft_shift"
    ],
-   "chars": 12454,
+   "chars": 7397,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-89063bc930",
+     "url": "https://careers.umich.edu/job_detail/284517/registered-nurse-university-hospital-5b-medicalsurgical-unit",
+     "posted": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|registered nurse ambulatory care services rogel cancer center gold team float|ann arbor",
+   "posting_id": "us-michigan-med-b57cfa5729",
+   "id": "us-michigan-med-b57cfa5729",
+   "title": "REGISTERED NURSE: Ambulatory Care Services (Rogel Cancer Center- Gold Team Float)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284827/registered-nurse-ambulatory-care-services-rogel-cancer-center-gold-team-float",
+   "posted": "2026-12-08",
+   "spec": "oncology",
+   "level": "entry",
+   "years": 3,
+   "items": [
+    "edu_bsn",
+    "cl_oncology",
+    "sk_triage",
+    "soft_shift"
+   ],
+   "chars": 7712,
    "text_source": "advert body",
    "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse d dan and betty kahn health care pavilion neuro critical care unit nccu|kahn health care pavilion",
+   "posting_id": "us-michigan-med-5f3ae2f91b",
+   "id": "us-michigan-med-5f3ae2f91b",
+   "title": "REGISTERED NURSE: D. Dan and Betty Kahn Health Care Pavilion Neuro Critical Care Unit (NCCU)",
+   "employer": "Michigan Medicine",
+   "city": "Kahn Health Care Pavilion",
+   "url": "https://careers.umich.edu/job_detail/281149/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
+   "posted": "2026-12-08",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_acls",
+    "edu_bsn",
+    "cl_icu",
+    "soft_shift"
+   ],
+   "chars": 7574,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-bca8b87083",
+     "url": "https://careers.umich.edu/job_detail/285692/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
+     "posted": "2026-11-23"
+    },
+    {
+     "id": "us-michigan-med-fc657b6b5f",
+     "url": "https://careers.umich.edu/job_detail/284951/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
+     "posted": "2026-11-23"
+    },
+    {
+     "id": "us-michigan-med-ad90e4c675",
+     "url": "https://careers.umich.edu/job_detail/276608/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
+     "posted": "2026-11-23"
+    }
+   ]
   },
   {
    "key": "US|mayo clinic|nurse practitioner or physician assistant psychiatric hospital psychiatric emergency department|rochester",
@@ -5203,13 +5626,81 @@
    "cv_indexable": true
   },
   {
+   "key": "US|michigan medicine|licensed practical nurse university hospital pacu|ann arbor",
+   "posting_id": "us-michigan-med-db62e08d22",
+   "id": "us-michigan-med-db62e08d22",
+   "title": "LICENSED PRACTICAL NURSE: University Hospital PACU",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286585/licensed-practical-nurse-university-hospital-pacu",
+   "posted": "2026-12-07",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "sk_wound",
+    "sk_medication"
+   ],
+   "chars": 5969,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse university hospital pacu|ann arbor",
+   "posting_id": "us-michigan-med-f551deccfc",
+   "id": "us-michigan-med-f551deccfc",
+   "title": "REGISTERED NURSE: University Hospital ( PACU )",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286586/registered-nurse-university-hospital-pacu",
+   "posted": "2026-12-07",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_acls",
+    "cert_pals",
+    "cert_iv",
+    "edu_bsn",
+    "soft_shift"
+   ],
+   "chars": 7045,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|nurse aide ii|ann arbor",
+   "posting_id": "us-michigan-med-5399495f2c",
+   "id": "us-michigan-med-5399495f2c",
+   "title": "NURSE AIDE II",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286085/nurse-aide-ii",
+   "posted": "2026-12-07",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_infection",
+    "cert_iv",
+    "edu_bsn",
+    "sk_ventilator",
+    "sk_wound",
+    "sk_medication"
+   ],
+   "chars": 9297,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "US|michigan medicine|registered nurse university hospital 5b medical surgical unit|ann arbor",
-   "posting_id": "us-michigan-med-8e362bb2f2",
-   "id": "us-michigan-med-8e362bb2f2",
+   "posting_id": "us-michigan-med-89063bc930",
+   "id": "us-michigan-med-89063bc930",
    "title": "REGISTERED NURSE: University Hospital (5B Medical/Surgical Unit)",
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/285146/registered-nurse-university-hospital-5b-medicalsurgical-unit",
+   "url": "https://careers.umich.edu/job_detail/284517/registered-nurse-university-hospital-5b-medicalsurgical-unit",
    "posted": "2026-12-07",
    "spec": "general",
    "level": "entry",
@@ -5224,72 +5715,106 @@
    "cv_indexable": true,
    "also": [
     {
-     "id": "us-michigan-med-89063bc930",
-     "url": "https://careers.umich.edu/job_detail/284517/registered-nurse-university-hospital-5b-medicalsurgical-unit",
-     "posted": "2026-12-06"
+     "id": "us-michigan-med-8e362bb2f2",
+     "url": "https://careers.umich.edu/job_detail/285146/registered-nurse-university-hospital-5b-medicalsurgical-unit",
+     "posted": "2026-12-08"
     }
    ]
   },
   {
-   "key": "US|michigan medicine|registered nurse ambulatory care services rogel cancer center gold team float|ann arbor",
-   "posting_id": "us-michigan-med-b57cfa5729",
-   "id": "us-michigan-med-b57cfa5729",
-   "title": "REGISTERED NURSE: Ambulatory Care Services (Rogel Cancer Center- Gold Team Float)",
+   "key": "US|michigan medicine|registered nurse cardiovascular center cardiovascular operating room|ann arbor",
+   "posting_id": "us-michigan-med-9d7400e928",
+   "id": "us-michigan-med-9d7400e928",
+   "title": "REGISTERED NURSE: Cardiovascular Center (Cardiovascular Operating Room )",
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/284827/registered-nurse-ambulatory-care-services-rogel-cancer-center-gold-team-float",
+   "url": "https://careers.umich.edu/job_detail/283891/registered-nurse-cardiovascular-center-cardiovascular-operating-room",
    "posted": "2026-12-07",
-   "spec": "oncology",
+   "spec": "theatre",
    "level": "entry",
-   "years": 3,
+   "years": null,
    "items": [
     "edu_bsn",
-    "cl_oncology",
-    "sk_triage",
+    "cl_theatre",
     "soft_shift"
    ],
-   "chars": 7712,
+   "chars": 6696,
    "text_source": "advert body",
    "cv_indexable": true
   },
   {
-   "key": "US|michigan medicine|registered nurse d dan and betty kahn health care pavilion neuro critical care unit nccu|kahn health care pavilion",
-   "posting_id": "us-michigan-med-5f3ae2f91b",
-   "id": "us-michigan-med-5f3ae2f91b",
-   "title": "REGISTERED NURSE: D. Dan and Betty Kahn Health Care Pavilion Neuro Critical Care Unit (NCCU)",
+   "key": "US|michigan medicine|advanced practice professional contingent nurse practitioner d dan and betty kahn health care pavilion cardiac intensive critical care area|kahn health care pavilion",
+   "posting_id": "us-michigan-med-f6e56cf760",
+   "id": "us-michigan-med-f6e56cf760",
+   "title": "Advanced Practice Professional (Contingent) (Nurse Practitioner) D. Dan and Betty Kahn Health Care Pavilion: Cardiac Intensive Critical Care Area",
    "employer": "Michigan Medicine",
    "city": "Kahn Health Care Pavilion",
-   "url": "https://careers.umich.edu/job_detail/281149/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
+   "url": "https://careers.umich.edu/job_detail/283601/advanced-practice-professional-contingent-nurse-practitioner-d-dan-and-betty-kahn",
+   "posted": "2026-12-07",
+   "spec": "icu",
+   "level": "entry",
+   "years": 5,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "cl_icu",
+    "cl_cardiac",
+    "sk_medication"
+   ],
+   "chars": 10276,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse mott childrens hospital pediatric intensive care unit|ann arbor",
+   "posting_id": "us-michigan-med-3aa65d3abe",
+   "id": "us-michigan-med-3aa65d3abe",
+   "title": "REGISTERED NURSE: Mott Childrens Hospital (Pediatric Intensive Care Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/279199/registered-nurse-mott-childrens-hospital-pediatric-intensive-care-unit",
    "posted": "2026-12-07",
    "spec": "icu",
    "level": "entry",
    "years": null,
    "items": [
-    "cert_acls",
-    "edu_bsn",
+    "cert_pals",
     "cl_icu",
+    "cl_paeds",
+    "sk_ventilator",
     "soft_shift"
    ],
-   "chars": 7574,
+   "chars": 8743,
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
     {
-     "id": "us-michigan-med-bca8b87083",
-     "url": "https://careers.umich.edu/job_detail/285692/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-     "posted": "2026-11-22"
-    },
-    {
-     "id": "us-michigan-med-fc657b6b5f",
-     "url": "https://careers.umich.edu/job_detail/284951/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-     "posted": "2026-11-22"
-    },
-    {
-     "id": "us-michigan-med-ad90e4c675",
-     "url": "https://careers.umich.edu/job_detail/276608/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-     "posted": "2026-11-22"
+     "id": "us-michigan-med-52e3e38073",
+     "url": "https://careers.umich.edu/job_detail/279196/registered-nurse-mott-childrens-hospital-pediatric-intensive-care-unit",
+     "posted": "2026-11-23"
     }
    ]
+  },
+  {
+   "key": "US|michigan medicine|registered nurse d dan and betty kahn health care pavilion operating room|kahn health care pavilion",
+   "posting_id": "us-michigan-med-9eed17e972",
+   "id": "us-michigan-med-9eed17e972",
+   "title": "REGISTERED NURSE- D. Dan and Betty Kahn Health Care Pavilion-Operating Room",
+   "employer": "Michigan Medicine",
+   "city": "Kahn Health Care Pavilion",
+   "url": "https://careers.umich.edu/job_detail/278623/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-operating-room",
+   "posted": "2026-12-07",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_bsn",
+    "cl_theatre",
+    "soft_shift"
+   ],
+   "chars": 7884,
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "US|mayo clinic|nurse practitioner or physician assistant orthopedics hand|rochester",
@@ -5329,326 +5854,6 @@
     "cert_pals"
    ],
    "chars": 1445,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse ambulatory care services rogel cancer center maize team lymphoma|ann arbor",
-   "posting_id": "us-michigan-med-27a1f7c94e",
-   "id": "us-michigan-med-27a1f7c94e",
-   "title": "REGISTERED NURSE: Ambulatory Care Services (Rogel Cancer Center Maize Team - Lymphoma)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286587/registered-nurse-ambulatory-care-services-rogel-cancer-center-maize-team-lymphoma",
-   "posted": "2026-12-06",
-   "spec": "oncology",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "edu_bsn",
-    "cl_oncology",
-    "sk_triage",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 8307,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|licensed practical nurse university hospital pacu|ann arbor",
-   "posting_id": "us-michigan-med-db62e08d22",
-   "id": "us-michigan-med-db62e08d22",
-   "title": "LICENSED PRACTICAL NURSE: University Hospital PACU",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286585/licensed-practical-nurse-university-hospital-pacu",
-   "posted": "2026-12-06",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 5969,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse university hospital pacu|ann arbor",
-   "posting_id": "us-michigan-med-f551deccfc",
-   "id": "us-michigan-med-f551deccfc",
-   "title": "REGISTERED NURSE: University Hospital ( PACU )",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286586/registered-nurse-university-hospital-pacu",
-   "posted": "2026-12-06",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "cert_pals",
-    "cert_iv",
-    "edu_bsn",
-    "soft_shift"
-   ],
-   "chars": 7045,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|educational nurse coordinator university hospital 7b general medicine telemetry|ann arbor",
-   "posting_id": "us-michigan-med-29a724d453",
-   "id": "us-michigan-med-29a724d453",
-   "title": "EDUCATIONAL NURSE COORDINATOR: : University Hospital, 7B General Medicine/Telemetry",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286577/educational-nurse-coordinator-university-hospital-7b-general-medicinetelemetry",
-   "posted": "2026-12-06",
-   "spec": "general",
-   "level": "entry",
-   "years": 3,
-   "items": [
-    "edu_bsn",
-    "edu_masters",
-    "soft_shift"
-   ],
-   "chars": 11158,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse ambulatory care cardiology answer line|ann arbor",
-   "posting_id": "us-michigan-med-c020b1f8ad",
-   "id": "us-michigan-med-c020b1f8ad",
-   "title": "REGISTERED NURSE (Ambulatory Care, Cardiology Answer Line)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286557/registered-nurse-ambulatory-care-cardiology-answer-line",
-   "posted": "2026-12-06",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "cl_cardiac",
-    "sk_triage",
-    "soft_shift"
-   ],
-   "chars": 8969,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse ambulatory care services taubman center internal medicine gastroenterology|ann arbor",
-   "posting_id": "us-michigan-med-251424353b",
-   "id": "us-michigan-med-251424353b",
-   "title": "REGISTERED NURSE: Ambulatory Care Services (Taubman Center Internal Medicine/Gastroenterology)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286543/registered-nurse-ambulatory-care-services-taubman-center-internal",
-   "posted": "2026-12-06",
-   "spec": "general",
-   "level": "entry",
-   "years": 5,
-   "items": [
-    "edu_bsn",
-    "sk_triage",
-    "soft_shift"
-   ],
-   "chars": 8489,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|nurse aide ii|ann arbor",
-   "posting_id": "us-michigan-med-5399495f2c",
-   "id": "us-michigan-med-5399495f2c",
-   "title": "NURSE AIDE II",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286085/nurse-aide-ii",
-   "posted": "2026-12-06",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_infection",
-    "cert_iv",
-    "edu_bsn",
-    "sk_ventilator",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 9297,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mm pav 11 coronary medicine structural heart|kahn health care pavilion",
-   "posting_id": "us-michigan-med-22e2eefbe3",
-   "id": "us-michigan-med-22e2eefbe3",
-   "title": "REGISTERED NURSE (MM PAV 11 - Coronary Medicine/Structural Heart )",
-   "employer": "Michigan Medicine",
-   "city": "Kahn Health Care Pavilion",
-   "url": "https://careers.umich.edu/job_detail/285144/registered-nurse-mm-pav-11-coronary-medicinestructural-heart",
-   "posted": "2026-12-06",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nclex",
-    "edu_bsn",
-    "soft_shift"
-   ],
-   "chars": 8719,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse university hospital 5b medical surgical unit|ann arbor",
-   "posting_id": "us-michigan-med-89063bc930",
-   "id": "us-michigan-med-89063bc930",
-   "title": "REGISTERED NURSE: University Hospital (5B Medical/Surgical Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/284517/registered-nurse-university-hospital-5b-medicalsurgical-unit",
-   "posted": "2026-12-06",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nclex",
-    "edu_bsn",
-    "soft_shift"
-   ],
-   "chars": 7397,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-8e362bb2f2",
-     "url": "https://careers.umich.edu/job_detail/285146/registered-nurse-university-hospital-5b-medicalsurgical-unit",
-     "posted": "2026-12-07"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse ambulatory care nurse resource pool medical specialties|ann arbor",
-   "posting_id": "us-michigan-med-fea89c2b32",
-   "id": "us-michigan-med-fea89c2b32",
-   "title": "REGISTERED NURSE (Ambulatory Care Nurse Resource Pool - Medical Specialties)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/284269/registered-nurse-ambulatory-care-nurse-resource-pool-medical-specialties",
-   "posted": "2026-12-06",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "sk_triage",
-    "soft_shift"
-   ],
-   "chars": 10115,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse cardiovascular center cardiovascular operating room|ann arbor",
-   "posting_id": "us-michigan-med-9d7400e928",
-   "id": "us-michigan-med-9d7400e928",
-   "title": "REGISTERED NURSE: Cardiovascular Center (Cardiovascular Operating Room )",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/283891/registered-nurse-cardiovascular-center-cardiovascular-operating-room",
-   "posted": "2026-12-06",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "cl_theatre",
-    "soft_shift"
-   ],
-   "chars": 6696,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|advanced practice professional contingent nurse practitioner d dan and betty kahn health care pavilion cardiac intensive critical care area|kahn health care pavilion",
-   "posting_id": "us-michigan-med-f6e56cf760",
-   "id": "us-michigan-med-f6e56cf760",
-   "title": "Advanced Practice Professional (Contingent) (Nurse Practitioner) D. Dan and Betty Kahn Health Care Pavilion: Cardiac Intensive Critical Care Area",
-   "employer": "Michigan Medicine",
-   "city": "Kahn Health Care Pavilion",
-   "url": "https://careers.umich.edu/job_detail/283601/advanced-practice-professional-contingent-nurse-practitioner-d-dan-and-betty-kahn",
-   "posted": "2026-12-06",
-   "spec": "icu",
-   "level": "entry",
-   "years": 5,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cl_icu",
-    "cl_cardiac",
-    "sk_medication"
-   ],
-   "chars": 10276,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mott childrens hospital pediatric intensive care unit|ann arbor",
-   "posting_id": "us-michigan-med-3aa65d3abe",
-   "id": "us-michigan-med-3aa65d3abe",
-   "title": "REGISTERED NURSE: Mott Childrens Hospital (Pediatric Intensive Care Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/279199/registered-nurse-mott-childrens-hospital-pediatric-intensive-care-unit",
-   "posted": "2026-12-06",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_pals",
-    "cl_icu",
-    "cl_paeds",
-    "sk_ventilator",
-    "soft_shift"
-   ],
-   "chars": 8743,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-52e3e38073",
-     "url": "https://careers.umich.edu/job_detail/279196/registered-nurse-mott-childrens-hospital-pediatric-intensive-care-unit",
-     "posted": "2026-11-22"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse d dan and betty kahn health care pavilion operating room|kahn health care pavilion",
-   "posting_id": "us-michigan-med-9eed17e972",
-   "id": "us-michigan-med-9eed17e972",
-   "title": "REGISTERED NURSE- D. Dan and Betty Kahn Health Care Pavilion-Operating Room",
-   "employer": "Michigan Medicine",
-   "city": "Kahn Health Care Pavilion",
-   "url": "https://careers.umich.edu/job_detail/278623/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-operating-room",
-   "posted": "2026-12-06",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "cl_theatre",
-    "soft_shift"
-   ],
-   "chars": 7884,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5747,36 +5952,6 @@
    "chars": 2919,
    "text_source": "advert body",
    "cv_indexable": true
-  },
-  {
-   "key": "US|mayo clinic|registered nurse general operating room rn|jacksonville",
-   "posting_id": "us-mayo-clinic-5b409389c2",
-   "id": "us-mayo-clinic-5b409389c2",
-   "title": "Registered Nurse - General Operating Room - RN",
-   "employer": "Mayo Clinic",
-   "city": "Jacksonville",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/388294",
-   "posted": "2026-12-04",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "edu_bsn",
-    "cl_theatre",
-    "sk_emr"
-   ],
-   "chars": 3854,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-mayo-clinic-fb62ba67de",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/391857",
-     "posted": "2026-09-28"
-    }
-   ]
   },
   {
    "key": "US|mayo clinic|nurse administrator acute and emergency psychiatry|rochester",
@@ -6556,6 +6731,213 @@
    "cv_indexable": true
   },
   {
+   "key": "US|michigan medicine|registered nurse mott childrens hospital 10w pediatric cardio thoracic intensive care unit|ann arbor",
+   "posting_id": "us-michigan-med-9231b39f3f",
+   "id": "us-michigan-med-9231b39f3f",
+   "title": "REGISTERED NURSE(Mott Childrens Hospital-10W, Pediatric Cardio Thoracic Intensive Care Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286508/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+   "posted": "2026-12-04",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_acls",
+    "cert_pals",
+    "edu_bsn",
+    "cl_icu",
+    "cl_paeds",
+    "soft_shift"
+   ],
+   "chars": 8659,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-875073601a",
+     "url": "https://careers.umich.edu/job_detail/286511/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-04"
+    },
+    {
+     "id": "us-michigan-med-1305023a31",
+     "url": "https://careers.umich.edu/job_detail/286499/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-04"
+    },
+    {
+     "id": "us-michigan-med-e9779cf3c2",
+     "url": "https://careers.umich.edu/job_detail/286504/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|registered nurse mott childrens hospital 10w pediatric cardio thoracic intensive care unit|ann arbor",
+   "posting_id": "us-michigan-med-875073601a",
+   "id": "us-michigan-med-875073601a",
+   "title": "REGISTERED NURSE(Mott Childrens Hospital-10W, Pediatric Cardio Thoracic Intensive Care Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286511/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+   "posted": "2026-12-04",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_acls",
+    "cert_pals",
+    "edu_bsn",
+    "cl_icu",
+    "cl_paeds",
+    "soft_shift"
+   ],
+   "chars": 8659,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-9231b39f3f",
+     "url": "https://careers.umich.edu/job_detail/286508/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-04"
+    },
+    {
+     "id": "us-michigan-med-1305023a31",
+     "url": "https://careers.umich.edu/job_detail/286499/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-04"
+    },
+    {
+     "id": "us-michigan-med-e9779cf3c2",
+     "url": "https://careers.umich.edu/job_detail/286504/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|registered nurse mott childrens hospital 10w pediatric cardio thoracic intensive care unit|ann arbor",
+   "posting_id": "us-michigan-med-1305023a31",
+   "id": "us-michigan-med-1305023a31",
+   "title": "REGISTERED NURSE(Mott Childrens Hospital-10W, Pediatric Cardio Thoracic Intensive Care Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286499/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+   "posted": "2026-12-04",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_acls",
+    "cert_pals",
+    "edu_bsn",
+    "cl_icu",
+    "cl_paeds",
+    "soft_shift"
+   ],
+   "chars": 8659,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-9231b39f3f",
+     "url": "https://careers.umich.edu/job_detail/286508/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-04"
+    },
+    {
+     "id": "us-michigan-med-875073601a",
+     "url": "https://careers.umich.edu/job_detail/286511/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-04"
+    },
+    {
+     "id": "us-michigan-med-e9779cf3c2",
+     "url": "https://careers.umich.edu/job_detail/286504/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|advanced practice professional nurse practitioner interventional cardiology cpu cath lab procedural role|ann arbor",
+   "posting_id": "us-michigan-med-382a9de15d",
+   "id": "us-michigan-med-382a9de15d",
+   "title": "Advanced Practice Professional (Nurse Practitioner) Interventional Cardiology (CPU Cath Lab Procedural Role)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286500/advanced-practice-professional-nurse-practitioner-interventional-cardiology-cpu",
+   "posted": "2026-12-04",
+   "spec": "periop_other",
+   "level": "entry",
+   "years": 5,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "cl_cardiac",
+    "sk_triage"
+   ],
+   "chars": 12135,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse mott childrens hospital 10w pediatric cardio thoracic intensive care unit|ann arbor",
+   "posting_id": "us-michigan-med-e9779cf3c2",
+   "id": "us-michigan-med-e9779cf3c2",
+   "title": "REGISTERED NURSE(Mott Childrens Hospital-10W, Pediatric Cardio Thoracic Intensive Care Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286504/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+   "posted": "2026-12-04",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_acls",
+    "cert_pals",
+    "edu_bsn",
+    "cl_icu",
+    "cl_paeds",
+    "soft_shift"
+   ],
+   "chars": 8659,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-9231b39f3f",
+     "url": "https://careers.umich.edu/job_detail/286508/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-04"
+    },
+    {
+     "id": "us-michigan-med-875073601a",
+     "url": "https://careers.umich.edu/job_detail/286511/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-04"
+    },
+    {
+     "id": "us-michigan-med-1305023a31",
+     "url": "https://careers.umich.edu/job_detail/286499/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|registered nurse mott children s hospital central staffing resources pediatric acute care cluster|ann arbor",
+   "posting_id": "us-michigan-med-e673780771",
+   "id": "us-michigan-med-e673780771",
+   "title": "REGISTERED NURSE: Mott Children's Hospital (Central Staffing Resources, Pediatric Acute Care Cluster)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/285833/registered-nurse-mott-childrens-hospital-central-staffing-resources-pediatric",
+   "posted": "2026-12-04",
+   "spec": "paeds",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_bsn",
+    "cl_paeds",
+    "soft_shift"
+   ],
+   "chars": 8241,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "US|mayo clinic|family nurse practitioner or physician assistant family medicine|rochester",
    "posting_id": "us-mayo-clinic-a4a106cc00",
    "id": "us-mayo-clinic-a4a106cc00",
@@ -6612,34 +6994,6 @@
    "chars": 1383,
    "text_source": "advert body",
    "cv_indexable": true
-  },
-  {
-   "key": "US|mayo clinic|registered nurse cardiac main or rn|phoenix",
-   "posting_id": "us-mayo-clinic-4e84987f6b",
-   "id": "us-mayo-clinic-4e84987f6b",
-   "title": "Registered Nurse - Cardiac, Main OR - RN",
-   "employer": "Mayo Clinic",
-   "city": "Phoenix",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396125",
-   "posted": "2026-12-03",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 2763,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-mayo-clinic-1c8425c3ef",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/393549",
-     "posted": "2026-10-21"
-    }
-   ]
   },
   {
    "key": "US|mayo clinic|registered nurse ambulatory float pool rn|scottsdale",
@@ -7685,599 +8039,25 @@
    "cv_indexable": true
   },
   {
-   "key": "US|michigan medicine|registered nurse mott childrens hospital pediatric cardiology clinic and procedure area|ann arbor",
-   "posting_id": "us-michigan-med-8438ad4aac",
-   "id": "us-michigan-med-8438ad4aac",
-   "title": "REGISTERED NURSE (Mott Childrens Hospital- Pediatric Cardiology Clinic and Procedure Area)",
+   "key": "US|michigan medicine|registered nurse ambulatory care services rogel cancer center infusion clinic|ann arbor",
+   "posting_id": "us-michigan-med-7af2c583f7",
+   "id": "us-michigan-med-7af2c583f7",
+   "title": "REGISTERED NURSE: Ambulatory Care Services (Rogel Cancer Center Infusion Clinic)",
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286516/registered-nurse-mott-childrens-hospital-pediatric-cardiology-clinic-and",
-   "posted": "2026-12-03",
-   "spec": "paeds",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_pals",
-    "edu_bsn",
-    "cl_paeds",
-    "cl_cardiac",
-    "sk_triage",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 8416,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mott children s hospital 11 west pediatric congenital heart unit|ann arbor",
-   "posting_id": "us-michigan-med-2137be8d11",
-   "id": "us-michigan-med-2137be8d11",
-   "title": "REGISTERED NURSE (Mott Children's Hospital- 11 West, Pediatric Congenital Heart Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286520/registered-nurse-mott-childrens-hospital-11-west-pediatric-congenital-heart-unit",
-   "posted": "2026-12-03",
-   "spec": "paeds",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_pals",
-    "edu_bsn",
-    "cl_paeds",
-    "soft_shift"
-   ],
-   "chars": 7614,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mott childrens hospital 10w pediatric cardio thoracic intensive care unit|ann arbor",
-   "posting_id": "us-michigan-med-9231b39f3f",
-   "id": "us-michigan-med-9231b39f3f",
-   "title": "REGISTERED NURSE(Mott Childrens Hospital-10W, Pediatric Cardio Thoracic Intensive Care Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286508/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-   "posted": "2026-12-03",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "cert_pals",
-    "edu_bsn",
-    "cl_icu",
-    "cl_paeds",
-    "soft_shift"
-   ],
-   "chars": 8659,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-875073601a",
-     "url": "https://careers.umich.edu/job_detail/286511/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-1305023a31",
-     "url": "https://careers.umich.edu/job_detail/286499/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-e9779cf3c2",
-     "url": "https://careers.umich.edu/job_detail/286504/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mott childrens hospital 10w pediatric cardio thoracic intensive care unit|ann arbor",
-   "posting_id": "us-michigan-med-875073601a",
-   "id": "us-michigan-med-875073601a",
-   "title": "REGISTERED NURSE(Mott Childrens Hospital-10W, Pediatric Cardio Thoracic Intensive Care Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286511/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-   "posted": "2026-12-03",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "cert_pals",
-    "edu_bsn",
-    "cl_icu",
-    "cl_paeds",
-    "soft_shift"
-   ],
-   "chars": 8659,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-9231b39f3f",
-     "url": "https://careers.umich.edu/job_detail/286508/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-1305023a31",
-     "url": "https://careers.umich.edu/job_detail/286499/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-e9779cf3c2",
-     "url": "https://careers.umich.edu/job_detail/286504/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse university hospital central staffing resources adult general care cluster|ann arbor",
-   "posting_id": "us-michigan-med-c3b9dd026d",
-   "id": "us-michigan-med-c3b9dd026d",
-   "title": "REGISTERED NURSE: University Hospital (Central Staffing Resources, Adult General Care Cluster)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286495/registered-nurse-university-hospital-central-staffing-resources-adult-general",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "soft_shift"
-   ],
-   "chars": 7756,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mott childrens hospital 10w pediatric cardio thoracic intensive care unit|ann arbor",
-   "posting_id": "us-michigan-med-1305023a31",
-   "id": "us-michigan-med-1305023a31",
-   "title": "REGISTERED NURSE(Mott Childrens Hospital-10W, Pediatric Cardio Thoracic Intensive Care Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286499/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-   "posted": "2026-12-03",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "cert_pals",
-    "edu_bsn",
-    "cl_icu",
-    "cl_paeds",
-    "soft_shift"
-   ],
-   "chars": 8659,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-9231b39f3f",
-     "url": "https://careers.umich.edu/job_detail/286508/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-875073601a",
-     "url": "https://careers.umich.edu/job_detail/286511/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-e9779cf3c2",
-     "url": "https://careers.umich.edu/job_detail/286504/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mott childrens hospital 10w pediatric cardio thoracic intensive care unit|ann arbor",
-   "posting_id": "us-michigan-med-e9779cf3c2",
-   "id": "us-michigan-med-e9779cf3c2",
-   "title": "REGISTERED NURSE(Mott Childrens Hospital-10W, Pediatric Cardio Thoracic Intensive Care Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286504/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-   "posted": "2026-12-03",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "cert_pals",
-    "edu_bsn",
-    "cl_icu",
-    "cl_paeds",
-    "soft_shift"
-   ],
-   "chars": 8659,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-9231b39f3f",
-     "url": "https://careers.umich.edu/job_detail/286508/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-875073601a",
-     "url": "https://careers.umich.edu/job_detail/286511/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-1305023a31",
-     "url": "https://careers.umich.edu/job_detail/286499/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse cardiac procedures unit cath lab|ann arbor",
-   "posting_id": "us-michigan-med-0ebc367713",
-   "id": "us-michigan-med-0ebc367713",
-   "title": "REGISTERED NURSE (Cardiac Procedures Unit- Cath Lab)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286492/registered-nurse-cardiac-procedures-unit-cath-lab",
-   "posted": "2026-12-03",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": 3,
-   "items": [
-    "cert_acls",
-    "edu_bsn",
-    "cl_cardiac",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 8536,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-84eca8e321",
-     "url": "https://careers.umich.edu/job_detail/286494/registered-nurse-cardiac-procedures-unit-cath-lab",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse cardiac procedures unit cath lab|ann arbor",
-   "posting_id": "us-michigan-med-84eca8e321",
-   "id": "us-michigan-med-84eca8e321",
-   "title": "REGISTERED NURSE (Cardiac Procedures Unit- Cath Lab)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286494/registered-nurse-cardiac-procedures-unit-cath-lab",
-   "posted": "2026-12-03",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": 3,
-   "items": [
-    "cert_acls",
-    "edu_bsn",
-    "cl_cardiac",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 8536,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-0ebc367713",
-     "url": "https://careers.umich.edu/job_detail/286492/registered-nurse-cardiac-procedures-unit-cath-lab",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse d dan and betty kahn health care pavilion pav 12 adult cardiac telemetry stepdown unit|kahn health care pavilion",
-   "posting_id": "us-michigan-med-02b3de9e71",
-   "id": "us-michigan-med-02b3de9e71",
-   "title": "REGISTERED NURSE (D. Dan and Betty Kahn Health Care Pavilion: PAV 12 Adult Cardiac Telemetry/Stepdown unit)",
-   "employer": "Michigan Medicine",
-   "city": "Kahn Health Care Pavilion",
-   "url": "https://careers.umich.edu/job_detail/286472/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-pav-12-adult-cardiac",
-   "posted": "2026-12-03",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nclex",
-    "cert_acls",
-    "edu_bsn",
-    "cl_cardiac",
-    "soft_shift"
-   ],
-   "chars": 6619,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-0aefaf06a0",
-     "url": "https://careers.umich.edu/job_detail/286801/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-pav-12-adult-cardiac",
-     "posted": "2026-12-10"
-    },
-    {
-     "id": "us-michigan-med-5623ab42b8",
-     "url": "https://careers.umich.edu/job_detail/286469/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-pav-12-adult-cardiac",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse university hospital swat|ann arbor",
-   "posting_id": "us-michigan-med-8635fae3a9",
-   "id": "us-michigan-med-8635fae3a9",
-   "title": "REGISTERED NURSE: University Hospital (SWAT)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286473/registered-nurse-university-hospital-swat",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "cert_pals",
-    "edu_bsn",
-    "sk_triage",
-    "soft_shift"
-   ],
-   "chars": 8591,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse d dan and betty kahn healthcare pavilion level 12 cardiac intensive care unit|kahn health care pavilion",
-   "posting_id": "us-michigan-med-ea385e2f33",
-   "id": "us-michigan-med-ea385e2f33",
-   "title": "REGISTERED NURSE (D.Dan and Betty Kahn Healthcare Pavilion, Level 12, Cardiac Intensive Care Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Kahn Health Care Pavilion",
-   "url": "https://careers.umich.edu/job_detail/286474/registered-nurse-ddan-and-betty-kahn-healthcare-pavilion-level-12-cardiac",
-   "posted": "2026-12-03",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "cl_icu",
-    "cl_cardiac",
-    "sk_ventilator",
-    "soft_shift"
-   ],
-   "chars": 6583,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-f2277a141b",
-     "url": "https://careers.umich.edu/job_detail/286478/registered-nurse-ddan-and-betty-kahn-healthcare-pavilion-level-12-cardiac",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-e2b9f08bd7",
-     "url": "https://careers.umich.edu/job_detail/286479/registered-nurse-ddan-and-betty-kahn-healthcare-pavilion-level-12-cardiac",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse d dan and betty kahn healthcare pavilion level 12 cardiac intensive care unit|kahn health care pavilion",
-   "posting_id": "us-michigan-med-f2277a141b",
-   "id": "us-michigan-med-f2277a141b",
-   "title": "REGISTERED NURSE (D.Dan and Betty Kahn Healthcare Pavilion, Level 12, Cardiac Intensive Care Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Kahn Health Care Pavilion",
-   "url": "https://careers.umich.edu/job_detail/286478/registered-nurse-ddan-and-betty-kahn-healthcare-pavilion-level-12-cardiac",
-   "posted": "2026-12-03",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "cl_icu",
-    "cl_cardiac",
-    "sk_ventilator",
-    "soft_shift"
-   ],
-   "chars": 6583,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-ea385e2f33",
-     "url": "https://careers.umich.edu/job_detail/286474/registered-nurse-ddan-and-betty-kahn-healthcare-pavilion-level-12-cardiac",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-e2b9f08bd7",
-     "url": "https://careers.umich.edu/job_detail/286479/registered-nurse-ddan-and-betty-kahn-healthcare-pavilion-level-12-cardiac",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse d dan and betty kahn healthcare pavilion level 12 cardiac intensive care unit|kahn health care pavilion",
-   "posting_id": "us-michigan-med-e2b9f08bd7",
-   "id": "us-michigan-med-e2b9f08bd7",
-   "title": "REGISTERED NURSE (D.Dan and Betty Kahn Healthcare Pavilion, Level 12, Cardiac Intensive Care Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Kahn Health Care Pavilion",
-   "url": "https://careers.umich.edu/job_detail/286479/registered-nurse-ddan-and-betty-kahn-healthcare-pavilion-level-12-cardiac",
-   "posted": "2026-12-03",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "cl_icu",
-    "cl_cardiac",
-    "sk_ventilator",
-    "soft_shift"
-   ],
-   "chars": 6583,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-ea385e2f33",
-     "url": "https://careers.umich.edu/job_detail/286474/registered-nurse-ddan-and-betty-kahn-healthcare-pavilion-level-12-cardiac",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-f2277a141b",
-     "url": "https://careers.umich.edu/job_detail/286478/registered-nurse-ddan-and-betty-kahn-healthcare-pavilion-level-12-cardiac",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse cardiovascular center cvicu 5 telemetry|ann arbor",
-   "posting_id": "us-michigan-med-436d4e3835",
-   "id": "us-michigan-med-436d4e3835",
-   "title": "REGISTERED NURSE(Cardiovascular Center- CVICU-5 & Telemetry )",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286484/registered-nursecardiovascular-center-cvicu-5-telemetry",
-   "posted": "2026-12-03",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "edu_bsn",
-    "soft_shift"
-   ],
-   "chars": 7738,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse d dan and betty kahn health care pavilion pav 12 adult cardiac telemetry stepdown unit|kahn health care pavilion",
-   "posting_id": "us-michigan-med-5623ab42b8",
-   "id": "us-michigan-med-5623ab42b8",
-   "title": "REGISTERED NURSE (D. Dan and Betty Kahn Health Care Pavilion: PAV 12 Adult Cardiac Telemetry/Stepdown unit)",
-   "employer": "Michigan Medicine",
-   "city": "Kahn Health Care Pavilion",
-   "url": "https://careers.umich.edu/job_detail/286469/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-pav-12-adult-cardiac",
-   "posted": "2026-12-03",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nclex",
-    "cert_acls",
-    "edu_bsn",
-    "cl_cardiac",
-    "soft_shift"
-   ],
-   "chars": 6619,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-0aefaf06a0",
-     "url": "https://careers.umich.edu/job_detail/286801/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-pav-12-adult-cardiac",
-     "posted": "2026-12-10"
-    },
-    {
-     "id": "us-michigan-med-02b3de9e71",
-     "url": "https://careers.umich.edu/job_detail/286472/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-pav-12-adult-cardiac",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse ambulatory care services domino farms diabetes educator in the mend clinic|ann arbor",
-   "posting_id": "us-michigan-med-90f73db2a6",
-   "id": "us-michigan-med-90f73db2a6",
-   "title": "REGISTERED NURSE: Ambulatory Care Services (Domino Farms Diabetes Educator in the MEND Clinic)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286462/registered-nurse-ambulatory-care-services-domino-farms-diabetes-educator-mend",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "soft_shift"
-   ],
-   "chars": 9463,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse ambulatory care services dominos farms allergy clinic|ann arbor",
-   "posting_id": "us-michigan-med-19d103a855",
-   "id": "us-michigan-med-19d103a855",
-   "title": "REGISTERED NURSE - (Ambulatory Care Services, Dominos Farms Allergy Clinic)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286403/registered-nurse-ambulatory-care-services-dominos-farms-allergy-clinic",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "entry",
-   "years": 5,
-   "items": [
-    "edu_bsn",
-    "sk_triage",
-    "sk_wound",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 12768,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse ambulatory care services rogel cancer center maize team float|ann arbor",
-   "posting_id": "us-michigan-med-879d119ea5",
-   "id": "us-michigan-med-879d119ea5",
-   "title": "REGISTERED NURSE: Ambulatory Care Services (Rogel Cancer Center Maize Team Float)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286393/registered-nurse-ambulatory-care-services-rogel-cancer-center-maize-team-float",
+   "url": "https://careers.umich.edu/job_detail/285430/registered-nurse-ambulatory-care-services-rogel-cancer-center-infusion-clinic",
    "posted": "2026-12-03",
    "spec": "oncology",
    "level": "entry",
-   "years": 2,
-   "items": [
-    "edu_bsn",
-    "cl_oncology",
-    "sk_triage",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 8014,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mott children s hospital central staffing resources pediatric acute care cluster|ann arbor",
-   "posting_id": "us-michigan-med-e673780771",
-   "id": "us-michigan-med-e673780771",
-   "title": "REGISTERED NURSE: Mott Children's Hospital (Central Staffing Resources, Pediatric Acute Care Cluster)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/285833/registered-nurse-mott-childrens-hospital-central-staffing-resources-pediatric",
-   "posted": "2026-12-03",
-   "spec": "paeds",
-   "level": "entry",
    "years": null,
    "items": [
+    "cert_iv",
     "edu_bsn",
-    "cl_paeds",
+    "cl_oncology",
+    "sk_emr",
     "soft_shift"
    ],
-   "chars": 8241,
+   "chars": 8061,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9226,27 +9006,60 @@
    "cv_indexable": true
   },
   {
-   "key": "US|michigan medicine|registered nurse ambulatory care services rogel cancer center infusion clinic|ann arbor",
-   "posting_id": "us-michigan-med-7af2c583f7",
-   "id": "us-michigan-med-7af2c583f7",
-   "title": "REGISTERED NURSE: Ambulatory Care Services (Rogel Cancer Center Infusion Clinic)",
+   "key": "US|michigan medicine|registered nurse university hospital 5c adult medical surgical transplant and gi|ann arbor",
+   "posting_id": "us-michigan-med-8f493e8934",
+   "id": "us-michigan-med-8f493e8934",
+   "title": "REGISTERED NURSE: (University Hospital-5C, Adult Medical/Surgical, Transplant and GI)",
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/285430/registered-nurse-ambulatory-care-services-rogel-cancer-center-infusion-clinic",
+   "url": "https://careers.umich.edu/job_detail/285169/registered-nurse-university-hospital-5c-adult-medicalsurgical-transplant-and-gi",
    "posted": "2026-12-02",
-   "spec": "oncology",
+   "spec": "general",
    "level": "entry",
    "years": null,
    "items": [
-    "cert_iv",
+    "reg_nclex",
     "edu_bsn",
-    "cl_oncology",
-    "sk_emr",
     "soft_shift"
    ],
-   "chars": 8061,
+   "chars": 7392,
    "text_source": "advert body",
-   "cv_indexable": true
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-2b45fa2e4c",
+     "url": "https://careers.umich.edu/job_detail/285172/registered-nurse-university-hospital-5c-adult-medicalsurgical-transplant-and-gi",
+     "posted": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|registered nurse university hospital 5c adult medical surgical transplant and gi|ann arbor",
+   "posting_id": "us-michigan-med-2b45fa2e4c",
+   "id": "us-michigan-med-2b45fa2e4c",
+   "title": "REGISTERED NURSE: (University Hospital-5C, Adult Medical/Surgical, Transplant and GI)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/285172/registered-nurse-university-hospital-5c-adult-medicalsurgical-transplant-and-gi",
+   "posted": "2026-12-02",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nclex",
+    "edu_bsn",
+    "soft_shift"
+   ],
+   "chars": 7392,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-8f493e8934",
+     "url": "https://careers.umich.edu/job_detail/285169/registered-nurse-university-hospital-5c-adult-medicalsurgical-transplant-and-gi",
+     "posted": "2026-12-02"
+    }
+   ]
   },
   {
    "key": "US|mayo clinic|registered nurse orthopedics rn|phoenix",
@@ -9307,7 +9120,14 @@
    "items": [],
    "chars": 1057,
    "text_source": "advert body",
-   "cv_indexable": true
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-mayo-clinic-8a3e79a51b",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397759",
+     "posted": "2026-12-11"
+    }
+   ]
   },
   {
    "key": "US|chs|registered nurse er|naples",
@@ -9930,13 +9750,13 @@
    "cv_indexable": true
   },
   {
-   "key": "US|michigan medicine|registered nurse university hospital 5c adult medical surgical transplant and gi|ann arbor",
-   "posting_id": "us-michigan-med-8f493e8934",
-   "id": "us-michigan-med-8f493e8934",
-   "title": "REGISTERED NURSE: (University Hospital-5C, Adult Medical/Surgical, Transplant and GI)",
+   "key": "US|michigan medicine|registered nurse d dan and betty kahn health care pavilion otolaryngology oral surgery spine and vascular|kahn health care pavilion",
+   "posting_id": "us-michigan-med-264cc45470",
+   "id": "us-michigan-med-264cc45470",
+   "title": "REGISTERED NURSE- D. Dan and Betty Kahn Health Care Pavilion: Otolaryngology, Oral Surgery, Spine, and Vascular",
    "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/285169/registered-nurse-university-hospital-5c-adult-medicalsurgical-transplant-and-gi",
+   "city": "Kahn Health Care Pavilion",
+   "url": "https://careers.umich.edu/job_detail/285307/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-otolaryngology-oral",
    "posted": "2026-12-01",
    "spec": "general",
    "level": "entry",
@@ -9946,44 +9766,9 @@
     "edu_bsn",
     "soft_shift"
    ],
-   "chars": 7392,
+   "chars": 7571,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-2b45fa2e4c",
-     "url": "https://careers.umich.edu/job_detail/285172/registered-nurse-university-hospital-5c-adult-medicalsurgical-transplant-and-gi",
-     "posted": "2026-12-01"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse university hospital 5c adult medical surgical transplant and gi|ann arbor",
-   "posting_id": "us-michigan-med-2b45fa2e4c",
-   "id": "us-michigan-med-2b45fa2e4c",
-   "title": "REGISTERED NURSE: (University Hospital-5C, Adult Medical/Surgical, Transplant and GI)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/285172/registered-nurse-university-hospital-5c-adult-medicalsurgical-transplant-and-gi",
-   "posted": "2026-12-01",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nclex",
-    "edu_bsn",
-    "soft_shift"
-   ],
-   "chars": 7392,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-8f493e8934",
-     "url": "https://careers.umich.edu/job_detail/285169/registered-nurse-university-hospital-5c-adult-medicalsurgical-transplant-and-gi",
-     "posted": "2026-12-01"
-    }
-   ]
+   "cv_indexable": true
   },
   {
    "key": "US|mayo clinic|nurse manager smop rdt ssou|rochester",
@@ -10815,27 +10600,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|michigan medicine|registered nurse d dan and betty kahn health care pavilion otolaryngology oral surgery spine and vascular|kahn health care pavilion",
-   "posting_id": "us-michigan-med-264cc45470",
-   "id": "us-michigan-med-264cc45470",
-   "title": "REGISTERED NURSE- D. Dan and Betty Kahn Health Care Pavilion: Otolaryngology, Oral Surgery, Spine, and Vascular",
-   "employer": "Michigan Medicine",
-   "city": "Kahn Health Care Pavilion",
-   "url": "https://careers.umich.edu/job_detail/285307/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-otolaryngology-oral",
-   "posted": "2026-11-30",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nclex",
-    "edu_bsn",
-    "soft_shift"
-   ],
-   "chars": 7571,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|michigan medicine|nursing supervisor ambulatory care services specialty clinics|ann arbor",
    "posting_id": "us-michigan-med-562a22d685",
    "id": "us-michigan-med-562a22d685",
@@ -10843,7 +10607,7 @@
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
    "url": "https://careers.umich.edu/job_detail/284214/nursing-supervisor-ambulatory-care-services-specialty-clinics",
-   "posted": "2026-11-29",
+   "posted": "2026-11-30",
    "spec": "general",
    "level": "advanced",
    "years": 2,
@@ -10860,31 +10624,9 @@
     {
      "id": "us-michigan-med-ada71031a3",
      "url": "https://careers.umich.edu/job_detail/286845/nursing-supervisor-ambulatory-care-services-specialty-clinics",
-     "posted": "2026-12-10"
+     "posted": "2026-12-11"
     }
    ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse ambulatory care services c w mott hospital ipop unit|ann arbor",
-   "posting_id": "us-michigan-med-b64c07bf5e",
-   "id": "us-michigan-med-b64c07bf5e",
-   "title": "Registered Nurse: Ambulatory Care Services (C & W Mott Hospital IPOP Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/283184/registered-nurse-ambulatory-care-services-c-w-mott-hospital-ipop-unit",
-   "posted": "2026-11-29",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_iv",
-    "edu_bsn",
-    "sk_triage",
-    "soft_shift"
-   ],
-   "chars": 9606,
-   "text_source": "advert body",
-   "cv_indexable": true
   },
   {
    "key": "US|michigan medicine|registered nurse ambulatory care services c w mott hospital otec rn|ann arbor",
@@ -10894,7 +10636,7 @@
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
    "url": "https://careers.umich.edu/job_detail/283191/registered-nurse-ambulatory-care-services-c-w-mott-hospital-otec-rn",
-   "posted": "2026-11-29",
+   "posted": "2026-11-30",
    "spec": "general",
    "level": "entry",
    "years": null,
@@ -10909,7 +10651,7 @@
     {
      "id": "us-michigan-med-e7b8135078",
      "url": "https://careers.umich.edu/job_detail/283192/registered-nurse-ambulatory-care-services-c-w-mott-hospital-otec-rn",
-     "posted": "2026-11-29"
+     "posted": "2026-11-30"
     }
    ]
   },
@@ -10921,7 +10663,7 @@
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
    "url": "https://careers.umich.edu/job_detail/283192/registered-nurse-ambulatory-care-services-c-w-mott-hospital-otec-rn",
-   "posted": "2026-11-29",
+   "posted": "2026-11-30",
    "spec": "general",
    "level": "entry",
    "years": null,
@@ -10936,9 +10678,31 @@
     {
      "id": "us-michigan-med-5ba8dd32aa",
      "url": "https://careers.umich.edu/job_detail/283191/registered-nurse-ambulatory-care-services-c-w-mott-hospital-otec-rn",
-     "posted": "2026-11-29"
+     "posted": "2026-11-30"
     }
    ]
+  },
+  {
+   "key": "US|michigan medicine|registered nurse ambulatory care services c w mott hospital ipop unit|ann arbor",
+   "posting_id": "us-michigan-med-b64c07bf5e",
+   "id": "us-michigan-med-b64c07bf5e",
+   "title": "Registered Nurse: Ambulatory Care Services (C & W Mott Hospital IPOP Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/283184/registered-nurse-ambulatory-care-services-c-w-mott-hospital-ipop-unit",
+   "posted": "2026-11-30",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_iv",
+    "edu_bsn",
+    "sk_triage",
+    "soft_shift"
+   ],
+   "chars": 9606,
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "US|michigan medicine|nurse anesthetist crna temp position|ann arbor",
@@ -10948,7 +10712,7 @@
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
    "url": "https://careers.umich.edu/job_detail/278307/nurse-anesthetist-crna-temp-position",
-   "posted": "2026-11-29",
+   "posted": "2026-11-30",
    "spec": "theatre",
    "level": "entry",
    "years": null,
@@ -12763,7 +12527,7 @@
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
    "url": "https://careers.umich.edu/job_detail/286054/nursing-asst-temp",
-   "posted": "2026-11-22",
+   "posted": "2026-11-23",
    "spec": "general",
    "level": "entry",
    "years": 1,
@@ -12786,7 +12550,7 @@
    "employer": "Michigan Medicine",
    "city": "Kahn Health Care Pavilion",
    "url": "https://careers.umich.edu/job_detail/285692/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-   "posted": "2026-11-22",
+   "posted": "2026-11-23",
    "spec": "icu",
    "level": "entry",
    "years": null,
@@ -12803,17 +12567,17 @@
     {
      "id": "us-michigan-med-5f3ae2f91b",
      "url": "https://careers.umich.edu/job_detail/281149/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-     "posted": "2026-12-07"
+     "posted": "2026-12-08"
     },
     {
      "id": "us-michigan-med-fc657b6b5f",
      "url": "https://careers.umich.edu/job_detail/284951/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-     "posted": "2026-11-22"
+     "posted": "2026-11-23"
     },
     {
      "id": "us-michigan-med-ad90e4c675",
      "url": "https://careers.umich.edu/job_detail/276608/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-     "posted": "2026-11-22"
+     "posted": "2026-11-23"
     }
    ]
   },
@@ -12825,7 +12589,7 @@
    "employer": "Michigan Medicine",
    "city": "Kahn Health Care Pavilion",
    "url": "https://careers.umich.edu/job_detail/284951/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-   "posted": "2026-11-22",
+   "posted": "2026-11-23",
    "spec": "icu",
    "level": "entry",
    "years": null,
@@ -12842,17 +12606,17 @@
     {
      "id": "us-michigan-med-5f3ae2f91b",
      "url": "https://careers.umich.edu/job_detail/281149/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-     "posted": "2026-12-07"
+     "posted": "2026-12-08"
     },
     {
      "id": "us-michigan-med-bca8b87083",
      "url": "https://careers.umich.edu/job_detail/285692/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-     "posted": "2026-11-22"
+     "posted": "2026-11-23"
     },
     {
      "id": "us-michigan-med-ad90e4c675",
      "url": "https://careers.umich.edu/job_detail/276608/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-     "posted": "2026-11-22"
+     "posted": "2026-11-23"
     }
    ]
   },
@@ -12864,7 +12628,7 @@
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
    "url": "https://careers.umich.edu/job_detail/279196/registered-nurse-mott-childrens-hospital-pediatric-intensive-care-unit",
-   "posted": "2026-11-22",
+   "posted": "2026-11-23",
    "spec": "icu",
    "level": "entry",
    "years": null,
@@ -12882,7 +12646,7 @@
     {
      "id": "us-michigan-med-3aa65d3abe",
      "url": "https://careers.umich.edu/job_detail/279199/registered-nurse-mott-childrens-hospital-pediatric-intensive-care-unit",
-     "posted": "2026-12-06"
+     "posted": "2026-12-07"
     }
    ]
   },
@@ -12894,7 +12658,7 @@
    "employer": "Michigan Medicine",
    "city": "Kahn Health Care Pavilion",
    "url": "https://careers.umich.edu/job_detail/276608/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-   "posted": "2026-11-22",
+   "posted": "2026-11-23",
    "spec": "icu",
    "level": "entry",
    "years": null,
@@ -12911,17 +12675,17 @@
     {
      "id": "us-michigan-med-5f3ae2f91b",
      "url": "https://careers.umich.edu/job_detail/281149/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-     "posted": "2026-12-07"
+     "posted": "2026-12-08"
     },
     {
      "id": "us-michigan-med-bca8b87083",
      "url": "https://careers.umich.edu/job_detail/285692/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-     "posted": "2026-11-22"
+     "posted": "2026-11-23"
     },
     {
      "id": "us-michigan-med-fc657b6b5f",
      "url": "https://careers.umich.edu/job_detail/284951/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-neuro-critical-care",
-     "posted": "2026-11-22"
+     "posted": "2026-11-23"
     }
    ]
   },
@@ -13459,6 +13223,29 @@
     "sk_emr"
    ],
    "chars": 5382,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|certified nurse midwife associate staff temporary|ann arbor",
+   "posting_id": "us-michigan-med-1754c2d01f",
+   "id": "us-michigan-med-1754c2d01f",
+   "title": "Certified Nurse Midwife, Associate Staff (Temporary)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286063/certified-nurse-midwife-associate-staff-temporary",
+   "posted": "2026-11-20",
+   "spec": "maternity",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "edu_bsn",
+    "edu_masters",
+    "cl_midwifery",
+    "sk_triage"
+   ],
+   "chars": 8320,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -14285,53 +14072,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|michigan medicine|certified nurse midwife associate staff temporary|ann arbor",
-   "posting_id": "us-michigan-med-1754c2d01f",
-   "id": "us-michigan-med-1754c2d01f",
-   "title": "Certified Nurse Midwife, Associate Staff (Temporary)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286063/certified-nurse-midwife-associate-staff-temporary",
-   "posted": "2026-11-19",
-   "spec": "maternity",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "edu_bsn",
-    "edu_masters",
-    "cl_midwifery",
-    "sk_triage"
-   ],
-   "chars": 8320,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mott childrens hospital childrens emergency services|ann arbor",
-   "posting_id": "us-michigan-med-97f0196a3d",
-   "id": "us-michigan-med-97f0196a3d",
-   "title": "REGISTERED NURSE: Mott Childrens Hospital (Childrens Emergency Services)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/285966/registered-nurse-mott-childrens-hospital-childrens-emergency-services",
-   "posted": "2026-11-19",
-   "spec": "ed",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "cert_pals",
-    "edu_bsn",
-    "cl_ed",
-    "cl_paeds",
-    "soft_shift"
-   ],
-   "chars": 9084,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|mayo clinic|registered nurse urology operating room rn|jacksonville",
    "posting_id": "us-mayo-clinic-51f9c4716d",
    "id": "us-mayo-clinic-51f9c4716d",
@@ -14459,35 +14199,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|mayo clinic|registered nurse pre post short stay rn|eau claire",
-   "posting_id": "us-mayo-clinic-d4fcc7419d",
-   "id": "us-mayo-clinic-d4fcc7419d",
-   "title": "Registered Nurse - Pre/Post/Short Stay - RN",
-   "employer": "Mayo Clinic",
-   "city": "Eau Claire",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/395863",
-   "posted": "2026-11-18",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 2950,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-mayo-clinic-e033857009",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/395276",
-     "posted": "2026-11-11"
-    }
-   ]
-  },
-  {
    "key": "US|mayo clinic|nurse practitioner or physician assistant solid organ transplant|rochester",
    "posting_id": "us-mayo-clinic-b910d1898a",
    "id": "us-mayo-clinic-b910d1898a",
@@ -14507,34 +14218,6 @@
     "sk_medication"
    ],
    "chars": 5113,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|registered nurse or part time grandview orthopedic surgery center|birmingham",
-   "posting_id": "us-chs-a161613492",
-   "id": "us-chs-a161613492",
-   "title": "Registered Nurse - OR - Part - Time - Grandview Orthopedic Surgery Center",
-   "employer": "CHS",
-   "city": "Birmingham",
-   "url": "https://jobs.chs.net/jobs/registered-nurse-or-part-time-grandview-orthopedic-surgery-center-birmingham-al-171233-jobs--nursing--",
-   "posted": "2026-11-18",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "cl_ortho",
-    "sk_ventilator",
-    "sk_triage",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 14768,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -15521,6 +15204,52 @@
    "cv_indexable": true
   },
   {
+   "key": "US|michigan medicine|nurse anesthetist mott children s hospital|ann arbor",
+   "posting_id": "us-michigan-med-066d314ce8",
+   "id": "us-michigan-med-066d314ce8",
+   "title": "NURSE ANESTHETIST (Mott Children's Hospital)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284727/nurse-anesthetist-mott-childrens-hospital",
+   "posted": "2026-11-17",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "cert_pals",
+    "cl_theatre",
+    "cl_paeds"
+   ],
+   "chars": 7431,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse crna internship mott children s hospital|ann arbor",
+   "posting_id": "us-michigan-med-934eb081e1",
+   "id": "us-michigan-med-934eb081e1",
+   "title": "REGISTERED NURSE - CRNA Internship: Mott Children's Hospital",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284733/registered-nurse-crna-internship-mott-childrens-hospital",
+   "posted": "2026-11-17",
+   "spec": "paeds",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "cert_pals",
+    "cl_paeds",
+    "soft_shift"
+   ],
+   "chars": 10479,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "US|chs|registered nurse er|statesboro",
    "posting_id": "us-chs-517078fe02",
    "id": "us-chs-517078fe02",
@@ -16288,52 +16017,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|michigan medicine|nurse anesthetist mott children s hospital|ann arbor",
-   "posting_id": "us-michigan-med-066d314ce8",
-   "id": "us-michigan-med-066d314ce8",
-   "title": "NURSE ANESTHETIST (Mott Children's Hospital)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/284727/nurse-anesthetist-mott-childrens-hospital",
-   "posted": "2026-11-16",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cl_theatre",
-    "cl_paeds"
-   ],
-   "chars": 7431,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse crna internship mott children s hospital|ann arbor",
-   "posting_id": "us-michigan-med-934eb081e1",
-   "id": "us-michigan-med-934eb081e1",
-   "title": "REGISTERED NURSE - CRNA Internship: Mott Children's Hospital",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/284733/registered-nurse-crna-internship-mott-childrens-hospital",
-   "posted": "2026-11-16",
-   "spec": "paeds",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cl_paeds",
-    "soft_shift"
-   ],
-   "chars": 10479,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|michigan medicine|nurse anesthetist crna|ann arbor",
    "posting_id": "us-michigan-med-4caa329f78",
    "id": "us-michigan-med-4caa329f78",
@@ -16341,7 +16024,7 @@
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
    "url": "https://careers.umich.edu/job_detail/280571/nurse-anesthetist-crna",
-   "posted": "2026-11-15",
+   "posted": "2026-11-16",
    "spec": "theatre",
    "level": "entry",
    "years": 1,
@@ -16359,7 +16042,7 @@
     {
      "id": "us-michigan-med-57549c41bf",
      "url": "https://careers.umich.edu/job_detail/272488/nurse-anesthetist-crna",
-     "posted": "2026-11-08"
+     "posted": "2026-11-09"
     }
    ]
   },
@@ -17426,9 +17109,9 @@
    "cv_indexable": true,
    "also": [
     {
-     "id": "us-mayo-clinic-d4fcc7419d",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/395863",
-     "posted": "2026-11-18"
+     "id": "us-mayo-clinic-e618563a60",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397801",
+     "posted": "2026-12-11"
     }
    ]
   },
@@ -18340,26 +18023,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|michigan medicine|chief nurse anesthetist|ann arbor",
-   "posting_id": "us-michigan-med-4099670438",
-   "id": "us-michigan-med-4099670438",
-   "title": "CHIEF NURSE ANESTHETIST",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/285593/chief-nurse-anesthetist",
-   "posted": "2026-11-10",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "cl_theatre"
-   ],
-   "chars": 7432,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|mayo clinic|nurse practitioner or physician assistant orthopedic spine|rochester",
    "posting_id": "us-mayo-clinic-ca02c8eb83",
    "id": "us-mayo-clinic-ca02c8eb83",
@@ -18908,7 +18571,7 @@
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
    "url": "https://careers.umich.edu/job_detail/278309/registered-nurse-crna-internship",
-   "posted": "2026-11-08",
+   "posted": "2026-11-09",
    "spec": "general",
    "level": "entry",
    "years": 1,
@@ -18931,7 +18594,7 @@
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
    "url": "https://careers.umich.edu/job_detail/272488/nurse-anesthetist-crna",
-   "posted": "2026-11-08",
+   "posted": "2026-11-09",
    "spec": "theatre",
    "level": "entry",
    "years": 1,
@@ -18949,7 +18612,7 @@
     {
      "id": "us-michigan-med-4caa329f78",
      "url": "https://careers.umich.edu/job_detail/280571/nurse-anesthetist-crna",
-     "posted": "2026-11-15"
+     "posted": "2026-11-16"
     }
    ]
   },
@@ -20057,26 +19720,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|mayo clinic|licensed practical nurse general internal medicine executive health lpn|rochester",
-   "posting_id": "us-mayo-clinic-e2c38d95a8",
-   "id": "us-mayo-clinic-e2c38d95a8",
-   "title": "Licensed Practical Nurse - General Internal Medicine Executive Health - LPN",
-   "employer": "Mayo Clinic",
-   "city": "Rochester",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/394961",
-   "posted": "2026-11-04",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "sk_medication"
-   ],
-   "chars": 3536,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|mayo clinic|registered nurse colorectal gyn ms nights rn|phoenix",
    "posting_id": "us-mayo-clinic-2b3bd17f2d",
    "id": "us-mayo-clinic-2b3bd17f2d",
@@ -20230,27 +19873,6 @@
     "sk_emr"
    ],
    "chars": 2347,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|mayo clinic|care coordinator individualized health services charter house senior living rn|rochester",
-   "posting_id": "us-mayo-clinic-0fd3e9f196",
-   "id": "us-mayo-clinic-0fd3e9f196",
-   "title": "Care Coordinator – Individualized Health Services, Charter House Senior Living - RN",
-   "employer": "Mayo Clinic",
-   "city": "Rochester",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/394896",
-   "posted": "2026-11-04",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "edu_bsn",
-    "sk_wound"
-   ],
-   "chars": 6378,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -21863,31 +21485,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|mayo clinic|registered nurse cath lab prep and recovery rn|jacksonville",
-   "posting_id": "us-mayo-clinic-c42ff83dbd",
-   "id": "us-mayo-clinic-c42ff83dbd",
-   "title": "Registered Nurse - Cath Lab Prep and Recovery - RN",
-   "employer": "Mayo Clinic",
-   "city": "Jacksonville",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/394196",
-   "posted": "2026-10-29",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "cert_acls",
-    "cert_infection",
-    "edu_bsn",
-    "sk_emr",
-    "sk_medication"
-   ],
-   "chars": 3638,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|mayo clinic|registered nurse campus emergency response team rn|jacksonville",
    "posting_id": "us-mayo-clinic-5dbdfc26f5",
    "id": "us-mayo-clinic-5dbdfc26f5",
@@ -22598,30 +22195,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|mayo clinic|nurse practitioner or physician assistant neonatal|rochester",
-   "posting_id": "us-mayo-clinic-f68af454bf",
-   "id": "us-mayo-clinic-f68af454bf",
-   "title": "Nurse Practitioner or Physician Assistant - Neonatal",
-   "employer": "Mayo Clinic",
-   "city": "Rochester",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/394539",
-   "posted": "2026-10-27",
-   "spec": "paeds",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_iv",
-    "cl_paeds",
-    "cl_nicu",
-    "sk_ventilator"
-   ],
-   "chars": 3302,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|mayo clinic|nurse practitioner or physician assistant hospital internal medicine|rochester",
    "posting_id": "us-mayo-clinic-6706ec4a3e",
    "id": "us-mayo-clinic-6706ec4a3e",
@@ -23223,7 +22796,7 @@
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
    "url": "https://careers.umich.edu/job_detail/278598/registered-nurse-university-hospital-adult-emergency-services",
-   "posted": "2026-10-25",
+   "posted": "2026-10-26",
    "spec": "ed",
    "level": "entry",
    "years": null,
@@ -23641,6 +23214,136 @@
    "cv_indexable": true
   },
   {
+   "key": "US|michigan medicine|neonatal nurse practitioner nnp neonatal intensive care unit nicu|ann arbor",
+   "posting_id": "us-michigan-med-e5a6adf2ca",
+   "id": "us-michigan-med-e5a6adf2ca",
+   "title": "Neonatal Nurse Practitioner (NNP) Neonatal Intensive Care Unit (NICU)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284781/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+   "posted": "2026-10-23",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "cert_iv",
+    "cl_icu",
+    "cl_paeds",
+    "cl_nicu",
+    "sk_medication"
+   ],
+   "chars": 9122,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-e818bfd32a",
+     "url": "https://careers.umich.edu/job_detail/284775/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+     "posted": "2026-10-23"
+    },
+    {
+     "id": "us-michigan-med-68bc86888a",
+     "url": "https://careers.umich.edu/job_detail/284778/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+     "posted": "2026-10-23"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|neonatal nurse practitioner nnp neonatal intensive care unit nicu|ann arbor",
+   "posting_id": "us-michigan-med-e818bfd32a",
+   "id": "us-michigan-med-e818bfd32a",
+   "title": "Neonatal Nurse Practitioner (NNP) Neonatal Intensive Care Unit (NICU)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284775/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+   "posted": "2026-10-23",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "cert_iv",
+    "cl_icu",
+    "cl_paeds",
+    "cl_nicu",
+    "sk_medication"
+   ],
+   "chars": 9122,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-e5a6adf2ca",
+     "url": "https://careers.umich.edu/job_detail/284781/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+     "posted": "2026-10-23"
+    },
+    {
+     "id": "us-michigan-med-68bc86888a",
+     "url": "https://careers.umich.edu/job_detail/284778/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+     "posted": "2026-10-23"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|registered nurse neonatal nurse practitioner nnp internship neonatal intensive care unit nicu|ann arbor",
+   "posting_id": "us-michigan-med-2261f06990",
+   "id": "us-michigan-med-2261f06990",
+   "title": "REGISTERED NURSE - Neonatal Nurse Practitioner NNP Internship - Neonatal Intensive Care Unit (NICU)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284777/registered-nurse-neonatal-nurse-practitioner-nnp-internship-neonatal-intensive",
+   "posted": "2026-10-23",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_icu",
+    "cl_paeds",
+    "cl_nicu",
+    "soft_shift"
+   ],
+   "chars": 8615,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|neonatal nurse practitioner nnp neonatal intensive care unit nicu|ann arbor",
+   "posting_id": "us-michigan-med-68bc86888a",
+   "id": "us-michigan-med-68bc86888a",
+   "title": "Neonatal Nurse Practitioner (NNP) Neonatal Intensive Care Unit (NICU)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284778/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+   "posted": "2026-10-23",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "cert_iv",
+    "cl_icu",
+    "cl_paeds",
+    "cl_nicu",
+    "sk_medication"
+   ],
+   "chars": 9122,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-e5a6adf2ca",
+     "url": "https://careers.umich.edu/job_detail/284781/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+     "posted": "2026-10-23"
+    },
+    {
+     "id": "us-michigan-med-e818bfd32a",
+     "url": "https://careers.umich.edu/job_detail/284775/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+     "posted": "2026-10-23"
+    }
+   ]
+  },
+  {
    "key": "US|chs|registered nurse cardiac tele 5a day shift|fort wayne",
    "posting_id": "us-chs-5a7d5ebf44",
    "id": "us-chs-5a7d5ebf44",
@@ -23989,136 +23692,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|michigan medicine|neonatal nurse practitioner nnp neonatal intensive care unit nicu|ann arbor",
-   "posting_id": "us-michigan-med-e818bfd32a",
-   "id": "us-michigan-med-e818bfd32a",
-   "title": "Neonatal Nurse Practitioner (NNP) Neonatal Intensive Care Unit (NICU)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/284775/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-   "posted": "2026-10-22",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "cert_iv",
-    "cl_icu",
-    "cl_paeds",
-    "cl_nicu",
-    "sk_medication"
-   ],
-   "chars": 9122,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-68bc86888a",
-     "url": "https://careers.umich.edu/job_detail/284778/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-     "posted": "2026-10-22"
-    },
-    {
-     "id": "us-michigan-med-e5a6adf2ca",
-     "url": "https://careers.umich.edu/job_detail/284781/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-     "posted": "2026-10-22"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse neonatal nurse practitioner nnp internship neonatal intensive care unit nicu|ann arbor",
-   "posting_id": "us-michigan-med-2261f06990",
-   "id": "us-michigan-med-2261f06990",
-   "title": "REGISTERED NURSE - Neonatal Nurse Practitioner NNP Internship - Neonatal Intensive Care Unit (NICU)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/284777/registered-nurse-neonatal-nurse-practitioner-nnp-internship-neonatal-intensive",
-   "posted": "2026-10-22",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_icu",
-    "cl_paeds",
-    "cl_nicu",
-    "soft_shift"
-   ],
-   "chars": 8615,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|neonatal nurse practitioner nnp neonatal intensive care unit nicu|ann arbor",
-   "posting_id": "us-michigan-med-68bc86888a",
-   "id": "us-michigan-med-68bc86888a",
-   "title": "Neonatal Nurse Practitioner (NNP) Neonatal Intensive Care Unit (NICU)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/284778/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-   "posted": "2026-10-22",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "cert_iv",
-    "cl_icu",
-    "cl_paeds",
-    "cl_nicu",
-    "sk_medication"
-   ],
-   "chars": 9122,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-e818bfd32a",
-     "url": "https://careers.umich.edu/job_detail/284775/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-     "posted": "2026-10-22"
-    },
-    {
-     "id": "us-michigan-med-e5a6adf2ca",
-     "url": "https://careers.umich.edu/job_detail/284781/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-     "posted": "2026-10-22"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|neonatal nurse practitioner nnp neonatal intensive care unit nicu|ann arbor",
-   "posting_id": "us-michigan-med-e5a6adf2ca",
-   "id": "us-michigan-med-e5a6adf2ca",
-   "title": "Neonatal Nurse Practitioner (NNP) Neonatal Intensive Care Unit (NICU)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/284781/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-   "posted": "2026-10-22",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "cert_iv",
-    "cl_icu",
-    "cl_paeds",
-    "cl_nicu",
-    "sk_medication"
-   ],
-   "chars": 9122,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-e818bfd32a",
-     "url": "https://careers.umich.edu/job_detail/284775/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-     "posted": "2026-10-22"
-    },
-    {
-     "id": "us-michigan-med-68bc86888a",
-     "url": "https://careers.umich.edu/job_detail/284778/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-     "posted": "2026-10-22"
-    }
-   ]
-  },
-  {
    "key": "US|mayo clinic|registered nurse ambulatory neurology rn|scottsdale",
    "posting_id": "us-mayo-clinic-9f6b501ff3",
    "id": "us-mayo-clinic-9f6b501ff3",
@@ -24181,14 +23754,7 @@
    ],
    "chars": 2763,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-mayo-clinic-4e84987f6b",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396125",
-     "posted": "2026-12-03"
-    }
-   ]
+   "cv_indexable": true
   },
   {
    "key": "US|mayo clinic|registered nurse medical surgical rn|osseo",
@@ -25256,7 +24822,7 @@
    "employer": "Michigan Medicine",
    "city": "Ann Arbor",
    "url": "https://careers.umich.edu/job_detail/280015/registered-nurse-mott-childrens-hospital-brandon-neonatal-icu",
-   "posted": "2026-10-18",
+   "posted": "2026-10-19",
    "spec": "icu",
    "level": "entry",
    "years": null,
@@ -29369,9 +28935,9 @@
    "cv_indexable": true,
    "also": [
     {
-     "id": "us-mayo-clinic-5b409389c2",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/388294",
-     "posted": "2026-12-04"
+     "id": "us-mayo-clinic-2eb678df30",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397697",
+     "posted": "2026-12-11"
     }
    ]
   },
@@ -29395,29 +28961,6 @@
     "sk_emr"
    ],
    "chars": 4083,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|mayo clinic|registered nurse urology operating room part time rn|jacksonville",
-   "posting_id": "us-mayo-clinic-1475acc001",
-   "id": "us-mayo-clinic-1475acc001",
-   "title": "Registered Nurse - Urology Operating Room Part-Time - RN",
-   "employer": "Mayo Clinic",
-   "city": "Jacksonville",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/392218",
-   "posted": "2026-09-28",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "edu_bsn",
-    "cl_theatre",
-    "sk_emr"
-   ],
-   "chars": 4152,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -36916,99 +36459,6 @@
    "chars": 1992,
    "text_source": "advert body",
    "cv_indexable": true
-  },
-  {
-   "key": "US|mayo clinic|registered nurse pre op pacu rn|jacksonville",
-   "posting_id": "us-mayo-clinic-c19e15e45c",
-   "id": "us-mayo-clinic-c19e15e45c",
-   "title": "Registered Nurse - Pre-Op/PACU - RN",
-   "employer": "Mayo Clinic",
-   "city": "Jacksonville",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397212",
-   "posted": "2026-12-09",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "cert_acls",
-    "edu_bsn",
-    "sk_emr",
-    "sk_medication"
-   ],
-   "chars": 4265,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "US|mayo clinic|registered nurse float pool nights rn|phoenix",
-   "posting_id": "us-mayo-clinic-9f0317a197",
-   "id": "us-mayo-clinic-9f0317a197",
-   "title": "Registered Nurse - Float Pool, Nights - RN",
-   "employer": "Mayo Clinic",
-   "city": "Phoenix",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/395472",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 3261,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "US|mayo clinic|licensed practical nurse same day clinic lpn|onalaska",
-   "posting_id": "us-mayo-clinic-18e8ed815c",
-   "id": "us-mayo-clinic-18e8ed815c",
-   "title": "Licensed Practical Nurse - Same Day Clinic - LPN",
-   "employer": "Mayo Clinic",
-   "city": "Onalaska",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/394803",
-   "posted": "2026-11-20",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "sk_emr"
-   ],
-   "chars": 2145,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "US|mayo clinic|registered nurse abdominal transplant operating room rn|jacksonville",
-   "posting_id": "us-mayo-clinic-04861032f2",
-   "id": "us-mayo-clinic-04861032f2",
-   "title": "Registered Nurse - Abdominal Transplant Operating Room - RN",
-   "employer": "Mayo Clinic",
-   "city": "Jacksonville",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/386589",
-   "posted": "2026-09-15",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "edu_bsn",
-    "cl_theatre",
-    "sk_emr"
-   ],
-   "chars": 3831,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
   }
  ]
 }
