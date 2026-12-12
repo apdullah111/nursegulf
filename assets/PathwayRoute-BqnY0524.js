@@ -1,0 +1,1 @@
+import{j as s}from"./react-vendor-BriE5KIz.js";import{at as u,au as e,av as o,aw as p}from"./index-DSFd4emP.js";function f({arg:a,go:t}){if(!a)return s.jsx(u,{go:t});const r=e(a);return r?s.jsx(p,{page:r,go:t}):s.jsx(o,{path:"pathway/"+a,go:t})}export{f as default};
