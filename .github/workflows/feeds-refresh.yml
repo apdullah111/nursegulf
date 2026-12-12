@@ -25,8 +25,16 @@ name: feeds refresh
 #   scholarships - scholarships/index.json
 on:
   schedule:
-    - cron: '0 */5 * * *'
-  workflow_dispatch:
+    # Every five hours at minute 29, never on the hour.
+    #
+    # This is best-effort by design, not a cadence to rely on. The evidence through 11-12 Dec:
+    # these runs arrived 12 to 16 hours late, the old courses cron never fired at all, and on the
+    # first day of this workflow a fire due at 10:00Z produced no run whatsoever. Scheduled events
+    # are dropped and delayed at high load and the top of the hour is the worst minute for it.
+    # The two paths that do work are the publish dispatch (deploy-publish.sh writes
+    # feeds-refresh.trigger as the last thing a publish does) and the supervisor's overdue check.
+    # The minute is 29 rather than the other sweeps' 17 and 23 so the three never contend.
+    - cron: '29 */5 * * *'  workflow_dispatch:
   # The publish path's entry point. It touches a file nothing else reads, so a run cannot trigger
   # itself and an ordinary commit cannot start a sweep.
   push:
