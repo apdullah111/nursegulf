@@ -51,10 +51,10 @@
     "general": {
      "total": 62,
      "items": {
-      "reg_nmc_uk": 16,
-      "cert_bls": 60,
+      "reg_nmc_uk": 6,
+      "cert_bls": 62,
       "cert_infection": 28,
-      "sk_emr": 17,
+      "sk_emr": 19,
       "lang_arabic": 11,
       "lang_english": 13,
       "reg_dha_ae": 2,
@@ -80,7 +80,7 @@
       "cert_acls": 5,
       "cert_pals": 5,
       "cert_infection": 3,
-      "cl_ed": 5,
+      "cl_ed": 2,
       "sk_emr": 2,
       "lang_arabic": 1,
       "lang_english": 1,
@@ -110,8 +110,6 @@
       "edu_bsn": 3,
       "edu_diploma": 1,
       "edu_postbasic": 1,
-      "cl_paeds": 3,
-      "cl_nicu": 1,
       "cert_acls": 2,
       "cert_pals": 2,
       "sk_medication": 2,
@@ -121,20 +119,19 @@
     "icu": {
      "total": 10,
      "items": {
-      "reg_nmc_uk": 2,
       "cert_bls": 10,
       "cert_acls": 10,
       "cert_pals": 10,
       "cert_iv": 2,
-      "cl_icu": 10,
+      "cl_icu": 2,
       "sk_emr": 3,
       "sk_wound": 2,
       "sk_medication": 10,
       "lang_arabic": 2,
       "lang_english": 2,
+      "reg_nmc_uk": 1,
       "sk_ventilator": 1,
       "edu_bsn": 7,
-      "cl_cardiac": 2,
       "reg_doh_ae": 2,
       "cert_infection": 3,
       "edu_diploma": 1
@@ -147,7 +144,6 @@
       "cert_acls": 2,
       "cert_pals": 2,
       "edu_bsn": 2,
-      "cl_oncology": 2,
       "sk_medication": 2
      }
     },
@@ -168,7 +164,6 @@
       "cert_acls": 4,
       "cert_pals": 4,
       "edu_bsn": 4,
-      "cl_theatre": 4,
       "sk_medication": 4,
       "reg_doh_ae": 2,
       "cert_infection": 2
@@ -248,9 +243,9 @@
       "cert_iv": 5,
       "cl_oncology": 15,
       "sk_medication": 7,
-      "soft_shift": 3,
       "sk_triage": 4,
       "cert_infection": 1,
+      "soft_shift": 3,
       "cert_ils": 1
      }
     },
