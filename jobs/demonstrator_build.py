@@ -1192,6 +1192,24 @@ def main():
     if _carried:
         rows = rows + _carried
         print(f'carried {len(_carried)} still-open rows from the previous generation (a board was not read in full this run)')
+    # The track is nursing academic posts: a post a nurse can hold because they are a nurse, not any
+    # vacancy in a medical college (owner, 2026-12-12). The rule lives here so that the file main holds
+    # is the file the page shows - the carry workflow used to filter it afterwards, which is how the
+    # two hosts came to serve 44 rows and 30 rows from one generation. There is no country allowlist:
+    # the rule is the subject. A German nursing faculty post shows if one appears.
+    NURSING_DEPTS = {'adult health & critical care', 'community & mental health',
+                     'fundamentals & administration', 'maternal & child health'}
+    def _nursing(j):
+        hay = ' '.join(str(j.get(k) or '') for k in ('sector', 'department', 'title')).lower()
+        if 'nurs' in hay or 'midwifery' in hay:
+            return True
+        return str(j.get('sector') or '').strip().lower() in NURSING_DEPTS
+    _kept = [r for r in rows if _nursing(r)]
+    _dropped = [r for r in rows if not _nursing(r)]
+    if _dropped:
+        print(f'nursing rule: kept {len(_kept)} of {len(rows)}, dropped {len(_dropped)} non-nursing posts: '
+              + '; '.join(f"{r.get('country')} {r.get('title','')[:48]}" for r in _dropped))
+    rows = _kept
     rows.sort(key=_sort_key)
     doc = {
         'generated_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
