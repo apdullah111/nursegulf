@@ -202,7 +202,11 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
             <span>{boldKey(ask.ask)}{multi && !/select all that apply/i.test(ask.ask) && <b> Select all that apply.</b>}</span>
           </p>
         )}
-        <ul className="iv-opts" role={multi ? 'group' : 'radiogroup'} aria-label="Answer choices">
+        {/* A role on the <ul> replaces its list role, which orphans every <li> inside it: axe reports
+            that as "listitem" on the practice pages, and a reader loses the count of how many options
+            there are. The list stays a list; the radios inside it carry their own semantics and the
+            name lives on the list. */}
+        <ul className="iv-opts" aria-label="Answer choices">
           {item.options.map((opt, i) => {
             const sel = chosen(i);
             const ok = showVerdict && correctSet.has(i);
