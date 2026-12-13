@@ -14,7 +14,8 @@
     "typecheck": "node scripts/typecheck.mjs",
     "test:explore": "node scripts/explore-test.mjs",
     "typecheck:site": "node scripts/typecheck.mjs tsconfig.json",
-    "test:cv": "node scripts/cv/check-cases.mjs"
+    "test:cv": "node scripts/cv/check-cases.mjs",
+    "check:a11y": "node scripts/a11y-check.mjs"
   },
   "keywords": [],
   "author": "",
@@ -35,6 +36,7 @@
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
+    "axe-core": "^4.14.1",
     "postcss": "^8.5.34",
     "postcss-preset-mantine": "^1.18.0",
     "postcss-simple-vars": "^7.0.1",
