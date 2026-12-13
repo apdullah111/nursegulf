@@ -342,7 +342,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
       </div>
       {opts.showProgress && (
         <div className="sn-hd-right">
-          <div className="sn-prog" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+          <div className="sn-prog" role="progressbar" aria-label="Exam progress" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
             <i style={{ width: `${progress}%` }} />
           </div>
           <span className="sn-prog-label">Progress {progress}%</span>
