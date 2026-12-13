@@ -1,13 +1,235 @@
 {
- "built_at": "2026-12-12T06:24:20.414467Z",
+ "built_at": "2026-12-13T01:36:28.317516Z",
  "country": "GB",
- "source": "advert pages on the employers' own boards; 25 of 165 read earlier and not re-read in this build",
+ "source": "advert pages on the employers' own boards; 7 of 159 read earlier and not re-read in this build",
  "full_text": false,
- "note": "165 postings recorded for this country. 140 were read from their own advert text and 137 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. 25 of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read. A posting with no record here cannot be ranked.",
- "postings_with_items": 160,
+ "note": "159 postings recorded for this country. 152 were read from their own advert text and 150 of those carry requirement items. 2 were read and the advert stated no requirement we could assign, so they carry no items. 7 of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read. A posting with no record here cannot be ranked.",
+ "postings_with_items": 156,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
+  {
+   "key": "GB|hca uk|staff nurse medical ward|the princess grace hospital",
+   "posting_id": "gb-hca-uk-b86c90b99a",
+   "id": "gb-hca-uk-b86c90b99a",
+   "title": "Staff Nurse - Medical Ward",
+   "employer": "HCA UK",
+   "city": "The Princess Grace Hospital",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Princess-Grace-Hospital/Staff-Nurse---Medical-Ward_0055219",
+   "posted": "2026-12-13",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 6152,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|staff nurse|2 locations",
+   "posting_id": "gb-hca-uk-bd4e62d318",
+   "id": "gb-hca-uk-bd4e62d318",
+   "title": "Staff Nurse",
+   "employer": "HCA UK",
+   "city": "2 Locations",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Canary-Wharf-OP-DTC/Staff-Nurse_0053769",
+   "posted": "2026-12-12",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "sk_wound",
+    "sk_medication"
+   ],
+   "chars": 5101,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|bank advanced nurse practitioner|the wilmslow hospital",
+   "posting_id": "gb-hca-uk-0cafcdae4d",
+   "id": "gb-hca-uk-0cafcdae4d",
+   "title": "Bank Advanced Nurse Practitioner",
+   "employer": "HCA UK",
+   "city": "The Wilmslow Hospital",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Wilmslow-Hospital/Bank-Advanced-Nurse-Practitioner_0055181",
+   "posted": "2026-12-12",
+   "spec": "general",
+   "level": "specialist",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_acls",
+    "edu_masters",
+    "sk_medication"
+   ],
+   "chars": 3717,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|spire healthcare|bank registered nurse|farnham",
+   "posting_id": "gb-spire-health-763ba6e0e3",
+   "id": "gb-spire-health-763ba6e0e3",
+   "title": "Bank Registered Nurse",
+   "employer": "Spire Healthcare",
+   "city": "FARNHAM",
+   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29829",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_infection",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 5329,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|spire healthcare|bank registered nurse|edinburgh",
+   "posting_id": "gb-spire-health-62a27f80d4",
+   "id": "gb-spire-health-62a27f80d4",
+   "title": "Bank Registered Nurse",
+   "employer": "Spire Healthcare",
+   "city": "EDINBURGH",
+   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29918",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "sk_wound"
+   ],
+   "chars": 3206,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|spire healthcare|bank specialist nurse|edinburgh",
+   "posting_id": "gb-spire-health-11c997e7e7",
+   "id": "gb-spire-health-11c997e7e7",
+   "title": "Bank Specialist Nurse",
+   "employer": "Spire Healthcare",
+   "city": "EDINBURGH",
+   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29336",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "specialist",
+   "years": null,
+   "items": [
+    "reg_nmc_uk"
+   ],
+   "chars": 3051,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|spire healthcare|bank registered nurse outpatients|worcester",
+   "posting_id": "gb-spire-health-2a3434fc29",
+   "id": "gb-spire-health-2a3434fc29",
+   "title": "Bank Registered Nurse- Outpatients",
+   "employer": "Spire Healthcare",
+   "city": "WORCESTER",
+   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29580",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "sk_wound",
+    "soft_shift"
+   ],
+   "chars": 4456,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|spire healthcare|bank registered nurse|macclesfield",
+   "posting_id": "gb-spire-health-e85f4cdced",
+   "id": "gb-spire-health-e85f4cdced",
+   "title": "Bank Registered Nurse",
+   "employer": "Spire Healthcare",
+   "city": "MACCLESFIELD",
+   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29707",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "sk_wound"
+   ],
+   "chars": 3499,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "gb-spire-health-df2c988bc8",
+     "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29127",
+     "posted": "2026-12-10"
+    },
+    {
+     "id": "gb-spire-health-30f712a626",
+     "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/28828",
+     "posted": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "key": "GB|spire healthcare|bank registered nurse|manchester",
+   "posting_id": "gb-spire-health-0baa572703",
+   "id": "gb-spire-health-0baa572703",
+   "title": "Bank Registered Nurse",
+   "employer": "Spire Healthcare",
+   "city": "MANCHESTER",
+   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29452",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_iv",
+    "sk_triage"
+   ],
+   "chars": 2752,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|spire healthcare|cath lab nurse|manchester",
+   "posting_id": "gb-spire-health-a8f817ffaa",
+   "id": "gb-spire-health-a8f817ffaa",
+   "title": "Cath Lab Nurse",
+   "employer": "Spire Healthcare",
+   "city": "MANCHESTER",
+   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/26091",
+   "posted": "2026-12-11",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_postbasic",
+    "sk_triage"
+   ],
+   "chars": 2650,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
   {
    "key": "GB|ramsay health care uk|senior staff nurse outpatient pre assessment|reading",
    "posting_id": "gb-ramsay-healt-73783157d8",
@@ -137,7 +359,7 @@
     {
      "id": "gb-spire-health-e85f4cdced",
      "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29707",
-     "posted": "2026-11-27"
+     "posted": "2026-12-11"
     },
     {
      "id": "gb-spire-health-30f712a626",
@@ -207,28 +429,6 @@
     "soft_shift"
    ],
    "chars": 4356,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|bank advanced nurse practitioner|bank",
-   "posting_id": "gb-hca-uk-a686b4964e",
-   "id": "gb-hca-uk-a686b4964e",
-   "title": "Bank Advanced Nurse Practitioner",
-   "employer": "HCA UK",
-   "city": "Bank",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Bank/Bank-Advanced-Nurse-Practitioner_0055181",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "specialist",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cert_acls",
-    "edu_masters",
-    "sk_medication"
-   ],
-   "chars": 3717,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -587,6 +787,26 @@
    "cv_indexable": true
   },
   {
+   "key": "GB|ramsay health care uk|staff nurse wards|torquay",
+   "posting_id": "gb-ramsay-healt-57a17673f4",
+   "id": "gb-ramsay-healt-57a17673f4",
+   "title": "Staff Nurse - Wards",
+   "employer": "Ramsay Health Care UK",
+   "city": "Torquay",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Torquay/Staff-nurse---Wards_JR16437",
+   "posted": "2026-12-08",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "soft_shift"
+   ],
+   "chars": 4250,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "GB|ramsay health care uk|staff nurse ward|sawbridgeworth",
    "posting_id": "gb-ramsay-healt-76615dce71",
    "id": "gb-ramsay-healt-76615dce71",
@@ -603,6 +823,26 @@
     "soft_shift"
    ],
    "chars": 4258,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|ramsay health care uk|staff nurse ward nights|sawbridgeworth",
+   "posting_id": "gb-ramsay-healt-886e40ca74",
+   "id": "gb-ramsay-healt-886e40ca74",
+   "title": "Staff Nurse - Ward - Nights",
+   "employer": "Ramsay Health Care UK",
+   "city": "Sawbridgeworth",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Sawbridgeworth/Staff-Nurse---Ward_JR16208",
+   "posted": "2026-12-08",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "soft_shift"
+   ],
+   "chars": 4284,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -645,28 +885,6 @@
     "sk_medication"
    ],
    "chars": 6936,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|staff nurse|2 locations",
-   "posting_id": "gb-hca-uk-bd4e62d318",
-   "id": "gb-hca-uk-bd4e62d318",
-   "title": "Staff Nurse",
-   "employer": "HCA UK",
-   "city": "2 Locations",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Canary-Wharf-OP-DTC/Staff-Nurse_0053769",
-   "posted": "2026-12-08",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cert_iv",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 5101,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1094,6 +1312,26 @@
    "cv_indexable": true
   },
   {
+   "key": "GB|ramsay health care uk|outpatient staff nurse|exeter medical",
+   "posting_id": "gb-ramsay-healt-016d4d8e7b",
+   "id": "gb-ramsay-healt-016d4d8e7b",
+   "title": "Outpatient Staff Nurse",
+   "employer": "Ramsay Health Care UK",
+   "city": "Exeter Medical",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Exeter-Medical/Outpatient-Staff-Nurse_JR18086",
+   "posted": "2026-12-03",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "soft_shift"
+   ],
+   "chars": 4293,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "GB|ramsay health care uk|bank staff nurse outpatients|kettering",
    "posting_id": "gb-ramsay-healt-ed565ed58d",
    "id": "gb-ramsay-healt-ed565ed58d",
@@ -1120,6 +1358,26 @@
    ]
   },
   {
+   "key": "GB|ramsay health care uk|registered nurse wards|banbury",
+   "posting_id": "gb-ramsay-healt-efbbe07d56",
+   "id": "gb-ramsay-healt-efbbe07d56",
+   "title": "Registered Nurse - Wards",
+   "employer": "Ramsay Health Care UK",
+   "city": "Banbury",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Banbury/Registered-Nurse---Wards_JR18117",
+   "posted": "2026-12-03",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "soft_shift"
+   ],
+   "chars": 4303,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "GB|ramsay health care uk|senior staff nurse wards|ashtead",
    "posting_id": "gb-ramsay-healt-e31dbe2d72",
    "id": "gb-ramsay-healt-e31dbe2d72",
@@ -1136,6 +1394,27 @@
     "soft_shift"
    ],
    "chars": 4650,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|ramsay health care uk|bank theatre scrub nurse orthopaedics|milton keynes",
+   "posting_id": "gb-ramsay-healt-27d5d0710e",
+   "id": "gb-ramsay-healt-27d5d0710e",
+   "title": "Bank Theatre Scrub Nurse – Orthopaedics",
+   "employer": "Ramsay Health Care UK",
+   "city": "Milton Keynes",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Milton-Keynes/Staff-Nurse-Theatre_JR18032",
+   "posted": "2026-12-03",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_theatre",
+    "cl_ortho"
+   ],
+   "chars": 4253,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1179,42 +1458,7 @@
    ],
    "chars": 6503,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "gb-hca-uk-5a768fa430",
-     "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Wellington-Hospital/Senior-Staff-Nurse---ITU_0055277",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "GB|hca uk|senior staff nurse itu|the wellington hospital",
-   "posting_id": "gb-hca-uk-5a768fa430",
-   "id": "gb-hca-uk-5a768fa430",
-   "title": "Senior Staff Nurse - ITU",
-   "employer": "HCA UK",
-   "city": "The Wellington Hospital",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Wellington-Hospital/Senior-Staff-Nurse---ITU_0055277",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 6503,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "gb-hca-uk-4de6f40b7b",
-     "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Wellington-Hospital/Senior-Staff-Nurse---ITU_0055278-3",
-     "posted": "2026-12-03"
-    }
-   ]
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|bank registered nurse|sutton coldfield",
@@ -1257,6 +1501,28 @@
    "cv_indexable": true
   },
   {
+   "key": "GB|ramsay health care uk|orthopaedic scrub nurse|kettering",
+   "posting_id": "gb-ramsay-healt-654255c463",
+   "id": "gb-ramsay-healt-654255c463",
+   "title": "Orthopaedic Scrub Nurse",
+   "employer": "Ramsay Health Care UK",
+   "city": "Kettering",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Kettering/Orthopaedic-Scrub-Nurse_JR18100",
+   "posted": "2026-12-02",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_theatre",
+    "cl_ortho",
+    "soft_shift"
+   ],
+   "chars": 6462,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "GB|hca uk|senior staff nurse neonatal unit|the portland hospital",
    "posting_id": "gb-hca-uk-718d13c73b",
    "id": "gb-hca-uk-718d13c73b",
@@ -1275,26 +1541,6 @@
     "sk_medication"
    ],
    "chars": 5863,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|chs advocacy nurse specialist|corporate",
-   "posting_id": "gb-hca-uk-4484adec9d",
-   "id": "gb-hca-uk-4484adec9d",
-   "title": "CHS Advocacy Nurse Specialist",
-   "employer": "HCA UK",
-   "city": "Corporate",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Corporate/CHS-Advocacy-Nurse-Specialist_0055344",
-   "posted": "2026-12-02",
-   "spec": "general",
-   "level": "specialist",
-   "years": null,
-   "items": [
-    "sk_emr",
-    "sk_medication"
-   ],
-   "chars": 6208,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1466,25 +1712,6 @@
     "sk_wound"
    ],
    "chars": 3529,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|spire healthcare|bank specialist nurse|edinburgh",
-   "posting_id": "gb-spire-health-11c997e7e7",
-   "id": "gb-spire-health-11c997e7e7",
-   "title": "Bank Specialist Nurse",
-   "employer": "Spire Healthcare",
-   "city": "EDINBURGH",
-   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29336",
-   "posted": "2026-11-30",
-   "spec": "general",
-   "level": "specialist",
-   "years": null,
-   "items": [
-    "reg_nmc_uk"
-   ],
-   "chars": 3051,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1675,59 +1902,6 @@
    "cv_indexable": true
   },
   {
-   "key": "GB|spire healthcare|bank registered nurse|macclesfield",
-   "posting_id": "gb-spire-health-e85f4cdced",
-   "id": "gb-spire-health-e85f4cdced",
-   "title": "Bank Registered Nurse",
-   "employer": "Spire Healthcare",
-   "city": "MACCLESFIELD",
-   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29707",
-   "posted": "2026-11-27",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cert_iv",
-    "sk_wound"
-   ],
-   "chars": 3499,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "gb-spire-health-df2c988bc8",
-     "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29127",
-     "posted": "2026-12-10"
-    },
-    {
-     "id": "gb-spire-health-30f712a626",
-     "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/28828",
-     "posted": "2026-11-26"
-    }
-   ]
-  },
-  {
-   "key": "GB|spire healthcare|cath lab nurse|manchester",
-   "posting_id": "gb-spire-health-a8f817ffaa",
-   "id": "gb-spire-health-a8f817ffaa",
-   "title": "Cath Lab Nurse",
-   "employer": "Spire Healthcare",
-   "city": "MANCHESTER",
-   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/26091",
-   "posted": "2026-11-27",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_postbasic",
-    "sk_triage"
-   ],
-   "chars": 2650,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "GB|spire healthcare|nursing manager pre assessment|manchester",
    "posting_id": "gb-spire-health-723642279e",
    "id": "gb-spire-health-723642279e",
@@ -1787,6 +1961,28 @@
     "soft_shift"
    ],
    "chars": 4751,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|ramsay health care uk|senior staff nurse preoperative assessment|york",
+   "posting_id": "gb-ramsay-healt-ada85f9a65",
+   "id": "gb-ramsay-healt-ada85f9a65",
+   "title": "Senior Staff Nurse - Preoperative Assessment",
+   "employer": "Ramsay Health Care UK",
+   "city": "York",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/York/Senior-Staff-Nurse---Preoperative-Assessment_JR17462",
+   "posted": "2026-11-27",
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "sk_wound",
+    "soft_shift"
+   ],
+   "chars": 4789,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1853,14 +2049,14 @@
    "cv_indexable": true,
    "also": [
     {
+     "id": "gb-spire-health-e85f4cdced",
+     "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29707",
+     "posted": "2026-12-11"
+    },
+    {
      "id": "gb-spire-health-df2c988bc8",
      "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29127",
      "posted": "2026-12-10"
-    },
-    {
-     "id": "gb-spire-health-e85f4cdced",
-     "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29707",
-     "posted": "2026-11-27"
     }
    ]
   },
@@ -1961,6 +2157,26 @@
     "sk_medication"
    ],
    "chars": 3227,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|ramsay health care uk|staff nurse ward|hitchin",
+   "posting_id": "gb-ramsay-healt-dbfcf6372b",
+   "id": "gb-ramsay-healt-dbfcf6372b",
+   "title": "Staff Nurse - Ward",
+   "employer": "Ramsay Health Care UK",
+   "city": "Hitchin",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Hitchin/Staff-Nurse---Ward_JR17956",
+   "posted": "2026-11-25",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "soft_shift"
+   ],
+   "chars": 4360,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2079,6 +2295,26 @@
      "posted": "2026-11-14"
     }
    ]
+  },
+  {
+   "key": "GB|ramsay health care uk|staff nurse ward day unit part time|middlesbrough",
+   "posting_id": "gb-ramsay-healt-fabfe0673d",
+   "id": "gb-ramsay-healt-fabfe0673d",
+   "title": "Staff Nurse Ward/Day Unit - Part Time",
+   "employer": "Ramsay Health Care UK",
+   "city": "Middlesbrough",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Middlesbrough/Staff-Nurse-Ward-Day-Unit---Part-Time_JR18005",
+   "posted": "2026-11-24",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "soft_shift"
+   ],
+   "chars": 4602,
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "GB|hca uk|clinical nurse specialist cns breast|st pauls op dtc",
@@ -2536,26 +2772,6 @@
    "cv_indexable": true
   },
   {
-   "key": "GB|ramsay health care uk|bank staff nurse ward|chelmsford",
-   "posting_id": "gb-ramsay-healt-f062797b7d",
-   "id": "gb-ramsay-healt-f062797b7d",
-   "title": "Bank Staff Nurse - Ward",
-   "employer": "Ramsay Health Care UK",
-   "city": "Chelmsford",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Chelmsford/Bank-Staff-Nurse---Ward_JR17881",
-   "posted": "2026-11-14",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 3604,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "GB|ramsay health care uk|staff nurse theatre|sawbridgeworth",
    "posting_id": "gb-ramsay-healt-1e57905ecc",
    "id": "gb-ramsay-healt-1e57905ecc",
@@ -2600,6 +2816,49 @@
     "cl_theatre"
    ],
    "chars": 4567,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|ramsay health care uk|senior scrub nurse orthopaedics|chelmsford",
+   "posting_id": "gb-ramsay-healt-17f42e4f9f",
+   "id": "gb-ramsay-healt-17f42e4f9f",
+   "title": "Senior Scrub Nurse - Orthopaedics",
+   "employer": "Ramsay Health Care UK",
+   "city": "Chelmsford",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Chelmsford/Senior-Scrub-Nurse---Orthopaedics_JR17821",
+   "posted": "2026-11-14",
+   "spec": "theatre",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_infection",
+    "cl_theatre",
+    "cl_ortho",
+    "soft_shift"
+   ],
+   "chars": 7076,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|ramsay health care uk|theatre nurse odp anaesthetics recovery|2 locations",
+   "posting_id": "gb-ramsay-healt-4f19467430",
+   "id": "gb-ramsay-healt-4f19467430",
+   "title": "Theatre Nurse/ODP - Anaesthetics/Recovery",
+   "employer": "Ramsay Health Care UK",
+   "city": "2 Locations",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Preston/Theatre-Nurse-ODP---Anaesthetics-Recovery_JR17854",
+   "posted": "2026-11-14",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_theatre"
+   ],
+   "chars": 4096,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2651,7 +2910,7 @@
    "employer": "HCA UK",
    "city": "The Princess Grace Hospital",
    "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Princess-Grace-Hospital/Nursing-Associate---Medical-Ward_0054643",
-   "posted": "2026-11-12",
+   "posted": "2026-11-13",
    "spec": "general",
    "level": "entry",
    "years": null,
@@ -2673,7 +2932,7 @@
    "employer": "HCA UK",
    "city": "Private Care at Guys",
    "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Private-Care-at-Guys/CNS---Apheresis---Stem-Cell-Transplant_0053782",
-   "posted": "2026-11-11",
+   "posted": "2026-11-13",
    "spec": "general",
    "level": "specialist",
    "years": null,
@@ -2693,7 +2952,7 @@
    "employer": "HCA UK",
    "city": "The Harley Street Clinic",
    "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0052993",
-   "posted": "2026-11-11",
+   "posted": "2026-11-13",
    "spec": "general",
    "level": "entry",
    "years": null,
@@ -2715,7 +2974,7 @@
    "employer": "HCA UK",
    "city": "Private Care at Guys",
    "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Private-Care-at-Guys/Senior-Staff-Nurse_0050422-3",
-   "posted": "2026-11-11",
+   "posted": "2026-11-13",
    "spec": "oncology",
    "level": "advanced",
    "years": null,
@@ -2737,7 +2996,7 @@
    "employer": "HCA UK",
    "city": "HCA at UCH",
    "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/HCA-at-UCH/Staff-Nurse---Haematology_0054189",
-   "posted": "2026-11-11",
+   "posted": "2026-11-13",
    "spec": "general",
    "level": "entry",
    "years": null,
@@ -2757,7 +3016,7 @@
    "employer": "HCA UK",
    "city": "London Bridge Hospital",
    "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/London-Bridge-Hospital/Staff-Nurse---ITU_0053901",
-   "posted": "2026-11-11",
+   "posted": "2026-11-13",
    "spec": "general",
    "level": "entry",
    "years": null,
@@ -2776,7 +3035,7 @@
    "employer": "HCA UK",
    "city": "The Princess Grace Hospital",
    "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Princess-Grace-Hospital/Staff-Nurse---Orthopaedics_0053808-2",
-   "posted": "2026-11-11",
+   "posted": "2026-11-13",
    "spec": "general",
    "level": "entry",
    "years": null,
@@ -2796,7 +3055,7 @@
    "employer": "HCA UK",
    "city": "The Harley Street Clinic",
    "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Nursing-Associate---Oncology---Haematology_0053537",
-   "posted": "2026-11-11",
+   "posted": "2026-11-13",
    "spec": "oncology",
    "level": "entry",
    "years": null,
@@ -2817,7 +3076,7 @@
    "employer": "HCA UK",
    "city": "The Christie Private Care",
    "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Christie-Private-Care/Staff-Nurse---Bank_0053742",
-   "posted": "2026-11-11",
+   "posted": "2026-11-13",
    "spec": "oncology",
    "level": "entry",
    "years": null,
@@ -2840,7 +3099,7 @@
    "employer": "HCA UK",
    "city": "The Wellington Hospital",
    "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Wellington-Hospital/Nursing-Associate---Neuro-Rehabilitation_0052244-1",
-   "posted": "2026-11-11",
+   "posted": "2026-11-13",
    "spec": "periop_other",
    "level": "entry",
    "years": null,
@@ -2889,23 +3148,6 @@
     "reg_nmc_uk"
    ],
    "chars": 2887,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|spire healthcare|bank registered nurse wards|southend on sea",
-   "posting_id": "gb-spire-health-c347eac810",
-   "id": "gb-spire-health-c347eac810",
-   "title": "Bank Registered Nurse - Wards",
-   "employer": "Spire Healthcare",
-   "city": "SOUTHEND-ON-SEA",
-   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/28733",
-   "posted": "2026-10-27",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 3238,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2987,9 +3229,9 @@
     "cl_theatre"
    ],
    "chars": 4797,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))))))",
    "cv_indexable": true,
-   "not_reread": "2026-12-12"
+   "not_reread": "2026-12-13"
   },
   {
    "key": "GB|ramsay health care uk|senior staff nurse oncology sact|chelmsford",
@@ -3009,51 +3251,9 @@
     "soft_shift"
    ],
    "chars": 5012,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))))))",
    "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|staff nurse wards|torquay",
-   "posting_id": "gb-ramsay-healt-57a17673f4",
-   "id": "gb-ramsay-healt-57a17673f4",
-   "title": "Staff Nurse - Wards",
-   "employer": "Ramsay Health Care UK",
-   "city": "Torquay",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Torquay/Staff-nurse---Wards_JR16437",
-   "posted": "2026-12-08",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 4250,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|staff nurse ward nights|sawbridgeworth",
-   "posting_id": "gb-ramsay-healt-886e40ca74",
-   "id": "gb-ramsay-healt-886e40ca74",
-   "title": "Staff Nurse - Ward - Nights",
-   "employer": "Ramsay Health Care UK",
-   "city": "Sawbridgeworth",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Sawbridgeworth/Staff-Nurse---Ward_JR16208",
-   "posted": "2026-12-08",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 4284,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
+   "not_reread": "2026-12-13"
   },
   {
    "key": "GB|ramsay health care uk|bank staff nurse|nottingham",
@@ -3072,30 +3272,9 @@
     "soft_shift"
    ],
    "chars": 3518,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))))))",
    "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|staff nurse ward|2 locations",
-   "posting_id": "gb-ramsay-healt-1c2ee0fe45",
-   "id": "gb-ramsay-healt-1c2ee0fe45",
-   "title": "Staff Nurse - Ward",
-   "employer": "Ramsay Health Care UK",
-   "city": "2 Locations",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Halesowen/Staff-Nurse---Ward_JR17333-1",
-   "posted": "2026-12-05",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 4300,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
+   "not_reread": "2026-12-13"
   },
   {
    "key": "GB|ramsay health care uk|anaesthetic practitioner odp rn|middlesbrough",
@@ -3115,51 +3294,9 @@
     "soft_shift"
    ],
    "chars": 5243,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))))))",
    "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|outpatient staff nurse|exeter medical",
-   "posting_id": "gb-ramsay-healt-016d4d8e7b",
-   "id": "gb-ramsay-healt-016d4d8e7b",
-   "title": "Outpatient Staff Nurse",
-   "employer": "Ramsay Health Care UK",
-   "city": "Exeter Medical",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Exeter-Medical/Outpatient-Staff-Nurse_JR18086",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 4293,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|registered nurse wards|banbury",
-   "posting_id": "gb-ramsay-healt-efbbe07d56",
-   "id": "gb-ramsay-healt-efbbe07d56",
-   "title": "Registered Nurse - Wards",
-   "employer": "Ramsay Health Care UK",
-   "city": "Banbury",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Banbury/Registered-Nurse---Wards_JR18117",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 4303,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
+   "not_reread": "2026-12-13"
   },
   {
    "key": "GB|ramsay health care uk|staff nurse ward|salisbury",
@@ -3178,161 +3315,9 @@
     "soft_shift"
    ],
    "chars": 4884,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))))))",
    "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|bank theatre scrub nurse orthopaedics|milton keynes",
-   "posting_id": "gb-ramsay-healt-27d5d0710e",
-   "id": "gb-ramsay-healt-27d5d0710e",
-   "title": "Bank Theatre Scrub Nurse – Orthopaedics",
-   "employer": "Ramsay Health Care UK",
-   "city": "Milton Keynes",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Milton-Keynes/Staff-Nurse-Theatre_JR18032",
-   "posted": "2026-12-03",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre",
-    "cl_ortho"
-   ],
-   "chars": 4253,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|orthopaedic scrub nurse|kettering",
-   "posting_id": "gb-ramsay-healt-654255c463",
-   "id": "gb-ramsay-healt-654255c463",
-   "title": "Orthopaedic Scrub Nurse",
-   "employer": "Ramsay Health Care UK",
-   "city": "Kettering",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Kettering/Orthopaedic-Scrub-Nurse_JR18100",
-   "posted": "2026-12-02",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre",
-    "cl_ortho",
-    "soft_shift"
-   ],
-   "chars": 6462,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|spire healthcare|registered nurse ftc|blackpool",
-   "posting_id": "gb-spire-health-6256a6dd94",
-   "id": "gb-spire-health-6256a6dd94",
-   "title": "Registered Nurse FTC",
-   "employer": "Spire Healthcare",
-   "city": "BLACKPOOL",
-   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/28275",
-   "posted": "2026-12-01",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "sk_wound"
-   ],
-   "chars": 2744,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|senior staff nurse preoperative assessment|york",
-   "posting_id": "gb-ramsay-healt-ada85f9a65",
-   "id": "gb-ramsay-healt-ada85f9a65",
-   "title": "Senior Staff Nurse - Preoperative Assessment",
-   "employer": "Ramsay Health Care UK",
-   "city": "York",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/York/Senior-Staff-Nurse---Preoperative-Assessment_JR17462",
-   "posted": "2026-11-27",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cert_iv",
-    "sk_wound",
-    "soft_shift"
-   ],
-   "chars": 4789,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|staff nurse ward|hitchin",
-   "posting_id": "gb-ramsay-healt-dbfcf6372b",
-   "id": "gb-ramsay-healt-dbfcf6372b",
-   "title": "Staff Nurse - Ward",
-   "employer": "Ramsay Health Care UK",
-   "city": "Hitchin",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Hitchin/Staff-Nurse---Ward_JR17956",
-   "posted": "2026-11-25",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 4360,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|staff nurse ward day unit part time|middlesbrough",
-   "posting_id": "gb-ramsay-healt-fabfe0673d",
-   "id": "gb-ramsay-healt-fabfe0673d",
-   "title": "Staff Nurse Ward/Day Unit - Part Time",
-   "employer": "Ramsay Health Care UK",
-   "city": "Middlesbrough",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Middlesbrough/Staff-Nurse-Ward-Day-Unit---Part-Time_JR18005",
-   "posted": "2026-11-24",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 4602,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|spire healthcare|nursing team lead wards|blackpool",
-   "posting_id": "gb-spire-health-3e7ef91153",
-   "id": "gb-spire-health-3e7ef91153",
-   "title": "Nursing Team Lead - Wards",
-   "employer": "Spire Healthcare",
-   "city": "BLACKPOOL",
-   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/27213",
-   "posted": "2026-11-20",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cert_infection"
-   ],
-   "chars": 2535,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
+   "not_reread": "2026-12-13"
   },
   {
    "key": "GB|ramsay health care uk|bank staff nurse wards|nottingham",
@@ -3348,136 +3333,9 @@
    "years": null,
    "items": [],
    "chars": 5167,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))))))",
    "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|bank staff nurse ward|sawbridgeworth",
-   "posting_id": "gb-ramsay-healt-f48630f7db",
-   "id": "gb-ramsay-healt-f48630f7db",
-   "title": "Bank Staff Nurse - Ward",
-   "employer": "Ramsay Health Care UK",
-   "city": "Sawbridgeworth",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Sawbridgeworth/Bank-Staff-Nurse---Ward_JR17600",
-   "posted": "2026-11-14",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 3981,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|pre assessment lead nurse|banbury",
-   "posting_id": "gb-ramsay-healt-397dcd11e2",
-   "id": "gb-ramsay-healt-397dcd11e2",
-   "title": "Pre-Assessment Lead Nurse",
-   "employer": "Ramsay Health Care UK",
-   "city": "Banbury",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Banbury/Pre-Assessment-Lead-Nurse_JR17973",
-   "posted": "2026-11-14",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "sk_wound",
-    "soft_shift"
-   ],
-   "chars": 7850,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|bank staff nurse outpatients|torquay",
-   "posting_id": "gb-ramsay-healt-4d9f0b2426",
-   "id": "gb-ramsay-healt-4d9f0b2426",
-   "title": "Bank Staff Nurse - Outpatients",
-   "employer": "Ramsay Health Care UK",
-   "city": "Torquay",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Torquay/Bank-Staff-Nurse---Outpatients_JR17951",
-   "posted": "2026-11-14",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 4232,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|senior scrub nurse orthopaedics|chelmsford",
-   "posting_id": "gb-ramsay-healt-17f42e4f9f",
-   "id": "gb-ramsay-healt-17f42e4f9f",
-   "title": "Senior Scrub Nurse - Orthopaedics",
-   "employer": "Ramsay Health Care UK",
-   "city": "Chelmsford",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Chelmsford/Senior-Scrub-Nurse---Orthopaedics_JR17821",
-   "posted": "2026-11-14",
-   "spec": "theatre",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cert_infection",
-    "cl_theatre",
-    "cl_ortho",
-    "soft_shift"
-   ],
-   "chars": 7076,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|theatre nurse odp anaesthetics recovery|2 locations",
-   "posting_id": "gb-ramsay-healt-4f19467430",
-   "id": "gb-ramsay-healt-4f19467430",
-   "title": "Theatre Nurse/ODP - Anaesthetics/Recovery",
-   "employer": "Ramsay Health Care UK",
-   "city": "2 Locations",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Preston/Theatre-Nurse-ODP---Anaesthetics-Recovery_JR17854",
-   "posted": "2026-11-14",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre"
-   ],
-   "chars": 4096,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
-  },
-  {
-   "key": "GB|ramsay health care uk|staff nurse ward|ashtead",
-   "posting_id": "gb-ramsay-healt-62bb86dc32",
-   "id": "gb-ramsay-healt-62bb86dc32",
-   "title": "Staff Nurse - Ward",
-   "employer": "Ramsay Health Care UK",
-   "city": "Ashtead",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Ashtead/Staff-Nurse---Ward_JR17868",
-   "posted": "2026-11-13",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "soft_shift"
-   ],
-   "chars": 4751,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-12"
+   "not_reread": "2026-12-13"
   },
   {
    "key": "GB|ramsay health care uk|theatre scrub nurse odp orthopaedics|bingley",
@@ -3498,9 +3356,9 @@
     "soft_shift"
    ],
    "chars": 5459,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))))))",
    "cv_indexable": true,
-   "not_reread": "2026-12-12"
+   "not_reread": "2026-12-13"
   }
  ]
 }
