@@ -67,7 +67,15 @@ export const ENTRIES: Entry[] = [
    directly instead of holding a second, hand-written copy of it, so a withdrawn image leaves this
    page the moment the record drops it. Grouped by the domain it came from, because a reader
    checking a picture wants to know whose site it was on, not which page of ours it appears on. */
-type CardCredit = { collection: string; hospital: string; kind: string; file: string; credit: string; attribution: string; note: string };
+/* One block per card that shows a picture, and inside it a list rather than a single string: the
+   card's own credit for every picture it shows, then every source the ledger holds for that
+   collection which the card does not already name. Cleveland Clinic shows thirteen photographs, so
+   its block carries thirteen credits; a block with nothing recorded carries the sentence that says
+   so. The acceptance test in scripts/check-credits-ledger.mjs fails the build if a block drops a
+   source, if a photograph renders without its credit, if a ledger host goes missing, or if a block
+   with no source loses its sentence. */
+type CardCreditEntry = { kind: string; text: string; href: string };
+type CardCredit = { collection: string; hospital: string; kind: string; file: string; entries: CardCreditEntry[]; note: string };
 
 type Asset = {
   hospital: string;
@@ -153,11 +161,22 @@ export function Credits() {
           test in scripts/check-credits-ledger.mjs fails the build if these two counts diverge. */}
       <ul className="credit-list">
         {(CARD_CREDITS as CardCredit[]).map((c) => (
-          <li key={c.collection + c.kind} className="ui-card credit">
+          <li key={c.collection + c.kind} className="ui-card credit" data-credit-card={c.kind} data-credit-collection={c.collection}>
             <p className="credit-what">{c.kind === 'logo' ? 'Logo' : 'Photograph'}</p>
             <h4 className="credit-who">{c.hospital}</h4>
-            {c.attribution ? (
-              <p className="credit-line">{c.attribution}</p>
+            {c.entries.length ? (
+              <ul className="credit-sources">
+                {c.entries.map((e, i) => (
+                  <li key={i} className="credit-source" data-credit-entry="">
+                    <span className="credit-kind">{e.kind}</span>{' '}
+                    {e.href ? (
+                      <a className="credit-href" href={e.href} target="_blank" rel="noopener noreferrer">{e.text}</a>
+                    ) : (
+                      e.text
+                    )}
+                  </li>
+                ))}
+              </ul>
             ) : (
               <p className="credit-line credit-unrecorded">{c.note}</p>
             )}

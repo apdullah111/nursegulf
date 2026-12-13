@@ -27,6 +27,7 @@ import { injectCoursesTag } from './courses-inline.mjs';
 import { SIM_BOOT_CSS, SIM_BOOT_BODY } from './sim-boot.mjs';
 import { citedDocuments, documentsSectionHtml } from './credits-sources.mjs';
 import { practiceSourcesHtml } from '../src/credits-practice.mjs';
+import { computeLedger, cardCredits, cardCreditsHtml } from './credits-ledger.mjs';
 
 /* The credits page explains itself in a paragraph that used to exist only after hydration. A
    sentence that says why the site does what it does is the reason the page is worth indexing, so
@@ -165,6 +166,10 @@ const META = JSON.parse(fs.readFileSync(path.join('scripts', 'route-meta.json'),
    loses the clause rather than publishing a zero, and {answers} is dropped the same way, so a page
    cannot go on claiming an answer under every question after the answers have gone. */
 const INTERVIEW_BANK = JSON.parse(fs.readFileSync(path.join('public', 'interview', 'bank.json'), 'utf8'));
+/* The hospital credits, computed by the same function the app renders, so the served HTML and the
+   hydrated page cannot say different things. */
+const CARD_CREDITS = cardCredits(INTERVIEW_BANK, computeLedger(
+  JSON.parse(fs.readFileSync(path.join('public', 'credits', 'assets.json'), 'utf8')), INTERVIEW_BANK, 'public').rows);
 const countedQuestions = (c) =>
   (c.items || []).length +
   (c.reported || []).reduce((n, g) => n + (g.questions || []).filter((q) => String(q?.text || '').trim()).length, 0);
@@ -378,7 +383,8 @@ for (const rel of APP_PATHS || []) {
      into the served HTML as well. It sits inside #root, so React replaces it on mount and a reader
      never sees it twice. */
   const license = rel === 'credits'
-    ? '<div class="wrap"><h1>Credits</h1><p>3D anatomy models: Bodyparts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Source: <a href="https://lifesciencedb.jp/bp3d/">Bodyparts3D</a>.</p>' + '<p>' + esc(CREDITS_NOTE.thinCard) + '</p>' + practiceSourcesHtml(PRACTICE_CREDITS) + documentsSectionHtml(citedDocuments(INTERVIEW_BANK), CREDITS_NOTE.hostNotes) + '</div>'
+    ? '<div class="wrap"><h1>Credits</h1><p>3D anatomy models: Bodyparts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Source: <a href="https://lifesciencedb.jp/bp3d/">Bodyparts3D</a>.</p>' + '<p>' + esc(CREDITS_NOTE.thinCard) + '</p>'
+      + cardCreditsHtml(CARD_CREDITS) + practiceSourcesHtml(PRACTICE_CREDITS) + documentsSectionHtml(citedDocuments(INTERVIEW_BANK), CREDITS_NOTE.hostNotes) + '</div>'
     : '';
   /* App routes get their block from scripts/app-blocks.mjs. It sits inside #root, so React replaces
      it on mount and nobody reads it twice. */
