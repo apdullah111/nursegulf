@@ -28,11 +28,28 @@ jobs:
           ref: main
           fetch-depth: 1
 
+      - name: read every stamp
+        id: check
+        # --all prints every job with its ages, so the summary is a record even on a quiet day;
+        # --strict exits 1 only when a job has newly crossed, so a recovery is a line and not a red run.
+        # The exit code is recorded rather than raised here, so that a crossing still stamps the
+        # messenger (it ran) while a crash does not (it did not): the terminal "stamps read" line is
+        # the evidence that the checker got to the end. The last step turns either into the red run.
+        run: |
+          set +e
+          python3 scripts/liveness_check.py --all --strict > /tmp/liveness.out 2>&1
+          rc=$?
+          cat /tmp/liveness.out | tee -a "$GITHUB_STEP_SUMMARY"
+          if grep -qE '^liveness: [0-9]+ stamps read' /tmp/liveness.out; then
+            echo "ran=yes" >> "$GITHUB_OUTPUT"
+          fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+
       # Its own stamp, added 13 December: a scheduled workflow that is dropped produces no run, so
       # "its own red run is the message" only holds while it keeps being scheduled. The entry is
       # gates: false, so a broken messenger can never stop a publish; the gate names it instead.
       - name: liveness stamp
-        if: always() && steps.check.outcome != 'skipped'
+        if: steps.check.outputs.ran == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -55,10 +72,8 @@ jobs:
             --run-id "${{ github.run_id }}" --head-sha "${{ github.sha }}" \
             --commit
 
-      - name: read every stamp
-        id: check
-        # --all prints every job with its ages, so the summary is a record even on a quiet day;
-        # --strict exits 1 only when a job has newly crossed, so a recovery is a line and not a red run.
+      - name: fail when the checker found a crossing or broke
+        if: steps.check.outputs.rc != '0'
         run: |
-          set -o pipefail
-          python3 scripts/liveness_check.py --all --strict | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "::error::liveness check exited ${{ steps.check.outputs.rc }} - 1 means a job crossed its tolerance, anything else means the checker itself broke."
+          exit 1
