@@ -1,16 +1,24 @@
 /**
- * Stamp the feeds this build ships with the time the build ran.
+ * Record the time this build ran, in a field of its own.
  *
- * The fault this exists for: courses/index.json arrived from the collector carrying
- * generated_at 2026-12-10T09:43:41+02:00, the stamp of the 100-row build, and the 106-row
- * publish at noon served that stamp and printed "Updated 10 Dec 2026, 09:43" on the page.
- * A stamp copied forward is worse than no stamp, because it looks like evidence: the one line
- * a reader uses to judge freshness described a build that had already been replaced.
+ * This file used to write the build clock into courses/index.json's generated_at, on the copy that
+ * ships. The reasoning was that a stamp copied forward from the collector looked like evidence of a
+ * build that had already been replaced. The reasoning was right about the symptom and wrong about
+ * the field, and on 13 December the cost showed up: generated_at stopped meaning "when the sweep
+ * ran" and started meaning "when a build ran", so
  *
- * So the stamp is set here, from the clock, on the copy that actually ships. The collector's
- * file in public/ is left exactly as it was written; only the built tree is stamped. Feeds the
- * deploy does not own (jobs, scholarships, events) are excluded from the rsync and keep the
- * collector's own stamp, which is the correct one for them because nobody rewrites them here.
+ *   * pages.dev served a courses stamp that was always later than the committed one - 16:08:27+02:00
+ *     against cf-root's own 16:02:49+02:00 - which read as a host ahead of its own branch;
+ *   * the served check on that host could not detect a stale feed, because the build restamped it on
+ *     the way out. A check whose pass condition is "a build ran" is not the check its name says;
+ *   * the one line a reader uses to judge freshness described the build, not the sweep.
+ *
+ * So the build keeps its own clock in build_at, which nothing reads as freshness, and generated_at
+ * is left exactly as the collector wrote it. The property to hold: no field called generated_at is
+ * ever written by a build. If the build needs to say when it ran, it says so in build_at.
+ *
+ * Feeds the deploy does not own (jobs, scholarships, events) are not touched here at all and keep
+ * the collector's own stamp.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,12 +38,14 @@ for (const rel of STAMPED) {
   if (!fs.existsSync(full)) { console.log(`stamp-feeds: ${rel} not in the build, nothing to stamp`); continue; }
   const feed = JSON.parse(fs.readFileSync(full, 'utf8'));
   const was = feed.generated_at || '(none)';
-  feed.generated_at = now;
+  // The collector's stamp is the only claim about when the facts were read, and a build did not read
+  // any of them. build_at is the build's own clock and nothing treats it as freshness.
+  feed.build_at = now;
   // Write it the way the collector writes it - Python's json.dump(indent=1) - so the only
-  // difference between the copy this build ships and the copy on main is the stamp itself.
+  // difference between the copy this build ships and the copy on main is the field added here.
   // Minified here and pretty there made the two hosts' byte counts incomparable for this feed
   // while they matched for the other four, which is how a size check gets an exception nobody
   // reads and then gets skipped.
   fs.writeFileSync(full, JSON.stringify(feed, null, 1) + '\n');
-  console.log(`stamp-feeds: ${rel} generated_at ${was} -> ${now}`);
+  console.log(`stamp-feeds: ${rel} build_at ${now}; generated_at left at ${was}`);
 }
