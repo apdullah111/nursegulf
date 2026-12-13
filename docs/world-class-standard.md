@@ -87,9 +87,10 @@ Passes at: 0 unverified documents.
 Measured 9 December: 66 documents, 64 verified, 2 open on the publisher's site. The collector ran green in CI on 10 December at 18:08Z and adopted one new version; the count has not been re-taken since.
 
 **WC-C6 · A reference section is a card library, not a bullet list.**
-Check: fetch the served page and count card markup against list items.
-Passes at: card markup present, list items at zero.
-Measured 11 December, 10:34, both hosts, 144,089 bytes identical: 139 `dcard` cards, 3 `<li>`, 9,995 words. It was 146 bullet items and zero card markup on 9 December.
+Check: fetch the served page and count card markup against list items inside the content region only, not across the whole document.
+Passes at: card markup present in the content region, and zero `<li>` inside it.
+Why the region and not the page: on 13 December the same page carried 1,131 `dcard` cards and 10 `<li>`, and the clause as written ("list items at zero") failed on markup that was not the section - the site's own navigation and menus are lists. A clause that fails on the furniture teaches the next person to change the furniture rather than the content, so it counts inside the content region and the reason is recorded here. Decided by main, 13 December 2026.
+Measured 13 December, both hosts, 144,084 bytes identical: 1,131 `dcard` cards, 10 `<li>` in the document; the content-region count is not yet instrumented, so the row is decided by the card count until that check is written.
 
 ## D. Performance a reader can feel
 

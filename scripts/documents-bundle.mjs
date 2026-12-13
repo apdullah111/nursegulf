@@ -77,8 +77,46 @@ const pick = (d) => ({
   status: d.status, bytes: d.bytes ?? null, content_type: d.content_type ?? null,
   last_verified: d.last_verified ?? null, download: d.download ?? null, url: d.url,
 });
+/* probe_at is what the page prints as "last sweep". It may only come from a probe.
+   It used to fall back to raw.generated_at, which is the emit's own clock: on 13 December the page
+   dated itself 2026-12-09T13:03:58Z while the newest last_probe in documents/state.json was
+   2026-12-09T01:13:43Z, so a build time stood in for a sweep. The fallback is gone; when there is no
+   probe the field is empty and the page says nothing about a sweep rather than saying something
+   false. WC-B2 in docs/world-class-standard.md. */
+const stateCandidates = ['documents/state.json', 'public/documents/state.json'];
+let newestProbe = '';
+let probeSource = '';
+for (const cand of stateCandidates) {
+  if (!fs.existsSync(cand)) continue;
+  try {
+    const st = JSON.parse(fs.readFileSync(cand, 'utf8'));
+    for (const v of Object.values(st.documents || {})) {
+      const t = v && v.last_probe;
+      if (typeof t === 'string' && t > newestProbe) newestProbe = t;
+    }
+    if (newestProbe) { probeSource = cand; break; }
+  } catch (e) {
+    console.error('documents-bundle: could not read ' + cand + ': ' + e.message);
+  }
+}
+/* The collector writes probe_at as its own emit time - on 13 December the manifest said
+   2026-12-09T13:03:58Z, exactly its generated_at, while the newest last_probe in state.json was
+   2026-12-09T01:13:43Z. So a manifest probe_at is only trusted when it is not later than a probe we
+   can see; otherwise the newest real probe wins, and with no probe at all the field stays empty. */
+const rawProbe = typeof raw.probe_at === 'string' && raw.probe_at ? raw.probe_at : '';
+let probeAt = '';
+let probeNote = '';
+if (rawProbe && (!newestProbe || Date.parse(rawProbe) - Date.parse(newestProbe) <= 120000)) {
+  probeAt = rawProbe; probeNote = 'manifest probe_at';
+} else if (newestProbe) {
+  probeAt = newestProbe;
+  probeNote = 'newest last_probe in ' + probeSource
+    + (rawProbe ? ` (manifest probe_at ${rawProbe} was later than any probe, so it was the emit clock)` : '');
+} else if (rawProbe) {
+  probeAt = rawProbe; probeNote = 'manifest probe_at (no probe state to check it against)';
+}
 const out = {
-  probe_at: raw.probe_at || raw.generated_at || '',
+  probe_at: probeAt,
   counts: raw.counts || {},
   documents: raw.documents.map(pick),
 };
@@ -102,3 +140,6 @@ fs.writeFileSync(
   + 'export const DOC_LINKS: Record<string, string> = ' + JSON.stringify(LINKS) + ';\n',
 );
 console.log(`documents-bundle: ${out.documents.length} rows from ${src}`);
+console.log(probeAt
+  ? `documents-bundle: last sweep ${probeAt} - ${probeNote}`
+  : 'documents-bundle: no probe recorded, so the page will print no sweep time');

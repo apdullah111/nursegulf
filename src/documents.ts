@@ -111,7 +111,9 @@ export async function loadDocuments(): Promise<DocumentsState> {
        two paths cannot disagree. */
     documents: (raw.documents as Doc[]).map((d) => ({ ...d, link_only: d.link_only ?? d.status === 'link' })),
     counts: (raw.counts || {}) as Record<string, number>,
-    probeAt: String(raw.probe_at || raw.generated_at || ''),
+    /* Never raw.generated_at: that is the emit's clock, and a page that dates its sweep from a
+       build is dating itself wrongly. Empty means the page prints no sweep time. WC-B2. */
+    probeAt: String(raw.probe_at || ''),
   };
 }
 
