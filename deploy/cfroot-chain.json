@@ -1,0 +1,24 @@
+{
+  "_why": [
+    "The cf-root tree's build:site chain is GENERATED from the source tree's chain, not hand-maintained.",
+    "It used to be a curated copy, and on 13 Dec 2026 that cost four publishes and two hours: a script was",
+    "added to the source chain that writes a module src/Credits.tsx imports, the mirror's chain never ran it,",
+    "and every cf-root build died at vite with 'Could not resolve ./generated/credits-ledger'. The source CI",
+    "was green the whole time because the source chain had the writer.",
+    "So: a step added to the source chain appears in the mirror by default, and can only be absent if it is",
+    "named here with a reason. scripts/cfroot-chain.mjs refuses to write a chain that drops a step without",
+    "one, and refuses to keep an exclusion whose step no longer exists in the source chain."
+  ],
+  "exclude": {
+    "node scripts/check-mirror-copies.mjs": "the mirror is the thing this check compares against; it cannot check itself",
+    "node scripts/check-plan-procedure.mjs": "source-side plan gate, not a build step for the mirror",
+    "node scripts/check-keys-present.mjs": "source-side key gate, not a build step for the mirror",
+    "node scripts/check-source-licences.mjs": "source-side licence gate, not a build step for the mirror",
+    "node scripts/check-duplicate-stems.mjs": "source-side bank gate, not a build step for the mirror",
+    "node scripts/check-tile-variants.mjs": "source-side asset gate, not a build step for the mirror",
+    "node scripts/check-credits-served.mjs": "a gate on the built page, kept on the source side where a red can be acted on"
+  },
+  "insertAfter": {
+    "vite build": ["node scripts/keep-prev-assets.mjs"]
+  }
+}

@@ -108,3 +108,44 @@ jobs:
           done
           echo "Could not push after three attempts." >&2
           exit 1
+
+      # The pages.dev tree is a second origin built from cf-root, and until this step existed the
+      # documents mirror was written to main only: pages.dev served a 9 December probe date on a
+      # 13 December site, which on /documents/ is the difference between "checked today" and a
+      # claim nobody re-checked. Same rule as the feeds carry in feeds-refresh.yml: never push a
+      # probe older than the one cf-root already holds.
+      #
+      # No loop risk, by construction rather than by convention: this workflow's `on:` block has
+      # schedule and workflow_dispatch and no push trigger at all, so a push to cf-root cannot
+      # start another run. feeds-refresh.yml needed a path filter for the same guarantee because
+      # it does trigger on a push.
+      - name: keep the pages.dev tree in step
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git fetch origin cf-root:refs/remotes/origin/cf-root
+          ours=$(python3 -c "import json;print(json.load(open('documents/manifest.json'))['probe_at'])")
+          git show origin/cf-root:documents/manifest.json > /tmp/cfroot-manifest.json 2>/dev/null || true
+          theirs=$(python3 -c "import json;print(json.load(open('/tmp/cfroot-manifest.json')).get('probe_at','') or '')" 2>/dev/null || true)
+          if [ -n "${theirs:-}" ] && [ "$theirs" \> "$ours" ]; then
+            echo "::notice::cf-root already carries a newer probe (${theirs}); nothing pushed there."
+            exit 0
+          fi
+          rm -rf /tmp/cfroot && git worktree add --detach /tmp/cfroot origin/cf-root
+          mkdir -p /tmp/cfroot/documents
+          cp -a documents/. /tmp/cfroot/documents/
+          cd /tmp/cfroot
+          git config user.name "nursegulf documents bot"
+          git config user.email "documents-bot@users.noreply.github.com"
+          git add -A documents/
+          if git diff --cached --quiet; then
+            echo "The pages.dev tree already carries this sweep."
+            exit 0
+          fi
+          git commit -m "documents: carry the sweep the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:cf-root; then exit 0; fi
+            echo "carry: attempt $attempt rejected, rebasing on cf-root"
+            git fetch origin cf-root && git rebase origin/cf-root || { echo "carry: could not rebase onto cf-root"; exit 1; }
+          done
+          echo "carry: cf-root kept moving after 3 attempts; the sweep is on main and the next run carries it"; exit 1
