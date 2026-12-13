@@ -260,20 +260,22 @@ export function Scholarships() {
     [searched, level, funding],
   );
 
-  // every entry stays inside its own funding group, closed ones included, so the group heading
-  // and the filter pill always carry the same number. A closed entry is told apart by its badge
-  // and its closed date, never by being moved to a group of its own
+  // A row whose published window has run is not a live row, so it leaves the funding and country
+  // groups and sits in one closed group at the end, counted apart. The number in each open group
+  // is therefore a number of open awards, and the closed count is never folded into it.
+  const openMatched = useMemo(() => matched.filter((e) => !e.closed), [matched]);
+  const closedMatched = useMemo(() => matched.filter((e) => e.closed), [matched]);
   const matchedCounts = counts(matched);
   const matchedStage = counts(matched);
 
   const byFunding = useMemo(
-    () => FUNDING.map((f) => ({ ...f, rows: matched.filter((e) => e.funding === f.key) })),
-    [matched],
+    () => FUNDING.map((f) => ({ ...f, rows: openMatched.filter((e) => e.funding === f.key) })),
+    [openMatched],
   );
 
   const byCountry = useMemo(() => {
     const map = new Map<string, Entry[]>();
-    for (const e of matched) {
+    for (const e of openMatched) {
       const list = map.get(e.country) || [];
       list.push(e);
       map.set(e.country, list);
@@ -360,6 +362,7 @@ export function Scholarships() {
           {matchedCounts.conditional} with conditions · {matchedCounts.blocked} closed to Egyptians
           {matchedCounts.unverified > 0 && <> · {matchedCounts.unverified} unverified</>}
           {matchedCounts.stale > 0 && <> · {matchedCounts.stale} not re-read in 7 days</>}
+          {closedMatched.length > 0 && <> · {closedMatched.length} closed</>}
         </span>
         <span>
           {stageLine(matchedStage, level).join(' · ')}
@@ -448,6 +451,16 @@ export function Scholarships() {
           </div>
         </section>
       ))}
+
+      {closedMatched.length > 0 && (
+        <section className="sch-group-sec sch-closed-sec">
+          <h2 className="sch-h">Closed <span>{closedMatched.length}</span></h2>
+          <p className="sch-closed-note">The window this page publishes has run. The date on each row is the one that closed it, and the page prints the next window when the funder does.</p>
+          <div className="sch-list">
+            {closedMatched.map((e) => <Card key={e.id} entry={e} onOpen={() => setOpenId(e.id)} />)}
+          </div>
+        </section>
+      )}
 
       {group === 'country' && byCountry.map(([country, rows]) => (
         <section key={country} className="sch-group-sec">

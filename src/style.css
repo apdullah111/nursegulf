@@ -783,6 +783,8 @@ header.top .more-btn::after {
 .sch-checked{font-size:var(--fs-small);color:var(--ink-3)}
 .sch-gone{margin:10px 0 0;max-width:56ch;font-size:var(--fs-small);line-height:1.55;color:var(--ink-2)}
 .sch-held{font-size:var(--fs-small);color:var(--ink-3)}
+.sch-closed-sec{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.sch-closed-note{margin:0 0 12px;max-width:62ch;font-size:var(--fs-small);line-height:1.55;color:var(--ink-3)}
 .sch-gone b{font-weight:600;color:var(--ink)}
 @media(max-width:640px){
   .fund-row{gap:6px}
