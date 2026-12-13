@@ -99,19 +99,22 @@ for (const cand of stateCandidates) {
     console.error('documents-bundle: could not read ' + cand + ': ' + e.message);
   }
 }
-/* The collector writes probe_at as its own emit time - on 13 December the manifest said
-   2026-12-09T13:03:58Z, exactly its generated_at, while the newest last_probe in state.json was
-   2026-12-09T01:13:43Z. So a manifest probe_at is only trusted when it is not later than a probe we
-   can see; otherwise the newest real probe wins, and with no probe at all the field stays empty. */
+/* Which probe the page may date itself from. The collector now says so itself: probe_source is
+   'probe' when the field is the finish time of a probe this run, 'recorded' when it is the newest
+   probe already on record, and 'verified' when it is the newest verification. All three are probe
+   evidence; none of them is the emit clock. A manifest written before probe_source existed has none,
+   and then the newest last_probe in state is used - the fallback that produced the wrong date on
+   13 December is gone and cannot come back, because raw.generated_at is never consulted. */
 const rawProbe = typeof raw.probe_at === 'string' && raw.probe_at ? raw.probe_at : '';
+const trusted = raw.probe_source === 'probe' || raw.probe_source === 'recorded' || raw.probe_source === 'verified';
 let probeAt = '';
 let probeNote = '';
-if (rawProbe && (!newestProbe || Date.parse(rawProbe) - Date.parse(newestProbe) <= 120000)) {
-  probeAt = rawProbe; probeNote = 'manifest probe_at';
+if (rawProbe && trusted) {
+  probeAt = rawProbe; probeNote = `manifest probe_at, probe_source ${raw.probe_source}`;
 } else if (newestProbe) {
   probeAt = newestProbe;
   probeNote = 'newest last_probe in ' + probeSource
-    + (rawProbe ? ` (manifest probe_at ${rawProbe} was later than any probe, so it was the emit clock)` : '');
+    + (rawProbe ? ` (manifest probe_at ${rawProbe} carries no probe_source, so it was not trusted)` : '');
 } else if (rawProbe) {
   probeAt = rawProbe; probeNote = 'manifest probe_at (no probe state to check it against)';
 }

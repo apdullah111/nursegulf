@@ -102,7 +102,8 @@ Measured 11 December: p50 16.7ms, p95 20.2ms.
 **WC-D2 · A hospital page holds 60fps at desktop width with nothing animating in view.**
 Check: the same trace at 1,280 wide.
 Passes at: p50 at or under 16.7ms.
-Measured 11 December: p50 22.4ms, p95 30.6ms with the gallery in view and p50 21.1ms, p95 82ms with it scrolled off, so about 45fps either way and the cost sits above the gallery. Width-dependent, cause not yet found.
+Measured 11 December: p50 22.4ms, p95 30.6ms with the gallery in view and p50 21.1ms, p95 82ms with it scrolled off, so about 45fps either way and the cost sits above the gallery.
+History, not a live reading: a 16.7ms p50 at 1,280 was reported on 13 December and is not reproducible on the current instrument at 4x, 1x, warm or cold. No instrument in the repo produces that number today, so the clause carries no current measurement and the 16.7ms stays here as history. Decided by main, 13 December 2026.
 
 **WC-D3 · A hospital page pays one request for its answers, not one per question.**
 Check: the client harness counts `ng_reveal_many` against `ng_reveal` for a fifty-question collection.
@@ -112,7 +113,8 @@ Measured 11 December: the shipped client issued 88 batch calls and 51 single cal
 **WC-D4 · The site holds 100 concurrent readers and fails honestly if it cannot.**
 Check: the load harness, 100 concurrent from one box.
 Passes at: no host error, and a stated plateau rather than a guessed one.
-Measured 11 December: 55 to 58 requests per second, a client-side plateau from one box rather than a host ceiling, with the honest failure path in place.
+Measured 13 December by the guardian lane: 177.4 requests per second sustained over 1,746 requests, every one answering 200. One client only, which is the caveat that belongs with the number - it is a floor for the host, not a ceiling.
+Measured 11 December, a different derivation: 55 to 58 requests per second, a client-side plateau from one box rather than a host ceiling, with the honest failure path in place. Kept beside the newer figure rather than overwritten, because the two measure different things: one client saturating, against a sustained run that counts only 200s.
 
 ## E. Accessibility
 
