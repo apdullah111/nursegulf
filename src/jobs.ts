@@ -35,6 +35,9 @@ export type Job = {
   /** the feed's own warning that the board may have taken this requisition down. A fact about the
       sweep, and it decides nothing except that this row never becomes the card for its group. */
   possiblyClosed?: boolean;
+  /** the feed's own record that the board advertised this posting more than a year ago. A fact
+      about the row, not a verdict on the employer: it decides only what the card says. */
+  olderThanAYear?: boolean;
   /** the date the link sweep last probed this posting's URL, from the feed's own record.
       A fact about the check, not a claim that the posting is still open. */
   last_checked: string;
@@ -142,6 +145,7 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
         posted: str(j?.posted),
         deadline: str(j?.deadline),
         possiblyClosed: j?.possibly_closed === true,
+        olderThanAYear: j?.older_than_a_year === true,
         last_checked: str(j?.last_checked),
         source: str(j?.source),
         sector: str(j?.sector),

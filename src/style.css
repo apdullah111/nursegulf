@@ -674,6 +674,7 @@ header.top .more-btn::after {
 .tag.pay{color:#c7f5e4;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3);text-transform:none;letter-spacing:0;font-weight:650}
 .job-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .job-go{flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--teal);font:600 var(--fs-small) 'Inter Variable';white-space:nowrap}
+.job-go.warned{color:var(--ink-2);white-space:normal;text-align:right}
 .job-card{display:flex;flex-direction:column;gap:6px;min-width:0}
 .job-report{align-self:flex-start;margin-left:2px;font:500 var(--fs-micro) 'Inter Variable';color:var(--ink-3);text-decoration:none}
 .job-report:hover{color:var(--teal);text-decoration:underline;text-underline-offset:2px}
