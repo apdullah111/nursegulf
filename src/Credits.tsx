@@ -160,15 +160,19 @@ export function Credits() {
           not source reads as complete, which is worse than one that admits the gap. The acceptance
           test in scripts/check-credits-ledger.mjs fails the build if these two counts diverge. */}
       <ul className="credit-list">
-        {(CARD_CREDITS as CardCredit[]).map((c) => (
+        {(CARD_CREDITS as CardCredit[]).map((c) => {
+          const mixed = new Set(c.entries.map((e) => e.kind)).size > 1;
+          return (
           <li key={c.collection + c.kind} className="ui-card credit" data-credit-card={c.kind} data-credit-collection={c.collection}>
+            {/* The block's own label already says Photograph or Logo, so a line repeats it only when
+                the block mixes kinds - an interior shot inside a set of photographs. */}
             <p className="credit-what">{c.kind === 'logo' ? 'Logo' : 'Photograph'}</p>
             <h4 className="credit-who">{c.hospital}</h4>
             {c.entries.length ? (
               <ul className="credit-sources">
                 {c.entries.map((e, i) => (
                   <li key={i} className="credit-source" data-credit-entry="">
-                    <span className="credit-kind">{e.kind}</span>{' '}
+                    {mixed ? <><span className="credit-kind">{e.kind}</span>{' '}</> : null}
                     {e.href ? (
                       <a className="credit-href" href={e.href} target="_blank" rel="noopener noreferrer">{e.text}</a>
                     ) : (
@@ -180,9 +184,9 @@ export function Credits() {
             ) : (
               <p className="credit-line credit-unrecorded">{c.note}</p>
             )}
-            <p className="credit-note">{c.file}</p>
           </li>
-        ))}
+          );
+        })}
       </ul>
 
       <PracticeSources />

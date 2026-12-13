@@ -49,6 +49,18 @@ function judge(html) {
     const n = count(seg, 'data-credit-entry');
     if (n !== biggest.entries.length) failures.push(`${biggest.collection}: the served block carries ${n} source(s) where the card records ${biggest.entries.length}`);
   }
+  /* No image path on the page. The block used to print the file the picture lives in - a leak of the
+     site's own layout dressed as a credit, which a reader has no use for and which reads like a
+     reference they cannot follow. The hospital section is scanned on its own, because the rest of
+     the page legitimately carries asset paths. */
+  const start = html.indexOf('data-credit-card=');
+  const nextSection = html.indexOf('Practice question source', start);
+  const section = start < 0 ? '' : html.slice(start, nextSection > start ? nextSection : start + 400000);
+  const paths = [...new Set(section.match(/(?:photos|logos)\/[A-Za-z0-9._-]+\.(?:webp|avif|png|svg|jpe?g)/g) || [])];
+  if (paths.length) {
+    failures.push(`the hospital credits print ${paths.length} image path(s) where a reader should see a credit: ${paths.slice(0, 3).join(', ')}`);
+  }
+
   /* One card named by hand: its logo has no recorded source, so its sentence has to be there. */
   const b = html.indexOf('data-credit-collection="baheya"');
   if (b < 0) failures.push('baheya: no block on the served page');
@@ -76,10 +88,18 @@ if (!teeth.length) {
   console.error('FAIL: removing a source from the served page did not fail this check');
   process.exit(1);
 }
+/* Teeth for the path rule too: the same page with one image path put back into a block must fail. */
+const at0 = html.indexOf('data-credit-entry="">');
+const leaked = at0 < 0 ? html : html.slice(0, at0 + 20) + 'photos/leaked.webp ' + html.slice(at0 + 20);
+const teethPath = leaked === html ? [] : judge(leaked).failures.filter((f) => f.includes('image path(s)'));
+if (!teethPath.length) {
+  console.error('FAIL: putting an image path back into a credit block did not fail this check');
+  process.exit(1);
+}
 
 console.log(`credits served: ${real.blocks} block(s), ${real.entries} source(s), ${real.sentences} block(s) with no recorded source, `
   + `most in one block ${biggest.hospital} at ${biggest.entries.length}`);
-console.log(`credits served: the check fails on a page missing a source (${teeth.length} failure(s) on broken input), so it is comparing something`);
+console.log(`credits served: the check fails on a page missing a source (${teeth.length} failure(s) on broken input) and on an image path put back into a block (${teethPath.length}), so it is comparing something`);
 if (real.failures.length) {
   console.error('FAIL: the served credits page does not match the cards:');
   for (const f of real.failures) console.error(`  ${f}`);
