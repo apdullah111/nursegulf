@@ -57,3 +57,18 @@ carries the entry bundle and the minute it was read. Profile, unless the instrum
   entry can pass while the retained-entry half never ran.
 - An instrument that has not been validated against a case seen with the eyes is not quoted as a
   population.
+
+## edgeprobe.py (rebuilt 13 Dec 12:11)
+The served edge probe from item 15 of the heartbeat. Reads the 39 retired ids from guardian/edge-population.txt (the "== STALE ON PAGES.DEV 39 ==" section, so the population is the derived anchor, not a hand list), then requests /interview/<id>/ plain and cache-busted on both hosts and buckets each id: stale = 200 plain and 404 busted on pages.dev; dead = 404 both ways. 156 requests in about 1.5s with 10 threads. Replaced the lost node check-served-probe-5b2f0a34.mjs and the lost /tmp/u-deep.txt.
+COVERS: whether pages.dev still serves a retired path, and whether github.io has purged it.
+DOES NOT COVER: what the stale page says, or whether it is indexed.
+
+## fps.py / fpsctl.py (built 13 Dec 12:36)
+Frame timing from requestAnimationFrame deltas over a measured window: 390x844 DPR2, cold cache, 4x CPU throttle and 1.6 Mbps / 150 ms RTT by default, static and scrolling. fps.py takes a route; fpsctl.py takes any URL and any CPU rate, and about:blank as the control that proves the harness can reach 60 fps.
+COVERS: the browser's own frame cadence on one route, and, by hiding elements and re-measuring, which layers pay for it.
+DOES NOT COVER: a phone. This box has no /dev/dri and the driver launches Chrome with --disable-gpu, so every frame is software-rasterised; a blurred or filtered layer costs far more here than on a phone GPU. Treat a low reading as a lower bound and a floor to investigate, never as the phone's frame rate. The share of frames over 16.7 ms is inflated by jitter at the vsync boundary (a 16.8 ms delta counts); quote p50 and p95 instead.
+
+## load100.py / load_sustained.py (built 13 Dec 12:35)
+load100.py fires N concurrent GETs of one URL as a burst, R rounds, each request carrying a distinct query string; load_sustained.py keeps N workers in flight for S seconds and counts completions per second. Both print wall time, requests per second, latency p50/p95/worst and the status spread.
+COVERS: what one client box sees at a given concurrency, and whether anything is refused (429, 5xx).
+DOES NOT COVER: origin capacity, or a fleet. One box, one uplink, Python threads, and a query-string cache-buster whose treatment by the edge cache cannot be seen from here. Burst and sustained are different quantities; name which one a figure came from.
