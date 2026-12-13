@@ -1,0 +1,59 @@
+# What each instrument proves, and what it does not
+
+An instrument that is missing reads exactly like an instrument that passed. This page exists so that
+a gap has to be spoken out loud: every instrument below names its blind spot, and the rule at the
+bottom says how a missing one must be reported.
+
+Every instrument is run against the served build, never against a local ref. Every number it prints
+carries the entry bundle and the minute it was read. Profile, unless the instrument says otherwise:
+390x844, DPR 2, cold cache, 4x CPU, 1.6 Mbps, 150 ms RTT.
+
+## Site and deploy
+
+| instrument | proves | does not cover |
+|---|---|---|
+| `probe.sh` | home, entry bundle and /interview/ answer 200; the entry hash now serving; a running count of consecutive failures | whether any page renders or says anything; anything past those three URLs; console errors |
+| `assetcheck.sh` | the served entry and every asset it names answer 200; every entry in the deploy tree answers 200; every asset those entries name answers 200 | rendering, page copy, console errors, runtime data files a page fetches after load (feeds are `feedage.py`'s job). Exit 3 means the retained-entry half did not run, and that is not a pass |
+| `hb.py` | five routes' visible character counts, console errors, network failures, 4xx/5xx | what the text says, layout, images, any route past those five |
+| `plancheck.py` | a cold shared /plan/ URL renders its heading and step count with no console errors | whether the plan's content is right |
+| `perf.py` | cold-load timings for one route at the stated profile | anything at another profile; a throttled short window truncates and undercounts, so size figures come from an unthrottled complete inventory |
+
+## Content and structure
+
+| instrument | proves | does not cover |
+|---|---|---|
+| `tiles.py` | tile class counts and image integrity on /interview/ (loaded vs broken) | whether a tile's image is a photograph or a mark - that is `textcheck.js`; nothing about copy |
+| `textcheck.js` | every tile classified by the image path in its frame: photographs, marks rendered in the photo frame, tiles with no image, broken images | whether a photograph is suitable: faces, number plates, children, whether the hospital is what the picture is about, or whether a ledger row exists. A zero here is not a clean photo wall |
+| `acadgroup.py` | ACADEMIC tab: country-name leaves classified by font and class, heading order against the required order, per-country counts, header line, open-pool count | whether an Arabic row's English gloss names the right grade, employer-on-card vs employer-on-posting, or whether a link is dead - those are read separately |
+| `feedsnap.sh` | one feed generation saved, with added and gone ids against the previous snapshot, and a CONSISTENCY line comparing any declared total with the rows it describes | whether the feed's contents are true, or whether the feed is fresh - age is `feedage.py`'s job |
+| `nojs.js` | each route's visible characters in the served HTML, with script, style, comment and tag markup removed - what a crawler sees without running JavaScript | whether the page renders, whether the copy is right, or what a search engine will index. Character counts only, never subtracted from byte counts |
+| `measure.js` | each route's rendered visible characters at the profile, with console errors, 4xx/5xx and the entry bundle | correctness of the text, layout, images, or crawler behaviour. Character counts only. The served and rendered figures are only comparable when both come from the same instrument set |
+| `feedage.py` | each served feed's `generated_at` against its own expected cadence, with the workflow named as the cadence source | whether the workflow actually fired. A feed whose producer has no cron reports NO SCHEDULE, and its age says nothing about health |
+| `ivpop.sh` | the population of interview paths the served bundles reference, and how each answers on both hosts: live, stale at the edge, or dead | whether a stale path is reachable by a real visitor's browser, or anything about pages that are absent from both the bundle and the bank - a build-derived population cannot see those |
+
+| `sweep.js` | a saved frame per route with the entry, visible chars, console errors and 4xx/5xx, and it says when it dismissed the intro splash | whether the frame is right - that is the look; one frame per route, the top of the route, no scrolling |
+| `simvitals4.js` | over a window on the running bay: whether the monitor values keep changing, whether the run log gains entries, whether any vital is blank, how many alarms are lit | clinical correctness, alarm logic, the debrief, and any clock - this build's mm:ss stamps are run-log event times, not a clock |
+| `count9.py` | nine routes' served HTML: status, title, single h1, visible characters, bytes, and the sitemap's declared URL count | rendering, correctness of copy, content added by JavaScript, any URL beyond the nine |
+
+| `anon401.py` | for profiles, progress, entitlements and signup_codes, that an anonymous REST read with the site own publishable key is refused, and refused with 401 / Postgres 42501 | writes, storage, RPC, or what a signed-in user can read |
+| `asset_audit3.py` | photographs in three separate states: referenced and sourced, referenced and UNSOURCED, unreferenced and served, with names for the last two | whether a licence permits the use, whether a source URL resolves, or anything outside the deploy tree. The three numbers are never summed |
+| `ivcount.py` | per interview page, items with a reasoning block versus a bare asked-question list, and the index paragraph as served | whether the reasoning is right, whether a set is complete, or anything behind the gate |
+| `dmca.py` | whether any notice in github/dmca for the year names nursegulf or apdullah111: NONE, FOUND with the file and URL, or CHECK FAILED | private notices, other accounts, or filings outside the public repository. CHECK FAILED is a failure to check, never nothing found |
+
+## Support
+
+| instrument | proves | does not cover |
+|---|---|---|
+| `ex.py` | the CDP driver every browser instrument imports | nothing on its own |
+| `cdp.js` | the same driver for the node instruments (`textcheck.js`, `measure.js`, `sweep.js`, `simvitals4.js`), so a fix reaches all of them | nothing on its own |
+| `bootstrap.sh` | every instrument is restored from the guardian branch after a wipe | the ledger's history beyond the branch, and anything not committed and pushed |
+
+## The rule
+
+- If an instrument is missing, the item it covers is **NOT-RUN with the reason**. Never a remembered
+  number, never "unchanged", never silence.
+- If an instrument runs but covers only part of the question, say which part it covered.
+- A partial run is reported as partial. `assetcheck.sh` exits 3 for exactly this reason: the served
+  entry can pass while the retained-entry half never ran.
+- An instrument that has not been validated against a case seen with the eyes is not quoted as a
+  population.
