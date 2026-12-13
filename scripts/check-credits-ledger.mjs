@@ -91,6 +91,20 @@ if (disagreements.length) {
   if (disagreements.length > PRINT) console.log(`  ... ${disagreements.length - PRINT} more, all on the baseline`);
 }
 
+/* The acceptance test the page is held to: one line for every card that shows a picture, and every
+   unattributable card present and marked. A page that lists the credits it could source and silently
+   omits the ones it could not reads as complete, which is worse than one that says so. */
+const withPhoto = (bank.collections || []).filter((c) => (c.photos || []).length).length;
+const withLogo = (bank.collections || []).filter((c) => typeof c.logo === 'string' && c.logo).length;
+console.log(`credits page: ${withPhoto} card(s) with a photograph + ${withLogo} with a logo = ${withPhoto + withLogo} line(s) expected, `
+  + `${CARDS.length} rendered, ${unattributed} of them marked as having no recorded source`);
+if (CARDS.length !== withPhoto + withLogo) {
+  failures.push(`the credits page renders ${CARDS.length} line(s) for ${withPhoto + withLogo} cards with a picture - a card has been dropped`);
+}
+if (CARDS.some((c) => !c.attribution && !c.note)) {
+  failures.push('a card with no recorded source renders without the sentence that says so');
+}
+
 if (failures.length) {
   console.error(`FAIL: the credits ledger cannot be published as it stands:`);
   for (const f of failures) console.error(`  ${f}`);
