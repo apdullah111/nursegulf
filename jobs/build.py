@@ -2610,6 +2610,12 @@ def emit(rows,probe=False):
     # fault. Additive: the row shape is unchanged.
     for c in countries:
         if computed_note(c): c['note']=computed_note(c)
+        elif c['code'] in ('QA','OM'):
+            # These two notes count rows, so they are only ever computed. The typed fallback in
+            # PUBLISHED_NOTES still said 36 and 27 while the feed carried 32 and 21 (2026-12-13);
+            # a number beside a list must come from the list, so with no rows there is no number.
+            c['note']=('Aster DM Healthcare publishes these vacancies on its own careers site. '
+                       'No nursing requisition is open there today.')
         elif PUBLISHED_NOTES.get(c['code']): c['note']=PUBLISHED_NOTES[c['code']]
     doc={'generated_at':now,
          'link_check':{'checked':len(_chk),'unchecked':_rows-len(_chk),'total':_rows,
