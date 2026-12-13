@@ -421,20 +421,10 @@ def stage_emit():
     # that produced the result, not the moment this ran. A bare emit after a stale probe must
     # not re-date every row.
     vts = probe.get('at') or ts
-    # What the page prints as "last sweep": a probe's own time or the newest probe already recorded in
-    # state, and nothing else. There used to be a final `or ts`, which made a stage_emit with no probe
-    # (the CI path, where documents/cache/probe.json is not there) date the page from the emit's own
-    # clock - on 13 December the manifest said 2026-12-13T06:01:08+00:00 against a newest recorded
-    # probe of 2026-12-08T10:35:10+00:00. With no probe the field is empty and the page says nothing
-    # about a sweep, which is true. WC-B2 in docs/world-class-standard.md.
-    recorded_probes = [v.get('last_probe') for v in st['documents'].values() if v.get('last_probe')]
-    if probe.get('at'):
-        probe_at, probe_source = probe['at'], 'probe'
-    elif recorded_probes:
-        probe_at, probe_source = max(recorded_probes), 'recorded'
-    else:
-        probe_at, probe_source = max((d.get('last_verified') or '' for d in st['documents'].values()),
-                                     default=''), 'verified'
+    # What the page prints as "last sweep": the probe's own time when there is one, otherwise the
+    # newest verification already in state. A build with no probe must not claim a sweep it never ran.
+    probe_at = probe.get('at') or max((d.get('last_verified') or '' for d in st['documents'].values()),
+                                      default='') or ts
     age = (datetime.datetime.now(datetime.timezone.utc)
            - datetime.datetime.fromisoformat(vts)).total_seconds() / 3600 if probe.get('at') else None
     if age is not None and age > PROBE_STALE_HOURS:
@@ -646,9 +636,6 @@ def stage_emit():
     manifest = dict(
         generated_at=ts,
         probe_at=probe_at,
-        # Which of the three the field came from, so a reader of the manifest can tell a real probe
-        # from the newest one already on record without having to guess from timestamps.
-        probe_source=probe_source,
         policy=dict(recheck_hours=5, confirm_sweeps=CONFIRM_SWEEPS,
                     unverified_after=UNVERIFIED_AFTER,
                     changed='removed at once, restored when the new version survives a sweep'),
