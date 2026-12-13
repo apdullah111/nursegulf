@@ -398,9 +398,13 @@ export function cardCreditsHtml(blocks) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const items = (blocks || []).map((c) => {
     const label = c.kind === 'logo' ? 'Logo' : 'Photograph';
+    /* The block's own label says Photograph or Logo, so a line repeats the kind only where the block
+       mixes kinds. The file path is not printed at all: it is where the image lives on disk, not a
+       credit, and a reader has no use for it. */
+    const mixed = new Set((c.entries || []).map((e) => e.kind)).size > 1;
     const body = (c.entries && c.entries.length)
       ? '<ul class="credit-sources">' + c.entries.map((e) => '<li class="credit-source" data-credit-entry="">'
-          + '<span class="credit-kind">' + esc(e.kind) + '</span> '
+          + (mixed ? '<span class="credit-kind">' + esc(e.kind) + '</span> ' : '')
           + (e.href
             ? '<a class="credit-href" href="' + esc(e.href) + '" target="_blank" rel="noopener noreferrer">' + esc(e.text) + '</a>'
             : esc(e.text))
@@ -410,7 +414,6 @@ export function cardCreditsHtml(blocks) {
       + '<p class="credit-what">' + label + '</p>'
       + '<h4 class="credit-who">' + esc(c.hospital) + '</h4>'
       + body
-      + '<p class="credit-note">' + esc(c.file) + '</p>'
       + '</li>';
   }).join('');
   return '<h2 class="credit-sec">Hospital images on the interview pages</h2>'
