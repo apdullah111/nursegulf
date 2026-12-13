@@ -84,6 +84,11 @@ def main():
             # to then read as MISSING - which is the right refusal for the wrong reason, and it sends
             # whoever is on the publish looking for a job that never ran instead of a file that is
             # broken. The jobs-refresh writer hit exactly this on 13 December with an unquoted null.
+            # Held deliberately at a warning for now, decided 13 Dec 2026: this exits 0, so a broken
+            # stamp on a job that does not gate stays broken through a green run until someone reads
+            # the output. Acceptable while the gating set is small and the publish prints the whole
+            # gate result. If it starts being ignored, the answer is to fail on an unparseable stamp
+            # for a gating job and warn only for unwatched ones - not to widen the warning.
             unreadable.append('%s (%s)' % (os.path.relpath(p, root), str(e).splitlines()[0][:80]))
             continue
         if s.get('job'):
