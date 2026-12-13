@@ -5,8 +5,13 @@
 #   jobs -> main     as jobs/*.json and jobs/countries/**   (deploy rsync excludes these, so they
 #                                                           survive to github.io)
 #   jobs -> cf-root  as public/jobs/...                     (repo copy; Cloudflare builds it for pages.dev)
-#   cv   -> source   as public/cv/...                       (build input; never main, never cf-root,
-#                                                           because a publish would rsync over cv on main)
+#   cv   -> source   as public/cv/...                       (build input; never main, because a
+#                                                           publish would rsync over cv on main)
+#   cv   -> cf-root  as public/cv/...                       (what pages.dev serves: Cloudflare builds
+#                                                           cf-root's public/ tree, so a cv carry that
+#                                                           stops at source leaves the cv page a
+#                                                           generation behind on pages.dev while
+#                                                           github.io has today's - 04:35-04:46 today)
 #
 # Rules this script keeps: every push starts from a freshly fetched tip in a throwaway worktree, one
 # commit per branch pushed once, never a force-push, and on a rejected push it fetches and commits on
@@ -53,29 +58,39 @@ push_branch() { # $1 branch, $2 worktree, $3 source dir under branch, $4 label
 
 push_cv() {
   [ "${NG_PUSH_CV:-0}" = "1" ] || { echo "cv: skipped (NG_PUSH_CV not set)"; return 0; }
-  git -C "$SRC" fetch -q origin source || { echo "FAIL fetch source"; return 1; }
-  local wt=/tmp/ng/push-src
-  rm -rf "$wt"; git -C "$SRC" worktree prune >/dev/null 2>&1; git -C "$SRC" worktree add -q -f --detach "$wt" origin/source || { echo "FAIL worktree source"; return 1; }
-  mkdir -p "$wt/public/cv"
-  cp "$REPO"/cv/req-*.json "$wt/public/cv/"
-  # sets.json travels with the files it describes (owner, 2026-12-11). It is the list the page reads
-  # to decide which countries have a set, so a mirror that carried the records and left the list
-  # behind would reintroduce the fault that put it in the build: a list that describes a directory
-  # that has moved on.
-  [ -f "$REPO/cv/sets.json" ] && cp "$REPO/cv/sets.json" "$wt/public/cv/"
-  # The feed's cv/ directory is the truth about which countries have records: a file in the tree
-  # with no counterpart here is a country whose records are gone (Qatar and Oman today), and a
-  # correct header on a file that should not exist is the tidier version of the same fault.
-  for f in "$wt"/public/cv/req-*.json; do
-    [ -e "$f" ] || continue
-    b=$(basename "$f")
-    [ -e "$REPO/cv/$b" ] || { git -C "$wt" rm -q "public/cv/$b"; echo "cv: removed $b (no records behind it)"; }
+  local rc=0 t br wt b
+  # Two destinations, one copy. source is the build input; cf-root is what pages.dev serves, because
+  # Cloudflare builds cf-root's public/ tree. A carry that stops at source leaves pages.dev printing
+  # yesterday's date on the cv page while github.io has today's (04:35-04:46 today).
+  for t in source:/tmp/ng/push-src cf-root:/tmp/ng/push-cf-cv; do
+    br=${t%%:*}; wt=${t##*:}
+    git -C "$SRC" fetch -q origin "$br" || { echo "FAIL fetch $br"; rc=1; continue; }
+    rm -rf "$wt"; git -C "$SRC" worktree prune >/dev/null 2>&1; git -C "$SRC" worktree add -q -f --detach "$wt" "origin/$br" || { echo "FAIL worktree $br"; rc=1; continue; }
+    mkdir -p "$wt/public/cv"
+    cp "$REPO"/cv/req-*.json "$wt/public/cv/"
+    # sets.json travels with the files it describes (owner, 2026-12-11). It is the list the page reads
+    # to decide which countries have a set, so a mirror that carried the records and left the list
+    # behind would reintroduce the fault that put it in the build: a list that describes a directory
+    # that has moved on.
+    [ -f "$REPO/cv/sets.json" ] && cp "$REPO/cv/sets.json" "$wt/public/cv/"
+    # The feed's cv/ directory is the truth about which countries have records: a file in the tree
+    # with no counterpart here is a country whose records are gone (Qatar and Oman today), and a
+    # correct header on a file that should not exist is the tidier version of the same fault.
+    for f in "$wt"/public/cv/req-*.json; do
+      [ -e "$f" ] || continue
+      b=$(basename "$f")
+      [ -e "$REPO/cv/$b" ] || { git -C "$wt" rm -q "public/cv/$b"; echo "cv ($br): removed $b (no records behind it)"; }
+    done
+    if [ -z "$(git -C "$wt" status --porcelain)" ]; then echo "cv ($br): nothing to push"; continue; fi
+    git -C "$wt" add public/cv >/dev/null
+    git -C "$wt" commit -q -m "cv: requirement records rebuilt, vocabulary $CV_MD5" || { echo "FAIL commit $br"; rc=1; continue; }
+    if ! git -C "$wt" push -q origin "HEAD:$br"; then
+      echo "cv ($br): push rejected, fetching and retrying on top"
+      git -C "$wt" fetch -q origin "$br" && git -C "$wt" rebase -q "origin/$br" && git -C "$wt" push -q origin "HEAD:$br" || { echo "FAIL push $br"; rc=1; continue; }
+    fi
+    echo "cv ($br): pushed $(git -C "$wt" rev-parse --short HEAD)"
   done
-  if [ -z "$(git -C "$wt" status --porcelain)" ]; then echo "cv: nothing to push"; return 0; fi
-  git -C "$wt" add public/cv >/dev/null
-  git -C "$wt" commit -q -m "cv: requirement records rebuilt, vocabulary $CV_MD5" || { echo "FAIL commit source"; return 1; }
-  git -C "$wt" push -q origin HEAD:source || { echo "FAIL push source"; return 1; }
-  echo "cv: pushed $(git -C "$wt" rev-parse --short HEAD)"
+  return $rc
 }
 
 fail=0
@@ -87,5 +102,17 @@ push_cv || fail=1
 for u in https://apdullah111.github.io/nursegulf/jobs/manifest.json https://nursegulf.pages.dev/jobs/manifest.json; do
   got=$(curl -s -m 25 "$u" | jq -r '.generated_at // "unreadable"' 2>/dev/null)
   if [ "$got" = "$STAMP" ]; then echo "VERIFIED $u $got"; else echo "PENDING $u serves $got (pushed $STAMP)"; fi
+done
+
+# cv: the same check on the file a cv carry has to reach on both hosts. Each host stamps sets.json
+# with its own build time, so the stamp cannot be compared across hosts - the set count is what says
+# the list arrived, and the stamp says which build wrote it.
+CV_SETS=$(jq -r '.sets | length' "$REPO/cv/sets.json" 2>/dev/null || echo 0)
+for u in https://apdullah111.github.io/nursegulf/cv/sets.json https://nursegulf.pages.dev/cv/sets.json; do
+  got=$(curl -s -m 25 "$u" | jq -r '((.sets | length) | tostring) + " sets, built_at " + (.built_at // "none")' 2>/dev/null)
+  case "$got" in
+    "$CV_SETS "*) echo "VERIFIED cv $u $got";;
+    *) echo "PENDING cv $u serves $got (carried $CV_SETS sets)";;
+  esac
 done
 exit $fail
