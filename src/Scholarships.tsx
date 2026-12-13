@@ -241,19 +241,32 @@ export function Scholarships() {
 
   // counts on each pill follow the other active filters, so a count never promises entries the
   // list below it will not show
-  const levelCounts = useMemo(() => ({
-    all: searched.filter((e) => funding === 'all' || e.funding === funding).length,
-    bachelor: searched.filter((e) => e.level === 'bachelor' && (funding === 'all' || e.funding === funding)).length,
-    masters: searched.filter((e) => e.level === 'masters' && (funding === 'all' || e.funding === funding)).length,
-    phd: searched.filter((e) => e.level === 'phd' && (funding === 'all' || e.funding === funding)).length,
-  }), [searched, funding]);
+  // A count of awards means awards a person can apply to today. Every pill counts open rows only, and
+  // where closed rows exist the same pill shows the total beside it, so one control can never mean two
+  // different numbers depending on which other control was read last.
+  const tally = (list: Entry[], keep: (e: Entry) => boolean) => {
+    const all = list.filter(keep);
+    return { open: all.filter((e) => !e.closed).length, total: all.length };
+  };
+  const levelCounts = useMemo(() => {
+    const byFunding = (e: Entry) => funding === 'all' || e.funding === funding;
+    return {
+      all: tally(searched, byFunding),
+      bachelor: tally(searched, (e) => e.level === 'bachelor' && byFunding(e)),
+      masters: tally(searched, (e) => e.level === 'masters' && byFunding(e)),
+      phd: tally(searched, (e) => e.level === 'phd' && byFunding(e)),
+    };
+  }, [searched, funding]);
 
-  const fundingCounts = useMemo(() => ({
-    all: searched.filter((e) => level === 'all' || e.level === level).length,
-    full: searched.filter((e) => e.level === (level === 'all' ? e.level : level) && e.funding === 'full').length,
-    partial: searched.filter((e) => e.level === (level === 'all' ? e.level : level) && e.funding === 'partial').length,
-    none: searched.filter((e) => e.level === (level === 'all' ? e.level : level) && e.funding === 'none').length,
-  }), [searched, level]);
+  const fundingCounts = useMemo(() => {
+    const byLevel = (e: Entry) => level === 'all' || e.level === level;
+    return {
+      all: tally(searched, byLevel),
+      full: tally(searched, (e) => e.funding === 'full' && byLevel(e)),
+      partial: tally(searched, (e) => e.funding === 'partial' && byLevel(e)),
+      none: tally(searched, (e) => e.funding === 'none' && byLevel(e)),
+    };
+  }, [searched, level]);
 
   const matched = useMemo(
     () => searched.filter((e) => (level === 'all' || e.level === level) && (funding === 'all' || e.funding === funding)),
@@ -372,7 +385,7 @@ export function Scholarships() {
 
       <div className="fund-row" role="group" aria-label="Level">
         <button className={'fund-pill level' + (level === 'all' ? ' on' : '')} onClick={() => setLevel('all')}>
-          All levels <b>{levelCounts.all}</b>
+          All levels <b>{levelCounts.all.open}</b>{levelCounts.all.total > levelCounts.all.open && <em> · {levelCounts.all.total} total</em>}
         </button>
         {LEVELS.map((l) => (
           <button
@@ -380,14 +393,14 @@ export function Scholarships() {
             className={'fund-pill level' + (level === l.key ? ' on' : '')}
             onClick={() => setLevel(l.key)}
           >
-            {l.label} <b>{levelCounts[l.key]}</b>
+            {l.label} <b>{levelCounts[l.key].open}</b>{levelCounts[l.key].total > levelCounts[l.key].open && <em> · {levelCounts[l.key].total} total</em>}
           </button>
         ))}
       </div>
 
       <div className="fund-row" role="group" aria-label="Funding">
         <button className={'fund-pill' + (funding === 'all' ? ' on' : '')} onClick={() => setFunding('all')}>
-          All funding <b>{fundingCounts.all}</b>
+          All funding <b>{fundingCounts.all.open}</b>{fundingCounts.all.total > fundingCounts.all.open && <em> · {fundingCounts.all.total} total</em>}
         </button>
         {FUNDING.map((f) => (
           <button
@@ -395,7 +408,7 @@ export function Scholarships() {
             className={`fund-pill ${f.key}` + (funding === f.key ? ' on' : '')}
             onClick={() => setFunding(f.key)}
           >
-            {f.label} <b>{fundingCounts[f.key]}</b>
+            {f.label} <b>{fundingCounts[f.key].open}</b>{fundingCounts[f.key].total > fundingCounts[f.key].open && <em> · {fundingCounts[f.key].total} total</em>}
           </button>
         ))}
       </div>
