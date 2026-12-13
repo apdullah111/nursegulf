@@ -94,12 +94,18 @@ push_cv || fail=1
 # did no work from one that did.
 if [ "${fail:-0}" = "0" ]; then
   st_wt=/tmp/ng/push-main
+  # Two times, two meanings (their README, and the owner's question of 13 Dec): last_success is
+  # when this run finished, taken fresh on every run so a heartbeat advances even when the content
+  # does not; state.as_of is when the feed content was generated. If both came from generated_at, a
+  # healthy run that found nothing new would stop moving last_success and read as dead at 48 hours.
   STAMP_Z=$(printf '%s' "$STAMP" | sed 's/+00:00$/Z/')
+  RUN_Z=$(date -u +%Y-%m-%dT%H:%M:%SZ)
   if [ -d "$st_wt" ]; then
     mkdir -p "$st_wt/state/liveness"
-    prev="null"
+    prev_json=null
     if [ -f "$st_wt/state/liveness/jobs-refresh.json" ]; then
-      prev=$(jq -r '.last_success // "null"' "$st_wt/state/liveness/jobs-refresh.json" 2>/dev/null || echo null)
+      _p=$(jq -r '.last_success // empty' "$st_wt/state/liveness/jobs-refresh.json" 2>/dev/null || true)
+      [ -n "$_p" ] && prev_json="\"$_p\""
     fi
     head_sha=$(git -C "$REPO" rev-parse HEAD)
     run_url_json=null; run_id_json=null
@@ -111,8 +117,8 @@ if [ "${fail:-0}" = "0" ]; then
  "gates": true,
  "head_sha": "$head_sha",
  "job": "jobs-refresh",
- "last_success": "$STAMP_Z",
- "previous_success": $prev,
+ "last_success": "$RUN_Z",
+ "previous_success": $prev_json,
  "run_id": $run_id_json,
  "run_url": $run_url_json,
  "stale_after_minutes": 2880,
@@ -120,7 +126,7 @@ if [ "${fail:-0}" = "0" ]; then
   "as_of": "$STAMP_Z",
   "field": "generated_at",
   "file": "jobs/index.json",
-  "previous_as_of": $prev,
+  "previous_as_of": $prev_json,
   "stale_after_minutes": 2880
  },
  "workflow": "jobs-refresh (agent sandbox)"
