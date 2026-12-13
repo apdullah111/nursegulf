@@ -10,3 +10,10 @@
 
 /
   Cache-Control: public, max-age=0, must-revalidate
+
+# The interview pages are HTML too, and a retired page has to stop answering when it is retired. With
+# the default seven-day shared TTL, 39 withdrawn pages kept answering 200 from the edge on 13
+# December while the origin had already dropped them, and nothing in the dashboard can purge a
+# *.pages.dev host because it is not a zone in the account. So they revalidate like every other page.
+/interview/*
+  Cache-Control: public, max-age=0, must-revalidate
