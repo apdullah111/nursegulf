@@ -323,6 +323,17 @@ def main():
         if r.get('check_status') in ('verified', 'no_date', 'unparsed'):
             e['source_checked'] = today
 
+    # An award whose stated window has run is not a live row: it stays on the page, in its own
+    # group, with the date that closed it, because that date is the best evidence of when the next
+    # window opens. It is counted apart so the open number never absorbs it.
+    for e in entries:
+        dd = e.get('deadline_date')
+        try:
+            e['closed'] = bool(dd) and datetime.date.fromisoformat(str(dd)[:10]) < datetime.date.fromisoformat(today)
+        except (ValueError, TypeError):
+            e['closed'] = False
+        e['closed_on'] = dd if e['closed'] else None
+
     counts = {}
     for e in entries:
         counts[e.get('check_status', 'unknown')] = counts.get(e.get('check_status', 'unknown'), 0) + 1
@@ -344,6 +355,7 @@ def main():
                          quote_missing=counts.get('quote_missing', 0),
                          unverified=sum(counts.get(k, 0) for k in ('blocked', 'unreachable', 'unparsed')),
                          held_out_unfunded=held_out_count(),
+                         closed_out=sum(1 for e in entries if e.get('closed')),
                          stale=len(stale),
                          by=(os.environ.get('GITHUB_WORKFLOW') or 'a run by an agent'),
                          oldest_read=min((x.get('last_checked') for x in entries if x.get('last_checked')), default=None),
