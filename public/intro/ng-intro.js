@@ -427,6 +427,7 @@
     el.removeEventListener('touchstart', onSkip, true);
     el.removeEventListener('wheel', onWheel, { passive: false });
     el.removeEventListener('touchmove', onWheel, { passive: false });
+    if (ready) { try { ready.disconnect(); } catch (e) {} }
     if (el.parentNode) el.parentNode.removeChild(el);
     root.classList.remove('ng-intro-on');
     dust = null;
@@ -459,6 +460,27 @@
     }
     else if (hiddenAt) { t0 += now - hiddenAt; hiddenAt = 0; }
   }
+
+  /* The arrival ends when the page is ready, not on a clock that outlasts readiness.
+     Measured 13 December on a throttled phone profile: the overlay was on screen for 7,220 ms while
+     the app's own content was readable at 3,100 ms, so a reader who did nothing watched a splash for
+     four seconds after there was a page to read. data-ng-app is the marker the app sets once it has
+     rendered (src/main.tsx), so that is the signal. The minimum keeps the arrival visible rather than
+     flashing past on a fast connection, and END below stays as the outer safety net for a page that
+     never signals ready at all. */
+  var MIN_ON_SCREEN = 1400;
+  var insertedAt = performance.now();
+  var ready = null;
+  try {
+    ready = new MutationObserver(function () {
+      if (!root.hasAttribute('data-ng-app')) return;
+      var age = performance.now() - insertedAt;
+      if (age >= MIN_ON_SCREEN) skip();
+      else window.setTimeout(skip, MIN_ON_SCREEN - age);
+    });
+    ready.observe(root, { attributes: true, attributeFilter: ['data-ng-app'] });
+    if (root.hasAttribute('data-ng-app')) ready.takeRecords();
+  } catch (e) { ready = null; }
 
   el.addEventListener('pointerdown', onSkip, true);
   el.addEventListener('touchstart', onSkip, true);
