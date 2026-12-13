@@ -32,6 +32,14 @@ const HOST_OWNED = ['generated_at'];
    is still compared, so a sweep that disagrees about what it found still fails. */
 const STAMP_IN_SWEEP = ['at', 'previous'];
 
+/* The `verification` block carries the same shape of stamp: `at` is the moment the verification run
+   that produced this file ran. On 13 December at 14:32 the instrument reported the courses feed as a
+   content difference between the hosts; the two files were the same 380,981 bytes, the same 119 rows
+   and the same 100 ok / 19 blocked / 0 gone / 0 unreachable, and the only field that differed was
+   verification.at (14:04:28+02:00 against 13:07:08+02:00). Every count in the block is still
+   compared, so a verification run that disagrees about what it found still fails. */
+const STAMP_IN_VERIFICATION = ['at'];
+
 const canon = (j) => {
   const copy = { ...j };
   for (const k of HOST_OWNED) delete copy[k];
@@ -39,8 +47,30 @@ const canon = (j) => {
     copy.sweep = { ...copy.sweep };
     for (const k of STAMP_IN_SWEEP) delete copy.sweep[k];
   }
+  if (copy.verification && typeof copy.verification === 'object' && !Array.isArray(copy.verification)) {
+    copy.verification = { ...copy.verification };
+    for (const k of STAMP_IN_VERIFICATION) delete copy.verification[k];
+  }
   return JSON.stringify(copy);
 };
+
+/* The proof that canon() can still tell a stamp from content: two files that differ only in a stamp
+   must compare equal, and two that differ in a count must not. A comparison that has been taught to
+   ignore a field is one step from ignoring everything. */
+{
+  const base = { rows: [1, 2], sweep: { at: 'A', previous: 'B', rows: 2 }, verification: { at: 'A', rows: 2, ok: 2 } };
+  const stampOnly = { rows: [1, 2], sweep: { at: 'Z', previous: 'Y', rows: 2 }, verification: { at: 'Z', rows: 2, ok: 2 } };
+  const countMoved = { rows: [1, 2], sweep: { at: 'A', previous: 'B', rows: 2 }, verification: { at: 'A', rows: 2, ok: 1 } };
+  const rowMoved = { rows: [1, 3], sweep: { at: 'A', previous: 'B', rows: 2 }, verification: { at: 'A', rows: 2, ok: 2 } };
+  const same = canon(base) === canon(stampOnly);
+  const caughtCount = canon(base) !== canon(countMoved);
+  const caughtRow = canon(base) !== canon(rowMoved);
+  if (!same || !caughtCount || !caughtRow) {
+    console.error(`FAIL: the comparison cannot tell a stamp from content (stamp ignored ${same}, count caught ${caughtCount}, row caught ${caughtRow})`);
+    process.exit(1);
+  }
+  if (verbose) console.log('feeds-agree: a stamp-only difference compares equal, a moved count and a moved row do not');
+}
 
 let bad = 0;
 for (const feed of FEEDS) {
