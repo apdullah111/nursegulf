@@ -2352,6 +2352,21 @@ def computed_note(c):
     return None
 
 
+
+REFUSED='/downloads/nursegulf/refused.json'
+def _refuse(msg):
+    """Stop the build and leave a marker the next run and the morning check can see.
+
+    A refusal must be loud without a person watching the log: the served feed keeps its previous
+    generation and its own generated_at, so nothing on the page lies, but somebody has to be told
+    the build stopped. This writes refused.json with the reason and the time, then raises.
+    """
+    try:
+        json.dump(dict(at=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+                       reason=msg), open(REFUSED,'w'), ensure_ascii=False, indent=1)
+    except Exception: pass
+    raise SystemExit(msg)
+
 def _fresh_fetch_index():
     """URLs a source actually returned today, and the set of stages that fetched today."""
     urls=set(); fresh=set()
@@ -2397,8 +2412,8 @@ def removal_ledger(new_rows, prev_rows):
                         source=r.get('source'), posted=r.get('posted'), deadline=dl,
                         reasons=reasons, at=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')))
     if unexplained:
-        raise SystemExit('removal_ledger: %d posting(s) would leave with no reason - refusing to write: %s'
-                         % (len(unexplained), '; '.join('%s %s' % (r.get('country'), r.get('title')) for r in unexplained[:5])))
+        _refuse('removal_ledger: %d posting(s) would leave with no reason - refusing to write: %s'
+                % (len(unexplained), '; '.join('%s %s' % (r.get('country'), r.get('title')) for r in unexplained[:5])))
     try:
         json.dump(dict(generated_at=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
                        removed=len(out), fresh_sources=sorted(fresh), rows=out),
@@ -2693,6 +2708,9 @@ def emit(rows,probe=False):
                        'checked_through':max(_chk) if _chk else None,'counted_from':'last_checked'},
          'countries':countries}
     save_first_seen()
+    try:
+        os.remove(REFUSED)
+    except Exception: pass
     wjson(os.path.join(base,'index.json'),doc)
     # The manifest carries every country in the site's coverage, with count 0 where there
     # is nothing and no file to fetch (owner, 2026-12-08). The zeros come from COUNTRIES,
