@@ -1,24 +1,62 @@
 {
- "measured_at": "2026-12-13T09:34:54.810Z",
- "base": "https://apdullah111.github.io/nursegulf",
- "entry_wire_kb": 235,
- "files": [
-  {
-   "file": "ng-intro.js",
-   "kb": 7.2
-  },
-  {
-   "file": "index-NbyLWgEi.js",
-   "kb": 123.7
-  },
-  {
-   "file": "react-vendor-BriE5KIz.js",
-   "kb": 44.8
-  },
-  {
-   "file": "index-IhW5yaAm.css",
-   "kb": 59.4
+  "measured_at": "2026-12-13T09:34:54.810Z",
+  "base": "https://apdullah111.github.io/nursegulf",
+  "entry_wire_kb": 235,
+  "files": [
+    {
+      "file": "ng-intro.js",
+      "kb": 7.2
+    },
+    {
+      "file": "index-NbyLWgEi.js",
+      "kb": 123.7
+    },
+    {
+      "file": "react-vendor-BriE5KIz.js",
+      "kb": 44.8
+    },
+    {
+      "file": "index-IhW5yaAm.css",
+      "kb": 59.4
+    }
+  ],
+  "note": "Entry = the JavaScript and CSS the served HTML names, gzip on the wire. Credits and every other route chunk are off the entry by design and are not counted here.",
+  "lcp": {
+    "rule": "Two readings, both recorded. The number the site is held to is the page's own largest paint with the arrival splash excluded. The splash-inclusive reading is recorded beside it as the arrival cost, so a splash regression shows up as a splash number and the page cannot hide behind it.",
+    "profile": "390x844 at DPR 2, mobile UA, 4x CPU throttle, 1.6 Mbps down / 750 kbps up, 150 ms RTT, cache disabled - scripts/perf-check.mjs, which prints both readings.",
+    "cap_ms": 3500,
+    "measured": {
+      "home": {
+        "page_only_ms": 1984,
+        "splash_inclusive_ms": 1984,
+        "at": "2026-12-13T13:48Z",
+        "build": "main f2afaadf5, entry index-Bmhx0mAT.js"
+      },
+      "interview": {
+        "page_only_ms": 2060,
+        "splash_inclusive_ms": 2060,
+        "at": "2026-12-13T13:43Z",
+        "build": "main b0168797e, entry index-Bmhx0mAT.js"
+      },
+      "jobs": {
+        "page_only_ms": 2576,
+        "splash_inclusive_ms": 2576,
+        "at": "2026-12-13T13:37Z",
+        "build": "main b0168797e, entry index-Bmhx0mAT.js"
+      },
+      "practice": {
+        "page_only_ms": 3152,
+        "splash_inclusive_ms": 3152,
+        "at": "2026-12-13T13:37Z",
+        "build": "main b0168797e, entry index-Bmhx0mAT.js"
+      },
+      "mock": {
+        "page_only_ms": 3524,
+        "splash_inclusive_ms": 3524,
+        "at": "2026-12-13T13:37Z",
+        "build": "main b0168797e, entry index-Bmhx0mAT.js"
+      }
+    },
+    "note": "On the 13:37-13:43 runs the splash sign never became the LCP element, so both readings agree; on one earlier run it did and the splash-inclusive reading was 3,500 ms while the page-only was 2,004 ms. That gap is what the two readings exist to show."
   }
- ],
- "note": "Entry = the JavaScript and CSS the served HTML names, gzip on the wire. Credits and every other route chunk are off the entry by design and are not counted here."
 }
