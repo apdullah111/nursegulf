@@ -172,7 +172,7 @@ jobs:
               got=$(curl -fsS "$origin/documents/manifest.json?cb=$RANDOM" 2>/dev/null \
                 | python3 -c "import json,sys;print(json.load(sys.stdin).get('probe_at',''))" 2>/dev/null || true)
               echo "try $i $origin: ${got:-<none>}"
-              [ "$got" = "$want" ] || ok=0
+              python3 scripts/served-newer.py "$got" "$want" >/dev/null || ok=0
             done
             [ "$ok" = "1" ] && { echo "Both origins serve this sweep."; exit 0; }
             sleep 30
