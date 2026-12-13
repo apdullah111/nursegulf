@@ -16,7 +16,7 @@
    what licence it is under, and where it came from.
    ========================================================================== */
 
-import ASSETS from '../public/credits/assets.json';
+import { CREDITS_LEDGER } from './generated/credits-ledger';
 import BANK from './generated/interview-bank.json';
 
 type Entry = {
@@ -72,7 +72,9 @@ type Asset = {
   kind?: string;
   source_type?: string | null;
   source_url?: string | null;
-  carries_image?: boolean;
+  credit_kind?: string;
+  collection?: string;
+  carried_because?: string;
 };
 
 const TYPE_LABEL: Record<string, string> = {
@@ -93,10 +95,35 @@ const KIND_LABEL: Record<string, string> = {
 const hostOf = (url?: string | null): string =>
   url ? url.replace(/^https?:\/\//, '').split('/')[0] : '';
 
-const IMAGES = (ASSETS as Asset[])
-  .filter((a) => a.carries_image && a.source_url)
+/* Every row here is a pairing the record proves: the row's image is the file this card renders, and
+   that file is on disk. scripts/credits-ledger.mjs computes it and scripts/check-credits-ledger.mjs
+   checks it before the build; the page does not decide, it renders. */
+const IMAGES = (CREDITS_LEDGER as unknown as Asset[])
+  .filter((a) => a.credit_kind === 'image' && a.source_url)
   .map((a) => ({ ...a, host: hostOf(a.source_url) }))
   .sort((a, b) => a.host.localeCompare(b.host) || a.hospital.localeCompare(b.hospital));
+
+/* The rest: cards that show photographs while the row's own image cannot be tied to one of them.
+   The site re-encodes every photograph under its collection's name, so the original filename is not
+   in the rendered path and no pairing can be proved. Crediting the collection is true - it did
+   contribute photographs to this site - and it gives the licence holder the credit they are owed
+   without asserting which file is which. */
+type CollectionCredit = { collection: string; hospital: string; hosts: string[]; rows: number };
+const COLLECTION_CREDITS: CollectionCredit[] = (() => {
+  const by = new Map<string, { hospital: string; hosts: Set<string>; rows: number }>();
+  for (const a of CREDITS_LEDGER as unknown as Asset[]) {
+    if (a.credit_kind !== 'collection') continue;
+    const key = a.collection || a.hospital;
+    const held = by.get(key) || { hospital: a.hospital, hosts: new Set<string>(), rows: 0 };
+    held.rows += 1;
+    const h = hostOf(a.source_url);
+    if (h) held.hosts.add(h);
+    by.set(key, held);
+  }
+  return [...by.entries()]
+    .map(([collection, v]) => ({ collection, hospital: v.hospital, hosts: [...v.hosts].sort(), rows: v.rows }))
+    .sort((a, b) => a.hospital.localeCompare(b.hospital));
+})();
 
 const BY_HOST: { host: string; rows: typeof IMAGES }[] = [];
 for (const row of IMAGES) {
@@ -175,6 +202,35 @@ export function Credits() {
           </ul>
         </section>
       ))}
+
+      {COLLECTION_CREDITS.length ? (
+        <section className="credit-src">
+          <h2 className="credit-sec">Photographs credited by collection</h2>
+          <p className="ui-note">
+            These cards show photographs, and the record cannot say which of their files came from
+            which page: each photograph is stored under its collection's name, so the publisher's
+            filename is not kept. The collection is credited here rather than a specific image,
+            because naming one would be a guess and leaving it out would leave a photographer
+            uncredited.
+          </p>
+          <ul className="credit-list">
+            {COLLECTION_CREDITS.map((c) => (
+              <li key={c.collection} className="ui-card credit">
+                <p className="credit-what">Photographs</p>
+                <h4 className="credit-who">{c.hospital}</h4>
+                <p className="credit-licence">
+                  {c.rows} photograph{c.rows === 1 ? '' : 's'} from {c.hosts.length
+                    ? c.hosts.join(', ')
+                    : 'a source named on the card'}
+                </p>
+                <p className="credit-line">
+                  The specific image behind each file is not recorded on this site.
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <PracticeSources />
 
