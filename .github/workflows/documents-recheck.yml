@@ -144,8 +144,15 @@ jobs:
             fi
             rm -rf "/tmp/carry-$branch"
             git worktree add --detach "/tmp/carry-$branch" "origin/$branch" >/dev/null 2>&1 || { echo "::error::could not make a worktree of $branch"; return 1; }
+            # Both locations, because the two trees do not read the same one: the pages.dev build reads
+            # documents/ at the tree root (cf-root has carried one since before this step existed), while
+            # the source tree serves public/documents/. Writing only public/ on cf-root left the root copy
+            # at 9 December and the build kept generating the page from it - which is why the first version
+            # of this step changed nothing a reader could see. Same rule as the feed carries, which write
+            # public/<feed> and dist/<feed> where each exists.
             mkdir -p "/tmp/carry-$branch/public/documents"
             rsync -a documents/ "/tmp/carry-$branch/public/documents/"
+            if [ -d "/tmp/carry-$branch/documents" ]; then rsync -a documents/ "/tmp/carry-$branch/documents/"; fi
             local here; here=$(pwd)
             cd "/tmp/carry-$branch" || return 1
             git config user.name "nursegulf forms bot"
