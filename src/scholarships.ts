@@ -79,6 +79,12 @@ export type Entry = {
       twice for awards that do not need top marks, so this is the field that lets a reader judge
       that himself instead of trusting a ranking. */
   minGrade: string;
+  /** the window the row publishes has run. A closed row stays on the page, in its own group below
+      the open ones, because the date that closed it is the best evidence of when the next window
+      opens. It is counted apart so the open number never absorbs it. */
+  closed: boolean;
+  /** the deadline date that closed it, when it is closed */
+  closedOn: string;
   /** the page has not been re-read in STALE_DAYS, so the card says when and why */
   stale: boolean;
   /** how many days ago the page was read, in words on the card when it is stale */
@@ -241,6 +247,8 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
       linkDeadUrl: httpUrl(e?.link_dead_url),
       linkChecked: str(e?.link_checked),
       minGrade: str(e?.min_grade),
+      closed: !!e?.closed,
+      closedOn: str(e?.closed_on),
       staleDays: ageDays(str(e?.last_checked)),
       stale: (ageDays(str(e?.last_checked)) ?? 0) > STALE_DAYS,
       stage: str(e?.stage),

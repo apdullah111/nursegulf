@@ -11,8 +11,8 @@ import floorRefl from './floor-refl.webp';
  * second copy of the same photograph and scaling it by about one percent, so the motion is
  * one composited transform and nothing re-renders.
  *
- * The photograph is generated, not licensed stock, so there is no real patient in it. Its
- * prompt is recorded in OBJECT-MODEL.md so it can be reproduced.
+ * The photograph is generated, not licensed stock, so there is no real patient in it. The
+ * generation record was not kept, so it cannot be reproduced exactly.
  */
 
 type Props = {

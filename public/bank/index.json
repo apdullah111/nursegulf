@@ -11,8 +11,35 @@
     "batch-08.json",
     "batch-09.json",
     "batch-10.json",
+    "batch-100.json",
+    "batch-101.json",
+    "batch-102.json",
+    "batch-103.json",
+    "batch-104.json",
+    "batch-105.json",
+    "batch-106.json",
+    "batch-107.json",
+    "batch-108.json",
+    "batch-109.json",
     "batch-11.json",
+    "batch-110.json",
+    "batch-111.json",
+    "batch-112.json",
+    "batch-113.json",
+    "batch-114.json",
+    "batch-115.json",
+    "batch-116.json",
+    "batch-117.json",
+    "batch-118.json",
+    "batch-119.json",
     "batch-12.json",
+    "batch-120.json",
+    "batch-121.json",
+    "batch-123.json",
+    "batch-124.json",
+    "batch-125.json",
+    "batch-126.json",
+    "batch-127.json",
     "batch-13.json",
     "batch-14.json",
     "batch-15.json",
@@ -99,38 +126,12 @@
     "batch-96.json",
     "batch-97.json",
     "batch-98.json",
-    "batch-99.json",
-    "batch-100.json",
-    "batch-101.json",
-    "batch-102.json",
-    "batch-103.json",
-    "batch-104.json",
-    "batch-105.json",
-    "batch-106.json",
-    "batch-107.json",
-    "batch-108.json",
-    "batch-109.json",
-    "batch-110.json",
-    "batch-111.json",
-    "batch-112.json",
-    "batch-113.json",
-    "batch-114.json",
-    "batch-115.json",
-    "batch-116.json",
-    "batch-117.json",
-    "batch-118.json",
-    "batch-119.json",
-    "batch-120.json",
-    "batch-121.json",
-    "batch-123.json",
-    "batch-124.json",
-    "batch-125.json",
-    "batch-126.json"
+    "batch-99.json"
   ],
   "notes": "notes.json",
   "counts": {
     "gulf": {
-      "adult": 559,
+      "adult": 563,
       "maternal_child": 508,
       "fundamentals": 338,
       "management": 161
@@ -538,7 +539,7 @@
         "nasogastric_feed_care": 1,
         "new_pacemaker_discharge": 1,
         "tablet_count_calculation": 1,
-        "community_health": 25
+        "community_health": 29
       },
       "maternal_child": {
         "maternity": 39,
@@ -2367,7 +2368,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1405,
+      "mcq": 1409,
       "sata": 71,
       "cloze": 18,
       "highlight": 18,
@@ -2385,19 +2386,19 @@
     }
   },
   "totals": {
-    "gulf": 1566,
+    "gulf": 1570,
     "nclex": 1723,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3289,
+    "items": 3293,
     "cases": 43,
     "files": 24,
     "counted_from": "src/generated/bank (24 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1526,
+    "gulf": 1530,
     "nclex": 1513
   },
   "casesByTrack": {
