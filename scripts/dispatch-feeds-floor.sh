@@ -1,0 +1,60 @@
+#!/bin/bash
+# The feeds floor: a push to feeds-refresh.trigger every five hours, so the feeds refresh on the one
+# path that has ever worked.
+#
+# Why a push and not a cron: feeds-refresh.yml's own header records that its schedule is best-effort -
+# runs 12 to 16 hours late, the old courses cron never firing, a fire due at 10:00Z producing no run.
+# The two paths that do work are the publish dispatch (deploy-publish.sh writes this file as its last
+# step) and the supervisor's overdue check, which runs once a day inside the build and so cannot be a
+# five-hourly floor. A push to this path starts the workflow every time it is made.
+#
+# Why it lives here and not in a scheduler of its own: it runs from a task agent's five-hourly wake.
+# That is a dependency on an agent being alive, and it is written down rather than discovered later.
+# The durable version is a Cloudflare Worker on a cron trigger calling the workflow dispatch endpoint
+# with a token scoped to actions:write; it is not built because the token is the user's to create, and
+# asking for it is only justified once this floor has been seen to fail.
+#
+# What it does: rewrites the dispatched line, pushes it, then waits for the feeds-refresh stamps to
+# move. Exit 0 only when a stamp moved. Exit 1 with the reason otherwise, so the caller reports.
+set -uo pipefail
+REPO=${REPO:-/downloads/ng-final}
+REMOTE=${REMOTE:-git@github.com:apdullah111/nursegulf.git}
+export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nursegulf_pages -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
+cd "$REPO" || { echo "FAIL no repo at $REPO"; exit 1; }
+git fetch -q origin main || { echo "FAIL fetch origin main"; exit 1; }
+if ! git rebase -q origin/main >/dev/null 2>&1; then
+  echo "FAIL the tree is not on origin/main and does not rebase cleanly; not dispatching"
+  exit 1
+fi
+stamps() { for f in state/liveness/feeds-refresh.refresh-*.json; do jq -r .last_success "$f"; done | sort | tail -1; }
+before=$(stamps)
+line="dispatched $(date -Iseconds) by floor-wake"
+cat > feeds-refresh.trigger <<EOF
+# Dispatch signal for feeds-refresh.yml. The publish rewrites the line below on every deploy;
+# the workflow reads none of it and only watches this path.
+$line
+EOF
+git add feeds-refresh.trigger
+if ! git -c user.name="Instinct" -c user.email="instinct@localhost" commit -q -m "feeds: the floor dispatches a refresh ($line)"; then
+  echo "FAIL commit"; exit 1
+fi
+for attempt in 1 2 3; do
+  if git push -q "$REMOTE" HEAD:main; then break; fi
+  echo "push rejected (attempt $attempt), rebasing on main"
+  git fetch -q origin main && git rebase -q origin/main || { echo "FAIL rebase after rejection"; exit 1; }
+  [ "$attempt" = "3" ] && { echo "FAIL push after 3 attempts"; exit 1; }
+done
+echo "dispatched: $line"
+echo "stamps before: $before"
+# the stamps are written at the end of each job, so this waits for work rather than for a run record
+for i in $(seq 1 90); do
+  sleep 10
+  git fetch -q origin main || continue
+  now=$(stamps)
+  if [ -n "$now" ] && [ "$now" \> "$before" ]; then
+    echo "VERIFIED the feeds-refresh stamps moved: $before -> $now"
+    exit 0
+  fi
+done
+echo "PENDING no feeds-refresh stamp moved within 15 minutes of the dispatch (before $before)"
+exit 1
