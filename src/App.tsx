@@ -1181,7 +1181,7 @@ export function App() {
             "Leave the bay" is the way out. */}
         <header className={'top' + (route.name === 'sim' ? ' is-off' : '')}>
           <div className="top-in">
-            <button className="logo" onClick={() => go('home')} aria-label="Home">
+            <button className="logo" onClick={() => go('home')} aria-label="NurseGulf, home">
               <span className="logo-mark"><IconHeartbeat size={19} /></span><span className="logo-word">NurseGulf</span>
             </button>
             <nav className="nav-d" aria-label="Main">

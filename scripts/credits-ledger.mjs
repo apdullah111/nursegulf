@@ -63,7 +63,7 @@ export function computeLedger(rows, bank, publicDir = 'public') {
   for (const c of (bank && bank.collections) || []) if (c && c.id) cards.set(c.id, c);
   const out = [];
   const disagreements = [];
-  const counts = { rows: 0, carried: 0, by_kind: {}, unnamed: 0, no_card: 0, file_missing: 0, not_the_image: 0 };
+  const counts = { rows: 0, carried: 0, by_kind: {}, unnamed: 0, no_card: 0, file_missing: 0, not_the_image: 0, collection_credit: 0 };
 
   for (const [i, r] of (Array.isArray(rows) ? rows : []).entries()) {
     const folded = foldKind(r);
@@ -113,12 +113,24 @@ export function computeLedger(rows, bank, publicDir = 'public') {
       if (!carried && !counts.file_missing) counts.not_the_image += 1;
     }
 
-    const row = { ...r, kind, variant, carried, carried_because: because };
+    /* Three states, not two. 'image' is a pairing the record proves. 'collection' is a card that
+       shows photographs of this kind while the row's own image cannot be tied to a file - the site
+       re-encodes each photograph under its collection's name, so the original filename is nowhere in
+       the rendered path. Those rows are credited to the collection, which is true, rather than to a
+       specific file, which would be invented, and rather than dropped, which would leave a
+       photographer uncredited. */
+    const showsPhotos = kind !== 'rejected' && !!imageUrl && !!card
+      && (kind === 'logo'
+        ? typeof card.logo === 'string' && onDisk(publicDir, card.logo)
+        : (card.photos || []).some((q) => q && typeof q === 'object' && onDisk(publicDir, q.src)));
+    const credit_kind = carried ? 'image' : (showsPhotos && kind !== 'logo' ? 'collection' : 'none');
+    const row = { ...r, kind, variant, carried, credit_kind, carried_because: because };
     delete row.carries_image;
     out.push(row);
     counts.rows += 1;
     counts.by_kind[kind] = (counts.by_kind[kind] || 0) + 1;
     if (carried) counts.carried += 1;
+    if (credit_kind === 'collection') counts.collection_credit += 1;
     if (stored !== carried) {
       disagreements.push({
         i,

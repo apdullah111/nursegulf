@@ -225,6 +225,22 @@ if (existsSync(manPath)) {
   if (noFile.length) softNote('forms manifest download path does not resolve (record stale, page checked above)', `${noFile.length} of ${docs.length}`);
   const noState = docs.filter((d) => d.url && !state.documents[d.url]);
   if (noState.length) softNote('forms document not present in state.json (emit without a probe)', `${noState.length} of ${docs.length}`);
+  /* The documents manifest now says where its probe_at came from, so this no longer has to guess by
+     comparing timestamps against a different job's record. forms/state.json is the five-hourly forms
+     watcher's state, pulled back into the tree before every build; its last_probe values are that
+     watcher's probes of its own URL set, not the documents collector's. Comparing the two made this
+     note fire on every publish, which is how a real warning becomes wallpaper.
+       probe_source 'probe'    - a probe ran in this emit, nothing to say;
+       'recorded' or 'verified' - the page dates itself from an older probe, and the note says how old;
+       absent                   - a manifest written before the field existed: fall back to the old
+                                  cross-check, and say so in the note. */
+  if (man.probe_source === 'probe') {
+    /* nothing to note: the sweep time is this run's own probe */
+  } else if (man.probe_source && man.probe_at) {
+    const ageH = Math.round((Date.now() - Date.parse(man.probe_at)) / 3600000);
+    softNote(`forms manifest dates its sweep from an older probe (probe_source ${man.probe_source})`,
+             `${man.probe_at}, ${ageH}h old at publish`);
+  } else {
   const probes = docs.map((d) => state.documents[d.url] && state.documents[d.url].last_probe).filter(Boolean).sort();
   if (probes.length && man.probe_at) {
     const newest = probes[probes.length - 1];
@@ -233,8 +249,9 @@ if (existsSync(manPath)) {
        newest probe it is the emit's clock, not a probe's, and the page is dating itself
        from a build. */
     else if (Date.parse(man.probe_at) - Date.parse(newest) > 120000) {
-      softNote('forms manifest probe_at is later than the newest probe (emit time, not probe time)', `manifest ${man.probe_at}, newest probe ${newest}`);
+      softNote('forms manifest probe_at is later than the newest probe and carries no probe_source, so it may be the emit clock', `manifest ${man.probe_at}, newest probe ${newest}`);
     }
+  }
   }
   const stale = docs.filter((d) => d.last_verified && man.probe_at && d.last_verified < man.probe_at);
   if (stale.length) softNote('forms documents whose last_verified is older than the sweep', `${stale.length} of ${docs.length}`);
