@@ -166,7 +166,7 @@ jobs:
           want=$(python3 -c "import json;print(json.load(open('documents/manifest.json'))['probe_at'])")
           echo "committed probe: $want"
           ok=0
-          for i in $(seq 1 10); do
+          for i in $(seq 1 20); do
             ok=1
             for origin in https://apdullah111.github.io/nursegulf https://nursegulf.pages.dev; do
               got=$(curl -fsS "$origin/documents/manifest.json?cb=$RANDOM" 2>/dev/null \
@@ -175,7 +175,7 @@ jobs:
               python3 scripts/served-newer.py "$got" "$want" >/dev/null || ok=0
             done
             [ "$ok" = "1" ] && { echo "Both origins serve this sweep."; exit 0; }
-            sleep 30
+            sleep 45
           done
-          echo "::error::Neither origin served probe_at $want within five minutes (10 tries x 30s). A push that never built and a build that failed look the same from here: check the newest cf-root deployment in Cloudflare and read its failing step. The sweep is on main and the next run carries it again."
+          echo "::error::Neither origin served probe_at $want within fifteen minutes (20 tries x 45s, which is twice the seven-minute lag measured on a healthy collector carry at 13:33Z on 13 December, so the bound is a measurement and not a round number). A push that never built and a build that failed look the same from here: check the newest cf-root deployment in Cloudflare and read its failing step. The sweep is on main and the next run carries it again."
           exit 1

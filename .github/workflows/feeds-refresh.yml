@@ -96,7 +96,7 @@ jobs:
         want=$(python3 -c "import json;print(json.load(open('courses/index.json'))['generated_at'])")
         echo "committed build: $want"
         ok=0
-        for i in $(seq 1 10); do
+        for i in $(seq 1 20); do
           ok=1
           for origin in https://apdullah111.github.io/nursegulf https://nursegulf.pages.dev; do
             got=$(curl -fsS "$origin/courses/index.json?cb=$RANDOM" 2>/dev/null \
@@ -105,9 +105,9 @@ jobs:
             python3 scripts/served-newer.py "$got" "$want" >/dev/null || ok=0
           done
           [ "$ok" = "1" ] && { echo "Both origins serve this build."; exit 0; }
-          sleep 30
+          sleep 45
         done
-        echo "::error::Neither origin served courses generated_at $want within five minutes (10 tries x 30s). A push that never built and a build that failed look the same from here: check the newest cf-root deployment in Cloudflare and read its failing step."
+        echo "::error::Neither origin served courses generated_at $want within fifteen minutes (20 tries x 45s, which is twice the seven-minute lag measured on a healthy collector carry at 13:33Z on 13 December, so the bound is a measurement and not a round number). A push that never built and a build that failed look the same from here: check the newest cf-root deployment in Cloudflare and read its failing step."
         exit 1
     - name: fail loudly when a course page needs a person
       run: "python3 - <<'EOF'\nimport json, sys\nf = json.load(open('courses/index.json'))\nnr = f.get('needs_review') or {}\nbad = (nr.get('gone') or []) + (nr.get('unreachable') or [])\nif not bad:\n  \
@@ -142,7 +142,7 @@ jobs:
         want=$(python3 -c "import json;print(json.load(open('events/index.json'))['generated_at'])")
         echo "committed build: $want"
         ok=0
-        for i in $(seq 1 10); do
+        for i in $(seq 1 20); do
           ok=1
           for origin in https://apdullah111.github.io/nursegulf https://nursegulf.pages.dev; do
             got=$(curl -fsS "$origin/events/index.json?cb=$RANDOM" 2>/dev/null \
@@ -151,9 +151,9 @@ jobs:
             python3 scripts/served-newer.py "$got" "$want" >/dev/null || ok=0
           done
           [ "$ok" = "1" ] && { echo "Both origins serve this build."; exit 0; }
-          sleep 30
+          sleep 45
         done
-        echo "::error::Neither origin served events generated_at $want within five minutes (10 tries x 30s). A push that never built and a build that failed look the same from here: check the newest cf-root deployment in Cloudflare and read its failing step."
+        echo "::error::Neither origin served events generated_at $want within fifteen minutes (20 tries x 45s, which is twice the seven-minute lag measured on a healthy collector carry at 13:33Z on 13 December, so the bound is a measurement and not a round number). A push that never built and a build that failed look the same from here: check the newest cf-root deployment in Cloudflare and read its failing step."
         exit 1
   # scholarships: the only writer of this feed, copied unchanged from the workflow that ran it before.
   refresh-scholarships:
