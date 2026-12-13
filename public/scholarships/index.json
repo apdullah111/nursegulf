@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T18:53:30+00:00",
+  "generated_at": "2026-12-13T20:13:54+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -756,13 +756,13 @@
       "info_url": "https://www.education.gov.au/research-block-grants/research-training-program",
       "deadline_source": "https://www.education.gov.au/research-block-grants/research-training-program",
       "deadline_quote": "RTP scholarships are administered by individual HEPs who each have their own application and selection processes.",
-      "check_status": "blocked",
+      "check_status": "unreachable",
       "stage": null,
       "stage_quote": null,
       "stage_source": null,
       "stage_state": "none_stated",
       "stage_checked": "2026-12-08",
-      "check_note": "HTTP 403 to an automated request",
+      "check_note": "TimeoutError",
       "closed": false,
       "closed_on": null
     },
@@ -1792,12 +1792,12 @@
     }
   ],
   "sweep": {
-    "at": "2026-12-13T18:53:30+00:00",
+    "at": "2026-12-13T20:13:54+00:00",
     "entries": 42,
     "verified": 18,
     "no_date": 15,
-    "blocked": 7,
-    "unreachable": 1,
+    "blocked": 6,
+    "unreachable": 2,
     "unparsed": 1,
     "date_mismatch": 0,
     "quote_missing": 0,
@@ -1807,11 +1807,11 @@
     "by": "feeds refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-13T16:05:31+00:00",
+      "at": "2026-12-13T18:53:30+00:00",
       "verified": 18,
       "no_date": 15,
-      "blocked": 6,
-      "unreachable": 2,
+      "blocked": 7,
+      "unreachable": 1,
       "unparsed": 1,
       "unverified": 9
     }
