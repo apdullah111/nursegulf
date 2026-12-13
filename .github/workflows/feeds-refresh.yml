@@ -75,40 +75,6 @@ jobs:
         \ %d' % (len(f.get('needs_review', {}).get('gone', [])) + len(f.get('needs_review', {}).get('unreachable', []))))\nEOF\ncat /tmp/msg.txt\ngit commit -F /tmp/msg.txt\necho \"changed=true\" >> \"$GITHUB_OUTPUT\"\
         \nfor attempt in 1 2 3; do\n  if git pull --rebase --autostash origin main && git push origin HEAD:main; then\n    echo \"Pushed on attempt $attempt.\"\n    exit 0\n  fi\n  echo \"Attempt $attempt\
         \ did not push; retrying.\"\n  sleep $((attempt * 10))\ndone\necho \"Could not push after three attempts.\" >&2\nexit 1\n"
-    - name: keep the build's copy in step
-      if: steps.commit.outputs.changed == 'true'
-      run: "set -euo pipefail\ngit fetch origin source:refs/remotes/origin/source\nrm -rf /tmp/source && git worktree add --detach /tmp/source origin/source\nmkdir -p /tmp/source/public/courses\ncp courses/index.json\
-        \ /tmp/source/public/courses/index.json\ncd /tmp/source\ngit config user.name \"nursegulf courses bot\"\ngit config user.email \"courses-bot@users.noreply.github.com\"\ngit add public/courses/index.json\n\
-        if git diff --cached --quiet; then\n  echo \"The source branch already carries this feed.\"\n  exit 0\nfi\ngit commit -m \"courses: carry the feed the site serves (main $(git -C \"$GITHUB_WORKSPACE\"\
-        \ rev-parse --short HEAD))\"\ngit push origin HEAD:source\n"
-    - name: keep the pages.dev tree in step
-      if: steps.commit.outputs.changed == 'true'
-      run: "set -euo pipefail\ngit fetch origin cf-root:refs/remotes/origin/cf-root\n# The workflow used to write main and source only, so pages.dev fell behind every time the\n# cron ran and the two origins served different feeds until the next deploy. Same rule as\n# the other two branches: never push a feed older than the one cf-root already holds.\nours=$(python3 -c \"import json;print(json.load(open('courses/index.json'))['generated_at'])\")\ngit show origin/cf-root:public/courses/index.json > /tmp/cfroot-feed.json 2>/dev/null || true\ntheirs=$(python3 -c \"import json;print(json.load(open('/tmp/cfroot-feed.json')).get('generated_at','') or '')\" 2>/dev/null || true)\nif [ -n \"${theirs:-}\" ] && [ \"$theirs\" \\> \"$ours\" ]; then\n  echo \"::notice::cf-root already carries a newer feed (${theirs}); nothing pushed there.\"\n  exit 0\nfi\nrm -rf /tmp/cfroot && git worktree add --detach /tmp/cfroot origin/cf-root\ncp courses/index.json /tmp/cfroot/public/courses/index.json\n[ -d /tmp/cfroot/dist/courses ] && cp courses/index.json /tmp/cfroot/dist/courses/index.json\ncd /tmp/cfroot\ngit config user.name \"nursegulf courses bot\"\ngit config user.email \"courses-bot@users.noreply.github.com\"\ngit add -A\nif git diff --cached --quiet; then\n  echo \"The pages.dev tree already carries this feed.\"\n  exit 0\nfi\ngit commit -m \"courses: carry the feed the site serves (main $(git -C \"$GITHUB_WORKSPACE\" rev-parse --short HEAD))\"\nfor attempt in 1 2 3; do\n  if git push origin HEAD:cf-root; then exit 0; fi\n  echo \"carry: attempt $attempt rejected, rebasing on cf-root\"\n  git fetch origin cf-root && git rebase origin/cf-root || { echo \"carry: could not rebase onto cf-root\"; exit 1; }\ndone\necho \"carry: cf-root kept moving after 3 attempts; the feed is on main and the next sweep carries it\"; exit 1\n"
-    # A carry is only a push. What a reader gets is the served feed, and a cf-root push whose
-    # Cloudflare build fails publishes nothing while pages.dev keeps the previous feed - silently.
-    # This used to read github.io alone and warn, which is the one host that has never been the
-    # problem. It now reads both and fails: "not yet" and "never" are different faults and the
-    # message says which bound was hit.
-    - name: does the served feed carry this build on both origins
-      if: steps.commit.outputs.changed == 'true'
-      run: |
-        set -uo pipefail
-        want=$(python3 -c "import json;print(json.load(open('courses/index.json'))['generated_at'])")
-        echo "committed build: $want"
-        ok=0
-        for i in $(seq 1 20); do
-          ok=1
-          for origin in https://apdullah111.github.io/nursegulf https://nursegulf.pages.dev; do
-            got=$(curl -fsS "$origin/courses/index.json?cb=$RANDOM" 2>/dev/null \
-              | python3 -c "import json,sys;print(json.load(sys.stdin).get('generated_at',''))" 2>/dev/null || true)
-            echo "try $i $origin: ${got:-<none>}"
-            python3 scripts/served-newer.py "$got" "$want" >/dev/null || ok=0
-          done
-          [ "$ok" = "1" ] && { echo "Both origins serve this build."; exit 0; }
-          sleep 45
-        done
-        echo "::error::Neither origin served courses generated_at $want within fifteen minutes (20 tries x 45s, which is twice the seven-minute lag measured on a healthy collector carry at 13:33Z on 13 December, so the bound is a measurement and not a round number). A push that never built and a build that failed look the same from here: check the newest cf-root deployment in Cloudflare and read its failing step."
-        exit 1
     - name: fail loudly when a course page needs a person
       run: "python3 - <<'EOF'\nimport json, sys\nf = json.load(open('courses/index.json'))\nnr = f.get('needs_review') or {}\nbad = (nr.get('gone') or []) + (nr.get('unreachable') or [])\nif not bad:\n  \
         \  print('No course page needs review.')\n    sys.exit(0)\nfor r in bad:\n    print('::error::%s answered %s at %s' % (r['id'], r['status'], r['url']))\nsys.exit('%d course page(s) need a person to\
@@ -127,34 +93,6 @@ jobs:
       id: commit
       if: always()
       run: "set -e\nif git diff --quiet -- events/index.json; then\n  echo \"events/index.json unchanged\"\n  echo \"changed=false\" >> \"$GITHUB_OUTPUT\"\n  exit 0\nfi\ngit config user.name \"nursegulf-bot\"\ngit config user.email \"nursegulf-bot@users.noreply.github.com\"\ngit add events/index.json\ngit commit -m \"events: daily recheck $(date -u +%Y-%m-%d)\"\n# main moves under this job: the publish pushes to it, and the plain push this step used to make\n# failed at 08:56Z on 12 Dec while its always() carry steps pushed the unlanded feed to cf-root.\nfor attempt in 1 2 3; do\n  if git pull --rebase --autostash origin main && git push origin HEAD:main; then\n    echo \"changed=true\" >> \"$GITHUB_OUTPUT\"\n    exit 0\n  fi\n  echo \"attempt $attempt rejected; main moved under this sweep\"\ndone\necho \"changed=false\" >> \"$GITHUB_OUTPUT\"\necho \"the events feed could not be pushed after 3 attempts\"; exit 1"
-    - name: keep the build's copy in step
-      if: steps.commit.outputs.changed == 'true'
-      run: "set -euo pipefail\ngit fetch origin source:refs/remotes/origin/source\n# Same rule as main: a source branch that already carries a newer feed is not overwritten.\nours=$(python3 -c \"import json;print(json.load(open('events/index.json'))['generated_at'])\")\ngit show origin/source:public/events/index.json > /tmp/source-feed.json 2>/dev/null || true\ntheirs=$(python3 -c \"import json;print(json.load(open('/tmp/source-feed.json')).get('generated_at','') or '')\" 2>/dev/null || true)\nif [ -n \"${theirs:-}\" ] && [ \"$theirs\" \\> \"$ours\" ]; then\n  echo \"::notice::source already carries a newer feed (${theirs}); nothing pushed there.\"\n  exit 0\nfi\nrm -rf /tmp/source && git worktree add --detach /tmp/source origin/source\ncp events/index.json /tmp/source/public/events/index.json\ncd /tmp/source\ngit config user.name \"nursegulf events bot\"\ngit config user.email \"events-bot@users.noreply.github.com\"\ngit add public/events/index.json\nif git diff --cached --quiet; then\n  echo \"The source branch already carries this feed.\"\n  exit 0\nfi\ngit commit -m \"events: carry the feed the site serves (main $(git -C \"$GITHUB_WORKSPACE\" rev-parse --short HEAD))\"\ngit push origin HEAD:source\n"
-    - name: keep the pages.dev tree in step
-      if: steps.commit.outputs.changed == 'true'
-      run: "set -euo pipefail\ngit fetch origin cf-root:refs/remotes/origin/cf-root\n# The workflow used to write main and source only, so pages.dev fell behind every time the\n# cron ran and the two origins served different feeds until the next deploy. Same rule as\n# the other two branches: never push a feed older than the one cf-root already holds.\nours=$(python3 -c \"import json;print(json.load(open('events/index.json'))['generated_at'])\")\ngit show origin/cf-root:public/events/index.json > /tmp/cfroot-feed.json 2>/dev/null || true\ntheirs=$(python3 -c \"import json;print(json.load(open('/tmp/cfroot-feed.json')).get('generated_at','') or '')\" 2>/dev/null || true)\nif [ -n \"${theirs:-}\" ] && [ \"$theirs\" \\> \"$ours\" ]; then\n  echo \"::notice::cf-root already carries a newer feed (${theirs}); nothing pushed there.\"\n  exit 0\nfi\nrm -rf /tmp/cfroot && git worktree add --detach /tmp/cfroot origin/cf-root\ncp events/index.json /tmp/cfroot/public/events/index.json\n[ -d /tmp/cfroot/dist/events ] && cp events/index.json /tmp/cfroot/dist/events/index.json\ncd /tmp/cfroot\ngit config user.name \"nursegulf events bot\"\ngit config user.email \"events-bot@users.noreply.github.com\"\ngit add -A\nif git diff --cached --quiet; then\n  echo \"The pages.dev tree already carries this feed.\"\n  exit 0\nfi\ngit commit -m \"events: carry the feed the site serves (main $(git -C \"$GITHUB_WORKSPACE\" rev-parse --short HEAD))\"\nfor attempt in 1 2 3; do\n  if git push origin HEAD:cf-root; then exit 0; fi\n  echo \"carry: attempt $attempt rejected, rebasing on cf-root\"\n  git fetch origin cf-root && git rebase origin/cf-root || { echo \"carry: could not rebase onto cf-root\"; exit 1; }\ndone\necho \"carry: cf-root kept moving after 3 attempts; the feed is on main and the next sweep carries it\"; exit 1\n"
-    # Same check the courses and documents jobs carry, added because this job had none: the carry is
-    # a push, and only the served file says whether the host actually has it.
-    - name: does the served feed carry this build on both origins
-      if: steps.commit.outputs.changed == 'true'
-      run: |
-        set -uo pipefail
-        want=$(python3 -c "import json;print(json.load(open('events/index.json'))['generated_at'])")
-        echo "committed build: $want"
-        ok=0
-        for i in $(seq 1 20); do
-          ok=1
-          for origin in https://apdullah111.github.io/nursegulf https://nursegulf.pages.dev; do
-            got=$(curl -fsS "$origin/events/index.json?cb=$RANDOM" 2>/dev/null \
-              | python3 -c "import json,sys;print(json.load(sys.stdin).get('generated_at',''))" 2>/dev/null || true)
-            echo "try $i $origin: ${got:-<none>}"
-            python3 scripts/served-newer.py "$got" "$want" >/dev/null || ok=0
-          done
-          [ "$ok" = "1" ] && { echo "Both origins serve this build."; exit 0; }
-          sleep 45
-        done
-        echo "::error::Neither origin served events generated_at $want within fifteen minutes (20 tries x 45s, which is twice the seven-minute lag measured on a healthy collector carry at 13:33Z on 13 December, so the bound is a measurement and not a round number). A push that never built and a build that failed look the same from here: check the newest cf-root deployment in Cloudflare and read its failing step."
-        exit 1
   # scholarships: the only writer of this feed, copied unchanged from the workflow that ran it before.
   refresh-scholarships:
     runs-on: ubuntu-latest
@@ -197,27 +135,299 @@ jobs:
         \      echo \"changed=false\" >> \"$GITHUB_OUTPUT\"\n      exit 0\n    fi\n    if git push origin HEAD:main; then\n      echo \"changed=true\" >> \"$GITHUB_OUTPUT\"\n      echo \"Pushed on attempt\
         \ $attempt.\"\n      exit 0\n    fi\n  else\n    git rebase --abort 2>/dev/null || true\n  fi\n  echo \"Attempt $attempt did not push; retrying.\"\n  sleep $((attempt * 10))\ndone\necho \"Could not\
         \ push after three attempts.\" >&2\nexit 1\n"
-    - name: keep the build's copy in step
-      if: steps.commit.outputs.changed == 'true'
-      run: "set -euo pipefail\ngit fetch origin source:refs/remotes/origin/source\n# Same rule as main: a source branch that already carries a newer feed is not overwritten.\nours=$(python3 -c \"import json;print(json.load(open('scholarships/index.json'))['generated_at'])\"\
-        )\ngit show origin/source:public/scholarships/index.json > /tmp/source-feed.json 2>/dev/null || true\ntheirs=$(python3 -c \"import json;print(json.load(open('/tmp/source-feed.json')).get('generated_at','')\
-        \ or '')\" 2>/dev/null || true)\nif [ -n \"${theirs:-}\" ] && [ \"$theirs\" \\> \"$ours\" ]; then\n  echo \"::notice::source already carries a newer feed (${theirs}); nothing pushed there.\"\n  exit\
-        \ 0\nfi\nrm -rf /tmp/source && git worktree add --detach /tmp/source origin/source\ncp scholarships/index.json /tmp/source/public/scholarships/index.json\ncd /tmp/source\ngit config user.name \"nursegulf\
-        \ scholarships bot\"\ngit config user.email \"scholarships-bot@users.noreply.github.com\"\ngit add public/scholarships/index.json\nif git diff --cached --quiet; then\n  echo \"The source branch already\
-        \ carries this feed.\"\n  exit 0\nfi\ngit commit -m \"scholarships: carry the feed the site serves (main $(git -C \"$GITHUB_WORKSPACE\" rev-parse --short HEAD))\"\ngit push origin HEAD:source\n"
-    - name: keep the pages.dev tree in step
-      if: steps.commit.outputs.changed == 'true'
-      run: "set -euo pipefail\ngit fetch origin cf-root:refs/remotes/origin/cf-root\n# The workflow used to write main and source only, so pages.dev fell behind every time the\n# cron ran and the two origins\
-        \ served different feeds until the next deploy. Same rule as\n# the other two branches: never push a feed older than the one cf-root already holds.\nours=$(python3 -c \"import json;print(json.load(open('scholarships/index.json'))['generated_at'])\"\
-        )\ngit show origin/cf-root:public/scholarships/index.json > /tmp/cfroot-feed.json 2>/dev/null || true\ntheirs=$(python3 -c \"import json;print(json.load(open('/tmp/cfroot-feed.json')).get('generated_at','')\
-        \ or '')\" 2>/dev/null || true)\nif [ -n \"${theirs:-}\" ] && [ \"$theirs\" \\> \"$ours\" ]; then\n  echo \"::notice::cf-root already carries a newer feed (${theirs}); nothing pushed there.\"\n  exit\
-        \ 0\nfi\nrm -rf /tmp/cfroot && git worktree add --detach /tmp/cfroot origin/cf-root\ncp scholarships/index.json /tmp/cfroot/public/scholarships/index.json\n[ -d /tmp/cfroot/dist/scholarships ] &&\
-        \ cp scholarships/index.json /tmp/cfroot/dist/scholarships/index.json\ncd /tmp/cfroot\ngit config user.name \"nursegulf scholarships bot\"\ngit config user.email \"scholarships-bot@users.noreply.github.com\"\
-        \ngit add -A\nif git diff --cached --quiet; then\n  echo \"The pages.dev tree already carries this feed.\"\n  exit 0\nfi\ngit commit -m \"scholarships: carry the feed the site serves (main $(git -C\
-        \ \"$GITHUB_WORKSPACE\" rev-parse --short HEAD))\"\nfor attempt in 1 2 3; do\n  if git push origin HEAD:cf-root; then exit 0; fi\n  echo \"carry: attempt $attempt rejected, rebasing on cf-root\"\n  git fetch origin cf-root && git rebase origin/cf-root || { echo \"carry: could not rebase onto cf-root\"; exit 1; }\ndone\necho \"carry: cf-root kept moving after 3 attempts; the feed is on main and the next sweep carries it\"; exit 1\n"
-    - name: does the served file carry this sweep on both origins
-      run: "want=$(python3 -c \"import json;print(json.load(open('scholarships/index.json'))['sweep']['at'])\")\necho \"committed sweep: $want\"\nfor i in $(seq 1 16); do\n  gh=$(curl -fsS \"https://apdullah111.github.io/nursegulf/scholarships/index.json?cb=$RANDOM\"\
-        \ | python3 -c \"import json,sys;print(json.load(sys.stdin).get('sweep',{}).get('at',''))\" || true)\n  cf=$(curl -fsS \"https://nursegulf.pages.dev/scholarships/index.json?cb=$RANDOM\" | python3\
-        \ -c \"import json,sys;print(json.load(sys.stdin).get('sweep',{}).get('at',''))\" || true)\n  echo \"github.io: ${gh:-<none>}   pages.dev: ${cf:-<none>}\"\n  if [ \"$gh\" = \"$want\" ] && [ \"$cf\"\
-        \ = \"$want\" ]; then\n    echo \"Both origins carry this sweep.\"\n    exit 0\n  fi\n  sleep 30\ndone\necho \"::warning::The two origins do not both carry this sweep yet. Pages can lag; check the\
-        \ live JSON on both before believing the deploy.\"\n"
+
+  # ---- one carry per cycle ----------------------------------------------------------------
+  # Each collector used to push its own file twice from inside its own job, once to source and
+  # once to cf-root, so a cycle that wrote three feeds produced three or four pushes. On 13
+  # December that was four pushes in six minutes (events 13:55:07Z, scholarships 13:55:38Z,
+  # courses 13:56:15Z, events 14:01:40Z): four Cloudflare builds, and three extra chances for a
+  # publish's push to cf-root to be rejected mid-rebase.
+  #
+  # One workflow run is the cycle, and a job with needs on all three collectors is the end-of-cycle
+  # moment they did not have. What it keeps from the per-collector carries, because those rules were
+  # learned the hard way:
+  #   * a feed only ever moves forward: each file is compared against the copy the target branch
+  #     already holds, one comparison per file per branch, and skipped when that copy is newer;
+  #   * source first, cf-root second. publish-cfroot.sh syncs courses/ and events/ from source into
+  #     the pages.dev tree, so a cf-root carry that landed without its source carry would be
+  #     written backwards by the next publish. Landing source first makes the worst case cf-root
+  #     lagging, which the next publish heals rather than undoes. THE WORST CASE IS LAG, NOT LOSS:
+  #     that is the property that makes the order right, and it is not visible from the code, which
+  #     looks symmetric because both branches are pushed the same way;
+  #   * a carry is only a push. What a reader gets is the served file, so the check that both hosts
+  #     serve the new build moves here with the carry.
+  # What is new, and the failure mode consolidation introduces: if: always() runs this when a
+  # collector failed, and a collector that failed part-way can leave a truncated file behind. Every
+  # feed is parsed before anything is pushed and the whole carry is refused if one does not parse,
+  # naming which. A carry that publishes a truncated feed to both branches is worse than a carry
+  # that does not happen.
+  carry-feeds:
+    needs: [refresh-courses, refresh-events, refresh-scholarships]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: main
+        fetch-depth: 0
+
+    - name: every feed parses before any of them is carried
+      run: |
+        set -uo pipefail
+        bad=""
+        for f in courses/index.json events/index.json scholarships/index.json; do
+          if [ ! -s "$f" ]; then
+            echo "::error::$f is missing or empty on main"
+            bad="$bad $f(missing)"
+          elif python3 -c "import json;json.load(open('$f'))" 2>/tmp/parse.err; then
+            echo "ok   $f ($(wc -c < "$f") bytes)"
+          else
+            echo "::error::$f does not parse: $(tail -1 /tmp/parse.err)"
+            bad="$bad $f(unparseable)"
+          fi
+        done
+        if [ -n "$bad" ]; then
+          echo "::error::carry refused:$bad. Nothing was pushed to source or cf-root: a truncated feed on both branches is worse than a feed one cycle late, and the next cycle retries."
+          exit 1
+        fi
+
+    # The stamp of a feed: generated_at for courses and events, sweep.at for scholarships. A file
+    # that cannot be read has no stamp, and an empty stamp never wins a comparison.
+    - name: carry forward to source, the branch a publish builds from
+      id: source
+      run: |
+        set -uo pipefail
+        git config user.name "nursegulf feeds bot"
+        git config user.email "feeds-bot@users.noreply.github.com"
+        stamp() {
+          python3 - "$1" "$2" <<'PY'
+        import json, sys
+        try:
+            d = json.load(open(sys.argv[1]))
+        except Exception:
+            print("")
+            sys.exit(0)
+        v = d.get("sweep", {}).get("at", "") if sys.argv[2] == "sweep" else d.get("generated_at", "")
+        print(v or "")
+        PY
+        }
+        git fetch -q origin source:refs/remotes/origin/source || {
+          echo "::error::could not fetch source; nothing was carried to either branch"
+          exit 1
+        }
+        rm -rf /tmp/carry-src && git worktree add --detach /tmp/carry-src origin/source >/dev/null 2>&1 || {
+          echo "::error::could not make a worktree of source; nothing carried"
+          exit 1
+        }
+        carried=0
+        for spec in \
+          "courses/index.json public/courses/index.json generated_at" \
+          "events/index.json public/events/index.json generated_at" \
+          "scholarships/index.json public/scholarships/index.json sweep"; do
+          set -- $spec
+          f=$1; t=$2; kind=$3
+          ours=$(stamp "$f" "$kind")
+          git show "origin/source:$t" > /tmp/carry-theirs.json 2>/dev/null || : > /tmp/carry-theirs.json
+          theirs=$(stamp /tmp/carry-theirs.json "$kind")
+          if [ -n "$theirs" ] && [ "$theirs" \> "$ours" ]; then
+            echo "source  $f: kept source's copy, it is newer (source ${theirs}, ours ${ours})"
+            continue
+          fi
+          echo "source  $f: ours ${ours:-<none>} vs source ${theirs:-<absent>} -> carry"
+          mkdir -p "/tmp/carry-src/$(dirname "$t")"
+          cp "$f" "/tmp/carry-src/$t"
+          carried=$((carried + 1))
+        done
+        if [ "$carried" = "0" ]; then
+          echo "source already carries every feed; nothing to commit there"
+          echo "landed=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        cd /tmp/carry-src
+        git config user.name "nursegulf feeds bot"
+        git config user.email "feeds-bot@users.noreply.github.com"
+        git add -A
+        if git diff --cached --quiet; then
+          echo "source already carries every feed; nothing to commit there"
+          echo "landed=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        git commit -q -m "feeds: carry the feeds the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
+        competing=""
+        for attempt in 1 2 3; do
+          if ! git fetch -q origin source:refs/remotes/origin/source; then
+            echo "     source attempt $attempt: could not fetch source"
+            sleep $((attempt * 3)); continue
+          fi
+          competing=$(git rev-parse --short origin/source)
+          if ! git rebase origin/source >/dev/null 2>&1; then
+            git rebase --abort >/dev/null 2>&1 || true
+            echo "::error::rebase onto source ($competing) failed. That is a content conflict rather than a race; resolve by hand."
+            exit 1
+          fi
+          if git push origin HEAD:source; then
+            echo "source carried: $(git rev-parse --short HEAD) (attempt $attempt, against source at $competing)"
+            echo "landed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "     source attempt $attempt rejected; source was at $competing. Re-fetching and rebasing."
+          sleep $((attempt * 3))
+        done
+        if [ -n "$competing" ]; then
+          echo "::error::push to source failed three times; the last tip it competed against was $competing."
+        else
+          echo "::error::push to source failed three times and no fetch of source succeeded, so there is no tip to name. That is the network or the remote rather than a race with a carry."
+        fi
+        echo "         Nothing was carried to cf-root either, so neither branch moved: no host is ahead, and the next cycle retries."
+        exit 1
+
+    - name: carry forward to cf-root, what pages.dev builds
+      id: cfroot
+      run: |
+        set -uo pipefail
+        git config user.name "nursegulf feeds bot"
+        git config user.email "feeds-bot@users.noreply.github.com"
+        stamp() {
+          python3 - "$1" "$2" <<'PY'
+        import json, sys
+        try:
+            d = json.load(open(sys.argv[1]))
+        except Exception:
+            print("")
+            sys.exit(0)
+        v = d.get("sweep", {}).get("at", "") if sys.argv[2] == "sweep" else d.get("generated_at", "")
+        print(v or "")
+        PY
+        }
+        git fetch -q origin cf-root:refs/remotes/origin/cf-root || {
+          echo "::error::could not fetch cf-root; source carries these feeds and cf-root does not. The next publish carries them forward."
+          exit 1
+        }
+        rm -rf /tmp/carry-cf && git worktree add --detach /tmp/carry-cf origin/cf-root >/dev/null 2>&1 || {
+          echo "::error::could not make a worktree of cf-root; source carries these feeds and cf-root does not."
+          exit 1
+        }
+        carried=0
+        for spec in \
+          "courses/index.json public/courses/index.json generated_at" \
+          "events/index.json public/events/index.json generated_at" \
+          "scholarships/index.json public/scholarships/index.json sweep"; do
+          set -- $spec
+          f=$1; t=$2; kind=$3
+          ours=$(stamp "$f" "$kind")
+          git show "origin/cf-root:$t" > /tmp/carry-theirs.json 2>/dev/null || : > /tmp/carry-theirs.json
+          theirs=$(stamp /tmp/carry-theirs.json "$kind")
+          if [ -n "$theirs" ] && [ "$theirs" \> "$ours" ]; then
+            echo "cf-root $f: kept cf-root's copy, it is newer (cf-root ${theirs}, ours ${ours})"
+            continue
+          fi
+          echo "cf-root $f: ours ${ours:-<none>} vs cf-root ${theirs:-<absent>} -> carry"
+          mkdir -p "/tmp/carry-cf/$(dirname "$t")"
+          cp "$f" "/tmp/carry-cf/$t"
+          d="dist/$(dirname "$f")/index.json"
+          [ -d "/tmp/carry-cf/$(dirname "$d")" ] && cp "$f" "/tmp/carry-cf/$d"
+          carried=$((carried + 1))
+        done
+        if [ "$carried" = "0" ]; then
+          echo "cf-root already carries every feed; nothing to commit there"
+          exit 0
+        fi
+        cd /tmp/carry-cf
+        git config user.name "nursegulf feeds bot"
+        git config user.email "feeds-bot@users.noreply.github.com"
+        git add -A
+        if git diff --cached --quiet; then
+          echo "cf-root already carries every feed; nothing to commit there"
+          exit 0
+        fi
+        git commit -q -m "feeds: carry the feeds the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
+        competing=""
+        for attempt in 1 2 3; do
+          if ! git fetch -q origin cf-root:refs/remotes/origin/cf-root; then
+            echo "     cf-root attempt $attempt: could not fetch cf-root"
+            sleep $((attempt * 3)); continue
+          fi
+          competing=$(git rev-parse --short origin/cf-root)
+          if ! git rebase origin/cf-root >/dev/null 2>&1; then
+            git rebase --abort >/dev/null 2>&1 || true
+            echo "::error::rebase onto cf-root ($competing) failed. That is a content conflict rather than a race; resolve by hand."
+            exit 1
+          fi
+          if git push origin HEAD:cf-root; then
+            echo "cf-root carried: $(git rev-parse --short HEAD) (attempt $attempt, against cf-root at $competing)"
+            exit 0
+          fi
+          echo "     cf-root attempt $attempt rejected; cf-root was at $competing. Re-fetching and rebasing."
+          sleep $((attempt * 3))
+        done
+        if [ -n "$competing" ]; then
+          echo "::error::push to cf-root failed three times; the last tip it competed against was $competing."
+        else
+          echo "::error::push to cf-root failed three times and no fetch of cf-root succeeded, so there is no tip to name. That is the network or the remote rather than a race with a carry."
+        fi
+        echo "         Source now carries these feeds and cf-root does not: pages.dev is the branch that is behind."
+        echo "         Nothing was forced; the next publish carries them forward, because source is what it builds from."
+        exit 1
+
+    # Both branches pushed is not both hosts serving. This used to live in each collector, where it
+    # ran before the carry; it runs here, after it. Same bound as before for courses and events
+    # (20 tries x 45s, twice the seven-minute lag measured on a healthy carry at 13:33Z on 13
+    # December), and the same severity each feed had: courses and events fail, scholarships warns,
+    # because its sweep stamp moves for reasons other than a deploy.
+    - name: does each host serve the carried feed
+      run: |
+        set -uo pipefail
+        stamp() {
+          python3 - "$1" "$2" <<'PY'
+        import json, sys
+        try:
+            d = json.load(open(sys.argv[1]))
+        except Exception:
+            print("")
+            sys.exit(0)
+        v = d.get("sweep", {}).get("at", "") if sys.argv[2] == "sweep" else d.get("generated_at", "")
+        print(v or "")
+        PY
+        }
+        fails=""
+        for spec in \
+          "courses/index.json generated_at fail" \
+          "events/index.json generated_at fail" \
+          "scholarships/index.json sweep warn"; do
+          set -- $spec
+          f=$1; kind=$2; severity=$3
+          want=$(stamp "$f" "$kind")
+          echo "== $f committed build: ${want:-<none>}"
+          ok=0
+          for i in $(seq 1 20); do
+            ok=1
+            for origin in https://apdullah111.github.io/nursegulf https://nursegulf.pages.dev; do
+              # Fetch to a file and read the stamp from it: a multi-line python -c inside this
+              # block scalar was what broke this step the first time it was written, because the
+              # continuation lines left the indentation the YAML needs.
+              rm -f /tmp/served.json
+              if curl -fsS "$origin/$f?cb=$RANDOM" -o /tmp/served.json 2>/dev/null; then
+                got=$(stamp /tmp/served.json "$kind")
+              else
+                got=""
+              fi
+              echo "try $i $origin: ${got:-<none>}"
+              python3 scripts/served-newer.py "$got" "$want" >/dev/null || ok=0
+            done
+            [ "$ok" = "1" ] && { echo "both origins serve $f at $want"; break; }
+            sleep 45
+          done
+          if [ "$ok" != "1" ]; then
+            if [ "$severity" = "fail" ]; then
+              fails="$fails $f"
+              echo "::error::$f is not served at $want by both origins within fifteen minutes (20 tries x 45s, twice the seven-minute lag measured on a healthy carry at 13:33Z on 13 December, so the bound is a measurement). A push that never built and a build that failed look the same from here: check the newest cf-root deployment in Cloudflare and read its failing step."
+            else
+              echo "::warning::$f is not served at $want by both origins within fifteen minutes. Pages can lag, and this feed's stamp moves for reasons other than a deploy; check the live JSON on both before believing the deploy."
+            fi
+          fi
+        done
+        if [ -n "$fails" ]; then
+          echo "::error::not served by both hosts:$fails"
+          exit 1
+        fi
