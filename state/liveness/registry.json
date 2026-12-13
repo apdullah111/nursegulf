@@ -23,7 +23,8 @@
         "file": "documents/state.json",
         "field": "last_emit",
         "stale_after_minutes": 720
-      }
+      },
+      "note": "Five-hourly on purpose, decided 13 December 2026. These are official forms - immigration, licensing, examination - and a reader acting on a superseded one is worse off than a reader finding a dead link, so the window that keeps a changed document from sitting there as truth is the point of the cadence, not the page's freshness: the page only ever claims a sweep date to the day, and daily would satisfy that. The cost is about five requests a day per publisher across 67 documents, which no publisher notices. The counter-argument - that five-hourly is 350 requests a day against sites that do not need them - was weighed and rejected on that ground: it is the staleness, not the traffic, that decides."
     },
     {
       "job": "feeds-refresh.refresh-courses",
