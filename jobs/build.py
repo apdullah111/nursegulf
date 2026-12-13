@@ -2351,9 +2351,78 @@ def computed_note(c):
         return head+tail
     return None
 
+
+def _fresh_fetch_index():
+    """URLs a source actually returned today, and the set of stages that fetched today."""
+    urls=set(); fresh=set()
+    today=datetime.date.today().isoformat()
+    for n in STAGE_SOURCES+['nhs']+list(NHS_CHUNKS):
+        p=os.path.join(CACHE,n+'.json')
+        try:
+            if datetime.date.fromtimestamp(os.path.getmtime(p)).isoformat()!=today: continue
+        except Exception: continue
+        fresh.add(n)
+        try: part=json.load(open(p))
+        except Exception: continue
+        for r in part:
+            if isinstance(r,dict) and r.get('url'): urls.add(r['url'])
+    return urls, fresh
+
+def removal_ledger(new_rows, prev_rows):
+    """One line per posting that left, with the reason, and a stop if a line cannot be explained."""
+    new={r.get('url') for r in new_rows if r.get('url')}
+    gone=[r for r in prev_rows if r.get('url') and r['url'] not in new]
+    if not gone: return []
+    fetched, fresh = _fresh_fetch_index()
+    lh={}
+    for _p in (os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'linkhealth','state.json'),
+               '/downloads/linkhealth/state.json'):
+        try:
+            for k,v in (json.load(open(_p)).get('records') or {}).items():
+                if k.startswith('jobs:') and v.get('url'): lh[v['url']]=v
+        except Exception: pass
+    today=datetime.date.today().isoformat()
+    out=[]; unexplained=[]
+    for r in gone:
+        reasons=[]
+        dl=r.get('deadline')
+        if dl and str(dl)[:10] < today: reasons.append('closing date passed (%s)' % str(dl)[:10])
+        v=lh.get(r['url']) or {}
+        if v.get('status') in (404,410): reasons.append('page gone (HTTP %s on %s)' % (v.get('status'), v.get('last_check')))
+        if r['url'] not in fetched:
+            reasons.append('source did not return it in a fresh fetch')
+        if not reasons:
+            unexplained.append(r)
+        out.append(dict(url=r['url'], title=r.get('title'), employer=r.get('employer'), country=r.get('country'),
+                        source=r.get('source'), posted=r.get('posted'), deadline=dl,
+                        reasons=reasons, at=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')))
+    if unexplained:
+        raise SystemExit('removal_ledger: %d posting(s) would leave with no reason - refusing to write: %s'
+                         % (len(unexplained), '; '.join('%s %s' % (r.get('country'), r.get('title')) for r in unexplained[:5])))
+    try:
+        json.dump(dict(generated_at=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+                       removed=len(out), fresh_sources=sorted(fresh), rows=out),
+                  open('/downloads/nursegulf/removals.json','w'), ensure_ascii=False, indent=1)
+    except Exception as e:
+        print('removal_ledger: could not write removals.json (%s)' % e, file=sys.stderr)
+    byreason={}
+    for x in out:
+        for rr in x['reasons']:
+            k=rr.split(' (')[0]; byreason[k]=byreason.get(k,0)+1
+    print('removals: %d posting(s) left, by reason %s' % (len(out), byreason), file=sys.stderr)
+    return out
+
 def emit(rows,probe=False):
     global CHECKED
     CHECKED={}
+    # The previous generation, kept so every posting that leaves can be named and explained
+    # (owner, 2026-12-13). A removal without a reason is a defect: it is a claim we did not verify.
+    _PREV_ROWS=[]
+    try:
+        _pi=json.load(open('/downloads/nursegulf/index.json'))
+        for _c in _pi.get('countries') or []:
+            _PREV_ROWS.extend(_c.get('jobs') or [])
+    except Exception: pass
     # The checker is the only writer of a real reading. Several copies of its state can exist on
     # this box (the repo's own, and one under /downloads from an older layout), so take whichever
     # holds the most job readings: a stale copy must never make a checked feed look unchecked.
@@ -2599,6 +2668,8 @@ def emit(rows,probe=False):
     _rows=sum(c['count'] for c in countries)
     if _rows<1000:
         raise SystemExit(f"feed_guard: {_rows} rows is under the 1000 minimum; refusing to write {os.path.join(base,'index.json')}")
+    _ledger_rows=[r for c in countries for r in c['jobs']]
+    removal_ledger(_ledger_rows, _PREV_ROWS)
     # The checked/unchecked counts are written here so the page can read them instead of the
     # checker's own report, which lags the feed and made a well-read feed look unread (owner,
     # 2026-12-08). Counted the same way the badge on each card is counted: a row is checked when
