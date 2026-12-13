@@ -416,10 +416,20 @@ def stage_emit():
     # that produced the result, not the moment this ran. A bare emit after a stale probe must
     # not re-date every row.
     vts = probe.get('at') or ts
-    # What the page prints as "last sweep": the probe's own time when there is one, otherwise the
-    # newest verification already in state. A build with no probe must not claim a sweep it never ran.
-    probe_at = probe.get('at') or max((d.get('last_verified') or '' for d in st['documents'].values()),
-                                      default='') or ts
+    # What the page prints as "last sweep": a probe's own time or the newest probe already on record,
+    # and nothing else. The old final `or ts` let an emit with no probe date the page from its own
+    # clock - on 13 December the manifest said 2026-12-09T01:12:20Z against a newest probe of
+    # 2026-12-08T10:35:10Z, and the publish audit noted it on every publish until the note was
+    # wallpaper. With no probe the field is empty and the page prints no sweep time, which is true.
+    # Same change as documents/build.py, and the manifest says which of the two it used.
+    recorded_probes = [v.get('last_probe') for v in st['documents'].values() if v.get('last_probe')]
+    if probe.get('at'):
+        probe_at, probe_source = probe['at'], 'probe'
+    elif recorded_probes:
+        probe_at, probe_source = max(recorded_probes), 'recorded'
+    else:
+        probe_at, probe_source = max((d.get('last_verified') or '' for d in st['documents'].values()),
+                                     default=''), 'verified'
     age = (datetime.datetime.now(datetime.timezone.utc)
            - datetime.datetime.fromisoformat(vts)).total_seconds() / 3600 if probe.get('at') else None
     if age is not None and age > PROBE_STALE_HOURS:
@@ -600,6 +610,7 @@ def stage_emit():
     manifest = dict(
         generated_at=ts,
         probe_at=probe_at,
+        probe_source=probe_source,
         policy=dict(recheck_hours=5, confirm_sweeps=CONFIRM_SWEEPS,
                     unverified_after=UNVERIFIED_AFTER,
                     changed='removed at once, restored when the new version survives a sweep'),
@@ -848,9 +859,13 @@ def render_page(m):
         f'<span class="fg-detail">{esc(e.get("detail"))}</span></li>'
         for e in m['log'][:24])
 
+    # The sweep segment is dropped when there is no probe; the counts are not. Written as two
+    # expressions because a trailing conditional on one long concatenation would blank the whole
+    # stamp, which is what the first version of this change did.
+    sweep = f' · last sweep {when(m["probe_at"])}' if m.get('probe_at') else ''
     stamp = (f'{total} documents · {ok} verified · {unver} awaiting re-check · '
-             f'{changed} taken down · {removed} removed at the publisher · {retired} retired editions · '
-             f'last sweep {when(m.get("probe_at") or m["generated_at"])}')
+             f'{changed} taken down · {removed} removed at the publisher · {retired} retired editions'
+             + sweep)
 
     return '''<!doctype html>
 <html lang="en">
