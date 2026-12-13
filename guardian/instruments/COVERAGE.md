@@ -1,0 +1,47 @@
+# What each instrument proves, and what it does not
+
+An instrument that is missing reads exactly like an instrument that passed. This page exists so that
+a gap has to be spoken out loud: every instrument below names its blind spot, and the rule at the
+bottom says how a missing one must be reported.
+
+Every instrument is run against the served build, never against a local ref. Every number it prints
+carries the entry bundle and the minute it was read. Profile, unless the instrument says otherwise:
+390x844, DPR 2, cold cache, 4x CPU, 1.6 Mbps, 150 ms RTT.
+
+## Site and deploy
+
+| instrument | proves | does not cover |
+|---|---|---|
+| `probe.sh` | home, entry bundle and /interview/ answer 200; the entry hash now serving; a running count of consecutive failures | whether any page renders or says anything; anything past those three URLs; console errors |
+| `assetcheck.sh` | the served entry and every asset it names answer 200; every entry in the deploy tree answers 200; every asset those entries name answers 200 | rendering, page copy, console errors, runtime data files a page fetches after load (feeds are `feedage.py`'s job). Exit 3 means the retained-entry half did not run, and that is not a pass |
+| `hb.py` | five routes' visible character counts, console errors, network failures, 4xx/5xx | what the text says, layout, images, any route past those five |
+| `plancheck.py` | a cold shared /plan/ URL renders its heading and step count with no console errors | whether the plan's content is right |
+| `perf.py` | cold-load timings for one route at the stated profile | anything at another profile; a throttled short window truncates and undercounts, so size figures come from an unthrottled complete inventory |
+
+## Content and structure
+
+| instrument | proves | does not cover |
+|---|---|---|
+| `tiles.py` | tile class counts and image integrity on /interview/ (loaded vs broken) | whether a tile's image is a photograph or a mark - that is `textcheck.js`; nothing about copy |
+| `textcheck.js` | every tile classified by the image path in its frame: photographs, marks rendered in the photo frame, tiles with no image, broken images | whether a photograph is suitable: faces, number plates, children, whether the hospital is what the picture is about, or whether a ledger row exists. A zero here is not a clean photo wall |
+| `acadgroup.py` | ACADEMIC tab: country-name leaves classified by font and class, heading order against the required order, per-country counts, header line, open-pool count | whether an Arabic row's English gloss names the right grade, employer-on-card vs employer-on-posting, or whether a link is dead - those are read separately |
+| `feedsnap.sh` | one feed generation saved, with added and gone ids against the previous snapshot, and a CONSISTENCY line comparing any declared total with the rows it describes | whether the feed's contents are true, or whether the feed is fresh - age is `feedage.py`'s job |
+| `feedage.py` | each served feed's `generated_at` against its own expected cadence, with the workflow named as the cadence source | whether the workflow actually fired. A feed whose producer has no cron reports NO SCHEDULE, and its age says nothing about health |
+| `ivpop.sh` | the population of interview paths the served bundles reference, and how each answers on both hosts: live, stale at the edge, or dead | whether a stale path is reachable by a real visitor's browser, or anything about pages that are absent from both the bundle and the bank - a build-derived population cannot see those |
+
+## Support
+
+| instrument | proves | does not cover |
+|---|---|---|
+| `ex.py` | the CDP driver every browser instrument imports | nothing on its own |
+| `bootstrap.sh` | every instrument is restored from the guardian branch after a wipe | the ledger's history beyond the branch, and anything not committed and pushed |
+
+## The rule
+
+- If an instrument is missing, the item it covers is **NOT-RUN with the reason**. Never a remembered
+  number, never "unchanged", never silence.
+- If an instrument runs but covers only part of the question, say which part it covered.
+- A partial run is reported as partial. `assetcheck.sh` exits 3 for exactly this reason: the served
+  entry can pass while the retained-entry half never ran.
+- An instrument that has not been validated against a case seen with the eyes is not quoted as a
+  population.

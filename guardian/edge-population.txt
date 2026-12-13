@@ -142,3 +142,38 @@ rumailah-hospital
 sheikh-shakhbout-medical-city
 tawam-hospital
 womens-wellness-and-research-center
+
+===================================================================
+RECORD 2 - 2026-12-13 02:22 EET, entry index-Berc4Kr1.js (cf-root 03d83641)
+===================================================================
+The deploy at 00:20Z dropped the 15 dead references from the bundle, so the population
+shrank from 112 to 97. Buckets on this build:
+  referenced by the served bundles    97   (was 112)
+  live                                58   (unchanged)
+  stale on pages.dev only             39   (unchanged, same 39 ids)
+  dead on both hosts                   0   (was 15, now gone from the bundle)
+
+The 39 stale ids are identical to record 1. The _headers fix (/interview/* ->
+Cache-Control: public, max-age=0, must-revalidate) is live on every /interview/ response,
+retired or not, but the retired paths still answer 200 with cf-cache-status HIT and
+age ~106,175s (~29.5h), including with a Cache-Control: no-cache request and with a
+matching If-None-Match. The edge is not revalidating its stored objects. No purge is
+available on *.pages.dev, so these lapse with their stored TTL (up to 7 days from cache
+time) or not at all.
+
+== THE 15 THAT LEFT THE BUNDLE ==
+al-khor-hospital
+al-kindi-hospital
+bahrain-specialist-hospital
+dr-sulaiman-al-habib
+hamad-general-hospital
+heart-hospital
+ibn-al-nafees-hospital
+king-abdulaziz-medical-city
+king-abdullah-medical-city
+king-fahad-specialist-hospital-dammam
+king-saud-university-medical-city
+rumailah-hospital
+sheikh-shakhbout-medical-city
+tawam-hospital
+womens-wellness-and-research-center

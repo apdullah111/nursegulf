@@ -23,9 +23,11 @@ try:
     say('font sizes:', dict(sizes))
     heads=[a for a in leaves if float(a[1].replace('px',''))>=14]
     cards=Counter(a[0] for a in leaves if float(a[1].replace('px',''))<14)
-    say('heading order:', [a[0] for a in heads])
-    say('missing countries:', [c for c in ORDER if c not in [a[0] for a in heads]] if heads else ORDER)
-    say('card lines per country:', dict(cards))
+    say('STRUCTURE: country headings in screen order:', [a[0] for a in heads] if heads else 'NONE (flat list, not an empty section)')
+    if heads:
+        say('STRUCTURE: countries missing from the heading order:', [c for c in ORDER if c not in [a[0] for a in heads]])
+    say('CONTENT: card lines per country:', dict(cards))
+    say('CONTENT: cards %d across %d countries, employers in header line above' % (sum(cards.values()), len(cards)))
     say('open-pool cards on tab:', d.ev("document.querySelectorAll('.pool-card, [class*=pool]').length"))
     say('SHOT', d.shot('/downloads/acad-group.png'))
 finally:

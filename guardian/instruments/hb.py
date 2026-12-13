@@ -1,7 +1,7 @@
 import sys, json, time
 sys.path.insert(0,'/tmp/mo')
 from ex import Drv, say
-BASE='https://nursegulf.pages.dev'
+BASE=sys.argv[1] if len(sys.argv)>1 else 'https://nursegulf.pages.dev'
 ROUTES=['/','/interview/','/cv/','/jobs/','/events/']
 d=Drv(BASE, w=390, h=844, dpr=2, prof='/tmp/mo/prof-hb')
 try:
