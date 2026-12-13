@@ -31,12 +31,16 @@ carries the entry bundle and the minute it was read. Profile, unless the instrum
 | `feedage.py` | each served feed's `generated_at` against its own expected cadence, with the workflow named as the cadence source | whether the workflow actually fired. A feed whose producer has no cron reports NO SCHEDULE, and its age says nothing about health |
 | `ivpop.sh` | the population of interview paths the served bundles reference, and how each answers on both hosts: live, stale at the edge, or dead | whether a stale path is reachable by a real visitor's browser, or anything about pages that are absent from both the bundle and the bank - a build-derived population cannot see those |
 
+| `sweep.js` | a saved frame per route with the entry, visible chars, console errors and 4xx/5xx, and it says when it dismissed the intro splash | whether the frame is right - that is the look; one frame per route, the top of the route, no scrolling |
+| `simvitals4.js` | over a window on the running bay: whether the monitor values keep changing, whether the run log gains entries, whether any vital is blank, how many alarms are lit | clinical correctness, alarm logic, the debrief, and any clock - this build's mm:ss stamps are run-log event times, not a clock |
+| `count9.py` | nine routes' served HTML: status, title, single h1, visible characters, bytes, and the sitemap's declared URL count | rendering, correctness of copy, content added by JavaScript, any URL beyond the nine |
+
 ## Support
 
 | instrument | proves | does not cover |
 |---|---|---|
 | `ex.py` | the CDP driver every browser instrument imports | nothing on its own |
-| `cdp.js` | the same driver for the node instruments (`textcheck.js`, `measure.js`), so a fix reaches all of them | nothing on its own |
+| `cdp.js` | the same driver for the node instruments (`textcheck.js`, `measure.js`, `sweep.js`, `simvitals4.js`), so a fix reaches all of them | nothing on its own |
 | `bootstrap.sh` | every instrument is restored from the guardian branch after a wipe | the ledger's history beyond the branch, and anything not committed and pushed |
 
 ## The rule
