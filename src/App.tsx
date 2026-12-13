@@ -29,6 +29,10 @@ const Interview = React.lazy(() => import('./Interview').then((m) => ({ default:
 const PathwayRoute = React.lazy(() => import('./PathwayRoute'));
 /* The paid surface. Its own chunk: a visitor exploring the site never downloads it. */
 const Ready = React.lazy(() => import('./Ready').then((m) => ({ default: m.Ready })));
+// Credits reads two records at import time - the ledger and the interview bank - and together they
+// were 2.2 MB of the entry bundle for a page most visitors never open. Lazy like the rest, so the
+// first visit does not pay for it.
+const Credits = React.lazy(() => import('./Credits').then((m) => ({ default: m.Credits })));
 import { NotFound } from './NotFound';
 export { NotFound };
 import { probeSection } from './courses';
@@ -44,7 +48,6 @@ import { HeroStat } from './hero/HeroStat';
 import { useMotionPref } from './scene/motionPref';
 import { applyRouteMeta } from './meta';
 import { Empty } from './Empty';
-import { Credits } from './Credits';
 import { SiteFooter } from './SiteFooter';
 /* The simulation is the heaviest thing in the app and nothing on any other route touches it, so it
    loads the way the exam shells do: on its own chunk, when its route is opened. */
