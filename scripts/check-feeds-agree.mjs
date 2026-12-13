@@ -23,9 +23,22 @@ const sha = (s) => createHash('sha256').update(s).digest('hex').slice(0, 12);
 // the fields a host legitimately owns: the stamp of the build that shipped the file
 const HOST_OWNED = ['generated_at'];
 
+/* A feed's `sweep` block carries two things that are stamps rather than content: `at`, the moment the
+   sweep that produced this file ran, and `previous`, the sweep before it. The scheduled refresher
+   writes main and cf-root only receives a feed when a publish carries it, so between publishes
+   github.io's sweep is one generation ahead of pages.dev's while every row is identical - which is
+   what this instrument reported at 13:31 on 13 December (both hosts 102,201 bytes, same 42 entries,
+   sweep.at 11:24:22Z against 11:06:27Z). Those two fields are excluded; every count inside the block
+   is still compared, so a sweep that disagrees about what it found still fails. */
+const STAMP_IN_SWEEP = ['at', 'previous'];
+
 const canon = (j) => {
   const copy = { ...j };
   for (const k of HOST_OWNED) delete copy[k];
+  if (copy.sweep && typeof copy.sweep === 'object' && !Array.isArray(copy.sweep)) {
+    copy.sweep = { ...copy.sweep };
+    for (const k of STAMP_IN_SWEEP) delete copy.sweep[k];
+  }
   return JSON.stringify(copy);
 };
 
