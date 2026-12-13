@@ -35,6 +35,20 @@ def strip_html(h):
     h=re.sub(r'[ \t\u00a0]+',' ',h)
     return re.sub(r'\n\s*\n+','\n',h).strip()
 
+# A board page that carries the post's facts and a link to the advert, where the advert itself sits
+# behind a JavaScript application: the HSE's own pages link out to Rezooomo and iCIMS, both of which
+# answer a plain fetch with an empty shell. Reading the board page and calling the advert "read and
+# stating no requirement" would put a claim on the file that the file does not support (owner,
+# 2026-12-11), so those records say what happened and are not indexed for ranking.
+JS_ATS = re.compile(r'https?://(?:[a-z0-9-]+\.)*(?:rezoomo\.com|icims\.com|occupop\.com)/', re.I)
+JS_TSRC = 'board summary only: the advert sits behind a JavaScript application form at %s, which a plain fetch cannot read'
+
+
+def external_advert(text):
+    m = re.search(r'External link\s+(https?://\S+)', text or '')
+    return m.group(1) if m else None
+
+
 def norm(s):
     s=unicodedata.normalize('NFKD',s or '')
     s=''.join(c for c in s if not unicodedata.combining(c))
@@ -264,7 +278,8 @@ def header_for(recs, cc=None):
     with_items = [r for r in recs if r.get('items')]
     read_no_items = [r for r in read if not r.get('items')]
     stale = [r for r in recs if 'not re-read' in str(r.get('text_source', ''))]
-    body_read = [r for r in read if r.get('cv_indexable', True) and r not in stale]
+    js_unread = [r for r in recs if str(r.get('text_source', '')).startswith('board summary only')]
+    body_read = [r for r in read if r.get('cv_indexable', True) and r not in stale and r not in js_unread]
     full = n > 0 and not title_only and not stale and len(with_items) == n
     if n == 0:
         note = ('No postings are recorded for this country, so there is nothing to rank against. '
@@ -289,6 +304,15 @@ def header_for(recs, cc=None):
             bits.append('%d %s read and the advert stated no requirement we could assign, so %s carry no items.'
                         % (len(no_items_now), 'was' if len(no_items_now) == 1 else 'were',
                            'it does' if len(no_items_now) == 1 else 'they'))
+        if js_unread:
+            hosts = sorted({str(r.get('advert_url', '')).split('/')[2] for r in js_unread if r.get('advert_url')})
+            js_items = [r for r in js_unread if r.get('items')]
+            bits.append('%d %s read on the board\'s own page, which carries the post\'s grade, category and location and links the advert itself to a JavaScript application form%s that was not read. %s'
+                        % (len(js_unread), 'was' if len(js_unread) == 1 else 'were',
+                           (' at ' + ', '.join(hosts)) if hosts else '',
+                           ('%d of those records carry items that page alone supports, so their items are thin '
+                            'and they are not indexed for ranking.' % len(js_items)) if js_items else
+                           'None of them carries an item, and they are not indexed for ranking.'))
         if stale:
             bits.append('%d of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read.' % len(stale))
         if title_only:
@@ -303,6 +327,9 @@ def header_for(recs, cc=None):
         source = "the employer's own requisition list; no advert body is published for these postings"
     else:
         source = "advert pages on the employers' own boards"
+    if js_unread:
+        source += ('; %d of %d are the board\'s summary page, the advert itself being behind a JavaScript '
+                   'application form' % (len(js_unread), n))
     if stale:
         source += '; %d of %d read earlier and not re-read in this build' % (len(stale), n)
     # A small set must say it is small (owner, 2026-12-11). Four postings from one employer's own
@@ -382,7 +409,11 @@ def main():
                     rec=record_for(r,text)
                     srcf=cached[:-4]+'.src'
                     tsrc=open(srcf).read().strip() if os.path.exists(srcf) else 'advert body'
-                    rec['text_source']=tsrc; rec['cv_indexable']=not tsrc.startswith('title-only')
+                    ext=external_advert(text)
+                    if ext and JS_ATS.match(ext):
+                        tsrc=JS_TSRC % ext.split('/')[2]
+                        rec['advert_url']=ext
+                    rec['text_source']=tsrc; rec['cv_indexable']=not (tsrc.startswith('title-only') or tsrc.startswith('board summary only'))
                     recs.append(rec)
                 else: miss.append(r['id'])
                 continue
@@ -402,8 +433,13 @@ def main():
                 text=body or meta
                 if not body and meta: tsrc='title-only (Aster publishes no advert body: no description, responsibilities, qualifications or skills on the requisition)'
             if not text: miss.append(r['id']); continue
+            ext=external_advert(text)
+            if ext and JS_ATS.match(ext):
+                tsrc=JS_TSRC % ext.split('/')[2]
             rec=record_for(r,text); rec['text_source']=tsrc
-            rec['cv_indexable']=not tsrc.startswith('title-only')
+            if ext and JS_ATS.match(ext):
+                rec['advert_url']=ext
+            rec['cv_indexable']=not (tsrc.startswith('title-only') or tsrc.startswith('board summary only'))
             d=os.path.join(TEXT,cc); os.makedirs(d,exist_ok=True)
             sl=re.sub(r'[^a-z0-9]+','-',rec['key'].lower())[:110]
             open(os.path.join(d,sl+'.txt'),'w').write(text)

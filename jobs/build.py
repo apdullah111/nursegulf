@@ -510,6 +510,10 @@ ORC_MAX_AGE_DAYS=int(os.environ.get('ORC_MAX_AGE_DAYS','365'))  # a requisition 
 # skipped it on the argument that a live APPLY action proved the job was open. It does not: it proves
 # the page is up. Qatar and Oman shipped 2022-2024 requisitions under that reading.
 POSTED_MAX_AGE_DAYS=int(os.environ.get('POSTED_MAX_AGE_DAYS','365'))
+FETCH_OK={}  # stage -> True when its source answered and the answer was read in full, even if the
+             # filter matched nothing. That is the difference between "the board has no nursing rows
+             # today" and "the fetch failed", and only the second may keep a previous cache.
+_EXEMPT_PROBED=[]  # urls probed this emit because an old row leaned on the employer-own exemption
 AGED_OUT={}  # country -> rows dropped by the posting-age cap in this emit, so the silent-drop guard
              # can tell "the cap did its job" (print, continue) from "a filter ate live rows" (stop).
 AGE_CAP_DAYS=int(os.environ.get('AGE_CAP_DAYS','730'))  # absolute, whatever else is true
@@ -1623,7 +1627,7 @@ ANDALUCIA_API='https://admin.people.andalusiagroup.net/api/vacancies'
 ANDALUCIA_NURSE=re.compile(r'nurse|nursing',re.I)
 ANDALUCIA_NOT_JOB=re.compile(r'\baide\b|assistant|aids?\b',re.I)
 def andalusia():
-    out=[]; page=1
+    out=[]; page=1; read=0
     while page<=40:
         j=json.loads(get(f'{ANDALUCIA_API}?page={page}',hdr={'Accept':'application/json'},timeout=30))
         d=(j.get('data') or {})
@@ -1644,9 +1648,11 @@ def andalusia():
                 source='Andalusia Group',sector='hospital',
                 open_positions=det.get('open_positions') or x.get('number_of_vacancies'),
                 min_years=det.get('years_experience') or x.get('years_experience')))
+        read+=1
         if page>=(d.get('last_page') or 1): break
         page+=1
     print('andalusia rows',len(out),file=sys.stderr)
+    FETCH_OK['andalusia']=read>0
     return out
 
 # CHUV's recruitment site is HireServe running on CHUV's own host, and its job feed is one
@@ -2450,6 +2456,23 @@ def emit(rows,probe=False):
                 # open now with a headcount, and the card prints its posted date. The cap is absolute.
                 if (r.get('source') in EMPLOYER_OWN_SOURCES and r.get('open_positions') and p_
                         and age<=AGE_CAP_DAYS):
+                    # An old row may ship only on a reading taken now: the exemption is the employer
+                    # still listing it, and a card that says "not yet checked" beside a 17-month-old
+                    # posting is a claim nobody verified (owner, 2026-12-13). Probe it here, stamp the
+                    # reading, and drop it if the page is gone.
+                    _lc=r.get('last_checked')
+                    _stale_check=True
+                    if _lc:
+                        try:
+                            _stale_check=(datetime.date.today()-datetime.date.fromisoformat(str(_lc)[:10])).days>7
+                        except Exception: _stale_check=True
+                    if _stale_check and len(_EXEMPT_PROBED)<40:
+                        _EXEMPT_PROBED.append(r.get('url'))
+                        _code=_probe(r.get('url'))
+                        r['last_checked']=datetime.date.today().isoformat()
+                        if _code in DEAD:
+                            _old.append((str(p_),r.get('employer'),(r.get('title') or '')[:40]))
+                            continue
                     r['older_than_a_year']=True; _oldopen+=1
                 else:
                     _old.append((str(p_),r.get('employer'),(r.get('title') or '')[:40])); continue
@@ -2763,6 +2786,14 @@ def run_stage(name):
         # Writing an empty cache deletes its postings from the next emit, and a run where four big
         # sources answered with nothing removed 1,945 rows on 2026-12-12 while the postings were
         # still open. The previous cache is kept unless ACCEPT_EMPTY=1 says the source is really gone.
+        if prev and not data and FETCH_OK.get(name) and not os.environ.get('ACCEPT_EMPTY'):
+            # The source answered and nothing matched: that is a real zero, not a failed fetch.
+            _empty_streak(name, True)
+            print(f'source_empty_confirmed {name} fetched=0 kept_previous={len(prev)} - the source answered '
+                  f'and holds no matching row; previous rows are closed, not carried', file=sys.stderr)
+            json.dump([], open(os.path.join(CACHE, name + '.json'), 'w'))
+            print(name, 0, f'{time.time()-t0:.1f}s', file=sys.stderr)
+            return
         if prev and not data and not os.environ.get('ACCEPT_EMPTY'):
             _n=_empty_streak(name,True)
             print(f'source_empty_kept {name} fetched=0 kept={len(prev)} streak={_n} - a source that returns nothing '
