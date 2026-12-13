@@ -9,24 +9,44 @@
 # five-hourly floor. A push to this path starts the workflow every time it is made.
 #
 # Why it lives here and not in a scheduler of its own: it runs from a task agent's five-hourly wake.
-# That is a dependency on an agent being alive, and it is written down rather than discovered later.
-# The durable version is a Cloudflare Worker on a cron trigger calling the workflow dispatch endpoint
-# with a token scoped to actions:write; it is not built because the token is the user's to create, and
-# asking for it is only justified once this floor has been seen to fail.
+# That is a dependency on an agent being alive, and it is written down here rather than discovered
+# later. The durable version is a Cloudflare Worker on a cron trigger calling the workflow dispatch
+# endpoint with a token scoped to actions:write; it is not built because the token is the user's to
+# create, and asking for it is only justified once this floor has been seen to fail.
 #
-# What it does: rewrites the dispatched line, pushes it, then waits for the feeds-refresh stamps to
-# move. Exit 0 only when a stamp moved. Exit 1 with the reason otherwise, so the caller reports.
+# Two modes, because one shell call cannot wait fifteen minutes:
+#   dispatch                     push the trigger, print the stamps it saw first
+#   verify <before> [seconds]    poll for a feeds-refresh stamp to move past <before>
+# The caller dispatches once, then runs verify in a loop, and reports only when verify never succeeds.
 set -uo pipefail
 REPO=${REPO:-/downloads/ng-final}
 REMOTE=${REMOTE:-git@github.com:apdullah111/nursegulf.git}
 export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nursegulf_pages -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
 cd "$REPO" || { echo "FAIL no repo at $REPO"; exit 1; }
+stamps() { for f in state/liveness/feeds-refresh.refresh-*.json; do jq -r .last_success "$f"; done | sort | tail -1; }
+MODE=${1:-dispatch}
+
+if [ "$MODE" = "verify" ]; then
+  before=${2:?verify needs the stamps value printed by dispatch}
+  budget=${3:-100}
+  for i in $(seq 1 $((budget / 10))); do
+    sleep 10
+    git fetch -q origin main || continue
+    now=$(git show origin/main:state/liveness/feeds-refresh.refresh-courses.json 2>/dev/null | jq -r .last_success)
+    if [ -n "$now" ] && [ "$now" \> "$before" ]; then
+      echo "VERIFIED the feeds-refresh stamps moved: $before -> $now"
+      exit 0
+    fi
+  done
+  echo "PENDING no feeds-refresh stamp moved yet (before $before)"
+  exit 1
+fi
+
 git fetch -q origin main || { echo "FAIL fetch origin main"; exit 1; }
 if ! git rebase -q origin/main >/dev/null 2>&1; then
   echo "FAIL the tree is not on origin/main and does not rebase cleanly; not dispatching"
   exit 1
 fi
-stamps() { for f in state/liveness/feeds-refresh.refresh-*.json; do jq -r .last_success "$f"; done | sort | tail -1; }
 before=$(stamps)
 line="dispatched $(date -Iseconds) by floor-wake"
 cat > feeds-refresh.trigger <<EOF
@@ -46,15 +66,4 @@ for attempt in 1 2 3; do
 done
 echo "dispatched: $line"
 echo "stamps before: $before"
-# the stamps are written at the end of each job, so this waits for work rather than for a run record
-for i in $(seq 1 90); do
-  sleep 10
-  git fetch -q origin main || continue
-  now=$(stamps)
-  if [ -n "$now" ] && [ "$now" \> "$before" ]; then
-    echo "VERIFIED the feeds-refresh stamps moved: $before -> $now"
-    exit 0
-  fi
-done
-echo "PENDING no feeds-refresh stamp moved within 15 minutes of the dispatch (before $before)"
-exit 1
+exit 0
