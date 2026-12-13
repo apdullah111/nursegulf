@@ -575,6 +575,34 @@
 }
 .credit-link:hover { color: var(--c-accent-bright); }
 
+/* The sources inside one hospital's block: a list, because one card can show thirteen photographs
+   and a single string cannot hold thirteen credits. The kind leads each line so a reader knows
+   whether the line is about the photograph, an interior shot or the logo. */
+.credit-sources {
+  list-style: none;
+  margin: var(--sp-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-2);
+}
+.credit-source {
+  padding-left: var(--sp-3);
+  border-left: 2px solid var(--c-accent-line);
+  font: 400 var(--fs-small)/var(--lh-body) var(--ff-body);
+  color: var(--c-ink);
+  overflow-wrap: anywhere;
+}
+.credit-kind {
+  display: inline-block;
+  margin-right: var(--sp-1);
+  font: 600 var(--fs-micro)/var(--lh-snug) var(--ff-body);
+  letter-spacing: var(--ls-micro);
+  text-transform: uppercase;
+  color: var(--c-ink-3);
+}
+.credit-href { color: var(--c-ink); text-decoration: underline; text-underline-offset: 2px; }
+.credit-href:hover { color: var(--c-accent-bright); }
+
 /* --------------------------------------------------------------- question head
    One row: where you are, how hard it is, what kind it is. It used to repeat the
    section name that the chooser above it already shows. */

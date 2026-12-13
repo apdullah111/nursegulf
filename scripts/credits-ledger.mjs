@@ -186,3 +186,233 @@ export function selfTest() {
   fs.rmSync(tmp, { recursive: true, force: true });
   return 'credits-ledger: self-test folds both names, refuses rejected, unknown, unnamed and unowned rows, and finds the one real image';
 }
+
+/**
+ * The card-driven credit list: one block for every card that shows a photograph and one for every
+ * card that shows a logo, and inside each block a LIST of sources rather than a single string.
+ *
+ * A single string per card cannot hold Cleveland Clinic's thirteen photographs, and a page that
+ * prints one of thirteen is thinner than the page it replaced while reading as complete. So each
+ * block carries:
+ *
+ *   1. the card's own credit for every picture it shows, verbatim - the author, the licence, the
+ *      page it came from and the crop, exactly as the roster recorded it;
+ *   2. then every source the ledger holds for that collection which the card's own credits do not
+ *      already name, each with the kind of image it vouched for.
+ *
+ * Point 2 is a union, not a replacement: the ledger is where a domain lives when the card's credit
+ * is prose ("the operator's own website"), so dropping it loses the only reference the record holds.
+ * Where the card already names the host, the card's own sentence wins, because it carries the
+ * author and the licence that a bare hostname does not.
+ *
+ * A block with nothing recorded still appears and says so. A list that silently omits what it could
+ * not source reads as complete, which is worse than one that admits the gap.
+ */
+export function cardCredits(bank, ledgerRows) {
+  const cards = (bank && bank.collections) || [];
+  const rowsByCollection = new Map();
+  for (const r of ledgerRows || []) {
+    if (!r || !r.collection) continue;
+    const list = rowsByCollection.get(r.collection) || [];
+    list.push(r);
+    rowsByCollection.set(r.collection, list);
+  }
+  const KIND = { photo: 'Photograph', interior: 'Interior photograph', logo: 'Logo' };
+  const hostOf = (u) => (typeof u === 'string' && u ? u.replace(/^https?:\/\//, '').split('/')[0].toLowerCase() : '');
+  const bare = (h) => String(h || '').toLowerCase().replace(/^www\./, '');
+  const out = [];
+  for (const c of cards) {
+    const rows = rowsByCollection.get(c.id) || [];
+    const photos = (c.photos || []).filter((p) => p && typeof p === 'object');
+
+    if (photos.length) {
+      const entries = [];
+      const said = photos.map((p) => String(p.credit || '').trim()).join(' \n ').toLowerCase();
+      for (const p of photos) {
+        const text = String(p.credit || '').trim();
+        entries.push({
+          kind: KIND.photo,
+          text: text || 'The card does not record where this photograph came from.',
+          href: '',
+        });
+      }
+      const seen = new Set();
+      for (const r of rows) {
+        if (!r || !r.source_url || r.kind === 'logo' || r.kind === 'rejected') continue;
+        const host = hostOf(r.source_url);
+        if (!host) continue;
+        const key = bare(host);
+        if (seen.has(key) || said.includes(key)) continue;
+        seen.add(key);
+        entries.push({ kind: KIND[r.kind] || 'Photograph', text: host, href: r.source_url });
+      }
+      out.push({ collection: c.id, hospital: c.name, kind: 'photograph', file: photos[0].src || '', entries, note: '' });
+    }
+
+    if (typeof c.logo === 'string' && c.logo) {
+      const entries = [];
+      const seen = new Set();
+      for (const r of rows) {
+        if (!r || r.kind !== 'logo' || !r.source_url) continue;
+        const host = hostOf(r.source_url);
+        if (!host || seen.has(bare(host))) continue;
+        seen.add(bare(host));
+        entries.push({ kind: KIND.logo, text: host, href: r.source_url });
+      }
+      out.push({
+        collection: c.id, hospital: c.name, kind: 'logo', file: c.logo, entries,
+        note: entries.length ? '' : 'The source of this logo is not recorded on the site.',
+      });
+    }
+  }
+  return out;
+}
+
+/**
+ * The acceptance test, as a function so it can be run against broken input as well as real data.
+ *
+ * What it holds the page to, all of it checkable from the served HTML:
+ *   - one block for every card that shows a picture, and no block without a card;
+ *   - a photograph block carries at least one entry per photograph on the card, so no picture on a
+ *     card can be rendered without the credit that came with it;
+ *   - every host the ledger records for a collection appears somewhere in that collection's block,
+ *     which is the rule the previous single-string design broke;
+ *   - a block with no entries carries the sentence that says so, and a logo block with entries
+ *     carries them under the Logo kind;
+ *   - the name on the block is the name the card shows, not a parent organisation, so a trust
+ *     credited under the name a reader sees is found by that name.
+ */
+export function checkCardCredits(blocks, bank, ledgerRows) {
+  const failures = [];
+  const collectionCards = (bank && bank.collections) || [];
+  const byId = new Map(collectionCards.filter((c) => c && c.id).map((c) => [c.id, c]));
+  const rowsByCollection = new Map();
+  for (const r of ledgerRows || []) {
+    if (!r || !r.collection) continue;
+    const list = rowsByCollection.get(r.collection) || [];
+    list.push(r);
+    rowsByCollection.set(r.collection, list);
+  }
+  const hostOf = (u) => (typeof u === 'string' && u ? u.replace(/^https?:\/\//, '').split('/')[0].toLowerCase() : '');
+  const bare = (h) => String(h || '').toLowerCase().replace(/^www\./, '');
+
+  const withPhoto = collectionCards.filter((c) => (c.photos || []).filter((p) => p && typeof p === 'object').length).length;
+  const withLogo = collectionCards.filter((c) => typeof c.logo === 'string' && c.logo).length;
+  if ((blocks || []).length !== withPhoto + withLogo) {
+    failures.push(`${(blocks || []).length} block(s) for ${withPhoto} card(s) with a photograph and ${withLogo} with a logo - a card has been dropped`);
+  }
+
+  for (const b of blocks || []) {
+    const card = byId.get(b.collection);
+    if (!card) { failures.push(`a block for "${b.collection}", which is not a card in the bank`); continue; }
+    if (b.hospital !== card.name) failures.push(`${b.collection}: the block names "${b.hospital}" where the card shows "${card.name}"`);
+    if (!b.file) failures.push(`${b.collection}: the block names no file`);
+    if (!Array.isArray(b.entries)) { failures.push(`${b.collection}: the block carries no list of sources`); continue; }
+
+    if (b.kind === 'photograph') {
+      const n = (card.photos || []).filter((p) => p && typeof p === 'object').length;
+      if (b.entries.length < n) {
+        failures.push(`${b.collection}: ${b.entries.length} source(s) for ${n} photograph(s) on the card - a picture is rendered without its credit`);
+      }
+    } else if (b.kind === 'logo') {
+      if (b.entries.length && !b.entries.some((e) => e.kind === 'Logo')) {
+        failures.push(`${b.collection}: the logo block's entries do not say they are the logo`);
+      }
+    } else {
+      failures.push(`${b.collection}: block kind "${b.kind}" is neither photograph nor logo`);
+    }
+
+    if (!b.entries.length && !String(b.note || '').trim()) {
+      failures.push(`${b.collection}: the block records no source and does not say so`);
+    }
+    for (const e of b.entries) {
+      if (!String(e.text || '').trim()) failures.push(`${b.collection}: an entry carries no text`);
+      if (!String(e.kind || '').trim()) failures.push(`${b.collection}: an entry does not say what kind of image it credits`);
+    }
+
+    const haystack = b.entries.map((e) => `${e.text} ${e.href || ''}`).join(' ').toLowerCase();
+    for (const r of rowsByCollection.get(b.collection) || []) {
+      if (!r.source_url || r.kind === 'rejected') continue;
+      if (b.kind === 'photograph' && r.kind === 'logo') continue;
+      if (b.kind === 'logo' && r.kind !== 'logo') continue;
+      const host = bare(hostOf(r.source_url));
+      if (host && !haystack.includes(host)) {
+        failures.push(`${b.collection}: the ledger records ${host} for this collection and the block does not name it`);
+      }
+    }
+  }
+  return { failures, withPhoto, withLogo, blocks: (blocks || []).length, entries: (blocks || []).reduce((n, b) => n + (b.entries || []).length, 0) };
+}
+
+/**
+ * The proof that the acceptance test has teeth, run on every build: the same function, over
+ * deliberately broken copies of the real page. A check that exits 0 because it compares nothing is
+ * the fault this site has paid for most often, so the check is shown failing before it is trusted.
+ */
+export function selfTestCardCredits(bank, ledgerRows) {
+  const blocks = cardCredits(bank, ledgerRows);
+  const clean = checkCardCredits(blocks, bank, ledgerRows);
+  if (clean.failures.length) {
+    throw new Error(`self-test: the acceptance test fails on the real page:\n  ${clean.failures.slice(0, 6).join('\n  ')}`);
+  }
+  /* A block whose entries are exactly its photographs, so removing one leaves a picture without its
+     credit and the count check has something to catch. */
+  const photoBlock = blocks.find((b) => {
+    if (b.kind !== 'photograph') return false;
+    const card = ((bank && bank.collections) || []).find((c) => c.id === b.collection);
+    const n = card ? (card.photos || []).filter((p) => p && typeof p === 'object').length : 0;
+    return n > 1 && b.entries.length === n;
+  });
+  const logoGap = blocks.find((b) => !b.entries.length);
+  const ledgerHostBlock = blocks.find((b) => b.kind === 'photograph' && b.entries.some((e) => e.href));
+  if (!photoBlock || !logoGap || !ledgerHostBlock) {
+    throw new Error('self-test: the real page no longer has the three shapes the broken-input proof needs (a multi-entry photograph block, a block with no source, a block carrying a ledger host)');
+  }
+  const dropped = checkCardCredits(
+    blocks.map((b) => (b === photoBlock ? { ...b, entries: b.entries.slice(1) } : b)), bank, ledgerRows).failures;
+  const blanked = checkCardCredits(
+    blocks.map((b) => (b === logoGap ? { ...b, note: '' } : b)), bank, ledgerRows).failures;
+  const lostHost = checkCardCredits(
+    blocks.map((b) => (b === ledgerHostBlock ? { ...b, entries: b.entries.filter((e) => !e.href) } : b)),
+    bank, ledgerRows).failures;
+  if (!dropped.length) throw new Error('self-test: dropping a source from a photograph block did not fail the acceptance test');
+  if (!blanked.length) throw new Error('self-test: blanking the sentence on a block with no source did not fail the acceptance test');
+  if (!lostHost.length) throw new Error('self-test: dropping the ledger\'s host from a block did not fail the acceptance test');
+  return `credits page: the acceptance test fails on broken input before it is trusted - `
+    + `a dropped source (${dropped.length} failure(s)), a missing sentence (${blanked.length}), a lost ledger host (${lostHost.length})`;
+}
+
+/**
+ * The same blocks as HTML, for the served page.
+ *
+ * /credits/ is a client-rendered shell: the app mounts into #root and replaces whatever the
+ * prerender put there. Until this function existed, the hospital credits existed only after
+ * JavaScript ran, which means a crawler and a reader without JavaScript got none of the attribution
+ * - and a page whose whole purpose is attribution cannot have its attribution behind a script. The
+ * markup here mirrors what src/Credits.tsx renders, class for class and attribute for attribute, so
+ * the reader who hydrates sees the same list rather than a second one.
+ */
+export function cardCreditsHtml(blocks) {
+  const esc = (v) => String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const items = (blocks || []).map((c) => {
+    const label = c.kind === 'logo' ? 'Logo' : 'Photograph';
+    const body = (c.entries && c.entries.length)
+      ? '<ul class="credit-sources">' + c.entries.map((e) => '<li class="credit-source" data-credit-entry="">'
+          + '<span class="credit-kind">' + esc(e.kind) + '</span> '
+          + (e.href
+            ? '<a class="credit-href" href="' + esc(e.href) + '" target="_blank" rel="noopener noreferrer">' + esc(e.text) + '</a>'
+            : esc(e.text))
+          + '</li>').join('') + '</ul>'
+      : '<p class="credit-line credit-unrecorded">' + esc(c.note) + '</p>';
+    return '<li class="ui-card credit" data-credit-card="' + esc(c.kind) + '" data-credit-collection="' + esc(c.collection) + '">'
+      + '<p class="credit-what">' + label + '</p>'
+      + '<h4 class="credit-who">' + esc(c.hospital) + '</h4>'
+      + body
+      + '<p class="credit-note">' + esc(c.file) + '</p>'
+      + '</li>';
+  }).join('');
+  return '<h2 class="credit-sec">Hospital images on the interview pages</h2>'
+    + '<ul class="credit-list">' + items + '</ul>';
+}
