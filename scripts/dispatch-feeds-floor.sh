@@ -32,7 +32,11 @@ if [ "$MODE" = "verify" ]; then
   for i in $(seq 1 $((budget / 10))); do
     sleep 10
     git fetch -q origin main || continue
-    now=$(git show origin/main:state/liveness/feeds-refresh.refresh-courses.json 2>/dev/null | jq -r .last_success)
+    # any of the three jobs moving is the run having started; one that finishes in seconds is still
+    # a run, and checking only the slowest of the three would call that a miss
+    now=$(for job in courses events scholarships; do
+            git show "origin/main:state/liveness/feeds-refresh.refresh-$job.json" 2>/dev/null | jq -r .last_success
+          done | sort | tail -1)
     if [ -n "$now" ] && [ "$now" \> "$before" ]; then
       echo "VERIFIED the feeds-refresh stamps moved: $before -> $now"
       exit 0
