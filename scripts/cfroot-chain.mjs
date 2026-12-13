@@ -17,12 +17,17 @@ import path from 'node:path';
 
 const args = process.argv.slice(2);
 const treeAt = args.indexOf('--tree');
+const srcAt = args.indexOf('--source');
 const TREE = treeAt >= 0 ? args[treeAt + 1] : '/downloads/root-tree';
+/* The source tree is named, not assumed: this runs from the publish script, whose working directory
+   is not the source checkout. Reading 'package.json' from the CWD failed exactly that way on the
+   first run of this generator. */
+const SOURCE = srcAt >= 0 ? args[srcAt + 1] : '.';
 const CHECK = args.includes('--check');
 
 const CONFIG = 'deploy/cfroot-chain.json';
-const src = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-const cfg = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
+const src = JSON.parse(fs.readFileSync(path.join(SOURCE, 'package.json'), 'utf8'));
+const cfg = JSON.parse(fs.readFileSync(path.join(SOURCE, CONFIG), 'utf8'));
 const sourceChain = src.scripts['build:site'];
 if (!sourceChain) { console.error('cfroot-chain: package.json has no build:site'); process.exit(1); }
 

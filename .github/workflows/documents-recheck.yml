@@ -149,3 +149,33 @@ jobs:
             git fetch origin cf-root && git rebase origin/cf-root || { echo "carry: could not rebase onto cf-root"; exit 1; }
           done
           echo "carry: cf-root kept moving after 3 attempts; the sweep is on main and the next run carries it"; exit 1
+
+      # A carry is only a push. What a reader gets is the served manifest, and a cf-root push whose
+      # Cloudflare build fails publishes nothing and leaves pages.dev on the previous sweep - silently,
+      # which is exactly how the site spent two hours on 13 December serving a 9 December probe date
+      # while every other signal was green. So this reads what the hosts actually serve.
+      #
+      # Bounded and stated: ten tries thirty seconds apart is five minutes, which is about two
+      # Cloudflare builds. "Not yet" and "never" are different failures and the message says which
+      # bound was hit. One push, one bounded wait, one clear failure: nothing here retries the carry
+      # or leaves cf-root in a state the next run cannot fix.
+      - name: does the served manifest carry this sweep on both origins
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          set -uo pipefail
+          want=$(python3 -c "import json;print(json.load(open('documents/manifest.json'))['probe_at'])")
+          echo "committed probe: $want"
+          ok=0
+          for i in $(seq 1 10); do
+            ok=1
+            for origin in https://apdullah111.github.io/nursegulf https://nursegulf.pages.dev; do
+              got=$(curl -fsS "$origin/documents/manifest.json?cb=$RANDOM" 2>/dev/null \
+                | python3 -c "import json,sys;print(json.load(sys.stdin).get('probe_at',''))" 2>/dev/null || true)
+              echo "try $i $origin: ${got:-<none>}"
+              [ "$got" = "$want" ] || ok=0
+            done
+            [ "$ok" = "1" ] && { echo "Both origins serve this sweep."; exit 0; }
+            sleep 30
+          done
+          echo "::error::Neither origin served probe_at $want within five minutes (10 tries x 30s). A push that never built and a build that failed look the same from here: check the newest cf-root deployment in Cloudflare and read its failing step. The sweep is on main and the next run carries it again."
+          exit 1
