@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 // Do the two hosts serve the same feed?
 //
-// The hosts are supposed to differ on exactly one line: each stamps generated_at with the build that
-// shipped it, so github.io carries the collector's stamp and pages.dev carries the build's. Comparing
-// sizes or bytes across hosts therefore reports a difference that is correct and has to be explained
-// away every time - which is how a real difference gets waved through with it.
-//
-// So the assertion is content: same rows, same values, with generated_at excluded. A host that is a
-// generation behind shows up as a content difference, not as a number to interpret.
+// The hosts are supposed to differ on exactly one line, and it is now build_at: each build records
+// the clock it ran at, so github.io's and pages.dev's differ by however long passed between them.
+// Until 13 December the field was generated_at, because the build rewrote it on the shipped copy;
+// that made pages.dev's stamp a build clock rather than a sweep and made the served check on that
+// host unable to see a stale feed. scripts/stamp-feeds.mjs now writes build_at and leaves
+// generated_at to the collector, so the two hosts agree on the sweep and differ only on the build.
+// Both fields are host-owned: one is the collector's and identical by design, the other is the
+// build's and different by design. Comparing sizes or bytes across hosts reports a difference that
+// is correct and has to be explained away every time, which is how a real difference gets waved
+// through with it, so the assertion is content: same rows, same values, with the host-owned stamps
+// excluded. A host that is a generation behind shows up as a content difference, not a number.
 //
 // Usage: node scripts/check-feeds-agree.mjs [--verbose]
 import { createHash } from 'node:crypto';
@@ -20,8 +24,9 @@ const FEEDS = ['courses', 'events', 'scholarships', 'jobs', 'bank'];
 const verbose = process.argv.includes('--verbose');
 const sha = (s) => createHash('sha256').update(s).digest('hex').slice(0, 12);
 
-// the fields a host legitimately owns: the stamp of the build that shipped the file
-const HOST_OWNED = ['generated_at'];
+// the fields a host legitimately owns: the collector's sweep stamp, and the clock of the build that
+// shipped the file. The first is equal on both hosts by design, the second different by design.
+const HOST_OWNED = ['generated_at', 'build_at'];
 
 /* A feed's `sweep` block carries two things that are stamps rather than content: `at`, the moment the
    sweep that produced this file ran, and `previous`, the sweep before it. The scheduled refresher
