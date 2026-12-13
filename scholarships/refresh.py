@@ -89,17 +89,32 @@ def ordinal(n):
     return {1: 'st', 2: 'nd', 3: 'rd'}.get(n if n < 20 else n % 10, 'th')
 
 
+# Arabic-Indic digits, for a page that writes its dates in them. A date stated in Arabic
+# numerals is stated; the parser reads it rather than calling the page silent.
+ARABIC_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
 def date_forms(iso):
     """The ways a page might write this date, most specific first."""
     d = datetime.date.fromisoformat(iso)
     mon, mon3 = d.strftime('%B'), d.strftime('%b')
-    return [
+    base = [
         f'{d.day} {mon} {d.year}', f'{d.day} {mon3} {d.year}',
         f'{d.day}{ordinal(d.day)} {mon} {d.year}', f'{d.day}{ordinal(d.day)} {mon3} {d.year}',
         f'{mon} {d.day}, {d.year}', f'{mon3} {d.day}, {d.year}',
-        f'{d.day:02d}/{d.month:02d}/{d.year}', f'{d.day}.{d.month:02d}.{d.year}',
+        f'{d.day:02d}/{d.month:02d}/{d.year}', f'{d.day}/{d.month}/{d.year}',
+        f'{d.day}.{d.month:02d}.{d.year}', f'{d.day:02d}-{d.month:02d}-{d.year}',
+        f'{d.day}-{d.month}-{d.year}',
         f'{d.year}-{d.month:02d}-{d.day:02d}',
     ]
+    # A page that prints its dates day-first with single digits (21-5-2026) or in Arabic-Indic
+    # numerals is stating the date, not omitting it. Both used to read as a mismatch, which is a
+    # flag that fires on a page that has not moved: worse than no flag, because it teaches
+    # everyone to skim past the ones that are real.
+    forms = list(base)
+    for f in base:
+        forms.append(f.translate(ARABIC_DIGITS))
+    return forms
 
 
 # -------------------------------------------------------------------- fetch
@@ -343,14 +358,13 @@ def main():
                          date_mismatch=counts.get('date_mismatch', 0),
                          quote_missing=counts.get('quote_missing', 0),
                          unverified=sum(counts.get(k, 0) for k in ('blocked', 'unreachable', 'unparsed')),
-                         stale=len(stale),
                          held_out_unfunded=held_out_count(),
+                         stale=len(stale),
                          by=(os.environ.get('GITHUB_WORKFLOW') or 'a run by an agent'),
                          oldest_read=min((x.get('last_checked') for x in entries if x.get('last_checked')), default=None),
                          previous=previous)
     if counts.get('verified', 0) or counts.get('no_date', 0):
         feed['generated_at'] = now
-        feed['written_by'] = 'feeds-refresh.yml (refresh-scholarships job)'
 
     if a.report:
         for e in entries:
