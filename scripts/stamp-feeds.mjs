@@ -31,6 +31,11 @@ for (const rel of STAMPED) {
   const feed = JSON.parse(fs.readFileSync(full, 'utf8'));
   const was = feed.generated_at || '(none)';
   feed.generated_at = now;
-  fs.writeFileSync(full, JSON.stringify(feed));
+  // Write it the way the collector writes it - Python's json.dump(indent=1) - so the only
+  // difference between the copy this build ships and the copy on main is the stamp itself.
+  // Minified here and pretty there made the two hosts' byte counts incomparable for this feed
+  // while they matched for the other four, which is how a size check gets an exception nobody
+  // reads and then gets skipped.
+  fs.writeFileSync(full, JSON.stringify(feed, null, 1) + '\n');
   console.log(`stamp-feeds: ${rel} generated_at ${was} -> ${now}`);
 }

@@ -56,6 +56,19 @@ function reportHref(job: Job): string {
   return `mailto:nursegulf.eg@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+/* The feed carries two facts about a posting the card used to throw away: possibly_closed, and
+   older_than_a_year. A card that said "Open posting" over a row flagged possibly closed asserted the
+   opposite of what the row says, in the same shape as every card that is fine. So the status line
+   states what is known and nothing more: the date is the one the board published, and "last checked"
+   beside it is when we read the page. A row carrying both facts gets one line, not two chips. */
+function applyLine(job: Job): string {
+  const advertised = job.posted ? `last advertised ${fmtDate(job.posted)}` : 'no advertised date in the feed';
+  if (job.possiblyClosed && job.olderThanAYear) return `May be closed, and advertised over a year ago - ${advertised}`;
+  if (job.possiblyClosed) return `May be closed - ${advertised}`;
+  if (job.olderThanAYear) return `Advertised over a year ago - ${advertised}`;
+  return 'Open posting';
+}
+
 function JobRow({ job }: { job: Job }) {
   return (
     <div className="job-card">
@@ -76,7 +89,7 @@ function JobRow({ job }: { job: Job }) {
           {job.sector && <span className="tag">{job.sector}</span>}
         </div>
       </div>
-      <span className="job-go">Open posting <IconExternalLink size={15} stroke={2} /></span>
+      <span className={'job-go' + (job.possiblyClosed || job.olderThanAYear ? ' warned' : '')}>{applyLine(job)} <IconExternalLink size={15} stroke={2} /></span>
     </a>
     <a className="job-report" href={reportHref(job)}>Report a dead link</a>
     {job.requisitions && job.requisitions.length > 1 && (
