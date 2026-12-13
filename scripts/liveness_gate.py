@@ -73,15 +73,24 @@ def main():
         return 2
     registry = load_json(reg_path)
     stamps = {}
+    unreadable = []
     for p in sorted(globmod.glob(os.path.join(root, 'state', 'liveness', '*.json'))):
         if os.path.basename(p) == 'registry.json':
             continue
         try:
             s = load_json(p)
-        except Exception:
+        except Exception as e:
+            # A stamp file that will not parse used to be skipped in silence, so the job it belongs
+            # to then read as MISSING - which is the right refusal for the wrong reason, and it sends
+            # whoever is on the publish looking for a job that never ran instead of a file that is
+            # broken. The jobs-refresh writer hit exactly this on 13 December with an unquoted null.
+            unreadable.append('%s (%s)' % (os.path.relpath(p, root), str(e).splitlines()[0][:80]))
             continue
         if s.get('job'):
             stamps[s['job']] = s
+    if unreadable:
+        print('liveness-gate: WARNING %d stamp file(s) could not be read, so their jobs read as '
+              'having no stamp: %s' % (len(unreadable), '; '.join(unreadable)), file=sys.stderr)
 
     refused, watched, ok = [], [], []
 
