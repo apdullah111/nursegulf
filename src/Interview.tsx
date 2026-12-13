@@ -318,17 +318,13 @@ const QuestionCard = ({ item, index, sources = true }: { item: Item; index: numb
   /* The card renders the item it was handed, and that object is rebuilt on every render, so the key
      has to be put back on it here rather than only when it arrived. */
   hydrateInterviewKey(item);
-  /* An answer frame with nothing in it is not a state this page may render. The answers are served to
-     an account, so a signed-out reader got 50 empty <p class="iv-answer"> on a hospital page: blank
-     answers with nothing saying why. The card asks for the key, waits for that ask to settle, and
-     then says what is missing instead of drawing an empty frame. */
-  const [keySettled, setKeySettled] = useState(false);
-  useEffect(() => {
-    let live = true;
-    setKeySettled(false);
-    ensureInterviewKeys([item]).then(() => { if (live) setKeySettled(true); }).catch(() => { if (live) setKeySettled(true); });
-    return () => { live = false; };
-  }, [item && item.id]);
+  /* No gate sentence in read mode. Read mode is the free half of what the pages promise: the
+     questions with the explanation, no account. The card used to draw "The answer to this question
+     is served to an account..." whenever the key had not arrived, and on a hospital page that
+     sentence sat directly above the reasoning paragraph that gives the answer away - copy that
+     contradicted the page two lines later. Signed out, the reasoning is the product here, so the
+     card prints what it has and says nothing about accounts. The test is where an account is asked
+     for, and its own prompt is unchanged. */
   const answerText = answerOf(item);
   return (
   <article className="iv-q">
@@ -336,11 +332,7 @@ const QuestionCard = ({ item, index, sources = true }: { item: Item; index: numb
       <span className="iv-qn">{index + 1}</span>
       {item.prompt}
     </h3>
-    {answerText
-      ? <p className="iv-answer">{answerText}</p>
-      : keySettled
-        ? <p className="iv-answer iv-answer-gate">The answer to this question is served to an account. Sign in, and the answer with the reasoning behind it is yours on any device.</p>
-        : null}
+    {answerText ? <p className="iv-answer">{answerText}</p> : null}
     {item.why ? <p className="iv-why">{item.why}</p> : null}
     {item.judgment ? <p className="iv-grounds">{item.judgment}</p> : null}
     {sources ? <SourceLine source={item.source} /> : null}
