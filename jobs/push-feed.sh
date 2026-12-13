@@ -83,6 +83,60 @@ push_branch main   /tmp/ng/push-main   jobs         "main"   || fail=1
 push_branch cf-root /tmp/ng/push-cf    public/jobs  "cf-root" || fail=1
 push_cv || fail=1
 
+# Liveness stamp (owner, 2026-12-13), contract state/liveness/README.md. Written on main, after the
+# content commit, and only when every push above succeeded - a build whose push failed must not
+# leave a file claiming success. Two deviations from the contract, both because this build runs in
+# the agent's sandbox rather than in Actions, and both stated in the file rather than hidden:
+#   last_success  is the generation stamp the builder itself wrote (UTC), not an Actions created_at;
+#                 there is no provider run record to read when there is no provider run.
+#   run_url/run_id are null for the same reason.
+# The file names the state it owns (the feed's generated_at), so the gate can still tell a run that
+# did no work from one that did.
+if [ "${fail:-0}" = "0" ]; then
+  st_wt=/tmp/ng/push-main
+  STAMP_Z=$(printf '%s' "$STAMP" | sed 's/+00:00$/Z/')
+  if [ -d "$st_wt" ]; then
+    mkdir -p "$st_wt/state/liveness"
+    prev="null"
+    if [ -f "$st_wt/state/liveness/jobs-refresh.json" ]; then
+      prev=$(jq -r '.last_success // "null"' "$st_wt/state/liveness/jobs-refresh.json" 2>/dev/null || echo null)
+    fi
+    head_sha=$(git -C "$REPO" rev-parse HEAD)
+    run_url_json=null; run_id_json=null
+    if [ -n "${GITHUB_RUN_URL:-}" ]; then run_url_json="\"$GITHUB_RUN_URL\""; fi
+    if [ -n "${GITHUB_RUN_ID:-}" ]; then run_id_json="\"$GITHUB_RUN_ID\""; fi
+    cat > "$st_wt/state/liveness/jobs-refresh.json" <<JSON
+{
+ "cadence_minutes": 1440,
+ "gates": true,
+ "head_sha": "$head_sha",
+ "job": "jobs-refresh",
+ "last_success": "$STAMP_Z",
+ "previous_success": $prev,
+ "run_id": $run_id_json,
+ "run_url": $run_url_json,
+ "stale_after_minutes": 2880,
+ "state": {
+  "as_of": "$STAMP_Z",
+  "field": "generated_at",
+  "file": "jobs/index.json",
+  "previous_as_of": $prev,
+  "stale_after_minutes": 2880
+ },
+ "workflow": "jobs-refresh (agent sandbox)"
+}
+JSON
+    if [ -n "$(git -C "$st_wt" status --porcelain)" ]; then
+      git -C "$st_wt" add state/liveness/jobs-refresh.json
+      git -C "$st_wt" commit -q -m "liveness: jobs-refresh succeeded at $STAMP" && \
+        git -C "$st_wt" push -q origin HEAD:main && echo "liveness: stamp written $STAMP" || \
+        { echo "FAIL liveness stamp not pushed"; fail=1; }
+    fi
+  else
+    echo "FAIL liveness stamp: no main worktree"; fail=1
+  fi
+fi
+
 # Verify from the served file, never from the commit.
 for u in https://apdullah111.github.io/nursegulf/jobs/manifest.json https://nursegulf.pages.dev/jobs/manifest.json; do
   got=$(curl -s -m 25 "$u" | jq -r '.generated_at // "unreadable"' 2>/dev/null)
