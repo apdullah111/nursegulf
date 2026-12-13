@@ -303,3 +303,22 @@ fixture is that nobody could mistake it for a customer, not that it looks realis
 
 When a frame is built from fixtures rather than from the live table, say so in the message that
 carries it, in the same sentence as the frame.
+
+## A fix can look unlanded from a warm browser, and it is not the publish
+
+Published and correct, then the page still renders the old behaviour. On 13 December the interview
+read card kept drawing the account sentence six times after the publish that removed it, which cost
+time twice in one day.
+
+What it was: the previous JS bundle in the browser's HTTP cache. There was no service worker
+(`navigator.serviceWorker.getRegistrations()` returned none) and no Cache Storage entries, so
+nothing was masking the fetch at that layer - the browser simply reused the bundle it already had
+for a URL it had already loaded. Bundle names are content-hashed (`assets/index-DBhLPRb5.js`), so a
+new deploy publishes a new name; the HTML that references it is what a warm browser holds, and until
+that expires it keeps pointing at the old bundle.
+
+The check that settles it, in this order: fetch the page's HTML cache-busted and read the bundle name
+it names, then fetch that bundle cache-busted and grep it for the string the fix added or removed. If
+the served bundle does not contain the old string, the deploy landed and the browser is the thing
+that is stale. Do not re-publish to "make it take": that spends a publish on a cache, and a second
+publish cannot change a bundle the reader is not asking for.
