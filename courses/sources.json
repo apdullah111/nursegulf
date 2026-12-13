@@ -1,0 +1,33 @@
+{
+  "note": "Trusted sources for the daily supply pass. Read-only: this list feeds candidate hunting, never a write to the served feeds.",
+  "courses": [
+    {"provider": "AchieveCE", "listing": "https://achievece.com/free-ce"},
+    {"provider": "American Nurses Association", "listing": "https://www.nursingworld.org/education-events/"},
+    {"provider": "AWHONN", "listing": "https://me.awhonn.org/store"},
+    {"provider": "AACN", "listing": "https://www.aacn.org/education/ce-activities"},
+    {"provider": "APNA", "listing": "https://www.apna.org/education/"},
+    {"provider": "ANNA", "listing": "https://www.annanurse.org/education/ckd-education-series/"},
+    {"provider": "NANN", "listing": "https://ilearn.nann.org/"},
+    {"provider": "CDC", "listing": "https://www.cdc.gov/training/index.html"},
+    {"provider": "PAHO Virtual Campus", "listing": "https://campus.paho.org/en"},
+    {"provider": "University of Washington curricula", "listing": "https://www.hiv.uw.edu/"},
+    {"provider": "UNMC", "listing": "https://www.unmc.edu/cce/clinicmed/on-demand/"},
+    {"provider": "Mayo Clinic", "listing": "https://ce.mayo.edu/"},
+    {"provider": "Medscape", "listing": "https://www.medscape.org/resource/nursing"},
+    {"provider": "Nurse.com", "listing": "https://www.nurse.com/ce/"},
+    {"provider": "Elite Learning", "listing": "https://www.elitelearning.com/nursing/"},
+    {"provider": "Indian Nursing Council via Aastrika Sphere", "listing": "https://sphere.aastrika.org/public/cne-courses/"},
+    {"provider": "ICN", "listing": "https://icn.ch/icn-educational-modules", "note": "403 to plain fetch; needs a browser check"}
+  ],
+  "events": [
+    {"organiser": "WCEA", "listing": "https://wcea.education/webinars/"},
+    {"organiser": "UCSF Center for Global Nursing", "listing": "https://globalnursing.ucsf.edu/global-nursing-impact-series"},
+    {"organiser": "Learn With Nurses", "listing": "https://learnwithnurses.org/webinars/"},
+    {"organiser": "HKCMHN", "listing": "https://www.hkcmhn.org.hk/"},
+    {"organiser": "AORN", "listing": "https://www.aorn.org/events"},
+    {"organiser": "Sigma Nursing", "listing": "https://www.sigmanursing.org/events"},
+    {"organiser": "Africa Health ExCon", "listing": "https://www.africahealthexcon.com/en/"},
+    {"organiser": "ANMC", "listing": "https://afnmc.org/conference2027"},
+    {"organiser": "Fakeeh Care Congress", "listing": "https://congress.fakeeh.care/pages/congress"}
+  ]
+}
