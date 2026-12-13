@@ -106,6 +106,11 @@ def main():
     ap.add_argument('--commit', action='store_true',
                     help='commit and push the stamp; the step fails if it does not land')
     ap.add_argument('--dry-run', action='store_true', help='print the stamp, write and commit nothing')
+    ap.add_argument('--push-url', default=os.environ.get('NG_PUSH_URL') or 'origin',
+                    help='the remote the stamp is pushed to. Default origin, which is right inside a '
+                         'workflow where the checkout carries a token; the deploy box sets this to '
+                         'the ssh url, because its origin is https and has no credentials - which is '
+                         'why the publish stamp failed eight times running on 13 December')
     args = ap.parse_args()
 
     root = os.path.abspath(args.root)
@@ -192,16 +197,16 @@ def main():
     # The stamp must land. A green job whose push failed leaves the previous stamp standing, which
     # reads as a dead job - true enough, but only if the run is red so somebody looks.
     for attempt in (1, 2, 3):
-        pull = git(root, 'pull', '--rebase', '--autostash', 'origin', 'main', check=False)
+        pull = git(root, 'pull', '--rebase', '--autostash', args.push_url, 'main', check=False)
         if pull.returncode == 0:
-            push = git(root, 'push', 'origin', 'HEAD:main', check=False)
+            push = git(root, 'push', args.push_url, 'HEAD:main', check=False)
             if push.returncode == 0:
                 print('liveness-stamp: pushed on attempt %d' % attempt)
                 return
         else:
             git(root, 'rebase', '--abort', check=False)
         print('liveness-stamp: attempt %d did not push; retrying' % attempt, file=sys.stderr)
-        git(root, 'fetch', 'origin', 'main', check=False)
+        git(root, 'fetch', args.push_url, 'main', check=False)
     die('the stamp did not reach main after three attempts; the job is red on purpose')
 
 
