@@ -754,6 +754,12 @@ def aubmc():
 # hardcoded host that silently ages out is the failure mode this line was; the freshness guard in
 # emit() is what stops the next one.
 ASTER_HOST='hcdtgccprod-iayeqy.fa.ocs.oraclecloud.com'; ASTER_SITE='CX'
+# India is a different tenant (owner, 2026-12-13). asterin() was reading the Gulf tenant above, whose
+# Indian requisitions are 2023 leftovers: on 13 December it found 11 Indian nursing roles there and 4
+# rows, while this tenant reported 2,902 requisitions including 179 Indian nursing roles - job 30726
+# among them, the row that appeared in no cache. Reading the wrong tenant is the 10 December lesson
+# in the other direction.
+ASTER_IN_HOST='hcdt.fa.us2.oraclecloud.com'; ASTER_IN_SITE='CX'
 # Two Bangalore facilities publish no TownOrCity; their city comes from the employer's own
 # location record (LocationName "... Bangalore", address "Sahakara Nagar,Bangalore"), not from a
 # guess. Anything not listed here and without a town keeps an empty city rather than a made one.
@@ -783,8 +789,8 @@ def astergulf():
         if not NURSE.search(role): continue
         _cc=(lr.get('PrimaryLocationCountry') or '').upper()
         nursing_by_cc[_cc]=nursing_by_cc.get(_cc,0)+1
-        du=(f'https://{ASTER_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true'
-            f'&finder=ById;Id=%22{jid}%22,siteNumber=%22{ASTER_SITE}%22')
+        du=(f'https://{ASTER_IN_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true'
+            f'&finder=ById;Id=%22{jid}%22,siteNumber=%22{ASTER_IN_SITE}%22')
         it={}
         try:
             dj=_orc_json(urllib.parse.quote(du,safe=':/?=&;,%"'),tries=2)
@@ -830,13 +836,24 @@ def astergulf():
 # facility and role: one job, one card.
 def asterin():
     import concurrent.futures as cf
+    # Page the tenant to the total it reports, then filter locally (2026-12-13). The keyword queries
+    # this used to rely on returned a stale subset: on 13 December they produced 94 nursing
+    # requisitions, 11 of them Indian, and every Indian one was from 2023, while the tenant's own
+    # TotalJobsCount said 2,902 and the 2026 Indian nursing posts (job 30726 among them) were sitting
+    # in the first page of an unfiltered read. A keyword search that under-reports is the same fault
+    # as the 200-cap on the Gulf tenant: page to the reported total, then decide.
     reqs={}
-    for kw in ORC_KW:
-        u=(f'https://{ASTER_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true'
-           f'&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={ASTER_SITE},limit=200,keyword={kw},sortBy=POSTING_DATES_DESC')
+    o=0
+    while True:
+        u=(f'https://{ASTER_IN_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true'
+           f'&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={ASTER_IN_SITE},limit=200,offset={o},sortBy=POSTING_DATES_DESC')
         j=_orc_json(urllib.parse.quote(u,safe=':/?=&;,%'))
-        for r in ((j.get('items') or [{}])[0].get('requisitionList') or []):
+        it=(j.get('items') or [{}])[0]
+        rl=it.get('requisitionList') or []
+        for r in rl:
             if r.get('Id'): reqs[str(r['Id'])]=r
+        o+=200
+        if not rl or o>=(it.get('TotalJobsCount') or 0) or o>=4000: break
     if not reqs:
         raise RuntimeError('Aster tenant returned no requisitions at all - endpoint or site number changed')
     cands={}; nursing_by_cc={}
@@ -854,17 +871,34 @@ def asterin():
         _cc=(lr.get('PrimaryLocationCountry') or '').upper()
         nursing_by_cc[_cc]=nursing_by_cc.get(_cc,0)+1
         if _cc!='IN': continue
+        # Do not spend a detail fetch on a requisition the age cap will drop (owner, 2026-12-13):
+        # the same request budget is what leaves two-thirds of the feed unread.
+        _pd=(lr.get('PostedDate') or '')[:10]
+        if _pd:
+            try:
+                if (TODAY-datetime.date.fromisoformat(_pd)).days>POSTED_MAX_AGE_DAYS: continue
+            except Exception: pass
         cands[jid]=parts
     def detail(jid):
-        du=(f'https://{ASTER_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true'
-            f'&finder=ById;Id=%22{jid}%22,siteNumber=%22{ASTER_SITE}%22')
-        try:
-            dj=_orc_json(urllib.parse.quote(du,safe=':/?=&;,%"'),tries=2)
-            return jid,((dj.get('items') or [{}])[0] or {})
-        except Exception:
-            return jid,{}
+        # The India tenant, not the Gulf one: reading detail ids off the Gulf tenant returned empty
+        # records for 23 of 29 Indian requisitions and the collector counted them as read (2026-12-13).
+        du=(f'https://{ASTER_IN_HOST}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true'
+            f'&finder=ById;Id=%22{jid}%22,siteNumber=%22{ASTER_IN_SITE}%22')
+        q=urllib.parse.quote(du,safe=':/?=&;,%"')
+        for attempt in range(3):
+            try:
+                dj=_orc_json(q,tries=1)
+                it=((dj.get('items') or [{}])[0] or {})
+                if it: return jid,it
+            except Exception: pass
+            time.sleep(0.8*(attempt+1))
+        return jid,{}
     out={}; every=[]; kept=0; expired=0
-    with cf.ThreadPoolExecutor(max_workers=2) as ex:
+    # One at a time (2026-12-13). With two workers the tenant answered every detail request with a
+    # body that carried no fields, so 29 "successful" details produced 29 rows with no posted date
+    # and no city - the collector counted them as read and shipped six undated rows. Sequentially the
+    # same calls return 63 fields including ExternalPostedStartDate.
+    with cf.ThreadPoolExecutor(max_workers=1) as ex:
         futs=[]
         for jid in cands:
             futs.append(ex.submit(detail,jid)); time.sleep(0.45)
@@ -893,7 +927,7 @@ def asterin():
             kept+=1
             key=((facility or city).lower(),role.lower())
             row=dict(title=title,employer='Aster DM Healthcare',city=city,country='IN',
-                url=f'https://{ASTER_HOST}/hcmUI/CandidateExperience/en/sites/{ASTER_SITE}/job/{jid}',
+                url=f'https://{ASTER_IN_HOST}/hcmUI/CandidateExperience/en/sites/{ASTER_IN_SITE}/job/{jid}',
                 posted=posted,deadline=end,source='Aster DM Healthcare',sector='hospital',
                 employment_type=it.get('JobSchedule') or None,description=None)
             every.append(row)
