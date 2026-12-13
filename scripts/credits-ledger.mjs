@@ -197,9 +197,24 @@ export function selfTest() {
 export function cardCredits(bank, ledgerRows) {
   const cards = (bank && bank.collections) || [];
   const logoSource = new Map();
+  /* Every domain the ledger records for a collection, photograph and logo alike: the card's own credit
+     is prose ("the operator's own website") while the ledger holds the host that vouched for the file,
+     and a line that keeps only the prose loses the reference. Joining the two is not over-crediting -
+     the domain is already recorded against that collection. */
+  const domains = new Map();
   for (const r of ledgerRows || []) {
-    if (r && r.kind === 'logo' && r.source_url) logoSource.set(r.collection, r);
+    if (!r || !r.source_url) continue;
+    const host = String(r.source_url).replace(/^https?:\/\//, '').split('/')[0];
+    if (!host) continue;
+    const set = domains.get(r.collection) || new Set();
+    set.add(host);
+    domains.set(r.collection, set);
+    if (r.kind === 'logo') logoSource.set(r.collection, r);
   }
+  const hostIn = (s) => {
+    const m = String(s || '').match(/[a-z0-9-]+(?:\.[a-z0-9-]+)+\.[a-z]{2,}/i);
+    return m ? m[0].toLowerCase() : '';
+  };
   /* A credit counts as recorded when the card says where the picture came from, in words or as a URL -
      "the operator's own website" is a recorded source, an empty field is not. The test is presence,
      not whether the prose contains a hostname: judging that would turn a wording choice into a
@@ -208,21 +223,32 @@ export function cardCredits(bank, ledgerRows) {
   const out = [];
   for (const c of cards) {
     const photos = (c.photos || []).filter((p) => p && typeof p === 'object');
+    const joined = [...(domains.get(c.id) || [])].sort().join(', ');
     if (photos.length) {
       const credits = photos.map((p) => String(p.credit || '').trim()).filter(Boolean);
-      const attributed = credits.some(namesSource);
+      const prose = credits[0] || '';
+      const attributed = namesSource(prose);
+      const hasHost = !!hostIn(prose);
+      const both = attributed && joined && !hasHost ? `${prose} Recorded source: ${joined}.` : prose;
       out.push({
         collection: c.id, hospital: c.name, kind: 'photograph', file: photos[0].src || '',
-        credit: credits[0] || '', attribution: attributed ? credits[0] : '',
-        note: attributed ? '' : 'The source of this photograph is not recorded on the site.',
+        credit: prose, domain: joined, attribution: attributed ? both : '',
+        kind_of_source: hasHost ? 'hostname' : (attributed && joined ? 'prose+ledger-domain' : (attributed ? 'prose-only' : 'none')),
+        note: attributed ? '' : (joined
+          ? `The card does not say where this photograph came from. The record holds ${joined} for this collection.`
+          : 'The source of this photograph is not recorded on the site.'),
       });
     }
     if (typeof c.logo === 'string' && c.logo) {
       const row = logoSource.get(c.id);
       out.push({
         collection: c.id, hospital: c.name, kind: 'logo', file: c.logo,
-        credit: row ? row.source_url : '', attribution: row ? row.source_url : '',
-        note: row ? '' : 'The source of this logo is not recorded on the site.',
+        credit: row ? row.source_url : '', domain: joined,
+        attribution: row ? row.source_url : '',
+        kind_of_source: row ? 'hostname' : 'none',
+        note: row ? '' : (joined
+          ? `The card does not say where this logo came from. The record holds ${joined} for this collection.`
+          : 'The source of this logo is not recorded on the site.'),
       });
     }
   }
