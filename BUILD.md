@@ -303,3 +303,5 @@ fixture is that nobody could mistake it for a customer, not that it looks realis
 
 When a frame is built from fixtures rather than from the live table, say so in the message that
 carries it, in the same sentence as the frame.
+
+<!-- build probe 2026-12-13T12:54Z: a comment only, in a file Cloudflare does not serve, to see whether a cf-root push alone produces a build. Nothing here reaches a reader. -->
