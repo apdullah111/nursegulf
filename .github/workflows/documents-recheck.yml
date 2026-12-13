@@ -115,6 +115,57 @@ jobs:
           echo "Could not push after three attempts." >&2
           exit 1
 
+      # The mirror is not written by anything else, and that is the fault this step exists for: until
+      # 13 December this job pushed main and stopped, so source and cf-root kept a four-day-old
+      # documents/manifest.json, pages.dev served it, and every publish rsynced source's stale copy
+      # back over cf-root. /documents/ on the hostname the site publishes at said "9 Dec" for four
+      # days while main said 13 Dec, on 66 rows, which is a wrong claim about verification.
+      #
+      # It runs on every successful sweep, not only when something changed, because a run that
+      # changed nothing still carries a mirror that is behind - which is what its first run did.
+      # Source first, then cf-root: a publish builds the pages.dev tree from source, so a cf-root
+      # carry without its source carry is the direction a publish undoes. The worst case here is
+      # lag, not loss. Nothing is deleted: rsync without --delete, so a file this tree lacks is left
+      # alone rather than removed on the strength of a comparison.
+      - name: carry the sweep to source and cf-root
+        run: |
+          set -uo pipefail
+          stamp() { python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('generated_at','') or '')" "$1" 2>/dev/null || true; }
+          ours=$(stamp documents/manifest.json)
+          echo "committed sweep: ${ours:-<none>}"
+          carry() {  # carry <branch>
+            branch=$1
+            git fetch -q origin "$branch" || { echo "::error::could not fetch $branch"; return 1; }
+            theirs=""
+            if git show "origin/$branch:public/documents/manifest.json" > /tmp/theirs.json 2>/dev/null; then theirs=$(stamp /tmp/theirs.json); fi
+            if [ -n "$theirs" ] && [ "$theirs" \> "$ours" ]; then
+              echo "$branch: keeps its own copy, it is newer (${theirs} against ${ours})"
+              return 0
+            fi
+            rm -rf "/tmp/carry-$branch"
+            git worktree add --detach "/tmp/carry-$branch" "origin/$branch" >/dev/null 2>&1 || { echo "::error::could not make a worktree of $branch"; return 1; }
+            mkdir -p "/tmp/carry-$branch/public/documents"
+            rsync -a documents/ "/tmp/carry-$branch/public/documents/"
+            local here; here=$(pwd)
+            cd "/tmp/carry-$branch" || return 1
+            git config user.name "nursegulf forms bot"
+            git config user.email "forms-bot@users.noreply.github.com"
+            git add -A
+            if git diff --cached --quiet; then echo "$branch: already carries this sweep"; cd "$here"; return 0; fi
+            git commit -q -m "documents: carry the sweep the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:$branch"; then echo "$branch carried: $(git rev-parse --short HEAD) (attempt $attempt)"; cd "$here"; return 0; fi
+              echo "$branch attempt $attempt rejected; re-fetching and rebasing"
+              git fetch -q origin "$branch" && git rebase "origin/$branch" || { echo "::error::rebase onto $branch failed"; cd "$here"; return 1; }
+              sleep $((attempt * 3))
+            done
+            echo "::error::push to $branch failed three times"
+            cd "$here"
+            return 1
+          }
+          carry source
+          carry cf-root
+
       # The liveness stamp, last step on purpose: it is written after the work and after the content
       # commit, on every successful run including one that changed nothing, because the heartbeat is
       # its own reason to commit. Its time is the provider's run timestamp, never the runner's clock;
