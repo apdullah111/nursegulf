@@ -1516,7 +1516,7 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
                   <b>{s.name}</b>
                   <span>{s.range ? `${s.range[0]}–${s.range[1]}%` : `${s.weight}%`} · {n} items</span>
                 </div>
-                <Bar pct={(shown / 40) * 100} />
+                <Bar pct={(shown / 40) * 100} label={`${s.name}: ${shown} of 40 items shown`} />
               </div>
             );
           })}
@@ -2246,7 +2246,7 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
           {trackSections(track).map((s: SectionMeta) => (
             <div key={s.id} style={{ marginBottom: 14 }}>
               <div className="meta"><b>{s.name}</b><span>{counts.get(s.id) || 0} items</span></div>
-              <Bar pct={Math.min(100, ((counts.get(s.id) || 0) / 25) * 100)} />
+              <Bar pct={Math.min(100, ((counts.get(s.id) || 0) / 25) * 100)} label={`${s.name}: ${counts.get(s.id) || 0} of 25 items`} />
             </div>
           ))}
         </div>
@@ -2516,7 +2516,7 @@ function Results({ bank, result, go }: any) {
         {[...bySection.values()].map((s) => (
           <div key={s.name} style={{ marginBottom: 14 }}>
             <div className="meta"><b>{s.name}</b><span>{s.ok}/{s.n}</span></div>
-            <Bar pct={(s.ok / s.n) * 100} />
+            <Bar pct={(s.ok / s.n) * 100} label={`${s.name}: ${s.ok} of ${s.n} correct`} />
           </div>
         ))}
       </div>

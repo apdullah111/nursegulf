@@ -40,14 +40,15 @@ export function Tilt({ children, className = '', max = 6 }: { children: React.Re
 }
 
 /** Progress bar that grows to its value when it appears. */
-export function Bar({ pct, tone }: { pct: number; tone?: 'teal' | 'amber' }) {
+export function Bar({ pct, tone, label }: { pct: number; tone?: 'teal' | 'amber'; label?: string }) {
   const [w, setW] = useState(0);
   useEffect(() => {
     const id = requestAnimationFrame(() => setW(Math.max(0, Math.min(100, pct))));
     return () => cancelAnimationFrame(id);
   }, [pct]);
   return (
-    <div className={'bar' + (tone ? ' ' + tone : '')} role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
+    <div className={'bar' + (tone ? ' ' + tone : '')} role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}
+      aria-label={label}>
       <i style={{ width: `${w}%` }} />
     </div>
   );
