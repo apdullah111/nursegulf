@@ -186,3 +186,45 @@ export function selfTest() {
   fs.rmSync(tmp, { recursive: true, force: true });
   return 'credits-ledger: self-test folds both names, refuses rejected, unknown, unnamed and unowned rows, and finds the one real image';
 }
+
+/**
+ * The card-driven credit list: one line for every card that shows a photograph and one for every card
+ * that shows a logo, taken from the card itself rather than from a ledger row's claim. This is the
+ * list the credits page renders, and its acceptance test is that the number of lines equals the
+ * number of cards with a picture - a card we cannot attribute still appears, saying so, because a
+ * page that lists 151 credits and silently omits the 12 it could not source reads as complete.
+ */
+export function cardCredits(bank, ledgerRows) {
+  const cards = (bank && bank.collections) || [];
+  const logoSource = new Map();
+  for (const r of ledgerRows || []) {
+    if (r && r.kind === 'logo' && r.source_url) logoSource.set(r.collection, r);
+  }
+  /* A credit counts as recorded when the card says where the picture came from, in words or as a URL -
+     "the operator's own website" is a recorded source, an empty field is not. The test is presence,
+     not whether the prose contains a hostname: judging that would turn a wording choice into a
+     licensing claim. */
+  const namesSource = (s) => String(s || '').trim().length > 0;
+  const out = [];
+  for (const c of cards) {
+    const photos = (c.photos || []).filter((p) => p && typeof p === 'object');
+    if (photos.length) {
+      const credits = photos.map((p) => String(p.credit || '').trim()).filter(Boolean);
+      const attributed = credits.some(namesSource);
+      out.push({
+        collection: c.id, hospital: c.name, kind: 'photograph', file: photos[0].src || '',
+        credit: credits[0] || '', attribution: attributed ? credits[0] : '',
+        note: attributed ? '' : 'The source of this photograph is not recorded on the site.',
+      });
+    }
+    if (typeof c.logo === 'string' && c.logo) {
+      const row = logoSource.get(c.id);
+      out.push({
+        collection: c.id, hospital: c.name, kind: 'logo', file: c.logo,
+        credit: row ? row.source_url : '', attribution: row ? row.source_url : '',
+        note: row ? '' : 'The source of this logo is not recorded on the site.',
+      });
+    }
+  }
+  return out;
+}
