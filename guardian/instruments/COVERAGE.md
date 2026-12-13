@@ -26,6 +26,8 @@ carries the entry bundle and the minute it was read. Profile, unless the instrum
 | `textcheck.js` | every tile classified by the image path in its frame: photographs, marks rendered in the photo frame, tiles with no image, broken images | whether a photograph is suitable: faces, number plates, children, whether the hospital is what the picture is about, or whether a ledger row exists. A zero here is not a clean photo wall |
 | `acadgroup.py` | ACADEMIC tab: country-name leaves classified by font and class, heading order against the required order, per-country counts, header line, open-pool count | whether an Arabic row's English gloss names the right grade, employer-on-card vs employer-on-posting, or whether a link is dead - those are read separately |
 | `feedsnap.sh` | one feed generation saved, with added and gone ids against the previous snapshot, and a CONSISTENCY line comparing any declared total with the rows it describes | whether the feed's contents are true, or whether the feed is fresh - age is `feedage.py`'s job |
+| `nojs.js` | each route's visible characters in the served HTML, with script, style, comment and tag markup removed - what a crawler sees without running JavaScript | whether the page renders, whether the copy is right, or what a search engine will index. Character counts only, never subtracted from byte counts |
+| `measure.js` | each route's rendered visible characters at the profile, with console errors, 4xx/5xx and the entry bundle | correctness of the text, layout, images, or crawler behaviour. Character counts only. The served and rendered figures are only comparable when both come from the same instrument set |
 | `feedage.py` | each served feed's `generated_at` against its own expected cadence, with the workflow named as the cadence source | whether the workflow actually fired. A feed whose producer has no cron reports NO SCHEDULE, and its age says nothing about health |
 | `ivpop.sh` | the population of interview paths the served bundles reference, and how each answers on both hosts: live, stale at the edge, or dead | whether a stale path is reachable by a real visitor's browser, or anything about pages that are absent from both the bundle and the bank - a build-derived population cannot see those |
 
@@ -34,6 +36,7 @@ carries the entry bundle and the minute it was read. Profile, unless the instrum
 | instrument | proves | does not cover |
 |---|---|---|
 | `ex.py` | the CDP driver every browser instrument imports | nothing on its own |
+| `cdp.js` | the same driver for the node instruments (`textcheck.js`, `measure.js`), so a fix reaches all of them | nothing on its own |
 | `bootstrap.sh` | every instrument is restored from the guardian branch after a wipe | the ledger's history beyond the branch, and anything not committed and pushed |
 
 ## The rule

@@ -21,7 +21,10 @@ for f in ex.py hb.py tiles.py acadgroup.py plancheck.py perf.py feedage.py; do
 done
 cp "$INST/feedsnap.sh" /tmp/ngrun/feedsnap.sh
 cp "$INST/probe.sh" /tmp/ng/uptime/probe.sh
-chmod +x /tmp/ng/inst/*.sh /tmp/ng/inst/*.js /tmp/ng/uptime/probe.sh /tmp/ngrun/feedsnap.sh 2>/dev/null || true
+for f in textcheck.js measure.js nojs.js assetcheck.sh ivpop.sh; do
+  cp "$INST/$f" /tmp/ng/$f
+done
+chmod +x /tmp/ng/inst/*.sh /tmp/ng/inst/*.js /tmp/ng/*.js /tmp/ng/*.sh /tmp/ng/uptime/probe.sh /tmp/ngrun/feedsnap.sh 2>/dev/null || true
 echo "restored from $(cd "$CLONE" && git log --oneline -1)"
 echo "canonical instrument dir: /tmp/ng/inst"
 echo "ledger: $CLONE/guardian/STATE.md"
@@ -30,4 +33,6 @@ echo "run these to prove the restore:"
 echo "  sh /tmp/ng/inst/probe.sh"
 echo "  sh /tmp/ng/inst/assetcheck.sh https://nursegulf.pages.dev 8"
 echo "  node /tmp/ng/inst/textcheck.js https://nursegulf.pages.dev"
+echo "  node /tmp/ng/inst/nojs.js https://nursegulf.pages.dev"
+echo "  node /tmp/ng/inst/measure.js https://nursegulf.pages.dev"
 echo "  sh /tmp/ng/inst/ivpop.sh https://nursegulf.pages.dev /tmp/ivpop"
