@@ -2103,9 +2103,18 @@ def liveness(budget=None,workers=10):
         return {}
     built='/downloads/nursegulf/index.json'
     jf=built if os.path.exists(built) else os.path.join(os.path.dirname(os.path.abspath(__file__)),'index.json')
-    s=lh.sweep(['jobs'],budget=float(budget or os.environ.get('LIVE_BUDGET','900')),jobs_file=jf)
+    # Coverage, not a sample (owner, 2026-12-13). The sweep used to stop at 900 s, which at the
+    # measured ~2 checks/s read about 1,800 of 3,086 rows a night and left the rest unread for days -
+    # the page then printed "not yet checked" on cards nobody had looked at. 1,800 s covers the whole
+    # feed with room for the per-host gate, and the line below says whether it did.
+    _total=0
+    try:
+        _idx=json.load(open(jf)); _total=sum(len(c.get('jobs') or []) for c in _idx.get('countries') or [])
+    except Exception: pass
+    s=lh.sweep(['jobs'],budget=float(budget or os.environ.get('LIVE_BUDGET','1800')),jobs_file=jf)
     print(f"liveness: checked {s['checked']} dead {s['dead']} removed {s['removed']} "
-          f"flagged {s['flagged']} unknown {s['unknown']} not_reached {s['unchecked']}",file=sys.stderr)
+          f"flagged {s['flagged']} unknown {s['unknown']} not_reached {s['unchecked']} "
+          f"coverage {s['checked']}/{_total}",file=sys.stderr)
     return lh.state()['records']
 
 KHCC_STATE='/downloads/nursegulf/khcc_state.json'
