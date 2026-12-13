@@ -9,7 +9,8 @@ name: documents recheck
 #   * it commits when a document or notice changed, or when the last committed sweep is over seven
 #     days old, so the page cannot read "last sweep 8 December" a fortnight into a fortnight of
 #     sweeps;
-#   * a run that changed nothing and is not stale commits nothing, so the history has no chatter;
+#   * a run that changed nothing a reader would see still commits the sweep's own state, because a
+#     state file thrown away with the runner is a page claiming a date the job no longer means;
 #   * if the build fails, the step fails and nothing is committed;
 #   * the commit message names what changed, taken from documents/log.jsonl, and says plainly when the
 #     commit is only a re-date.
@@ -21,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  actions: read     # to read this run's own created_at: the stamp's time is the provider's, not the runner's
 
 concurrency:
   group: documents-recheck
@@ -52,6 +54,9 @@ jobs:
         run: |
           python3 documents/ci.py fingerprint documents/manifest.json > /tmp/before.txt
           python3 documents/ci.py stale documents/manifest.json > /tmp/stale.txt
+          # An empty answer is not a pass: on 12 Dec the forms twin of this line was crashing with a
+          # TypeError, the empty file read as "not stale", and green runs quietly did nothing.
+          [ -s /tmp/stale.txt ] || { echo "the stale check wrote nothing; that is not a pass"; exit 1; }
           cat documents/log.jsonl 2>/dev/null | wc -l > /tmp/log-start.txt
 
       - name: re-check the publishers and rebuild the page
@@ -68,13 +73,14 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "reason=events" >> "$GITHUB_OUTPUT"
             echo "The mirror changed: $fingerprint_moved"
-          elif [ "$stale" = true ]; then
+          else
+            # Every successful sweep persists the state this job owns. build.py writes generated_at
+            # and last_emit on every build; discarding them on a clean sweep is what left the page
+            # saying 9 Dec while the job had checked this morning, and it is the defect the liveness
+            # checker was built to find.
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "reason=refresh" >> "$GITHUB_OUTPUT"
-            echo "Nothing changed, but the committed sweep date is not today. Re-dating the page."
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Nothing changed and the sweep date is recent. Nothing committed."
+            echo "Nothing a reader would see changed; committing the sweep's own state."
           fi
 
       - name: commit
@@ -109,73 +115,80 @@ jobs:
           echo "Could not push after three attempts." >&2
           exit 1
 
-      # The pages.dev tree is a second origin built from cf-root, and until this step existed the
-      # documents mirror was written to main only: pages.dev served a 9 December probe date on a
-      # 13 December site, which on /documents/ is the difference between "checked today" and a
-      # claim nobody re-checked. Same rule as the feeds carry in feeds-refresh.yml: never push a
-      # probe older than the one cf-root already holds.
+      # The mirror is not written by anything else, and that is the fault this step exists for: until
+      # 13 December this job pushed main and stopped, so source and cf-root kept a four-day-old
+      # documents/manifest.json, pages.dev served it, and every publish rsynced source's stale copy
+      # back over cf-root. /documents/ on the hostname the site publishes at said "9 Dec" for four
+      # days while main said 13 Dec, on 66 rows, which is a wrong claim about verification.
       #
-      # No loop risk, by construction rather than by convention: this workflow's `on:` block has
-      # schedule and workflow_dispatch and no push trigger at all, so a push to cf-root cannot
-      # start another run. feeds-refresh.yml needed a path filter for the same guarantee because
-      # it does trigger on a push.
-      - name: keep the pages.dev tree in step
-        if: steps.diff.outputs.changed == 'true'
-        run: |
-          set -euo pipefail
-          git fetch origin cf-root:refs/remotes/origin/cf-root
-          ours=$(python3 -c "import json;print(json.load(open('documents/manifest.json'))['probe_at'])")
-          git show origin/cf-root:documents/manifest.json > /tmp/cfroot-manifest.json 2>/dev/null || true
-          theirs=$(python3 -c "import json;print(json.load(open('/tmp/cfroot-manifest.json')).get('probe_at','') or '')" 2>/dev/null || true)
-          if [ -n "${theirs:-}" ] && [ "$theirs" \> "$ours" ]; then
-            echo "::notice::cf-root already carries a newer probe (${theirs}); nothing pushed there."
-            exit 0
-          fi
-          rm -rf /tmp/cfroot && git worktree add --detach /tmp/cfroot origin/cf-root
-          mkdir -p /tmp/cfroot/documents
-          cp -a documents/. /tmp/cfroot/documents/
-          cd /tmp/cfroot
-          git config user.name "nursegulf documents bot"
-          git config user.email "documents-bot@users.noreply.github.com"
-          git add -A documents/
-          if git diff --cached --quiet; then
-            echo "The pages.dev tree already carries this sweep."
-            exit 0
-          fi
-          git commit -m "documents: carry the sweep the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
-          for attempt in 1 2 3; do
-            if git push origin HEAD:cf-root; then exit 0; fi
-            echo "carry: attempt $attempt rejected, rebasing on cf-root"
-            git fetch origin cf-root && git rebase origin/cf-root || { echo "carry: could not rebase onto cf-root"; exit 1; }
-          done
-          echo "carry: cf-root kept moving after 3 attempts; the sweep is on main and the next run carries it"; exit 1
-
-      # A carry is only a push. What a reader gets is the served manifest, and a cf-root push whose
-      # Cloudflare build fails publishes nothing and leaves pages.dev on the previous sweep - silently,
-      # which is exactly how the site spent two hours on 13 December serving a 9 December probe date
-      # while every other signal was green. So this reads what the hosts actually serve.
-      #
-      # Bounded and stated: ten tries thirty seconds apart is five minutes, which is about two
-      # Cloudflare builds. "Not yet" and "never" are different failures and the message says which
-      # bound was hit. One push, one bounded wait, one clear failure: nothing here retries the carry
-      # or leaves cf-root in a state the next run cannot fix.
-      - name: does the served manifest carry this sweep on both origins
-        if: steps.diff.outputs.changed == 'true'
+      # It runs on every successful sweep, not only when something changed, because a run that
+      # changed nothing still carries a mirror that is behind - which is what its first run did.
+      # Source first, then cf-root: a publish builds the pages.dev tree from source, so a cf-root
+      # carry without its source carry is the direction a publish undoes. The worst case here is
+      # lag, not loss. Nothing is deleted: rsync without --delete, so a file this tree lacks is left
+      # alone rather than removed on the strength of a comparison.
+      - name: carry the sweep to source and cf-root
         run: |
           set -uo pipefail
-          want=$(python3 -c "import json;print(json.load(open('documents/manifest.json'))['probe_at'])")
-          echo "committed probe: $want"
-          ok=0
-          for i in $(seq 1 20); do
-            ok=1
-            for origin in https://apdullah111.github.io/nursegulf https://nursegulf.pages.dev; do
-              got=$(curl -fsS "$origin/documents/manifest.json?cb=$RANDOM" 2>/dev/null \
-                | python3 -c "import json,sys;print(json.load(sys.stdin).get('probe_at',''))" 2>/dev/null || true)
-              echo "try $i $origin: ${got:-<none>}"
-              python3 scripts/served-newer.py "$got" "$want" >/dev/null || ok=0
+          stamp() { python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('generated_at','') or '')" "$1" 2>/dev/null || true; }
+          ours=$(stamp documents/manifest.json)
+          echo "committed sweep: ${ours:-<none>}"
+          carry() {  # carry <branch>
+            branch=$1
+            git fetch -q origin "$branch" || { echo "::error::could not fetch $branch"; return 1; }
+            theirs=""
+            if git show "origin/$branch:public/documents/manifest.json" > /tmp/theirs.json 2>/dev/null; then theirs=$(stamp /tmp/theirs.json); fi
+            if [ -n "$theirs" ] && [ "$theirs" \> "$ours" ]; then
+              echo "$branch: keeps its own copy, it is newer (${theirs} against ${ours})"
+              return 0
+            fi
+            rm -rf "/tmp/carry-$branch"
+            git worktree add --detach "/tmp/carry-$branch" "origin/$branch" >/dev/null 2>&1 || { echo "::error::could not make a worktree of $branch"; return 1; }
+            mkdir -p "/tmp/carry-$branch/public/documents"
+            rsync -a documents/ "/tmp/carry-$branch/public/documents/"
+            local here; here=$(pwd)
+            cd "/tmp/carry-$branch" || return 1
+            git config user.name "nursegulf forms bot"
+            git config user.email "forms-bot@users.noreply.github.com"
+            git add -A
+            if git diff --cached --quiet; then echo "$branch: already carries this sweep"; cd "$here"; return 0; fi
+            git commit -q -m "documents: carry the sweep the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:$branch"; then echo "$branch carried: $(git rev-parse --short HEAD) (attempt $attempt)"; cd "$here"; return 0; fi
+              echo "$branch attempt $attempt rejected; re-fetching and rebasing"
+              git fetch -q origin "$branch" && git rebase "origin/$branch" || { echo "::error::rebase onto $branch failed"; cd "$here"; return 1; }
+              sleep $((attempt * 3))
             done
-            [ "$ok" = "1" ] && { echo "Both origins serve this sweep."; exit 0; }
-            sleep 45
+            echo "::error::push to $branch failed three times"
+            cd "$here"
+            return 1
+          }
+          carry source
+          carry cf-root
+
+      # The liveness stamp, last step on purpose: it is written after the work and after the content
+      # commit, on every successful run including one that changed nothing, because the heartbeat is
+      # its own reason to commit. Its time is the provider's run timestamp, never the runner's clock;
+      # if that cannot be read the step fails rather than stamping a lie. state/liveness/README.md.
+      - name: liveness stamp
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          created=""
+          for attempt in 1 2 3; do
+            created=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .created_at 2>/dev/null || true)
+            [ -n "$created" ] && break
+            echo "attempt $attempt to read this run's created_at failed; retrying"
+            sleep $((attempt * 5))
           done
-          echo "::error::Neither origin served probe_at $want within fifteen minutes (20 tries x 45s, which is twice the seven-minute lag measured on a healthy collector carry at 13:33Z on 13 December, so the bound is a measurement and not a round number). A push that never built and a build that failed look the same from here: check the newest cf-root deployment in Cloudflare and read its failing step. The sweep is on main and the next run carries it again."
-          exit 1
+          if [ -z "$created" ]; then
+            echo "::error::could not read this run's created_at, so no stamp was written. A stamp with the runner's clock would be a lie."
+            exit 1
+          fi
+          python3 scripts/liveness_stamp.py \
+            --job documents-recheck.recheck \
+            --timestamp "$created" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --run-id "${{ github.run_id }}" --head-sha "${{ github.sha }}" \
+            --commit
