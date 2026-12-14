@@ -48,6 +48,18 @@ const liveAt = args.indexOf('--live');
 const DIR = dirAt >= 0 ? args[dirAt + 1] : null;
 const LIVE = liveAt >= 0 ? (args[liveAt + 1] && !args[liveAt + 1].startsWith('--') ? args[liveAt + 1] : 'https://apdullah111.github.io/nursegulf/') : null;
 const CRAWL_ONLY = args.includes('--crawl-only');
+
+/* A stray value is a mistake, not a decoration. `--live --crawl-only <url>` reads as "check that
+   host" and actually checks the default one, because the value after --live is --crawl-only. That
+   is how two per-host runs in a row turned out to be the same host twice, so an argument nobody
+   consumes is refused rather than ignored. */
+const consumed = new Set([dirAt, dirAt + 1, liveAt, liveAt + 1].filter((i) => i >= 0));
+const stray = args.filter((a, i) => !consumed.has(i) && !a.startsWith('--'));
+if (stray.length) {
+  console.error(`check-links: refusing to run - ${stray.map((a) => JSON.stringify(a)).join(', ')} is not an argument this check consumes.`);
+  console.error(`  the base is the value directly after --live, so the order is: --live <baseUrl> --crawl-only`);
+  process.exit(2);
+}
 const BASE = '/nursegulf/';
 const ROOT = dirname(fileURLToPath(import.meta.url)) + '/..';
 
@@ -422,10 +434,10 @@ if (blind.length) {
   process.exit(1);
 }
 if (hard.length) {
-  console.error(`\ncheck-links: FAILED - ${hard.length} link(s) with no page behind them.`);
+  console.error(`\ncheck-links: FAILED on ${where} - ${hard.length} link(s) with no page behind them.`);
   process.exit(1);
 }
 console.log(
-  `\ncheck-links: ok - every route the router knows and every internal link answers with its own page` +
+  `\ncheck-links: ok on ${where} - every route the router knows and every internal link answers with its own page` +
     (blocked.length ? `; ${blocked.length} link(s) blocked by a bot wall and printed above, not counted as dead.` : '.')
 );
