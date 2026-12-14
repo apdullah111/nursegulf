@@ -1,10 +1,10 @@
 {
- "built_at": "2026-12-13T01:36:28.317516Z",
+ "built_at": "2026-12-14T01:34:07.747650Z",
  "country": "GB",
- "source": "advert pages on the employers' own boards; 7 of 159 read earlier and not re-read in this build",
+ "source": "advert pages on the employers' own boards; 6 of 154 read earlier and not re-read in this build",
  "full_text": false,
- "note": "159 postings recorded for this country. 152 were read from their own advert text and 150 of those carry requirement items. 2 were read and the advert stated no requirement we could assign, so they carry no items. 7 of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read. A posting with no record here cannot be ranked.",
- "postings_with_items": 156,
+ "note": "154 postings recorded for this country. 148 were read from their own advert text and 146 of those carry requirement items. 2 were read and the advert stated no requirement we could assign, so they carry no items. 6 of them were read in an earlier build and not re-read in this one: their pages did not answer, so their records stand as last read. A posting with no record here cannot be ranked.",
+ "postings_with_items": 151,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
@@ -2122,25 +2122,6 @@
    "cv_indexable": true
   },
   {
-   "key": "GB|spire healthcare|bank registered nurse|washington",
-   "posting_id": "gb-spire-health-551a9dc503",
-   "id": "gb-spire-health-551a9dc503",
-   "title": "Bank Registered Nurse",
-   "employer": "Spire Healthcare",
-   "city": "WASHINGTON",
-   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/29299",
-   "posted": "2026-11-25",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk"
-   ],
-   "chars": 2720,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "GB|spire healthcare|registered nurse poa|ilford",
    "posting_id": "gb-spire-health-be071ac1c3",
    "id": "gb-spire-health-be071ac1c3",
@@ -2287,14 +2268,7 @@
    ],
    "chars": 5369,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "gb-ramsay-healt-1e57905ecc",
-     "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Sawbridgeworth/Staff-Nurse-Theatre_JR17831-1",
-     "posted": "2026-11-14"
-    }
-   ]
+   "cv_indexable": true
   },
   {
    "key": "GB|ramsay health care uk|staff nurse ward day unit part time|middlesbrough",
@@ -2772,77 +2746,6 @@
    "cv_indexable": true
   },
   {
-   "key": "GB|ramsay health care uk|staff nurse theatre|sawbridgeworth",
-   "posting_id": "gb-ramsay-healt-1e57905ecc",
-   "id": "gb-ramsay-healt-1e57905ecc",
-   "title": "Staff Nurse Theatre",
-   "employer": "Ramsay Health Care UK",
-   "city": "Sawbridgeworth",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Sawbridgeworth/Staff-Nurse-Theatre_JR17831-1",
-   "posted": "2026-11-14",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre",
-    "soft_shift"
-   ],
-   "chars": 5369,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "gb-ramsay-healt-7e9d5e4866",
-     "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Sawbridgeworth/Staff-Nurse---Theatre_JR17971",
-     "posted": "2026-11-24"
-    }
-   ]
-  },
-  {
-   "key": "GB|ramsay health care uk|bank theatre scrub nurse odp|2 locations",
-   "posting_id": "gb-ramsay-healt-7c7ecc6a33",
-   "id": "gb-ramsay-healt-7c7ecc6a33",
-   "title": "Bank Theatre Scrub Nurse/ODP",
-   "employer": "Ramsay Health Care UK",
-   "city": "2 Locations",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Preston/Bank-Theatre-Scrub-Nurse-ODP_JR17842",
-   "posted": "2026-11-14",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre"
-   ],
-   "chars": 4567,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|ramsay health care uk|senior scrub nurse orthopaedics|chelmsford",
-   "posting_id": "gb-ramsay-healt-17f42e4f9f",
-   "id": "gb-ramsay-healt-17f42e4f9f",
-   "title": "Senior Scrub Nurse - Orthopaedics",
-   "employer": "Ramsay Health Care UK",
-   "city": "Chelmsford",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Chelmsford/Senior-Scrub-Nurse---Orthopaedics_JR17821",
-   "posted": "2026-11-14",
-   "spec": "theatre",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cert_infection",
-    "cl_theatre",
-    "cl_ortho",
-    "soft_shift"
-   ],
-   "chars": 7076,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "GB|ramsay health care uk|theatre nurse odp anaesthetics recovery|2 locations",
    "posting_id": "gb-ramsay-healt-4f19467430",
    "id": "gb-ramsay-healt-4f19467430",
@@ -2859,6 +2762,216 @@
     "cl_theatre"
    ],
    "chars": 4096,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|nursing associate medical ward|the princess grace hospital",
+   "posting_id": "gb-hca-uk-7a68ab3259",
+   "id": "gb-hca-uk-7a68ab3259",
+   "title": "Nursing Associate – Medical Ward",
+   "employer": "HCA UK",
+   "city": "The Princess Grace Hospital",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Princess-Grace-Hospital/Nursing-Associate---Medical-Ward_0054643",
+   "posted": "2026-11-14",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 6554,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|car t apheresis clinical nurse specialist|private care at guys",
+   "posting_id": "gb-hca-uk-824fbc5845",
+   "id": "gb-hca-uk-824fbc5845",
+   "title": "CAR-T / Apheresis - Clinical Nurse Specialist",
+   "employer": "HCA UK",
+   "city": "Private Care at Guys",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Private-Care-at-Guys/CNS---Apheresis---Stem-Cell-Transplant_0053782",
+   "posted": "2026-11-14",
+   "spec": "general",
+   "level": "specialist",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_medication"
+   ],
+   "chars": 5067,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|staff nurse|the harley street clinic",
+   "posting_id": "gb-hca-uk-a4c4b60e23",
+   "id": "gb-hca-uk-a4c4b60e23",
+   "title": "Staff Nurse",
+   "employer": "HCA UK",
+   "city": "The Harley Street Clinic",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0052993",
+   "posted": "2026-11-14",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 4774,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|senior staff nurse oncology haematology|private care at guys",
+   "posting_id": "gb-hca-uk-b7189b3d90",
+   "id": "gb-hca-uk-b7189b3d90",
+   "title": "Senior Staff Nurse – Oncology/Haematology",
+   "employer": "HCA UK",
+   "city": "Private Care at Guys",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Private-Care-at-Guys/Senior-Staff-Nurse_0050422-3",
+   "posted": "2026-11-14",
+   "spec": "oncology",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "cl_oncology",
+    "sk_medication"
+   ],
+   "chars": 5579,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|staff nurse haematology|hca at uch",
+   "posting_id": "gb-hca-uk-3e8e43e14e",
+   "id": "gb-hca-uk-3e8e43e14e",
+   "title": "Staff Nurse – Haematology",
+   "employer": "HCA UK",
+   "city": "HCA at UCH",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/HCA-at-UCH/Staff-Nurse---Haematology_0054189",
+   "posted": "2026-11-14",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_medication"
+   ],
+   "chars": 4951,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|staff nurse itu|london bridge hospital",
+   "posting_id": "gb-hca-uk-ea3f20931c",
+   "id": "gb-hca-uk-ea3f20931c",
+   "title": "Staff Nurse - ITU",
+   "employer": "HCA UK",
+   "city": "London Bridge Hospital",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/London-Bridge-Hospital/Staff-Nurse---ITU_0053901",
+   "posted": "2026-11-14",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk"
+   ],
+   "chars": 5778,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|staff nurse spinal and thoracic|the princess grace hospital",
+   "posting_id": "gb-hca-uk-8db368fb09",
+   "id": "gb-hca-uk-8db368fb09",
+   "title": "Staff Nurse - Spinal and Thoracic",
+   "employer": "HCA UK",
+   "city": "The Princess Grace Hospital",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Princess-Grace-Hospital/Staff-Nurse---Orthopaedics_0053808-2",
+   "posted": "2026-11-14",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_medication"
+   ],
+   "chars": 4831,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|nursing associate oncology haematology|the harley street clinic",
+   "posting_id": "gb-hca-uk-fcef8b2c82",
+   "id": "gb-hca-uk-fcef8b2c82",
+   "title": "Nursing Associate – Oncology & Haematology",
+   "employer": "HCA UK",
+   "city": "The Harley Street Clinic",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Nursing-Associate---Oncology---Haematology_0053537",
+   "posted": "2026-11-14",
+   "spec": "oncology",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_oncology",
+    "sk_medication"
+   ],
+   "chars": 5822,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|bank staff nurse chemotherapy day unit|the christie private care",
+   "posting_id": "gb-hca-uk-56d153f898",
+   "id": "gb-hca-uk-56d153f898",
+   "title": "Bank Staff Nurse – Chemotherapy Day Unit",
+   "employer": "HCA UK",
+   "city": "The Christie Private Care",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Christie-Private-Care/Staff-Nurse---Bank_0053742",
+   "posted": "2026-11-14",
+   "spec": "oncology",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_oncology",
+    "sk_triage",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 5577,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|nursing associate neuro rehabilitation|the wellington hospital",
+   "posting_id": "gb-hca-uk-bbc67d4d9e",
+   "id": "gb-hca-uk-bbc67d4d9e",
+   "title": "Nursing Associate – Neuro Rehabilitation",
+   "employer": "HCA UK",
+   "city": "The Wellington Hospital",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Wellington-Hospital/Nursing-Associate---Neuro-Rehabilitation_0052244-1",
+   "posted": "2026-11-14",
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_wound",
+    "sk_medication"
+   ],
+   "chars": 5021,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2899,216 +3012,6 @@
     "cl_paeds"
    ],
    "chars": 2815,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|nursing associate medical ward|the princess grace hospital",
-   "posting_id": "gb-hca-uk-7a68ab3259",
-   "id": "gb-hca-uk-7a68ab3259",
-   "title": "Nursing Associate – Medical Ward",
-   "employer": "HCA UK",
-   "city": "The Princess Grace Hospital",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Princess-Grace-Hospital/Nursing-Associate---Medical-Ward_0054643",
-   "posted": "2026-11-13",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cert_iv",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 6554,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|car t apheresis clinical nurse specialist|private care at guys",
-   "posting_id": "gb-hca-uk-824fbc5845",
-   "id": "gb-hca-uk-824fbc5845",
-   "title": "CAR-T / Apheresis - Clinical Nurse Specialist",
-   "employer": "HCA UK",
-   "city": "Private Care at Guys",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Private-Care-at-Guys/CNS---Apheresis---Stem-Cell-Transplant_0053782",
-   "posted": "2026-11-13",
-   "spec": "general",
-   "level": "specialist",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "sk_medication"
-   ],
-   "chars": 5067,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|staff nurse|the harley street clinic",
-   "posting_id": "gb-hca-uk-a4c4b60e23",
-   "id": "gb-hca-uk-a4c4b60e23",
-   "title": "Staff Nurse",
-   "employer": "HCA UK",
-   "city": "The Harley Street Clinic",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0052993",
-   "posted": "2026-11-13",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cert_iv",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 4774,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|senior staff nurse oncology haematology|private care at guys",
-   "posting_id": "gb-hca-uk-b7189b3d90",
-   "id": "gb-hca-uk-b7189b3d90",
-   "title": "Senior Staff Nurse – Oncology/Haematology",
-   "employer": "HCA UK",
-   "city": "Private Care at Guys",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Private-Care-at-Guys/Senior-Staff-Nurse_0050422-3",
-   "posted": "2026-11-13",
-   "spec": "oncology",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cert_iv",
-    "cl_oncology",
-    "sk_medication"
-   ],
-   "chars": 5579,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|staff nurse haematology|hca at uch",
-   "posting_id": "gb-hca-uk-3e8e43e14e",
-   "id": "gb-hca-uk-3e8e43e14e",
-   "title": "Staff Nurse – Haematology",
-   "employer": "HCA UK",
-   "city": "HCA at UCH",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/HCA-at-UCH/Staff-Nurse---Haematology_0054189",
-   "posted": "2026-11-13",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "sk_medication"
-   ],
-   "chars": 4951,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|staff nurse itu|london bridge hospital",
-   "posting_id": "gb-hca-uk-ea3f20931c",
-   "id": "gb-hca-uk-ea3f20931c",
-   "title": "Staff Nurse - ITU",
-   "employer": "HCA UK",
-   "city": "London Bridge Hospital",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/London-Bridge-Hospital/Staff-Nurse---ITU_0053901",
-   "posted": "2026-11-13",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk"
-   ],
-   "chars": 5778,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|staff nurse spinal and thoracic|the princess grace hospital",
-   "posting_id": "gb-hca-uk-8db368fb09",
-   "id": "gb-hca-uk-8db368fb09",
-   "title": "Staff Nurse - Spinal and Thoracic",
-   "employer": "HCA UK",
-   "city": "The Princess Grace Hospital",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Princess-Grace-Hospital/Staff-Nurse---Orthopaedics_0053808-2",
-   "posted": "2026-11-13",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "sk_medication"
-   ],
-   "chars": 4831,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|nursing associate oncology haematology|the harley street clinic",
-   "posting_id": "gb-hca-uk-fcef8b2c82",
-   "id": "gb-hca-uk-fcef8b2c82",
-   "title": "Nursing Associate – Oncology & Haematology",
-   "employer": "HCA UK",
-   "city": "The Harley Street Clinic",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Nursing-Associate---Oncology---Haematology_0053537",
-   "posted": "2026-11-13",
-   "spec": "oncology",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_oncology",
-    "sk_medication"
-   ],
-   "chars": 5822,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|bank staff nurse chemotherapy day unit|the christie private care",
-   "posting_id": "gb-hca-uk-56d153f898",
-   "id": "gb-hca-uk-56d153f898",
-   "title": "Bank Staff Nurse – Chemotherapy Day Unit",
-   "employer": "HCA UK",
-   "city": "The Christie Private Care",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Christie-Private-Care/Staff-Nurse---Bank_0053742",
-   "posted": "2026-11-13",
-   "spec": "oncology",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_oncology",
-    "sk_triage",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 5577,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|nursing associate neuro rehabilitation|the wellington hospital",
-   "posting_id": "gb-hca-uk-bbc67d4d9e",
-   "id": "gb-hca-uk-bbc67d4d9e",
-   "title": "Nursing Associate – Neuro Rehabilitation",
-   "employer": "HCA UK",
-   "city": "The Wellington Hospital",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Wellington-Hospital/Nursing-Associate---Neuro-Rehabilitation_0052244-1",
-   "posted": "2026-11-13",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 5021,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3229,9 +3132,9 @@
     "cl_theatre"
    ],
    "chars": 4797,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))))))))))",
    "cv_indexable": true,
-   "not_reread": "2026-12-13"
+   "not_reread": "2026-12-14"
   },
   {
    "key": "GB|ramsay health care uk|senior staff nurse oncology sact|chelmsford",
@@ -3251,9 +3154,9 @@
     "soft_shift"
    ],
    "chars": 5012,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))))))))))",
    "cv_indexable": true,
-   "not_reread": "2026-12-13"
+   "not_reread": "2026-12-14"
   },
   {
    "key": "GB|ramsay health care uk|bank staff nurse|nottingham",
@@ -3272,9 +3175,9 @@
     "soft_shift"
    ],
    "chars": 3518,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))))))))))",
    "cv_indexable": true,
-   "not_reread": "2026-12-13"
+   "not_reread": "2026-12-14"
   },
   {
    "key": "GB|ramsay health care uk|anaesthetic practitioner odp rn|middlesbrough",
@@ -3294,9 +3197,9 @@
     "soft_shift"
    ],
    "chars": 5243,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))))))))))",
    "cv_indexable": true,
-   "not_reread": "2026-12-13"
+   "not_reread": "2026-12-14"
   },
   {
    "key": "GB|ramsay health care uk|staff nurse ward|salisbury",
@@ -3315,9 +3218,9 @@
     "soft_shift"
    ],
    "chars": 4884,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))))))))))",
    "cv_indexable": true,
-   "not_reread": "2026-12-13"
+   "not_reread": "2026-12-14"
   },
   {
    "key": "GB|ramsay health care uk|bank staff nurse wards|nottingham",
@@ -3333,32 +3236,9 @@
    "years": null,
    "items": [],
    "chars": 5167,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))))))",
+   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body)))))))))))))))))",
    "cv_indexable": true,
-   "not_reread": "2026-12-13"
-  },
-  {
-   "key": "GB|ramsay health care uk|theatre scrub nurse odp orthopaedics|bingley",
-   "posting_id": "gb-ramsay-healt-a95bca899b",
-   "id": "gb-ramsay-healt-a95bca899b",
-   "title": "Theatre Scrub Nurse/ODP - Orthopaedics",
-   "employer": "Ramsay Health Care UK",
-   "city": "Bingley",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Bingley/Theatre-Scrub-Nurse-ODP---Orthopaedics_JR16309",
-   "posted": "2026-11-11",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre",
-    "cl_ortho",
-    "soft_shift"
-   ],
-   "chars": 5459,
-   "text_source": "carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: carried forward, not re-read in this build (was: advert body))))))))))))",
-   "cv_indexable": true,
-   "not_reread": "2026-12-13"
+   "not_reread": "2026-12-14"
   }
  ]
 }
