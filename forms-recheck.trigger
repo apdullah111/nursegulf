@@ -1,1 +1,2 @@
-dispatched 2026-12-12T17:37:57+02:00 by hand (deploy lane), to earn forms-recheck its first liveness stamp
+# Dispatch signal for forms-recheck.yml. The workflow reads none of it and only watches this path.
+dispatched 2026-12-14T03:36:40+02:00 by the 03:00 daily refresh, because the liveness gate refused a publish on this job.
