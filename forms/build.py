@@ -649,7 +649,16 @@ def stage_emit():
     ids = [e['id'] for e in entries]
     if len(ids) != len(set(ids)):
         raise SystemExit('duplicate document ids in the manifest')
-    bad = [e['id'] for e in entries if e['status'] in ('ok',) and not e['download']]
+    # A row the documents collector has taken out of the mirror is ok without a download here: its
+    # link goes to the publisher, which is the whole point of link_only. Everything else that is ok
+    # must name a file this repository serves, which is what this check was written for. Without the
+    # first clause the collector refused to write a manifest at all, so the sweep failed before its
+    # commit and the job went silent - a gate that was right about the old world and wrong about the
+    # new one.
+    pub_only = publisher_only_prefixes()
+    bad = [e['id'] for e in entries
+           if e['status'] in ('ok',) and not e['download']
+           and (e.get('sha256') or '')[:16] not in pub_only]
     if bad:
         raise SystemExit(f'{len(bad)} rows are ok but have no file: {bad[:5]}')
     missing_meta = [e['id'] for e in entries if not (e['first_seen'] and e['last_verified'])]
