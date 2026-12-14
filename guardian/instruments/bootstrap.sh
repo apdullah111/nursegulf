@@ -5,6 +5,8 @@
 # Every instrument is copied twice: to /tmp/ng/inst as the canonical location, and to the legacy path
 # the older notes use, so an instrument is never missing because a path changed. COVERAGE.md comes
 # with them and says what each one does not cover.
+# Idempotent and the only way an instrument exists: whatever is committed here is what a fresh
+# box gets, and running it twice leaves the same state. Pull the branch first, always.
 set -e
 CLONE=${CLONE:-/tmp/guardian}
 if [ ! -d "$CLONE/.git" ]; then
@@ -21,13 +23,25 @@ cp "$INST"/* /tmp/ng/inst/
 for f in ex.py hb.py tiles.py acadgroup.py plancheck.py perf.py feedage.py; do
   cp "$INST/$f" /tmp/mo/$f
 done
-cp "$INST/edge-population.txt" /tmp/ng/inst/ 2>/dev/null || true
+cp "$CLONE/guardian/edge-population.txt" /tmp/ng/inst/ 2>/dev/null || cp "$INST/edge-population.txt" /tmp/ng/inst/ 2>/dev/null || true
 cp "$INST/feedsnap.sh" /tmp/ngrun/feedsnap.sh
 cp "$INST/probe.sh" /tmp/ng/uptime/probe.sh
 for f in textcheck.js measure.js nojs.js assetcheck.sh ivpop.sh; do
   cp "$INST/$f" /tmp/ng/$f
 done
+# MANIFEST: every instrument that must exist. A missing one is reported by name and the script
+# exits non-zero, because an instrument that silently vanishes is how today's eight were lost.
+MANIFEST="deployclock.py edgeprobe.py treeband.py treeband-anchors.json hostdates.py workflows.py
+perfbaseline.py anon401.py creditsread.py licence_scan.py asset_audit3.py dmca.py ivcount.py
+tiles3s.py scholcheck.py probe.sh assetcheck.sh textcheck.js nojs.js measure.js cdp.js sweep.js
+simvitals4.js ivpop.sh feedsnap.sh ex.py hb.py tiles.py acadgroup.py plancheck.py perf.py feedage.py
+count9.py COVERAGE.md edge-population.txt"
+missing=""
+for f in $MANIFEST; do
+  [ -f "/tmp/ng/inst/$f" ] || missing="$missing $f"
+done
 chmod +x /tmp/ng/inst/*.sh /tmp/ng/inst/*.js /tmp/ng/*.js /tmp/ng/*.sh /tmp/ng/uptime/probe.sh /tmp/ngrun/feedsnap.sh 2>/dev/null || true
+echo "pulled guardian: $(cd "$CLONE" && git log --oneline -1)"
 echo "restored from $(cd "$CLONE" && git log --oneline -1)"
 echo "canonical instrument dir: /tmp/ng/inst"
 echo "ledger: $CLONE/guardian/STATE.md"
@@ -44,3 +58,15 @@ echo "  python3 /tmp/ng/inst/edgeprobe.py"
 echo "  python3 /tmp/ng/inst/treeband.py"
 echo "  python3 /tmp/ng/inst/hostdates.py"
 echo "  python3 /tmp/ng/inst/workflows.py"
+echo "  python3 /tmp/ng/inst/perfbaseline.py"
+echo "  python3 /tmp/ng/inst/anon401.py"
+echo "  python3 /tmp/ng/inst/creditsread.py"
+echo "  python3 /tmp/ng/inst/licence_scan.py"
+echo "  python3 /tmp/ng/inst/asset_audit3.py"
+if [ -n "$missing" ]; then
+  echo "NOT-RESTORED:$missing"
+  echo "These are not on the guardian branch yet, so a fresh box does not get them. Nothing here is"
+  echo "silently absent: each one is a named gap until it is committed."
+  exit 3
+fi
+echo "manifest complete: every instrument restored"
