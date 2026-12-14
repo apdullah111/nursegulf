@@ -53,6 +53,16 @@ def bundle(base, entry):
     except Exception:
         return None, None, None
     norm = HASH.sub(rb'\1.\2', d.replace(b'/nursegulf/', b'/'))
+    # The documents probe timestamp is embedded in the bundle and differs whenever the two hosts'
+    # probes ran at different minutes. Leaving it in makes the entry line red on the expected case
+    # every time - measured 14 Dec: two bundles identical at 484,056 bytes differing only in
+    # probe_at 11:40:20 against 11:22:06. Normalise the timestamp, keep everything else.
+    norm = re.sub(rb'probe_at:"[^"]*"', b'probe_at:"X"', norm)
+    # Same class, one layer in: every document row carries last_verified, stamped when that host's
+    # probe ran. Measured 14 Dec: 11:41:08 on pages.dev against 11:22:54 on github.io, 4 bytes each,
+    # twice per row. Mask it here; the documents divergence has its own fields (own_origin_cards,
+    # link_only_cards) so masking the timestamp hides nothing a reader needs.
+    norm = re.sub(rb'last_verified:"[^"]*"', b'last_verified:"X"', norm)
     return len(d), len(norm), hashlib.sha256(norm).hexdigest()
 
 def probe(host):
