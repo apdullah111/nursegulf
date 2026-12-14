@@ -35,6 +35,24 @@ NOTICE_SNAPS = os.path.join(CACHE, 'notices')
 MANIFEST = os.path.join(HERE, 'manifest.json')
 PAGE = os.path.join(HERE, 'index.html')
 
+# The documents collector owns the bytes and it is allowed to take a document out of the mirror -
+# a publisher that forbids copying is a reason, and a withdrawal is another. This collector derives
+# its download from the hash alone, which used to mean it named a file the site no longer held: the
+# page kept linking a path that was gone, and the reader found out instead of the build. So ask the
+# mirror, every run, whether the file is there before naming it. A row with no file offers no
+# download and links its official address instead, which is where the documents page sends readers
+# for the same row.
+MIRROR = os.path.join(os.path.dirname(HERE), 'documents', 'files')
+
+
+def documents_mirror_path(sha256, status):
+    if not sha256 or status not in ('ok', 'unverified'):
+        return None
+    name = sha256[:16] + '.pdf'
+    if not os.path.exists(os.path.join(MIRROR, name)):
+        return None
+    return '../documents/files/' + name
+
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; NurseGulfForms/1.0; +https://nursegulf.com/forms/)'}
 PARALLEL = 4
 HOST_GAP = 1.2
@@ -535,8 +553,7 @@ def stage_emit():
             # version changed, went missing or was retired offers no download at all until the new
             # version has survived a whole sweep, which is the same rule as before - only the place
             # the bytes live changed.
-            download=(f"../documents/files/{(s.get('sha256') or '')[:16]}.pdf"
-                      if (s.get('sha256') and s.get('status') in ('ok', 'unverified')) else None),
+            download=documents_mirror_path(s.get('sha256'), s.get('status')),
             note=d.get('note') or '',
             unverified_since=(s.get('blocked_at') if s.get('fail_count', 0) >= UNVERIFIED_AFTER else None),
         ))
