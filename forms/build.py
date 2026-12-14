@@ -121,7 +121,10 @@ PROBE_STALE_HOURS = 6
 PROMISE_HOURS = 5
 PROMISE_SLACK_HOURS = 1
 CHALLENGE = ('just a moment', 'cf-browser-verification', 'attention required', 'access denied',
-             'request unsuccessful', 'enable javascript and cookies')
+             'request unsuccessful', 'enable javascript and cookies',
+             # the two the notice tracker met on 14 Dec, taken from the log's own before-and-after:
+             # "One moment, please... Loader Please wait while your request is being verified..."
+             'one moment, please', 'please wait while your request is being verified')
 
 _host_last = {}
 
@@ -456,18 +459,31 @@ def stage_probe():
             # a notice page is tracked by its words, not its bytes: nonces and timestamps change
             # on every request and would otherwise report a change every five hours
             words, updated = notice_text(r['text'])
-            r['text_sha'] = hashlib.sha256(words.encode('utf-8')).hexdigest()
-            r['publisher_updated'] = updated
-            # keep the words themselves, so a change is reported as the sentence that moved
-            # rather than as a hash nobody can read
+            low = words[:4000].lower()
+            hit = next((c for c in CHALLENGE if c in low), None)
             os.makedirs(NOTICE_SNAPS, exist_ok=True)
             snap = os.path.join(NOTICE_SNAPS, p['id'] + '.txt')
-            if os.path.exists(snap):
-                old = open(snap, encoding='utf-8').read()
-                if old != words:
+            old = open(snap, encoding='utf-8').read() if os.path.exists(snap) else ''
+            if hit is None and old and len(old.split()) > 200 and len(words.split()) < 0.10 * len(old.split()):
+                # a page does not lose nine tenths of its words to an edit; it stopped being the page
+                hit = f'text collapsed from {len(old.split())} words to {len(words.split())}'
+            if hit:
+                # A verification interstitial is not the notice. On 14 Dec one became the notice's
+                # own words twice over, because a single read moved the baseline with no confirm
+                # step. The words that came back are recorded, the baseline is not touched, and the
+                # emit writes no change: a block is not news.
+                r['challenge'] = hit
+                r.pop('text_sha', None)
+                r.pop('text_delta', None)
+            else:
+                r['text_sha'] = hashlib.sha256(words.encode('utf-8')).hexdigest()
+                r['publisher_updated'] = updated
+                # keep the words themselves, so a change is reported as the sentence that moved
+                # rather than as a hash nobody can read
+                if old and old != words:
                     r['text_delta'] = first_delta(old, words)
-            with open(snap, 'w', encoding='utf-8') as f:
-                f.write(words)
+                with open(snap, 'w', encoding='utf-8') as f:
+                    f.write(words)
         r.pop('text', None)
     save_json(os.path.join(CACHE, 'probe.json'),
               dict(at=now(), seconds=round(time.time() - t0, 1), documents=res, notices=pres))
@@ -652,7 +668,14 @@ def stage_emit():
     for n in cat['notices']:
         r = (probe.get('notices') or {}).get(n['url']) or {}
         prev = st['pages'].get(n['url'], {})
-        if r.get('status') == 200 and r.get('text_sha'):
+        if r.get('challenge'):
+            # The page answered, but not with the notice. The baseline stays where it is and no
+            # change is written; the note says what came back instead.
+            prev['last_probe_note'] = r.get('challenge')
+            prev['fail_count'] = prev.get('fail_count', 0) + 1
+            if prev.get('fail_count', 0) >= UNVERIFIED_AFTER:
+                prev['status'] = 'unverified'
+        elif r.get('status') == 200 and r.get('text_sha'):
             if prev.get('text_sha') and prev['text_sha'] != r['text_sha']:
                 events.append(dict(ts=ts, date=today(), event='notice-changed', id=n['id'],
                                    title=n['title'], url=n['url'],
@@ -660,6 +683,8 @@ def stage_emit():
                                            + (': ' + r['text_delta'] if r.get('text_delta') else '')),
                                    before=prev['text_sha'], after=r['text_sha']))
             prev.update(text_sha=r['text_sha'], last_verified=vts, status='ok')
+            prev['fail_count'] = 0
+            prev.pop('last_probe_note', None)
             if r.get('publisher_updated'):
                 prev['publisher_updated'] = r['publisher_updated']
         elif r.get('status') in BLOCKED:
