@@ -29,6 +29,10 @@ export type Course = {
   /** the collector's own confirmation that the certificate is free from the issuing body */
   certificateFree: boolean;
   accreditedBy: string;
+  /** the catalogue a row is listed on, where that is not the provider's own site. Not rendered on a
+      card; the search reads it, so a reader who remembers the platform rather than the course can
+      find the course. Empty when the feed names none. */
+  platform: string;
   /** a diploma's awarding body; empty on a course */
   awardedBy: string;
   /** the SNLE blueprint domain this row maps to, empty when the feed maps none */
@@ -156,6 +160,7 @@ export function normaliseCourses(raw: any): Course[] {
       showLanguageOnCard: c?.show_language_on_card === true,
       certificateFree: c?.certificate_free === true,
       accreditedBy: str(c?.accredited_by) || str(c?.accreditation),
+      platform: str(c?.platform),
       snleDomain: str(c?.snle_domain),
       accountRequired: accountOf(c),
       awardedBy: str(c?.awarding_body) || str(c?.awarded_by),
@@ -525,7 +530,7 @@ export function certificateStanding(row: {
     return {
       kind: 'provider',
       label: 'Provider-issued',
-      sentence: `${issuerName(by) || row.provider} issues it, and the file names no separate nursing accreditor behind it.`,
+      sentence: `${issuerName(by) || row.provider} issues it. No separate nursing accreditor is named for it.`,
     };
   }
 
@@ -538,7 +543,7 @@ export function certificateStanding(row: {
     return {
       kind: 'accredited',
       label: `${bodies.join('/')} accredited`,
-      sentence: `${issuerName(by) || row.provider} issues the certificate as a provider accredited by ${bodies.join(', ')}. The row carries the provider's own accreditation wording under "Certificate issued by".`,
+      sentence: `${issuerName(by) || row.provider} issues the certificate as a provider accredited by ${bodies.join(', ')}.`,
     };
   }
 

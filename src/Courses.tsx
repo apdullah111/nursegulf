@@ -415,7 +415,7 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
     .filter((c) => level === 'all' || c.level === level)
     .filter((c) => place === 'all' || (place === ON ? c.online : c.country === place))
     .filter((c) => language === 'all' || c.language === language)
-    .filter((c) => !needle || [c.title, c.provider, c.country, c.language, c.accreditedBy, c.awardedBy, c.certificate, c.topics.join(' ')].join(' ').toLowerCase().includes(needle)),
+    .filter((c) => !needle || [c.title, c.provider, c.platform, c.country, c.language, c.accreditedBy, c.awardedBy, c.certificate, c.topics.join(' ')].join(' ').toLowerCase().includes(needle)),
   [rows, level, place, language, needle, onlyDone, doneMap, routeIds]);
 
   const eventShown = useMemo(() => eventRows
