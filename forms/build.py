@@ -902,8 +902,9 @@ def render_page(m):
         blocks = ''.join(step_block(pid, s) for s in steps)
         n = len([d for d in docs if d['pathway'] == pid])
         return (f'<section class="pw-sec" id="{pid}"><h2>{esc(name)}</h2>'
-                f'<p class="fg-intro">{n} documents on this path, each served from this site and each '
-                f'linked to the body that publishes it. {esc(blurb)}</p>{blocks}</section>')
+                f'<p class="fg-intro">{n} documents on this path, each served from this site or linked '
+                f'to the body that publishes it where the publisher does not allow a copy. '
+                f'{esc(blurb)}</p>{blocks}</section>')
 
     notice_cards = []
     for n in m['notices']:
@@ -947,7 +948,7 @@ def render_page(m):
 <meta name="theme-color" content="#0f766e" />
 <link rel="icon" type="image/svg+xml" href="https://nursegulf.pages.dev/favicon.svg" />
 <title>Official forms and documents, mirrored and re-checked · NurseGulf</title>
-<meta name="description" content="Every official form and document on the Saudi SNLE and US NCLEX paths, served from NurseGulf with the date it was last verified and a link to the body that publishes it. Re-checked every five hours." />
+<meta name="description" content="Every official form and document on the Saudi SNLE and US NCLEX paths, served from NurseGulf or linked to the body that publishes it where the publisher does not allow a copy, with the date it was last verified. Re-checked every five hours." />
 <link rel="canonical" href="https://nursegulf.pages.dev/forms/" />
 <link rel="stylesheet" href="''' + site_stylesheet() + '''" />
 <link rel="stylesheet" href="https://nursegulf.pages.dev/forms/forms.css" />
@@ -957,8 +958,8 @@ def render_page(m):
 <div class="pw">
 <header class="pw-head">
 <span class="pw-kicker">Official forms</span>
-<h1>Every official form, served here and dated</h1>
-<p class="pw-lede">These are the documents the Saudi and US regulators actually publish, downloaded from their own sites and served from this one. Each row shows the day we last checked it and links to the original, so if you are holding an older copy you can see that a newer one exists.</p>
+<h1>Every official form, dated, and linked to the body that publishes it</h1>
+<p class="pw-lede">These are the documents the Saudi and US regulators actually publish. Most are mirrored here and served from this site; the rest are linked to the body that publishes them where the publisher does not allow a copy. Each row shows the day we last checked it and links to the original, so if you are holding an older copy you can see that a newer one exists.</p>
 <p class="pw-stamp">''' + esc(stamp) + '''</p>
 </header>
 
