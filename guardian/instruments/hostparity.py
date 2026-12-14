@@ -328,17 +328,40 @@ else:
 # edge copy read 31 minutes against a real 111, which understates a rights exposure by exactly the
 # amount of time the number exists to measure. EDGE -> CLOSED -> EDGE is a new exposure and starts
 # again; a wording change is not.
-edge_since = st.get('edge_since')
+# Where the anchor lives matters: /tmp is one wipe from forgetting, and an instrument that forgets
+# reports a confident small number, which is worse than one that never knew. The durable copy is
+# guardian/edge-anchor.json on the branch, read first; /tmp carries it between runs inside a session.
+CLONE = os.environ.get('CLONE', '/tmp/guardian')   # bootstrap.sh clones the branch here
+ANCHOR = os.environ.get('HOSTPARITY_ANCHOR', os.path.join(CLONE, 'guardian', 'edge-anchor.json'))
+anchor_since = None
+anchor_src = None
+for path_, label in ((ANCHOR, 'guardian/edge-anchor.json'), (STATE, 'session state')):
+    try:
+        v = json.load(open(path_)).get('edge_since')
+        if v:
+            anchor_since, anchor_src = v, label
+            break
+    except Exception:
+        continue
+edge_since = anchor_since
 if sample_edge and not edge_since:
     edge_since = now
+    anchor_src = 'started this run - commit guardian/edge-anchor.json to keep it'
 if not sample_edge:
     edge_since = None
 json.dump({'since': since, 'fields': fields, 'last': now, 'edge_since': edge_since},
           open(STATE, 'w'), indent=1)
+if sample_edge and anchor_since and abs(anchor_since - edge_since) < 1:
+    pass
+elif sample_edge:
+    print('  ANCHOR: edge_since %s is not on the branch yet - guardian/edge-anchor.json should carry'
+          ' {"edge_since": %d} (%sZ)'
+          % (time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(edge_since)), edge_since,
+             time.strftime('%H:%M', time.gmtime(edge_since))))
 if sample_edge and edge_since:
-    print('  edge copy open for %.0f min (since %sZ), %d path(s)'
+    print('  edge copy open for %.0f min (since %sZ, anchor from %s), %d path(s)'
           % ((now - edge_since) / 60.0, time.strftime('%H:%M', time.gmtime(edge_since)),
-             len(sample_edge)))
+             anchor_src or 'session state', len(sample_edge)))
 if fields and not (fields == ['own_origin_edge_copy']):
     mins = (now - since) / 60.0
     print('  divergent for %.0f min (since %sZ) on: %s'
