@@ -22,10 +22,17 @@ UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)'
 # The sentences that assert what the site serves. Exact strings, so a reword shows up as a change
 # rather than passing silently: if one of these disappears the check must be re-read, not trusted.
 CLAIMS = [
-    'downloaded from their own sites and served from this one',
-    'each served from this site',
-    'fetched from the authority that publishes each one and served from this site',
-    'served here and dated',
+    'Most are mirrored here and served from this site',
+    'where the publisher does not allow a copy',
+    'linked to the body that publishes it',
+    'Every official form, dated, and linked to the body that publishes it',
+]
+# A claim about serving copies is honest only when the same page also says where it may not serve
+# one. Rewording alone must not turn a contradiction into a pass, so the qualifier is required: a
+# page that drops it is contradicting again, and a page that keeps it is describing what it does.
+QUALIFIERS = [
+    'where the publisher does not allow a copy',
+    "where a publisher's terms do not allow a copy",
 ]
 COUNTER = re.compile(r"(\d+)\s+documents\s+·\s+(\d+)\s+verified(?:\s+·\s+(\d+)\s+open on the publisher's site)?")
 
@@ -75,6 +82,7 @@ def check(host, base, path, parser):
     mirrored = sum(1 for r in rows if r['mirrored'])
     not_mirrored = len(rows) - mirrored
     claims = [c for c in CLAIMS if c in plain]
+    qualified = any(q in plain for q in QUALIFIERS)
     m = COUNTER.search(plain)
     counter = None
     if m:
@@ -82,8 +90,9 @@ def check(host, base, path, parser):
                    'open_on_publisher': int(m.group(3)) if m.group(3) else None}
     problems = []
     # A header saying every document is served here, against rows that are not, is the 14 Dec bug.
-    if claims and not_mirrored:
-        problems.append('%d of %d rows are not served from this site while the page claims "%s"'
+    if claims and not_mirrored and not qualified:
+        problems.append('%d of %d rows are not served from this site while the page claims "%s" '
+                        'and does not say where a copy may not be served'
                         % (not_mirrored, len(rows), claims[0]))
     if counter and counter['documents'] != len(rows):
         problems.append('counter says %d documents, the page carries %d rows'
@@ -93,7 +102,8 @@ def check(host, base, path, parser):
         problems.append("counter says %d open on the publisher's site, %d rows are not mirrored"
                         % (counter['open_on_publisher'], not_mirrored))
     return {'host': host, 'path': path, 'status': st, 'rows': len(rows), 'mirrored': mirrored,
-            'not_mirrored': not_mirrored, 'claims': claims, 'counter': counter,
+            'not_mirrored': not_mirrored, 'claims': claims, 'qualified': qualified,
+            'counter': counter,
             'verdict': 'CONTRADICTS' if problems else 'CONSISTENT', 'problems': problems}
 
 
