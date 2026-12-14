@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T10:56:58+00:00",
+  "generated_at": "2026-12-14T11:06:02+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -1735,8 +1735,8 @@
       "stage_checked": "2026-12-12",
       "last_checked": "2026-12-14",
       "source_checked": "2026-12-14",
-      "check_status": "verified",
-      "check_note": "",
+      "check_status": "blocked",
+      "check_note": "HTTP 503 to an automated request",
       "hand_note": "Read 2026-12-12. The page gives the application window in the Hijri and the Gregorian calendar and the card uses the Gregorian closing date. It states no minimum school average for a full scholarship; the weighted percentages it prints are for the internal, partial scholarships.",
       "link_state": "live",
       "link_checked": "2026-12-14",
@@ -1792,22 +1792,22 @@
     }
   ],
   "sweep": {
-    "at": "2026-12-14T10:56:58+00:00",
+    "at": "2026-12-14T11:06:02+00:00",
     "entries": 42,
-    "verified": 18,
+    "verified": 17,
     "no_date": 15,
-    "blocked": 6,
+    "blocked": 7,
     "unreachable": 2,
     "unparsed": 1,
     "date_mismatch": 0,
     "quote_missing": 0,
-    "unverified": 9,
+    "unverified": 10,
     "held_out_unfunded": 15,
     "stale": 0,
     "by": "feeds refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-14T09:31:32+00:00",
+      "at": "2026-12-14T10:56:58+00:00",
       "verified": 18,
       "no_date": 15,
       "blocked": 6,
