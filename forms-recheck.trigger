@@ -3,3 +3,4 @@ dispatched 2026-12-14T03:36:40+02:00 by the 03:00 daily refresh, because the liv
 dispatched 2026-12-14T13:25:27+02:00 by the documents swap: the seven publisher-only rows need the forms manifest to stop naming their mirror files, which now have no download.
 dispatched 2026-12-14T14:49:37+02:00 by the documents swap: the forms manifest still names four mirror files whose rows are publisher-only, and the previous dispatch commit claimed a trigger change it did not carry.
 dispatched 2026-12-14T20:44:01+02:00 by the deploy lane: the last two trigger runs failed on the since-fixed link_only gate and nothing has been dispatched since; this checks the fixed gate and the corrected template under a scheduled-shape run.
+dispatched 2026-12-14T20:56:27+02:00 by the deploy lane: exercise the cadence-claim logic under a real run.
