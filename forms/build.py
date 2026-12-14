@@ -477,10 +477,20 @@ def stage_emit():
     # that produced the result, not the moment this ran. A bare emit after a stale probe must
     # not re-date every row.
     vts = probe.get('at') or ts
-    # What the page prints as "last sweep": the probe's own time when there is one, otherwise the
-    # newest verification already in state. A build with no probe must not claim a sweep it never ran.
-    probe_at = probe.get('at') or max((d.get('last_verified') or '' for d in st['documents'].values()),
-                                      default='') or ts
+    # What the page prints as "last sweep": a probe's own time or the newest probe already on record,
+    # and nothing else. The old final `or ts` let an emit with no probe date the page from its own
+    # clock - on 13 December the manifest said 2026-12-09T01:12:20Z against a newest probe of
+    # 2026-12-08T10:35:10Z, and the publish audit noted it on every publish until the note was
+    # wallpaper. With no probe the field is empty and the page prints no sweep time, which is true.
+    # Same change as documents/build.py, and the manifest says which of the two it used.
+    recorded_probes = [v.get('last_probe') for v in st['documents'].values() if v.get('last_probe')]
+    if probe.get('at'):
+        probe_at, probe_source = probe['at'], 'probe'
+    elif recorded_probes:
+        probe_at, probe_source = max(recorded_probes), 'recorded'
+    else:
+        probe_at, probe_source = max((d.get('last_verified') or '' for d in st['documents'].values()),
+                                     default=''), 'verified'
     age = (datetime.datetime.now(datetime.timezone.utc)
            - datetime.datetime.fromisoformat(vts)).total_seconds() / 3600 if probe.get('at') else None
     if age is not None and age > PROBE_STALE_HOURS:
@@ -639,7 +649,16 @@ def stage_emit():
     ids = [e['id'] for e in entries]
     if len(ids) != len(set(ids)):
         raise SystemExit('duplicate document ids in the manifest')
-    bad = [e['id'] for e in entries if e['status'] in ('ok',) and not e['download']]
+    # A row the documents collector has taken out of the mirror is ok without a download here: its
+    # link goes to the publisher, which is the whole point of link_only. Everything else that is ok
+    # must name a file this repository serves, which is what this check was written for. Without the
+    # first clause the collector refused to write a manifest at all, so the sweep failed before its
+    # commit and the job went silent - a gate that was right about the old world and wrong about the
+    # new one.
+    pub_only = publisher_only_prefixes()
+    bad = [e['id'] for e in entries
+           if e['status'] in ('ok',) and not e['download']
+           and (e.get('sha256') or '')[:16] not in pub_only]
     if bad:
         raise SystemExit(f'{len(bad)} rows are ok but have no file: {bad[:5]}')
     missing_meta = [e['id'] for e in entries if not (e['first_seen'] and e['last_verified'])]
@@ -657,22 +676,10 @@ def stage_emit():
         raise SystemExit(f'counts do not add up: {accounted} rows against {len(entries)} documents '
                          f'({counts})')
 
-    fp = hashlib.sha256(json.dumps([(d.get("id"), d.get("sha256"), d.get("status"))
-                                   for d in sorted(entries, key=lambda x: str(x.get("id")))],
-                                  sort_keys=True).encode()).hexdigest()
-    # "last checked" is when this sweep ran; "last change" is when the set a reader sees last
-    # moved. They are different facts and the page used to print only the second one under a
-    # word that read like the first: on 12 Dec /forms/ said 9 Dec while the publisher had been
-    # checked that morning. A build that re-stamped every sweep would have said "today" over a
-    # mirror unchanged since the 9th, which is the same lie pointing the other way.
-    if st.get("last_change_fp") != fp:
-        st["last_change"] = ts
-        st["last_change_fp"] = fp
-    last_change = st.get("last_change") or ts
     manifest = dict(
         generated_at=ts,
         probe_at=probe_at,
-        last_change=last_change,
+        probe_source=probe_source,
         policy=dict(recheck_hours=5, confirm_sweeps=CONFIRM_SWEEPS,
                     unverified_after=UNVERIFIED_AFTER,
                     changed='removed at once, restored when the new version survives a sweep'),
@@ -921,10 +928,13 @@ def render_page(m):
         f'<span class="fg-detail">{esc(e.get("detail"))}</span></li>'
         for e in m['log'][:24])
 
+    # The sweep segment is dropped when there is no probe; the counts are not. Written as two
+    # expressions because a trailing conditional on one long concatenation would blank the whole
+    # stamp, which is what the first version of this change did.
+    sweep = f' · last sweep {when(m["probe_at"])}' if m.get('probe_at') else ''
     stamp = (f'{total} documents · {ok} verified · {unver} awaiting re-check · '
-             f'{changed} taken down · {removed} removed at the publisher · {retired} retired editions · '
-             f'last checked {when(m.get("probe_at") or m["generated_at"])}'
-             f' · last change {when(m.get("last_change") or m["generated_at"])}')
+             f'{changed} taken down · {removed} removed at the publisher · {retired} retired editions'
+             + sweep)
 
     return '''<!doctype html>
 <html lang="en">
@@ -932,15 +942,15 @@ def render_page(m):
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0f766e" />
-<link rel="icon" type="image/svg+xml" href="/nursegulf/favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="https://nursegulf.pages.dev/favicon.svg" />
 <title>Official forms and documents, mirrored and re-checked · NurseGulf</title>
 <meta name="description" content="Every official form and document on the Saudi SNLE and US NCLEX paths, served from NurseGulf with the date it was last verified and a link to the body that publishes it. Re-checked every five hours." />
-<link rel="canonical" href="/nursegulf/forms/" />
+<link rel="canonical" href="https://nursegulf.pages.dev/forms/" />
 <link rel="stylesheet" href="''' + site_stylesheet() + '''" />
-<link rel="stylesheet" href="/nursegulf/forms/forms.css" />
+<link rel="stylesheet" href="https://nursegulf.pages.dev/forms/forms.css" />
 </head>
 <body>
-<nav class="pw-snav" aria-label="Pathways"><a class="pw-snav-brand" href="/nursegulf/">NurseGulf</a><span class="pw-snav-links"><a href="/nursegulf/pathways/">Pathways</a><a href="/nursegulf/pathway/egypt/">The Egyptian paperwork</a><a href="/nursegulf/pathway/snle/">Saudi SNLE</a><a href="/nursegulf/pathway/nclex/">US NCLEX-RN</a><a href="/nursegulf/pathway/india/">Sitting the NCLEX in India</a><a href="/nursegulf/forms/" aria-current="page">Official forms</a></span></nav>
+<nav class="pw-snav" aria-label="Pathways"><a class="pw-snav-brand" href="https://nursegulf.pages.dev/">NurseGulf</a><span class="pw-snav-links"><a href="https://nursegulf.pages.dev/pathways/">Pathways</a><a href="https://nursegulf.pages.dev/pathway/egypt/">The Egyptian paperwork</a><a href="https://nursegulf.pages.dev/pathway/snle/">Saudi SNLE</a><a href="https://nursegulf.pages.dev/pathway/nclex/">US NCLEX-RN</a><a href="https://nursegulf.pages.dev/pathway/india/">Sitting the NCLEX in India</a><a href="https://nursegulf.pages.dev/forms/" aria-current="page">Official forms</a></span></nav>
 <div class="pw">
 <header class="pw-head">
 <span class="pw-kicker">Official forms</span>
