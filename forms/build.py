@@ -62,10 +62,13 @@ def publisher_only_prefixes():
         with open(DOCS_STATE, encoding='utf-8') as f:
             state = json.load(f).get('documents', {})
     except (OSError, ValueError) as e:
-        print('forms: cannot read the documents catalogue (%s); no link_only hashes known, so a '
-              'download is named only when the mirror file is there' % e.__class__.__name__,
-              file=sys.stderr)
-        return set()
+        # Fail closed, and fail here rather than at import. Whether a document is link-only decides
+        # whether this page may name a file at all, so an unreadable catalogue is not "no exemptions
+        # known" - it is "we cannot tell which rows the mirror has stopped serving", and guessing
+        # either way is worse than refusing. The run says why and writes nothing.
+        raise SystemExit('forms: cannot read the documents catalogue (%s); refusing to write a '
+                         'manifest, because whether a row is link_only cannot be known without it'
+                         % e.__class__.__name__)
     out = set()
     for r in rows:
         if not r.get('link_only'):
