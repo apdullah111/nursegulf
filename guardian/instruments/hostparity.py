@@ -323,13 +323,26 @@ if fields and st.get('fields') == fields and st.get('since'):
     since = st['since']
 else:
     since = now if fields else None
-json.dump({'since': since, 'fields': fields, 'last': now}, open(STATE, 'w'), indent=1)
-if fields:
+# The edge duration is anchored to when the edge state first appeared, and kept until it clears.
+# Keying it to the field list meant a cosmetic change to the list reset the clock: on 14 Dec the
+# edge copy read 31 minutes against a real 111, which understates a rights exposure by exactly the
+# amount of time the number exists to measure. EDGE -> CLOSED -> EDGE is a new exposure and starts
+# again; a wording change is not.
+edge_since = st.get('edge_since')
+if sample_edge and not edge_since:
+    edge_since = now
+if not sample_edge:
+    edge_since = None
+json.dump({'since': since, 'fields': fields, 'last': now, 'edge_since': edge_since},
+          open(STATE, 'w'), indent=1)
+if sample_edge and edge_since:
+    print('  edge copy open for %.0f min (since %sZ), %d path(s)'
+          % ((now - edge_since) / 60.0, time.strftime('%H:%M', time.gmtime(edge_since)),
+             len(sample_edge)))
+if fields and not (fields == ['own_origin_edge_copy']):
     mins = (now - since) / 60.0
-    edge_only = fields == ['own_origin_edge_copy']
-    print('  %s for %.0f min (since %sZ) on: %s'
-          % ('edge copy open' if edge_only else 'divergent', mins,
-             time.strftime('%H:%M', time.gmtime(since)), ', '.join(fields)))
+    print('  divergent for %.0f min (since %sZ) on: %s'
+          % (mins, time.strftime('%H:%M', time.gmtime(since)), ', '.join(fields)))
     # Only the fields a publish moves can be "stale rather than lagging". own_origin_pdfs diverges
     # until the document swap lands and has nothing to do with publish timing, so a hint fired on it
     # would be wrong every cycle and would teach everyone to skip the line.

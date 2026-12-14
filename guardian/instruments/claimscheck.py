@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""claimscheck.py - do the pages that claim what this site hosts still tell the truth?
+
+Two served pages make a hosting claim: /forms/ and /documents/. Both say the documents are served
+from this site, and both carry a counter line. On 14 Dec 2026 that claim went from true to false
+without anything being added: four documents were correctly made link-only by the swap, the row
+labels were updated to say "Not mirrored", and the page headers kept saying "each served from this
+site". A reader sees the row and the header arguing with each other.
+
+So the check is narrow on purpose: read the header sentences, read the counter line, count what the
+rows actually do, and say whether they agree. It is a paragraph to read, not a crawl.
+
+Exit: 0 the headers, counters and rows agree on every page and host; 1 a page contradicts itself;
+3 NOT-RUN (a page did not answer 200).
+"""
+import re, sys, time, urllib.request
+
+HOSTS = [('pages.dev', 'https://nursegulf.pages.dev'),
+         ('github.io', 'https://apdullah111.github.io/nursegulf')]
+UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)'
+
+# The sentences that assert what the site serves. Exact strings, so a reword shows up as a change
+# rather than passing silently: if one of these disappears the check must be re-read, not trusted.
+CLAIMS = [
+    'downloaded from their own sites and served from this one',
+    'each served from this site',
+    'fetched from the authority that publishes each one and served from this site',
+    'served here and dated',
+]
+COUNTER = re.compile(r"(\d+)\s+documents\s+·\s+(\d+)\s+verified(?:\s+·\s+(\d+)\s+open on the publisher's site)?")
+
+
+def get(url):
+    time.sleep(0.15)
+    try:
+        r = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': '*/*'})
+        with urllib.request.urlopen(r, timeout=40) as x:
+            return x.status, x.read().decode('utf-8', 'replace')
+    except Exception:
+        return 0, ''
+
+
+def forms_rows(html):
+    """Document rows carry class fg-row fg-ok. A row is mirrored when it links a PDF on our origin."""
+    out = []
+    for chunk in html.split('class="fg-row')[1:]:
+        if not chunk.startswith(' fg-ok'):
+            continue
+        links = re.findall(r'href="([^"]+\.pdf)"', chunk)
+        own = [l for l in links if '/documents/files/' in l or '/forms/files/' in l]
+        text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', chunk))
+        out.append({'title': text[:60].strip(), 'mirrored': bool(own)})
+    return out
+
+
+def doc_cards(html):
+    out = []
+    for c in re.findall(r'(?s)<article class="doc-card".*?</article>', html):
+        links = re.findall(r'href="([^"]+\.pdf)"', c)
+        own = [l for l in links if '/documents/files/' in l or '/forms/files/' in l]
+        text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', c))
+        out.append({'title': text[:60].strip(), 'mirrored': bool(own)})
+    return out
+
+
+def check(host, base, path, parser):
+    st, html = get(base + path)
+    if st != 200:
+        return {'host': host, 'path': path, 'status': st, 'verdict': 'NOT-RUN'}
+    plain = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', html))
+    # The served HTML writes the apostrophe as an entity in places, so "publisher's site" arrives
+    # broken and the counter's third clause silently fails to match. Normalise before matching.
+    plain = plain.replace('&#x27;', "'").replace('&rsquo;', "'").replace('&amp;', '&')
+    rows = parser(html)
+    mirrored = sum(1 for r in rows if r['mirrored'])
+    not_mirrored = len(rows) - mirrored
+    claims = [c for c in CLAIMS if c in plain]
+    m = COUNTER.search(plain)
+    counter = None
+    if m:
+        counter = {'documents': int(m.group(1)), 'verified': int(m.group(2)),
+                   'open_on_publisher': int(m.group(3)) if m.group(3) else None}
+    problems = []
+    # A header saying every document is served here, against rows that are not, is the 14 Dec bug.
+    if claims and not_mirrored:
+        problems.append('%d of %d rows are not served from this site while the page claims "%s"'
+                        % (not_mirrored, len(rows), claims[0]))
+    if counter and counter['documents'] != len(rows):
+        problems.append('counter says %d documents, the page carries %d rows'
+                        % (counter['documents'], len(rows)))
+    if counter and counter.get('open_on_publisher') is not None \
+            and counter['open_on_publisher'] != not_mirrored:
+        problems.append("counter says %d open on the publisher's site, %d rows are not mirrored"
+                        % (counter['open_on_publisher'], not_mirrored))
+    return {'host': host, 'path': path, 'status': st, 'rows': len(rows), 'mirrored': mirrored,
+            'not_mirrored': not_mirrored, 'claims': claims, 'counter': counter,
+            'verdict': 'CONTRADICTS' if problems else 'CONSISTENT', 'problems': problems}
+
+
+def main():
+    results = [check(h, b, p, f) for h, b in HOSTS for p, f in (('/forms/', forms_rows), ('/documents/', doc_cards))]
+    print('claimscheck: what the pages claim about what this site hosts, read %sZ'
+          % time.strftime('%H:%M:%S', time.gmtime()))
+    bad = 0
+    for r in results:
+        if r['verdict'] == 'NOT-RUN':
+            print('  NOT-RUN %-10s %-12s status %s' % (r['host'], r['path'], r['status']))
+            bad = 3
+            continue
+        print('  %-11s %-10s %-12s rows %d, served here %d, not %d, counter %s'
+              % (r['verdict'], r['host'], r['path'], r['rows'], r['mirrored'], r['not_mirrored'], r['counter']))
+        for p in r['problems']:
+            print('      - %s' % p)
+        if r['verdict'] == 'CONTRADICTS' and bad != 3:
+            bad = 1
+    sys.exit(bad)
+
+
+if __name__ == '__main__':
+    main()
