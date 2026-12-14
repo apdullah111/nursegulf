@@ -113,83 +113,6 @@ def text_of(data):
     return re.sub(r'\s+', ' ', t).strip()
 
 
-SYSTEM_CA = '/etc/ssl/certs/ca-certificates.crt'
-_CHAIN_FIXED = {}
-
-
-def _openssl(args, timeout=25):
-    try:
-        p = subprocess.run(['openssl'] + args, capture_output=True, text=True, timeout=timeout)
-        return p.stdout or ''
-    except (subprocess.SubprocessError, OSError):
-        return ''
-
-
-def repair_chain(url):
-    """Complete a TLS chain the publisher left short.
-
-    Some servers send their leaf certificate and no intermediate, so a script cannot build a path to a
-    root even though a browser can, because a browser fetches the issuer named in the leaf's
-    Authority Information Access extension and a plain curl does not. On 14 December the Texas Board of
-    Nursing's PDF was recorded as unverified for five days for exactly this: the URL answers 200 with
-    %PDF to any client that can complete the chain. This fetches the issuer from AIA, adds it to a copy
-    of the system bundle and hands that to curl as --cacert. Verification stays on: a wrong host name,
-    an expired certificate or a self-signed leaf still fails.
-
-    Returns the path to a CA file, or None when no issuer could be fetched.
-    """
-    host = host_of(url)
-    if host in _CHAIN_FIXED:
-        return _CHAIN_FIXED[host]
-    _CHAIN_FIXED[host] = None
-    pem = _openssl(['s_client', '-connect', f'{host}:443', '-servername', host, '-showcerts'])
-    blocks = re.findall(r'-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----', pem, re.S)
-    if not blocks:
-        return None
-    text = _openssl(['x509', '-noout', '-text'], timeout=15) or ''
-    leaf_text = ''
-    try:
-        leaf_text = subprocess.run(['openssl', 'x509', '-noout', '-text'], input=blocks[0],
-                                   capture_output=True, text=True, timeout=15).stdout
-    except (subprocess.SubprocessError, OSError):
-        return None
-    m = re.search(r'CA Issuers - URI:(\S+)', leaf_text)
-    if not m:
-        return None
-    issuer_url = m.group(1)
-    tid = f"{os.getpid()}.{time.time_ns()}"
-    raw = os.path.join(CACHE, f'issuer.{tid}')
-    p = subprocess.run(['curl', '-sS', '-L', '--max-time', '25', '-o', raw, issuer_url],
-                       capture_output=True, text=True)
-    if p.returncode != 0 or not os.path.exists(raw):
-        return None
-    issuer_pem = _openssl(['x509', '-inform', 'DER', '-outform', 'PEM'], timeout=15) or ''
-    if 'BEGIN CERTIFICATE' not in issuer_pem:
-        try:
-            with open(raw, 'r', encoding='utf-8', errors='replace') as f:
-                issuer_pem = f.read()
-        except OSError:
-            issuer_pem = ''
-    if 'BEGIN CERTIFICATE' not in issuer_pem:
-        # the DER conversion needs the file, not stdin
-        issuer_pem = _openssl(['x509', '-inform', 'DER', '-outform', 'PEM', '-in', raw], timeout=15)
-    if 'BEGIN CERTIFICATE' not in issuer_pem:
-        return None
-    bundle = os.path.join(CACHE, f'ca-{host}.pem')
-    try:
-        with open(SYSTEM_CA, 'r', encoding='utf-8', errors='replace') as f:
-            base = f.read()
-    except OSError:
-        base = ''
-    with open(bundle, 'w', encoding='utf-8') as f:
-        f.write(base)
-        if not base.endswith('\n'):
-            f.write('\n')
-        f.write(issuer_pem.strip() + '\n')
-    _CHAIN_FIXED[host] = bundle
-    return bundle
-
-
 def fetch(url, validators=None, relaxed=False, timeout=45):
     """One GET. Returns a dict; never raises. 304 comes back as status 304 with no body."""
     host = host_of(url)
@@ -227,43 +150,8 @@ def fetch(url, validators=None, relaxed=False, timeout=45):
                 headers[k.strip().lower()] = v.strip()
     except OSError:
         pass
-    if st == 0 and not relaxed and 'SSL' in err:
-        # A short chain is not a broken document. Complete it from AIA and try once more, with
-        # verification still on, before this becomes a failed probe.
-        cafile = repair_chain(url)
-        if cafile:
-            try:
-                p2 = subprocess.run(args[:1] + ['--cacert', cafile] + args[1:] + [url],
-                                    capture_output=True, text=True, timeout=timeout + 15)
-                out2 = (p2.stdout or '').split('\n')
-                st2 = int(out2[0]) if out2 and out2[0].strip().isdigit() else 0
-                if st2 > 0:
-                    st = st2
-                    ct = out2[1] if len(out2) > 1 else ''
-                    size = int(out2[2]) if len(out2) > 2 and out2[2].strip().isdigit() else 0
-                    final = out2[4] if len(out2) > 4 else url
-                    err = ''
-                    headers = {}
-                    try:
-                        for ln in open(hdr, encoding='utf-8', errors='replace'):
-                            if ':' in ln and not ln.startswith('HTTP/'):
-                                k, v = ln.split(':', 1)
-                                headers[k.strip().lower()] = v.strip()
-                    except OSError:
-                        pass
-                    chain = 'repaired from AIA'
-                else:
-                    chain = None
-            except (subprocess.TimeoutExpired, OSError):
-                chain = None
-        else:
-            chain = None
-    else:
-        chain = None
     rec = dict(url=url, status=st, ct=ct.split(';')[0], size=size, final_url=final,
                etag=headers.get('etag'), last_modified=headers.get('last-modified'), err=err)
-    if chain:
-        rec['chain'] = chain
     if st == 200 and size:
         with open(body, 'rb') as f:
             data = f.read()
@@ -632,15 +520,6 @@ def stage_emit():
         # fall back to what we know if there was no probe at all
         if s.get('status') == 'pending' and s.get('sha256'):
             s['status'] = 'ok'
-
-        # Every change of state, in either direction. Without this a row can go from failing to ok and
-        # leave no trace: on 14 December one of the two failing documents recovered and nothing in this
-        # log said which, so the recovery could not be named afterwards. A collector that cannot say
-        # "this was failing and now it is not" cannot tell anyone whether a fix worked.
-        if s.get('status') != status:
-            log('probe-changed', d,
-                f'{status} -> {s.get("status")}' + (f' (probe: {first})' if first else ''),
-                before=status, after=s.get('status'))
 
         # move bytes into place
         want = s.get('sha256')
