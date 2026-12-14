@@ -5,8 +5,12 @@
 #   jobs -> main     as jobs/*.json and jobs/countries/**   (deploy rsync excludes these, so they
 #                                                           survive to github.io)
 #   jobs -> cf-root  as public/jobs/...                     (repo copy; Cloudflare builds it for pages.dev)
-#   cv   -> source   as public/cv/...                       (build input; never main, never cf-root,
-#                                                           because a publish would rsync over cv on main)
+#   cv   -> source AND cf-root as public/cv/...              (source is the build input; cf-root is
+#                                                           what pages.dev actually serves. The old
+#                                                           note said "never cf-root" and cost two
+#                                                           mornings of hand-carrying: 2026-12-13 and
+#                                                           2026-12-14. Never main: a publish would
+#                                                           rsync over cv there.)
 #
 # Rules this script keeps: every push starts from a freshly fetched tip in a throwaway worktree, one
 # commit per branch pushed once, never a force-push, and on a rejected push it fetches and commits on
@@ -53,29 +57,46 @@ push_branch() { # $1 branch, $2 worktree, $3 source dir under branch, $4 label
 
 push_cv() {
   [ "${NG_PUSH_CV:-0}" = "1" ] || { echo "cv: skipped (NG_PUSH_CV not set)"; return 0; }
-  git -C "$SRC" fetch -q origin source || { echo "FAIL fetch source"; return 1; }
-  local wt=/tmp/ng/push-src
-  rm -rf "$wt"; git -C "$SRC" worktree prune >/dev/null 2>&1; git -C "$SRC" worktree add -q -f --detach "$wt" origin/source || { echo "FAIL worktree source"; return 1; }
-  mkdir -p "$wt/public/cv"
-  cp "$REPO"/cv/req-*.json "$wt/public/cv/"
-  # sets.json travels with the files it describes (owner, 2026-12-11). It is the list the page reads
-  # to decide which countries have a set, so a mirror that carried the records and left the list
-  # behind would reintroduce the fault that put it in the build: a list that describes a directory
-  # that has moved on.
-  [ -f "$REPO/cv/sets.json" ] && cp "$REPO/cv/sets.json" "$wt/public/cv/"
-  # The feed's cv/ directory is the truth about which countries have records: a file in the tree
-  # with no counterpart here is a country whose records are gone (Qatar and Oman today), and a
-  # correct header on a file that should not exist is the tidier version of the same fault.
-  for f in "$wt"/public/cv/req-*.json; do
-    [ -e "$f" ] || continue
-    b=$(basename "$f")
-    [ -e "$REPO/cv/$b" ] || { git -C "$wt" rm -q "public/cv/$b"; echo "cv: removed $b (no records behind it)"; }
+  # Both branches, not one (owner, 2026-12-14). This used to push cv to source only, on the belief
+  # that pages.dev builds from source. It does not: pages.dev serves cf-root, so a carry that stopped
+  # at source left the /cv/ page printing yesterday's date - twice, on 13 and 14 December, both times
+  # fixed by hand at 04:35. The routing comment at the top of this file said the same wrong thing.
+  local incoming
+  incoming=$(python3 -c "import glob,json,sys;bs=[(json.load(open(f)).get('built_at') or '') for f in glob.glob(sys.argv[1]+'/cv/req-*.json')];print(max(bs) if bs else '')" "$REPO")
+  [ -n "$incoming" ] || { echo "FAIL cv: no built_at in $REPO/cv/req-*.json"; return 1; }
+  local target rc=0 wt theirs
+  for target in source cf-root; do
+    git -C "$SRC" fetch -q origin "$target" || { echo "FAIL fetch $target"; rc=1; continue; }
+    wt=/tmp/ng/push-cv-$target
+    rm -rf "$wt"; git -C "$SRC" worktree prune >/dev/null 2>&1
+    git -C "$SRC" worktree add -q -f --detach "$wt" "origin/$target" || { echo "FAIL worktree $target"; rc=1; continue; }
+    theirs=$(python3 -c "import glob,json,sys;bs=[(json.load(open(f)).get('built_at') or '') for f in glob.glob(sys.argv[1]+'/public/cv/req-*.json')];print(max(bs) if bs else '')" "$wt")
+    # Never older over newer, the same rule the feeds use.
+    if [ -n "$theirs" ] && [ "$theirs" \> "$incoming" ]; then
+      echo "cv: $target already holds a newer set ($theirs > $incoming); not pushed"
+      continue
+    fi
+    mkdir -p "$wt/public/cv"
+    cp "$REPO"/cv/req-*.json "$wt/public/cv/"
+    # sets.json travels with the files it describes (owner, 2026-12-11): the page reads it to decide
+    # which countries have a set, so a mirror carrying records without it describes a moved directory.
+    [ -f "$REPO/cv/sets.json" ] && cp "$REPO/cv/sets.json" "$wt/public/cv/"
+    # The feed's cv/ directory is the truth about which countries have records.
+    for f in "$wt"/public/cv/req-*.json; do
+      [ -e "$f" ] || continue
+      b=$(basename "$f")
+      [ -e "$REPO/cv/$b" ] || { git -C "$wt" rm -q "public/cv/$b"; echo "cv: removed $b from $target (no records behind it)"; }
+    done
+    if [ -z "$(git -C "$wt" status --porcelain)" ]; then echo "cv: $target nothing to push"; continue; fi
+    git -C "$wt" add public/cv >/dev/null
+    git -C "$wt" commit -q -m "cv: requirement records rebuilt, vocabulary $CV_MD5" || { echo "FAIL commit $target"; rc=1; continue; }
+    if git -C "$wt" push -q origin "HEAD:$target"; then
+      echo "cv: pushed $(git -C "$wt" rev-parse --short HEAD) to $target"
+    else
+      echo "FAIL push $target"; rc=1
+    fi
   done
-  if [ -z "$(git -C "$wt" status --porcelain)" ]; then echo "cv: nothing to push"; return 0; fi
-  git -C "$wt" add public/cv >/dev/null
-  git -C "$wt" commit -q -m "cv: requirement records rebuilt, vocabulary $CV_MD5" || { echo "FAIL commit source"; return 1; }
-  git -C "$wt" push -q origin HEAD:source || { echo "FAIL push source"; return 1; }
-  echo "cv: pushed $(git -C "$wt" rev-parse --short HEAD)"
+  return $rc
 }
 
 fail=0
