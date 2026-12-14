@@ -6,3 +6,4 @@ dispatched 2026-12-14T20:44:01+02:00 by the deploy lane: the last two trigger ru
 dispatched 2026-12-14T20:56:27+02:00 by the deploy lane: exercise the cadence-claim logic under a real run.
 dispatched 2026-12-14T20:58:59+02:00 by the deploy lane: re-sweep to see whether the four Prometric rows were a one-run read from the runner.
 dispatched 2026-12-14T21:04:54+02:00 by the deploy lane: one run to exercise the not-a-PDF guard and regenerate index.html from the cadence patch.
+dispatched 2026-12-14T21:08:57+02:00 by the deploy lane: re-render from the pruned log.
