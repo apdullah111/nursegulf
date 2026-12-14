@@ -16,10 +16,9 @@ def iso(s):
 import os
 REPO=next((c for c in ('/tmp/ngrepo','/tmp/guardian') if os.path.isdir(os.path.join(c,'.git'))), '/tmp/ngrepo')
 def ensure_ref(ref):
-    try:
-        subprocess.run(['git','-C',REPO,'rev-parse','--verify',ref],capture_output=True,timeout=20,check=True)
-    except Exception:
-        subprocess.run(['git','-C',REPO,'fetch','-q','--depth=1','origin','+refs/heads/*:refs/remotes/origin/*'],capture_output=True,timeout=90)
+    # Always fetch. A ref that already exists in the clone is not the tip: on 14 Dec this read a tip
+    # two hours old and turned it into a 103-minute "build clock" that was measuring my own clone.
+    subprocess.run(['git','-C',REPO,'fetch','-q','--depth=1','origin','+refs/heads/*:refs/remotes/origin/*'],capture_output=True,timeout=90)
 def tip(ref):
     ensure_ref(ref)
     try:
@@ -37,11 +36,19 @@ for name,base in HOSTS:
         h=get('%s/?cb=%d'%(base,cb)).decode('utf-8','replace'); m=re.search(r'assets/(index-[A-Za-z0-9_-]+\.js)',h)
         out.append('entry %s (JS only)'%(m.group(1) if m else '?'))
     except Exception as e: out.append('entry unreadable (%s)'%e)
+    try:
+        ds=json.loads(get('%s/deploy-source.json?cb=%d'%(base,cb)).decode())
+        out.append('deploy-source %s written %s (cf-root before: %s)'
+                   %(str(ds.get('source'))[:12], ds.get('written_at'), ds.get('cf_root_before')))
+    except Exception:
+        out.append('deploy-source: not served on this host')
     sha,t=tip(BRANCH[name]); out.append('%s tip %s at %s'%(BRANCH[name],(sha or '?')[:8],t.isoformat() if t else '?'))
     if name=='pages.dev':
         if built and t:
             lag=(built-t).total_seconds()/60.0
-            out.append('DEPLOYMENT: '+('CAUGHT UP (build clock %.1f min after the tip)'%lag if lag>=0 else 'BEHIND the tip by %.1f min'%-lag))
+            out.append('DEPLOYMENT: '+('build clock %.1f min after the tip'%lag if lag>=0 else 'BEHIND the tip by %.1f min'%-lag)
+                       +' - and built_at is a CONTENT clock (when cv/sets.json was generated), not the'
+                        ' deploy time; the deploy time is deploy-source.json written_at')
         else: out.append('DEPLOYMENT: UNKNOWN (no build clock or no tip)')
     else:
         out.append('DEPLOYMENT: UNKNOWN from served bytes - built_at here is the committed value, a content clock')

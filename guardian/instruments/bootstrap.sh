@@ -18,6 +18,7 @@ fi
 # the built tree and the writer tips live on main and cf-root; deployclock and treeband need them
 ( cd "$CLONE" && git fetch -q --depth=1 origin '+refs/heads/*:refs/remotes/origin/*' 2>/dev/null || true )
 INST="$CLONE/guardian/instruments"
+rm -rf /tmp/ng/inst
 mkdir -p /tmp/ng/inst /tmp/mo /tmp/ngrun /tmp/ng/uptime /tmp/ngrun/feeds
 cp "$INST"/* /tmp/ng/inst/
 for f in ex.py hb.py tiles.py acadgroup.py plancheck.py perf.py feedage.py; do
@@ -32,13 +33,19 @@ done
 # MANIFEST: every instrument that must exist. A missing one is reported by name and the script
 # exits non-zero, because an instrument that silently vanishes is how today's eight were lost.
 MANIFEST="deployclock.py edgeprobe.py treeband.py treeband-anchors.json hostdates.py workflows.py
-perfbaseline.py anon401.py creditsread.py licence_scan.py asset_audit3.py dmca.py ivcount.py
+perfbaseline.py anon401.py creditsread.py licence_scan.py asset_audit3.py documents_rights.py hostparity.py deployledger.py dmca.py ivcount.py
 tiles3s.py scholcheck.py probe.sh assetcheck.sh textcheck.js nojs.js measure.js cdp.js sweep.js
 simvitals4.js ivpop.sh feedsnap.sh ex.py hb.py tiles.py acadgroup.py plancheck.py perf.py feedage.py
 count9.py COVERAGE.md edge-population.txt"
 missing=""
 for f in $MANIFEST; do
-  [ -f "/tmp/ng/inst/$f" ] || missing="$missing $f"
+  # check the source, not just the destination: a leftover file from an earlier run would
+  # otherwise make a manifest look complete on a box that restored nothing.
+  if [ -f "$INST/$f" ] || [ -f "$CLONE/guardian/$f" ]; then
+    [ -f "/tmp/ng/inst/$f" ] || missing="$missing $f"
+  else
+    missing="$missing $f"
+  fi
 done
 chmod +x /tmp/ng/inst/*.sh /tmp/ng/inst/*.js /tmp/ng/*.js /tmp/ng/*.sh /tmp/ng/uptime/probe.sh /tmp/ngrun/feedsnap.sh 2>/dev/null || true
 echo "pulled guardian: $(cd "$CLONE" && git log --oneline -1)"
@@ -63,6 +70,9 @@ echo "  python3 /tmp/ng/inst/anon401.py"
 echo "  python3 /tmp/ng/inst/creditsread.py"
 echo "  python3 /tmp/ng/inst/licence_scan.py"
 echo "  python3 /tmp/ng/inst/asset_audit3.py"
+echo "  python3 /tmp/ng/inst/documents_rights.py"
+echo "  python3 /tmp/ng/inst/hostparity.py"
+echo "  python3 /tmp/ng/inst/deployledger.py"
 if [ -n "$missing" ]; then
   echo "NOT-RESTORED:$missing"
   echo "These are not on the guardian branch yet, so a fresh box does not get them. Nothing here is"
