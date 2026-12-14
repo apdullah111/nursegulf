@@ -539,16 +539,27 @@ export function useAccountPhase(): 'unknown' | 'out' | 'in' {
   const [phase, setPhase] = useState<'unknown' | 'out' | 'in'>('unknown');
   useEffect(() => {
     let alive = true;
+    let asked = false;
     const read = () => {
       const a = (window as any).NurseGulfAuth;
-      if (!a || typeof a.phase !== 'function') return;
+      if (!a || typeof a.phase !== 'function') return false;
       const p = a.phase();
       if (alive) setPhase(p === 'in' ? 'in' : p === 'out' ? 'out' : 'unknown');
+      return true;
     };
-    read();
-    const load = (window as any).__ngLoadAuth;
-    if (load) { try { load().then(read).catch(() => {}); } catch { /* no layer */ } }
-    const t = setInterval(read, 800);
+    /* The account layer arms itself lazily: on a page where nothing has asked for it, the script is
+       in the document and window.NurseGulfAuth is still undefined. Reading the phase once on mount
+       therefore answered "unknown" for every signed-out reader, which is how the first version of
+       this fix rendered nothing. So ask for the layer, and keep asking while it has not appeared. */
+    const kick = () => {
+      if (read() || asked) return;
+      const load = (window as any).__ngLoadAuth;
+      if (typeof load !== 'function') return;
+      asked = true;
+      try { load().then(() => { asked = false; read(); }).catch(() => { asked = false; }); } catch { asked = false; }
+    };
+    kick();
+    const t = setInterval(kick, 700);
     return () => { alive = false; clearInterval(t); };
   }, []);
   return phase;

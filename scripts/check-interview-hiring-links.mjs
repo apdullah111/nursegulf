@@ -8,7 +8,7 @@
 //
 // Each link is classified:
 //   ok          2xx, and the page it lands on mentions hiring in English or Arabic
-//   blocked     401, 403, 406, 429 or a bot-challenge page. Not broken: a person gets through where a
+//   blocked     401, 403, 405, 406, 451, 503 or a bot-challenge page. Not broken: a person gets through where a
 //               script does not, and the record should say so rather than the URL being churned
 //   broken      404 or 410, a redirect to the site root when the recorded URL pointed deeper, or a
 //               2xx page with no hiring words on it. These are defects on the card and fail the build
@@ -31,7 +31,8 @@ const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/6
   + '(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TIMEOUT_MS = 25000;
 const HIRING_WORDS = ['nurs', 'vacanc', 'career', 'recruit', 'apply', 'وظائف', 'توظيف', 'التوظيف', 'شاغر'];
-const BLOCK_CODES = new Set([401, 403, 406, 429, 451, 503]);
+/* 429 is not a refusal by the host, it is this probe asking too often; it fails rather than pinning. */
+const BLOCK_CODES = new Set([401, 403, 406, 451, 503]);
 /* The host did not answer. 52x is Cloudflare's family for an origin that timed out or dropped the
    connection, 502 and 504 are the same fact from another proxy. None of them is evidence that the
    page is gone, so none of them is a dead link. */
@@ -214,7 +215,55 @@ if (PLANT) {
 const results = [];
 for (const t of targets) results.push({ ...t, ...(await check(t.url)) });
 
+/* Pins: the same record the listing check reads, not a second copy of it.
+ *
+ * A host that refuses this network answers every path the same way - on 14 December kfmc answered
+ * HTTP 405 to the homepage, to both /en/JoinUs spellings and to the careers page, to a browser
+ * user-agent and to curl alike - and the listing check already records exactly that. A link a person
+ * can open and a script cannot is a fact about this network, not about the card, so it is recorded
+ * rather than failed. The limits are what keep this from being a way to silence a guard:
+ *   - a pin covers one card id and one exact URL; change the URL and the pin stops applying;
+ *   - only a refusal is pinnable (401/403/405/406/451/503, a 52x origin timeout, or no answer at
+ *     all). A 404 or a 410 still fails the build with the pin in place, because that is the host
+ *     saying the page is gone;
+ *   - it expires on a date, and hiring pins expire in thirty days rather than six months, because a
+ *     careers page is what a nurse clicks to apply;
+ *   - the output says RECORDED, never ok, and the summary counts it separately, so a green build
+ *     cannot be read as "every hiring link verified".
+ */
+const PINS = 'scripts/listing-links-script-unreadable.json';
+const REFUSAL_CODES = new Set([401, 403, 405, 406, 451, 503]);
+let pinFile = { links: [] };
+try { pinFile = JSON.parse(fs.readFileSync(PINS, 'utf8')); } catch { /* no pins is a valid state */ }
+const hiringPins = (pinFile.links || []).filter((p) => p.field === 'hiring');
+const pinNotes = [];
+for (const r of results) {
+  const pin = hiringPins.find((p) => p.id === r.id && p.url === r.url);
+  if (!pin) continue;
+  if (pin.recheck_after && Date.parse(pin.recheck_after) < Date.now()) {
+    pinNotes.push(`${r.id}: the pin expired on ${pin.recheck_after} and no longer covers this link`);
+    continue;
+  }
+  /* Read the code out of the reason, not out of a field that may be absent: a missing status must
+     never read as "no answer", because that turned a planted 404 behind a pin into a RECORDED line
+     and the check exited 0 on it. Refusal means the host answered with a refusal code, or did not
+     answer at all - never "we do not know what it said". */
+  const why = String(r.why || '');
+  const m = why.match(/HTTP (\d{3})/);
+  const st = m ? Number(m[1]) : 0;
+  const refusal = r.state === 'unreachable' || r.state === 'blocked' || r.state === 'unreadable'
+    || (r.state === 'broken' && st > 0 && (REFUSAL_CODES.has(st) || UNREACHABLE_CODES.has(st)));
+  if (!refusal) {
+    pinNotes.push(`${r.id}: the pin does not cover HTTP ${st} - only a refusal is pinnable, so this stays a failure`);
+    continue;
+  }
+  r.pinned = pin;
+  r.recordedState = r.state;
+  r.state = 'recorded';
+}
+
 const ok = results.filter((r) => r.state === 'ok');
+const recorded = results.filter((r) => r.state === 'recorded');
 const blocked = results.filter((r) => r.state === 'blocked');
 const unreadable = results.filter((r) => r.state === 'unreadable');
 const broken = results.filter((r) => r.state === 'broken' && r.asserts);
@@ -222,10 +271,12 @@ const unreachable = results.filter((r) => r.state === 'unreachable');
 const profile = results.filter((r) => !r.asserts);
 
 for (const r of results) {
-  const tag = !r.asserts ? 'PROFILE' : r.state === 'ok' ? 'ok     ' : r.state === 'blocked' ? 'BLOCKED' : r.state === 'unreadable' ? 'UNREAD ' : r.state === 'unreachable' ? 'UNREACH' : 'BROKEN ';
+  const tag = !r.asserts ? 'PROFILE' : r.state === 'ok' ? 'ok     ' : r.state === 'recorded' ? 'RECORDED' : r.state === 'blocked' ? 'BLOCKED' : r.state === 'unreadable' ? 'UNREAD ' : r.state === 'unreachable' ? 'UNREACH' : 'BROKEN ';
   console.log(`${tag} ${r.id.padEnd(14)} ${r.why.padEnd(70)} ${r.final || r.url}`);
 }
-console.log(`interview-hiring-links: ${results.length} link(s): ${ok.length} ok, ${blocked.length} blocked, ${unreadable.length} unreadable, ${unreachable.length} unreachable, ${broken.length} broken, ${profile.length} profile-only (not a careers page, not asserted on)`);
+console.log(`interview-hiring-links: ${results.length} link(s): ${ok.length} verified by this run, ${recorded.length} recorded by hand and NOT verified by a script, ${blocked.length} blocked, ${unreadable.length} unreadable, ${unreachable.length} unreachable, ${broken.length} broken, ${profile.length} profile-only (not a careers page, not asserted on)`);
+for (const r of recorded) console.log(`  recorded: ${r.id} ${r.url} - ${r.pinned.why} (read ${r.pinned.read_at}, pin expires ${r.pinned.recheck_after})`);
+for (const n of pinNotes) console.log(`  pin note: ${n}`);
 
 if (planted) {
   const hit = results.find((r) => r.id === planted.id);
