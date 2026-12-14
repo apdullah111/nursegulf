@@ -480,6 +480,24 @@ export type CertificateStanding = {
  * Only bodies the file itself names are ever printed. No body is inferred from a provider's
  * reputation, and "ANCC" appears only when the row's own accredited_by field says ANCC.
  */
+/* The row's accredited_by is written for us, not for a reader. It names the body, says who listed it,
+   and sometimes carries the platform's own wording after a semicolon. This turns that into one plain
+   sentence for the card.
+   On 14 December the card printed the raw field after a sentence that had already named the issuer, so
+   a reader read the same clause twice, once of them ending "...as CNE-accredited issues it." - a
+   template joining a value onto a sentence that had already finished - and the second copy was
+   introduced with "The file names an accreditation in the row's own words", which is our plumbing on
+   a page a nursing student reads. One sentence, the body named, the accreditation described. */
+function plainAccreditation(by: string, provider: string): string {
+  const parts = by.split(';').map((s) => s.trim()).filter(Boolean);
+  const head = (parts[0] || '').replace(/\s*\(as listed by the platform\)\s*$/i, '').trim() || provider;
+  const qualifier = parts.slice(1).join(' ').replace(/\.+$/, '').trim();
+  if (!qualifier) return `${head} accredits it.`;
+  /* A clause that starts in lower case joins the same sentence; one that starts with a capital keeps
+     its own, so a proper noun is never lowercased to fit a template. */
+  return /^[a-z]/.test(qualifier) ? `${head} accredits it, and ${qualifier}.` : `${head} accredits it. ${qualifier}.`;
+}
+
 export function certificateStanding(row: {
   accreditedBy: string;
   certificate: string;
@@ -527,7 +545,7 @@ export function certificateStanding(row: {
   return {
     kind: 'accredited',
     label: 'Accredited provider',
-    sentence: `${issuerName(by) || row.provider} issues it. The file names an accreditation in the row's own words: ${by}.`,
+    sentence: plainAccreditation(by, row.provider),
   };
 }
 
