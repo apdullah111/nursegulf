@@ -65,7 +65,10 @@ jobs:
         python-version: '3.12'
     - name: re-resolve every course source
       run: python3 scripts/courses_refresh.py --file courses/index.json | tee /tmp/sweep.txt
-    - name: re-embed the feed in the page
+    # The page is not this job's output. courses/index.html is a build artefact carrying hashed asset
+    # names and prerendered markup that only a publish can produce for the build it serves. While this
+    # job wrote it too, three publishes on 14 December stopped on the same conflict. One writer: the
+    # publish. The script that did it is deleted from the tree.
     - name: commit main when a reader would see a difference
       id: commit
       run: "set -euo pipefail\ngit config user.name \"nursegulf courses bot\"\ngit config user.email \"courses-bot@users.noreply.github.com\"\ngit add courses/index.json\nif git diff --cached\
