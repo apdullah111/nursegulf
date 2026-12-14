@@ -216,3 +216,42 @@ That decides the question in one direction and leaves the other open:
   a page that currently costs nothing.
 - **Until then** `forms/index.html` is served as a static page with its own `pw-snav`. It works, it is
   crawlable, and the only thing missing is the shell.
+
+## The cadence claim is earned, not asserted
+
+The note under the tables used to say, unconditionally, that the files are re-checked every five
+hours. On 14 December the scheduler stopped for ten hours and the page went on promising it, while
+the stamp read `last sweep 14 Dec 2026` and could not tell a sweep five minutes old from one fourteen
+hours old. `build.py` now does both halves properly:
+
+- the stamp carries a UTC time as well as a date;
+- the five-hour sentence is printed only while the previous completed read is within
+  `PROMISE_HOURS` plus `PROMISE_SLACK_HOURS` of the read this run made. Otherwise the note names the
+  last completed check with its UTC time and claims no cadence at all.
+
+`prev_read_at` is the newest `last_verified` in `state.json` as loaded, before the run overwrites it.
+It is written into `manifest.json` so the decision can be read without reading the code.
+
+Prove both states before you trust it. No network and no fabricated probe are needed, because with no
+`cache/probe.json` the emit falls back to the recorded probe dates:
+
+    cd forms
+    cp state.json /tmp/state.keep.json
+    python3 - <<'EOF'
+    import json
+    s = json.load(open('state.json'))
+    for v in s['documents'].values():
+        v['last_verified'] = '2026-12-01T00:00:00+00:00'
+    json.dump(s, open('state.json','w'))
+    EOF
+    python3 build.py emit
+    grep -c 'Files are re-checked every five hours' index.html   # expect 0
+    grep -o 'The last completed re-check of these files was on [^.]*\.' index.html
+    cp /tmp/state.keep.json state.json
+    python3 build.py emit
+    grep -c 'Files are re-checked every five hours' index.html   # expect 1
+    git checkout -- index.html manifest.json state.json
+
+A run that only ever shows one of the two states has not tested this. The same sentence still appears
+in `documents/build.py` and on `/documents/`, and in the built `assets/Documents-*.js` chunks, which
+have not been given the same treatment.

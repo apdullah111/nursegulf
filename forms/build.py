@@ -112,6 +112,14 @@ BLOCKED = (401, 403, 406, 429, 451, 503)
 UNVERIFIED_AFTER = 3      # consecutive transient failures before the row is marked unverified
 CONFIRM_SWEEPS = 2        # a new hash must survive this many sweeps before it is adopted
 PROBE_STALE_HOURS = 6
+
+# The page promises a five-hour re-check. The cron fires at minute 23 of every fifth hour and
+# GitHub starts scheduled runs minutes late, so a sweep that lands within an hour of its slot
+# still keeps that promise. Beyond it the page stops claiming a cadence and names the last
+# completed check instead: on 14 Dec the scheduler stopped for ten hours while the page went on
+# promising five hours, and a date with no time on it could not show the difference.
+PROMISE_HOURS = 5
+PROMISE_SLACK_HOURS = 1
 CHALLENGE = ('just a moment', 'cf-browser-verification', 'attention required', 'access denied',
              'request unsuccessful', 'enable javascript and cookies')
 
@@ -487,13 +495,16 @@ def stage_emit():
     # wallpaper. With no probe the field is empty and the page prints no sweep time, which is true.
     # Same change as documents/build.py, and the manifest says which of the two it used.
     recorded_probes = [v.get('last_probe') for v in st['documents'].values() if v.get('last_probe')]
+    # When the files were last actually read, taken before this run's probe overwrites it. The page
+    # needs it to decide whether it has earned the right to claim a cadence: without it the sentence
+    # is an assertion about the schedule rather than a statement about what happened.
+    prev_read_at = max((v.get('last_verified') or '' for v in st['documents'].values()), default='')
     if probe.get('at'):
         probe_at, probe_source = probe['at'], 'probe'
     elif recorded_probes:
         probe_at, probe_source = max(recorded_probes), 'recorded'
     else:
-        probe_at, probe_source = max((d.get('last_verified') or '' for d in st['documents'].values()),
-                                     default=''), 'verified'
+        probe_at, probe_source = prev_read_at, 'verified'
     age = (datetime.datetime.now(datetime.timezone.utc)
            - datetime.datetime.fromisoformat(vts)).total_seconds() / 3600 if probe.get('at') else None
     if age is not None and age > PROBE_STALE_HOURS:
@@ -682,6 +693,7 @@ def stage_emit():
     manifest = dict(
         generated_at=ts,
         probe_at=probe_at,
+        prev_read_at=prev_read_at,
         probe_source=probe_source,
         policy=dict(recheck_hours=5, confirm_sweeps=CONFIRM_SWEEPS,
                     unverified_after=UNVERIFIED_AFTER,
@@ -744,6 +756,22 @@ def when(iso):
         return d.strftime('%-d %b %Y')
     except Exception:
         return iso[:10]
+
+
+def when_utc(iso):
+    """A stored ISO datetime as '14 Dec 2026, 18:44 UTC'.
+
+    The page carries times as well as dates because a date alone cannot distinguish a sweep five
+    minutes old from one fourteen hours old, which is exactly the state 14 Dec put it in."""
+    if not iso:
+        return 'never'
+    try:
+        d = datetime.datetime.fromisoformat(iso.replace('Z', '+00:00'))
+    except Exception:
+        return iso[:10]
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=datetime.timezone.utc)
+    return d.astimezone(datetime.timezone.utc).strftime('%-d %b %Y, %H:%M UTC')
 
 
 FMT_LABEL = {'pdf-print': 'PDF · print & sign', 'pdf-read': 'PDF · reference',
@@ -854,6 +882,25 @@ def site_stylesheet():
     return '/nursegulf/assets/index-DEg-at43.css'
 
 
+NOTE_KEPT = ('Files are re-checked every five hours with conditional requests, so an unchanged '
+             'file costs almost nothing to verify. A file that changes at the publisher is removed '
+             'from this page at once and stays down until the new version has survived a whole '
+             'sweep; a publisher that merely refuses automated checks (403 or 429, which several '
+             'government sites do to anything that is not a browser) never takes a file down, and '
+             "the date shown is the last time we did read it. Nothing here replaces the publisher's "
+             'own page.')
+
+# Used when the previous completed read is older than the promise: it names the last completed
+# check with its UTC time, and claims no cadence at all.
+NOTE_MISSED = ('The last completed re-check of these files was on {read}. The scheduled re-check had '
+               'not completed since {prev}, so this page makes no claim about how often the files '
+               'are checked. A file that changes at the publisher is removed from this page at once '
+               'and stays down until the new version has survived a whole sweep; a publisher that '
+               'merely refuses automated checks (403 or 429, which several government sites do to '
+               'anything that is not a browser) never takes a file down, and the date shown is the '
+               "last time we did read it. Nothing here replaces the publisher's own page.")
+
+
 def render_page(m):
     docs = list(m['documents'])
     pages = list(m['pages'])
@@ -935,7 +982,23 @@ def render_page(m):
     # The sweep segment is dropped when there is no probe; the counts are not. Written as two
     # expressions because a trailing conditional on one long concatenation would blank the whole
     # stamp, which is what the first version of this change did.
-    sweep = f' · last sweep {when(m["probe_at"])}' if m.get('probe_at') else ''
+    # The cadence claim is earned by evidence rather than asserted: it stands only while the
+    # previous completed read is inside the promise. Anything else, including a manifest with no
+    # previous read to point at, gets the honest line and no promise.
+    read_at = m.get('probe_at') or ''
+    prev_at = m.get('prev_read_at') or ''
+    kept = False
+    if read_at and prev_at:
+        try:
+            gap = (datetime.datetime.fromisoformat(read_at.replace('Z', '+00:00'))
+                   - datetime.datetime.fromisoformat(prev_at.replace('Z', '+00:00')))
+            kept = gap.total_seconds() <= (PROMISE_HOURS + PROMISE_SLACK_HOURS) * 3600
+        except Exception:
+            kept = False
+    note = NOTE_KEPT if kept else NOTE_MISSED.format(read=when_utc(read_at), prev=when_utc(prev_at))
+    meta_tail = ('Re-checked every five hours.' if kept
+                 else f'Last re-checked {when_utc(read_at)}.')
+    sweep = f' · last sweep {when_utc(m["probe_at"])}' if m.get('probe_at') else ''
     stamp = (f'{total} documents · {ok} verified · {unver} awaiting re-check · '
              f'{changed} taken down · {removed} removed at the publisher · {retired} retired editions'
              + sweep)
@@ -948,7 +1011,7 @@ def render_page(m):
 <meta name="theme-color" content="#0f766e" />
 <link rel="icon" type="image/svg+xml" href="https://nursegulf.pages.dev/favicon.svg" />
 <title>Official forms and documents, mirrored and re-checked · NurseGulf</title>
-<meta name="description" content="Every official form and document on the Saudi SNLE and US NCLEX paths, served from NurseGulf or linked to the body that publishes it where the publisher does not allow a copy, with the date it was last verified. Re-checked every five hours." />
+<meta name="description" content="Every official form and document on the Saudi SNLE and US NCLEX paths, served from NurseGulf or linked to the body that publishes it where the publisher does not allow a copy, with the date it was last verified. ''' + meta_tail + '''" />
 <link rel="canonical" href="https://nursegulf.pages.dev/forms/" />
 <link rel="stylesheet" href="''' + site_stylesheet() + '''" />
 <link rel="stylesheet" href="https://nursegulf.pages.dev/forms/forms.css" />
@@ -982,7 +1045,7 @@ def render_page(m):
 <ul class="fg-log">''' + (log_rows or '<li class="fg-empty">Nothing has changed since this mirror started.</li>') + '''</ul>
 </section>
 
-<p class="pw-note-block">Files are re-checked every five hours with conditional requests, so an unchanged file costs almost nothing to verify. A file that changes at the publisher is removed from this page at once and stays down until the new version has survived a whole sweep; a publisher that merely refuses automated checks (403 or 429, which several government sites do to anything that is not a browser) never takes a file down, and the date shown is the last time we did read it. Nothing here replaces the publisher's own page.</p>
+<p class="pw-note-block">''' + note + '''</p>
 </div>
 </body>
 </html>
