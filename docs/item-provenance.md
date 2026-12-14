@@ -143,3 +143,26 @@ id you touched should be in it. An empty diff after an edit that was supposed to
 the edit did not land. This check catches a changed sentence and a lost sentence; it cannot tell you
 whether the new sentence is still a paraphrase rather than a copy, which is the judgement the licence
 rules ask for.
+
+## Commercial use, measured 14 December 2026
+
+Of the 361 tier-1 items in the tree (356 in the served bank at 3,313 items), **85 draw on at least
+one noncommercial source** and **276 draw only on sources that permit commercial use**. The 85 are
+almost all maternal-child: 80 there, of which 70 are paediatric surgical and 16 more are neonatal
+surgical conditions or newborn assessment; the remaining 5 are fundamentals (3), psychosocial (1)
+and basic care (1). By track, 83 are gulf and 2 nclex. The noncommercial sources are 22 StatPearls
+chapters on NCBI Bookshelf (CC BY-NC-ND 4.0), one WITS/WTCS chapter (CC BY-NC-SA 3.0) and one
+article (CC BY-NC 4.0).
+
+The consequence for a paid tier: it would have to exclude 85 of the 361 grounded items, and the
+paediatric surgical set goes with them - which is one of the growth areas this bank deliberately
+built. The other 2,957 items are tier 3, written to the blueprint with no third-party text behind
+them, so they carry no licence question at all.
+
+How far the `noncommercial` field can be trusted: it is **reliable where set and incomplete where
+not**. No item contradicts its own licence, and `scripts/check-licences.mjs` refuses an NC licence
+without the flag, so an NC item cannot be unflagged without the build failing - a count of NC items
+is therefore trustworthy. But 206 of the 361 leave the field unset, all of them CC BY 4.0 (204) or
+US federal public domain (2), so a count of commercially usable items read off the boolean alone
+sees only the 70 that were explicitly set to false. Count from the licence strings, not the flag,
+and treat the flag as the gate it is.

@@ -1803,6 +1803,10 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
      case: a marked answer with an empty rationale reads as a wrong answer, and a session that has
      ended must be named rather than shown as a blank panel. */
   const [keyProblem, setKeyProblem] = useState(false);
+  /* A separate state from keyProblem, because it is a different fact: the answer did not reach the
+     account, so the key cannot be served for it. The reader can act on this one - retry - where the
+     delivery notice could only be read. */
+  const [saveProblem, setSaveProblem] = useState(false);
   /* The check now saves the answer to the account before it asks for the explanation, so there is a
      real wait between the press and the marked answer. The card says so on the button rather than
      leaving the reader pressing a button that looks ignored. */
@@ -1980,6 +1984,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
   const setPick = (p: Answer) => setGiven((g) => ({ ...g, [i]: { pick: p, checked: false } }));
 
   const check = async () => {
+    setSaveProblem(false);
     if (checking) return;
     setChecking(true);
     try {
@@ -2009,8 +2014,15 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
       setStore(nextStore);
       const auth = (typeof window !== 'undefined' && (window as any).NurseGulfAuth) || null;
       if (auth && typeof auth.pushNow === 'function') {
-        try { await auth.pushNow(); } catch (e) { /* the next answer retries the save */ }
+        try { await auth.pushNow(); } catch (e) {
+          /* The answer is graded here and not on the account. Marking it checked would show a verdict
+             for something the server never received, so the check stops and the reader is told the
+             true thing: it is not saved yet, and pressing Check answer again retries both. */
+          setSaveProblem(true);
+          return;
+        }
       }
+      setSaveProblem(false);
       setGiven((g) => ({ ...g, [i]: { pick, checked: true } }));
       setCorrectCount((c) => c + (ok ? 1 : 0));
     } finally {
@@ -2072,6 +2084,15 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
         )}
         {checked && q.itemType === 'sata' && <SataSummary item={q} answer={pick} rule={rule} />}
         {checked && <Explanations item={q} />}
+        {saveProblem && (
+          <div className="qnote" role="alert">
+            <p>
+              Your answer is not saved on your account yet, so it cannot be checked. Check your
+              connection and press Check answer again - nothing was marked and it does not count as wrong.
+            </p>
+            <button className="btn s" onClick={check}>Check answer again</button>
+          </div>
+        )}
         {keyProblem && (
           <div className="qnote" role="alert">
             <p>
