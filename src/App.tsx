@@ -1935,13 +1935,23 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
     );
   }
 
+  /* The page name renders on every branch, not only the branch that shows a question. A reader who
+     lands on "Loading questions", "Questions did not load", "No questions in this section yet" or
+     "Set finished" is on the same page and needs the same heading; those four branches rendered
+     none, so the document had an h1 in the prerendered HTML and lost it once the client decided
+     which branch to show. */
+  const pageHeading = (
+    <h1 className="sr-only">{sectionId === 'all' ? 'Practice questions' : 'Practice questions \u00b7 ' + meta.name}</h1>
+  );
+
   if (!set.length) {
     if (loading) {
-      return <div className="card pad empty"><h3>Loading questions</h3><p>The questions for this selection are on their way.</p></div>;
+      return <>{pageHeading}<div className="card pad empty"><h3>Loading questions</h3><p>The questions for this selection are on their way.</p></div></>;
     }
     if (expectedCount !== 0) {
       return (
         <>
+          {pageHeading}
           <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
           <Empty
             kind="down"
@@ -1954,6 +1964,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
     }
     return (
       <>
+        {pageHeading}
         <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>
         <Empty
           kind="list"
@@ -1968,6 +1979,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
   if (!q) {
     return (
       <>
+      {pageHeading}
       {chooser}
       <div className="card pad empty">
         <div className="ic"><IconCheck size={26} /></div>
@@ -2060,7 +2072,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
       {/* the practice screen had no heading at all: a screen reader got no page name, and the
           heading order started at the item stem. The section name is deliberately not repeated
           here, because it is already in the chooser directly below. */}
-      <h1 className="sr-only">{sectionId === 'all' ? 'Practice questions' : 'Practice questions · ' + meta.name}</h1>
+      {pageHeading}
       {chooser}
       {/* The practice page is where a reader meets both tiers of item, so it says which is which
           once, in the reader's line of sight rather than in a footer. A question either credits the
