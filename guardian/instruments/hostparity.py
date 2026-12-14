@@ -14,6 +14,12 @@ bytes, never from a note and never from a local ref:
   built_at                      /cv/sets.json    informational on github.io (a content clock there)
   sitemap URL count             /sitemap.xml
   own-origin document links     /documents/      cards whose PDF is served by us
+  own-origin sample, by request  ten own-origin PDFs, fetched from BOTH hosts and compared on
+                                                 status code, rotating so every file is covered
+                                                 over time. A count read from the manifest is a
+                                                 claim about the manifest: on 14 Dec the counts
+                                                 agreed at 58 while six of those files answered
+                                                 404 on github.io and 200 on pages.dev.
 
 On 14 Dec 2026 pages.dev served 3,293 items on index-Cx5cWwci.js while github.io served 3,297 on
 index-fAn2b1CY.js, and pages.dev served 64 own-origin PDFs where github.io served none. Both hosts
@@ -108,12 +114,14 @@ def probe(host):
         # and reported 0 own-origin for a host that was serving copies. Main spotted this on 14 Dec.
         own = ext = 0
         own_cards = ext_only_cards = 0
+        own_paths = []
         for a in arts:
             card_own = card_ext = 0
             for href in re.findall(r'href="([^"]+\.pdf)"', a):
                 u = urllib.parse.urlparse(urllib.parse.urljoin(base + '/documents/', href))
                 if u.netloc == host_netloc and u.path.startswith(base_path + '/documents/files/'):
                     own += 1; card_own += 1
+                    own_paths.append(u.path[len(base_path):])
                 else:
                     ext += 1; card_ext += 1
             if card_own:
@@ -124,9 +132,76 @@ def probe(host):
         out['external_pdf_links'] = ext
         out['own_origin_cards'] = own_cards
         out['link_only_cards'] = ext_only_cards
+        out['own_paths'] = sorted(set(own_paths))
     else:
         out['doc_cards'] = out['own_origin_pdfs'] = out['external_pdf_links'] = None
+        out['own_paths'] = []
     return out
+
+def head_status(base, path):
+    """Ask one host for one file. HEAD first because a PDF is not worth downloading to learn whether
+    it exists; a ranged GET when the host will not answer HEAD. 429/503 come back as themselves so
+    the caller can call NOT-RUN rather than a divergence - our request rate is not a host property."""
+    time.sleep(SPACING)
+    url = base + path
+    for hdrs in ({'User-Agent': UA, 'Accept': '*/*'},
+                 {'User-Agent': UA, 'Accept': '*/*', 'Range': 'bytes=0-0'}):
+        try:
+            r = urllib.request.Request(url, headers=hdrs)
+            with urllib.request.urlopen(r, timeout=30) as x:
+                return x.status
+        except urllib.error.HTTPError as e:
+            if e.code in (405, 501) and 'Range' not in hdrs:
+                continue
+            return e.code
+        except Exception:
+            return 0
+    return 0
+
+
+SAMPLE_N = 10
+# Files whose deletion is the point of a check must not be left to rotation. These six were taken off
+# /documents/ in swap B on 14 Dec: they are absent from both hosts' own-origin lists BY DESIGN, so a
+# sample drawn only from the surviving set cannot see them and reports a clean bill for the files
+# nobody was worried about. Measured 14 Dec 16:15: pages.dev served all six as application/pdf with
+# %PDF first bytes while github.io answered 404 - the exposure sat in the population the rotating
+# sample had excluded. Fixed members are probed every cycle; the rest of the slots rotate.
+DELETED = ['/documents/files/12ce10203ac1ea54.pdf', '/documents/files/4f0cffe13bbad935.pdf',
+           '/documents/files/d48dbff8835acd99.pdf', '/documents/files/c5764258a05be3bc.pdf',
+           '/documents/files/b555b210ba025727.pdf', '/documents/files/7e389fd3d3d89954.pdf']
+ROTATION = os.environ.get('HOSTPARITY_ROTATION', '/tmp/hostparity-rotation.json')
+
+def sample_documents(res):
+    """Probe a rotating sample of own-origin documents on BOTH hosts and compare the answers.
+
+    A count of own-origin PDFs is read from each host's /documents/ manifest. Two manifests that
+    agree say nothing about whether the files are there: on 14 Dec both hosts counted 58 while six
+    of those PDFs answered 404 on github.io and 200 on pages.dev. Only a request to the host answers
+    'does this host serve this file'. The sample rotates on a counter rather than on the clock so
+    that ten per cycle walks the whole set instead of hammering the same ten, and the failure mode
+    being watched for is all-or-nothing, which ten catches."""
+    paths = sorted(set(res[0].get('own_paths') or []) | set(res[1].get('own_paths') or []))
+    if not paths and not DELETED:
+        return None
+    fixed = list(DELETED)
+    try:
+        rot = int(json.load(open(ROTATION)).get('n', 0))
+    except Exception:
+        rot = 0
+    slots = max(0, SAMPLE_N - len(fixed))
+    n = min(slots, len(paths)) if paths else 0
+    start = rot % len(paths) if paths else 0
+    pick = fixed + [paths[(start + i) % len(paths)] for i in range(n)] if paths else fixed
+    try:
+        json.dump({'n': rot + max(1, n)}, open(ROTATION, 'w'))
+    except Exception:
+        pass
+    pairs = []
+    for p in pick:
+        sts = [head_status(base, p) for _, base in HOSTS]
+        pairs.append((p, sts[0], sts[1]))
+    return {'offset': start, 'picked': len(pick), 'of': len(paths), 'fixed': len(fixed), 'pairs': pairs}
+
 
 with ThreadPoolExecutor(max_workers=3) as ex:
     res = list(ex.map(probe, HOSTS))
@@ -140,6 +215,13 @@ fails = [r['host'] for r in res if r['root_status'] != 200 or r['bank_status'] !
 if fails:
     print('NOT-RUN: a host did not answer 200 for the page or the bank (%s). No verdict.' % ', '.join(fails))
     sys.exit(3)
+
+SAMPLE = sample_documents(res)
+sample_div = []
+if SAMPLE:
+    throttled = [p for p, x, y in SAMPLE['pairs'] if x in (429, 503) or y in (429, 503)]
+    sample_div = [p for p, x, y in SAMPLE['pairs'] if x != y and p not in throttled]
+
 
 FIELDS = [('entry_norm_sha', 'entry, base-normalised', True), ('entry_bytes', 'entry bytes served', False),
           ('items', 'items (gulf+nclex)', True),
@@ -156,6 +238,14 @@ a, b = res[0], res[1]
 div = []
 print('hostparity: %s vs %s, read %s' % (a['host'], b['host'], a['at']))
 print('  %-30s %-26s %-26s %s' % ('field', a['host'], b['host'], 'verdict'))
+if SAMPLE:
+    agree = SAMPLE['picked'] - len(sample_div)
+    print('  own-origin sample: %d of %d files agree by request (%d deleted-path members, plus files %d-%d of %d)'
+          % (agree, SAMPLE['picked'], SAMPLE['fixed'], SAMPLE['offset'], SAMPLE['offset'] + (SAMPLE['picked'] - SAMPLE['fixed']) - 1, SAMPLE['of']))
+    for p, x, y in SAMPLE['pairs']:
+        if p in sample_div:
+            tag = 'DELETED PATH' if p in DELETED else 'document'
+            print('    DIFFERS %s %s: %s=%s  %s=%s' % (tag, p.split('/')[-1], a['host'], x, b['host'], y))
 print('  raw entry names: %s=%s  %s=%s' % (a['host'], a.get('entry'), b['host'], b.get('entry')))
 for k, label, comparable in FIELDS:
     same = a.get(k) == b.get(k)
@@ -178,6 +268,11 @@ try:
 except Exception:
     st = {}
 fields = sorted(k for k, _, _ in div)
+if sample_div:
+    fields = sorted(set(fields) | {'own_origin_sample'})
+if SAMPLE:
+    json.dump({'at': a['at'], 'sample': SAMPLE, 'mismatch': sample_div},
+              open('/tmp/hostparity-sample.json', 'w'), indent=1)
 if fields and st.get('fields') == fields and st.get('since'):
     since = st['since']
 else:
@@ -195,11 +290,15 @@ if fields:
         print('  LONGER THAN A PUBLISH WINDOW: a batch normally shows on both hosts within minutes.'
               ' Past fifteen, treat it as a host serving a stale bank rather than lagging - check the'
               ' bank totals against each host\'s build clock, not just the fact that they differ.')
-if div:
-    print('  DIVERGENT: %d comparable field(s) differ. A visitor gets a different product depending'
-          ' on which address they typed.' % len(div))
+if div or sample_div:
+    print('  DIVERGENT: %d comparable field(s) differ and %d of %d sampled documents disagree by'
+          ' request. A visitor gets a different product depending on which address they typed.'
+          % (len(div), len(sample_div), SAMPLE['picked'] if SAMPLE else 0))
     for k, x, y in div:
         print('    %s: %s=%s  %s=%s' % (k, a['host'], x, b['host'], y))
+    if sample_div:
+        print('    own_origin_sample: %d of %d differ - see /tmp/hostparity-sample.json'
+              % (len(sample_div), SAMPLE['picked']))
     print('  written /tmp/hostparity.json')
     sys.exit(1)
 print('  PARITY: every comparable field agrees.')
