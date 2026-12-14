@@ -72,6 +72,22 @@ const hard = [];
 const soft = [];
 const hardFail = (what, detail) => hard.push({ what, detail });
 const softNote = (what, detail) => soft.push({ what, detail });
+/* Declared here, above the first call that uses them. They used to sit beside fetchText further
+   down, and the crawl's own seed fetch runs before that point, so the default parameter read a const
+   in its temporal dead zone: the sitemap step threw, the throw was recorded as a soft note, and the
+   run printed "sitemap unreadable ... the walk started from the root only" and exited 0. A crawl
+   that cannot widen has to say so and fail, not narrow itself and call it clean. */
+/* What a reader's browser sends. Several hosts the citation work added answer a plain client with
+   403 and a browser with 200, and a link that works for a reader is not a dead link. */
+const BROWSER_UA =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) ' +
+  'Chrome/131.0.0.0 Safari/537.36';
+const PLAIN_UA = 'nursegulf-link-check/1.0 (+https://apdullah111.github.io/nursegulf/)';
+
+/* Things the check could not see. Not warnings: a run that could not read the sitemap is not
+   evidence that the site is healthy, and it must not print a green tick. */
+const blind = [];
+const blindSpot = (what, detail) => blind.push({ what, detail });
 /* Hosts that answer a browser and a plain client with the same refusal are blocked, not dead: the
    link works for a reader, and calling it a dead link trains everyone to ignore the check. They are
    printed in the summary so a wall of them stays visible instead of hiding behind a green tick. */
@@ -110,13 +126,18 @@ if (CRAWL_ONLY) {
       if (sm.status === 200) {
         for (const m of sm.body.matchAll(/<loc>([^<]+)<\/loc>/g)) {
           const u = new URL(m[1].trim());
-          if (u.pathname.startsWith(BASE)) add(u.pathname, 'the served sitemap');
+          /* The sitemap advertises the site's own origin, which on github.io is pages.dev - so its
+             paths are root-relative to that origin and not to this host's base path. Comparing them
+             against BASE found nothing on github.io and the widening silently did not happen. The
+             path is mapped onto the host being checked instead. */
+          const path = u.pathname.startsWith(BASE) ? u.pathname : BASE + u.pathname.replace(/^\//, '');
+          add(path, 'the served sitemap');
         }
       } else {
-        softNote('sitemap not served', `sitemap.xml answered ${sm.status}; the walk started from the root only`);
+        blindSpot('sitemap not served', `sitemap.xml answered ${sm.status}; the walk started from the root only`);
       }
     } catch (e) {
-      softNote('sitemap unreadable', `${e.message}; the walk started from the root only`);
+      blindSpot('sitemap unreadable', `${e.message}; the walk started from the root only`);
     }
   }
 } else {
@@ -173,12 +194,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
    network error, a 5xx, or a 429. A 404 on an internal link is the host telling us the page is not
    there, so it fails on the first attempt. This is what lets the check block a build without a
    Pages hiccup turning into a red run somebody learns to ignore. */
-/* What a reader's browser sends. Several hosts the citation work added answer a plain client with
-   403 and a browser with 200, and a link that works for a reader is not a dead link. */
-const BROWSER_UA =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) ' +
-  'Chrome/131.0.0.0 Safari/537.36';
-const PLAIN_UA = 'nursegulf-link-check/1.0 (+https://apdullah111.github.io/nursegulf/)';
 
 async function fetchText(url, attempt = 1, ua = BROWSER_UA) {
   try {
@@ -227,16 +242,19 @@ try {
   for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     let path;
     try { path = new URL(m[1].trim()).pathname; } catch { continue; }
-    if (!path.startsWith(BASE)) continue;
+    /* Mapped onto the host being checked rather than compared against its base path: the sitemap
+       advertises the site's own origin, which on github.io is pages.dev, so its paths are relative
+       to that origin's root. Comparing them to BASE found none and the widening did not happen. */
+    path = path.startsWith(BASE) ? path : BASE + path.replace(/^\//, '');
     listed += 1;
     if (!targets.has(path)) {
       add(path, 'the served sitemap, which routes.mjs does not list');
       softNote('in the sitemap but not in routes.mjs', path);
     }
   }
-  if (!listed) softNote('no sitemap', 'sitemap.xml carried no url under the base path, so it could not widen the targets');
+  if (!listed) blindSpot('no sitemap', 'sitemap.xml carried no url under the base path, so it could not widen the targets');
 } catch (e) {
-  softNote('sitemap unreadable', `${e.message}; the targets are the route lists only`);
+  blindSpot('sitemap unreadable', `${e.message}; the targets are the route lists only`);
 }
 
 /* A publish lands in two phases, assets then pages, so for a few seconds a path can answer 404
@@ -396,6 +414,12 @@ if (blocked.length) {
 if (soft.length) {
   console.log('');
   for (const s of soft) console.log(`  note: [${s.what}] ${s.detail}`);
+}
+if (blind.length) {
+  console.error('\ncheck-links: FAILED - the crawl could not see everything it claims to check:');
+  for (const b of blind) console.error(`  ${b.what}: ${b.detail}`);
+  console.error('  a run that could not widen through the sitemap is not evidence that the site is healthy.');
+  process.exit(1);
 }
 if (hard.length) {
   console.error(`\ncheck-links: FAILED - ${hard.length} link(s) with no page behind them.`);
