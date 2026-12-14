@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } 
 import {
   IconAlertTriangle, IconArrowLeft, IconBook, IconCheck, IconChevronRight, IconRefresh, IconTarget, IconX,
 } from '@tabler/icons-react';
-import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode , ensureInterviewKey, ensureInterviewKeys, onInterviewKeyReady, interviewKeyOf, hydrateInterviewKey, hasInterviewKey, correctIndexOf, gradesRight, photoTileHref, photoTileSrcSet, TILE_SIZES, TILE_SLOT } from './interview';
+import { Bank, BankState, Collection, Item, PhotoRec, accountItems, answerOf, genericItems, itemsOf, loadBank, logoHref, sortedCollections, testable, photoHref, photoSrcSet, mainPhoto, otherPhotos, photoFileHref, photoFileSrcSet, photoMaxWidth, PHOTO_FLOOR, GALLERY_FLOOR, heroMode , ensureInterviewKey, ensureInterviewKeys, onInterviewKeyReady, interviewKeyOf, hydrateInterviewKey, hasInterviewKey, correctIndexOf, gradesRight, useAccountPhase, photoTileHref, photoTileSrcSet, TILE_SIZES, TILE_SLOT } from './interview';
 import { writeStore, type Store } from './progress';
 import { HospitalHero } from './photos';
 import { PhotoGallery } from './gallery';
@@ -454,6 +454,9 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
      correct option lives in the account database, not in the served bank. The answer is not marked
      in that case, so a signed-out reader is never told they were wrong when nobody checked. */
   const [noKey, setNoKey] = useState(false);
+  /* Told before the click, not after it. The options stay visible and answerable; what a signed-out
+     reader must not meet is a control that does nothing and explains nothing. */
+  const accountPhase = useAccountPhase();
   const top = useRef<HTMLDivElement>(null);
   /* Only the question on screen is asked for, so a test costs one request per question. */
   const [, refresh] = useReducer((n: number) => n + 1, 0);
@@ -501,6 +504,25 @@ const Test = ({ c, go, store, setStore }: { c: Collection; go: (n: string, a?: s
       </div>
 
       <h2 className="iv-prompt is-test">{item.prompt}</h2>
+
+      {accountPhase === 'out' ? (
+        <p className="iv-plain iv-signin-note" data-signin-note="">
+          Testing yourself needs an account: the answers are not in the page, they come back from your
+          account when you sign in. Reading the case is free.{' '}
+          <button
+            type="button"
+            className="btn s"
+            onClick={() => {
+              const a = (window as any).NurseGulfAuth;
+              if (a && a.open) { a.open('signin'); return; }
+              const load = (window as any).__ngLoadAuth;
+              if (load) load().then(() => { const b = (window as any).NurseGulfAuth; if (b && b.open) b.open('signin'); });
+            }}
+          >
+            Sign in
+          </button>
+        </p>
+      ) : null}
 
       <div className="iv-options">
         {(item.options || []).map((opt, i) => {

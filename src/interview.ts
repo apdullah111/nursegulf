@@ -11,6 +11,7 @@
  *  why: the page shows that line where the source line would be, so a reader is never left to guess.
  */
 
+import { useEffect, useState } from 'react';
 import { shuffleCollection, dealOrders } from './interview-shuffle.mjs';
 import SALTS from './interview-deal-salts.json';
 import { PHOTO_WIDTHS_BY_PHOTO } from './generated/photo-widths';
@@ -523,4 +524,32 @@ export function ensureInterviewKey(item: any): Promise<void> {
     .then(() => { ikeyPending.delete(id); });
   ikeyPending.set(id, p);
   return p;
+}
+
+
+/* Which side of the account line the reader is on, for the interview test.
+ *
+ * The answers are not in the served bank: they come back per item from the account database, so a
+ * signed-out reader who clicks an option gets nothing marked and, until 14 December, no explanation
+ * before the click either - a control that did nothing and said nothing, live for three days. This
+ * reads the account layer's own phase rather than guessing, and it answers "unknown" without a
+ * browser so the prerendered page never carries a line that depends on who is looking.
+ */
+export function useAccountPhase(): 'unknown' | 'out' | 'in' {
+  const [phase, setPhase] = useState<'unknown' | 'out' | 'in'>('unknown');
+  useEffect(() => {
+    let alive = true;
+    const read = () => {
+      const a = (window as any).NurseGulfAuth;
+      if (!a || typeof a.phase !== 'function') return;
+      const p = a.phase();
+      if (alive) setPhase(p === 'in' ? 'in' : p === 'out' ? 'out' : 'unknown');
+    };
+    read();
+    const load = (window as any).__ngLoadAuth;
+    if (load) { try { load().then(read).catch(() => {}); } catch { /* no layer */ } }
+    const t = setInterval(read, 800);
+    return () => { alive = false; clearInterval(t); };
+  }, []);
+  return phase;
 }
