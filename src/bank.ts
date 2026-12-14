@@ -343,6 +343,17 @@ const KEY_API = () => {
   return { url: String(base).replace(/\/$/, '') + '/rest/v1/rpc/ng_key', anon, token };
 };
 
+/* Is there an account in this page? The key is served to an account and refused to anon by design,
+   so asking without one is a request we know will come back 401 - and the refusal then has to be
+   explained to a reader who was never able to ask. Every caller that would ask checks this first. */
+export function hasSession(): boolean {
+  try {
+    const auth = (window as any).NurseGulfAuth;
+    const session = auth && typeof auth.getSession === 'function' ? auth.getSession() : null;
+    return !!(session && session.access_token);
+  } catch { return false; }
+}
+
 const keyLoaded = new Set<string>();
 /* The key itself, not just the fact that one arrived. The bank is rebuilt whenever a batch or a
    track's first pass lands (App.tsx replaces bank on loadBank()/loadBankSection), and a rebuild
@@ -410,6 +421,9 @@ export function ensureKey(item: Item): Promise<boolean> {
   const started = keyPending.get(item.id);
   if (started) return started;
   const api = KEY_API();
+  /* No account, no request. The function refuses anon by design, so calling it signed out buys a
+     401 and nothing else, and the screen that asked then has to explain a failure it created. */
+  if (!api.token) return Promise.resolve(false);
   const post = () => fetch(api.url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', apikey: api.anon, Authorization: 'Bearer ' + (api.token || api.anon) },
