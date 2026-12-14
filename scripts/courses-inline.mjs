@@ -26,40 +26,47 @@ import path from 'node:path';
 
 export const COURSES_FEED_PATH = 'dist/courses/index.json';
 export const INLINE_TAG_ID = 'ng-courses-feed';
-/* 200 KB. The feed is ~134 KB today; the ceiling is here so a collector that starts writing full
-   course descriptions fails the build instead of shipping a two-megabyte catalogue page. */
+/* 200 KB. The tag is 56 KB today at 119 rows, carrying only what a card renders; the ceiling is
+   here so a collector that starts writing full course descriptions fails the build instead of
+   shipping a two-megabyte catalogue page.
+
+   If it ever fails again, do not trim another field to fit. The page does not need the tag at all:
+   src/courses.ts fetches the full feed on every visit, and github.io served a build with no tag at
+   all through 13 December while the page worked. Dropping the inline tag entirely is the escape,
+   and it costs a crawler the first paint rather than costing a reader a field. */
 export const COURSES_TAG_CEILING = 200 * 1024;
 
-/* Fields kept in the served feed but left out of the in-page copy. On 2026-12-10 the feed reached
-   233 KB minified against a 200 KB ceiling and failed the build; the bulk is prose the catalogue
-   does not render (accreditation_note alone is 66 KB over 100 rows). The ceiling stays where it is
-   and the tag gets smaller by carrying only what a page can show. */
-export const INLINE_OMIT = [
-  'accreditation_note',
-  'prestige_basis',
-  'credit_expires',
-  'credit_expires_note',
-  'snle_note',
-  /* snle_domain stays in the tag: the courses page reads it to say which SNLE blueprint domain a
-     row maps to, and a route built on a field the page cannot see would only work on the fallback
-     path. 23 rows carry it, a few words each. */
-  'direct_link_status',
-  'direct_link_content_type',
-  'link_status',
-  'link_content_type',
-  'free_statement',
-  'free_evidence',
-  /* The 119-row feed with the Indian Nursing Council rows took the tag to 216,133 bytes against
-     the 200 KB ceiling. provider_rank_note is 16 KB of prose about why a provider sits where it
-     sits; the catalogue renders the rank, not the note, and nothing in src reads it. It stays in
-     the served feed. The ceiling is unchanged. */
-  'provider_rank_note',
+/* The tag is a crawler's view and a first paint, not the page's data source. src/courses.ts fetches
+   the full feed on every visit and replaces whatever the tag seeded, so the tag carries only the
+   fields a catalogue CARD renders: title, provider, level, the free-certificate badge, where and in
+   what language, and the link. Everything a card does not show - the certificate in the provider's
+   words, who can apply, what it covers, the accreditation prose - is fetched with the full feed when
+   a reader opens a card or searches.
+
+   This replaces a list of omitted fields. The omit list was the wrong shape: it grew by one field
+   each time the tag hit the ceiling (accreditation_note on 10 December, provider_rank_note on 13
+   December), and on 14 December there was nothing left to omit that the page did not read. A
+   whitelist cannot be trimmed into breaking the page. */
+export const INLINE_KEEP = [
+  'id',
+  'title',
+  'provider',
+  'provider_display',
+  'level',
+  'certificate_free',
+  'online',
+  'country',
+  'language',
+  'card_language',
+  'show_language_on_card',
+  'url',
 ];
 
-/** Refuse an omit list that names something src/ reads: the tag would then be missing a field a
- *  card renders, and only the fallback path would show it. */
-export function assertOmitIsUnread(omit = INLINE_OMIT, dir = 'src') {
-  if (!fs.existsSync(dir)) return;
+/** Every field the tag carries should be one something renders; a kept field nothing reads is
+ *  weight on every page view. This warns rather than throws, because a field can be read under a
+ *  camelCase name and the raw key then does not appear in src/. */
+export function reportUnreadKept(keep = INLINE_KEEP, dir = 'src') {
+  if (!fs.existsSync(dir)) return [];
   const files = [];
   (function walk(d) {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -69,9 +76,7 @@ export function assertOmitIsUnread(omit = INLINE_OMIT, dir = 'src') {
     }
   })(dir);
   const src = files.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
-  for (const k of omit) {
-    if (src.includes(k)) throw new Error(`courses-inline: ${k} is on the omit list but src/ reads it - keep it in the tag`);
-  }
+  return keep.filter((k) => !src.includes(k));
 }
 
 function trimRows(parsed, key) {
@@ -79,8 +84,8 @@ function trimRows(parsed, key) {
   const out = { ...parsed };
   out[key] = rows.map((r) => {
     if (!r || typeof r !== 'object') return r;
-    const c = { ...r };
-    for (const k of INLINE_OMIT) delete c[k];
+    const c = {};
+    for (const k of INLINE_KEEP) if (k in r) c[k] = r[k];
     return c;
   });
   return out;
@@ -101,7 +106,8 @@ export function readCoursesFeed(p = COURSES_FEED_PATH, key = 'courses') {
 
 export function coursesFeedTag(p = COURSES_FEED_PATH, rel = 'courses/index.json', key = 'courses') {
   const { raw, rows } = readCoursesFeed(p, key);
-  assertOmitIsUnread();
+  const unread = reportUnreadKept();
+  if (unread.length) console.log(`courses-inline: kept but not read in src/ (weight only): ${unread.join(', ')}`);
   const json = JSON.stringify({ [rel]: trimRows(JSON.parse(raw), key) }).replace(/</g, '\\u003c');
   const tag = `<script type="application/json" id="${INLINE_TAG_ID}">${json}</script>`;
   if (Buffer.byteLength(tag) > COURSES_TAG_CEILING) {

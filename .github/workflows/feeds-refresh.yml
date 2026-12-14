@@ -64,11 +64,14 @@ jobs:
         python-version: '3.12'
     - name: re-resolve every course source
       run: python3 scripts/courses_refresh.py --file courses/index.json | tee /tmp/sweep.txt
-    - name: re-embed the feed in the page
-      run: python3 scripts/patch_courses_embed.py
+    # The page's inline copy of the feed is written by the BUILD (scripts/courses-inline.mjs), not by
+    # this sweep. Until 14 December both wrote it: this step re-embedded the untrimmed feed into
+    # courses/index.html while the build wrote a trimmed one, so whichever ran last decided what a
+    # reader got, and the two hosts served different shapes of the same page. One writer: the build
+    # owns the HTML, this job owns courses/index.json.
     - name: commit main when a reader would see a difference
       id: commit
-      run: "set -euo pipefail\ngit config user.name \"nursegulf courses bot\"\ngit config user.email \"courses-bot@users.noreply.github.com\"\ngit add courses/index.json courses/index.html\nif git diff --cached\
+      run: "set -euo pipefail\ngit config user.name \"nursegulf courses bot\"\ngit config user.email \"courses-bot@users.noreply.github.com\"\ngit add courses/index.json\nif git diff --cached\
         \ --quiet; then\n  echo \"changed=false\" >> \"$GITHUB_OUTPUT\"\n  echo \"Nothing changed; nothing committed.\"\n  exit 0\nfi\npython3 - > /tmp/msg.txt <<'EOF'\nimport json\nf = json.load(open('courses/index.json'))\n\
         v = f['verification']\nprint('courses: daily refresh, %d rows, %d links answered, %d refused, %d gone, %d unreachable'\n      % (v['rows'], v['ok'], v['blocked'], v['gone'], v['unreachable']))\nprint('')\n\
         print('Built %s. generated_at is the build date; each row keeps the date its own facts were read.' % f['generated_at'])\nif v['gone'] or v['unreachable']:\n    print('')\n    print('Needs review:\
