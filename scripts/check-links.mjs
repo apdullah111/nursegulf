@@ -60,7 +60,13 @@ if (stray.length) {
   console.error(`  the base is the value directly after --live, so the order is: --live <baseUrl> --crawl-only`);
   process.exit(2);
 }
-const BASE = '/nursegulf/';
+/* The base is the host's own path, not a constant. pages.dev serves at the root while github.io
+   serves under /nursegulf/, so a hardcoded prefix made every path on the other host a 404 that the
+   check reported as a dead link on the site rather than as a wrong prefix in the check. */
+const BASE = DIR ? '/nursegulf/' : (() => {
+  const p = new URL(LIVE).pathname;
+  return p.endsWith('/') ? p : p + '/';
+})();
 const ROOT = dirname(fileURLToPath(import.meta.url)) + '/..';
 
 /* A link check is a claim about a moment. Without the moment in its own output it reads as a claim
