@@ -47,6 +47,7 @@ import { HeroHelix } from './hero/HeroHelix';
 import { HeroStat } from './hero/HeroStat';
 import { useMotionPref } from './scene/motionPref';
 import { applyRouteMeta } from './meta';
+import { practiceCreditOf } from './practiceCredit';
 import { Empty } from './Empty';
 import { SiteFooter } from './SiteFooter';
 /* The simulation is the heaviest thing in the app and nothing on any other route touches it, so it
@@ -1873,6 +1874,9 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
 
   const meta = collection ? { name: collection.name, blurb: collection.blurb } : sectionMeta(track, sectionId === 'all' ? 'all' : sectionId);
   const q = set[i];
+  const citedTier = (item: Item): boolean =>
+    practiceCreditOf(item.id) !== null ||
+    (item.sources || []).some((s: any) => String(s?.url || '').trim() !== '');
 
   /* An item this person has already answered opens on its graded state: the option they chose,
      marked right or wrong, with the explanation. That is what "your answers stay with your
@@ -2074,6 +2078,14 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
         <div>
           <span className="qhead-n">Question {i + 1} of {set.length}</span>
           <span className="tag level">{q.difficulty}</span>
+          {/* Which of the two tiers this question belongs to, in the same row as difficulty, so a
+              reader can tell before answering. It is the rule Review already applies: an item is
+              cited when it carries a credit record or a source with a URL, and in-house otherwise.
+              The per-line credit under the explanation is untouched - this says which tier, that
+              says where exactly. */}
+          <span className="tag src" data-tier={citedTier(q) ? 'cited' : 'blueprint'}>
+            {citedTier(q) ? 'Cited source' : 'SNLE blueprint'}
+          </span>
           <span data-free-slot="" />
         </div>
         <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> Study</button>

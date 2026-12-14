@@ -613,6 +613,8 @@
 }
 .qhead .tag.level { text-transform: capitalize; }
 .qhead-type { margin-left: var(--sp-2); }
+/* The tier tag reads as a sentence, not as a database value, so it keeps its own case. */
+.qhead .tag.src { text-transform: none; letter-spacing: 0; }
 
 /* A heading the eye does not need and a screen reader does: the practice screen's page name.
    Clipped rather than hidden, so it is still announced and still first in the heading order. */

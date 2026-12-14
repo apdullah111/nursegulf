@@ -48,7 +48,25 @@ const liveAt = args.indexOf('--live');
 const DIR = dirAt >= 0 ? args[dirAt + 1] : null;
 const LIVE = liveAt >= 0 ? (args[liveAt + 1] && !args[liveAt + 1].startsWith('--') ? args[liveAt + 1] : 'https://apdullah111.github.io/nursegulf/') : null;
 const CRAWL_ONLY = args.includes('--crawl-only');
-const BASE = '/nursegulf/';
+
+/* A stray value is a mistake, not a decoration. `--live --crawl-only <url>` reads as "check that
+   host" and actually checks the default one, because the value after --live is --crawl-only. That
+   is how two per-host runs in a row turned out to be the same host twice, so an argument nobody
+   consumes is refused rather than ignored. */
+const consumed = new Set([dirAt, dirAt + 1, liveAt, liveAt + 1].filter((i) => i >= 0));
+const stray = args.filter((a, i) => !consumed.has(i) && !a.startsWith('--'));
+if (stray.length) {
+  console.error(`check-links: refusing to run - ${stray.map((a) => JSON.stringify(a)).join(', ')} is not an argument this check consumes.`);
+  console.error(`  the base is the value directly after --live, so the order is: --live <baseUrl> --crawl-only`);
+  process.exit(2);
+}
+/* The base is the host's own path, not a constant. pages.dev serves at the root while github.io
+   serves under /nursegulf/, so a hardcoded prefix made every path on the other host a 404 that the
+   check reported as a dead link on the site rather than as a wrong prefix in the check. */
+const BASE = DIR ? '/nursegulf/' : (() => {
+  const p = new URL(LIVE).pathname;
+  return p.endsWith('/') ? p : p + '/';
+})();
 const ROOT = dirname(fileURLToPath(import.meta.url)) + '/..';
 
 /* A link check is a claim about a moment. Without the moment in its own output it reads as a claim
@@ -72,6 +90,22 @@ const hard = [];
 const soft = [];
 const hardFail = (what, detail) => hard.push({ what, detail });
 const softNote = (what, detail) => soft.push({ what, detail });
+/* Declared here, above the first call that uses them. They used to sit beside fetchText further
+   down, and the crawl's own seed fetch runs before that point, so the default parameter read a const
+   in its temporal dead zone: the sitemap step threw, the throw was recorded as a soft note, and the
+   run printed "sitemap unreadable ... the walk started from the root only" and exited 0. A crawl
+   that cannot widen has to say so and fail, not narrow itself and call it clean. */
+/* What a reader's browser sends. Several hosts the citation work added answer a plain client with
+   403 and a browser with 200, and a link that works for a reader is not a dead link. */
+const BROWSER_UA =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) ' +
+  'Chrome/131.0.0.0 Safari/537.36';
+const PLAIN_UA = 'nursegulf-link-check/1.0 (+https://apdullah111.github.io/nursegulf/)';
+
+/* Things the check could not see. Not warnings: a run that could not read the sitemap is not
+   evidence that the site is healthy, and it must not print a green tick. */
+const blind = [];
+const blindSpot = (what, detail) => blind.push({ what, detail });
 /* Hosts that answer a browser and a plain client with the same refusal are blocked, not dead: the
    link works for a reader, and calling it a dead link trains everyone to ignore the check. They are
    printed in the summary so a wall of them stays visible instead of hiding behind a green tick. */
@@ -110,13 +144,18 @@ if (CRAWL_ONLY) {
       if (sm.status === 200) {
         for (const m of sm.body.matchAll(/<loc>([^<]+)<\/loc>/g)) {
           const u = new URL(m[1].trim());
-          if (u.pathname.startsWith(BASE)) add(u.pathname, 'the served sitemap');
+          /* The sitemap advertises the site's own origin, which on github.io is pages.dev - so its
+             paths are root-relative to that origin and not to this host's base path. Comparing them
+             against BASE found nothing on github.io and the widening silently did not happen. The
+             path is mapped onto the host being checked instead. */
+          const path = u.pathname.startsWith(BASE) ? u.pathname : BASE + u.pathname.replace(/^\//, '');
+          add(path, 'the served sitemap');
         }
       } else {
-        softNote('sitemap not served', `sitemap.xml answered ${sm.status}; the walk started from the root only`);
+        blindSpot('sitemap not served', `sitemap.xml answered ${sm.status}; the walk started from the root only`);
       }
     } catch (e) {
-      softNote('sitemap unreadable', `${e.message}; the walk started from the root only`);
+      blindSpot('sitemap unreadable', `${e.message}; the walk started from the root only`);
     }
   }
 } else {
@@ -152,6 +191,12 @@ const INTERNAL = (html, pagePath = BASE) => {
     let u;
     try { u = new URL(raw, pageUrl); } catch { continue; }
     if (!/^https?:$/.test(u.protocol)) continue;
+    /* Same origin, not just a path that happens to start with the base. The base is '/' on
+       pages.dev, so every external link's pathname passed that test and was checked as if it were
+       a page here: eleven "dead links" on that host were other people's URLs. On github.io the
+       same links were dropped for the opposite wrong reason, because their paths do not begin
+       with /nursegulf/. Neither host was asking the question that matters. */
+    if (LIVE && u.origin !== new URL(LIVE).origin) continue;
     let href = u.pathname;
     if (!href.startsWith(BASE)) continue;
     href = href.slice(BASE.length);
@@ -173,12 +218,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
    network error, a 5xx, or a 429. A 404 on an internal link is the host telling us the page is not
    there, so it fails on the first attempt. This is what lets the check block a build without a
    Pages hiccup turning into a red run somebody learns to ignore. */
-/* What a reader's browser sends. Several hosts the citation work added answer a plain client with
-   403 and a browser with 200, and a link that works for a reader is not a dead link. */
-const BROWSER_UA =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) ' +
-  'Chrome/131.0.0.0 Safari/537.36';
-const PLAIN_UA = 'nursegulf-link-check/1.0 (+https://apdullah111.github.io/nursegulf/)';
 
 async function fetchText(url, attempt = 1, ua = BROWSER_UA) {
   try {
@@ -227,16 +266,19 @@ try {
   for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     let path;
     try { path = new URL(m[1].trim()).pathname; } catch { continue; }
-    if (!path.startsWith(BASE)) continue;
+    /* Mapped onto the host being checked rather than compared against its base path: the sitemap
+       advertises the site's own origin, which on github.io is pages.dev, so its paths are relative
+       to that origin's root. Comparing them to BASE found none and the widening did not happen. */
+    path = path.startsWith(BASE) ? path : BASE + path.replace(/^\//, '');
     listed += 1;
     if (!targets.has(path)) {
       add(path, 'the served sitemap, which routes.mjs does not list');
       softNote('in the sitemap but not in routes.mjs', path);
     }
   }
-  if (!listed) softNote('no sitemap', 'sitemap.xml carried no url under the base path, so it could not widen the targets');
+  if (!listed) blindSpot('no sitemap', 'sitemap.xml carried no url under the base path, so it could not widen the targets');
 } catch (e) {
-  softNote('sitemap unreadable', `${e.message}; the targets are the route lists only`);
+  blindSpot('sitemap unreadable', `${e.message}; the targets are the route lists only`);
 }
 
 /* A publish lands in two phases, assets then pages, so for a few seconds a path can answer 404
@@ -397,11 +439,17 @@ if (soft.length) {
   console.log('');
   for (const s of soft) console.log(`  note: [${s.what}] ${s.detail}`);
 }
+if (blind.length) {
+  console.error('\ncheck-links: FAILED - the crawl could not see everything it claims to check:');
+  for (const b of blind) console.error(`  ${b.what}: ${b.detail}`);
+  console.error('  a run that could not widen through the sitemap is not evidence that the site is healthy.');
+  process.exit(1);
+}
 if (hard.length) {
-  console.error(`\ncheck-links: FAILED - ${hard.length} link(s) with no page behind them.`);
+  console.error(`\ncheck-links: FAILED on ${where} - ${hard.length} link(s) with no page behind them.`);
   process.exit(1);
 }
 console.log(
-  `\ncheck-links: ok - every route the router knows and every internal link answers with its own page` +
+  `\ncheck-links: ok on ${where} - every route the router knows and every internal link answers with its own page` +
     (blocked.length ? `; ${blocked.length} link(s) blocked by a bot wall and printed above, not counted as dead.` : '.')
 );
