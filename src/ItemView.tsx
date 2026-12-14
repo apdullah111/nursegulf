@@ -216,6 +216,16 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
             const bad = showVerdict && sel && !correctSet.has(i);
             // a multiple-response item earns or costs per option, so the mark says which
             const mark = multi && showVerdict ? (ok && sel ? '+1' : sel ? '-1' : ok ? 'missed' : '') : '';
+            /* The verdict must not be carried by colour alone. The highlight branch already names its
+               state in an aria-label; the option rows never did, so a reader was told which option
+               they picked and nothing about whether it was right. Measured at 390 signed in on
+               14 December: the two states differed by class 'ok'/'bad' and nothing else. */
+            const verdict = showVerdict
+              ? (ok && sel ? 'Correct answer, your answer'
+                : ok ? 'Correct answer'
+                : bad ? 'Your answer, incorrect'
+                : '')
+              : '';
             return (
               <li key={i}>
                 <label
@@ -232,10 +242,22 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
                     name={item.id}
                     checked={sel}
                     disabled={disabled}
+                    aria-label={verdict || undefined}
                     onChange={() => set(i)}
                   />
                   <span className="iv-n">{letters ? String.fromCharCode(65 + i) : i + 1}.</span>
-                  <span className="iv-text">{opt}</span>
+                  {/* The badge is the FIRST child and floats: as a float it sits at the top right of
+                      the text block and the text wraps around it, so a marked row keeps the same width
+                      and height as an unmarked one. Appended after the text it becomes a flex item,
+                      narrows the whole column and gives marked rows a different measure. */}
+                  <span className="iv-text">
+                    {(ok || bad) && (
+                      <span className={'iv-state ' + (ok ? 'iv-state-ok' : 'iv-state-bad')} aria-hidden="true">
+                        {ok ? 'Correct' : 'Your answer'}
+                      </span>
+                    )}
+                    {opt}
+                  </span>
                   {mark && <span className={'iv-mark ' + (mark === '+1' ? 'earned' : mark === '-1' ? 'cost' : 'missed')}>{mark}</span>}
                 </label>
               </li>

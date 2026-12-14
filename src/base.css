@@ -46,3 +46,13 @@
 /* The sign-in gate carries two actions: sign in first, create an account second. They need to sit
    as a pair on a 390px screen rather than run together. */
 .ans-gate-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* The verdict badge on an answered option row. It floats so only the first line shortens and every
+   line after it uses the full measure, which keeps a marked row the same width and height as an
+   unmarked one - the accessibility fix must not change the layout it is fixing. */
+.iv-opt { position: relative; }
+.iv-state { float: right; margin: 0 0 2px 8px; font-size: 10px; letter-spacing: .08em;
+            text-transform: uppercase; font-weight: 700; padding: 2px 6px;
+            border-radius: 999px; white-space: nowrap; }
+.iv-state-ok  { color: #0b3b2e; background: #6ee7b7; }
+.iv-state-bad { color: #4a0d12; background: #fca5a5; }
