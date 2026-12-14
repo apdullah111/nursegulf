@@ -212,6 +212,10 @@ One command does the whole build, and it is the one to run anywhere, unattended 
     sh build-zip.sh         # the same, then the deploy zip
 
 `npm run build` alone is not enough for a deploy: it skips the sitemap and the prerendered pages.
+On a clean clone it also fails before it starts, with `TS2307: Cannot find module './generated/documents'`
+and its siblings, because `typecheck` runs before the bundlers that write `src/generated/`. That is the
+script order and not a broken tree - the same eight errors appear on an untouched checkout - so run
+`build:site`, which generates first and then checks.
 
 ## CV check (`/cv/`)
 
