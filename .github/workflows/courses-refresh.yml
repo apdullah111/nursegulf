@@ -36,12 +36,11 @@ on:
   workflow_dispatch:
   # Adding the script or this file runs the job once, which proves the path end
   # to end today rather than at 02:40Z. The job's own commit touches
-  # courses/index.json and courses/index.html, which are not in this list, so a
-  # run cannot trigger itself.
+  # courses/index.json only - the page belongs to the publish - so a run cannot
+  # trigger itself.
   push:
     paths:
       - 'scripts/courses_refresh.py'
-      - 'scripts/patch_courses_embed.py'
       - '.github/workflows/courses-refresh.yml'
 
 permissions:
@@ -68,16 +67,17 @@ jobs:
       - name: re-resolve every course source
         run: python3 scripts/courses_refresh.py --file courses/index.json | tee /tmp/sweep.txt
 
-      - name: re-embed the feed in the page
-        run: python3 scripts/patch_courses_embed.py
-
+      # The page is not this job's output: courses/index.html is a build artefact carrying hashed
+      # asset names and prerendered markup that only a publish can produce for the build it serves.
+      # While this job wrote it too, three publishes on 14 December stopped on the same conflict.
+      # One writer, the publish. The script that did it is deleted from the tree as well.
       - name: commit main when a reader would see a difference
         id: commit
         run: |
           set -euo pipefail
           git config user.name "nursegulf courses bot"
           git config user.email "courses-bot@users.noreply.github.com"
-          git add courses/index.json courses/index.html
+          git add courses/index.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Nothing changed; nothing committed."
