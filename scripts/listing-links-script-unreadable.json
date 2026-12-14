@@ -1,0 +1,59 @@
+{
+  "note": "Hospital listing links that a script cannot read and a person can. Each entry says when the link was read by hand, what it answered, and what the page said, so a run that reports it is reporting a checked state rather than a failure. A pin covers only 'blocked' and 'unreachable' - a 404, a 410 or any other real break still fails the build with the pin in place. A pin stops covering its card when the URL changes or when recheck_after passes, and the check prints a line asking for the pin to be removed if the link starts answering a script.",
+  "links": [
+    {
+      "id": "al-nas",
+      "url": "https://www.alnas-hospital.com/",
+      "why": "Cloudflare challenge (HTTP 403) to a plain fetch",
+      "read_at": "2026-12-14",
+      "read_status": 200,
+      "evidence": "\"Al Nas Hospital is a non-profit, charitable medical city in Shubra El-Kheima\"",
+      "recheck_after": "2027-06-14"
+    },
+    {
+      "id": "kamc-riyadh",
+      "url": "https://mngha.med.sa/english/medicalcities/alriyadh/pages/default.aspx",
+      "why": "serves an \"Untrusted Request\" challenge page to a plain fetch",
+      "read_at": "2026-12-14",
+      "read_status": 200,
+      "evidence": "H1 \"King Abdulaziz Medical City in Riyadh\"; title \"King Abdulaziz Medical City in Riyadh | MNGHA\"",
+      "recheck_after": "2027-06-14"
+    },
+    {
+      "id": "hospital-57357",
+      "url": "https://www.57357.org/en/",
+      "why": "Cloudflare challenge (HTTP 403) to a plain fetch",
+      "read_at": "2026-12-14",
+      "read_status": 200,
+      "evidence": "footer \"1 Seket Al-Emam Street - El-Madbah El-Kadeem Yard - El-Saida Zenab - Cairo, Children's Cancer Hospital Foundation Egypt 57357\"",
+      "recheck_after": "2027-06-14"
+    },
+    {
+      "id": "uclh",
+      "url": "https://www.uclh.nhs.uk/",
+      "why": "Cloudflare challenge (HTTP 403) to a plain fetch",
+      "read_at": "2026-12-14",
+      "read_status": 200,
+      "evidence": "title \"Home : University College London Hospitals NHS Foundation Trust\"",
+      "recheck_after": "2027-06-14"
+    },
+    {
+      "id": "king-fahad-medical-city",
+      "url": "https://www.kfmc.med.sa/",
+      "why": "Cloudflare 522 origin timeout to a plain fetch from this network",
+      "read_at": "2026-12-14",
+      "read_status": 200,
+      "evidence": "title \"King Fahad Medical City\"; contact page \"P.O.BOX: 59046 Riyadh 11525, Kingdom of Saudi Arabia\"",
+      "recheck_after": "2027-06-14"
+    },
+    {
+      "id": "the-ottawa-hospital",
+      "url": "https://www.ottawahospital.on.ca/en/",
+      "why": "the connection fails from this network before any status is returned",
+      "read_at": "2026-12-14",
+      "read_status": 200,
+      "evidence": "title \"Home | The Ottawa Hospital\"; Ottawa throughout",
+      "recheck_after": "2027-06-14"
+    }
+  ]
+}
