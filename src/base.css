@@ -42,3 +42,7 @@
 }
 .qnote p { margin: 0 0 var(--sp-2); }
 .qnote p:last-child { margin-bottom: 0; }
+
+/* The sign-in gate carries two actions: sign in first, create an account second. They need to sit
+   as a pair on a 390px screen rather than run together. */
+.ans-gate-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

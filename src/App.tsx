@@ -491,11 +491,17 @@ function openAccountCard(mode: 'signin' | 'signup') {
 function AnswerGate() {
   const signedOut = useSignedOut();
   if (!signedOut) return null;
-  const open = () => openAccountCard('signup');
+  /* Both doors, sign-in first. The card used to offer only Create an account while the sentence
+     above it said "sign in", and the page's own action and the header both said Sign in - so the
+     reader most likely to meet this card, a returning one, was told to make a second account. The
+     sentence is right as it stands; only the button set was wrong. */
   return (
     <div className="ans-gate" role="note">
       <p><b>Answering needs an account.</b> Sign in and your answers and progress stay with your account, on any device.</p>
-      <button type="button" className="btn s" data-auth-open="" onClick={open}>Create an account</button>
+      <div className="ans-gate-actions">
+        <button type="button" className="btn p" data-auth-open="" onClick={() => openAccountCard('signin')}>Sign in</button>
+        <button type="button" className="btn s" data-auth-open="" onClick={() => openAccountCard('signup')}>Create an account</button>
+      </div>
     </div>
   );
 }
