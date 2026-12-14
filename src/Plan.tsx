@@ -217,7 +217,7 @@ export function Plan({ onGo }: { onGo: (name: string) => void }) {
           </div>
           <p className="plan-out-from">
             Composed from the page "{result.plan.composedFrom.page}"
-            {result.plan.composedFrom.checked ? `, checked ${result.plan.composedFrom.checked}` : ''}. {result.plan.steps.length} steps.
+            {result.plan.composedFrom.checked ? `, checked ${result.plan.composedFrom.checked}` : ''}. {result.plan.steps.length} {result.plan.steps.length === 1 ? 'step' : 'steps'}.
           </p>
 
           {result.plan.prerequisite && (
