@@ -52,3 +52,57 @@ carries the entry bundle and the minute it was read. Profile, unless the instrum
   entry can pass while the retained-entry half never ran.
 - An instrument that has not been validated against a case seen with the eyes is not quoted as a
   population.
+
+## Before comparing any served field across the two hosts
+
+Ask first: is this value the one the source wrote, or the one the host rewrote? Cloudflare
+rewrites at build time, so on pages.dev cv/sets.json `built_at` is a build clock (proved: the
+served value exists in no committed file). GitHub Pages publishes bytes exactly as committed,
+so the same field on github.io is a content clock. Comparing them across hosts compares a build
+time with a content time and reads as drift that is not there. Use committed content stamps for
+"which host is ahead"; read deployment time only from a field the host rewrites.
+
+## deployclock.py (deployment identity)
+
+`python3 /tmp/ng/inst/deployclock.py` (needs a clone at /tmp/ngrepo or /tmp/guardian; it fetches
+the main and cf-root refs itself if they are missing).
+
+Proves whether the live host has taken the branch it builds from, by a clock the build writes:
+pages.dev cv/sets.json built_at against the cf-root tip commit time. Does NOT prove github.io's
+deployment time - it prints that as UNKNOWN rather than substituting a number that measures
+something else. NEVER use the entry chunk name (assets/index-XXXX.js) as deployment identity: it
+moves only when the JavaScript changes, so a data-only build keeps the old hash and a fresh
+deployment looks old. That mistake produced two false lag reports on 14 Dec, 4.3h and 1.7h.
+
+## edgeprobe.py (retired paths on the edge)
+
+`python3 /tmp/ng/inst/edgeprobe.py`. Population: the STALE section of edge-population.txt (39 ids,
+delivered next to this file by bootstrap). 156 requests over 39 ids on both hosts, plain and
+cache-busted. Proves which retired interview paths still answer 200 on a host. Does NOT prove why,
+and cannot purge anything on *.pages.dev. Report new ids and the direction, never a bare total.
+
+## treeband.py (deploy tree band)
+
+`python3 /tmp/ng/inst/treeband.py [ref]`. Counts files per top-level directory in the built tree
+(origin/main by default) against anchors in treeband-anchors.json. Anchors every top-level
+directory so a new one reads as MOVED OUTSIDE THE ANCHORS rather than hiding in a total; re-anchors
+automatically only an explained move of at most 40 files in a directory. Does NOT know whether a
+move was intended - a move it cannot attribute is UNEXPLAINED and exits 2.
+
+## hostdates.py (cross-host data stamps)
+
+`python3 /tmp/ng/inst/hostdates.py`. For twelve served data files, reads each file's own
+generated/probe/built stamp on both hosts and reports the gap; beyond a 6h window is DRIFT. Compares
+content stamps only (see the field-asymmetry note above). Does NOT detect a change in a file that
+carries no date field - those are listed as NO DATE FIELD, not as clean.
+
+## workflows.py (scheduled-workflow watcher, unauthenticated)
+
+`python3 /tmp/ng/inst/workflows.py`. Two public API calls: the workflow list, then the last 100 runs.
+For every workflow with a scheduled run it reports the last scheduled run's conclusion and age
+against that workflow's own observed cadence (median gap between its recent scheduled runs), so a
+silently changed cron is caught by the same check. Verdicts: FAILING, QUIET, OK; a workflow with no
+scheduled run in the last 100 is NOT-SEEN and one that only runs on push or dispatch is
+NOT-SCHEDULED - neither is a failure. Does NOT see jobs inside a run (a run can succeed with a
+skipped step) and cannot read run logs without admin. Report a failure once, then stay quiet until
+its state changes. Unauthenticated budget is 60 requests an hour; this costs 2 per cycle.

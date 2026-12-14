@@ -13,12 +13,15 @@ if [ ! -d "$CLONE/.git" ]; then
 else
   ( cd "$CLONE" && git fetch -q origin guardian && git reset -q --hard origin/guardian )
 fi
+# the built tree and the writer tips live on main and cf-root; deployclock and treeband need them
+( cd "$CLONE" && git fetch -q --depth=1 origin '+refs/heads/*:refs/remotes/origin/*' 2>/dev/null || true )
 INST="$CLONE/guardian/instruments"
 mkdir -p /tmp/ng/inst /tmp/mo /tmp/ngrun /tmp/ng/uptime /tmp/ngrun/feeds
 cp "$INST"/* /tmp/ng/inst/
 for f in ex.py hb.py tiles.py acadgroup.py plancheck.py perf.py feedage.py; do
   cp "$INST/$f" /tmp/mo/$f
 done
+cp "$INST/edge-population.txt" /tmp/ng/inst/ 2>/dev/null || true
 cp "$INST/feedsnap.sh" /tmp/ngrun/feedsnap.sh
 cp "$INST/probe.sh" /tmp/ng/uptime/probe.sh
 for f in textcheck.js measure.js nojs.js assetcheck.sh ivpop.sh; do
@@ -36,3 +39,8 @@ echo "  node /tmp/ng/inst/textcheck.js https://nursegulf.pages.dev"
 echo "  node /tmp/ng/inst/nojs.js https://nursegulf.pages.dev"
 echo "  node /tmp/ng/inst/measure.js https://nursegulf.pages.dev"
 echo "  sh /tmp/ng/inst/ivpop.sh https://nursegulf.pages.dev /tmp/ivpop"
+echo "  python3 /tmp/ng/inst/deployclock.py"
+echo "  python3 /tmp/ng/inst/edgeprobe.py"
+echo "  python3 /tmp/ng/inst/treeband.py"
+echo "  python3 /tmp/ng/inst/hostdates.py"
+echo "  python3 /tmp/ng/inst/workflows.py"
