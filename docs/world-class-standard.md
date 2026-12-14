@@ -6,6 +6,8 @@ One written standard the whole site is held to. Every clause is decided by a che
 
 **How the board runs.** 24 of the 26 clauses are decided by a script without a person. Twelve of those run inside the site build (`npm run build:site`), which fails the build rather than printing a warning; the rest are named in the row with the harness and the lane that runs them. Two clauses have no check yet; each says so, names who decides it and what they decide on.
 
+**A value is never edited without its measurement being re-run.** Every number in the scoreboard is either a reading taken by the instrument the clause names, carrying the date it was taken, or it is recorded as `not instrumented`. A value is not adjusted by hand to match a belief, a newer build, or the row above it: if the instrument has not run, the row says so. This is the same rule the clauses apply to the site, applied to the board. Two rows were caught breaking it on 14 December - C6 carried 139 cards and 3 list items against the clause body's 1,131 and 10, and D4 carried one of its two derivations as though it were the only one - and a board that edits itself is exactly the fault the board exists to catch.
+
 Clauses are grouped by the thing they protect, not by the section of the site they happen to live in.
 
 ---
@@ -187,7 +189,7 @@ The same limit applies inside the product. The simulator follows INACSL practice
 | C3 every route 200 prerendered on both hosts | 258 pages prerendered; 7 sections 200 on both hosts | PASS | Deploy lane |
 | C4 book links serve the file | 65 of 65 answer 206 with `%PDF` (10 Dec) | PASS | Guardian lane |
 | C5 documents verified at publisher | 66 documents, 64 verified (9 Dec) | FAIL | Documents lane |
-| C6 reference section is cards | 139 cards, 3 list items, both hosts identical | PASS | Deploy lane |
+| C6 reference section is cards | 1,131 `dcard` cards and 10 `<li>` in the document, both hosts identical at 144,084 bytes, measured 14 December by fetching `/drugs/` on both hosts; the content-region count is **not instrumented** | PASS | Deploy lane |
 | D1 60fps on a phone | p50 16.7ms, p95 20.2ms at 390 | PASS | Gallery lane |
 | D2 60fps at desktop width | p50 22.4ms, p95 30.6ms at 1,280 under 4x throttle | FAIL | Gallery lane |
 | D3 one request per page for answers | 88 batch plus 51 single in one run; fix built, unpublished | FAIL | Deploy lane |
