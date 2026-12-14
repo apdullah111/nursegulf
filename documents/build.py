@@ -23,7 +23,7 @@ Policy (set 7 December 2026):
   * 403/429/406/451 and challenge pages are not a death: they never quarantine a row.
   * A superseded row that 404s is retired, not broken: NCSBN replaces editions by filename.
 """
-import glob, hashlib, html, json, os, re, socket, sys, time, datetime, subprocess
+import glob, hashlib, html, json, os, re, socket, ssl, sys, time, datetime, subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 socket.setdefaulttimeout(25)
@@ -113,7 +113,7 @@ def text_of(data):
     return re.sub(r'\s+', ' ', t).strip()
 
 
-def fetch(url, validators=None, relaxed=False, timeout=45):
+def fetch(url, validators=None, relaxed=False, timeout=45, cacert=None):
     """One GET. Returns a dict; never raises. 304 comes back as status 304 with no body."""
     host = host_of(url)
     throttle(host)
@@ -127,6 +127,9 @@ def fetch(url, validators=None, relaxed=False, timeout=45):
             '-w', '%{http_code}\n%{content_type}\n%{size_download}\n%{num_redirects}\n%{url_effective}']
     if relaxed:
         args.insert(1, '-k')
+    if cacert:
+        # carry the issuer the server forgot to send, instead of -k turning verification off
+        args += ['--cacert', cacert]
     if validators:
         if validators.get('etag'):
             args += ['-H', 'If-None-Match: ' + validators['etag']]
@@ -197,6 +200,67 @@ def is_challenge(rec):
     return False
 
 
+TLS_CARRY_DIR = os.path.join(CACHE, 'tls')
+
+
+def carry_bundle(url):
+    """Follow the leaf's AIA to the intermediate the server did not send, and return a CA bundle.
+
+    A host whose chain is incomplete fails verification with "unable to get local issuer
+    certificate" while being perfectly reachable and correctly signed. The choice is not between
+    a failed probe and -k: the issuer is published at the URL in the leaf's own AIA field, so it
+    can be fetched and carried, and verification stays on for every byte from that host.
+    Returns None when there is no AIA route, which is the only case that falls back.
+    """
+    host = host_of(url)
+    out = os.path.join(TLS_CARRY_DIR, host + '.pem')
+    if os.path.exists(out):
+        return out
+    try:
+        os.makedirs(TLS_CARRY_DIR, exist_ok=True)
+        ctx = ssl._create_unverified_context()
+        with socket.create_connection((host, 443), timeout=15) as sock:
+            with ctx.wrap_socket(sock, server_hostname=host) as tls:
+                der = tls.getpeercert(binary_form=True)
+    except Exception as e:
+        print(f'  carry: {host}: cannot read the leaf: {type(e).__name__}', file=sys.stderr)
+        return None
+    uris = re.findall(rb'https?://[A-Za-z0-9._~:/?#@!$&()*+,;=%\[\]-]{6,200}'
+                      rb'\.(?:crt|cer|pem|der)', der)
+    pem = None
+    for u in uris[:3]:
+        tmp = os.path.join(CACHE, 'aia.der')
+        try:
+            subprocess.run(['curl', '-sS', '-L', '--max-time', '20', '-o', tmp,
+                            u.decode('ascii', 'ignore')],
+                           capture_output=True, timeout=40)
+            raw = open(tmp, 'rb').read()
+        except Exception:
+            continue
+        if not raw:
+            continue
+        text = raw.decode('utf-8', 'ignore')
+        pem = text if 'BEGIN CERTIFICATE' in text else ssl.DER_cert_to_PEM_cert(raw)
+        if 'BEGIN CERTIFICATE' in pem:
+            break
+        pem = None
+    if not pem:
+        print(f'  carry: {host}: AIA named {len(uris)} issuer URL(s), none yielded a certificate',
+              file=sys.stderr)
+        return None
+    base = ssl.get_default_verify_paths().cafile or '/etc/ssl/certs/ca-certificates.crt'
+    try:
+        with open(base, encoding='utf-8', errors='ignore') as f:
+            system = f.read()
+    except OSError:
+        system = ''
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(system + '\n' + pem)
+    print(f'  carry: {host}: carrying its AIA issuer ({len(pem)} bytes of PEM) alongside the '
+          f'system roots, verification on', file=sys.stderr)
+    return out
+
+
 def probe_document(doc, st):
     """Conditional fetch, with the second probe the jobs feed uses before it believes a death."""
     url = doc['url']
@@ -204,6 +268,16 @@ def probe_document(doc, st):
     relaxed = host_of(url) in TLS_RELAXED_HOSTS
     rec = fetch(url, validators=prev if prev.get('etag') or prev.get('last_modified') else None,
                 relaxed=relaxed)
+    if rec['status'] == 0 and 'SSL' in (rec.get('err') or ''):
+        # an incomplete chain first: carrying the issuer keeps verification on, where -k would
+        # not, so this is tried before any relaxed fetch
+        bundle = carry_bundle(url)
+        if bundle:
+            carried = fetch(url, validators=prev if prev.get('etag') or prev.get('last_modified')
+                            else None, cacert=bundle)
+            if carried['status'] != 0:
+                rec = carried
+                rec['tls'] = 'carried'
     if rec['status'] == 0 and relaxed and 'SSL' in (rec.get('err') or ''):
         rec = fetch(url, relaxed=True)
     rec['tls'] = 'relaxed' if relaxed else None
@@ -520,6 +594,17 @@ def stage_emit():
         # fall back to what we know if there was no probe at all
         if s.get('status') == 'pending' and s.get('sha256'):
             s['status'] = 'ok'
+
+        # Every change of state is an event, in either direction, including the ones the branches
+        # above did not name: a row entering unverified from pending, or any future branch that
+        # sets status without a message. Without this a transition can only be inferred by
+        # comparing two snapshots, which is how the Texas row sat unverified with no record of
+        # when it stopped being verified or why.
+        if s.get('status') != status:
+            named = any(e.get('url') == u for e in events)
+            if not named:
+                log('probe-state', d, f'{status} -> {s["status"]}',
+                    before=status, after=s.get('status'))
 
         # move bytes into place
         want = s.get('sha256')
