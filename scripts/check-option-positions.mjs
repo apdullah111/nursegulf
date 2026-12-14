@@ -28,9 +28,10 @@
 //      option shapes) and requires both rules to fire, plus healthy controls that must not.
 import fs from 'node:fs';
 import path from 'node:path';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
-const DIR = 'public/bank';
-const INDEX = path.join(DIR, 'index.json');
+const DIR = BANK_INPUT;
+const INDEX = path.join(BANK_SERVED, 'index.json');
 
 function loadBank(dir) {
   const files = fs.readdirSync(dir).filter((f) => /^batch-.*\.json$/.test(f)).sort();

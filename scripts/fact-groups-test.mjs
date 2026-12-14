@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pickFromQueues, groupRepeats, factGroupOf, capFor } from './fact-groups.mjs';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const root = process.cwd();
 const failures = [];
@@ -60,7 +61,7 @@ if (untouched.map((i) => i.id).join(',') !== 'o1,o2,o3,o4') fail('order', `a poo
    Run the rule over the bank as it is on this tree. If the writer's slugs have landed, this is the
    assertion that matters; if they have not, the line says so rather than passing quietly as though
    it had tested something. */
-const dir = path.join(root, 'public/bank');
+const dir = path.join(root, BANK_INPUT);
 let withGroup = 0, items = 0;
 const groups = new Map();
 for (const f of fs.readdirSync(dir).filter((x) => /^batch-.*\.json$/.test(x)).sort()) {

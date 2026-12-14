@@ -37,7 +37,7 @@ Usage:
 import json, glob, re, sys, os, collections
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BANK = os.path.join(ROOT, 'public/bank')
+BANK = os.path.join(ROOT, 'bank-input')
 
 ELIGIBLE = {'mcq', 'sata', 'cloze', 'case_study', 'highlight', 'bowtie', 'matrix'}
 

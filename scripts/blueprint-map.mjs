@@ -2,10 +2,11 @@
    Anything whose topic is not a named blueprint sub-area falls to that section's leftover bucket
    and is counted separately, so the map never invents coverage. */
 import fs from 'fs';
-const dir = process.argv[2] || 'public/bank';
-const idx = JSON.parse(fs.readFileSync(dir + '/index.json', 'utf8'));
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
+const dir = process.argv[2] || BANK_INPUT;
+const idx = JSON.parse(fs.readFileSync(process.argv[2] ? dir + '/index.json' : BANK_SERVED + '/index.json', 'utf8'));
 let items = [];
-for (const f of idx.files) { if (f === '_fixtures.json') continue; items.push(...(JSON.parse(fs.readFileSync(dir + '/' + f, 'utf8')).items || [])); }
+for (const f of batchNames(dir)) { if (f === '_fixtures.json') continue; items.push(...(JSON.parse(fs.readFileSync(dir + '/' + f, 'utf8')).items || [])); }
 const g = items.filter((x) => x.track === 'gulf');
 const W = { adult: 40, maternal_child: 30, fundamentals: 20, management: 10 };
 const RULES = {

@@ -44,6 +44,44 @@ for (const dir of DIRS) {
   }
 }
 
+/* Anything under public/ or dist/ that ENUMERATES the batch files is the same leak announced: a crawler
+   that reads the list fetches each one. The property this check asserts is not "someone remembered to
+   strip the files" but "nothing a publish can carry offers them as a list". The build's input lives in
+   bank-input/ at the repo root, outside both trees.
+
+   JSON only, and only an enumeration: the emitted bundle carries `file: "batch-01.json"` on each
+   batch's data as provenance, which names an input file a reader cannot fetch. That is reported as a
+   note below rather than a failure, so the next reader knows the difference was looked at. */
+function walk(dir, out = []) {
+  let entries = [];
+  try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return out; }
+  for (const e of entries) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) walk(full, out);
+    else out.push(full);
+  }
+  return out;
+}
+const notes = [];
+for (const tree of ['public', 'dist']) {
+  for (const file of walk(path.join(root, tree))) {
+    const rel = path.relative(root, file);
+    if (!/\.json$/.test(file)) {
+      let text = '';
+      try { text = fs.readFileSync(file, 'utf8'); } catch { continue; }
+      const hits = text.match(/batch-\d+\.json/g);
+      if (hits) notes.push(`${rel} mentions ${new Set(hits).size} batch file name(s) as provenance`);
+      continue;
+    }
+    let d;
+    try { d = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { continue; }
+    const names = JSON.stringify(d).match(/batch-\d+\.json/g) || [];
+    const distinct = new Set(names);
+    const listsThem = (Array.isArray(d.files) && d.files.length) || distinct.size >= 3;
+    if (listsThem) problems.push(`${rel} enumerates ${distinct.size || d.files.length} batch file(s)`);
+  }
+}
+
 /* An index that names the files is the same leak announced: a crawler that reads it fetches them. */
 for (const dir of ['bank', 'public/bank', 'dist/bank']) {
   const p = path.join(root, dir, 'index.json');
@@ -79,9 +117,12 @@ if (problems.length) {
   console.error('These files are the build input, not published data: each carries correct_index,');
   console.error('correct_indices, explanation_correct and explanations_wrong for its items, so anyone who');
   console.error('downloads one has the answers. This is not a tidiness rule.');
-  console.error('Fix: delete them from the tree and from any dist being shipped, keep the index free of a');
-  console.error('"files" list, and make sure scripts/strip-bank-exports.mjs ran on the build being published.');
+  console.error('Fix: the build reads them from bank-input/ at the repo root, which no publish carries.');
+  console.error('Delete them from the tree and from any dist being shipped, keep the index and every other');
+  console.error('public/ or dist/ file free of a "files" list that names them, and make sure');
+  console.error('scripts/strip-bank-exports.mjs ran on the build being published.');
   process.exit(1);
 }
 
 console.log(`bank-batches: absent from ${root}${offline ? '' : ' and from both hosts'}`);
+for (const n of notes) console.log(`  note: ${n} (provenance, not an enumeration; nothing there is served)`);

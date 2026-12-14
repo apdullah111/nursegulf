@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import { spread } from './option-length-rule.mjs';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
-const dir = process.argv[2] || 'public/bank';
+const dir = process.argv[2] || BANK_INPUT;
 const files = fs.readdirSync(dir).filter((n) => /^batch-.*\.json$/.test(n));
 let items = 0, single = 0, ul = 0;
 const ids = [];

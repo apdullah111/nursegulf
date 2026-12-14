@@ -29,11 +29,12 @@
 // and says which rule caught it.
 import fs from 'node:fs';
 import path from 'node:path';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const BLUEPRINT = 'data/nclex-blueprint-2026.json';
 const TAXONOMY = 'src/taxonomy.ts';
 const BANK_INDEX = 'public/bank/index.json';
-const BANK_DIR = 'public/bank';
+const BANK_DIR = BANK_INPUT;
 const DIST = 'dist';
 const SCORING = 'src/bank.ts';
 
@@ -75,7 +76,7 @@ function bankFacts() {
   const types = new Set();
   Object.values(index.types || {}).forEach((byType) => Object.keys(byType || {}).forEach((t) => types.add(t)));
   const steps = new Set();
-  for (const f of index.files || []) {
+  for (const f of batchNames()) {
     if (f === '_fixtures.json') continue;
     let data;
     try { data = JSON.parse(fs.readFileSync(path.join(BANK_DIR, f), 'utf8')); } catch { continue; }

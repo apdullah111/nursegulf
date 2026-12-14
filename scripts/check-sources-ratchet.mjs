@@ -29,13 +29,14 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const arg = (name, dflt) => {
   const i = process.argv.indexOf(`--${name}`);
   return i >= 0 ? process.argv[i + 1] : dflt;
 };
 
-const bankDir = arg('bank', path.join(process.cwd(), 'public/bank'));
+const bankDir = arg('bank', path.join(process.cwd(), BANK_INPUT));
 const manifestPath = arg('manifest', path.join(process.cwd(), 'scripts/unsourced-manifest.json'));
 const write = process.argv.includes('--write');
 
@@ -51,8 +52,8 @@ const isSourced = (item) => {
   return [s.title, s.licence].some((v) => typeof v === 'string' && v.trim().length > 0);
 };
 
-const index = JSON.parse(fs.readFileSync(path.join(bankDir, 'index.json'), 'utf8'));
-const files = (index.files || []).filter((f) => f !== '_fixtures.json' && f !== 'notes.json');
+const index = JSON.parse(fs.readFileSync(path.join(BANK_SERVED, 'index.json'), 'utf8'));
+const files = batchNames(bankDir);
 
 const unsourced = [];
 const sourced = [];

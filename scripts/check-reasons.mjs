@@ -27,12 +27,13 @@
  * Scope: mcq and sata. Matrix items carry per-row notes, not per-option reasons, and are checked
  * against their rows by scripts/check-bank-explanations.mjs, which covers every item type.
  *
- * usage: node scripts/check-reasons.mjs [--dir public/bank] [--json]
+ * usage: node scripts/check-reasons.mjs [--dir bank-input] [--json]
  * exit 1 on any failing item or a failed self-test, 2 on a bad argument.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 /* Items whose reason list never held one reason per wrong option. Their reasons are correctly
    keyed; the count is short because the bank has no reason for one wrong option, and writing one
@@ -122,14 +123,14 @@ function selfTest() {
 }
 
 const args = process.argv.slice(2);
-let dir = 'public/bank';
+let dir = BANK_INPUT;
 let asJson = false;
 for (let i = 0; i < args.length; i += 1) {
   const a = args[i];
   if (a === '--dir') { dir = args[++i]; continue; }
   if (a === '--json') { asJson = true; continue; }
   if (a === '-h' || a === '--help') {
-    console.log('usage: node scripts/check-reasons.mjs [--dir public/bank] [--json]');
+    console.log('usage: node scripts/check-reasons.mjs [--dir bank-input] [--json]');
     process.exit(0);
   }
   console.error(`unknown argument: ${a}`);

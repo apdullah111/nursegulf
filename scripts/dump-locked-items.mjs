@@ -4,13 +4,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fingerprint } from './check-bank-licences.mjs';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const TEXT_FIELDS = ['stem', 'options', 'correct_index', 'correct_indices', 'explanation_correct',
   'explanations_wrong', 'key_point', 'item_type', 'track', 'section', 'topic'];
 const SOURCE_FIELDS = ['title', 'url', 'section', 'grounds', 'adaptation', 'licence'];
 
 const lock = JSON.parse(fs.readFileSync('scripts/bank-licence-lock.json', 'utf8'));
-const bankDir = 'public/bank';
+const bankDir = BANK_INPUT;
 const byId = {};
 for (const f of fs.readdirSync(bankDir).filter((n) => /^batch-.*\.json$/.test(n)).sort()) {
   const body = JSON.parse(fs.readFileSync(path.join(bankDir, f), 'utf8'));

@@ -16,11 +16,12 @@ import fs from 'fs';
 import path from 'path';
 import zlib from 'node:zlib';
 import { GROUP_CEILING, INDEX_CEILING, overCeiling, ceilingMessage, indexOverCeiling } from './bank-ceiling.mjs';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
-const dir = 'public/bank';
+const dir = BANK_SERVED;
 const outDir = 'src/generated/bank';
 const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
-const files = (index.files || []).filter((f) => f !== '_fixtures.json');
+const files = batchNames();
 const REVIEW_KEYS = ['explanation_correct', 'explanations_wrong', 'key_point', 'row_notes'];
 
 fs.rmSync(outDir, { recursive: true, force: true });
@@ -82,7 +83,7 @@ const gz = (str) => zlib.gzipSync(Buffer.from(str, 'utf8'), { level: 9 }).length
 const byKey = new Map();
 const caseBytes = new Map();
 for (const f of files) {
-  const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+  const data = JSON.parse(fs.readFileSync(path.join(BANK_INPUT, f), 'utf8'));
   const perKey = new Map();
   (data.items || []).forEach((it) => {
     const key = `${it.track || ''}|${it.section || 'unfiled'}`;
@@ -115,7 +116,7 @@ for (const key of keyNames) {
   const reviewEntries = [];
   for (const [f, b] of m) {
     const ids = new Set(b.data.items.map((i) => i.id));
-    const all = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    const all = JSON.parse(fs.readFileSync(path.join(BANK_INPUT, f), 'utf8'));
     /* A shipped case header carries no list of its own screens: the link runs the other way, from
        each item's case_id up to the header. So a header belongs in this group when an item in the
        group names it. A header that does carry an items/screens list still matches by id, so both

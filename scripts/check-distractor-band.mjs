@@ -26,13 +26,14 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name, dflt) => {
   const i = args.indexOf('--' + name);
   return i === -1 ? dflt : args[i + 1];
 };
-const bankDir = flag('bank', 'public/bank');
+const bankDir = flag('bank', BANK_INPUT);
 const batchesArg = flag('batches', null);
 const pct = Number(flag('pct', '35'));
 const target = Number(flag('target', '40'));

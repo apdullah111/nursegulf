@@ -28,9 +28,10 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
-const DIR = 'public/bank';
-const INDEX = path.join(DIR, 'index.json');
+const DIR = BANK_INPUT;
+const INDEX = path.join(BANK_SERVED, 'index.json');
 const BASELINE = 'scripts/duplicate-stems-baseline.json';
 const LINE = 0.80;
 const WRITE = process.argv.includes('--write-baseline');

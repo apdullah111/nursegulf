@@ -17,10 +17,11 @@ import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { sourceLine, sourceLines, declaredSourceCount, DEFAULT_LICENCE } from './source-line.mjs';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const root = process.cwd();
 const at = process.argv.indexOf('--bank');
-const bankDir = at >= 0 ? process.argv[at + 1] : path.join(root, 'public/bank');
+const bankDir = at >= 0 ? process.argv[at + 1] : path.join(root, BANK_INPUT);
 
 const failures = [];
 const fail = (what, detail) => failures.push({ what, detail });

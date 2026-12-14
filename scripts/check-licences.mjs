@@ -22,11 +22,12 @@
 // Usage: node scripts/check-licences.mjs [--bank DIR] [--list]
 import fs from 'node:fs';
 import path from 'node:path';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const root = process.cwd();
 const args = process.argv.slice(2);
 const bankArg = args.indexOf('--bank');
-const bankDir = path.resolve(root, bankArg === -1 ? 'public/bank' : args[bankArg + 1]);
+const bankDir = path.resolve(root, bankArg === -1 ? BANK_INPUT : args[bankArg + 1]);
 const list = args.includes('--list');
 
 /* Licence families that restrict what the paid tier may do with an item.

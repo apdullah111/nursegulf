@@ -18,9 +18,10 @@
 // the self-test plants real bank items rather than objects written to match this script.
 import fs from 'node:fs';
 import path from 'node:path';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
-const DIR = 'public/bank';
-const INDEX = path.join(DIR, 'index.json');
+const DIR = BANK_INPUT;
+const INDEX = path.join(BANK_SERVED, 'index.json');
 
 const WORDS = { 1: ['one', '1'], 2: ['two', '2'], 3: ['three', '3'], 4: ['four', '4'], 5: ['five', '5'], 6: ['six', '6'], 7: ['seven', '7'], 8: ['eight', '8'] };
 const NOUNS = 'findings?|observations?|statements?|steps?|actions?|parameters?|conditions?|complications?|problems?|signs?|choices?|practices?|breaks?|answers?|items?|entries|measures?|readings?|behaviours?|behaviors?|mistakes?|errors?|risks?|causes?|features?|tasks?|things?';
