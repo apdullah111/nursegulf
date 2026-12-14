@@ -163,7 +163,7 @@ export const Documents = () => {
       <header className="doc-head">
         <span className="doc-kicker">Documents</span>
         <h1>Every official form, ready to print</h1>
-        <p className="doc-lede">The forms a nurse actually has to print, sign and hand in, fetched from the authority that publishes each one and served from this site. Print it, fill it in, hand it over.</p>
+        <p className="doc-lede">The forms a nurse actually has to print, sign and hand in, taken from the authority that publishes each one. Most are mirrored here and served from this site; where the publisher does not allow a copy, the row opens the document on their site and says so. Print it, fill it in, hand it over.</p>
         {state.kind === 'ok' && (
           <p className="doc-stamp">{total} documents · {verified} verified{links ? ` · ${links} open on the publisher's site` : ''}{takenDown ? ` · ${takenDown} taken down` : ''}{retired ? ` · ${retired} retired` : ''}{state.probeAt ? ` · last sweep ${fmtChecked(state.probeAt)}` : ''}</p>
         )}
