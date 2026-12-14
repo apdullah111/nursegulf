@@ -1,4 +1,4 @@
-import{r as Gs,j as xo}from"./react-vendor-BriE5KIz.js";import{aB as Mo,aC as So,aA as Eo}from"./index-XkYXemZL.js";/**
+import{r as Gs,j as xo}from"./react-vendor-BriE5KIz.js";import{aB as Mo,aC as So,aA as Eo}from"./index-MI4040vW.js";/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT
