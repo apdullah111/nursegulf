@@ -90,6 +90,8 @@ export type Plan = {
 export type PathwayStepSource = { n: string; title: string; who?: string; checked?: string; gap?: string; note?: boolean };
 
 export type PlanSources = {
+  /** where the jobs feed lives; the one-step plan for a jobs-only path points at it */
+  jobsHref?: string;
   /** the pathway page for a destination, absent when the site has no page for it */
   pathway?: { id: string; title: string; checked?: string; steps: PathwayStepSource[] };
   /** how many live jobs the feed holds for a country, by path */
@@ -135,8 +137,27 @@ export function composePlan(answers: PlanAnswers, sources: PlanSources): { plan:
   if (path !== 'jobs' && !pathway) {
     return { refusal: `There is no pathway page for ${PATH_COUNTRY[path]} yet, so there is no ordered plan to give you. The jobs feed is still there if you want to look at what is being advertised.` };
   }
-  if (path === 'jobs' && !(sources.jobsByPath.jobs ?? 0)) {
-    return { refusal: 'That path is jobs without a licensing pathway, and the jobs feed has no rows for it right now.' };
+  /* Jobs without a licensing pathway is a real answer to a real question, not an error. The option's
+     own line already says the true thing - no licensing pathway for that country yet, but the jobs
+     feed has them - so the plan is one step that says it and points at the feed. It used to refuse
+     here on a count that is always absent (the feed is counted per country, never for the path
+     'jobs'), so the reader who picked the combination the page offered got a refusal that was
+     wrong about the reason. */
+  if (path === 'jobs') {
+    return {
+      plan: {
+        title: `Jobs only · ${STAGES.find((s) => s.id === stage)?.label} · ${AIMS.find((a) => a.id === aim)?.label}`,
+        composedFrom: { page: 'the jobs feed' },
+        standing: 'One step, and the honest reason there is only one: this country has no licensing pathway page yet. The jobs feed is what exists today, and it is the employer that decides what the job needs.',
+        steps: [{
+          n: 1,
+          title: 'Work from the jobs feed while the licensing pathway is written',
+          why: 'There is no licensing pathway page for this country yet, so there is no ordered route to give you. The feed carries what employers are advertising now, which is the part of the answer that exists today.',
+          kind: 'jobs',
+          href: sources.jobsHref,
+        }],
+      },
+    };
   }
 
   const steps: PlanStep[] = [];

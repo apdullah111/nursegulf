@@ -58,6 +58,9 @@ export function Plan({ onGo }: { onGo: (name: string) => void }) {
   }, []);
 
   const complete = answers.stage && answers.path && answers.aim;
+  /* Whether the address asked for anything at all: a bare /plan/ is a first visit, a /plan/?path=saudi
+     is a link this page cannot read, and the two deserve different sentences. */
+  const askedSomething = typeof window !== 'undefined' && /[?&](stage|path|aim)=/.test(window.location.search);
 
   const result = useMemo(() => {
     if (!complete) return null;
@@ -75,6 +78,7 @@ export function Plan({ onGo }: { onGo: (name: string) => void }) {
           india: { label: 'the NCLEX-RN bank', href: `${BASE}practice/` },
         },
         gulfCoursesHref: `${BASE}courses/`,
+        jobsHref: `${BASE}jobs/`,
       },
     );
   }, [answers, complete, jobs]);
@@ -178,6 +182,20 @@ export function Plan({ onGo }: { onGo: (name: string) => void }) {
             return left === 2 ? 'Two to go.' : left === 1 ? 'One to go.' : '';
           })()}
         </p>
+      )}
+
+      {/* An address the page cannot read - a mistyped or stale shared link - used to render an empty
+          area under the heading, which reads as a broken site rather than as a bad link. The three
+          questions are still above; this says why nothing followed them. */}
+      {!complete && (
+        <section className="plan-refusal" aria-live="polite">
+          <h2 className="plan-refusal-h">Nothing to show yet</h2>
+          <p>
+            {askedSomething
+              ? 'That link did not carry three answers this page recognises, so there is no plan to show. Pick the three above and it will build one.'
+              : 'Pick the three above and this page will put the steps in order for you.'}
+          </p>
+        </section>
       )}
 
       {result && 'refusal' in result && (
