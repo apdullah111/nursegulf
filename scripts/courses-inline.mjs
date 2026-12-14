@@ -130,13 +130,45 @@ export function missingTag(_rel) {
 /** Put the tag in one page, and only one. Called from prerender.mjs for the catalogue route. */
 export function injectCoursesTag(htmlPath, opts = {}) {
   const html = fs.readFileSync(htmlPath, 'utf8');
-  if (html.includes(`id="${INLINE_TAG_ID}"`)) return { already: true };
+  const carries = html.includes(`id="${INLINE_TAG_ID}"`);
+  /* A page that already carries a tag is left alone by the build, because the build writes a fresh
+     page. A publish is different: it ships a page built from an older feed, so it passes
+     replace: true and the tag is rewritten from the feed the publish is actually serving. */
+  if (carries && !opts.replace) return { already: true };
   const { tag, rows, bytes } = opts.missing
     ? missingTag(opts.missing)
     : coursesFeedTag(opts.feedPath, opts.rel, opts.key);
   if (!html.includes('</body>')) {
     throw new Error(`courses-inline: ${htmlPath} has no </body> to put the feed before`);
   }
-  fs.writeFileSync(htmlPath, html.replace('</body>', `${tag}</body>`));
-  return { rows, bytes, path: htmlPath };
+  const next = carries
+    ? html.replace(new RegExp(`<script type="application/json" id="${INLINE_TAG_ID}">[\\s\\S]*?</script>`), () => tag)
+    : html.replace('</body>', `${tag}</body>`);
+  if (carries && next === html) {
+    throw new Error(`courses-inline: ${htmlPath} carries a tag this could not replace; refusing to leave a stale copy in place`);
+  }
+  fs.writeFileSync(htmlPath, next);
+  return { rows, bytes, path: htmlPath, replaced: carries };
+}
+
+/* The publish runs this against the tree it is about to commit: the page's tag is re-derived from the
+   feed in that same tree, after the collector-owned substitution, so the two cannot disagree.
+   usage: node scripts/courses-inline.mjs --tree <dir> */
+const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
+if (invokedDirectly) {
+  const at = process.argv.indexOf('--tree');
+  const tree = at >= 0 ? process.argv[at + 1] : null;
+  if (!tree) {
+    console.error('usage: node scripts/courses-inline.mjs --tree <dir>   (rewrites <dir>/courses/index.html from <dir>/courses/index.json)');
+    process.exit(2);
+  }
+  const page = path.join(tree, 'courses', 'index.html');
+  const feed = path.join(tree, 'courses', 'index.json');
+  if (!fs.existsSync(page) || !fs.existsSync(feed)) {
+    console.log(`courses-embed: nothing to do (page ${fs.existsSync(page) ? 'present' : 'absent'}, feed ${fs.existsSync(feed) ? 'present' : 'absent'})`);
+    process.exit(0);
+  }
+  const stamp = JSON.parse(fs.readFileSync(feed, 'utf8')).generated_at || '(none)';
+  const out = injectCoursesTag(page, { feedPath: feed, replace: true });
+  console.log(`courses-embed: tag rebuilt from the feed in this tree - ${out.rows} rows, ${out.bytes} bytes, feed generated_at ${stamp}${out.replaced ? ' (replaced the page\'s older copy)' : ' (page carried none)'}`);
 }
