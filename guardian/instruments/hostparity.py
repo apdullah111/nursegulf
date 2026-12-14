@@ -19,7 +19,12 @@ bytes, never from a note and never from a local ref:
                                                  over time. A count read from the manifest is a
                                                  claim about the manifest: on 14 Dec the counts
                                                  agreed at 58 while six of those files answered
-                                                 404 on github.io and 200 on pages.dev.
+                                                 404 on github.io and 200 on pages.dev. The six are
+                                                 probed plain AND cache-busted, because a plain 200
+                                                 with a busted 404 is an edge copy of a path the
+                                                 origin has dropped (nothing to do but wait), while
+                                                 a plain 200 with a busted 200 means the origin
+                                                 still serves it (a fix, not a wait).
 
 On 14 Dec 2026 pages.dev served 3,293 items on index-Cx5cWwci.js while github.io served 3,297 on
 index-fAn2b1CY.js, and pages.dev served 64 own-origin PDFs where github.io served none. Both hosts
@@ -198,9 +203,28 @@ def sample_documents(res):
         pass
     pairs = []
     for p in pick:
-        sts = [head_status(base, p) for _, base in HOSTS]
-        pairs.append((p, sts[0], sts[1]))
+        if p in fixed:
+            # Four codes for a deleted path: which host, and whether the answer survives a cache
+            # buster. The two forms are different findings - see the docstring.
+            cb = '?cb=%d' % int(time.time())
+            codes = [head_status(base, p) for _, base in HOSTS] + \
+                    [head_status(base, p + cb) for _, base in HOSTS]
+            pairs.append((p, codes[0], codes[1], codes[2], codes[3]))
+        else:
+            sts = [head_status(base, p) for _, base in HOSTS]
+            pairs.append((p, sts[0], sts[1], None, None))
     return {'offset': start, 'picked': len(pick), 'of': len(paths), 'fixed': len(fixed), 'pairs': pairs}
+
+
+def deleted_state(codes):
+    """What a deleted path's four codes mean. ORIGIN is ours to fix; EDGE lapses on its own; CLOSED
+    needs nothing. Returned as (state, note)."""
+    p_plain, g_plain, p_bust, g_bust = codes
+    if p_bust == 200 or g_bust == 200:
+        return 'ORIGIN', 'the origin still serves it after a cache buster - a fix, not a wait'
+    if p_plain == 200 or g_plain == 200:
+        return 'EDGE', 'an edge copy of a path the origin has dropped - nothing to do but wait'
+    return 'CLOSED', 'gone on both hosts, plain and cache-busted'
 
 
 with ThreadPoolExecutor(max_workers=3) as ex:
@@ -219,8 +243,21 @@ if fails:
 SAMPLE = sample_documents(res)
 sample_div = []
 if SAMPLE:
-    throttled = [p for p, x, y in SAMPLE['pairs'] if x in (429, 503) or y in (429, 503)]
-    sample_div = [p for p, x, y in SAMPLE['pairs'] if x != y and p not in throttled]
+    throttled = [r[0] for r in SAMPLE['pairs'] if any(c in (429, 503) for c in r[1:] if c)]
+    sample_div = []      # ours to fix: the origin still serves a deleted path, or survivors differ
+    sample_edge = []     # an edge copy that lapses on its own
+    for r in SAMPLE['pairs']:
+        p = r[0]
+        if p in throttled:
+            continue
+        if p in DELETED:
+            state, _ = deleted_state(r[1:])
+            if state == 'ORIGIN':
+                sample_div.append(p)
+            elif state == 'EDGE':
+                sample_edge.append(p)
+        elif r[1] != r[2]:
+            sample_div.append(p)
 
 
 FIELDS = [('entry_norm_sha', 'entry, base-normalised', True), ('entry_bytes', 'entry bytes served', False),
@@ -239,13 +276,20 @@ div = []
 print('hostparity: %s vs %s, read %s' % (a['host'], b['host'], a['at']))
 print('  %-30s %-26s %-26s %s' % ('field', a['host'], b['host'], 'verdict'))
 if SAMPLE:
-    agree = SAMPLE['picked'] - len(sample_div)
+    agree = SAMPLE['picked'] - len(sample_div) - len(sample_edge)
     print('  own-origin sample: %d of %d files agree by request (%d deleted-path members, plus files %d-%d of %d)'
           % (agree, SAMPLE['picked'], SAMPLE['fixed'], SAMPLE['offset'], SAMPLE['offset'] + (SAMPLE['picked'] - SAMPLE['fixed']) - 1, SAMPLE['of']))
-    for p, x, y in SAMPLE['pairs']:
-        if p in sample_div:
-            tag = 'DELETED PATH' if p in DELETED else 'document'
-            print('    DIFFERS %s %s: %s=%s  %s=%s' % (tag, p.split('/')[-1], a['host'], x, b['host'], y))
+    if SAMPLE['fixed']:
+        print('  deleted paths, %s plain / busted | %s plain / busted' % (a['host'], b['host']))
+    for r in SAMPLE['pairs']:
+        p = r[0]
+        if p in DELETED:
+            state, note = deleted_state(r[1:])
+            print('    %-11s %s: %s=%s/%s  %s=%s/%s  %s'
+                  % (state, p.split('/')[-1], a['host'], r[1], r[3], b['host'], r[2], r[4],
+                     '' if state == 'CLOSED' else note))
+        elif p in sample_div:
+            print('    DIFFERS document %s: %s=%s  %s=%s' % (p.split('/')[-1], a['host'], r[1], b['host'], r[2]))
 print('  raw entry names: %s=%s  %s=%s' % (a['host'], a.get('entry'), b['host'], b.get('entry')))
 for k, label, comparable in FIELDS:
     same = a.get(k) == b.get(k)
@@ -270,9 +314,11 @@ except Exception:
 fields = sorted(k for k, _, _ in div)
 if sample_div:
     fields = sorted(set(fields) | {'own_origin_sample'})
+if sample_edge:
+    fields = sorted(set(fields) | {'own_origin_edge_copy'})
 if SAMPLE:
-    json.dump({'at': a['at'], 'sample': SAMPLE, 'mismatch': sample_div},
-              open('/tmp/hostparity-sample.json', 'w'), indent=1)
+    json.dump({'at': a['at'], 'sample': SAMPLE, 'origin_mismatch': sample_div,
+               'edge_copy': sample_edge}, open('/tmp/hostparity-sample.json', 'w'), indent=1)
 if fields and st.get('fields') == fields and st.get('since'):
     since = st['since']
 else:
@@ -280,8 +326,10 @@ else:
 json.dump({'since': since, 'fields': fields, 'last': now}, open(STATE, 'w'), indent=1)
 if fields:
     mins = (now - since) / 60.0
-    print('  divergent for %.0f min (since %sZ) on: %s'
-          % (mins, time.strftime('%H:%M', time.gmtime(since)), ', '.join(fields)))
+    edge_only = fields == ['own_origin_edge_copy']
+    print('  %s for %.0f min (since %sZ) on: %s'
+          % ('edge copy open' if edge_only else 'divergent', mins,
+             time.strftime('%H:%M', time.gmtime(since)), ', '.join(fields)))
     # Only the fields a publish moves can be "stale rather than lagging". own_origin_pdfs diverges
     # until the document swap lands and has nothing to do with publish timing, so a hint fired on it
     # would be wrong every cycle and would teach everyone to skip the line.
@@ -290,6 +338,10 @@ if fields:
         print('  LONGER THAN A PUBLISH WINDOW: a batch normally shows on both hosts within minutes.'
               ' Past fifteen, treat it as a host serving a stale bank rather than lagging - check the'
               ' bank totals against each host\'s build clock, not just the fact that they differ.')
+if sample_edge and not (div or sample_div):
+    print('  NOT A PASS: %d deleted path(s) still answer 200 plain and 404 cache-busted, which is an'
+          ' edge copy of a path the origin has dropped. Nothing to do but wait; it lapses on its own.'
+          % len(sample_edge))
 if div or sample_div:
     print('  DIVERGENT: %d comparable field(s) differ and %d of %d sampled documents disagree by'
           ' request. A visitor gets a different product depending on which address they typed.'
