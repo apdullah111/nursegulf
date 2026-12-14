@@ -61,7 +61,10 @@ def publisher_only_prefixes():
             rows = json.load(f).get('documents', [])
         with open(DOCS_STATE, encoding='utf-8') as f:
             state = json.load(f).get('documents', {})
-    except (OSError, ValueError):
+    except (OSError, ValueError) as e:
+        print('forms: cannot read the documents catalogue (%s); no link_only hashes known, so a '
+              'download is named only when the mirror file is there' % e.__class__.__name__,
+              file=sys.stderr)
         return set()
     out = set()
     for r in rows:
@@ -73,14 +76,23 @@ def publisher_only_prefixes():
     return out
 
 
-PUBLISHER_ONLY = publisher_only_prefixes()
+_PUBLISHER_ONLY = None
 
 
 def documents_mirror_path(sha256, status):
+    """Read at the point of use, never at import.
+
+    A collector that reads two data files at module scope and dies there writes no manifest, and a
+    job that writes no manifest commits nothing - which reads exactly like "nothing changed". The
+    read belongs here, where a failure can be reported and the run can still finish.
+    """
+    global _PUBLISHER_ONLY
+    if _PUBLISHER_ONLY is None:
+        _PUBLISHER_ONLY = publisher_only_prefixes()
     if not sha256 or status not in ('ok', 'unverified'):
         return None
     name = sha256[:16] + '.pdf'
-    if name[:-4] in PUBLISHER_ONLY or not os.path.exists(os.path.join(MIRROR, name)):
+    if name[:-4] in _PUBLISHER_ONLY or not os.path.exists(os.path.join(MIRROR, name)):
         return None
     return '../documents/files/' + name
 
