@@ -8,7 +8,7 @@
 //
 // Each link is classified:
 //   ok          2xx, and the page it lands on mentions hiring in English or Arabic
-//   blocked     401, 403, 406, 429 or a bot-challenge page. Not broken: a person gets through where a
+//   blocked     401, 403, 405, 406, 451, 503 or a bot-challenge page. Not broken: a person gets through where a
 //               script does not, and the record should say so rather than the URL being churned
 //   broken      404 or 410, a redirect to the site root when the recorded URL pointed deeper, or a
 //               2xx page with no hiring words on it. These are defects on the card and fail the build
@@ -31,7 +31,8 @@ const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/6
   + '(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TIMEOUT_MS = 25000;
 const HIRING_WORDS = ['nurs', 'vacanc', 'career', 'recruit', 'apply', 'وظائف', 'توظيف', 'التوظيف', 'شاغر'];
-const BLOCK_CODES = new Set([401, 403, 406, 429, 451, 503]);
+/* 429 is not a refusal by the host, it is this probe asking too often; it fails rather than pinning. */
+const BLOCK_CODES = new Set([401, 403, 406, 451, 503]);
 /* The host did not answer. 52x is Cloudflare's family for an origin that timed out or dropped the
    connection, 502 and 504 are the same fact from another proxy. None of them is evidence that the
    page is gone, so none of them is a dead link. */
@@ -222,7 +223,7 @@ for (const t of targets) results.push({ ...t, ...(await check(t.url)) });
  * can open and a script cannot is a fact about this network, not about the card, so it is recorded
  * rather than failed. The limits are what keep this from being a way to silence a guard:
  *   - a pin covers one card id and one exact URL; change the URL and the pin stops applying;
- *   - only a refusal is pinnable (401/403/405/406/429/451/503, a 52x origin timeout, or no answer at
+ *   - only a refusal is pinnable (401/403/405/406/451/503, a 52x origin timeout, or no answer at
  *     all). A 404 or a 410 still fails the build with the pin in place, because that is the host
  *     saying the page is gone;
  *   - it expires on a date, and hiring pins expire in thirty days rather than six months, because a
@@ -231,7 +232,7 @@ for (const t of targets) results.push({ ...t, ...(await check(t.url)) });
  *     cannot be read as "every hiring link verified".
  */
 const PINS = 'scripts/listing-links-script-unreadable.json';
-const REFUSAL_CODES = new Set([401, 403, 405, 406, 429, 451, 503]);
+const REFUSAL_CODES = new Set([401, 403, 405, 406, 451, 503]);
 let pinFile = { links: [] };
 try { pinFile = JSON.parse(fs.readFileSync(PINS, 'utf8')); } catch { /* no pins is a valid state */ }
 const hiringPins = (pinFile.links || []).filter((p) => p.field === 'hiring');

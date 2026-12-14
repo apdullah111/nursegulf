@@ -25,7 +25,7 @@
  *
  * Each link is classified:
  *   ok          2xx
- *   blocked     401, 403, 406, 429, 451, 503 or a bot-challenge page. Not broken: a person gets
+ *   blocked     401, 403, 405, 406, 451, 503 or a bot-challenge page. Not broken: a person gets
  *               through where a script does not, and the record should say so rather than the URL
  *               being churned
  *   unreachable the host did not answer: a Cloudflare 52x origin timeout, a 502 or 504, a DNS or
@@ -57,7 +57,11 @@ const TIMEOUT_MS = 25000;
    this network - homepage, both /en/JoinUs spellings and the careers page, browser user-agent and
    curl alike - having answered a Cloudflare 522 earlier the same day. A server refusing the method
    is refusing this client, not saying the page is gone; a 404 or 410 still fails. */
-const BLOCK_CODES = new Set([401, 403, 405, 406, 429, 451, 503]);
+/* 429 is deliberately NOT here. Every code in this set is the host refusing this client; a 429 is us
+   refusing ourselves - we asked too often - and pinning it would let a self-inflicted block sit
+   recorded for a month looking like a host decision. Being rate limited fails the build, because the
+   fix is to slow the probe down. Decided 14 December. */
+const BLOCK_CODES = new Set([401, 403, 405, 406, 451, 503]);
 /* The host answered with its own failure, or did not answer at all. 500 belongs here with the 52x
    family: an origin that throws is not a page that is gone, and this check must not fail a build on
    one bad minute. It is recorded instead, and a link that stays in this list is a card to look at. */
