@@ -191,6 +191,12 @@ const INTERNAL = (html, pagePath = BASE) => {
     let u;
     try { u = new URL(raw, pageUrl); } catch { continue; }
     if (!/^https?:$/.test(u.protocol)) continue;
+    /* Same origin, not just a path that happens to start with the base. The base is '/' on
+       pages.dev, so every external link's pathname passed that test and was checked as if it were
+       a page here: eleven "dead links" on that host were other people's URLs. On github.io the
+       same links were dropped for the opposite wrong reason, because their paths do not begin
+       with /nursegulf/. Neither host was asking the question that matters. */
+    if (LIVE && u.origin !== new URL(LIVE).origin) continue;
     let href = u.pathname;
     if (!href.startsWith(BASE)) continue;
     href = href.slice(BASE.length);
