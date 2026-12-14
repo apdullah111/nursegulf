@@ -43,13 +43,44 @@ PAGE = os.path.join(HERE, 'index.html')
 # download and links its official address instead, which is where the documents page sends readers
 # for the same row.
 MIRROR = os.path.join(os.path.dirname(HERE), 'documents', 'files')
+DOCS_CATALOG = os.path.join(os.path.dirname(HERE), 'documents', 'catalog.json')
+DOCS_STATE = os.path.join(os.path.dirname(HERE), 'documents', 'state.json')
+
+
+def publisher_only_prefixes():
+    """Hashes of the documents the mirror does not serve any more.
+
+    The documents collector owns the bytes and it is allowed to take one out - a publisher that
+    forbids copying is a reason, and a withdrawal is another. It records that decision as link_only
+    on its catalogue row. This collector derives its download from the hash alone, so without
+    asking, it kept naming a file the site had stopped holding and the reader met the dead link
+    instead of the build.
+    """
+    try:
+        with open(DOCS_CATALOG, encoding='utf-8') as f:
+            rows = json.load(f).get('documents', [])
+        with open(DOCS_STATE, encoding='utf-8') as f:
+            state = json.load(f).get('documents', {})
+    except (OSError, ValueError):
+        return set()
+    out = set()
+    for r in rows:
+        if not r.get('link_only'):
+            continue
+        sha = (state.get(r.get('url')) or {}).get('sha256') or ''
+        if sha:
+            out.add(sha[:16])
+    return out
+
+
+PUBLISHER_ONLY = publisher_only_prefixes()
 
 
 def documents_mirror_path(sha256, status):
     if not sha256 or status not in ('ok', 'unverified'):
         return None
     name = sha256[:16] + '.pdf'
-    if not os.path.exists(os.path.join(MIRROR, name)):
+    if name[:-4] in PUBLISHER_ONLY or not os.path.exists(os.path.join(MIRROR, name)):
         return None
     return '../documents/files/' + name
 
