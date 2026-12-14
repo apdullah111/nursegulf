@@ -50,9 +50,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { GAP_FLOOR, RATIO_FLOOR, SECTION_FLOOR, spread, judge, queueFor } from './option-length-rule.mjs';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
-const DIR = 'public/bank';
-const INDEX = path.join(DIR, 'index.json');
+const DIR = BANK_INPUT;
+const INDEX = path.join(BANK_SERVED, 'index.json');
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`);

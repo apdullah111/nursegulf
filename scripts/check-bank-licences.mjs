@@ -46,6 +46,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const TEXT_FIELDS = [
   'stem', 'options', 'correct_index', 'correct_indices', 'explanation_correct',
@@ -116,7 +117,7 @@ export function publishedFingerprint(item) {
   return crypto.createHash('sha256').update(JSON.stringify(pick)).digest('hex');
 }
 
-export function checkBankLicences({ bankDir = 'public/bank', lockPath = 'scripts/bank-licence-lock.json', writeLock = false, measurements = null } = {}) {
+export function checkBankLicences({ bankDir = BANK_INPUT, lockPath = 'scripts/bank-licence-lock.json', writeLock = false, measurements = null } = {}) {
   if (!fs.existsSync(bankDir)) {
     return { ok: false, files: 0, items: 0, counts: {}, blocked: [], failures: [
       { id: '(bank)', file: bankDir, reason: 'bank-missing', detail: 'nothing to check: failing closed' },
@@ -267,7 +268,7 @@ function main() {
   const jsonOut = args.includes('--json');
   const writeLock = args.includes('--write-lock');
   const strict = args.includes('--strict');
-  const bankDir = flag('--bank', 'public/bank');
+  const bankDir = flag('--bank', BANK_INPUT);
   const lockPath = flag('--lock', 'scripts/bank-licence-lock.json');
   const verifyPublished = flag('--verify-published', null);
   if (verifyPublished) {

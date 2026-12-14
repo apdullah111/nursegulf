@@ -8,8 +8,9 @@
    usage: check-keys-present.mjs [dir] [--selftest] */
 import fs from 'node:fs';
 import path from 'node:path';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
-const dir = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'public/bank';
+const dir = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : BANK_INPUT;
 const ROW_KEYED = new Set(['matrix', 'bowtie']);
 
 export function problemsOf(items, file = '') {
@@ -59,8 +60,8 @@ if (process.argv.includes('--selftest')) {
   process.exit(ok ? 0 : 1);
 }
 
-const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
-const files = (index.files || []).filter((f) => f !== '_fixtures.json');
+const index = JSON.parse(fs.readFileSync(path.join(BANK_SERVED, 'index.json'), 'utf8'));
+const files = batchNames(dir);
 let total = 0;
 const problems = [];
 for (const f of files) {

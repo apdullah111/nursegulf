@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 /**
  * Served-HTML text for the 24 section routes: /learn/<section>/ and /practice/<section>/.
  *
@@ -63,7 +64,7 @@ const norm = (s) => {
 let DETAIL = null;
 function detail() {
   if (DETAIL) return DETAIL;
-  const dir = 'public/bank';
+  const dir = BANK_SERVED;
   const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
   const map = new Map();
   const drugs = JSON.parse(fs.readFileSync('public/drugs/icu-drugs.json', 'utf8')).drugs || [];
@@ -73,8 +74,8 @@ function detail() {
   const names = [...new Set(drugs.flatMap((d) => [d.name, d.inn])
     .map((n) => String(n || '').split('(')[0].trim().toLowerCase())
     .filter((n) => n.length > 3))];
-  for (const f of index.files || []) {
-    const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+  for (const f of batchNames()) {
+    const data = JSON.parse(fs.readFileSync(path.join(BANK_INPUT, f), 'utf8'));
     for (const it of data.items || []) {
       const key = `${it.track || ''}|${norm(it.section)}`;
       let e = map.get(key);

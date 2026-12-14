@@ -37,7 +37,7 @@ Usage:
 import json, glob, re, math, itertools, collections, sys, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BANK = os.path.join(ROOT, 'public/bank')
+BANK = os.path.join(ROOT, 'bank-input')
 
 STOP = set("""a an the is are was were be been being of to in on at by for with from as into than then that this these those it its their his her he she they them you your we our i
 and or but if not no nor so because while when where which who whom what why how all any both each few more most other some such own same too very can could may might must shall should will would do does did done have has had having also just about after before during over under

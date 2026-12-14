@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { practiceSourcesHtml, PRACTICE_CREDIT_SENTENCE } from '../src/credits-practice.mjs';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const SENTENCE = PRACTICE_CREDIT_SENTENCE;
 const FORBIDDEN = /Adapted and rewritten|Adapted from/;
@@ -63,8 +64,8 @@ export function problemsOf({ credits, bankIds, component, sources, shared, shell
 function main() {
   const credits = JSON.parse(fs.readFileSync('src/credits-practice.json', 'utf8'));
   const bankIds = new Set();
-  for (const f of fs.readdirSync('public/bank').filter((n) => /^batch-.*\.json$/.test(n))) {
-    const b = JSON.parse(fs.readFileSync(path.join('public/bank', f), 'utf8'));
+  for (const f of fs.readdirSync(BANK_INPUT).filter((n) => /^batch-.*\.json$/.test(n))) {
+    const b = JSON.parse(fs.readFileSync(path.join(BANK_INPUT, f), 'utf8'));
     for (const v of Object.values(b)) if (Array.isArray(v)) for (const it of v) if (it && it.id) bankIds.add(it.id);
   }
   const component = fs.readFileSync('src/practiceCredit.tsx', 'utf8');

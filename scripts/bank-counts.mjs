@@ -18,6 +18,7 @@
 import fs from 'fs';
 import path from 'path';
 import { COLLECTION_SPECS, collectionMatches } from '../src/collections.mjs';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const dir = 'public/bank';
 const genDir = 'src/generated/bank';
@@ -45,14 +46,14 @@ function emittedGroups() {
 }
 
 function sourceBatches() {
-  const files = (index.files || []).filter((f) => f !== '_fixtures.json');
-  return files.map((f) => ({ file: f, data: JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) }));
+  const files = batchNames();
+  return files.map((f) => ({ file: f, data: JSON.parse(fs.readFileSync(path.join(BANK_INPUT, f), 'utf8')) }));
 }
 
 const emitted = emittedGroups();
 const batches = emitted ? emitted.batches : sourceBatches();
-const groupFiles = emitted ? emitted.files : (index.files || []).length;
-const countedFrom = emitted ? `${genDir} (${groupFiles} emitted group file(s))` : `${dir} (batch files)`;
+const groupFiles = emitted ? emitted.files : batchNames().length;
+const countedFrom = emitted ? `${genDir} (${groupFiles} emitted group file(s))` : `${BANK_INPUT} (batch files)`;
 
 const counts = {};   // { track: { section: n } }
 const topics = {};   // { track: { section: { topic: n } } }

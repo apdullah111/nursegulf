@@ -21,13 +21,14 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const BASELINE = 'scripts/source-licence-baseline.json';
 const BANKS = {
   practice: () => {
     const items = [];
-    for (const f of fs.readdirSync('public/bank').filter((n) => /^batch-.*\.json$/.test(n)).sort()) {
-      const b = JSON.parse(fs.readFileSync(path.join('public/bank', f), 'utf8'));
+    for (const f of fs.readdirSync(BANK_INPUT).filter((n) => /^batch-.*\.json$/.test(n)).sort()) {
+      const b = JSON.parse(fs.readFileSync(path.join(BANK_INPUT, f), 'utf8'));
       for (const v of Object.values(b)) if (Array.isArray(v)) for (const it of v) if (it && typeof it === 'object') items.push(it);
     }
     return items;

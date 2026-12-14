@@ -29,6 +29,7 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const DIR = join(ROOT, 'public/bank');
@@ -46,8 +47,8 @@ const bump = (t, k) => {
 };
 
 const index = JSON.parse(readFileSync(join(DIR, 'index.json'), 'utf8'));
-for (const f of index.files || []) {
-  const data = JSON.parse(readFileSync(join(DIR, f), 'utf8'));
+for (const f of batchNames()) {
+  const data = JSON.parse(readFileSync(join(BANK_INPUT, f), 'utf8'));
   for (const it of data.items || []) {
     const id = it.id || '(no id)';
     const where = `${f} ${id}`;

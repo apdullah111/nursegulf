@@ -11,10 +11,20 @@
  * Fails when any of those hold.
  */
 import fs from 'node:fs';
-const dir = process.argv[2] || 'public/bank';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
+const dir = process.argv[2] || BANK_INPUT;
 const problems = [];
 let items = 0, buckets = 0, indices = 0;
-for (const f of fs.readdirSync(dir).filter((x) => /^batch-\d+\.json$/.test(x))) {
+const files = fs.readdirSync(dir).filter((x) => /^batch-\d+\.json$/.test(x)).sort();
+/* A check that walks nothing passes on nothing. On 14 December this one printed "0 bowtie items, all
+   separable" against a directory the bank's files had just moved out of, and exited 0 - the exact
+   failure it exists to catch, wearing its own green. An empty population is a broken invocation, not
+   a clean bank. */
+if (!files.length) {
+  console.error(`check-bowtie-rows: no batch files in ${dir}. The bank's input is bank-input/; an empty directory here means the check walked nothing, so it cannot report a clean bank.`);
+  process.exit(2);
+}
+for (const f of files) {
   const j = JSON.parse(fs.readFileSync(dir + '/' + f, 'utf8'));
   for (const it of j.items || []) {
     if (it.item_type !== 'bowtie') continue;

@@ -11,6 +11,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const DIR = 'public/bank';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -20,8 +21,8 @@ function readBank() {
   const sets = new Map();
   const screens = new Map();
   const trackOf = new Map();
-  for (const f of index.files || []) {
-    const data = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
+  for (const f of batchNames()) {
+    const data = JSON.parse(fs.readFileSync(path.join(BANK_INPUT, f), 'utf8'));
     for (const c of data.cases || []) if (c.case_id) sets.set(c.case_id, c);
     for (const it of data.items || []) {
       if (!it.case_id) continue;
@@ -118,8 +119,8 @@ export function practiceBlock() {
      build fails rather than shipping a sentence the data does not support. */
   let missing = 0;
   let noWrong = 0;
-  for (const f of index.files || []) {
-    const data = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
+  for (const f of batchNames()) {
+    const data = JSON.parse(fs.readFileSync(path.join(BANK_INPUT, f), 'utf8'));
     for (const it of data.items || []) {
       const wrong = it.explanations_wrong;
       if (!it.explanation_correct) missing++;

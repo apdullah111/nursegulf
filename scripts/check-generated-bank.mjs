@@ -16,9 +16,10 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const stage = process.argv.includes('--post') ? 'post' : 'pre';
-const sourceDir = 'public/bank';
+const sourceDir = BANK_INPUT;
 const genDir = 'src/generated/bank';
 
 function batchFiles() {

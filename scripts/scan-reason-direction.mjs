@@ -12,6 +12,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const AFFIRM = /\b(fits?|fits? the plan|is correct|is appropriate|is right|is recommended|is indicated|is expected|is a good|belongs|is the safest|is preferred)\b/i;
 const NEGATE_BROAD = /\b(does not|do not|is not|are not|should not|cannot|will not|never|not)\b/i;
@@ -78,7 +79,7 @@ function selfTest() {
   console.error(`reason-direction: self-test ${cases.length}/${cases.length}`);
 }
 
-const dir = process.argv[2] || 'public/bank';
+const dir = process.argv[2] || BANK_INPUT;
 selfTest();
 const hits = [];
 for (const f of fs.readdirSync(dir).filter((n) => /^batch-.*\.json$/.test(n)).sort()) {
