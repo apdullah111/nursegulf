@@ -54,6 +54,16 @@
       "read_status": 200,
       "evidence": "title \"Home | The Ottawa Hospital\"; Ottawa throughout",
       "recheck_after": "2027-06-14"
+    },
+    {
+      "id": "king-fahad-medical-city",
+      "field": "hiring",
+      "url": "https://www.kfmc.med.sa/EN/JoinUs/Pages/Recruitment.aspx",
+      "why": "the host answers HTTP 405 to every path from this network - the homepage, both /en/JoinUs spellings and this page, to a browser user-agent and to curl alike. It answered a Cloudflare 522 earlier the same day, so the host's refusal mode is changing",
+      "read_at": "2026-12-14",
+      "read_status": 405,
+      "evidence": "not read by hand at this URL; the refusal is the host's, not the page's. The same host's listing URL was read by hand on 2026-12-14 at HTTP 200, title \"King Fahad Medical City\"",
+      "recheck_after": "2027-01-13"
     }
   ]
 }

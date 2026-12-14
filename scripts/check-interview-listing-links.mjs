@@ -53,7 +53,11 @@ const PLANT = plantArg ? plantArg.split('=')[1] : null;
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 '
   + '(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TIMEOUT_MS = 25000;
-const BLOCK_CODES = new Set([401, 403, 406, 429, 451, 503]);
+/* 405 joins this set on 14 December: King Fahad Medical City's host answered 405 to every path from
+   this network - homepage, both /en/JoinUs spellings and the careers page, browser user-agent and
+   curl alike - having answered a Cloudflare 522 earlier the same day. A server refusing the method
+   is refusing this client, not saying the page is gone; a 404 or 410 still fails. */
+const BLOCK_CODES = new Set([401, 403, 405, 406, 429, 451, 503]);
 /* The host answered with its own failure, or did not answer at all. 500 belongs here with the 52x
    family: an origin that throws is not a page that is gone, and this check must not fail a build on
    one bad minute. It is recorded instead, and a link that stays in this list is a card to look at. */
@@ -241,7 +245,9 @@ for (const t of targets) results.push({ ...t, ...(await check(t.url)) });
 /* The pinned links: read by hand, dated, and reported as a recorded state. */
 let pins = { links: [] };
 try { pins = JSON.parse(fs.readFileSync(PINS, 'utf8')); } catch { /* no pins is a valid state */ }
-const pinById = new Map((pins.links || []).map((p) => [p.id, p]));
+/* One record, two consumers: an entry with field 'hiring' belongs to the hiring check and must not
+   shadow this card's listing pin. */
+const pinById = new Map((pins.links || []).filter((p) => p.field !== 'hiring').map((p) => [p.id, p]));
 const today = new Date().toISOString().slice(0, 10);
 const unusedPins = [];
 for (const r of results) {
