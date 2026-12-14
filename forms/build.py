@@ -902,8 +902,9 @@ def render_page(m):
         blocks = ''.join(step_block(pid, s) for s in steps)
         n = len([d for d in docs if d['pathway'] == pid])
         return (f'<section class="pw-sec" id="{pid}"><h2>{esc(name)}</h2>'
-                f'<p class="fg-intro">{n} documents on this path, each served from this site and each '
-                f'linked to the body that publishes it. {esc(blurb)}</p>{blocks}</section>')
+                f'<p class="fg-intro">{n} documents on this path, each served from this site or, '
+                f'where the publisher does not allow a copy, linked to the body that publishes it. '
+                f'{esc(blurb)}</p>{blocks}</section>')
 
     notice_cards = []
     for n in m['notices']:
@@ -957,8 +958,8 @@ def render_page(m):
 <div class="pw">
 <header class="pw-head">
 <span class="pw-kicker">Official forms</span>
-<h1>Every official form, served here and dated</h1>
-<p class="pw-lede">These are the documents the Saudi and US regulators actually publish, downloaded from their own sites and served from this one. Each row shows the day we last checked it and links to the original, so if you are holding an older copy you can see that a newer one exists.</p>
+<h1>Every official form, dated, and linked to the body that publishes it</h1>
+<p class="pw-lede">These are the documents the Saudi and US regulators actually publish, taken from their own sites. Most are mirrored here and served from this site; where a publisher's terms do not allow a copy, the row links to the body that publishes it and says so on the row. Each row shows the day we last checked it and links to the original, so if you are holding an older copy you can see that a newer one exists.</p>
 <p class="pw-stamp">''' + esc(stamp) + '''</p>
 </header>
 
