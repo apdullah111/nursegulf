@@ -1,14 +1,17 @@
 import { useEffect, useRef } from 'react';
-import { createLivingBackground } from './living-background';
+import { createPaperField, type FieldHandle, type FieldMood } from './paper-field';
 import { prefersReducedMotion } from '../scene/quality';
 
 /**
  * The site-wide field. One canvas, one draw call, mounted after idle so first paint never waits for
  * it, and torn down on unmount so a route change cannot leave a WebGL context behind.
+ *
+ * The drawing is a published shader (Paper Shaders, Apache-2.0) rather than our own GLSL; this
+ * component owns only the lifecycle and the device gate. See src/bg/paper-field.ts.
  */
 export function BgLayer({ variant = 'section', lift = false }: { variant?: 'hero' | 'section'; lift?: boolean }) {
   const hostRef = useRef<HTMLDivElement | null>(null);
-  const handleRef = useRef<{ setMood?: (v: string) => void } | null>(null);
+  const handleRef = useRef<FieldHandle | null>(null);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -43,14 +46,14 @@ export function BgLayer({ variant = 'section', lift = false }: { variant?: 'hero
       return () => { document.documentElement.removeAttribute('data-ng-field'); };
     }
 
-    let handle: { destroy?: () => void } | null = null;
+    let handle: FieldHandle | null = null;
     try {
-      handle = createLivingBackground(host, { variant });
+      handle = createPaperField(host, { mood: variant as FieldMood, still: false });
     } catch {
       host.classList.add('ng-bg-fallback');
       return;
     }
-    handleRef.current = handle as { setMood?: (v: string) => void };
+    handleRef.current = handle;
     (window as unknown as { __ngField?: unknown }).__ngField = handle;
     document.documentElement.classList.add('ngfx-field-live');
     document.documentElement.setAttribute('data-ng-field', 'live');
@@ -59,7 +62,7 @@ export function BgLayer({ variant = 'section', lift = false }: { variant?: 'hero
       document.documentElement.classList.remove('ngfx-field-live');
       delete (window as unknown as { __ngField?: unknown }).__ngField;
       handleRef.current = null;
-      try { handle?.destroy?.(); } catch { /* nothing left to release */ }
+      try { handle?.destroy(); } catch { /* nothing left to release */ }
     };
   }, [variant]);
 
@@ -67,7 +70,7 @@ export function BgLayer({ variant = 'section', lift = false }: { variant?: 'hero
      route carries `sectionDeep`. Switching the mood redraws the still frame in place, so a route
      change costs one draw and never a second WebGL context. */
   useEffect(() => {
-    handleRef.current?.setMood?.(lift ? 'sectionDeep' : variant);
+    handleRef.current?.setMood((lift ? 'sectionDeep' : variant) as FieldMood);
   }, [lift, variant]);
 
   return <div className="ngfx-field" ref={hostRef} aria-hidden />;

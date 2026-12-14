@@ -28,3 +28,31 @@ html[data-ng-field="static"] .bg{background:transparent}
 /* The header must fully occlude whatever passes under it. It is already opaque; this pins it to a
    variable so a later theme change cannot quietly make it translucent over a live field. */
 html.ngfx-field-live .top{background:var(--ngfx-field-nav-fill)}
+
+/* ---- the field canvas ---------------------------------------------------------------
+   These rules used to be injected by src/bg/living-background.js, which owned both the shader
+   and its styling. The drawing now comes from a published library (src/bg/paper-field.ts) and
+   the styling lives here, with the rest of the field's CSS. Same class names, so the checks and
+   the static tier keep working unchanged. */
+[data-ng-bg]{position:fixed;inset:0;z-index:0;pointer-events:none;background:transparent;overflow:hidden;contain:strict}
+[data-ng-bg] canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;
+  opacity:0;transition:opacity .55s ease;will-change:transform;backface-visibility:hidden}
+[data-ng-bg].ng-bg-live canvas{opacity:1}
+/* Once the shader freezes, the drift is a compositor-only transform: no GL, no paint. The scale
+   stays above 1.02 so the canvas never reveals an edge at the ends of the travel. */
+[data-ng-bg].ng-bg-drift canvas{animation:ng-bg-drift 150s ease-in-out infinite alternate}
+@keyframes ng-bg-drift{
+  from{transform:scale(1.03) translate3d(-1.1%,.9%,0)}
+  to  {transform:scale(1.09) translate3d(1.1%,-.9%,0)}
+}
+/* No WebGL2: no canvas at all, and the poster stays on top of this ground. */
+[data-ng-bg].ng-bg-fallback{
+  background:
+    radial-gradient(120% 90% at 22% 88%, rgba(29,120,112,.28), rgba(8,30,30,.10) 45%, transparent 72%),
+    radial-gradient(90% 70% at 82% 8%, rgba(24,86,96,.22), transparent 70%),
+    #050d0e;
+}
+@media (prefers-reduced-motion: reduce){
+  [data-ng-bg].ng-bg-drift canvas{animation:none}
+  [data-ng-bg] canvas{transition:none}
+}
