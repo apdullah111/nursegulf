@@ -7,3 +7,4 @@ dispatched 2026-12-14T20:56:27+02:00 by the deploy lane: exercise the cadence-cl
 dispatched 2026-12-14T20:58:59+02:00 by the deploy lane: re-sweep to see whether the four Prometric rows were a one-run read from the runner.
 dispatched 2026-12-14T21:04:54+02:00 by the deploy lane: one run to exercise the not-a-PDF guard and regenerate index.html from the cadence patch.
 dispatched 2026-12-14T21:08:57+02:00 by the deploy lane: re-render from the pruned log.
+dispatched 2026-12-14T21:15:05+02:00 by the deploy lane: one run to exercise the notice guard.
