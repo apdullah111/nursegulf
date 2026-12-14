@@ -300,6 +300,16 @@ def probe_document(doc, st):
                             (rec['first'] != 'ok' or again.get('sha256') == rec.get('sha256')))
     else:
         rec['confirmed'] = rec['first'] in ('blocked', 'neterr', 'serverr')
+    # A body recorded as a PDF that does not begin with %PDF is not a change at the publisher: it is
+    # the publisher, or its WAF, answering with something else. prometric.com did this to the runner
+    # on 14 Dec at 18:56, four unchanged files read as changed in one run, and the page was one
+    # publish away from telling readers four forms had been withdrawn. The reading is unverified, and
+    # stage_emit must not let it touch pending_count: a version is a PDF, and a bot-block page is
+    # never a version.
+    if rec.get('first') == 'ok' and prev.get('ct') == 'application/pdf' and rec.get('kind') != 'pdf':
+        rec['first'] = 'unverified'
+        rec['not_pdf'] = True
+        rec['note'] = f"content-type {rec.get('ct') or 'none'}, body does not begin with %PDF"
     return rec
 
 
@@ -580,6 +590,18 @@ def stage_emit():
                     log('quarantined', d, 'no longer at the published address (404)')
                 s['status'] = 'missing'
                 s['missing_at'] = ts
+        elif first == 'unverified':
+            # The publisher answered, but not with the file. This is never a change and never a
+            # version: the row keeps its download, its sha and its pending count, and the note says
+            # what came back instead. Only a PDF can ever advance pending_count.
+            s['blocked_at'] = ts
+            s['last_probe_note'] = r.get('note') or 'not the file'
+            s['fail_count'] = s.get('fail_count', 0) + 1
+            if s.get('fail_count', 0) >= UNVERIFIED_AFTER and s.get('status') == 'ok':
+                log('unverified', d, f'{r.get("note") or "not the file"} in {s["fail_count"]} sweeps')
+                s['status'] = 'unverified'
+            elif s.get('status') in (None, 'pending'):
+                s['status'] = 'unverified'
         elif first in ('blocked',):
             s['blocked_at'] = ts
             s['last_probe_note'] = 'blocked'
