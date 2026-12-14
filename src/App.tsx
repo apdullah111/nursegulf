@@ -7,7 +7,7 @@ import {
   IconLayersLinked, IconLeaf, IconListCheck, IconNotes, IconPill, IconPlayerPause, IconPlayerPlay, IconRotate,
   IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots, IconInfoCircle,
 } from '@tabler/icons-react';
-import { ensureKey } from './bank';
+import { ensureKey, hasSession, keyAuthRefused } from './bank';
 import { useItemKeys } from './keys';
 import { Answer, Bank, emptyAnswer, getSataRule, highlightAsked, isCorrect, Item, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
 import { pickExamSet } from './examSet';
@@ -1988,7 +1988,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
          written to the store and pushed to the account. Grading before the key lands marks every
          answer wrong: the item has no correct index until then. */
       const gotKey = await ensureKey(q);
-      if (!gotKey) {
+      if (!gotKey && hasSession() && !keyAuthRefused()) {
         /* Nothing is marked and nothing is counted: the reader is told the key did not arrive, and
            told to sign in again, rather than shown an empty rationale under a marked answer. */
         setKeyProblem(true);

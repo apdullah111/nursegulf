@@ -343,6 +343,41 @@ const KEY_API = () => {
   return { url: String(base).replace(/\/$/, '') + '/rest/v1/rpc/ng_key', anon, token };
 };
 
+/* Is there an account in this page? The key is served to an account and refused to anon by design,
+   so asking without one is a request we know will come back 401 - and the refusal then has to be
+   explained to a reader who was never able to ask. Every caller that would ask checks this first. */
+/* A refusal is not a delivery failure. The function answers 401 / permission denied (42501) when
+   the token is stale or nobody is signed in, and that is the state a reader is most likely to be in
+   mid-set: signed in when the set started, lapsed by the time the key is asked for. Telling them a
+   courier lost the key is untrue and gives them nothing to do, so the refusal is recorded here and
+   the dead token is dropped - the page then shows the sign-in gate, which is a thing they can act
+   on, and the next load does not repeat the same failing call. */
+let authRefused = false;
+
+export function keyAuthRefused(): boolean {
+  return authRefused;
+}
+
+function dropStaleSession(): void {
+  try {
+    const b = (window as any).NurseGulfAuth;
+    if (b && typeof b.signOut === 'function') { b.signOut(); return; }
+  } catch { /* fall through to the storage clear */ }
+  try {
+    for (const k of Object.keys(window.localStorage)) {
+      if (/auth-token|supabase.*auth/i.test(k)) window.localStorage.removeItem(k);
+    }
+  } catch { /* nothing else to drop */ }
+}
+
+export function hasSession(): boolean {
+  try {
+    const auth = (window as any).NurseGulfAuth;
+    const session = auth && typeof auth.getSession === 'function' ? auth.getSession() : null;
+    return !!(session && session.access_token);
+  } catch { return false; }
+}
+
 const keyLoaded = new Set<string>();
 /* The key itself, not just the fact that one arrived. The bank is rebuilt whenever a batch or a
    track's first pass lands (App.tsx replaces bank on loadBank()/loadBankSection), and a rebuild
@@ -410,12 +445,25 @@ export function ensureKey(item: Item): Promise<boolean> {
   const started = keyPending.get(item.id);
   if (started) return started;
   const api = KEY_API();
+  /* No account, no request. The function refuses anon by design, so calling it signed out buys a
+     401 and nothing else, and the screen that asked then has to explain a failure it created. */
+  if (!api.token) return Promise.resolve(false);
   const post = () => fetch(api.url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', apikey: api.anon, Authorization: 'Bearer ' + (api.token || api.anon) },
     body: JSON.stringify({ p_item: item.id }),
   })
-    .then((r) => (r.ok ? r.json() : null))
+    .then((r) => {
+      if (r.ok) return r.json();
+      /* 401 and 403 are the server saying it does not know this reader; 42501 is Postgres saying the
+         role may not read the row. Both mean "not signed in", not "the key was lost". */
+      if (r.status === 401 || r.status === 403) { authRefused = true; dropStaleSession(); return null; }
+      return r.json().catch(() => null).then((body: any) => {
+        const code = String((body && (body.code || body.error_code)) || '');
+        if (code === '42501') { authRefused = true; dropStaleSession(); }
+        return null;
+      });
+    })
     .then((k) => { applyKey(item, k); keyListeners.forEach((fn) => fn()); })
     /* A key that did not arrive is reported back as false rather than swallowed: the screen that
        asked has to tell the reader, because an empty rationale under a marked answer reads as a

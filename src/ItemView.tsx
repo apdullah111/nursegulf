@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { InHouseNote, PracticeCredit, practiceCreditOf } from './practiceCredit';
-import { Answer, Item, bowtieBuckets, bowtieColumns, highlightAsked, isCorrect, matrixColumns, matrixRows } from './bank';
+import { Answer, Item, bowtieBuckets, bowtieColumns, hasSession, highlightAsked, isCorrect, keyAuthRefused, matrixColumns, matrixRows } from './bank';
 import { useItemKeys } from './keys';
 
 type Props = {
@@ -165,7 +165,10 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
      of the bank. A key that has not arrived is not the same as a wrong answer. */
   const keyMissing = reveal === true && item.correctIndices.length === 0;
   const showVerdict = reveal === true && !keyMissing;
-  const keyNotice = keyMissing ? (
+  /* The notice exists for a session whose key genuinely did not arrive. Signed out there is no key
+     to arrive and the page already says answering needs an account, so the same sentence there
+     describes a lost parcel nobody posted. */
+  const keyNotice = keyMissing && hasSession() && !keyAuthRefused() ? (
     <p className="iv-note iv-nokey">The answer key for this question did not arrive, so it is not graded. This is not your answer being marked wrong.</p>
   ) : null;
   // Any item whose answer is a set keeps its own list. This used to name only sata and bowtie, so a
