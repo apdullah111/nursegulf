@@ -19,6 +19,14 @@ on:
   schedule:
     - cron: '17 */5 * * *'   # minute 17, not minute 0: GitHub delays or drops scheduled fires at the top of the hour
   workflow_dispatch:
+  # A dispatch path that needs no token, for the days the schedule does not arrive and the liveness
+  # gate is waiting on this job's stamp. forms-recheck has had one since it was written; this job did
+  # not, so on 14 December at 03:36 the gate refused a publish because this sweep had not run for 13.6
+  # hours and there was no way to start it without a token. Nothing reads the file's contents, only
+  # the path - the publish writes the feeds lane's trigger the same way.
+  push:
+    paths:
+      - 'documents-recheck.trigger'
 
 permissions:
   contents: write
