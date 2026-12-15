@@ -490,12 +490,14 @@ export function Scholarships() {
 
       {group === 'funding' && byFunding.map((f) => f.rows.length > 0 && (
         <section key={f.key} className="sch-group-sec">
-          {/* The badge counts the rows in this group, which are the OPEN ones: a closed row lives in
-              the Closed section below. The funding chips above count every row with that funding,
-              open or closed, so a bare label here would put two numbers under one word - 29 on the
-              chip, 26 on the header - and read as a contradiction. The qualifier is the smallest
-              thing that says which question each number answers. */}
-          <h2 className={'sch-h fund-' + f.key}>{f.label} · open now <span>{f.rows.length}</span></h2>
+          {/* The badge counts the rows in this group, which are the ones not marked closed: a closed
+              row lives in the Closed section below. The funding chips above count every row with
+              that funding, closed or not, so a bare label here would put two numbers under one word -
+              29 on the chip, 26 on the header - and read as a contradiction. "Not closed" is the rule
+              the grouping actually applies, so the header states the rule and claims nothing about a
+              window: only 2 of these 42 rows have a machine-confirmed open window, and the count line
+              above is where that truth belongs. */}
+          <h2 className={'sch-h fund-' + f.key}>{f.label} · not closed <span>{f.rows.length}</span></h2>
           <div className="sch-list">
             {f.rows.map((e) => <Card key={e.id} entry={e} onOpen={() => setOpenId(e.id)} />)}
           </div>
