@@ -62,7 +62,7 @@
 
 /* step group rows inside a table */
 .fg-grp th{background:var(--surface-2);font-size:var(--fs-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:700;padding:7px 12px}
-.fg-gsrc{color:var(--teal);text-transform:none;letter-spacing:0;font-weight:600;margin-left:8px;text-decoration:none;font-size:var(--fs-meta)}
+.fg-gsrc{color:var(--teal-bright);text-transform:none;letter-spacing:0;font-weight:600;margin-left:8px;text-decoration:none;font-size:var(--fs-meta)}
 .fg-gsrc:hover{text-decoration:underline}
 .fg-stepmeta{margin:-2px 0 10px;font-size:var(--fs-meta);color:var(--ink-3)}
 .fg-row.fg-page td{color:var(--ink-3)}
