@@ -1,3 +1,4 @@
+import PROBE_SOURCES from './probe-sources.json';
 /** The documents section's data.
  *
  *  One manifest, written by documents/build.py from documents/catalog.json. The manifest is the
@@ -94,6 +95,14 @@ export const fmtSweep = (iso?: string | null) => {
   return `${date}, ${time} UTC`;
 };
 
+/* The completed-probe rule, in one place: a manifest's probe_at counts only when the manifest says
+   where it came from and that answer is in the shared list. Nothing here reads the emit clock. */
+export const trustedProbeAt = (raw: any): string => {
+  const at = raw && typeof raw.probe_at === 'string' ? raw.probe_at : '';
+  const source = raw && typeof raw.probe_source === 'string' ? raw.probe_source : '';
+  return at && (PROBE_SOURCES as string[]).includes(source) ? at : '';
+};
+
 export const hostOf = (url: string) => {
   try {
     return new URL(url).host;
@@ -128,8 +137,14 @@ export async function loadDocuments(): Promise<DocumentsState> {
     documents: (raw.documents as Doc[]).map((d) => ({ ...d, link_only: d.link_only ?? d.status === 'link' })),
     counts: (raw.counts || {}) as Record<string, number>,
     /* Never raw.generated_at: that is the emit's clock, and a page that dates its sweep from a
-       build is dating itself wrongly. Empty means the page prints no sweep time. WC-B2. */
-    probeAt: String(raw.probe_at || ''),
+       build is dating itself wrongly. WC-B2.
+       And not every probe_at either. A manifest written before probe_source existed carries an
+       emit time in that field, which is 50 seconds later than the sweep it describes; the build's
+       bundle has always refused it and fallen back to the newest completed probe, and this fetcher
+       did not - so the page printed one stamp in its HTML and a different one after hydration.
+       Both paths now read the same list of provenance values from src/probe-sources.json. Empty
+       means this fetch has nothing trustworthy to say and the caller keeps the build's value. */
+    probeAt: trustedProbeAt(raw),
   };
 }
 
