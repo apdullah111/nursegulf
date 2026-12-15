@@ -82,7 +82,11 @@ is_collector_owned() {
   done
   return 1
 }
-for d in public src scripts docs; do
+# deploy/ carries deploy/ownership.txt, which build:site's check-ownership.mjs reads on this tree
+# too. It was not synced on the first migration publish and the cf-root build failed with
+# "ownership: FAIL deploy/ownership.txt is missing" - the check doing its job on a tree that did
+# not have the file. The publisher scripts live there as copies; the live ones are what run.
+for d in public src scripts docs deploy; do
   [ -d "$PUB/$d" ] || continue
   rsync -a "${COLLECTOR_EXCLUDES[@]}" "$PUB/$d/" "$RT/$d/" >> "$LOG" 2>&1 || { echo "STOPPED: rsync $d failed" >&2; exit 1; }
 done
