@@ -112,6 +112,10 @@ BLOCKED = (401, 403, 406, 429, 451, 503)
 UNVERIFIED_AFTER = 3      # consecutive transient failures before the row is marked unverified
 CONFIRM_SWEEPS = 2        # a new hash must survive this many sweeps before it is adopted
 PROBE_STALE_HOURS = 6
+# A page stamped with a sweep older than this is a false statement a reader can read off the page,
+# and every build of the source and cf-root trees was quietly producing one. Not an env override:
+# a guard that can be widened from the outside is a guard that gets widened.
+MAX_PROBE_AGE_HOURS = 24
 CHALLENGE = ('just a moment', 'cf-browser-verification', 'attention required', 'access denied',
              'request unsuccessful', 'enable javascript and cookies')
 
@@ -545,13 +549,34 @@ def stage_emit():
     # wallpaper. With no probe the field is empty and the page prints no sweep time, which is true.
     # Same change as documents/build.py, and the manifest says which of the two it used.
     recorded_probes = [v.get('last_probe') for v in st['documents'].values() if v.get('last_probe')]
+    # A build tree emits without probing, and the page it writes has to print the sweep the page it
+    # replaces printed - not a value recomputed from state. Until 15 December this fell through to
+    # max(last_probe), which is a per-document probe time and goes stale on its own: every build of
+    # the source and cf-root trees stamped /forms/ "last sweep 8 Dec 2026" while the collector's own
+    # page on main said 15 Dec, and pages.dev served the older one. The manifest sitting beside this
+    # page already records the sweep that produced it, so that is the recorded value.
+    prev = load_json(MANIFEST, {})
     if probe.get('at'):
         probe_at, probe_source = probe['at'], 'probe'
+    elif prev.get('probe_at'):
+        probe_at, probe_source = prev['probe_at'], 'manifest'
     elif recorded_probes:
         probe_at, probe_source = max(recorded_probes), 'recorded'
     else:
         probe_at, probe_source = max((d.get('last_verified') or '' for d in st['documents'].values()),
                                      default=''), 'verified'
+    # Refuse rather than print an old date. A tree whose collector state is a week old should fail
+    # its build: the carry puts main's manifest in the tree before the build, so a healthy tree
+    # never reaches this, and a tree that does is one whose page would have lied to a reader.
+    if probe_at:
+        probe_age = (datetime.datetime.now(datetime.timezone.utc)
+                     - datetime.datetime.fromisoformat(probe_at)).total_seconds() / 3600
+        if probe_age > MAX_PROBE_AGE_HOURS:
+            raise SystemExit(
+                f'refusing to write /forms/: the newest sweep this tree can name is {probe_at} '
+                f'({probe_age:.1f}h old, from {probe_source}), so the page would tell a reader the '
+                f'documents were re-checked then. Carry main\'s forms/manifest.json into the tree '
+                f'before building, or run the collector.')
     age = (datetime.datetime.now(datetime.timezone.utc)
            - datetime.datetime.fromisoformat(vts)).total_seconds() / 3600 if probe.get('at') else None
     if age is not None and age > PROBE_STALE_HOURS:
