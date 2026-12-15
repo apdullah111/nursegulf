@@ -19,6 +19,7 @@ import './hero/hero.css';
 import './bg/bg.css';
 import { MantineProvider, createTheme } from '@mantine/core';
 import { App } from './App';
+import { capturePrerenderedMain } from './prerenderedMain';
 
 /* A publish replaces every hashed file, so a tab that is already open holds chunk URLs that no
    longer exist: the dynamic import 404s and the route renders with nothing in it. Vite fires
@@ -83,7 +84,11 @@ const theme = createTheme({
      named so nothing new has to invent a number. */
   spacing: { xs: '8px', sm: '12px', md: '16px', lg: '24px', xl: '32px', '2xl': '48px', '3xl': '64px', '4xl': '96px', '5xl': '128px' } as any,
 });
-const __root = createRoot(document.getElementById('root')!);
+/* Capture the prerendered route body BEFORE createRoot takes the container: its first commit wipes
+   #root's children, and the route chunk has not arrived yet. See src/prerenderedMain.ts. */
+const __host = document.getElementById('root')!;
+capturePrerenderedMain(__host);
+const __root = createRoot(__host);
 __root.render(<MantineProvider theme={theme} forceColorScheme="dark"><App /></MantineProvider>);
 /* The document's own bootstrap (inline in index.html) has to know that the app really mounted, not
    merely that #root has children: the prerendered HTML fills #root before any script runs, so a
