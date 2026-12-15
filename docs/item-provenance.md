@@ -166,3 +166,23 @@ is therefore trustworthy. But 206 of the 361 leave the field unset, all of them 
 US federal public domain (2), so a count of commercially usable items read off the boolean alone
 sees only the 70 that were explicitly set to false. Count from the licence strings, not the flag,
 and treat the flag as the gate it is.
+
+## What the reader is told
+
+The tiers above say where an item comes from; they do not say what a reader sees. Two fixed
+sentences do that, and both are defined once in code rather than written into each item.
+
+- **A grounded item** carries `PRACTICE_CREDIT_SENTENCE`, defined in `src/credits-practice.mjs`:
+  "NurseGulf question developed with reference to this source." The wording is fixed and it never
+  says *adapted*, because adaptation is the one thing CC BY-NC-ND does not permit and 22 of the
+  source pages are under it. The bank's own section label is never printed; the page's own title is.
+- **A tier-3 item** carries `IN_HOUSE_LINE` from `src/practiceCredit.tsx`: "Written in-house to the
+  SNLE blueprint. This question has no external source." It is a statement about the item, never a
+  citation-shaped line - no link, no title, no licence - so silence is not left to read as a source.
+
+The sentence lives in one place on purpose. `src/practiceCredit.tsx` renders the card in React and
+`scripts/prerender.mjs` writes the same card into the served HTML, importing the same string, because
+an attribution that exists only after JavaScript is an attribution a crawler - and a reader whose
+script never runs - does not get. Two copies of the rule would drift the moment one changed, and the
+drift would be invisible until somebody compared the page with the HTML. If the copy needs to change,
+change it in `src/credits-practice.mjs` and nowhere else.
