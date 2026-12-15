@@ -46,6 +46,29 @@ set -uo pipefail
 REPO=${REPO:-/downloads/ng-final}
 REMOTE=${REMOTE:-git@github.com:apdullah111/nursegulf.git}
 API=${API:-https://api.github.com/repos/apdullah111/nursegulf}
+
+# How the sweep is started, and why the push alone was not enough.
+# The trigger push below is a dispatch when a human or a deploy key makes it - that is the one path
+# that has ever started forms-recheck.yml. It is not a dispatch when CI makes it: GitHub does not start a workflow
+# run from an event created by GITHUB_TOKEN, and this floor runs in floors.yml holding exactly that
+# token. On 15 December the floor pushed the trigger at 17:24:00Z and again at 17:28:04Z; no run was
+# created either time, and the probe sat at 12:07:15Z for eight minutes against the 76 seconds a
+# deploy-key push had taken at 12:06Z. workflow_dispatch is the documented exception to that rule, so
+# when a token is present the floor starts the sweep itself and the trigger push stays as the record
+# of the decision. No token means a hand run, where the push is the dispatch.
+start_workflow() {
+  [ -n "${GITHUB_TOKEN:-}" ] || return 2
+  code=$(curl -sS -o /tmp/floor-dispatch.json -w '%{http_code}' --max-time 20 \
+    -X POST \
+    -H "Authorization: Bearer $GITHUB_TOKEN" \
+    -H 'Accept: application/vnd.github+json' \
+    "$API/actions/workflows/$1/dispatches" \
+    -d '{"ref":"main"}' 2>/dev/null)
+  case "$code" in
+    204) return 0 ;;
+    *) echo "dispatch of $1 failed: HTTP ${code:-none} $(head -c 300 /tmp/floor-dispatch.json 2>/dev/null)"; return 1 ;;
+  esac
+}
 WINDOW_MIN=${WINDOW_MIN:-360}
 DRY_RUN=${DRY_RUN:-0}
 LIVE=state/liveness/forms-recheck.recheck.json
@@ -93,7 +116,9 @@ if [ -z "$last_epoch" ]; then
 fi
 age_min=$(( ( $(date -u +%s) - last_epoch ) / 60 ))
 
-runs=$(curl -sS --max-time 20 "$API/actions/workflows/forms-recheck.yml/runs?per_page=5" 2>/dev/null)
+auth_hdr=()
+[ -n "${GITHUB_TOKEN:-}" ] && auth_hdr=(-H "Authorization: Bearer $GITHUB_TOKEN")
+runs=$(curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/forms-recheck.yml/runs?per_page=5" 2>/dev/null)
 has_runs=$(printf '%s' "$runs" | jq -r 'if (.workflow_runs|type)=="array" then "yes" else "no" end' 2>/dev/null)
 inflight=unreadable
 if [ "$has_runs" = "yes" ]; then
@@ -137,16 +162,35 @@ if [ -n "$prev_epoch" ]; then
   fi
 fi
 
+started_by=none
 if [ "$decision" = "stale" ]; then
   line="dispatched $(date -Iseconds) by forms floor, last success $last, ${age_min}m old"
   if [ "$DRY_RUN" = "1" ]; then
     echo "DRY_RUN: would write forms-recheck.trigger: $line"
+    if [ -n "${GITHUB_TOKEN:-}" ]; then
+      echo "DRY_RUN: would start forms-recheck.yml by workflow_dispatch"
+    else
+      echo "DRY_RUN: would start forms-recheck.yml by the trigger push (no token in this shell)"
+    fi
   else
     cat > forms-recheck.trigger <<EOF
 # Dispatch signal for forms-recheck.yml. The workflow reads none of it and only watches this path.
 $line
 EOF
     git add forms-recheck.trigger
+    if start_workflow forms-recheck.yml; then
+      started_by=workflow_dispatch
+      echo "started: forms-recheck.yml by workflow_dispatch - the trigger push cannot start it from CI"
+    else
+      rc=$?
+      if [ "$rc" = "2" ]; then
+        started_by=push
+        echo "started: forms-recheck.yml by the trigger push (no token in this shell)"
+      else
+        started_by=dispatch-failed
+        echo "FAIL the sweep was not started: the push cannot start it from CI and the dispatch call failed"
+      fi
+    fi
   fi
 fi
 
@@ -158,7 +202,8 @@ stamp_json=$(cat <<EOF
  "window_minutes": $WINDOW_MIN,
  "last_success": "$last",
  "runs_in_flight": "$inflight",
- "dispatched": $([ "$decision" = stale ] && echo true || echo false)
+ "dispatched": $([ "$decision" = stale ] && echo true || echo false),
+ "started_by": "$started_by"
 }
 EOF
 )
