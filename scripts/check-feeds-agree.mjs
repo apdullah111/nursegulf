@@ -77,6 +77,7 @@ const canon = (j) => {
   if (verbose) console.log('feeds-agree: a stamp-only difference compares equal, a moved count and a moved row do not');
 }
 
+const LAG_BOUND_MIN = 60;
 let bad = 0;
 for (const feed of FEEDS) {
   const read = {};
@@ -111,13 +112,42 @@ for (const feed of FEEDS) {
   const differing = [...keys]
     .filter((k) => !HOST_OWNED.includes(k))
     .filter((k) => JSON.stringify(read[a].json[k]) !== JSON.stringify(read[b].json[k]));
-  console.log(`${feed}: FAIL the two hosts do not serve the same content - ${detail}`);
-  console.log(`  differing top-level key(s): ${differing.join(', ') || '(none - same keys, different order?)'}`);
-  for (const k of differing.slice(0, 3)) {
-    const va = JSON.stringify(read[a].json[k]) || '';
-    const vb = JSON.stringify(read[b].json[k]) || '';
-    console.log(`  ${k}: ${a} sha ${sha(va)} (${va.length} chars) | ${b} sha ${sha(vb)} (${vb.length} chars)`);
+  const keysOut = () => {
+    console.log(`  differing top-level key(s): ${differing.join(', ') || '(none - same keys, different order?)'}`);
+    for (const k of differing.slice(0, 3)) {
+      const va = JSON.stringify(read[a].json[k]) || '';
+      const vb = JSON.stringify(read[b].json[k]) || '';
+      console.log(`  ${k}: ${a} sha ${sha(va)} (${va.length} chars) | ${b} sha ${sha(vb)} (${vb.length} chars)`);
+    }
+  };
+
+  /* TRAILING GENERATION IS A LAG; DIVERGENCE AT ONE GENERATION IS A FAULT.
+     A host that has not caught up yet is the normal state for a few minutes after every publish -
+     measured at 2 to 25 minutes for a Cloudflare deploy on 15 December, and 34 minutes for one
+     collector carry that had not reached cf-root. Failing on that every hour is how a red check
+     gets muted by its third hour, which is the same failure as a green check that means nothing.
+     So: different generations and the gap inside LAG_BOUND_MIN is reported as LAG and passes;
+     beyond the bound it fails; and the same generation with different content fails at once,
+     because that cannot be a queue. 60 minutes is one missed carry cycle of headroom above the
+     worst lag measured today, and no wider than that. */
+  const at = (t) => {
+    const v = read[t].json.generated_at || read[t].json?.sweep?.at;
+    const d = v ? Date.parse(v) : NaN;
+    return Number.isNaN(d) ? null : d;
+  };
+  const ta = at(a);
+  const tb = at(b);
+  if (ta !== null && tb !== null && ta !== tb) {
+    const lagMin = Math.abs(ta - tb) / 60000;
+    const behind = ta < tb ? a : b;
+    const over = lagMin > LAG_BOUND_MIN;
+    console.log(`${feed}: ${over ? 'FAIL' : 'LAG '} the hosts name different generations, ${behind} is ${lagMin.toFixed(0)} min behind (bound ${LAG_BOUND_MIN} min) - ${detail}`);
+    keysOut();
+    if (over) bad++;
+    continue;
   }
+  console.log(`${feed}: FAIL the two hosts serve different content at the same generation - ${detail}`);
+  keysOut();
   bad++;
 }
 if (bad) {

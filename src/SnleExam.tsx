@@ -115,11 +115,52 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
   const [dialog, setDialog] = useState<null | 'sec1' | 'sec2' | 'test1' | 'test2' | 'exit'>(null);
   // Escape opens the way out, the one key the general shell binds. Options and the Next control are
   // native buttons, so Tab and Enter already work; this was the only key with no equivalent.
+  // Escape asks the way out when nothing is open, and CLOSES the dialog when one is. It used to swap
+  // the confirm for the exit dialog in the same container, so the question being asked changed
+  // underneath the reader while the overlay stayed put - the one thing Escape must never do.
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDialog('exit'); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setDialog((d) => (d ? null : 'exit'));
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+
+  // A dialog that is only a div is invisible to assistive tech and, with no focus move, the reader
+  // keeps tabbing through the page behind the overlay: the guardian counted sixteen tabs before
+  // reaching it. This gives every .sn-dlg an alertdialog role, a name from its own header, focus on
+  // open, a Tab trap while open, and the opener's focus back on close. The MARKUP AND CLASSES ARE
+  // UNTOUCHED - the dialog looks exactly as it did, because that layout mirrors the official exam.
+  useEffect(() => {
+    if (!dialog) return;
+    const el = document.querySelector<HTMLElement>('.sn-ov .sn-dlg');
+    if (!el) return;
+    const prev = document.activeElement as HTMLElement | null;
+    const hd = el.querySelector<HTMLElement>('.sn-dlg-hd');
+    if (hd && !hd.id) hd.id = 'sn-dlg-title';
+    el.setAttribute('role', 'alertdialog');
+    el.setAttribute('aria-modal', 'true');
+    if (hd) el.setAttribute('aria-labelledby', hd.id);
+    if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
+    const focusables = () => [...el.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+      .filter((n) => !(n as HTMLButtonElement).disabled && n.offsetParent !== null);
+    (focusables()[0] ?? el).focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return;
+      const f = focusables();
+      if (!f.length) return;
+      const first = f[0];
+      const last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    el.addEventListener('keydown', onKey);
+    return () => {
+      el.removeEventListener('keydown', onKey);
+      if (prev && document.contains(prev)) prev.focus();
+    };
+  }, [dialog]);
 
   // the browser back gesture asks the same question instead of dropping him somewhere else
   useEffect(() => {
