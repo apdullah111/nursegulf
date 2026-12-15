@@ -138,9 +138,26 @@ def probe(host):
         out['own_origin_cards'] = own_cards
         out['link_only_cards'] = ext_only_cards
         out['own_paths'] = sorted(set(own_paths))
+        m = re.search(r'last sweep [^<]{0,40}', docs)
+        out['documents_stamp'] = m.group(0).strip() if m else ''
+        out['documents_cadence'] = docs.count('five hours')
     else:
         out['doc_cards'] = out['own_origin_pdfs'] = out['external_pdf_links'] = None
         out['own_paths'] = []
+        out['documents_stamp'] = out['documents_cadence'] = None
+    # The stamp and the cadence sentence the two pages print. Same class as the document counts and a
+    # different kind of claim: on 15 December the hosts served different /documents/ stamps - 22:52 UTC
+    # against 06:38 UTC - while this check passed, because it compared how many cards each page carried
+    # and not the field the page's own foot sentence promises. A check whose name is wider than what it
+    # measures hides exactly this, so the sentence is compared as served, not as intended.
+    st, forms = get(base + '/forms/')
+    out['forms_status'] = st
+    if st == 200:
+        m = re.search(r'last sweep [^<]{0,40}', forms)
+        out['forms_stamp'] = m.group(0).strip() if m else ''
+        out['forms_cadence'] = forms.count('five hours')
+    else:
+        out['forms_stamp'] = out['forms_cadence'] = None
     return out
 
 def head_status(base, path):
@@ -234,14 +251,17 @@ bad = [r for r in res if r['root_status'] in (429, 503) or r['bank_status'] in (
 if bad:
     print('NOT-RUN: a host answered 429/503 (%s). That is our own request rate, not a property of'
           ' the hosts. No verdict.' % ', '.join(r['host'] for r in bad))
+    print('  exit 3')
     sys.exit(3)
 fails = [r['host'] for r in res if r['root_status'] != 200 or r['bank_status'] != 200]
 if fails:
     print('NOT-RUN: a host did not answer 200 for the page or the bank (%s). No verdict.' % ', '.join(fails))
+    print('  exit 3')
     sys.exit(3)
 
 SAMPLE = sample_documents(res)
 sample_div = []
+sample_edge = []
 if SAMPLE:
     throttled = [r[0] for r in SAMPLE['pairs'] if any(c in (429, 503) for c in r[1:] if c)]
     sample_div = []      # ours to fix: the origin still serves a deleted path, or survivors differ
@@ -268,126 +288,194 @@ FIELDS = [('entry_norm_sha', 'entry, base-normalised', True), ('entry_bytes', 'e
           ('link_only_cards', 'cards linking out only', True),
           ('external_pdf_links', 'external document links', True),
           ('doc_cards', 'document cards', True),
+          ('documents_stamp', '/documents/ sweep stamp', True),
+          ('documents_cadence', '/documents/ cadence sentence', True),
+          ('forms_stamp', '/forms/ sweep stamp', True),
+          ('forms_cadence', '/forms/ cadence sentence', True),
           ('built_at', 'built_at', False)]
 INFO = {'built_at': 'a content clock on github.io, not a deployment time',
         'entry_bytes': 'the /nursegulf/ base path, 13 chunk references on github.io'}
-a, b = res[0], res[1]
-div = []
-print('hostparity: %s vs %s, read %s' % (a['host'], b['host'], a['at']))
-print('  %-30s %-26s %-26s %s' % ('field', a['host'], b['host'], 'verdict'))
-if SAMPLE:
-    agree = SAMPLE['picked'] - len(sample_div) - len(sample_edge)
-    print('  own-origin sample: %d of %d files agree by request (%d deleted-path members, plus files %d-%d of %d)'
-          % (agree, SAMPLE['picked'], SAMPLE['fixed'], SAMPLE['offset'], SAMPLE['offset'] + (SAMPLE['picked'] - SAMPLE['fixed']) - 1, SAMPLE['of']))
-    if SAMPLE['fixed']:
-        print('  deleted paths, %s plain / busted | %s plain / busted' % (a['host'], b['host']))
-    for r in SAMPLE['pairs']:
-        p = r[0]
-        if p in DELETED:
-            state, note = deleted_state(r[1:])
-            print('    %-11s %s: %s=%s/%s  %s=%s/%s  %s'
-                  % (state, p.split('/')[-1], a['host'], r[1], r[3], b['host'], r[2], r[4],
-                     '' if state == 'CLOSED' else note))
-        elif p in sample_div:
-            print('    DIFFERS document %s: %s=%s  %s=%s' % (p.split('/')[-1], a['host'], r[1], b['host'], r[2]))
-print('  raw entry names: %s=%s  %s=%s' % (a['host'], a.get('entry'), b['host'], b.get('entry')))
-for k, label, comparable in FIELDS:
-    same = a.get(k) == b.get(k)
-    if same:
-        v = 'same'
-    elif comparable:
-        v = 'DIFFERS'; div.append((k, a.get(k), b.get(k)))
-    else:
-        v = 'differs (expected: %s)' % INFO.get(k, 'informational')
-    print('  %-30s %-26s %-26s %s' % (label, str(a.get(k))[:26], str(b.get(k))[:26], v))
-json.dump({'at': a['at'], 'hosts': res, 'divergences': div}, open('/tmp/hostparity.json', 'w'), indent=1)
-# How long have they disagreed? A divergence for the length of a publish is the normal shape; one
-# that lasts much longer is a host serving a stale bank rather than lagging, and those two look
-# identical in a table with no clock in it.
-STATE = os.environ.get('HOSTPARITY_STATE', '/tmp/hostparity-state.json')
-now = time.time()
-st = {}
-try:
-    st = json.load(open(STATE))
-except Exception:
+
+
+MASKS = [
+    ('documents probe_at and per-row last_verified',
+     'not compared, differs by build moment, fix in flight'),
+]
+
+
+def verdict(a, b, SAMPLE, sample_div, sample_edge, write=True):
+    """Every pass/fail line this instrument prints, and its exit status, from one list.
+
+    On 15 Dec 2026 the tool printed 'DIVERGENT: 1 comparable field(s) differ' and exited 0 under one
+    harness: the verdict came from one list and the exit status from another. Both now come from `div`
+    inside this function, so a field that can print DIVERGENT cannot leave the process green. The last
+    line printed is the exit status the tool itself claims, so a caller that drops $? still has it.
+
+    write=False runs every comparison and writes no file; --self-test uses it to prove the status
+    follows the verdict in both directions.
+    """
+    div = []
+    # The columns are as wide as the widest value, because two values that differ must never print as
+    # identical prefixes. At 26 characters this table said DIFFERS over two stamps that both read
+    # "...15 Dec 2026, 06", and a reader who trusts the columns over the verdict line cannot see it.
+    width = 26
+    for k, _, _ in FIELDS:
+        width = max(width, len(str(a.get(k))), len(str(b.get(k))))
+    width = min(width, 60)
+    print('hostparity: %s vs %s, read %s' % (a['host'], b['host'], a['at']))
+    print('  %-30s %-*s %-*s %s' % ('field', width, a['host'], width, b['host'], 'verdict'))
+    # Every deliberate non-comparison, named on every run. A field that quietly leaves the comparison is
+    # how a green comes to mean less than it looks like it means: this instrument masked the documents
+    # probe timestamp and the per-row verification stamp inside the entry bundle and said so only in a
+    # comment, while those two were the fields the hosts actually disagreed on.
+    for name, why in MASKS:
+        print('  MASKED %s: %s' % (name, why))
+    print('  NOT MASKED: the /documents/ and /forms/ sweep stamps - both are compared as served.')
+    if SAMPLE:
+        agree = SAMPLE['picked'] - len(sample_div) - len(sample_edge)
+        print('  own-origin sample: %d of %d files agree by request (%d deleted-path members, plus files %d-%d of %d)'
+              % (agree, SAMPLE['picked'], SAMPLE['fixed'], SAMPLE['offset'], SAMPLE['offset'] + (SAMPLE['picked'] - SAMPLE['fixed']) - 1, SAMPLE['of']))
+        if SAMPLE['fixed']:
+            print('  deleted paths, %s plain / busted | %s plain / busted' % (a['host'], b['host']))
+        for r in SAMPLE['pairs']:
+            p = r[0]
+            if p in DELETED:
+                state, note = deleted_state(r[1:])
+                print('    %-11s %s: %s=%s/%s  %s=%s/%s  %s'
+                      % (state, p.split('/')[-1], a['host'], r[1], r[3], b['host'], r[2], r[4],
+                         '' if state == 'CLOSED' else note))
+            elif p in sample_div:
+                print('    DIFFERS document %s: %s=%s  %s=%s' % (p.split('/')[-1], a['host'], r[1], b['host'], r[2]))
+    print('  raw entry names: %s=%s  %s=%s' % (a['host'], a.get('entry'), b['host'], b.get('entry')))
+    for k, label, comparable in FIELDS:
+        same = a.get(k) == b.get(k)
+        if same:
+            v = 'same'
+        elif comparable:
+            v = 'DIFFERS'; div.append((k, a.get(k), b.get(k)))
+        else:
+            v = 'differs (expected: %s)' % INFO.get(k, 'informational')
+        print('  %-30s %-*s %-*s %s' % (label, width, str(a.get(k))[:width], width, str(b.get(k))[:width], v))
+    if write:
+        json.dump({'at': a['at'], 'hosts': res, 'divergences': div}, open('/tmp/hostparity.json', 'w'), indent=1)
+    # How long have they disagreed? A divergence for the length of a publish is the normal shape; one
+    # that lasts much longer is a host serving a stale bank rather than lagging, and those two look
+    # identical in a table with no clock in it.
+    STATE = os.environ.get('HOSTPARITY_STATE', '/tmp/hostparity-state.json')
+    now = time.time()
     st = {}
-fields = sorted(k for k, _, _ in div)
-if sample_div:
-    fields = sorted(set(fields) | {'own_origin_sample'})
-if sample_edge:
-    fields = sorted(set(fields) | {'own_origin_edge_copy'})
-if SAMPLE:
-    json.dump({'at': a['at'], 'sample': SAMPLE, 'origin_mismatch': sample_div,
-               'edge_copy': sample_edge}, open('/tmp/hostparity-sample.json', 'w'), indent=1)
-if fields and st.get('fields') == fields and st.get('since'):
-    since = st['since']
-else:
-    since = now if fields else None
-# The edge duration is anchored to when the edge state first appeared, and kept until it clears.
-# Keying it to the field list meant a cosmetic change to the list reset the clock: on 14 Dec the
-# edge copy read 31 minutes against a real 111, which understates a rights exposure by exactly the
-# amount of time the number exists to measure. EDGE -> CLOSED -> EDGE is a new exposure and starts
-# again; a wording change is not.
-# Where the anchor lives matters: /tmp is one wipe from forgetting, and an instrument that forgets
-# reports a confident small number, which is worse than one that never knew. The durable copy is
-# guardian/edge-anchor.json on the branch, read first; /tmp carries it between runs inside a session.
-CLONE = os.environ.get('CLONE', '/tmp/guardian')   # bootstrap.sh clones the branch here
-ANCHOR = os.environ.get('HOSTPARITY_ANCHOR', os.path.join(CLONE, 'guardian', 'edge-anchor.json'))
-anchor_since = None
-anchor_src = None
-for path_, label in ((ANCHOR, 'guardian/edge-anchor.json'), (STATE, 'session state')):
     try:
-        v = json.load(open(path_)).get('edge_since')
-        if v:
-            anchor_since, anchor_src = v, label
-            break
+        st = json.load(open(STATE))
     except Exception:
-        continue
-edge_since = anchor_since
-if sample_edge and not edge_since:
-    edge_since = now
-    anchor_src = 'started this run - commit guardian/edge-anchor.json to keep it'
-if not sample_edge:
-    edge_since = None
-json.dump({'since': since, 'fields': fields, 'last': now, 'edge_since': edge_since},
-          open(STATE, 'w'), indent=1)
-if sample_edge and anchor_since and abs(anchor_since - edge_since) < 1:
-    pass
-elif sample_edge:
-    print('  ANCHOR: edge_since %s is not on the branch yet - guardian/edge-anchor.json should carry'
-          ' {"edge_since": %d} (%sZ)'
-          % (time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(edge_since)), edge_since,
-             time.strftime('%H:%M', time.gmtime(edge_since))))
-if sample_edge and edge_since:
-    print('  edge copy open for %.0f min (since %sZ, anchor from %s), %d path(s)'
-          % ((now - edge_since) / 60.0, time.strftime('%H:%M', time.gmtime(edge_since)),
-             anchor_src or 'session state', len(sample_edge)))
-if fields and not (fields == ['own_origin_edge_copy']):
-    mins = (now - since) / 60.0
-    print('  divergent for %.0f min (since %sZ) on: %s'
-          % (mins, time.strftime('%H:%M', time.gmtime(since)), ', '.join(fields)))
-    # Only the fields a publish moves can be "stale rather than lagging". own_origin_pdfs diverges
-    # until the document swap lands and has nothing to do with publish timing, so a hint fired on it
-    # would be wrong every cycle and would teach everyone to skip the line.
-    PUBLISH_MOVES = {'entry_norm_sha', 'entry_bytes', 'items', 'cases', 'built_at'}
-    if mins >= 15 and (set(fields) & PUBLISH_MOVES):
-        print('  LONGER THAN A PUBLISH WINDOW: a batch normally shows on both hosts within minutes.'
-              ' Past fifteen, treat it as a host serving a stale bank rather than lagging - check the'
-              ' bank totals against each host\'s build clock, not just the fact that they differ.')
-if sample_edge and not (div or sample_div):
-    print('  NOT A PASS: %d deleted path(s) still answer 200 plain and 404 cache-busted, which is an'
-          ' edge copy of a path the origin has dropped. Nothing to do but wait; it lapses on its own.'
-          % len(sample_edge))
-if div or sample_div:
-    print('  DIVERGENT: %d comparable field(s) differ and %d of %d sampled documents disagree by'
-          ' request. A visitor gets a different product depending on which address they typed.'
-          % (len(div), len(sample_div), SAMPLE['picked'] if SAMPLE else 0))
-    for k, x, y in div:
-        print('    %s: %s=%s  %s=%s' % (k, a['host'], x, b['host'], y))
+        st = {}
+    fields = sorted(k for k, _, _ in div)
     if sample_div:
-        print('    own_origin_sample: %d of %d differ - see /tmp/hostparity-sample.json'
-              % (len(sample_div), SAMPLE['picked']))
-    print('  written /tmp/hostparity.json')
-    sys.exit(1)
-print('  PARITY: every comparable field agrees.')
-print('  written /tmp/hostparity.json')
+        fields = sorted(set(fields) | {'own_origin_sample'})
+    if sample_edge:
+        fields = sorted(set(fields) | {'own_origin_edge_copy'})
+    if SAMPLE and write:
+        json.dump({'at': a['at'], 'sample': SAMPLE, 'origin_mismatch': sample_div,
+                   'edge_copy': sample_edge}, open('/tmp/hostparity-sample.json', 'w'), indent=1)
+    if fields and st.get('fields') == fields and st.get('since'):
+        since = st['since']
+    else:
+        since = now if fields else None
+    # The edge duration is anchored to when the edge state first appeared, and kept until it clears.
+    # Keying it to the field list meant a cosmetic change to the list reset the clock: on 14 Dec the
+    # edge copy read 31 minutes against a real 111, which understates a rights exposure by exactly the
+    # amount of time the number exists to measure. EDGE -> CLOSED -> EDGE is a new exposure and starts
+    # again; a wording change is not.
+    # Where the anchor lives matters: /tmp is one wipe from forgetting, and an instrument that forgets
+    # reports a confident small number, which is worse than one that never knew. The durable copy is
+    # guardian/edge-anchor.json on the branch, read first; /tmp carries it between runs inside a session.
+    CLONE = os.environ.get('CLONE', '/tmp/guardian')   # bootstrap.sh clones the branch here
+    ANCHOR = os.environ.get('HOSTPARITY_ANCHOR', os.path.join(CLONE, 'guardian', 'edge-anchor.json'))
+    anchor_since = None
+    anchor_src = None
+    for path_, label in ((ANCHOR, 'guardian/edge-anchor.json'), (STATE, 'session state')):
+        try:
+            v = json.load(open(path_)).get('edge_since')
+            if v:
+                anchor_since, anchor_src = v, label
+                break
+        except Exception:
+            continue
+    edge_since = anchor_since
+    if sample_edge and not edge_since:
+        edge_since = now
+        anchor_src = 'started this run - commit guardian/edge-anchor.json to keep it'
+    if not sample_edge:
+        edge_since = None
+    if write:
+        json.dump({'since': since, 'fields': fields, 'last': now, 'edge_since': edge_since},
+                  open(STATE, 'w'), indent=1)
+    if sample_edge and anchor_since and abs(anchor_since - edge_since) < 1:
+        pass
+    elif sample_edge:
+        print('  ANCHOR: edge_since %s is not on the branch yet - guardian/edge-anchor.json should carry'
+              ' {"edge_since": %d} (%sZ)'
+              % (time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(edge_since)), edge_since,
+                 time.strftime('%H:%M', time.gmtime(edge_since))))
+    if sample_edge and edge_since:
+        print('  edge copy open for %.0f min (since %sZ, anchor from %s), %d path(s)'
+              % ((now - edge_since) / 60.0, time.strftime('%H:%M', time.gmtime(edge_since)),
+                 anchor_src or 'session state', len(sample_edge)))
+    if fields and not (fields == ['own_origin_edge_copy']):
+        mins = (now - since) / 60.0
+        print('  divergent for %.0f min (since %sZ) on: %s'
+              % (mins, time.strftime('%H:%M', time.gmtime(since)), ', '.join(fields)))
+        # Only the fields a publish moves can be "stale rather than lagging". own_origin_pdfs diverges
+        # until the document swap lands and has nothing to do with publish timing, so a hint fired on it
+        # would be wrong every cycle and would teach everyone to skip the line.
+        PUBLISH_MOVES = {'entry_norm_sha', 'entry_bytes', 'items', 'cases', 'built_at'}
+        if mins >= 15 and (set(fields) & PUBLISH_MOVES):
+            print('  LONGER THAN A PUBLISH WINDOW: a batch normally shows on both hosts within minutes.'
+                  ' Past fifteen, treat it as a host serving a stale bank rather than lagging - check the'
+                  ' bank totals against each host\'s build clock, not just the fact that they differ.')
+    if sample_edge and not (div or sample_div):
+        print('  NOT A PASS: %d deleted path(s) still answer 200 plain and 404 cache-busted, which is an'
+              ' edge copy of a path the origin has dropped. Nothing to do but wait; it lapses on its own.'
+              % len(sample_edge))
+    if div or sample_div:
+        print('  DIVERGENT: %d comparable field(s) differ and %d of %d sampled documents disagree by'
+              ' request. A visitor gets a different product depending on which address they typed.'
+              % (len(div), len(sample_div), SAMPLE['picked'] if SAMPLE else 0))
+        for k, x, y in div:
+            print('    %s: %s=%s  %s=%s' % (k, a['host'], x, b['host'], y))
+        if sample_div:
+            print('    own_origin_sample: %d of %d differ - see /tmp/hostparity-sample.json'
+                  % (len(sample_div), SAMPLE['picked']))
+        print('  written /tmp/hostparity.json' if write else '  (self-test: nothing written)')
+        return 1
+    print('  PARITY: every comparable field agrees.')
+    print('  written /tmp/hostparity.json' if write else '  (self-test: nothing written)')
+    return 0
+
+
+def self_test():
+    """Prove the exit status follows the verdict: all agree -> 0, a comparable field differs -> 1."""
+    template = {k: 'x' for k, _, _ in FIELDS}
+    template.update({'host': 'h', 'base': 'https://e/', 'at': 'now', 'entry': 'index-x.js',
+                     'root_status': 200, 'bank_status': 200})
+    a = dict(template); a['host'] = 'a'
+    b = dict(template); b['host'] = 'b'
+    cases = [('all agree', [a, b], 0)]
+    for field in ('entry_norm_sha', 'documents_stamp', 'forms_stamp', 'own_origin_cards'):
+        d = dict(b); d[field] = 'y'
+        cases.append(('%s differs' % field, [a, d], 1))
+    bad = 0
+    for name, pair, want in cases:
+        code = verdict(pair[0], pair[1], None, [], [], write=False)
+        if code != want:
+            bad += 1
+        print('  %-4s %-26s want exit %d, got %d' % ('PASS' if code == want else 'FAIL', name, want, code))
+    print('self-test: %s' % ('PASS' if not bad else 'FAIL'))
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    if '--self-test' in sys.argv[1:]:
+        sys.exit(self_test())
+    code = verdict(res[0], res[1], SAMPLE, sample_div, sample_edge)
+    print('  exit %d' % code)
+    sys.exit(code)
