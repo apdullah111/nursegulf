@@ -1,4 +1,4 @@
-import { takePrerenderedMain } from './prerenderedMain';
+import { prerenderedBodyFor } from './prerenderedBody';
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PhotoWall } from './photos';
 import { PHOTO_WALL } from './generated/photo-wall';
@@ -511,7 +511,7 @@ function AnswerGate() {
 /* One route throwing must never take the header and the rest of the site with it. Without a
    boundary, React unmounts the whole tree and leaves the flat page background, which is exactly
    what a visitor reads as "the site is broken" with no way out. */
-class RouteBoundary extends React.Component<{ children: any }, { error: any }> {
+class RouteBoundary extends React.Component<{ children: any; keep?: string }, { error: any }> {
   state = { error: null as any };
   static getDerivedStateFromError(error: any) { return { error }; }
   render() {
@@ -524,12 +524,19 @@ class RouteBoundary extends React.Component<{ children: any }, { error: any }> {
       const name = (e && (e.name || 'Error')) || 'Error';
       const msg = String((e && (e.message || e)) || 'no message').replace(/\s+/g, ' ').slice(0, 160);
       return (
-        <div className="card pad" role="alert">
-          <h3>This page could not load</h3>
-          <p className="sub">The rest of the site is fine. Reload the page, or pick another section from the menu.</p>
-          <p className="sub" data-route-error="">{name}: {msg}</p>
-          <button className="btn p" onClick={() => location.reload()}>Reload the page</button>
-        </div>
+        <>
+          {/* A route chunk that never arrives used to replace the page with this card and nothing
+              else, so a reader lost the attribution that had been on screen a moment before. The
+              prerendered body stays above the card: the page still says what it is, and the card
+              says why it is not working. One h1 either way - the body carries it, the card an h3. */}
+          {this.props.keep ? <div dangerouslySetInnerHTML={{ __html: this.props.keep }} /> : null}
+          <div className="card pad" role="alert">
+            <h3>This page could not load</h3>
+            <p className="sub">The rest of the site is fine. Reload the page, or pick another section from the menu.</p>
+            <p className="sub" data-route-error="">{name}: {msg}</p>
+            <button className="btn p" onClick={() => location.reload()}>Reload the page</button>
+          </div>
+        </>
       );
     }
     return this.props.children;
@@ -540,11 +547,14 @@ class RouteBoundary extends React.Component<{ children: any }, { error: any }> {
    component below the boundary, not a call the boundary makes in its own render. */
 const RouteBody = ({ render }: { render: () => any }) => render();
 
-/* The prerendered body of the page the reader actually asked for, shown while the route chunk
-   loads. It is consumed once, so it never appears on an in-app navigation, and it unmounts the
-   moment the real component commits - no duplicate content, no second heading. */
-function PrerenderedRouteBody() {
-  const html = takePrerenderedMain();
+/* The prerendered body of the page the reader actually loaded, shown while that route's chunk
+   loads. Scoped to the credits route for now: it is the one route where the gap was measured, and
+   widening it to every lazy route is a separate decision. It only matches the path it was captured
+   for, so an in-app navigation shows nothing rather than the previous page's body, and it unmounts
+   the moment the real component commits - no duplicate content, no second heading. */
+function PrerenderedRouteBody({ name }: { name: string }) {
+  if (name !== 'credits') return null;
+  const html = prerenderedBodyFor(window.location.pathname);
   if (!html) return null;
   return <div dangerouslySetInnerHTML={{ __html: html }} />;
 }
@@ -1240,7 +1250,7 @@ export function App() {
             <SignInEntry />
           </div>
         </header>
-        <main className="wrap" key={route.name + (route.arg || '')}><Suspense fallback={<PrerenderedRouteBody />}><RouteBoundary><RouteBody render={body} /></RouteBoundary></Suspense>
+        <main className="wrap" key={route.name + (route.arg || '')}><Suspense fallback={<PrerenderedRouteBody name={route.name} />}><RouteBoundary keep={route.name === 'credits' ? prerenderedBodyFor(window.location.pathname) : ''}><RouteBody render={body} /></RouteBoundary></Suspense>
         </main>
         {/* the simulator is a place, not a page: the bar would sit between the patient and
             his drugs on a phone, so it steps aside there. The sticky site header, and the
