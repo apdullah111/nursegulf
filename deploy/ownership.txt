@@ -64,6 +64,7 @@ diplomas                               main    protect,dir
 public/scholarships/refresh.py         main    mirror
 .github/workflows/smoke.yml            source  mirror
 package.json                           source  mirror
+package-lock.json                      source  mirror
 scripts/check-keys-present.mjs         source  mirror
 scripts/dispatch-documents-floor.sh     main    mirror
 forms/RUNBOOK.md                        main    mirror

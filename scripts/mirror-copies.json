@@ -116,6 +116,15 @@
    "sha256": "aeb7e0dc2c6840776770852a130d7f55dd602da371314e515ea95763a6ae7880",
    "authoritative": "main",
    "authoritative_why": "the runbook is written where the floor and the collector live, on main, and the publish does not carry it - so source drifted to a 218-line copy against main's 310, missing the whole floor section. A stale runbook is worse than a stale script: it is what someone follows at 3am. Source now carries main's bytes and this record is what keeps them equal."
+  },
+  {
+   "name": "the dependency lock",
+   "paths": [
+    "package-lock.json"
+   ],
+   "sha256": "af9c07dcd01540df408295368c04a695d7bd50d5d8c31980c966ef5235d59dc0",
+   "authoritative": "source",
+   "authoritative_why": "npm ci refuses a tree whose package.json and lock disagree, and until 15 December nobody noticed because our CI only ever builds source: smoke.yml runs on pushes to source, so the commits Cloudflare builds (main, cf-root) were never installed anywhere. cf-root's lock is deliberately NOT this file - cf-root carries its own package.json variant and its lock is generated from that one, on cf-root, by npm install --package-lock-only. Do not copy this lock onto cf-root: it would resolve a different tree than that branch's package.json declares."
   }
  ]
 }
