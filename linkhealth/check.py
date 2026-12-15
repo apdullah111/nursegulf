@@ -243,6 +243,22 @@ class HostGate:
 
 
 GATE = HostGate()
+
+# Hosts that answered 429 during this run. A throttled host is not read again in the same
+# run: retrying it burns the budget (two retries with 5s and 10s sleeps per URL) and teaches
+# us nothing new, while the rows we did not read keep their state for a later pass.
+THROTTLED = set()
+THROTTLED_LOCK = threading.Lock()
+
+
+def host_throttled(host):
+    with THROTTLED_LOCK:
+        return host in THROTTLED
+
+
+def mark_throttled(host):
+    with THROTTLED_LOCK:
+        THROTTLED.add(host)
 _robots_cache = {}
 _robots_lock = threading.Lock()
 
@@ -306,6 +322,10 @@ def fetch(url, method='GET'):
         res.error, res.error_kind = 'not an absolute http(s) url', 'bad_url'
         return res
     host = host_of(url)
+    if host_throttled(host):
+        res.status = 429
+        res.error_kind = 'throttled_429'
+        return res
     for attempt in range(RETRIES_429 + 1):
         chain = _Chain()
         opener = urllib.request.build_opener(chain)
@@ -330,16 +350,11 @@ def fetch(url, method='GET'):
                 res.body = e.read(MAX_BODY).decode('utf-8', 'replace')
             except Exception:
                 res.body = ''
-            if e.code == 429 and attempt < RETRIES_429:
-                wait = 5.0 * (attempt + 1)
-                ra = (e.headers or {}).get('Retry-After') if e.headers else None
-                try:
-                    wait = max(wait, float(ra))
-                except Exception:
-                    pass
-                GATE.penalise(host, min(wait, 60))
-                time.sleep(min(wait, 30))
-                continue
+            if e.code == 429:
+                # One 429 is the host telling us to stop. Park it and keep the reading:
+                # the rest of its records wait for a later pass, unread, not marked dead.
+                mark_throttled(host)
+                return res
             if e.code in (502, 503, 504) and attempt < RETRIES_429:
                 GATE.penalise(host, 4.0 * (attempt + 1))
                 continue
@@ -881,7 +896,7 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
     # A host that answers 429 is throttling us, not closing its posts. Once one 429 comes back
     # from a host, the rest of that host's records wait for a later pass instead of spending the
     # budget re-learning the same 429: a record that was not read is not a reading.
-    host_throttled = set()
+    parked_hosts = set()
     skipped_throttled = 0
 
     def _host(u):
@@ -897,7 +912,7 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
             if r is None:
                 return None
             h = _host(r['url'])
-            if h and h in host_throttled:
+            if h and (h in parked_hosts or host_throttled(h)):
                 skipped_throttled += 1
                 continue
             return r
@@ -932,7 +947,7 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
                     if v.status == 429:
                         h = _host(r['url'])
                         if h:
-                            host_throttled.add(h)
+                            parked_hosts.add(h)
                     results.append((r, v))
                 while len(futs) < WORKERS * 3 and time.time() - t0 <= budget:
                     r = nxt()
@@ -947,7 +962,7 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
                     break
     summary['unchecked'] = max(0, len(todo) - len(results))
     summary['throttled'] = skipped_throttled
-    summary['throttled_hosts'] = sorted(host_throttled)
+    summary['throttled_hosts'] = sorted(parked_hosts | THROTTLED)
     # Apply in record order, single threaded: state, strikes, removals, flags.
     for rec, v in results:
         k = key_of(rec)
