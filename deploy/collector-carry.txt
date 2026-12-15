@@ -1,0 +1,38 @@
+# Paths the carry takes from main into a build tree before the build, and how strict each one is.
+#
+# This is the carry's list, not the publisher's. deploy/collector-owned.txt stays the publisher's
+# declaration of what a publish must not overwrite; this file adds the two things the carry needs:
+# whether an entry may be skipped, and whether main is the only copy.
+#
+# Syntax, one entry per line:
+#   path      required - an unresolvable entry stops the publish
+#   ?path     optional - reported and skipped, the tree's copy left in place
+#   !path     main is the only copy - always taken, never compared
+#
+# The four feeds and documents/ are optional here because feeds-refresh.yml and documents-recheck.yml
+# already carry them to cf-root themselves, and a collector that wrote a NEWER copy there than main
+# holds must not be overwritten by a build tree carrying an older one. forms/ is required: nothing
+# carries it to cf-root today, which is why the root tree's forms manifest was six days old on
+# 15 December. The two '!' entries are code the source tree mirrors and has drifted from - the source
+# copy of forms/build.py has no NOTE_KEPT and no meta_tail, so a fix applied there changes nothing a
+# reader sees.
+
+?courses/index.json
+?events/index.json
+?scholarships/index.json
+?jobs/index.json
+
+?documents/manifest.json
+?documents/state.json
+?documents/log.jsonl
+?documents/catalog.json
+?documents/files
+?public/documents/files
+
+forms/manifest.json
+forms/state.json
+forms/log.jsonl
+forms/files
+
+!forms/build.py
+!scholarships/refresh.py
