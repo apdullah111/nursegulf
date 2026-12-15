@@ -17,6 +17,14 @@
    ],
    "sha256": "0abe0a67a2089f7e6b3837c2dc80c81d3b301e1a6be210018c612cf7200e4891",
    "why": "A push event runs the PUSHED ref's workflow file and a schedule event runs the default branch's, so this file exists twice and the two copies are two different programs. On 15 December two guards were added to main's copy and neither ever ran, because source's copy is the one CI executes on a push. scripts/check-workflow-mirror.mjs compares the branches; this entry pins the content so an edit to one copy cannot pass the build without the manifest moving with it."
+  },
+  {
+   "name": "the forms page builder",
+   "paths": [
+    "forms/build.py"
+   ],
+   "sha256": "7199aaadfc1284371ddf4d65e6e1cac1bc89903264410ee92c00f344d79b707f",
+   "why": "main's copy is the one that produces the served /forms/ page, because the collector runs on main and the carry brings it into every build tree. Source's copy only ever affected what CI built, and on 15 December it still carried the 're-checked every five hours' sentence with a manifest a day old, so CI built a page that promised a cadence it could not meet and the page-claims guard refused it. main is authoritative; source mirrors it."
   }
  ]
 }

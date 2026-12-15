@@ -746,6 +746,23 @@ def when(iso):
         return iso[:10]
 
 
+def when_utc(iso):
+    """A stored ISO datetime as '15 Dec 2026, 06:39 UTC'.
+
+    The sweep stamp carries the time as well as the day. A day-granular stamp cannot show that a
+    cadence slipped, which is exactly what the five-hour promise hid, and it cannot tell a reader
+    whether a sweep happened this morning or last night."""
+    if not iso:
+        return ''
+    try:
+        d = datetime.datetime.fromisoformat(iso.replace('Z', '+00:00'))
+        if d.tzinfo is not None:
+            d = d.astimezone(datetime.timezone.utc)
+        return d.strftime('%-d %b %Y, %H:%M UTC')
+    except Exception:
+        return iso[:16].replace('T', ' ')
+
+
 FMT_LABEL = {'pdf-print': 'PDF · print & sign', 'pdf-read': 'PDF · reference',
              'online': 'Online', 'webpage': 'Web page', 'web-tool': 'Web tool',
              'login': 'In your account', 'notice': 'Notice'}
@@ -935,7 +952,7 @@ def render_page(m):
     # The sweep segment is dropped when there is no probe; the counts are not. Written as two
     # expressions because a trailing conditional on one long concatenation would blank the whole
     # stamp, which is what the first version of this change did.
-    sweep = f' · last sweep {when(m["probe_at"])}' if m.get('probe_at') else ''
+    sweep = f' · last sweep {when_utc(m["probe_at"])}' if m.get('probe_at') else ''
     stamp = (f'{total} documents · {ok} verified · {unver} awaiting re-check · '
              f'{changed} taken down · {removed} removed at the publisher · {retired} retired editions'
              + sweep)
@@ -948,7 +965,7 @@ def render_page(m):
 <meta name="theme-color" content="#0f766e" />
 <link rel="icon" type="image/svg+xml" href="https://nursegulf.pages.dev/favicon.svg" />
 <title>Official forms and documents, mirrored and re-checked · NurseGulf</title>
-<meta name="description" content="Every official form and document on the Saudi SNLE and US NCLEX paths, served from NurseGulf or linked to the body that publishes it where the publisher does not allow a copy, with the date it was last verified. Re-checked every five hours." />
+<meta name="description" content="Every official form and document on the Saudi SNLE and US NCLEX paths, served from NurseGulf or linked to the body that publishes it where the publisher does not allow a copy, with the date it was last verified." />
 <link rel="canonical" href="https://nursegulf.pages.dev/forms/" />
 <link rel="stylesheet" href="''' + site_stylesheet() + '''" />
 <link rel="stylesheet" href="https://nursegulf.pages.dev/forms/forms.css" />
@@ -982,7 +999,7 @@ def render_page(m):
 <ul class="fg-log">''' + (log_rows or '<li class="fg-empty">Nothing has changed since this mirror started.</li>') + '''</ul>
 </section>
 
-<p class="pw-note-block">Files are re-checked every five hours with conditional requests, so an unchanged file costs almost nothing to verify. A file that changes at the publisher is removed from this page at once and stays down until the new version has survived a whole sweep; a publisher that merely refuses automated checks (403 or 429, which several government sites do to anything that is not a browser) never takes a file down, and the date shown is the last time we did read it. Nothing here replaces the publisher's own page.</p>
+<p class="pw-note-block">Files are re-checked with conditional requests, so an unchanged file costs almost nothing to verify. A file that changes at the publisher is removed from this page at once and stays down until the new version has survived a whole sweep; a publisher that merely refuses automated checks (403 or 429, which several government sites do to anything that is not a browser) never takes a file down, and the date shown is the last time we did read it. Nothing here replaces the publisher's own page.</p>
 </div>
 </body>
 </html>
