@@ -982,6 +982,11 @@ export function keyMissing(item: Item): boolean {
 
 export function isCorrect(item: Item, answer: Answer): boolean {
   if (answer == null) return false;
+  /* An item whose key never arrived has no correct answer, so nothing can equal it. Without this,
+     an empty answer matched an empty key - eq([], []) is true - and a question nobody could have
+     got right was scored as correct. The callers that already exclude key-missing rows are
+     unaffected; the ones that do not now get false, which is the only honest answer. */
+  if (keyMissing(item)) return false;
   const eq = (a: number[], b: number[]) => a.length === b.length && [...a].sort().join(',') === [...b].sort().join(',');
   switch (item.itemType) {
     case 'sata':
