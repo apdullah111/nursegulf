@@ -1,39 +1,70 @@
 # Paths a collector writes, and the publish must never overwrite.
 #
-# Declared once, here, because on 13 December 2026 the publisher's hand-kept list was one group short:
-# it protected documents/ and forms/ and not the three feeds, so a publish shipped a dist built an hour
-# earlier and wrote 14:25's courses feed over the collector's 15:33 one on main. pages.dev kept the fresh
-# copy because the feeds carry refuses to push an older feed to cf-root, which is why the damage showed
-# on the host readers use and nowhere else.
+# ONE LIST, TWO READERS. deploy-publish.sh (the github.io half) and publish-cfroot.sh (the pages.dev
+# half) both read this file. It used to be this file plus a hardcoded COLLECTOR_EXCLUDES array inside
+# publish-cfroot.sh, and that is exactly why forms/build.py and scholarships/refresh.py were protected
+# on one half and not the other: two lists of the same fact, and the one that drifts is the one nobody
+# updated. Four faults this week had that shape - the ownership defect, the source tree's build.py,
+# the root tree's manifest mirror, and this one.
+#
+# Line forms, all of them honoured by both readers:
+#   path      a single artefact a collector writes. The github.io publish compares the build's copy
+#             with main's and takes main's when it is newer; the cf-root publish never commits it.
+#   path/     a directory: everything under it. The cf-root publish also excludes it from the sync,
+#             because the source tree keeps a stale mirror of these trees. Use this for a writer whose
+#             file set changes without telling us; a list of names would silently miss the new files.
+#   !path     main is the only copy. Always taken from main, never compared, never committed by a
+#             publish. For code the source tree mirrors and has drifted from.
+#   ?path     optional, honoured by the cf-root carry (carry-collector-owned.sh): reported and skipped
+#             rather than stopping the publish.
 #
 # The rule for membership is one question: which job writes this path?
 #   a collector job (a workflow or a nightly script) -> listed here
 #   the publish (build output, generated HTML, assets) -> not listed, ever
 # Adding a path here that the publish is supposed to update would freeze it, which is a worse fault
 # than the one this list fixes. Each line names its writer so that question is already answered.
-#
-# A directory entry covers everything under it.
 
-# feeds-refresh.yml, job refresh-courses
-courses/index.json
-# feeds-refresh.yml, job refresh-events
-events/index.json
-# feeds-refresh.yml, job refresh-scholarships
-scholarships/index.json
-# nightly/push-jobs-feed-to-main.sh
+# The jobs lane: push-jobs-feed-to-main.sh and the jobs workflows. The directory rule is deliberate -
+# the lane adds countries/, desc/ and new .json files without telling anyone.
+jobs/
+# Named as well, because the github.io publish compares these two one at a time and prints the
+# comparison; a directory rule alone would leave that half with nothing to compare.
 jobs/index.json
 
+# feeds-refresh.yml
+courses/
+courses/index.json
+events/index.json
+scholarships/
+scholarships/index.json
+
 # documents-recheck.yml
+documents/
 documents/manifest.json
 documents/state.json
 documents/log.jsonl
 documents/catalog.json
-documents/files
+documents/files/
 public/documents/files
+
+# push_cv. Pattern, not directory: cv/sets.json and cv/profile.json are written by the build itself.
+cv/
+cv/req-*.json
+
+# diplomas
+diplomas/
 
 # forms-recheck.yml
 forms/manifest.json
 forms/state.json
 forms/log.jsonl
-forms/files
+forms/files/
 public/forms/files
+
+# The source tree mirrors these two and has drifted from them: its forms/build.py has no NOTE_KEPT
+# and no meta_tail, so a fix applied there changes nothing a reader sees. Main is the only copy, and
+# the build copies the source tree's version into dist, so a publish that does not take main's puts a
+# stale mirror over the collector's code with no line printed. On 15 December these two were protected
+# on the cf-root half and not on github.io, for the reason in the header.
+!forms/build.py
+!scholarships/refresh.py
