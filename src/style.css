@@ -125,7 +125,7 @@ main.wrap{min-height:calc(100dvh - 65px)}
 .lead{font-size:clamp(15px,2.1vw,17px);line-height:1.65;color:var(--ink-2);max-width:560px;margin:0}
 .sub{color:var(--ink-2);line-height:1.65;margin:0 0 20px;max-width:660px;font-size:var(--fs-body)}
 .note{font-size:var(--fs-small);line-height:1.6;color:var(--ink-3);margin:10px 0 0}
-.note a{color:var(--teal)}
+.note a{color:var(--c-accent-ink)}
 
 /* ---------- hero ---------- */
 .hero h1{font-size:clamp(36px,7.6vw,52px);font-weight:800;margin:18px 0 16px;text-wrap:balance}
@@ -190,7 +190,7 @@ main.wrap{min-height:calc(100dvh - 65px)}
 .tag{flex:none;align-self:flex-start;font:600 var(--fs-micro)/1.35 var(--ff-body);letter-spacing:.06em;text-transform:uppercase;color:var(--c-ink-2);background:var(--c-surface-2);border:1px solid var(--c-line);border-radius:var(--r-pill);padding:5px 10px;white-space:nowrap}
 /* level keeps its own case: PhD, not PHD */
 .tag.level{text-transform:none;letter-spacing:0;font-weight:650}
-.tag.teal{color:var(--teal);background:var(--teal-soft);border-color:rgba(45,212,191,.28)}
+.tag.teal{color:var(--c-accent-ink);background:var(--teal-soft);border-color:rgba(45,212,191,.28)}
 
 /* ---------- progress bars ---------- */
 .meta{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-small);color:var(--ink-2);margin-bottom:7px;min-width:0;flex-wrap:wrap}
