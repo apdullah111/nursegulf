@@ -87,12 +87,15 @@ SPA_HOSTS = {'www.mycareersfuture.gov.sg', 'whoacademy.org'}
 ALIVE, DEAD, FLAG, UNKNOWN = 'alive', 'dead', 'flag', 'unknown'
 
 # Hard failures. Only these count as a strike against a record.
-HARD_STATUS = {404: 'http_404', 410: 'http_410', 500: 'http_500', 501: 'http_501',
-               505: 'http_505'}
+# A 404 or 410 is the site saying the page is gone. A 5xx is the site failing to answer, which is
+# not evidence that a vacancy closed - on 15 December 500, 501 and 505 were counted as hard dead, so
+# a bad minute at a board could remove a live posting. They are ambiguous now and keep the record.
+HARD_STATUS = {404: 'http_404', 410: 'http_410'}
 # Blocked or throttled: the site is refusing the checker, not saying the page is gone.
 SOFT_STATUS = {401: 'auth_required', 403: 'blocked_403', 405: 'method_not_allowed',
-               429: 'throttled_429', 451: 'legal_block', 502: 'upstream_502',
-               503: 'upstream_503', 504: 'upstream_504'}
+               406: 'not_acceptable_406', 429: 'throttled_429', 451: 'legal_block',
+               500: 'upstream_500', 501: 'upstream_501', 502: 'upstream_502',
+               503: 'upstream_503', 504: 'upstream_504', 505: 'upstream_505'}
 
 # A page that says, in its own words, that the thing is gone. Matched against visible text
 # near the top of the page only: a full-page substring search hits "expired" in a footer
@@ -720,6 +723,7 @@ def collect(feed, jobs_file=None):
                     continue
                 out.append({'feed': 'jobs', 'id': j['id'], 'title': j.get('title') or '',
                             'url': j['url'], 'country': c.get('code'),
+                            'last_checked': j.get('last_checked'),
                             'direct_link': None, 'raw': j})
         return out
     path = feed_path(feed)
@@ -744,10 +748,16 @@ def ordered(recs, st, today):
     """Oldest check first, never-checked before that, so a budgeted pass always resumes
     where the last one stopped and nothing starves."""
     def rank(r):
+        # The date the reader sees on the card, not the state file's date (2026-12-15). A record
+        # whose URL changed used to rank as never-checked, so a pass spent its budget re-reading
+        # rows that had a reading yesterday while the 8 December block - the block most likely to
+        # hold dead listings - never came up. The feed row carries last_checked, so rank on that.
+        served = r.get('last_checked') or ''
         e = st['records'].get(key_of(r)) or {}
-        if e.get('url') != r['url']:
-            return ('', key_of(r))  # url changed: the old verdict does not apply
-        return (e.get('last_check') or '', key_of(r))
+        state_date = (e.get('last_check') or '') if e.get('url') == r['url'] else ''
+        # Newest of the two: a row attempted today sinks even when the attempt produced no reading
+        # (a 403 or an empty body), so one unreadable row cannot sit at the head of every pass.
+        return (max(served, state_date), key_of(r))
     return sorted(recs, key=rank)
 
 
@@ -868,6 +878,30 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
                                  'flagged': 0, 'unknown': 0}
     t0 = time.time()
     results = []
+    # A host that answers 429 is throttling us, not closing its posts. Once one 429 comes back
+    # from a host, the rest of that host's records wait for a later pass instead of spending the
+    # budget re-learning the same 429: a record that was not read is not a reading.
+    host_throttled = set()
+    skipped_throttled = 0
+
+    def _host(u):
+        try:
+            return (urllib.parse.urlsplit(u).hostname or '').lower()
+        except Exception:
+            return ''
+
+    def nxt():
+        nonlocal skipped_throttled
+        while True:
+            r = next(it, None)
+            if r is None:
+                return None
+            h = _host(r['url'])
+            if h and h in host_throttled:
+                skipped_throttled += 1
+                continue
+            return r
+
     if todo:
         with ThreadPoolExecutor(max_workers=WORKERS) as ex:
             futs = {}
@@ -875,7 +909,7 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
             submitted = 0
             # Keep a window in flight so the budget stops the run without a long tail.
             for _ in range(min(len(todo), WORKERS * 3)):
-                r = next(it, None)
+                r = nxt()
                 if r is None:
                     break
                 futs[ex.submit(check_record, r['feed'], r)] = r
@@ -895,9 +929,13 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
                         v = f.result()
                     except Exception as e:
                         v = checker_error(e)
+                    if v.status == 429:
+                        h = _host(r['url'])
+                        if h:
+                            host_throttled.add(h)
                     results.append((r, v))
                 while len(futs) < WORKERS * 3 and time.time() - t0 <= budget:
-                    r = next(it, None)
+                    r = nxt()
                     if r is None:
                         break
                     futs[ex.submit(check_record, r['feed'], r)] = r
@@ -908,6 +946,8 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
                     futs = {}
                     break
     summary['unchecked'] = max(0, len(todo) - len(results))
+    summary['throttled'] = skipped_throttled
+    summary['throttled_hosts'] = sorted(host_throttled)
     # Apply in record order, single threaded: state, strikes, removals, flags.
     for rec, v in results:
         k = key_of(rec)
