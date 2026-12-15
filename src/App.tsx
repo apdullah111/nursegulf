@@ -1,3 +1,4 @@
+import { takePrerenderedMain } from './prerenderedMain';
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PhotoWall } from './photos';
 import { PHOTO_WALL } from './generated/photo-wall';
@@ -538,6 +539,15 @@ class RouteBoundary extends React.Component<{ children: any }, { error: any }> {
 /* A boundary catches what its children throw, never what it throws itself: the route has to be a
    component below the boundary, not a call the boundary makes in its own render. */
 const RouteBody = ({ render }: { render: () => any }) => render();
+
+/* The prerendered body of the page the reader actually asked for, shown while the route chunk
+   loads. It is consumed once, so it never appears on an in-app navigation, and it unmounts the
+   moment the real component commits - no duplicate content, no second heading. */
+function PrerenderedRouteBody() {
+  const html = takePrerenderedMain();
+  if (!html) return null;
+  return <div dangerouslySetInnerHTML={{ __html: html }} />;
+}
 
 export function App() {
   // the landing's counts are written into the HTML at build time: the first paint has them
@@ -1230,7 +1240,7 @@ export function App() {
             <SignInEntry />
           </div>
         </header>
-        <main className="wrap" key={route.name + (route.arg || '')}><Suspense fallback={null}><RouteBoundary><RouteBody render={body} /></RouteBoundary></Suspense>
+        <main className="wrap" key={route.name + (route.arg || '')}><Suspense fallback={<PrerenderedRouteBody />}><RouteBoundary><RouteBody render={body} /></RouteBoundary></Suspense>
         </main>
         {/* the simulator is a place, not a page: the bar would sit between the patient and
             his drugs on a phone, so it steps aside there. The sticky site header, and the
