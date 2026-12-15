@@ -820,7 +820,13 @@ export const Interview = ({
   }
 
   const general = list.filter((c) => c.kind === 'general');
-  const hospitals = list.filter((c) => c.kind !== 'general');
+  /* Three hospitals publish a hiring process and no questions at all. Their pages are honest and
+     useful once the title says so, but listing them under "what each hospital asks at interview"
+     promises questions and delivers a recruitment route - the same false promise as the old titles,
+     one click earlier. They keep their URLs, their pages and their sitemap entries; they are only
+     kept out of this index until they carry a question. */
+  const NO_QUESTIONS_YET = new Set(['royale-hayat-hospital', 'kuwait-hospital', 'al-seef-hospital']);
+  const hospitals = list.filter((c) => c.kind !== 'general' && !NO_QUESTIONS_YET.has(c.id));
   const countries = Array.from(new Set(hospitals.map((c) => c.country || 'Other')))
     .sort((a, b) => countryRank(a) - countryRank(b) || a.localeCompare(b));
 
