@@ -106,7 +106,12 @@ for (const cand of stateCandidates) {
    and then the newest last_probe in state is used - the fallback that produced the wrong date on
    13 December is gone and cannot come back, because raw.generated_at is never consulted. */
 const rawProbe = typeof raw.probe_at === 'string' && raw.probe_at ? raw.probe_at : '';
-const trusted = raw.probe_source === 'probe' || raw.probe_source === 'recorded' || raw.probe_source === 'verified';
+/* The list of provenance values lives in src/probe-sources.json and is read by this script AND by
+   the runtime fetcher in src/documents.ts. Two copies of this rule is how the page came to print one
+   stamp in its HTML and another after hydration on 15 December: the bundle refused an untrusted
+   probe_at and the fetcher accepted it. */
+const PROBE_SOURCES = JSON.parse(fs.readFileSync(new URL('../src/probe-sources.json', import.meta.url), 'utf8'));
+const trusted = PROBE_SOURCES.includes(raw.probe_source);
 let probeAt = '';
 let probeNote = '';
 if (rawProbe && trusted) {

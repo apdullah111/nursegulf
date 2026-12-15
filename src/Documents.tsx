@@ -108,7 +108,11 @@ export const Documents = () => {
   const [query, setQuery] = useState('');
 
   const load = useCallback(() => {
-    loadDocuments().then((next) => { if (next.kind === 'ok') setState(next); });
+    /* A fetch that carries no trusted probe time says nothing about the sweep, so the build's
+       snapshot stamp stands rather than the page losing its date. */
+    loadDocuments().then((next) => {
+      if (next.kind === 'ok') setState({ ...next, probeAt: next.probeAt || DOCUMENTS_SNAPSHOT.probe_at });
+    });
   }, []);
 
   useEffect(() => { load(); }, [load]);
