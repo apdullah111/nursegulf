@@ -84,6 +84,7 @@ const canon = (j) => {
 
 const LAG_BOUND_MIN = 60;
 let bad = 0;
+let lagged = 0;
 for (const feed of FEEDS) {
   const read = {};
   for (const [tag, base] of HOSTS) {
@@ -160,7 +161,7 @@ for (const feed of FEEDS) {
     const over = lagMin > LAG_BOUND_MIN;
     console.log(`${feed}: ${over ? 'FAIL' : 'LAG '} the hosts name different generations, ${behind} is ${lagMin.toFixed(0)} min behind (bound ${LAG_BOUND_MIN} min) - ${detail}`);
     keysOut();
-    if (over) bad++;
+    if (over) bad++; else lagged += 1;
     continue;
   }
   console.log(`${feed}: FAIL the two hosts serve different content at the same generation - ${detail}`);
@@ -171,4 +172,4 @@ if (bad) {
   console.log(`feeds-agree: ${bad} feed(s) differ`);
   process.exit(1);
 }
-console.log(`feeds-agree: ${FEEDS.length} feed(s) identical apart from the stamp each host writes`);
+console.log(`feeds-agree: ${FEEDS.length - lagged} feed(s) identical apart from the stamp each host writes${lagged ? `, ${lagged} trailing its other host inside the ${LAG_BOUND_MIN}-minute bound` : ''}`);
