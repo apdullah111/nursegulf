@@ -1,0 +1,65 @@
+# Accessibility numbers, measured rather than believed.
+#
+# scripts/a11y-check.mjs existed for days and had never produced a number, because it could not
+# start: it resolved axe-core under scripts/node_modules instead of the package's. The first real
+# sweep ran on 15 December 2026 over 248 sitemap URLs and is recorded in a11y/.
+#
+# It runs on a schedule and on demand rather than on every push, for one reason: the sweep takes
+# about three minutes against the live site and would double the length of the push gate for a
+# number nobody reads on every commit. The push gate already refuses a page that promises a cadence
+# it cannot support (smoke.yml); this is the slower instrument that says how the site reads to a
+# screen reader, and daily is enough to catch a regression within a day.
+name: accessibility
+on:
+  schedule:
+    - cron: '17 4 * * *'   # 04:17 UTC daily, off the hour so it does not compete with the sweeps
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'Base URL to audit'
+        required: false
+        default: 'https://nursegulf.pages.dev'
+      limit:
+        description: 'Audit only the first N URLs (0 = the whole sitemap)'
+        required: false
+        default: '0'
+jobs:
+  axe:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # to record the numbers in a11y/
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: audit the served pages
+        env:
+          BASE: ${{ github.event.inputs.base || 'https://nursegulf.pages.dev' }}
+          LIMIT: ${{ github.event.inputs.limit || '0' }}
+        run: |
+          set -euo pipefail
+          node scripts/a11y-check.mjs --base "$BASE" --limit "$LIMIT" --concurrency 8 --out a11y-out
+        continue-on-error: true   # the numbers are the point; a violation must not hide them
+      - name: record the numbers
+        run: |
+          set -euo pipefail
+          mkdir -p a11y
+          cp a11y-out/summary.json a11y/summary.json
+          cp a11y-out/report.md a11y/report.md
+          git config user.email deploy@nursegulf.invalid
+          git config user.name 'NurseGulf deploy lane'
+          git add a11y
+          git diff --cached --quiet || git commit -m "a11y: the daily sweep's numbers"
+          git push origin HEAD:source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a11y-results
+          path: a11y-out/
+          retention-days: 30

@@ -78,6 +78,15 @@
    ],
    "intentional": true,
    "why": "source holds the Vite template with %BASE_URL% placeholders; main holds the built page with absolute /nursegulf/ paths. One is an input and one is an output, so they are meant to differ and neither is a stale copy of the other."
+  },
+  {
+   "name": "the accessibility workflow",
+   "paths": [
+    ".github/workflows/a11y.yml"
+   ],
+   "sha256": "d3e1daad301c475009071e152dbb676c00015a4a0c9f16b631da83c30807c9ae",
+   "authoritative": "source",
+   "authoritative_why": "authored on source, mirrored to main because a SCHEDULED trigger runs the default branch's copy - without the copy on main the daily sweep would never fire."
   }
  ]
 }
