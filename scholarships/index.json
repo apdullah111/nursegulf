@@ -268,7 +268,14 @@
       "link_dead_url": null,
       "closed": false,
       "closed_on": null,
-      "bar_kind": "unread"
+      "bar_kind": "grade",
+      "bar_field": "eligibility",
+      "bar_quote": "GPA: Must have an average GPA of at least 80% from the most recent academic program.",
+      "min_grade": "an average GPA of at least 80% from the most recent academic program",
+      "min_grade_quote": "GPA: Must have an average GPA of at least 80% from the most recent academic program.",
+      "bar_source": "https://www.studyinkorea.go.kr/graduate/plan/scholarship.do",
+      "min_grade_source": "https://www.studyinkorea.go.kr/graduate/plan/scholarship.do",
+      "bar_checked": "2026-12-15"
     },
     {
       "id": "si-sweden",
@@ -1389,7 +1396,14 @@
       "link_dead_url": null,
       "closed": false,
       "closed_on": null,
-      "bar_kind": "unread"
+      "bar_kind": "grade",
+      "bar_field": "eligibility",
+      "bar_quote": "Student Eligibility: Have a GPA ≥ 3.5/4.0 in Master degree.",
+      "min_grade": "GPA ≥ 3.5/4.0 in the master degree",
+      "min_grade_quote": "Student Eligibility: Have a GPA ≥ 3.5/4.0 in Master degree.",
+      "bar_source": "https://www.uaeu.ac.ae/en/cgs/phd_scholarship_all.shtml",
+      "min_grade_source": "https://www.uaeu.ac.ae/en/cgs/phd_scholarship_all.shtml",
+      "bar_checked": "2026-12-15"
     },
     {
       "id": "tcd-trda-ie",
@@ -1434,7 +1448,14 @@
       "link_dead_url": null,
       "closed": false,
       "closed_on": null,
-      "bar_kind": "unread"
+      "bar_kind": "grade",
+      "bar_field": "eligibility",
+      "bar_quote": "Applicants must have received a minimum of 2.1 Honours degree to be eligible for the award.",
+      "min_grade": "a minimum of 2.1 Honours degree",
+      "min_grade_quote": "Applicants must have received a minimum of 2.1 Honours degree to be eligible for the award.",
+      "bar_source": "https://www.tcd.ie/nursing-midwifery/research/research-students-hub/scholarships/trinity-research-doctorate-award-trda/",
+      "min_grade_source": "https://www.tcd.ie/nursing-midwifery/research/research-students-hub/scholarships/trinity-research-doctorate-award-trda/",
+      "bar_checked": "2026-12-15"
     },
     {
       "id": "mext-phd-jp",
@@ -1520,7 +1541,12 @@
       "link_dead_url": null,
       "closed": false,
       "closed_on": null,
-      "bar_kind": "unread"
+      "bar_kind": "ranking",
+      "bar_field": "eligibility",
+      "bar_quote": "يحصل الطلاب (300) الثلاثمائة الأوائل لكل من شُعب الثانوية العامة في العام الدراسي على منحة كاملة.",
+      "bar_source": "https://nmu.edu.eg/ar/students/scholarships",
+      "bar_note": "Top 300 in each Thanaweya Amma stream. The same page also sets score bands for 50 per cent awards (science above 96 per cent, maths 92 and above, arts 90 and above).",
+      "bar_checked": "2026-12-15"
     },
     {
       "id": "iu-eg",
@@ -1564,7 +1590,12 @@
       "link_dead_url": null,
       "closed": false,
       "closed_on": null,
-      "bar_kind": "unread"
+      "bar_kind": "ranking",
+      "bar_field": "eligibility",
+      "bar_quote": "Egyptian students with high ranking scores in Thanaweya Amma or its equivalent will be awarded scholarships.",
+      "bar_source": "https://iu.edu.eg/admission/scholarships/",
+      "bar_note": "The page names no numeric threshold for the merit award; the ranking is what decides it.",
+      "bar_checked": "2026-12-15"
     },
     {
       "id": "sue-eg",
@@ -1608,7 +1639,12 @@
       "link_dead_url": null,
       "closed": false,
       "closed_on": null,
-      "bar_kind": "unread"
+      "bar_kind": "ranking",
+      "bar_field": "eligibility",
+      "bar_quote": "منحة الطلاب العشر الأوائل على الجمهورية في الثانوية العامة",
+      "bar_source": "https://sue.edu.eg/ar/scholarships/",
+      "bar_note": "Top ten in the republic in Thanaweya Amma, 50 per cent reduction; the same row also requires a cumulative GPA of at least 3.4 in every year of study.",
+      "bar_checked": "2026-12-15"
     },
     {
       "id": "bdgs-bn",
@@ -1827,7 +1863,7 @@
       "deadline_quote": null,
       "deadline_source": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/types.aspx",
       "funding_type": "fully_funded",
-      "min_grade": "a minimum high school average of 95%",
+      "min_grade": "A minimum high school average of 95%",
       "stage": "bachelor",
       "stage_quote": "The applicant must have a high school certificate or its equivalent.",
       "stage_source": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/types.aspx",
@@ -1843,7 +1879,13 @@
       "link_dead_url": null,
       "closed": false,
       "closed_on": null,
-      "bar_kind": "unread"
+      "bar_kind": "grade",
+      "bar_field": "eligibility",
+      "bar_quote": "A minimum high school average of 95%.",
+      "min_grade_quote": "A minimum high school average of 95%.",
+      "bar_source": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/types.aspx",
+      "min_grade_source": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/types.aspx",
+      "bar_checked": "2026-12-15"
     }
   ],
   "sweep": {
