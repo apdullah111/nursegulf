@@ -1,14 +1,14 @@
 {
-  "note": "One file that lives in more than one place, and the sha256 every copy must equal. The build refuses when a copy in this tree differs. A change to any copy updates this file in the same commit as the copies themselves. This is not a suggestion about which copy is right; the gate only refuses.",
-  "pairs": [
-    {
-      "name": "the scholarship sweep parser",
-      "paths": [
-        "scholarships/refresh.py",
-        "public/scholarships/refresh.py"
-      ],
-      "sha256": "71b36d9e1666d8ffd2130c546427e86862cde9c742965173f161a899de94dae2",
-      "why": "main's scholarships/refresh.py is what .github/workflows/feeds-refresh.yml runs, source carries a copy at the same path, and source also serves one at public/scholarships/refresh.py. Nothing syncs them, so a fix to the runner reached one of three copies on 13 December."
-    }
-  ]
+ "note": "One file that lives in more than one place, and the sha256 every copy must equal. The build refuses when a copy in this tree differs. A change to any copy updates this file in the same commit as the copies themselves. This is not a suggestion about which copy is right; the gate only refuses.",
+ "pairs": [
+  {
+   "name": "the scholarship sweep parser",
+   "paths": [
+    "scholarships/refresh.py",
+    "public/scholarships/refresh.py"
+   ],
+   "sha256": "4ba03b1384b64c57354962835870f088fe74ca031b572c27f1f988d169cab232",
+   "why": "main's scholarships/refresh.py is what .github/workflows/feeds-refresh.yml runs, source carries a copy at the same path, and source also serves one at public/scholarships/refresh.py. Nothing syncs them, so a fix to the runner reached one of three copies on 13 December."
+  }
+ ]
 }
