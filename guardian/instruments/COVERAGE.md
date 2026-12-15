@@ -19,6 +19,7 @@ carries the entry bundle and the minute it was read. Profile, unless the instrum
 | `claimscheck.py` | that the two pages which claim what this site hosts still tell the truth: the header sentences on /forms/ and /documents/ read against the rows that carry them - how many documents are served from this site, how many are link-only, and whether the counter line agrees with both. Exact claim strings, so a reword shows as a change | whether the sentences are any good, whether a document's contents are right, or any page other than those two. A header that says every document is served here, against rows that are not, is the 14 Dec bug: four rows went link-only and the header kept its absolute claim |
 | `plancheck.py` | a cold shared /plan/ URL renders its heading and step count with no console errors | whether the plan's content is right |
 | `perf.py` | cold-load timings for one route at the stated profile | anything at another profile; a throttled short window truncates and undercounts, so size figures come from an unthrottled complete inventory |
+| `jobsperf.py` | a cold /jobs/ load at the stated profile: when the loading line appears, when the first country list renders, and the index file's transfer, encoded and decoded bytes with its fetch duration | any route other than /jobs/, any other profile, and anything about a real device or a real mobile network - it is CDP emulation in headless Chrome. It measures the app under the constraints, not the reader's carrier |
 
 ## Content and structure
 
