@@ -945,11 +945,23 @@ export function App() {
     setStore((s) => (s.track === routeSectionTrack ? s : { ...s, track: routeSectionTrack }));
   }, [routeSectionTrack]);
 
+  /* The two branches below render BEFORE the practice screen exists, so the section heading it
+     renders on its own four branches was missing here: a reader on /practice/<section>/ whose bank
+     did not load got the retry card with no h1 at all, and a screen reader had no page name. The
+     heading is the same words the screen uses, and it is only rendered in these two branches, so a
+     normal page still has exactly one h1. Other routes keep their own headings and are untouched. */
+  const outerHeading = (() => {
+    if (route.name !== 'practice' && route.name !== 'learn') return null;
+    const name = SECTIONS.find((x) => x.id === route.arg)?.name || '';
+    const base = route.name === 'practice' ? 'Practice questions' : 'Study';
+    return <h1 className="sr-only">{name ? base + ' \u00b7 ' + name : base}</h1>;
+  })();
+
   if (error) {
     return (
       <>
         <Backdrop motion={motion} />
-        <div className="app"><div className="wrap"><div className="card pad"><h2>Could not load the question bank</h2><p className="sub">{error}</p></div></div></div>
+        <div className="app"><div className="wrap"><div className="card pad">{outerHeading}<h2>Could not load the question bank</h2><p className="sub">{error}</p></div></div></div>
       </>
     );
   }
@@ -957,7 +969,7 @@ export function App() {
     return (
       <>
         <Backdrop />
-        <div className="app"><div className="wrap"><div className="loading"><span className="spinner" />Loading the bank…</div></div></div>
+        <div className="app"><div className="wrap"><div className="loading">{outerHeading}<span className="spinner" />Loading the bank…</div></div></div>
       </>
     );
   }
