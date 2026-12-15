@@ -145,6 +145,12 @@ while IFS= read -r raw; do
   fi
   if cmp -s "$src" "$dst"; then identical=$((identical+1)); continue; fi
 
+  # Bytes first, then direction. Two copies can hold the same bytes with different commit times,
+  # and a copy re-committed later is not evidence of newer content - so identity is decided by the
+  # cmp above and only a real difference reaches this comparison. Both hashes go in the log either
+  # way, so a take or a refusal can be checked afterwards without re-deriving it.
+  sha_src=$(sha256sum "$src" | cut -d' ' -f1)
+  sha_dst=$(sha256sum "$dst" | cut -d' ' -f1)
   theirs=$(ct_in_ref "$spath"); ours=$(ct_in_tree "$dpath")
   if [ -z "$theirs" ] || [ -z "$ours" ]; then
     echo "  $entry: bytes differ and a commit time is missing (main ${theirs:-none}, tree ${ours:-none}) - refusing"
@@ -153,10 +159,10 @@ while IFS= read -r raw; do
   fi
   if [ "$theirs" -gt "$ours" ]; then
     [ "$DRY" = "1" ] || cp "$src" "$dst"
-    echo "  $entry: main's commit is newer ($(date -u -d @"$theirs" +%FT%TZ) against $(date -u -d @"$ours" +%FT%TZ)) - $([ "$DRY" = "1" ] && echo would take || echo took) it$note"
+    echo "  $entry: main's commit is newer ($(date -u -d @"$theirs" +%FT%TZ) against $(date -u -d @"$ours" +%FT%TZ)) - $([ "$DRY" = "1" ] && echo would take || echo took) it: main ${sha_src:0:12}, tree ${sha_dst:0:12}$note"
     taken="$taken $entry"; continue
   fi
-  echo "  $entry: the TREE's copy is newer ($(date -u -d @"$ours" +%FT%TZ) against main's $(date -u -d @"$theirs" +%FT%TZ)) - refusing to overwrite it$note"
+  echo "  $entry: the TREE's copy is newer ($(date -u -d @"$ours" +%FT%TZ) against main's $(date -u -d @"$theirs" +%FT%TZ)) - refusing to overwrite it: tree ${sha_dst:0:12}, main ${sha_src:0:12}$note"
   if [ "$optional" = "1" ]; then skipped="$skipped $entry"; else refused="$refused $entry"; exit_code=1; fi
 done < "$LIST"
 
