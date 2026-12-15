@@ -36,3 +36,10 @@ forms/files
 
 !forms/build.py
 !scholarships/refresh.py
+
+# The CV requirement files. The pattern is written against the REF, where main keeps them at cv/;
+# the build tree holds the same files at public/cv/ and the carry resolves the destination the way it
+# resolves a literal path - as written, then under public/. Until this line existed the carry's two cv
+# rules in collector-owned.txt were matched as literal filenames, matched nothing, and pages.dev built
+# yesterday's requirement generation while github.io served today's.
+cv/req-*.json
