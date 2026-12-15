@@ -1,0 +1,563 @@
+#!/bin/bash
+# The pages.dev half of a publish.
+#
+# pages.dev is built by Cloudflare from the cf-root branch, which nothing writes unless this runs.
+# A publish that writes only main reaches github.io and leaves the main site on an older generation:
+# the same fault that made a week of green same-generation checks compare two hosts fed by two refs
+# while only one was being written. So a publish runs this after the main phases, from the same
+# source commit, with the same subject line naming that commit.
+#
+# usage: publish-cfroot.sh "<commit message ending (source <sha>)>"
+#
+# Never exercise this against cf-root to see what it does. A check that a run would be a no-op, or
+# that a change builds, runs on a scratch branch or on a copy of the tree; only a real carry touches
+# the branch Cloudflare builds.
+set -uo pipefail
+MSG=${1:?commit message}
+PUB=${PUB:-/downloads/pub}
+RT=${RT:-/downloads/root-tree}
+LOG=${CFROOT_LOG:-/tmp/publish-cfroot.log}
+export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nursegulf_pages -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+: > "$LOG"
+
+# Two publishers on one branch is how a tree ends up with a commit nobody can explain. On 14 December
+# a second copy of this script was started while the first was building: both synced the same tree and
+# both built it, and only luck stopped one of them committing on top of the other. The lock is taken
+# before anything touches the tree and released however this exits.
+LOCK=${CFROOT_LOCK:-/tmp/publish-cfroot.lock}
+exec 9>"$LOCK"
+if ! flock -n 9; then
+  echo "STOPPED: another publish-cfroot.sh already holds $LOCK. Nothing was touched." >&2
+  exit 1
+fi
+
+step() { printf '%s\n' "== $*" >> "$LOG"; }
+
+step "sync source into the root tree"
+# Collector-owned paths are not synced: the jobs lane pushes them to cf-root itself, and source's copy
+# is a stale mirror. cv/ joined that list on 14 December: push_cv writes public/cv to source AND cf-root
+# with a never-older comparison, and this publish was writing it again from source's HEAD with no
+# comparison at all - so a newer set the jobs lane had carried to cf-root could be put back to source's
+# older copy by a publish that reported success. One writer per file; the publish is not it. Without this the pages.dev half of a publish put a 9-row demonstrator feed over the
+# 21 rows the collector had carried, which is the same fault the main-side exclude fixes, one host over.
+# documents/ belongs here for the same reason as the rest: the documents sweep writes it, and on
+# 13 December this list was one directory short. The sweep carried its result to main only, source
+# kept a four-day-old manifest, and every publish rsynced that stale copy over cf-root - so pages.dev
+# told visitors 66 documents had last been verified on 9 December while main said 13 December. The
+# rule for membership is the one above: if a job writes the path, a publish must not.
+COLLECTOR_LIST="${COLLECTOR_LIST:-$PUB/deploy/collector-owned.txt}"
+if [ ! -f "$COLLECTOR_LIST" ]; then
+  echo "STOPPED: $COLLECTOR_LIST is missing, so this publish cannot tell which paths the collectors own." >&2
+  exit 1
+fi
+# Read, not repeated. This list was a hardcoded array here and a file in deploy-publish.sh, and that
+# is why forms/build.py and scholarships/refresh.py were protected on this half and not on the other.
+# The array is gone; deploy/collector-owned.txt is the one place the fact lives, and both publishers
+# read it. A directory rule (trailing /) also excludes the path from the sync, because source keeps a
+# stale mirror of these trees; a ! entry is main-only and is carried by carry-collector-owned.sh.
+COLLECTOR_EXCLUDES=()
+COLLECTOR_PREFIXES=()
+COLLECTOR_MAIN_ONLY=()
+while IFS= read -r _line; do
+  case "$_line" in ''|'#'*) continue ;; esac
+  _only=0
+  case "$_line" in '!'*) _only=1; _line=${_line#!} ;; '?'*) _line=${_line#?} ;; esac
+  [ -n "$_line" ] || continue
+  COLLECTOR_PREFIXES+=("$_line")
+  COLLECTOR_EXCLUDES+=("--exclude=$_line")
+  [ "$_only" = "1" ] && COLLECTOR_MAIN_ONLY+=("$_line")
+done < "$COLLECTOR_LIST"
+if [ "${#COLLECTOR_PREFIXES[@]}" -eq 0 ]; then
+  echo "STOPPED: $COLLECTOR_LIST lists no paths, so nothing would be protected." >&2
+  exit 1
+fi
+step "collector-owned: ${#COLLECTOR_PREFIXES[@]} rule(s) from $COLLECTOR_LIST, ${#COLLECTOR_MAIN_ONLY[@]} of them main-only (${COLLECTOR_MAIN_ONLY[*]:-none})"
+is_collector_owned() {
+  local f=$1 p
+  for p in "${COLLECTOR_PREFIXES[@]}"; do
+    case "$f" in "$p"|"$p"*) return 0 ;; "public/$p"|"public/$p"*) return 0 ;; esac
+  done
+  return 1
+}
+for d in public src scripts docs; do
+  [ -d "$PUB/$d" ] || continue
+  rsync -a "${COLLECTOR_EXCLUDES[@]}" "$PUB/$d/" "$RT/$d/" >> "$LOG" 2>&1 || { echo "STOPPED: rsync $d failed" >&2; exit 1; }
+done
+# bank-input/ is the bank the build reads, and it sits at the repo root, so the public/ src/ scripts/
+# docs/ sweep above never carried it. On 14 December that left cf-root building from public/bank, a
+# copy nothing writes any more, dated 11 December: pages.dev served a bank 517 option edits behind
+# github.io while its deploy stamp named the newest source commit. A build that succeeds on a fallback
+# is worse than one that fails, so the input is carried here and the directory it resolved to is
+# printed and checked before anything is built.
+if [ -d "$PUB/bank-input" ]; then
+  rsync -a "$PUB/bank-input/" "$RT/bank-input/" >> "$LOG" 2>&1 || { echo "STOPPED: rsync bank-input failed" >&2; exit 1; }
+fi
+BANK_RESOLVED=$(cd "$RT" && node --input-type=module -e "import {BANK_INPUT} from './scripts/bank-dir.mjs'; console.log(BANK_INPUT)" 2>>"$LOG")
+echo "cf-root resolves its bank input to: ${BANK_RESOLVED:-<nothing>}"
+if [ "$BANK_RESOLVED" != "bank-input" ]; then
+  echo "STOPPED: the cf-root build would read the bank from '${BANK_RESOLVED:-<nothing>}' and not from bank-input/. Nothing was built or committed." >&2
+  exit 1
+fi
+
+# forms/ sits outside public/ in the source tree, so it was never synced and pages.dev kept serving
+# whatever page the root tree last had - on 11 Dec that was a forms page whose canonical and ten links
+# still named github.io's /nursegulf/ base. The page and its stylesheet are build output, not collector
+# data: the manifest and files/ stay the collectors' own and are not synced here.
+# forms/forms.css stays build output: it is generated beside the page and nothing else writes it.
+for f in forms/forms.css; do
+  [ -f "$PUB/$f" ] || continue
+  mkdir -p "$RT/$(dirname "$f")"
+  cp "$PUB/$f" "$RT/$f" >> "$LOG" 2>&1 || { echo "STOPPED: could not sync $f" >&2; exit 1; }
+done
+# forms/index.html is the COLLECTOR's page. forms-recheck.yml renders it on main and commits it there,
+# and the source tree's copy is a mirror that sweep never writes - so copying from $PUB overwrote the
+# collector's page with one stamped days earlier on every publish, and the collector's work survived
+# only when someone hand-copied it into dist. Take main's page instead. prerender.mjs in this tree
+# rewrites its base and its stylesheet reference afterwards and fails the build if it names no
+# stylesheet or carries no document rows, so main's copy goes through the same path source's did.
+if ! git -C "$PUB" fetch -q git@github.com:apdullah111/nursegulf.git +main:refs/remotes/nursegulf-publish/main >> "$LOG" 2>&1; then
+  echo "STOPPED: could not fetch main, so the forms page would ship from the source tree" >&2
+  exit 1
+fi
+if ! git -C "$PUB" show refs/remotes/nursegulf-publish/main:forms/index.html > /tmp/cfroot-forms-main.$$ 2>>"$LOG"; then
+  echo "STOPPED: could not read main's forms/index.html; refusing to ship the source tree's copy" >&2
+  exit 1
+fi
+if ! grep -q '<tr' /tmp/cfroot-forms-main.$$; then
+  echo "STOPPED: main's forms/index.html carries no document rows" >&2
+  rm -f /tmp/cfroot-forms-main.$$
+  exit 1
+fi
+mkdir -p "$RT/forms"
+cp /tmp/cfroot-forms-main.$$ "$RT/forms/index.html" >> "$LOG" 2>&1 || { echo "STOPPED: could not place main's forms page" >&2; exit 1; }
+echo "forms: page taken from main - $(grep -o 'last sweep[^<]*' "$RT/forms/index.html" | head -1)" >> "$LOG"
+rm -f /tmp/cfroot-forms-main.$$
+
+step "the root tree's own settings"
+bash /downloads/cfroot-site-origin.sh >> "$LOG" 2>&1 || { echo "STOPPED: the root tree's own settings did not apply" >&2; exit 1; }
+if ! grep -q "const BASE = '/';" "$RT/scripts/prerender.mjs" || ! grep -q "base: '/'," "$RT/vite.config.ts" || ! grep -q "SITE_ORIGIN = 'https://nursegulf.pages.dev'" "$RT/scripts/site.mjs"; then
+  echo "STOPPED: the root tree is carrying the wrong path base or the wrong origin." >&2
+  exit 1
+fi
+
+# sitemap.xml is build output that the build rewrites in the working tree, so the synced copy must be
+# the one source committed rather than the one a build left lying there. The two cv files used to be in
+# this list; they are written by push_cv now and excluded above, so writing them here would be the
+# second author this change removes.
+for f in public/sitemap.xml; do
+  git -C "$PUB" show HEAD:"$f" > "$RT/$f" 2>/dev/null || true
+done
+
+# The mirror's build chain is GENERATED from the source chain, not hand-maintained. On 13 Dec 2026 a
+# step was added to the source chain that writes the module src/Credits.tsx imports; the mirror's
+# curated copy never ran it, every cf-root build died at vite with "Could not resolve
+# ./generated/credits-ledger", and four publishes reached github.io and never reached pages.dev while
+# the source CI stayed green. Exclusions are named with reasons in deploy/cfroot-chain.json; every
+# other step added to source appears here on the next publish.
+step "generate the mirror's build chain from the source chain"
+if ! node "$PUB/scripts/cfroot-chain.mjs" --source "$PUB" --tree "$RT" >> "$LOG" 2>&1; then
+  echo "STOPPED: the mirror's build chain could not be generated from the source chain; see $LOG" >&2
+  exit 1
+fi
+
+cd "$RT" || exit 1
+# What cf-root actually holds. The test that used to sit here asked whether the working tree differed
+# from source, which is the tree compared with itself: on 14 December a publish whose commit was local
+# only printed "cf-root already carries source: nothing pushed" and exited 0 while the remote was a
+# commit behind. That is a publish that silently did not publish, and every downstream check agreed
+# with it because there was nothing left to disagree with.
+if ! git fetch -q origin cf-root 2>>"$LOG"; then
+  echo "STOPPED: could not fetch cf-root, so this cannot tell whether the tree is already carried. Nothing was touched." >&2
+  exit 1
+fi
+# Every collector-owned path, carried from main into this tree before the build, in one step.
+# The three faults this week were one fault - a build tree keeping its own stale copy of a
+# collector-owned path - and this is the place that stops the next one. Direction is decided by each
+# path's commit time on each branch; a required entry that cannot be resolved stops the publish, an
+# optional one is reported and skipped, and '!' entries are always taken because main is their only
+# copy. It prints what it took, skipped and refused every time, so a skip is visible rather than silent.
+echo "== carrying collector-owned paths from main into this tree"
+if ! bash /downloads/carry-collector-owned.sh "$RT" refs/remotes/nursegulf-publish/main >> "$LOG" 2>&1; then
+  echo "STOPPED: the collector-owned carry could not resolve a required path; see $LOG" >&2
+  grep -E 'refus|carry:' "$LOG" | tail -5 >&2
+  exit 1
+fi
+grep -E '^  |^carry:' "$LOG" | tail -20
+
+# Collector-owned files the build READS must be current in this tree before it builds. A build that
+# reads a stale copy prerenders a page nobody can tell is stale: the publish excludes documents/ from
+# the sync, so on 15 December this tree kept a manifest six hours older than main's and Cloudflare
+# prerendered /documents/ from it, printing a sweep time the served manifest contradicted.
+# Take main's copy, newest-wins, and refuse rather than guess when either side is missing or when the
+# tree somehow holds a NEWER copy than main - that is not a state a publish can resolve.
+if ! git -C "$PUB" show refs/remotes/nursegulf-publish/main:documents/manifest.json > /tmp/cfroot-docs-manifest.$$ 2>>"$LOG"; then
+  echo "STOPPED: could not read main's documents/manifest.json, so this build would prerender /documents/ from whatever the tree happens to hold." >&2
+  exit 1
+fi
+_probe() { python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('probe_at','') or '')" "$1" 2>/dev/null || true; }
+_ours=$(_probe "$RT/documents/manifest.json")
+_theirs=$(_probe /tmp/cfroot-docs-manifest.$$)
+if [ -z "$_theirs" ]; then
+  echo "STOPPED: main's documents/manifest.json carries no probe_at; refusing to build from a manifest with no sweep in it." >&2
+  rm -f /tmp/cfroot-docs-manifest.$$
+  exit 1
+fi
+if [ -n "$_ours" ] && [ "$_ours" \> "$_theirs" ]; then
+  echo "STOPPED: this tree's documents manifest ($_ours) is NEWER than main's ($_theirs); a publish cannot resolve that, a person has to." >&2
+  rm -f /tmp/cfroot-docs-manifest.$$
+  exit 1
+fi
+if [ "$_ours" != "$_theirs" ]; then
+  mkdir -p "$RT/documents"
+  cp /tmp/cfroot-docs-manifest.$$ "$RT/documents/manifest.json"
+  echo "== documents/manifest.json: took main's copy (probe_at $_theirs; the tree had ${_ours:-none})"
+fi
+rm -f /tmp/cfroot-docs-manifest.$$
+
+REMOTE_CF=$(git rev-parse FETCH_HEAD)
+AHEAD=$(git rev-list --count "$REMOTE_CF"..HEAD 2>/dev/null || echo 0)
+DIRTY=$(git status --porcelain | wc -l | tr -d ' ')
+# A tree that matches source can still serve a page whose prerendered stamp is older than the
+# documents manifest main now carries: /documents/ is rendered from THIS tree's manifest, which the
+# publish never syncs, and on 15 December that left pages.dev on 06:38 while github.io served 06:39
+# from the same probe. The page's own foot sentence promises the stamp names the newest completed
+# sweep, so a stale one is the page contradicting itself. Treat a stamp that disagrees with main's
+# manifest as work to carry, or the two hosts stay a minute apart until something else forces a build.
+# A page whose stamp disagrees with main's manifest is no longer work to carry: the page's value is
+# the newest completed probe and the manifest's is the emit clock, so they differ by design. The
+# probe that used to set this flag has been removed with the override it served.
+STALE_STAMP=0
+if [ "$DIRTY" = "0" ] && [ "$AHEAD" = "0" ] && [ "$STALE_STAMP" = "0" ]; then
+  step "nothing to carry: the tree matches source and cf-root holds it"
+  echo "cf-root already carries source: nothing pushed (remote tip $REMOTE_CF, nothing ahead of it)"
+  exit 0
+fi
+if [ "$AHEAD" != "0" ]; then
+  echo "== cf-root is $AHEAD commit(s) behind what is committed in this tree; this run carries them"
+fi
+
+step "build"
+rm -f /downloads/.build-ok-root
+# Only an EXIT line written by THIS build counts. On 14 December the wait loop gave up while the build
+# was still running and printed "the root build failed" for a build that then wrote EXIT=0: a fixed
+# 300 s bound treated as a verdict, and a failure message that fires when nothing failed is how a real
+# failure gets ignored next week. So: record where the log stood, read only past that mark, wait on the
+# build's own process, and name which of the four outcomes actually happened.
+_build_mark=$(wc -l < "$LOG" 2>/dev/null || echo 0)
+printf 'build launched at %s, log mark %s\n' "$(date -Is)" "$_build_mark" >&2
+bash /downloads/build-root.sh "$LOG" >> "$LOG" 2>&1 || { echo "STOPPED: the root build did not start" >&2; exit 1; }
+_new_log() { tail -n "+$((_build_mark+1))" "$LOG" 2>/dev/null; }
+for _ in $(seq 1 360); do
+  [ -f /downloads/.build-ok-root ] && break
+  _new_log | grep -q '^EXIT=' && break
+  sleep 5
+done
+if [ ! -f /downloads/.build-ok-root ]; then
+  _rc=$(_new_log | grep '^EXIT=' | tail -1)
+  if [ -z "$_rc" ]; then
+    echo "STOPPED: the root build is still running after 1800 s and wrote no exit line; this is not a failure verdict, nothing was committed. See $LOG" >&2
+    tail -5 "$LOG" >&2
+  elif [ "$_rc" != "EXIT=0" ]; then
+    echo "STOPPED: the root build failed: it wrote $_rc. See $LOG" >&2
+    tail -5 "$LOG" >&2
+  else
+    echo "STOPPED: the root build wrote EXIT=0 but left no marker at /downloads/.build-ok-root - the marker write itself is broken, not the build. See $LOG" >&2
+    tail -5 "$LOG" >&2
+  fi
+  exit 1
+fi
+
+
+
+# The excludes list is the single declaration of who owns what on cf-root, and this is the rule
+# enforced rather than remembered: after the sync and before anything is staged, no path the publish
+# is about to push may sit under a collector-owned prefix. A conflict found during a rebase is a race
+# we lost; a refusal here is a rule we enforced, and it names the path instead of a merge marker.
+# Proved red by planting a collector path in a scratch tree (see the note in the commit message).
+# The carry feeds the BUILD from main; it must not feed the COMMIT. Collector-owned paths are put back
+# to this branch's own copies before staging, so the assertion below still sees a publish that commits
+# none of them - the collector carries them to cf-root itself. Without this the carry is correct and the
+# publish stops dead on "about to commit collector-owned path(s)", which is what happened on its first
+# run.
+
+# A collector-owned path in this tree whose bytes are main's bytes is the CARRY's copy, not the tree's:
+# carry-collector-owned.sh writes main's blob into the tree before the build. Committing it is the
+# point (Cloudflare builds from the commit, not from our local build), and a path whose bytes are NOT
+# main's is still refused and restored, so the guard keeps its teeth against a stale tree copy.
+# 15 December: the carry fed the build correctly (dist/cv/req-DE.json was 495 postings at 02:12:47Z)
+# and the restore then put the tree's five-day-old copy back before staging, so the commit Cloudflare
+# built from held 500 postings at 2026-12-10T14:11:58Z. The carry was right and useless at once.
+is_carry_copy() {
+  local f=$1 g="$1" h
+  if ! git -C "$RT" cat-file -e "refs/remotes/nursegulf-publish/main:$g" 2>/dev/null; then
+    g=${f#public/}
+    git -C "$RT" cat-file -e "refs/remotes/nursegulf-publish/main:$g" 2>/dev/null || return 1
+  fi
+  [ -f "$RT/$f" ] || return 1
+  h=$(git -C "$RT" hash-object "$RT/$f" 2>/dev/null) || return 1
+  [ -n "$h" ] && [ "$h" = "$(git -C "$RT" rev-parse "refs/remotes/nursegulf-publish/main:$g")" ]
+}
+
+# A ! entry is main's only copy, so the COMMIT has to carry main's bytes - not the branch's older ones
+# and not the build's rewrite of them. forms/manifest.json is written by the build's own emit step, so
+# after the build its bytes are ours rather than main's, and the restore loop below then puts the
+# branch's older copy back: on 15 December that committed a 12:45 manifest while main held 15:00, and
+# Cloudflare rebuilt the page from 12:45 while github.io served 15:00. Same day, a sweep apart - which
+# is the fault this closes.
+for _f in "${COLLECTOR_MAIN_ONLY[@]}"; do
+  [ -n "$_f" ] || continue
+  _src="$_f"
+  if ! git -C "$RT" cat-file -e "refs/remotes/nursegulf-publish/main:$_src" 2>/dev/null; then
+    _src="public/$_f"
+    git -C "$RT" cat-file -e "refs/remotes/nursegulf-publish/main:$_src" 2>/dev/null || continue
+  fi
+  mkdir -p "$RT/$(dirname "$_f")"
+  git -C "$RT" show "refs/remotes/nursegulf-publish/main:$_src" > "$RT/$_f" 2>>"$LOG" || {
+    echo "STOPPED: could not take main's $_f into the tree; a main-only path must carry main's bytes or not be committed" >&2; exit 1; }
+  echo "     $_f: main is the only copy - main's bytes placed in the tree after the build" >> "$LOG"
+done
+_restored=""
+_carried=""
+while IFS= read -r _f; do
+  [ -n "$_f" ] || continue
+  if is_collector_owned "$_f"; then
+    if is_carry_copy "$_f"; then _carried="$_carried $_f"; continue; fi
+    git -C "$RT" checkout -- "$_f" 2>/dev/null && _restored="$_restored $_f"
+  fi
+done <<EOF
+$(git -C "$RT" status --porcelain | awk '{print $2}')
+EOF
+echo "     collector-owned paths restored before staging:${_restored:- none}"
+echo "     collector-owned paths committed because they carry main's bytes:${_carried:- none}"
+
+step "commit"
+# The build prerenders /documents/ from THIS tree's documents manifest, which the publish never syncs
+# (it is collector-owned), so the stamp can name a sweep older than the manifest served beside it.
+# Set it from main's manifest, the same source of truth the publisher's main-side half uses.
+# No documents stamp is forced here any more. The page's stamp comes from the bundle, which refuses
+# an untrusted manifest probe_at and falls back to the newest last_probe in documents/state.json:
+# the manifest's probe_at is the emit clock, not the sweep's finish time. Rewriting the page from the
+# manifest here is what made pages.dev and github.io disagree on 15 December, in the direction of the
+# wrong minute. The served page is dist/documents/index.html; nothing in the publish touches it now.
+# the build rewrites the sitemap again; put source's committed copy back before staging
+for f in public/sitemap.xml; do
+  git -C "$PUB" show HEAD:"$f" > "$f" 2>/dev/null || true
+done
+# The marker a drift sample reads instead of reading git: /deploy-source.json at the site root names
+# the source commit this pages.dev build was made from and the cf-root tip it was committed on top of.
+# It has to be written into public/, not the repo root, because public/ is what the build copies to
+# the served tree; a file at the root would sit in the repository and never be served.
+# It changes on every publish, which means cf-root always has something to carry from now on: the
+# "nothing to carry" line stops appearing, and that is the marker, not a fault.
+SRC_SHA=$(git -C "$PUB" rev-parse HEAD)
+# Fetched here rather than read from a possibly stale ref, so the field means what its name says.
+git fetch origin cf-root --quiet >> "$LOG" 2>&1 || true
+CF_BEFORE=$(git rev-parse --verify --quiet FETCH_HEAD | cut -c1-10 || true)
+mkdir -p "$RT/public"
+python3 - "$RT/public/deploy-source.json" "$SRC_SHA" "${CF_BEFORE:-unknown}" <<'MARKER' >> "$LOG" 2>&1 || { echo "STOPPED: could not write the deploy-source marker" >&2; exit 1; }
+import json, sys, datetime
+path, source, before = sys.argv[1], sys.argv[2], sys.argv[3]
+json.dump({
+    "_why": "names the commit this pages.dev deploy was built from, so a drift sample does not have to infer it",
+    "source": source,
+    "cf_root_before": before,
+    "written_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+}, open(path, "w"), indent=1)
+open(path, "a").write("\n")
+MARKER
+echo "== carrying the marker: deploy-source.json names source ${SRC_SHA:0:10}, on cf-root ${CF_BEFORE:-unknown}"
+echo "   this is why a publish from now on always has something to carry: the marker changes every time"
+
+# The build rewrites these in the working tree, and they are collector-owned: cv/ is written by
+# push_cv and the sitemap by the build on both hosts. Restoring cf-root's own committed copies before
+# staging is what keeps the publish from committing a path another writer owns - which the assertion
+# below then checks rather than assumes.
+for f in public/cv/sets.json public/cv/profile.json public/sitemap.xml; do
+  git -C "$RT" checkout -- "$f" >> "$LOG" 2>&1 || true
+done
+git add -A >> "$LOG" 2>&1
+# The page a reader gets is the one the COMMIT carries, not the one our build produced: pages.dev is
+# built by Cloudflare from the commit, and the staging step above can put a different file in it than
+# the build wrote. So the guard reads the STAGED blob. On 15 December the two diverged in exactly this
+# way - the build made a 15:00 page while the commit carried a 12:45 one, because a main-only path was
+# restored to the branch's copy before staging - and a guard reading the working tree said nothing.
+# Reading the staged file catches both that and the original 8 Dec page: it is a second, independent
+# net under the place-main's-bytes step, and it does not depend on that step being right.
+if ! git -C "$RT" show :forms/index.html > /tmp/cfroot-staged-page.$$ 2>>"$LOG"; then
+  echo "STOPPED: nothing is staged at forms/index.html, so the page this commit would publish cannot be checked. Nothing committed, nothing pushed." >&2
+  rm -f /tmp/cfroot-staged-page.$$
+  exit 1
+fi
+if ! python3 - /tmp/cfroot-staged-page.$$ "$PUB" <<'FORMSSTAMP' >> "$LOG" 2>&1
+import datetime, json, re, subprocess, sys
+page_path, pub = sys.argv[1], sys.argv[2]
+try:
+    html = open(page_path, encoding='utf-8').read()
+except OSError as e:
+    sys.exit('cf-root forms page: cannot read the page this commit would publish (%s)' % e)
+m = re.search(r'last sweep (\d{1,2} \w{3} \d{4}), (\d{2}:\d{2}) UTC', html)
+if not m:
+    sys.exit('cf-root forms page: the page this commit would publish carries no sweep stamp, so it '
+             'cannot be shown to be current')
+stamp = datetime.datetime.strptime(m.group(1) + ' ' + m.group(2), '%d %b %Y %H:%M').replace(
+    tzinfo=datetime.timezone.utc)
+raw = subprocess.run(['git', '-C', pub, 'show',
+                      'refs/remotes/nursegulf-publish/main:forms/manifest.json'],
+                     capture_output=True, text=True)
+if raw.returncode != 0:
+    sys.exit("cf-root forms page: cannot read main's forms/manifest.json to compare against")
+probe = (json.loads(raw.stdout or '{}') or {}).get('probe_at')
+if not probe:
+    sys.exit("cf-root forms page: main's manifest carries no probe_at, so there is nothing to compare against")
+# RULE for every comparison in this publisher: compare at the precision of the thing being
+# compared, never at the precision of the field that happens to hold it. This page prints the sweep
+# to the minute and the manifest carries seconds, so a naive compare calls a forty-second gap
+# staleness and stops a correct publish. Truncate the finer value to the coarser one first.
+want = datetime.datetime.fromisoformat(probe).replace(second=0, microsecond=0)
+if stamp < want:
+    sys.exit('cf-root forms page: this commit would publish a page naming %s but the collector\'s newest '
+             'sweep is %s; refusing to commit a page older than the sweep main records'
+             % (stamp.strftime('%Y-%m-%dT%H:%MZ'), want.strftime('%Y-%m-%dT%H:%MZ')))
+print('forms: the staged page names %s, not older than main\'s sweep %s'
+      % (stamp.strftime('%Y-%m-%dT%H:%MZ'), want.strftime('%Y-%m-%dT%H:%MZ')))
+FORMSSTAMP
+then
+  echo "STOPPED: the /forms/ page this commit would publish is older than the collector's newest sweep, or cannot be shown to be current. Nothing committed, nothing pushed." >&2
+  grep -E 'cf-root forms page' "$LOG" | tail -2 >&2
+  rm -f /tmp/cfroot-staged-page.$$
+  exit 1
+fi
+rm -f /tmp/cfroot-staged-page.$$
+grep -E 'forms: the staged page names' "$LOG" | tail -1
+# The rule enforced rather than remembered: no path this publish is about to COMMIT may sit under a
+# collector-owned prefix. It is checked on the staged set, not on the working tree, because the build
+# legitimately rewrites some collector-owned artefacts (public/cv/sets.json) and the commit step puts
+# the committed copy back - the tree being dirty is not the fault; the commit carrying it would be.
+_offenders=""
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  if is_collector_owned "$f" && ! is_carry_copy "$f"; then _offenders="$_offenders $f"; fi
+done <<EOF
+$(git -C "$RT" diff --cached --name-only | sort -u)
+EOF
+if [ -n "$_offenders" ]; then
+  echo "STOPPED: the publish is about to commit collector-owned path(s):$_offenders" >&2
+  echo "  One writer per file. These belong to the collector; unstage them and find why they changed." >&2
+  git -C "$RT" reset -q -- $_offenders 2>/dev/null || true
+  exit 1
+fi
+echo "collector-owned paths: none in the staged set"
+# An empty commit is not a failure. On 13 December a publish whose only cf-root change was a collector
+# feed already carried there stopped with "commit failed" and reported the two hosts on different
+# generations, when cf-root was simply already correct. Nothing to carry is the outcome the publish
+# wants, not an error.
+if git diff --cached --quiet; then
+  if [ "$AHEAD" = "0" ]; then
+    step "nothing to carry: cf-root already matches this publish"
+    echo "cf-root already carries this publish: nothing pushed"
+    exit 0
+  fi
+  echo "     nothing new to commit, but $AHEAD commit(s) are committed here and not on cf-root: pushing those"
+fi
+git commit -F <(printf '%s\n' "$MSG") --quiet >> "$LOG" 2>&1 || { echo "STOPPED: commit failed" >&2; exit 1; }
+
+step "rebase on cf-root and push"
+# What this publish actually changed, recorded before the rebase touches anything. On 12 December
+# the rebase reported "dropping <commit> ... patch contents already upstream" and then pushed
+# nothing, while the file it carried (scholarships/refresh.py) was still the old one on cf-root:
+# the phase printed success for a change it had discarded. So the files are kept here and checked
+# against what cf-root holds once the push is done.
+PRECOMMIT=$(git rev-parse HEAD)
+# What this run carries, measured against what cf-root held before it: that is the set whose landing
+# has to be proved, not the files of one commit. On 14 December the check compared the file against
+# the commit made before the rebase, so a collector that wrote the same feed 40 seconds into the
+# publish read as "cf-root does not carry the files this publish changed" while cf-root was correct.
+CHANGED=$(git diff --name-only "$REMOTE_CF"..HEAD 2>/dev/null || true)
+# cf-root has more than one writer. The three feed collectors carry their own files to it from
+# feeds-refresh.yml, and on 13 December a cycle that wrote three feeds produced four pushes in six
+# minutes (events 13:55:07Z, scholarships 13:55:38Z, courses 13:56:15Z, events 14:01:40Z), so a
+# publish's push can be rejected by a carry that landed between its fetch and its push. A rejection
+# here is a race, not a fault in the tree, so it gets the ordinary git answer: re-fetch, rebase, push
+# again, three attempts with a short backoff. It does not get a force - cf-root's carry commits are
+# the collector's work and a force would drop them. What it must never do is leave main published
+# while cf-root sits behind without saying so, so a failed run names the tip it was competing against
+# and says plainly which host is behind.
+pushed=""
+competing=""
+for attempt in 1 2 3; do
+  if ! git fetch origin cf-root --quiet >> "$LOG" 2>&1; then
+    echo "     attempt $attempt: could not fetch cf-root" >> "$LOG"
+    sleep $((attempt * 3))
+    continue
+  fi
+  competing=$(git rev-parse --short FETCH_HEAD)
+  if ! git rebase FETCH_HEAD >> "$LOG" 2>&1; then
+    git rebase --abort >> "$LOG" 2>&1 || true
+    echo "STOPPED: rebase onto cf-root ($competing) failed. That is a content conflict rather than a race, so it is not retried; resolve by hand." >&2
+    exit 1
+  fi
+  if git push git@github.com:apdullah111/nursegulf.git HEAD:cf-root >> "$LOG" 2>&1; then
+    pushed=$(git rev-parse --short HEAD)
+    echo "cf-root pushed: $pushed (attempt $attempt, against cf-root at $competing)"
+    break
+  fi
+  echo "     attempt $attempt: push rejected; cf-root was at $competing. Re-fetching and rebasing." >> "$LOG"
+  sleep $((attempt * 3))
+done
+if [ -z "$pushed" ]; then
+  # An empty tip reads like a formatting bug at 3am, so the message says why it is empty rather
+  # than printing nothing after "was". No fetch succeeding means the network or the remote, not a
+  # race, and the two want different actions from whoever reads it.
+  if [ -n "$competing" ]; then
+    echo "STOPPED: push to cf-root failed three times; the last tip it competed against was $competing." >&2
+  else
+    echo "STOPPED: push to cf-root failed three times and no fetch of cf-root succeeded, so there is no tip to name." >&2
+    echo "         That is the network or the remote rather than a race with a carry." >&2
+  fi
+  echo "         main IS published, so github.io serves this publish and pages.dev does not: the two hosts" >&2
+  echo "         are on different generations until a collector carry or the next publish lands on cf-root." >&2
+  echo "         Nothing was forced and the tree is intact; re-run the pages.dev half to carry it." >&2
+  exit 1
+fi
+if [ -n "$CHANGED" ]; then
+  git fetch origin cf-root --quiet >> "$LOG" 2>&1
+  COMPARE=${COLLECTOR_COMPARE:-$PUB/scripts/collector-feed-compare.py}
+  dropped=""
+  newer=""
+  for f in $CHANGED; do
+    # A path another writer owns is not a path this publish carried or dropped. Its difference between
+    # the pre-commit tree and cf-root is the collector's doing, so it is not evidence either way.
+    if is_collector_owned "$f"; then continue; fi
+    have_ours=0; have_theirs=0
+    git cat-file -e "$PRECOMMIT:$f" 2>/dev/null && have_ours=1
+    git cat-file -e "FETCH_HEAD:$f" 2>/dev/null && have_theirs=1
+    if [ "$have_ours" = "1" ] && [ "$have_theirs" = "0" ]; then dropped="$dropped $f(absent)"; continue; fi
+    if [ "$have_ours" = "0" ] && [ "$have_theirs" = "1" ]; then
+      # the publish deleted it and cf-root still has it: a deletion the push did not carry
+      dropped="$dropped $f(still present)"; continue
+    fi
+    if [ "$have_ours" = "0" ] && [ "$have_theirs" = "0" ]; then continue; fi
+    git show "$PRECOMMIT:$f" > /tmp/cf-ours.$$ 2>/dev/null || continue
+    git show "FETCH_HEAD:$f" > /tmp/cf-theirs.$$ 2>/dev/null || continue
+    line=$(python3 "$COMPARE" /tmp/cf-ours.$$ /tmp/cf-theirs.$$ 2>/dev/null)
+    verdict=${line%% *}
+    case "$verdict" in
+      identical) : ;;
+      take-theirs) newer="$newer $f" ;;   # a collector wrote a newer copy during this publish: correct
+      keep-ours) dropped="$dropped $f(older copy on cf-root)" ;;
+      *) dropped="$dropped $f(unexplained: ${line:-no verdict})" ;;
+    esac
+    rm -f /tmp/cf-ours.$$ /tmp/cf-theirs.$$
+  done
+  if [ -n "$dropped" ]; then
+    echo "STOPPED: cf-root does not carry what this publish changed:$dropped" >&2
+    echo "         The push reported success but cf-root holds something older or different. Nothing else was touched." >&2
+    exit 1
+  fi
+  n=$(echo "$CHANGED" | wc -l | tr -d ' ')
+  if [ -n "$newer" ]; then
+    echo "cf-root carries every file this publish changed ($n checked); a newer collector copy landed on:$newer"
+  else
+    echo "cf-root carries every file this publish changed ($n file(s) checked)"
+  fi
+fi
