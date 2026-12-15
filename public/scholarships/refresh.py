@@ -233,6 +233,10 @@ STAGES = ('final_year_bachelor', 'bachelor', 'master', 'registration', 'experien
 # what a row's bar is, as the page words it. `unread` is a value and not an absence, so a filter
 # cannot treat a page nobody has read as a page with no bar.
 BAR_KINDS = ('grade', 'ranking', 'portfolio', 'none_stated', 'unread')
+# whether an application is being accepted, from the funder's own words. open needs an opening
+# statement or a passed opening date plus a closing date in the future; a future closing date alone
+# is not evidence that a window has opened.
+WINDOW_STATES = ('open', 'not_yet_open', 'closed', 'dates_not_verified')
 
 # A funding deadline that moves can move inside a week, so a read older than this stops counting
 # as current: the card says how old the check is, the deadline reads as unconfirmed, and the entry
@@ -304,6 +308,26 @@ def lint(feed):
                 bad.append((e['id'], 'bar quote with no page it came from', kind))
         elif kind == 'none_stated' and (e.get('min_grade') or e.get('bar_quote')):
             bad.append((e['id'], 'claims no bar but carries one', kind))
+    # a window state is a claim about whether an application is being accepted, and each one needs
+    # the sentence it came from. "dates not verified" is the state for a row nobody has read, so a
+    # filter can exclude it rather than treating silence as open.
+    for e in feed['entries']:
+        w = e.get('window_state')
+        if w not in WINDOW_STATES:
+            bad.append((e['id'], 'has no window_state, or one this file does not know', str(w)))
+        elif w in ('open', 'not_yet_open', 'closed'):
+            if not e.get('window_quote'):
+                bad.append((e['id'], 'claims a window with no quoted sentence', w))
+            elif not e.get('window_source'):
+                bad.append((e['id'], 'window quote with no page it came from', w))
+            elif w == 'open' and not e.get('deadline_date'):
+                bad.append((e['id'], 'reads open with no closing date', ''))
+            elif w == 'not_yet_open' and not (e.get('window_opens_text') or e.get('window_opens_md')):
+                bad.append((e['id'], 'reads not yet open with no opening day', ''))
+        # an opening quote does not outlive the closing date it was written for: once the stated
+        # deadline has passed, the round it opened is over, and a newer round needs its own sentence
+        if w == 'open' and (e.get('deadline_date') or '')[:10] and (e.get('deadline_date') or '')[:10] < datetime.date.today().isoformat():
+            bad.append((e['id'], 'reads open past its own closing date', e['deadline_date']))
     return bad
 
 
