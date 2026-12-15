@@ -109,7 +109,8 @@ export const Documents = () => {
 
   const load = useCallback(() => {
     /* A fetch that carries no trusted probe time says nothing about the sweep, so the build's
-       snapshot stamp stands rather than the page losing its date. */
+       snapshot value stands - and that value is empty when the manifest the build read could not name
+       its own producer, in which case the page carries no sweep sentence at all. */
     loadDocuments().then((next) => {
       if (next.kind === 'ok') setState({ ...next, probeAt: next.probeAt || DOCUMENTS_SNAPSHOT.probe_at });
     });
@@ -159,6 +160,10 @@ export const Documents = () => {
   const total = state.kind === 'ok' ? state.documents.length : 0;
   const verified = state.kind === 'ok' ? state.counts.ok || 0 : 0;
   const links = state.kind === 'ok' ? state.counts.link || 0 : 0;
+  /* The sweep the page may print, or nothing. Empty is a real answer: a manifest that does not say
+     where its date came from prints no sweep at all, and the sentences below then stop referring to
+     one. */
+  const stampAt = state.kind === 'ok' ? state.probeAt : '';
   const takenDown = state.kind === 'ok' ? (state.counts.changed || 0) + (state.counts.missing || 0) : 0;
   const retired = state.kind === 'ok' ? state.counts.retired || 0 : 0;
 
@@ -244,8 +249,13 @@ export const Documents = () => {
           address is re-checked every five hours, which is a promise about a scheduler that delivers
           about one fire in five: on 15 December the page carried a date with no time while making it.
           The stamp above names the last completed sweep to the minute, and each card carries the day
-          its own facts were read, so the reader gets the fact rather than the promise. */}
-      <p className="doc-note doc-foot">Each card carries the day we last read that address, and the stamp above names the newest completed sweep to the minute. A file that changes at the publisher is taken down at once and stays down until the new version has survived a whole sweep, so nothing here is offered on trust. A publisher that refuses automated checks never takes a file down; the date behind Details is the last time we did read it.</p>
+          its own facts were read, so the reader gets the fact rather than the promise. When there is
+          no stamp - a manifest that does not say where its date came from prints none - the clause
+          about it goes too, because a sentence pointing at a stamp nobody printed is the same fault
+          one layer down. */}
+      <p className="doc-note doc-foot">{stampAt
+        ? 'Each card carries the day we last read that address, and the stamp above names the newest completed sweep to the minute.'
+        : 'Each card carries the day we last read that address.'} A file that changes at the publisher is taken down at once and stays down until the new version has survived a whole sweep, so nothing here is offered on trust. A publisher that refuses automated checks never takes a file down; the date behind Details is the last time we did read it.</p>
     </div>
   );
 };

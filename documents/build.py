@@ -292,8 +292,13 @@ def stage_fetch(n):
                 pass
         st['documents'].setdefault(doc['url'], {})
         prev = st['documents'][doc['url']]
-        prev['last_probe'] = now()
-        prev['last_probe_status'] = rec.get('status')
+        # When this file was last MIRRORED, not probed. This field was called last_probe until
+        # 15 December, and /documents/ printed one of these values as its "last sweep" because the
+        # bundle fell back to the newest of them: 65 of 67 rows were last mirrored on 8 December, and
+        # the page dated itself from a single unmirrored row's retry that morning. Nothing may read
+        # it as a probe, and nothing does any more.
+        prev['last_mirror'] = now()
+        prev['last_mirror_status'] = rec.get('status')
         if rec.get('status') == 200 and rec.get('sha256'):
             prev.update(sha256=rec['sha256'], bytes=rec.get('size'), ct=rec.get('ct'),
                         etag=rec.get('etag'), last_modified=rec.get('last_modified'),
@@ -435,6 +440,15 @@ def stage_emit():
     """Apply the probe to state, write the files, the manifest and the page. No network."""
     cat = load_json(CATALOG, {})
     st = load_json(STATE, {'documents': {}, 'pages': {}, 'version': 1})
+    # The mirror stamp is renamed, not merely re-documented: `last_probe` was written by the mirror
+    # stage, so a state file that still carries that name is renamed in place here, where the state
+    # file is written. A field named for a probe that holds a mirror attempt is exactly what let
+    # /documents/ print one row's mirror retry as its last sweep on 15 December.
+    for row in st['documents'].values():
+        if 'last_probe' in row:
+            row.setdefault('last_mirror', row.pop('last_probe'))
+        if 'last_probe_status' in row:
+            row.setdefault('last_mirror_status', row.pop('last_probe_status'))
     probe = load_json(os.path.join(CACHE, 'probe.json'), {})
     if st.get('notice_hash') != 2:
         # first run under the normalised hash: re-baseline instead of reporting 21 false changes
