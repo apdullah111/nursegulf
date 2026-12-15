@@ -19,6 +19,14 @@ name: forms recheck
 #     commit is only a re-date.
 
 on:
+  # Re-registered 2026-12-15 21:22Z, comment only, cron unchanged. No scheduled run has been created
+  # since 14 Dec 02:02:13Z (the 01:23 slot, 39 minutes late) while liveness, documents and cv sets
+  # kept taking scheduled runs; this workflow reports state active and this file has carried a
+  # valid schedule the whole time. GitHub registers a schedule when the workflow file changes on
+  # the default branch, so a push that changes the file is the one lever left on our side to make
+  # it re-read this block. If the 01:23Z slot on 16 December produces a run, the registration was
+  # stuck and this is the fix; if it does not, the cause is outside the repository and
+  # scripts/dispatch-forms-floor.sh is what keeps /forms/ honest.
   schedule:
     - cron: '23 */5 * * *'   # minute 23, deliberately not the documents sweep's 17, so the two never contend
   workflow_dispatch:
