@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T09:04:47+00:00",
+  "generated_at": "2026-12-15T09:20:18+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -791,7 +791,7 @@
       "stage_source": null,
       "stage_state": "none_stated",
       "stage_checked": "2026-12-08",
-      "check_note": "TimeoutError",
+      "check_note": "URLError",
       "closed": false,
       "closed_on": null,
       "bar_kind": "unread"
@@ -1376,14 +1376,14 @@
       "deadline_date": null,
       "deadline_source": "https://www.uaeu.ac.ae/en/cgs/phd_scholarship_all.shtml",
       "deadline_quote": "The deadline for applications is the same as the deadline for admission applications to the graduate program.",
-      "check_status": "unreachable",
+      "check_status": "verified",
       "stage": "phd_admission",
       "stage_quote": "Be enrolled full-time (min. of 9 credits/semester) at the PhD level.",
       "stage_source": "https://www.uaeu.ac.ae/en/cgs/phd_scholarship_all.shtml",
       "stage_state": "stated",
       "stage_checked": "2026-12-08",
       "quote_misses": 0,
-      "check_note": "URLError",
+      "check_note": "",
       "link_state": "live",
       "link_checked": "2026-12-15",
       "link_dead_url": null,
@@ -1847,28 +1847,28 @@
     }
   ],
   "sweep": {
-    "at": "2026-12-15T09:04:47+00:00",
+    "at": "2026-12-15T09:20:18+00:00",
     "entries": 42,
-    "verified": 17,
+    "verified": 18,
     "no_date": 15,
     "blocked": 6,
-    "unreachable": 3,
+    "unreachable": 2,
     "unparsed": 1,
     "date_mismatch": 0,
     "quote_missing": 0,
-    "unverified": 10,
+    "unverified": 9,
     "held_out_unfunded": 15,
     "stale": 0,
     "by": "feeds refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-15T07:14:54+00:00",
-      "verified": 18,
+      "at": "2026-12-15T09:04:47+00:00",
+      "verified": 17,
       "no_date": 15,
       "blocked": 6,
-      "unreachable": 2,
+      "unreachable": 3,
       "unparsed": 1,
-      "unverified": 9
+      "unverified": 10
     }
   },
   "written_by": "feeds-refresh.yml (refresh-scholarships job)"
