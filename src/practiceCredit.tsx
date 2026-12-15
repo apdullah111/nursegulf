@@ -33,11 +33,14 @@ export function PracticeCredit({ id }: { id: string }) {
   );
 }
 
-/* The other tier, and the one that has to be said out loud: an item written in-house to the SNLE
-   blueprint has no external source, so nothing is credited for it and nothing is linked. The line
-   states that rather than leaving a reader to infer a citation from silence. It is a statement about
-   the item and never a citation-shaped line: no link, no title, no licence. */
-export const IN_HOUSE_LINE = 'Written in-house to the SNLE blueprint. This question has no external source.';
+/* The other tier, and the one that has to be said out loud: an item written in-house has no external
+   source, so nothing is credited for it and nothing is linked. The line states that rather than
+   leaving a reader to infer a citation from silence. It is a statement about the item and never a
+   citation-shaped line: no link, no title, no licence.
+   It used to read "written in-house to the SNLE blueprint", which claimed an alignment on every
+   uncited item including the NCLEX-RN ones. Nothing establishes that alignment per item, so the line
+   now says only what is true of all of them: in-house, no external source. */
+export const IN_HOUSE_LINE = 'Written in-house. This question has no external source.';
 
 export function InHouseNote() {
   return (
@@ -53,8 +56,8 @@ export const PracticeSources = () => (
     <p className="ui-note">
       Each practice question below that names a source was developed with reference to it. The work
       is credited here under the licence it comes with. Most practice questions are not from a
-      published source at all: they were written in-house to the SNLE blueprint, and the question
-      says so where it is answered.
+      published source at all: they were written in-house, and the question says so where it is
+      answered.
     </p>
     <ul className="credit-list">
       {PAGES.map((c) => (

@@ -1243,9 +1243,13 @@ export function App() {
               ))}
               <button className={'nav-more' + (SECONDARY.has(route.name) ? ' on' : '')} onClick={() => setMoreOpen(true)} aria-haspopup="dialog" aria-expanded={moreOpen}>More</button>
             </nav>
+            {/* The switch showed which track was active in colour only, so a screen reader read two
+                buttons and no state. aria-pressed says which one is on; the group label was already
+                here and stays. Buttons rather than radios on purpose: radios owe arrow-key
+                navigation, and this control is two plain buttons that already work with Tab. */}
             <div className="track-switch" role="group" aria-label="Exam track">
-              <button className={track === 'gulf' ? 'on' : ''} onClick={() => setTrack('gulf')}>Saudi SNLE</button>
-              <button className={track === 'nclex' ? 'on' : ''} onClick={() => setTrack('nclex')}>NCLEX-RN</button>
+              <button className={track === 'gulf' ? 'on' : ''} aria-pressed={track === 'gulf'} onClick={() => setTrack('gulf')}>Saudi SNLE</button>
+              <button className={track === 'nclex' ? 'on' : ''} aria-pressed={track === 'nclex'} onClick={() => setTrack('nclex')}>NCLEX-RN</button>
             </div>
             <SignInEntry />
           </div>
@@ -2119,8 +2123,8 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
           blueprint; neither half claims a citation for the in-house tier. */}
       <p className="note practice-tier">
         Every question here is one of two kinds: developed with reference to a cited source, credited
-        under that source's licence where the question is answered, or written in-house to the SNLE
-        blueprint with no external source. The question itself says which.
+        under that source's licence where the question is answered, or written in-house with no
+        external source. The question itself says which.
       </p>
       {/* The section name was repeated here and in the chooser directly above it, and the item type
           was the raw field value ("mcq", "sata"), which reads as a database dump. The row now says
@@ -2134,8 +2138,13 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
               cited when it carries a credit record or a source with a URL, and in-house otherwise.
               The per-line credit under the explanation is untouched - this says which tier, that
               says where exactly. */}
-          <span className="tag src" data-tier={citedTier(q) ? 'cited' : 'blueprint'}>
-            {citedTier(q) ? 'Cited source' : 'SNLE blueprint'}
+          {/* Two tiers, and the second one is named for what it actually is. It said "SNLE
+              blueprint" on every uncited item, including NCLEX-RN ones, which claimed a blueprint
+              alignment nothing had established - the item was written in-house, and that is the
+              fact the reader can rely on. The cited tier is unchanged: it still means a source and
+              a licence exist behind the item. */}
+          <span className="tag src" data-tier={citedTier(q) ? 'cited' : 'in-house'}>
+            {citedTier(q) ? 'Cited source' : 'In-house'}
           </span>
           <span data-free-slot="" />
         </div>
