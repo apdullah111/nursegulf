@@ -37,18 +37,50 @@ function chunkFailureScreen() {
      prerendered body above the message means the page still says what it is while it says it is
      broken. The message drops to an h2 in that case, so the document keeps one h1 - the body's. */
   const keep = prerenderedBodyFor(window.location.pathname);
+  /* The opening screen is a fixed, full-viewport overlay at z-index 2147483000 and it only comes
+     down when the app reports that it mounted - which, when a chunk failed, never happens. So the
+     card and the kept body were behind an opaque overlay and the reader saw the background and
+     nothing else. Take the overlay down here: this screen exists precisely because the app will not
+     mount, so nothing else is going to lower it. */
+  try {
+    document.documentElement.classList.remove('ng-intro-on');
+    const intro = document.getElementById('ng-intro');
+    if (intro) (intro as HTMLElement).style.display = 'none';
+  } catch { /* the overlay is a nicety; the card below is the point */ }
+  /* The wave-field poster is a fixed, full-viewport image at z-index 0, and the app is what takes
+     it down: src/bg/BgLayer removes it and living-background.js fades it. Both live inside the route
+     content, so a failed route chunk means nothing ever takes it down - the page underneath was
+     correct and complete the whole time, and the reader got a wave field with no page under it.
+     The document's own fail-open does not cover this: it waits for data-ng-app, which the entry sets
+     as soon as it renders the shell, long before any route chunk arrives. Drop the poster here, the
+     same way the app does, and let the kept body through. */
+  try {
+    const poster = document.getElementById('ng-poster');
+    if (poster) {
+      poster.classList.add('ng-poster-out');
+      (poster as HTMLElement).style.opacity = '0';
+    }
+  } catch { /* same: the card is the point */ }
   root.innerHTML = '';
+  /* The notice goes first, as a compact banner, and the kept page follows it. Below the body it was
+     twenty screens of Credits before the reader met the one line explaining why nothing worked. */
+  const box = document.createElement('div');
+  box.setAttribute('role', 'alert');
+  box.setAttribute('style', 'position:relative;z-index:2;padding:20px 20px 22px;background:#080e0f;border-bottom:1px solid rgba(45,212,191,.28);color:#e6f6f3;font:16px/1.6 "Inter Variable",system-ui,sans-serif');
+  box.innerHTML = (keep ? '<h2 style="font-size:19px;margin:0 0 8px">This page did not finish loading</h2>' : '<h1 style="font-size:19px;margin:0 0 8px">This page did not finish loading</h1>')
+    + '<p style="margin:0 0 14px;color:#9fb3ae;max-width:52ch">Part of this page could not be downloaded. That is usually a weak connection rather than anything wrong with the site. Try again. If it keeps happening, a newer version may have been published while this tab was open.</p>'
+    + '<a href="" style="display:inline-block;padding:10px 18px;border-radius:12px;background:#2dd4bf;color:#04100f;font-weight:700;text-decoration:none">Try again</a>';
+  root.appendChild(box);
   if (keep) {
+    /* Above the poster's stacking level on purpose. The poster is position:fixed at z-index 0 and it
+       has pointer-events:none, so it never answers a hit test - which is how a covered page reads as
+       visible to everything except the eye. Sitting the kept body at z-index 1 means the page shows
+       even if a poster outlives this function. */
     const body = document.createElement('div');
+    body.setAttribute('style', 'position:relative;z-index:1');
     body.innerHTML = keep;
     root.appendChild(body);
   }
-  const box = document.createElement('div');
-  box.setAttribute('style', 'min-height:100vh;display:grid;place-items:center;padding:24px;background:#080e0f;color:#e6f6f3;font:16px/1.6 "Inter Variable",system-ui,sans-serif;text-align:center');
-  box.innerHTML = (keep ? '<div><h2 style="font-size:22px;margin:0 0 12px">This page did not finish loading</h2>' : '<div><h1 style="font-size:22px;margin:0 0 12px">This page did not finish loading</h1>')
-    + '<p style="margin:0 0 20px;color:#9fb3ae;max-width:46ch">Part of this page could not be downloaded. That is usually a weak connection rather than anything wrong with the site. Try again. If it keeps happening, a newer version may have been published while this tab was open.</p>'
-    + '<a href="" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#2dd4bf;color:#04100f;font-weight:700;text-decoration:none">Try again</a></div>';
-  root.appendChild(box);
 }
 
 /* A bank group is not a route chunk. When one fails the practice screen can say which section did
