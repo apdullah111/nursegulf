@@ -29,12 +29,18 @@
 ?documents/files
 ?public/documents/files
 
-forms/manifest.json
-forms/state.json
+!forms/manifest.json
+!forms/state.json
 forms/log.jsonl
 forms/files
 
 !forms/build.py
+# forms/manifest.json and forms/state.json are ! (main is the only copy) as of 15 December, for the
+# same reason collector-owned.txt marks them so: the collector writes them on main and nothing writes
+# them anywhere else, and the cf-root commit that copied main's bytes carries a LATER commit time
+# than main's own, so direction by commit time refused main's copy as older and stopped the publish.
+# Two lists, one fact - this file feeds the carry, collector-owned.txt feeds the publishers - so a
+# direction rule has to be written in both or it holds in neither.
 !scholarships/refresh.py
 
 # The CV requirement files. The pattern is written against the REF, where main keeps them at cv/;
