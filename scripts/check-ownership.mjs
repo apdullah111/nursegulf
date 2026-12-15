@@ -1,0 +1,143 @@
+#!/usr/bin/env node
+/**
+ * check-ownership.mjs - one fact, one line per path, and the check that keeps it one.
+ *
+ * deploy/ownership.txt is the only place a direction is written down: for each path, which side owns
+ * it (main or source) and what a publish may do with it (mirror, carry, protect). The direction is a
+ * declared property of the path, never inferred from a commit timestamp - on 15 December two correct
+ * publishes were stopped by a comparison that read identical bytes copied by a later commit as "newer".
+ *
+ * What this refuses:
+ *   - a line that is not `path direction roles`
+ *   - a direction that is not main or source (there is no `none`: a path a publish carries or protects
+ *     must name an owner, and a path nobody owns does not belong in this file)
+ *   - the same path twice
+ *   - a role that no publisher consumes, or a path with no role
+ *   - a path that resolves on neither side, and a dir or glob row that matches nothing on its side
+ *   - a mirror row with no sha in scripts/mirror-copies.json, and a mirror-copies path with no row
+ *
+ * Usage: node scripts/check-ownership.mjs [--file deploy/ownership.txt] [--ref main]
+ */
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+
+const arg = (name, dflt) => {
+  const i = process.argv.indexOf('--' + name);
+  return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : dflt;
+};
+const FILE = arg('file', 'deploy/ownership.txt');
+const REF = arg('ref', 'origin/main');
+// The roles a publisher consumes. Kept here rather than discovered, so a role that no reader handles
+// fails the build instead of sitting in the file looking authoritative.
+const CONSUMED = new Set(['mirror', 'carry', 'protect']);
+const DIRECTIONS = new Set(['main', 'source']);
+
+let bad = 0;
+const fail = (msg) => { console.log('ownership: FAIL ' + msg); bad++; };
+
+if (!fs.existsSync(FILE)) {
+  fail(`${FILE} is missing`);
+  process.exit(1);
+}
+
+const rows = new Map();
+for (const raw of fs.readFileSync(FILE, 'utf8').split('\n')) {
+  const line = raw.trim();
+  if (!line || line.startsWith('#')) continue;
+  const parts = line.split(/\s+/);
+  if (parts.length !== 3) { fail(`"${line}" is not path<TAB>direction<TAB>roles`); continue; }
+  const [path, direction, roleText] = parts;
+  if (!DIRECTIONS.has(direction)) {
+    fail(`${path}: direction "${direction}" is not main or source`);
+  }
+  if (rows.has(path)) fail(`${path}: appears twice`);
+  const roles = roleText.split(',').filter(Boolean);
+  if (!roles.length) fail(`${path}: no role`);
+  for (const r of roles) {
+    // `dir` and a trailing `?` or `!` modify the role before them; they are not roles of their own.
+    if (r === 'dir') continue;
+    const base = r.replace(/^mirror:intentional$/, 'mirror').replace(/[?!]$/, '');
+    if (!CONSUMED.has(base)) fail(`${path}: role "${r}" is not one any publisher consumes`);
+  }
+  // "always taken" and "taken when present" are contradictory; the combination is what a hand-edit
+  // produces when someone changes one list and not the other.
+  if (roles.includes('carry!') && roles.includes('carry?')) {
+    fail(`${path}: declares both carry! (always taken) and carry? (taken when present)`);
+  }
+  rows.set(path, { direction, roles });
+}
+
+const mirror = JSON.parse(fs.readFileSync('scripts/mirror-copies.json', 'utf8'));
+const mirrorPaths = new Set(mirror.pairs.flatMap((p) => p.paths));
+const shas = new Set(mirror.pairs.filter((p) => p.sha256).flatMap((p) => p.paths));
+
+for (const [path, { roles }] of rows) {
+  if (roles.some((r) => r.startsWith('mirror'))) {
+    if (!mirrorPaths.has(path)) fail(`${path}: mirror role, but no scripts/mirror-copies.json entry`);
+    else if (!shas.has(path)) fail(`${path}: mirror role, but its mirror-copies entry carries no sha`);
+  }
+}
+for (const p of mirrorPaths) {
+  if (!rows.has(p)) fail(`${p}: in scripts/mirror-copies.json, but no row in ${FILE}`);
+}
+
+// Existence on the declared side. The local tree is one side; the other is read through git, and when
+// that ref is not present the check says so rather than passing quietly - a skipped test that prints
+// nothing is how a guard stops being one.
+const hasRef = (() => {
+  try { execFileSync('git', ['rev-parse', '--verify', '--quiet', REF], { stdio: 'ignore' }); return true; }
+  catch { return false; }
+})();
+const glob = (pattern) => pattern.includes('*');
+let checkedRef = 0, checkedLocal = 0, skipped = 0;
+for (const [path, { direction }] of rows) {
+  const local = fs.existsSync(path.replace(/\*.*$/, '').replace(/\/$/, '') || '.');
+  if (direction === 'source' && local) { checkedLocal++; continue; }
+  if (direction === 'main' && !hasRef) { skipped++; continue; }
+  let there = false;
+  if (glob(path)) {
+    const dir = path.split('/')[0];
+    try {
+      const out = execFileSync('git', ['ls-tree', '-r', '--name-only', REF, '--', dir], { encoding: 'utf8' });
+      const re = new RegExp('^' + path.replace(/[.]/g, '\\.').replace(/\*/g, '[^/]*') + '$');
+      there = out.split('\n').some((f) => re.test(f));
+    } catch { there = false; }
+  } else {
+    try {
+      execFileSync('git', ['cat-file', '-e', `${REF}:${path}`], { stdio: 'ignore' });
+      there = true;
+    } catch { there = local; }
+  }
+  if (there) checkedRef++;
+  else fail(`${path}: does not resolve on the ${direction} side (${REF})`);
+}
+
+// The half-switch detector. Once the two collector lists are gone, nothing in the repository may still
+// name them: a script that reads a deleted file is a reader that stopped working, and a fourth reader
+// nobody has found is what keeps this fault alive. While the lists still exist the detector is silent,
+// because the migration has not happened yet.
+const LEGACY = ['collector-carry.txt', 'collector-owned.txt'];
+const stillThere = LEGACY.filter((f) => fs.existsSync('deploy/' + f));
+if (!stillThere.length) {
+  let hits = 0;
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === 'node_modules' || e.name === '.git' || e.name === 'dist' || e.name === 'dist-ssr') continue;
+      const p = dir + '/' + e.name;
+      if (e.isDirectory()) { walk(p); continue; }
+      if (p.endsWith('check-ownership.mjs') || p.endsWith('OWNERSHIP-MIGRATION.md')) continue;
+      if (!/\.(mjs|js|ts|tsx|py|sh|json|yml|yaml|md|txt)$/.test(p)) continue;
+      const text = fs.readFileSync(p, 'utf8');
+      for (const f of LEGACY) {
+        if (text.includes(f)) { fail(`${p} still names ${f}, which no longer exists`); hits++; }
+      }
+    }
+  };
+  walk('.');
+  if (!hits) console.log('ownership: no file in the repository names the deleted collector lists');
+}
+
+console.log(`ownership: ${rows.size} path(s) - ${rows.size - bad} ok, ${bad} problem(s); `
+  + `existence checked against the working tree ${checkedLocal}, against ${REF} ${checkedRef}, `
+  + `skipped ${skipped}${hasRef ? '' : ' (no ' + REF + ' here)'}`);
+process.exit(bad ? 1 : 0);

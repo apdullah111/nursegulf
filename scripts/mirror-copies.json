@@ -72,14 +72,6 @@
    "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it."
   },
   {
-   "name": "the entry document",
-   "paths": [
-    "index.html"
-   ],
-   "intentional": true,
-   "why": "source holds the Vite template with %BASE_URL% placeholders; main holds the built page with absolute /nursegulf/ paths. One is an input and one is an output, so they are meant to differ and neither is a stale copy of the other."
-  },
-  {
    "name": "the accessibility workflow",
    "paths": [
     ".github/workflows/a11y.yml"

@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+/**
+ * ownership.mjs - the one reader of deploy/ownership.txt.
+ *
+ * Both publishers ask this file the same questions, so a direction cannot be written in one reader
+ * and missed in the other. On 15 December exactly that happened: forms/manifest.json was marked
+ * main-only in one of the two collector lists that preceded this file and left unmarked in the other,
+ * and the publish stopped twice on a comparison of identical bytes.
+ *
+ *   node scripts/ownership.mjs --paths carry            every path with the carry role
+ *   node scripts/ownership.mjs --paths carry?           the optional carries only
+ *   node scripts/ownership.mjs --paths protect          every path with the protect role
+ *   node scripts/ownership.mjs --paths main             every path whose direction is main
+ *   node scripts/ownership.mjs --paths dir              every path marked as a directory rule
+ *   node scripts/ownership.mjs --direction <path>       main | source for one path
+ *   node scripts/ownership.mjs --has <path> <role>      exit 0 if the path has that role
+ *
+ * Directory rules are printed without their trailing slash and with `/*` appended, which is the form
+ * rsync's --exclude and a bash prefix match both want.
+ */
+import fs from 'node:fs';
+
+const FILE = 'deploy/ownership.txt';
+
+export function read(file = FILE) {
+  const rows = [];
+  for (const raw of fs.readFileSync(file, 'utf8').split('\n')) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const [path, direction, roleText] = line.split(/\s+/);
+    if (!path || !direction || !roleText) continue;
+    const roles = roleText.split(',').filter(Boolean);
+    rows.push({
+      path,
+      direction,
+      roles,
+      dir: roles.includes('dir'),
+      optional: roles.some((r) => r.endsWith('?')),
+    });
+  }
+  return rows;
+}
+
+const has = (row, role) => {
+  if (role === 'main' || role === 'source') return row.direction === role;
+  if (role === 'carry?') return row.roles.some((r) => r === 'carry?');
+  if (role === 'carry!') return row.roles.some((r) => r === 'carry!');
+  if (role === 'dir') return row.dir;
+  return row.roles.some((r) => r === role || r === role + '?' || r === role + '!');
+};
+
+const main = () => {
+  const argv = process.argv.slice(2);
+  const i = argv.indexOf('--paths');
+  if (i >= 0) {
+    const role = argv[i + 1];
+    const rows = read();
+    for (const row of rows) {
+      if (!has(row, role)) continue;
+      console.log(row.dir ? row.path + '/*' : row.path);
+    }
+    return;
+  }
+  const d = argv.indexOf('--direction');
+  if (d >= 0) {
+    const want = argv[d + 1];
+    const row = read().find((r) => r.path === want);
+    if (!row) { console.error(`ownership: ${want} is not in ${FILE}`); process.exit(2); }
+    console.log(row.direction);
+    return;
+  }
+  const h = argv.indexOf('--has');
+  if (h >= 0) {
+    const [want, role] = argv.slice(h + 1);
+    const row = read().find((r) => r.path === want);
+    process.exit(row && has(row, role) ? 0 : 1);
+  }
+  console.error('usage: ownership.mjs --paths <role> | --direction <path> | --has <path> <role>');
+  process.exit(2);
+};
+
+main();
