@@ -28,39 +28,68 @@ jobs:
           cache: npm
       - run: npm ci
       # build:site starts with scripts/jobs-guard.mjs, which refuses a missing, tiny or stale
-      # jobs feed. The collector's feed lives on main, not in the source tree, so the source build
-      # fetches it here: the same step the deploy runs, so CI checks the same thing the deploy does
-      # instead of skipping the guard.
+      # jobs feed, and check-jobs-freshness.mjs, which refuses an index and the country files it
+      # points at when they come from different crawls. The collector's feed lives on main, not in
+      # the source tree, so the source build fetches it here: the same artefact the deploy serves,
+      # so CI checks the same thing the deploy does instead of skipping the guard.
+      #
+      # It fetches the WHOLE jobs directory, not index.json alone. Taking the index from main and
+      # leaving the source tree's country files in place handed the freshness check an index from
+      # one crawl over files from another, which is the exact fault it exists to catch - so the
+      # check failed on a tree that would never be served that way, and it failed the card-order
+      # commit for a reason that commit did not cause.
       - name: the collector's jobs feed, for the guard
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin main
+          rm -rf public/jobs
           mkdir -p public/jobs
-          git show FETCH_HEAD:jobs/index.json > public/jobs/index.json
+          git archive FETCH_HEAD jobs | tar -x --strip-components=1 -C public/jobs
           node scripts/jobs-guard.mjs
+          node scripts/check-jobs-freshness.mjs public/jobs
       # A cron we do not control will drop fires again: scheduled events are delayed at high load,
       # and the top of the hour is the worst minute for it, which is why both sweeps sat at 01:13Z
       # with two fires due and neither run. Every push repairs a missed sweep, so a dropped fire
       # costs at most the gap between pushes rather than a day. One dispatch per workflow per push.
-      # A dropped sweep is NOT caught up here any more. This step used to loop over
-      # documents-recheck.yml and forms-recheck.yml, read the newest run's createdAt, and dispatch with
-      # `gh workflow run` when that was older than six hours. Two faults, both fixed by giving each
-      # workflow its own floor: a run that finished having written only a liveness stamp reset the
-      # six-hour clock and suppressed a real probe, and a second dispatcher beside a floor means two
-      # mechanisms racing the same concurrency group. scripts/dispatch-documents-floor.sh and
-      # scripts/dispatch-forms-floor.sh now push each workflow's own .trigger path, and both measure
-      # staleness from the last COMPLETED probe rather than from a run timestamp.
-
+      - name: a dropped sweep is caught up on the next push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          now=$(date -u +%s)
+          for wf in documents-recheck.yml forms-recheck.yml; do
+            created=$(gh run list --workflow "$wf" --limit 1 --json createdAt --jq '.[0].createdAt // ""' 2>/dev/null || echo "")
+            if [ -z "$created" ]; then
+              age=999999
+              echo "sweep catch-up: $wf has no run on record, so it is overdue"
+            else
+              age=$(( now - $(date -u -d "$created" +%s) ))
+            fi
+            if [ "$age" -gt 21600 ]; then
+              echo "sweep catch-up: $wf last ran ${age}s ago (over 6h), dispatching one run"
+              gh workflow run "$wf" || echo "sweep catch-up: dispatch of $wf failed, the schedule is still the fallback"
+            else
+              echo "sweep catch-up: $wf ran ${age}s ago, nothing to do"
+            fi
+          done
+      - run: npm run build:site
+      # Blocks. The baseline it was waiting on is empty: the two errors it recorded (a duplicate
+      # SimLoading identifier and a Vitals.nibp property) no longer occur, so the condition the old
+      # comment named is met. A typecheck step that cannot fail is a step nobody reads.
+      - name: a page may not promise a cadence its own stamp cannot support
+        # 15 December: /forms/ promised a five-hour re-check while its own stamp was six hours old,
+        # and the sentence was removed, restored, removed and restored again by hand. This reads the
+        # BUILT page, where the template's copy and the prerendered stamp are visible together.
+        run: node scripts/check-page-claims.mjs dist/forms/index.html dist/documents/index.html
+      - name: the workflows are identical on both branches
+        # This step is here because on 15 December two guards were added to main's copy of this file
+        # and neither ever ran: a push event runs the PUSHED ref's workflow file. The main fetch in
+        # "the collector's jobs feed, for the guard" is what this compares against.
+        run: node scripts/check-workflow-mirror.mjs
       - name: type check
         run: npm run typecheck
       - name: smoke the built routes
         run: node scripts/smoke.mjs dist
-      - name: a page may not promise a cadence its own stamp cannot support
-        # 15 December: /forms/ promised a five-hour re-check while its own stamp was six hours old,
-        # and the sentence was removed, restored, removed and restored again by hand - three edits,
-        # three wrong pages. The sentence is not the defect; the absence of a check is. This reads the
-        # built page, where the template's copy and the prerendered stamp are visible together.
-        run: node scripts/check-page-claims.mjs dist/forms/index.html dist/documents/index.html
       # The canary: walk the SERVED site from the root and ask the host for every link a page
       # actually carries. It reads no route list on purpose - a list checked against its own copy
       # is how /interview/general/ stayed invisible for a day, because both copies were filtered the
@@ -72,8 +101,17 @@ jobs:
       # The two guards that decide whether a page is thin, and whether every served page is in the
       # sitemap or excluded with a reason, both run only inside a build. These prove they can fail,
       # on a synthetic tree, in milliseconds - so neither can rot into a check that always passes.
-      - name: prove the coverage, content and inline-summary guards can fail
+      # The two bank gates that used to run only when a person remembered to run them. Both
+      # shipped defects in data: an explanation printed under the wrong option, and reasons that
+      # did not belong to their option. They also run inside build:site; they run here on their
+      # own so a red run names them instead of the build.
+      - name: bank explanations and reasons
+        run: |
+          node scripts/check-bank-explanations.mjs
+          node scripts/check-reasons.mjs
+      - name: prove the coverage, content, word and inline-summary guards can fail
         run: |
           node scripts/coverage-test.mjs
           node scripts/page-text-test.mjs
+          node scripts/page-words-test.mjs
           node scripts/bank-inline-test.mjs
