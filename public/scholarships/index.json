@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T09:20:18+00:00",
+  "generated_at": "2026-12-15T10:53:12+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -255,14 +255,14 @@
       "last_checked": "2026-12-15",
       "deadline_source": "https://www.studyinkorea.go.kr/graduate/plan/scholarship.do",
       "deadline_quote": "Application Period : February - March",
-      "check_status": "verified",
+      "check_status": "unreachable",
       "stage": "bachelor",
       "stage_quote": "Level of Education: Must have graduated a Bachelor’s or Master’s degree.",
       "stage_source": "https://www.studyinkorea.go.kr/graduate/plan/scholarship.do",
       "stage_state": "stated",
       "stage_checked": "2026-12-08",
       "quote_misses": 0,
-      "check_note": "",
+      "check_note": "URLError",
       "link_state": "live",
       "link_checked": "2026-12-15",
       "link_dead_url": null,
@@ -791,7 +791,7 @@
       "stage_source": null,
       "stage_state": "none_stated",
       "stage_checked": "2026-12-08",
-      "check_note": "URLError",
+      "check_note": "TimeoutError",
       "closed": false,
       "closed_on": null,
       "bar_kind": "unread"
@@ -1847,28 +1847,28 @@
     }
   ],
   "sweep": {
-    "at": "2026-12-15T09:20:18+00:00",
+    "at": "2026-12-15T10:53:12+00:00",
     "entries": 42,
-    "verified": 18,
+    "verified": 17,
     "no_date": 15,
     "blocked": 6,
-    "unreachable": 2,
+    "unreachable": 3,
     "unparsed": 1,
     "date_mismatch": 0,
     "quote_missing": 0,
-    "unverified": 9,
+    "unverified": 10,
     "held_out_unfunded": 15,
     "stale": 0,
     "by": "feeds refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-15T09:04:47+00:00",
-      "verified": 17,
+      "at": "2026-12-15T09:20:18+00:00",
+      "verified": 18,
       "no_date": 15,
       "blocked": 6,
-      "unreachable": 3,
+      "unreachable": 2,
       "unparsed": 1,
-      "unverified": 10
+      "unverified": 9
     }
   },
   "written_by": "feeds-refresh.yml (refresh-scholarships job)"
