@@ -138,10 +138,13 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     if (!el) return;
     const prev = document.activeElement as HTMLElement | null;
     const hd = el.querySelector<HTMLElement>('.sn-dlg-hd');
-    if (hd && !hd.id) hd.id = 'sn-dlg-title';
+    /* One id per dialog, not one id shared: only one renders at a time today, but two on a page would
+       be a duplicate id and aria-labelledby would resolve to whichever came first. */
+    const titleId = `sn-dlg-title-${dialog}`;
+    if (hd) hd.id = titleId;
     el.setAttribute('role', 'alertdialog');
     el.setAttribute('aria-modal', 'true');
-    if (hd) el.setAttribute('aria-labelledby', hd.id);
+    if (hd) el.setAttribute('aria-labelledby', titleId);
     if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
     const focusables = () => [...el.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
       .filter((n) => !(n as HTMLButtonElement).disabled && n.offsetParent !== null);
