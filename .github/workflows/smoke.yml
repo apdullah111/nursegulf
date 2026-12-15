@@ -42,31 +42,15 @@ jobs:
       # and the top of the hour is the worst minute for it, which is why both sweeps sat at 01:13Z
       # with two fires due and neither run. Every push repairs a missed sweep, so a dropped fire
       # costs at most the gap between pushes rather than a day. One dispatch per workflow per push.
-      - name: a dropped sweep is caught up on the next push
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          now=$(date -u +%s)
-          for wf in documents-recheck.yml forms-recheck.yml; do
-            created=$(gh run list --workflow "$wf" --limit 1 --json createdAt --jq '.[0].createdAt // ""' 2>/dev/null || echo "")
-            if [ -z "$created" ]; then
-              age=999999
-              echo "sweep catch-up: $wf has no run on record, so it is overdue"
-            else
-              age=$(( now - $(date -u -d "$created" +%s) ))
-            fi
-            if [ "$age" -gt 21600 ]; then
-              echo "sweep catch-up: $wf last ran ${age}s ago (over 6h), dispatching one run"
-              gh workflow run "$wf" || echo "sweep catch-up: dispatch of $wf failed, the schedule is still the fallback"
-            else
-              echo "sweep catch-up: $wf ran ${age}s ago, nothing to do"
-            fi
-          done
-      - run: npm run build:site
-      # Blocks. The baseline it was waiting on is empty: the two errors it recorded (a duplicate
-      # SimLoading identifier and a Vitals.nibp property) no longer occur, so the condition the old
-      # comment named is met. A typecheck step that cannot fail is a step nobody reads.
+      # A dropped sweep is NOT caught up here any more. This step used to loop over
+      # documents-recheck.yml and forms-recheck.yml, read the newest run's createdAt, and dispatch with
+      # `gh workflow run` when that was older than six hours. Two faults, both fixed by giving each
+      # workflow its own floor: a run that finished having written only a liveness stamp reset the
+      # six-hour clock and suppressed a real probe, and a second dispatcher beside a floor means two
+      # mechanisms racing the same concurrency group. scripts/dispatch-documents-floor.sh and
+      # scripts/dispatch-forms-floor.sh now push each workflow's own .trigger path, and both measure
+      # staleness from the last COMPLETED probe rather than from a run timestamp.
+
       - name: type check
         run: npm run typecheck
       - name: smoke the built routes
