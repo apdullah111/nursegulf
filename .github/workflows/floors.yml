@@ -74,7 +74,7 @@ jobs:
           API: https://api.github.com/repos/${{ github.repository }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          sh scripts/dispatch-documents-floor.sh check
+          bash scripts/dispatch-documents-floor.sh check
 
       # A documents dispatch can start a sweep that changes documents/; forms is a different collector
       # and is decided independently, so it runs after and reads whatever main now holds.
@@ -86,4 +86,4 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           git fetch -q origin main && git rebase -q origin/main || true
-          sh scripts/dispatch-forms-floor.sh check
+          bash scripts/dispatch-forms-floor.sh check
