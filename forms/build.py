@@ -112,19 +112,8 @@ BLOCKED = (401, 403, 406, 429, 451, 503)
 UNVERIFIED_AFTER = 3      # consecutive transient failures before the row is marked unverified
 CONFIRM_SWEEPS = 2        # a new hash must survive this many sweeps before it is adopted
 PROBE_STALE_HOURS = 6
-
-# The page promises a five-hour re-check. The cron fires at minute 23 of every fifth hour and
-# GitHub starts scheduled runs minutes late, so a sweep that lands within an hour of its slot
-# still keeps that promise. Beyond it the page stops claiming a cadence and names the last
-# completed check instead: on 14 Dec the scheduler stopped for ten hours while the page went on
-# promising five hours, and a date with no time on it could not show the difference.
-PROMISE_HOURS = 5
-PROMISE_SLACK_HOURS = 1
 CHALLENGE = ('just a moment', 'cf-browser-verification', 'attention required', 'access denied',
-             'request unsuccessful', 'enable javascript and cookies',
-             # the two the notice tracker met on 14 Dec, taken from the log's own before-and-after:
-             # "One moment, please... Loader Please wait while your request is being verified..."
-             'one moment, please', 'please wait while your request is being verified')
+             'request unsuccessful', 'enable javascript and cookies')
 
 _host_last = {}
 
@@ -303,16 +292,6 @@ def probe_document(doc, st):
                             (rec['first'] != 'ok' or again.get('sha256') == rec.get('sha256')))
     else:
         rec['confirmed'] = rec['first'] in ('blocked', 'neterr', 'serverr')
-    # A body recorded as a PDF that does not begin with %PDF is not a change at the publisher: it is
-    # the publisher, or its WAF, answering with something else. prometric.com did this to the runner
-    # on 14 Dec at 18:56, four unchanged files read as changed in one run, and the page was one
-    # publish away from telling readers four forms had been withdrawn. The reading is unverified, and
-    # stage_emit must not let it touch pending_count: a version is a PDF, and a bot-block page is
-    # never a version.
-    if rec.get('first') == 'ok' and prev.get('ct') == 'application/pdf' and rec.get('kind') != 'pdf':
-        rec['first'] = 'unverified'
-        rec['not_pdf'] = True
-        rec['note'] = f"content-type {rec.get('ct') or 'none'}, body does not begin with %PDF"
     return rec
 
 
@@ -459,31 +438,18 @@ def stage_probe():
             # a notice page is tracked by its words, not its bytes: nonces and timestamps change
             # on every request and would otherwise report a change every five hours
             words, updated = notice_text(r['text'])
-            low = words[:4000].lower()
-            hit = next((c for c in CHALLENGE if c in low), None)
+            r['text_sha'] = hashlib.sha256(words.encode('utf-8')).hexdigest()
+            r['publisher_updated'] = updated
+            # keep the words themselves, so a change is reported as the sentence that moved
+            # rather than as a hash nobody can read
             os.makedirs(NOTICE_SNAPS, exist_ok=True)
             snap = os.path.join(NOTICE_SNAPS, p['id'] + '.txt')
-            old = open(snap, encoding='utf-8').read() if os.path.exists(snap) else ''
-            if hit is None and old and len(old.split()) > 200 and len(words.split()) < 0.10 * len(old.split()):
-                # a page does not lose nine tenths of its words to an edit; it stopped being the page
-                hit = f'text collapsed from {len(old.split())} words to {len(words.split())}'
-            if hit:
-                # A verification interstitial is not the notice. On 14 Dec one became the notice's
-                # own words twice over, because a single read moved the baseline with no confirm
-                # step. The words that came back are recorded, the baseline is not touched, and the
-                # emit writes no change: a block is not news.
-                r['challenge'] = hit
-                r.pop('text_sha', None)
-                r.pop('text_delta', None)
-            else:
-                r['text_sha'] = hashlib.sha256(words.encode('utf-8')).hexdigest()
-                r['publisher_updated'] = updated
-                # keep the words themselves, so a change is reported as the sentence that moved
-                # rather than as a hash nobody can read
-                if old and old != words:
+            if os.path.exists(snap):
+                old = open(snap, encoding='utf-8').read()
+                if old != words:
                     r['text_delta'] = first_delta(old, words)
-                with open(snap, 'w', encoding='utf-8') as f:
-                    f.write(words)
+            with open(snap, 'w', encoding='utf-8') as f:
+                f.write(words)
         r.pop('text', None)
     save_json(os.path.join(CACHE, 'probe.json'),
               dict(at=now(), seconds=round(time.time() - t0, 1), documents=res, notices=pres))
@@ -521,16 +487,13 @@ def stage_emit():
     # wallpaper. With no probe the field is empty and the page prints no sweep time, which is true.
     # Same change as documents/build.py, and the manifest says which of the two it used.
     recorded_probes = [v.get('last_probe') for v in st['documents'].values() if v.get('last_probe')]
-    # When the files were last actually read, taken before this run's probe overwrites it. The page
-    # needs it to decide whether it has earned the right to claim a cadence: without it the sentence
-    # is an assertion about the schedule rather than a statement about what happened.
-    prev_read_at = max((v.get('last_verified') or '' for v in st['documents'].values()), default='')
     if probe.get('at'):
         probe_at, probe_source = probe['at'], 'probe'
     elif recorded_probes:
         probe_at, probe_source = max(recorded_probes), 'recorded'
     else:
-        probe_at, probe_source = prev_read_at, 'verified'
+        probe_at, probe_source = max((d.get('last_verified') or '' for d in st['documents'].values()),
+                                     default=''), 'verified'
     age = (datetime.datetime.now(datetime.timezone.utc)
            - datetime.datetime.fromisoformat(vts)).total_seconds() / 3600 if probe.get('at') else None
     if age is not None and age > PROBE_STALE_HOURS:
@@ -606,18 +569,6 @@ def stage_emit():
                     log('quarantined', d, 'no longer at the published address (404)')
                 s['status'] = 'missing'
                 s['missing_at'] = ts
-        elif first == 'unverified':
-            # The publisher answered, but not with the file. This is never a change and never a
-            # version: the row keeps its download, its sha and its pending count, and the note says
-            # what came back instead. Only a PDF can ever advance pending_count.
-            s['blocked_at'] = ts
-            s['last_probe_note'] = r.get('note') or 'not the file'
-            s['fail_count'] = s.get('fail_count', 0) + 1
-            if s.get('fail_count', 0) >= UNVERIFIED_AFTER and s.get('status') == 'ok':
-                log('unverified', d, f'{r.get("note") or "not the file"} in {s["fail_count"]} sweeps')
-                s['status'] = 'unverified'
-            elif s.get('status') in (None, 'pending'):
-                s['status'] = 'unverified'
         elif first in ('blocked',):
             s['blocked_at'] = ts
             s['last_probe_note'] = 'blocked'
@@ -668,14 +619,7 @@ def stage_emit():
     for n in cat['notices']:
         r = (probe.get('notices') or {}).get(n['url']) or {}
         prev = st['pages'].get(n['url'], {})
-        if r.get('challenge'):
-            # The page answered, but not with the notice. The baseline stays where it is and no
-            # change is written; the note says what came back instead.
-            prev['last_probe_note'] = r.get('challenge')
-            prev['fail_count'] = prev.get('fail_count', 0) + 1
-            if prev.get('fail_count', 0) >= UNVERIFIED_AFTER:
-                prev['status'] = 'unverified'
-        elif r.get('status') == 200 and r.get('text_sha'):
+        if r.get('status') == 200 and r.get('text_sha'):
             if prev.get('text_sha') and prev['text_sha'] != r['text_sha']:
                 events.append(dict(ts=ts, date=today(), event='notice-changed', id=n['id'],
                                    title=n['title'], url=n['url'],
@@ -683,8 +627,6 @@ def stage_emit():
                                            + (': ' + r['text_delta'] if r.get('text_delta') else '')),
                                    before=prev['text_sha'], after=r['text_sha']))
             prev.update(text_sha=r['text_sha'], last_verified=vts, status='ok')
-            prev['fail_count'] = 0
-            prev.pop('last_probe_note', None)
             if r.get('publisher_updated'):
                 prev['publisher_updated'] = r['publisher_updated']
         elif r.get('status') in BLOCKED:
@@ -740,7 +682,6 @@ def stage_emit():
     manifest = dict(
         generated_at=ts,
         probe_at=probe_at,
-        prev_read_at=prev_read_at,
         probe_source=probe_source,
         policy=dict(recheck_hours=5, confirm_sweeps=CONFIRM_SWEEPS,
                     unverified_after=UNVERIFIED_AFTER,
@@ -806,19 +747,20 @@ def when(iso):
 
 
 def when_utc(iso):
-    """A stored ISO datetime as '14 Dec 2026, 18:44 UTC'.
+    """A stored ISO datetime as '15 Dec 2026, 06:39 UTC'.
 
-    The page carries times as well as dates because a date alone cannot distinguish a sweep five
-    minutes old from one fourteen hours old, which is exactly the state 14 Dec put it in."""
+    The sweep stamp carries the time as well as the day. A day-granular stamp cannot show that a
+    cadence slipped, which is exactly what the five-hour promise hid, and it cannot tell a reader
+    whether a sweep happened this morning or last night."""
     if not iso:
-        return 'never'
+        return ''
     try:
         d = datetime.datetime.fromisoformat(iso.replace('Z', '+00:00'))
+        if d.tzinfo is not None:
+            d = d.astimezone(datetime.timezone.utc)
+        return d.strftime('%-d %b %Y, %H:%M UTC')
     except Exception:
-        return iso[:10]
-    if d.tzinfo is None:
-        d = d.replace(tzinfo=datetime.timezone.utc)
-    return d.astimezone(datetime.timezone.utc).strftime('%-d %b %Y, %H:%M UTC')
+        return iso[:16].replace('T', ' ')
 
 
 FMT_LABEL = {'pdf-print': 'PDF · print & sign', 'pdf-read': 'PDF · reference',
@@ -929,25 +871,6 @@ def site_stylesheet():
     return '/nursegulf/assets/index-DEg-at43.css'
 
 
-NOTE_KEPT = ('Files are re-checked every five hours with conditional requests, so an unchanged '
-             'file costs almost nothing to verify. A file that changes at the publisher is removed '
-             'from this page at once and stays down until the new version has survived a whole '
-             'sweep; a publisher that merely refuses automated checks (403 or 429, which several '
-             'government sites do to anything that is not a browser) never takes a file down, and '
-             "the date shown is the last time we did read it. Nothing here replaces the publisher's "
-             'own page.')
-
-# Used when the previous completed read is older than the promise: it names the last completed
-# check with its UTC time, and claims no cadence at all.
-NOTE_MISSED = ('The last completed re-check of these files was on {read}. The scheduled re-check had '
-               'not completed since {prev}, so this page makes no claim about how often the files '
-               'are checked. A file that changes at the publisher is removed from this page at once '
-               'and stays down until the new version has survived a whole sweep; a publisher that '
-               'merely refuses automated checks (403 or 429, which several government sites do to '
-               'anything that is not a browser) never takes a file down, and the date shown is the '
-               "last time we did read it. Nothing here replaces the publisher's own page.")
-
-
 def render_page(m):
     docs = list(m['documents'])
     pages = list(m['pages'])
@@ -1029,22 +952,6 @@ def render_page(m):
     # The sweep segment is dropped when there is no probe; the counts are not. Written as two
     # expressions because a trailing conditional on one long concatenation would blank the whole
     # stamp, which is what the first version of this change did.
-    # The cadence claim is earned by evidence rather than asserted: it stands only while the
-    # previous completed read is inside the promise. Anything else, including a manifest with no
-    # previous read to point at, gets the honest line and no promise.
-    read_at = m.get('probe_at') or ''
-    prev_at = m.get('prev_read_at') or ''
-    kept = False
-    if read_at and prev_at:
-        try:
-            gap = (datetime.datetime.fromisoformat(read_at.replace('Z', '+00:00'))
-                   - datetime.datetime.fromisoformat(prev_at.replace('Z', '+00:00')))
-            kept = gap.total_seconds() <= (PROMISE_HOURS + PROMISE_SLACK_HOURS) * 3600
-        except Exception:
-            kept = False
-    note = NOTE_KEPT if kept else NOTE_MISSED.format(read=when_utc(read_at), prev=when_utc(prev_at))
-    meta_tail = ('Re-checked every five hours.' if kept
-                 else f'Last re-checked {when_utc(read_at)}.')
     sweep = f' · last sweep {when_utc(m["probe_at"])}' if m.get('probe_at') else ''
     stamp = (f'{total} documents · {ok} verified · {unver} awaiting re-check · '
              f'{changed} taken down · {removed} removed at the publisher · {retired} retired editions'
@@ -1058,7 +965,7 @@ def render_page(m):
 <meta name="theme-color" content="#0f766e" />
 <link rel="icon" type="image/svg+xml" href="https://nursegulf.pages.dev/favicon.svg" />
 <title>Official forms and documents, mirrored and re-checked · NurseGulf</title>
-<meta name="description" content="Every official form and document on the Saudi SNLE and US NCLEX paths, served from NurseGulf or linked to the body that publishes it where the publisher does not allow a copy, with the date it was last verified. ''' + meta_tail + '''" />
+<meta name="description" content="Every official form and document on the Saudi SNLE and US NCLEX paths, served from NurseGulf or linked to the body that publishes it where the publisher does not allow a copy, with the date it was last verified." />
 <link rel="canonical" href="https://nursegulf.pages.dev/forms/" />
 <link rel="stylesheet" href="''' + site_stylesheet() + '''" />
 <link rel="stylesheet" href="https://nursegulf.pages.dev/forms/forms.css" />
@@ -1092,7 +999,7 @@ def render_page(m):
 <ul class="fg-log">''' + (log_rows or '<li class="fg-empty">Nothing has changed since this mirror started.</li>') + '''</ul>
 </section>
 
-<p class="pw-note-block">''' + note + '''</p>
+<p class="pw-note-block">Files are re-checked with conditional requests, so an unchanged file costs almost nothing to verify. A file that changes at the publisher is removed from this page at once and stays down until the new version has survived a whole sweep; a publisher that merely refuses automated checks (403 or 429, which several government sites do to anything that is not a browser) never takes a file down, and the date shown is the last time we did read it. Nothing here replaces the publisher's own page.</p>
 </div>
 </body>
 </html>
