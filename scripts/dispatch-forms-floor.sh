@@ -1,19 +1,38 @@
 #!/bin/bash
-# The forms floor: a push to forms-recheck.trigger when the five-hourly sweep has gone stale, so the
-# collector runs on the one path that has ever worked.
+# The forms floor: starts forms-recheck.yml when the five-hourly sweep has not landed, so the collector
+# runs on the one path that has ever worked.
 #
-# Why a push and not a cron: on 14 December every scheduled workflow in this repo stopped at 09:04Z
+# Why a dispatch and not a cron: on 14 December every scheduled workflow in this repo stopped at 09:04Z
 # and stayed stopped for ten hours, and when the cron was restored at 1f557fd the very next slot,
 # 20:23Z, produced no run at all. Every forms sweep that did run that day ran because
-# forms-recheck.trigger was pushed. A push starts the workflow every time it is made.
+# forms-recheck.trigger was pushed. A push starts the workflow every time it is made - but not from CI:
+# GitHub does not start a run from an event created by GITHUB_TOKEN, and this floor runs in floors.yml
+# holding exactly that token. On 15 December the floor pushed the trigger at 17:24:00Z and again at
+# 17:28:04Z and no run was created. workflow_dispatch is the documented exception, so when a token is
+# present the floor starts the sweep itself, and the trigger push stays as the record of the decision.
+# No token means a hand run, where the push is the dispatch.
 #
-# Why it reads the API before it pushes. The liveness stamp is committed at the END of a successful
-# run, so a collector that started three minutes ago still shows a stale file and a floor guarding on
-# that file alone would dispatch straight into a live run. And forms-recheck.yml sets
-# concurrency: forms-recheck with cancel-in-progress: false, which QUEUES a second run rather than
-# dropping it, so a blind push costs a second full sweep and a second commit. The floor therefore
-# no-ops while any run is queued or in progress, and no-ops while the last success is inside the
-# window.
+# WHAT IT ASKS, and why the old question was the wrong one. Until 15 December this floor asked "is the
+# last success more than 360 minutes old", a 300-minute cadence plus an hour of slack. That question is
+# only true 100 minutes after the cadence broke, so the floor could not fire until the page had already
+# been wrong for over an hour - and on 15 December the 20:16Z cycle sat at 316 minutes, declined, and
+# the page went on claiming a five-hour cadence it was not keeping. Age alone cannot tell "nothing has
+# tried" from "something is trying right now".
+#
+# The question that can: has anything started since the last success.
+#   * age over the cadence, and NO run of forms-recheck.yml created since last_success -> stale, and
+#     nothing has attempted the cadence. Dispatch. This is true on the first floor cycle after a missed
+#     slot, not an hour later, because the cadence is the thing that was missed.
+#   * a run created since last_success -> the cadence was attempted. The floor does not dispatch over
+#     the top of it: a run that is not completed counts as in flight and leaves main alone, and a run
+#     that finished without moving the stamp is `attempt-not-landed`, a state the stamp names with the
+#     attempt's id and conclusion instead of the floor quietly declining again.
+#   * an attempt that did not land is retried once it is RETRY_MIN minutes old (`stale-retry`, with
+#     the previous attempt recorded). A sweep that ran and failed leaves the page exactly as stale as
+#     one that never ran; the difference is that the stamp says which, and which run it was.
+#
+# The cadence is read from the liveness stamp's own cadence_minutes, so the floor and the heartbeat
+# cannot disagree about it. CADENCE_MIN overrides it for testing only.
 #
 # If the API cannot be read it does not dispatch. A duplicate sweep is a write on main; a missed sweep
 # is the state the page now reports honestly, naming the last completed check.
@@ -24,38 +43,28 @@
 # where a collector may be running or about to, and a stamp commit landing in the middle of one can
 # make the collector's own push be rejected. It also skips the commit when the previous stamp is
 # under an hour old and the decision is unchanged, so an idle floor leaves an hourly checked_at
-# rather than turning main into a metronome. A stale decision always commits, because it dispatches.
+# rather than turning main into a metronome. A dispatching decision always commits, because it acts.
 #
-# Why it lives here and not in a scheduler of its own: it is run from a task agent's wake, the same
-# way scripts/dispatch-feeds-floor.sh is. That is a dependency on an agent being alive, written down
-# here rather than discovered later. The durable version is a Cloudflare Worker on a cron trigger
-# calling the dispatch endpoint with a token scoped to actions:write; it is not built because the
-# token is the user's to create.
+# Why it lives here and not in a scheduler of its own: it is run from a task agent's wake and from
+# floors.yml. The durable version is a Cloudflare Worker on a cron trigger calling the dispatch
+# endpoint with a token scoped to actions:write; it is not built because the token is the user's to
+# create.
 #
 # Modes, because one shell call cannot wait for a sweep:
-#   check                       decide, stamp, and push the trigger only when it is stale and nothing
-#                               is in flight. Prints the last_success it saw, for verify.
+#   check                       decide, stamp, and start the sweep only when it has not landed.
+#                               Prints the last_success it saw, for verify.
 #   verify <last_success> [s]   poll for the liveness stamp to move past that value.
-#
-# WINDOW_MIN is 360: the 300-minute cadence plus the same one hour of slack the page uses, so the
-# floor and the page agree on what "kept" means.
 #
 # Test the decision without touching main:
 #   DRY_RUN=1 REPO=/path/to/clone sh scripts/dispatch-forms-floor.sh check
+# Every branch can be proved offline: RUNS_JSON points at a file holding the runs response instead of
+# calling the API, and CADENCE_MIN / RETRY_MIN move the two thresholds. Neither seam is used by the
+# workflow.
 set -uo pipefail
 REPO=${REPO:-/downloads/ng-final}
 REMOTE=${REMOTE:-git@github.com:apdullah111/nursegulf.git}
 API=${API:-https://api.github.com/repos/apdullah111/nursegulf}
 
-# How the sweep is started, and why the push alone was not enough.
-# The trigger push below is a dispatch when a human or a deploy key makes it - that is the one path
-# that has ever started forms-recheck.yml. It is not a dispatch when CI makes it: GitHub does not start a workflow
-# run from an event created by GITHUB_TOKEN, and this floor runs in floors.yml holding exactly that
-# token. On 15 December the floor pushed the trigger at 17:24:00Z and again at 17:28:04Z; no run was
-# created either time, and the probe sat at 12:07:15Z for eight minutes against the 76 seconds a
-# deploy-key push had taken at 12:06Z. workflow_dispatch is the documented exception to that rule, so
-# when a token is present the floor starts the sweep itself and the trigger push stays as the record
-# of the decision. No token means a hand run, where the push is the dispatch.
 start_workflow() {
   [ -n "${GITHUB_TOKEN:-}" ] || return 2
   code=$(curl -sS -o /tmp/floor-dispatch.json -w '%{http_code}' --max-time 20 \
@@ -69,7 +78,8 @@ start_workflow() {
     *) echo "dispatch of $1 failed: HTTP ${code:-none} $(head -c 300 /tmp/floor-dispatch.json 2>/dev/null)"; return 1 ;;
   esac
 }
-WINDOW_MIN=${WINDOW_MIN:-360}
+CADENCE_MIN=${CADENCE_MIN:-}
+RETRY_MIN=${RETRY_MIN:-30}
 DRY_RUN=${DRY_RUN:-0}
 LIVE=state/liveness/forms-recheck.recheck.json
 STAMP=state/liveness/forms-floor.json
@@ -103,10 +113,16 @@ if [ "$MODE" = "verify" ]; then
 fi
 
 git fetch -q origin main || { echo "FAIL fetch origin main"; exit 1; }
-last=$(git show "origin/main:$LIVE" 2>/dev/null | jq -r .last_success)
+live=$(git show "origin/main:$LIVE" 2>/dev/null)
+last=$(printf '%s' "$live" | jq -r .last_success)
 if [ -z "$last" ] || [ "$last" = "null" ]; then
   echo "FAIL cannot read last_success from origin/main:$LIVE"
   exit 1
+fi
+# the cadence the heartbeat itself records, so the floor cannot drift from it
+if [ -z "$CADENCE_MIN" ]; then
+  CADENCE_MIN=$(printf '%s' "$live" | jq -r '.cadence_minutes // empty' 2>/dev/null)
+  [ -n "$CADENCE_MIN" ] || CADENCE_MIN=300
 fi
 last_epoch=$(printf '%s' "$last" | jq -Rr 'fromdate' 2>/dev/null)
 [ -n "$last_epoch" ] || last_epoch=$(date -u -d "$last" +%s 2>/dev/null)
@@ -118,26 +134,59 @@ age_min=$(( ( $(date -u +%s) - last_epoch ) / 60 ))
 
 auth_hdr=()
 [ -n "${GITHUB_TOKEN:-}" ] && auth_hdr=(-H "Authorization: Bearer $GITHUB_TOKEN")
-runs=$(curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/forms-recheck.yml/runs?per_page=5" 2>/dev/null)
+if [ -n "${RUNS_JSON:-}" ]; then
+  runs=$(cat "$RUNS_JSON" 2>/dev/null)
+else
+  runs=$(curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/forms-recheck.yml/runs?per_page=50" 2>/dev/null)
+fi
 has_runs=$(printf '%s' "$runs" | jq -r 'if (.workflow_runs|type)=="array" then "yes" else "no" end' 2>/dev/null)
 inflight=unreadable
+attempts=0
+prev_created=""; prev_conclusion=""; prev_id=""; prev_url=""; prev_status=""; prev_age=0
 if [ "$has_runs" = "yes" ]; then
-  inflight=$(printf '%s' "$runs" | jq -r '[.workflow_runs[] | select(.status=="queued" or .status=="in_progress")] | length')
+  # anything GitHub has not finished with is in flight, whatever it calls the state. A completed run
+  # cannot double-sweep anything.
+  inflight=$(printf '%s' "$runs" | jq -r '[.workflow_runs[] | select(.status != "completed")] | length')
+  # An attempt is a run CREATED after the last success. The run that produced last_success carries
+  # exactly that timestamp - the stamp's time is the run's created_at, never the runner's clock - so
+  # the comparison is strict and that run is not counted as an attempt on itself.
+  attempt_line=$(printf '%s' "$runs" | jq -r --arg last "$last" '
+    [ .workflow_runs[] | select(.created_at > $last) ] | sort_by(.created_at) | reverse
+    | [ length, (.[0].created_at // ""), (.[0].conclusion // ""), (.[0].id // ""),
+        (.[0].html_url // ""), (.[0].status // "") ] | map(tostring) | join("|")' 2>/dev/null)
+  # '|' and not a tab: IFS treats tab as whitespace, so a run with no conclusion would collapse the
+  # field and shift every value after it one place left.
+  IFS='|' read -r attempts prev_created prev_conclusion prev_id prev_url prev_status <<<"$attempt_line"
+  [ -n "$attempts" ] || attempts=0
+  if [ -n "$prev_created" ]; then
+    prev_epoch=$(printf '%s' "$prev_created" | jq -Rr 'fromdate' 2>/dev/null)
+    [ -n "$prev_epoch" ] || prev_epoch=$(date -u -d "$prev_created" +%s 2>/dev/null)
+    if [ -n "$prev_epoch" ]; then prev_age=$(( ( $(date -u +%s) - prev_epoch ) / 60 )); fi
+  fi
 fi
 
-if [ "$inflight" = "unreadable" ]; then
+dispatch=false
+if [ "$has_runs" != "yes" ]; then
   decision=api-unreadable
 elif [ "$inflight" -gt 0 ]; then
   decision=in-flight
-elif [ "$age_min" -le "$WINDOW_MIN" ]; then
-  decision=inside-window
+elif [ "$age_min" -le "$CADENCE_MIN" ]; then
+  decision=inside-cadence
+elif [ "$attempts" -eq 0 ]; then
+  decision=stale-unattempted
+  dispatch=true
+elif [ "$prev_age" -ge "$RETRY_MIN" ]; then
+  decision=stale-retry
+  dispatch=true
 else
-  decision=stale
+  decision=attempt-not-landed
 fi
 
 echo "last_success: $last"
-echo "age_minutes: $age_min (window $WINDOW_MIN)"
+echo "age_minutes: $age_min (cadence $CADENCE_MIN)"
 echo "runs_in_flight: $inflight"
+echo "attempts_since_success: $attempts"
+[ -n "$prev_id" ] && echo "last_attempt: $prev_id $prev_created status=$prev_status conclusion=$prev_conclusion (${prev_age}m old)"
 echo "decision: $decision"
 
 # in-flight and api-unreadable leave main alone on purpose: a stamp commit during a collector run can
@@ -149,22 +198,22 @@ if [ "$decision" = "in-flight" ] || [ "$decision" = "api-unreadable" ]; then
 fi
 
 # an idle floor should not commit on every wake: skip when the last stamp is under an hour old and the
-# decision has not changed. A stale decision always commits, because it dispatches.
+# decision has not changed. A dispatching decision always commits, because it acts.
 prev=$(git show "origin/main:$STAMP" 2>/dev/null)
 prev_decision=$(printf '%s' "$prev" | jq -r '.decision // ""' 2>/dev/null)
 prev_checked=$(printf '%s' "$prev" | jq -r '.checked_at // ""' 2>/dev/null)
-prev_epoch=$(printf '%s' "$prev_checked" | jq -Rr 'fromdate? // empty' 2>/dev/null)
-if [ -n "$prev_epoch" ]; then
-  stamp_age=$(( ( $(date -u +%s) - prev_epoch ) / 60 ))
-  if [ "$stamp_age" -lt 60 ] && [ "$prev_decision" = "$decision" ] && [ "$decision" != "stale" ]; then
+prev_stamp_epoch=$(printf '%s' "$prev_checked" | jq -Rr 'fromdate? // empty' 2>/dev/null)
+if [ -n "$prev_stamp_epoch" ]; then
+  stamp_age=$(( ( $(date -u +%s) - prev_stamp_epoch ) / 60 ))
+  if [ "$stamp_age" -lt 60 ] && [ "$prev_decision" = "$decision" ] && [ "$dispatch" != "true" ]; then
     echo "stamp is ${stamp_age}m old and the decision is unchanged ($decision); not committing"
     exit 0
   fi
 fi
 
 started_by=none
-if [ "$decision" = "stale" ]; then
-  line="dispatched $(date -Iseconds) by forms floor, last success $last, ${age_min}m old"
+if [ "$dispatch" = "true" ]; then
+  line="dispatched $(date -Iseconds) by forms floor ($decision), last success $last, ${age_min}m old"
   if [ "$DRY_RUN" = "1" ]; then
     echo "DRY_RUN: would write forms-recheck.trigger: $line"
     if [ -n "${GITHUB_TOKEN:-}" ]; then
@@ -199,10 +248,20 @@ stamp_json=$(cat <<EOF
  "checked_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
  "decision": "$decision",
  "age_minutes": $age_min,
- "window_minutes": $WINDOW_MIN,
+ "cadence_minutes": $CADENCE_MIN,
+ "retry_minutes": $RETRY_MIN,
  "last_success": "$last",
  "runs_in_flight": "$inflight",
- "dispatched": $([ "$decision" = stale ] && echo true || echo false),
+ "attempts_since_success": ${attempts:-0},
+ "last_attempt": {
+  "id": "$prev_id",
+  "created_at": "$prev_created",
+  "status": "$prev_status",
+  "conclusion": "$prev_conclusion",
+  "age_minutes": $prev_age,
+  "url": "$prev_url"
+ },
+ "dispatched": $dispatch,
  "started_by": "$started_by",
  "run_id": "${GITHUB_RUN_ID:-}",
  "run_url": "${GITHUB_RUN_ID:+${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-apdullah111/nursegulf}/actions/runs/$GITHUB_RUN_ID}"
