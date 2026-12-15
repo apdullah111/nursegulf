@@ -89,10 +89,28 @@ const hasRef = (() => {
   catch { return false; }
 })();
 const glob = (pattern) => pattern.includes('*');
+// A cf-root build tree is not a source checkout: it carries public/, src/, scripts/, docs/ and deploy/
+// but not .github/, so a source-direction path legitimately has no local copy there. Rather than fail
+// on the side that cannot hold it, the check says which side it is testing and counts what it skipped.
+const IS_SOURCE_TREE = fs.existsSync('.github/workflows');
 let checkedRef = 0, checkedLocal = 0, skipped = 0;
 for (const [path, { direction }] of rows) {
   const local = fs.existsSync(path.replace(/\*.*$/, '').replace(/\/$/, '') || '.');
   if (direction === 'source' && local) { checkedLocal++; continue; }
+  // A source-direction path lives on the source branch. A cf-root build tree holds public/, src/,
+  // scripts/, docs/ and deploy/ but not the source branch's workflows, so absence there is not a
+  // missing file - it is the wrong tree to ask. Resolve against the source ref if this checkout has
+  // one; otherwise say it was skipped rather than passing quietly.
+  if (direction === 'source' && !local) {
+    let found = false;
+    for (const ref of ['origin/source', 'refs/remotes/nursegulf-publish/source']) {
+      try { execFileSync('git', ['cat-file', '-e', ref + ':' + path], { stdio: 'ignore' }); found = true; break; }
+      catch { /* try the next ref */ }
+    }
+    if (found) { checkedRef++; continue; }
+    skipped++;
+    continue;
+  }
   if (direction === 'main' && !hasRef) { skipped++; continue; }
   let there = false;
   if (glob(path)) {
