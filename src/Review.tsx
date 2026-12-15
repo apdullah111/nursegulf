@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { InHouseNote, PracticeCredit, practiceCreditOf } from './practiceCredit';
-import { Answer, Item, bowtieBuckets, isCorrect, matrixColumns, matrixRows } from './bank';
+import { Answer, Item, bowtieBuckets, isCorrect, keyMissing, matrixColumns, matrixRows } from './bank';
 import { ItemView } from './ItemView';
 import { useItemKeys } from './keys';
 
 /* Question-by-question review after an attempt is submitted.
    Nothing here can run inside the exam: it only receives a finished result. */
 
-type Row = { it: Item; a: Answer; ok: boolean; skipped: boolean };
+type Row = { it: Item; a: Answer; ok: boolean; skipped: boolean; unknown: boolean };
 
 const LETTER = (i: number) => String.fromCharCode(65 + i);
 
@@ -72,7 +72,12 @@ function correctLabels(item: Item, a: Answer): string[] {
   if (item.itemType === 'matrix') {
     const rows = matrixRows(item);
     const cols = matrixColumns(item);
-    return rows.map((r, k) => `${r.label} → ${cols[r.correct] ?? `column ${r.correct + 1}`}${arr(a)[k] === r.correct ? '' : '  (you chose ' + (cols[arr(a)[k]] ?? 'nothing') + ')'}`);
+    return rows.map((r, k) => {
+      const mine = arr(a)[k];
+      const answered = Number.isFinite(mine) && mine >= 0;
+      const tail = !answered ? '  (not answered)' : mine === r.correct ? '' : `  (you chose ${cols[mine] ?? 'nothing'})`;
+      return `${r.label} → ${cols[r.correct] ?? `column ${r.correct + 1}`}${tail}`;
+    });
   }
   if (item.itemType === 'bowtie') {
     return bowtieBuckets(item).map((b) => `${b.name}: ${b.correct.map((i) => item.options[i]).join(' · ')}`);
@@ -89,22 +94,31 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
       items.map((it) => {
         const a = answers[it.id] ?? null;
         const ok = isCorrect(it, a);
-        return { it, a, ok, skipped: a === null || a === undefined };
+        /* A set-type answer that holds no picks is the same state as a blank one: a candidate who
+           selects an option and then clears it has answered nothing, and the screen must not explain
+           a pick that is not there. */
+        const blank = a === null || a === undefined || (Array.isArray(a) && pickedIdx(a).length === 0);
+        return { it, a, ok, skipped: blank, unknown: keyMissing(it) };
       }),
     [items, answers, arrivedKeys],
   );
 
-  const wrong = rows.filter((r) => !r.ok && !r.skipped);
-  const skipped = rows.filter((r) => r.skipped);
-  const right = rows.filter((r) => r.ok);
+  /* Four groups, because there are four states: a question whose key never arrived was not marked,
+     and counting it under "Wrong" would contradict the item, which says "Not marked". It takes
+     precedence over blank and wrong, because that is what its own verdict says. */
+  const unmarked = rows.filter((r) => r.unknown);
+  const wrong = rows.filter((r) => !r.unknown && !r.ok && !r.skipped);
+  const skipped = rows.filter((r) => !r.unknown && r.skipped);
+  const right = rows.filter((r) => !r.unknown && r.ok);
 
-  const [filter, setFilter] = useState<'all' | 'wrong' | 'skipped' | 'right'>('all');
+  const [filter, setFilter] = useState<'all' | 'wrong' | 'skipped' | 'unmarked' | 'right'>('all');
   const order = useMemo<Row[]>(() => {
     if (filter === 'wrong') return wrong;
     if (filter === 'skipped') return skipped;
+    if (filter === 'unmarked') return unmarked;
     if (filter === 'right') return right;
-    return [...wrong, ...skipped, ...right];
-  }, [filter, wrong, skipped, right]);
+    return [...wrong, ...skipped, ...unmarked, ...right];
+  }, [filter, wrong, skipped, unmarked, right]);
 
   const [pos, setPos] = useState(0);
   useEffect(() => { setPos(0); }, [filter]);
@@ -131,7 +145,7 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
     if (c && c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: 'start' });
   };
 
-  const tab = (key: 'all' | 'wrong' | 'skipped' | 'right', label: string, n: number) => (
+  const tab = (key: 'all' | 'wrong' | 'skipped' | 'unmarked' | 'right', label: string, n: number) => (
     <button className={'rv-tab' + (filter === key ? ' on' : '')} onClick={() => setFilter(key)}>
       {label} <b>{n}</b>
     </button>
@@ -150,12 +164,19 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
           {tab('wrong', 'Wrong', wrong.length)}
           {tab('skipped', 'Skipped', skipped.length)}
           {tab('right', 'Correct', right.length)}
+          {unmarked.length > 0 && tab('unmarked', 'Not marked', unmarked.length)}
         </div>
       </div>
 
       {order.length === 0 ? (
         <p className="note" style={{ marginTop: 14 }}>
-          {filter === 'wrong' ? 'Nothing wrong in this attempt.' : filter === 'skipped' ? 'Nothing skipped in this attempt.' : 'Nothing correct in this attempt.'}
+          {filter === 'wrong'
+            ? 'Nothing wrong in this attempt.'
+            : filter === 'skipped'
+              ? 'Nothing skipped in this attempt.'
+              : filter === 'unmarked'
+                ? 'Every question in this attempt was marked.'
+                : 'Nothing correct in this attempt.'}
         </p>
       ) : (
         <>
@@ -165,7 +186,7 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
             </button>
             <span className="rv-count">
               Question&nbsp;<b>{pos + 1}</b>&nbsp;of {order.length}
-              {row && <span className={'pill ' + (row.ok ? 'g' : row.skipped ? 'a' : 'r')} style={{ marginLeft: 10 }}>{row.ok ? 'Correct' : row.skipped ? 'Skipped' : 'Wrong'}</span>}
+              {row && <span className={'pill ' + (row.unknown ? 'a' : row.ok ? 'g' : row.skipped ? 'a' : 'r')} style={{ marginLeft: 10 }}>{row.unknown ? 'Not marked' : row.ok ? 'Correct' : row.skipped ? 'Skipped' : 'Wrong'}</span>}
             </span>
             <button className="rv-step" onClick={() => goTo(pos + 1)} disabled={pos >= order.length - 1} aria-label="Next question">
               Next ›
@@ -176,9 +197,9 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
             {order.map((r, k) => (
               <button
                 key={r.it.id}
-                className={'rv-chip' + (k === pos ? ' cur' : '') + (r.ok ? ' ok' : r.skipped ? ' sk' : ' bad')}
+                className={'rv-chip' + (k === pos ? ' cur' : '') + (r.unknown ? ' sk' : r.ok ? ' ok' : r.skipped ? ' sk' : ' bad')}
                 onClick={() => goTo(k)}
-                title={r.ok ? 'Correct' : r.skipped ? 'Skipped' : 'Wrong'}
+                title={r.unknown ? 'Not marked' : r.ok ? 'Correct' : r.skipped ? 'Skipped' : 'Wrong'}
               >
                 {k + 1}
               </button>
@@ -194,7 +215,7 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
 
 function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: number; title?: string }) {
   useItemKeys([row.it]);
-  const { it, a, ok, skipped } = row;
+  const { it, a, ok, skipped, unknown } = row;
   const picks = pickedLabels(it, a);
   const bad = wrongPicks(it, a);
   const missed = missedKey(it, a);
@@ -208,8 +229,10 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
 
   return (
     <div className="rv-body">
-      <div className={'rv-verdict ' + (ok ? 'ok' : skipped ? 'sk' : 'bad')}>
-        {ok ? (
+      <div className={'rv-verdict ' + (unknown ? 'sk' : ok ? 'ok' : skipped ? 'sk' : 'bad')}>
+        {unknown ? (
+          <b>The answer key for this question did not arrive, so it is not marked. This is not your answer being marked wrong.</b>
+        ) : ok ? (
           <b>You answered this one correctly.</b>
         ) : skipped ? (
           <b>You left this question blank. A blank scores as incorrect.</b>
@@ -223,16 +246,18 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
               <span className="rv-val">{picks.join('  ·  ') || '—'}</span>
             </div>
           )}
-          <div className="rv-line">
-            <span className="rv-tag key">Correct answer</span>
-            <span className="rv-val">{correctLabels(it, a).join('  ·  ')}</span>
-          </div>
+          {!unknown && (
+            <div className="rv-line">
+              <span className="rv-tag key">Correct answer</span>
+              <span className="rv-val">{correctLabels(it, a).join('  ·  ')}</span>
+            </div>
+          )}
         </div>
       </div>
 
-      <ItemView item={it} answer={a} onChange={() => {}} mode="app" disabled reveal letters />
+      <ItemView item={it} answer={a} onChange={() => {}} mode="app" disabled reveal letters hideKeyNotice={unknown} />
 
-      {it.itemType === 'matrix' && (
+      {it.itemType === 'matrix' && !unknown && (
         <div className="rv-why">
           <section className="expl-block rv-rows">
             <h4>Row by row</h4>
@@ -243,13 +268,18 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
                 /* No key, no verdict: a row whose correct column never arrived is reported as
                    unchecked rather than marked wrong. */
                 const known = Number.isFinite(r.correct);
-                const good = known && mine === r.correct;
+                /* A cross is a verdict on an answer, and a row nobody answered has no answer: it
+                   reads "not answered" and carries no mark. */
+                const answered = Number.isFinite(mine) && mine >= 0;
+                const good = known && answered && mine === r.correct;
                 return (
-                  <li key={k} className={known ? (good ? 'ok' : 'bad') : ''}>
+                  <li key={k} className={known && answered ? (good ? 'ok' : 'bad') : ''}>
                     <span className="rv-row-label">{r.label}</span>
-                    <span className="rv-row-pick">{known
-                      ? `${good ? '✓' : '✗'} you: ${cols[mine] ?? 'blank'} · correct: ${cols[r.correct]}`
-                      : 'not checked: the key for this item did not arrive'}</span>
+                    <span className="rv-row-pick">{!known
+                      ? 'not checked: the key for this item did not arrive'
+                      : !answered
+                        ? `not answered · correct: ${cols[r.correct]}`
+                        : `${good ? '✓' : '✗'} you: ${cols[mine] ?? 'blank'} · correct: ${cols[r.correct]}`}</span>
                   </li>
                 );
               })}
@@ -272,7 +302,7 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
         </div>
       )}
 
-      {!ok && it.itemType !== 'matrix' && (
+      {!ok && !unknown && it.itemType !== 'matrix' && (
         <div className="rv-why">
           {bad.some((i) => (it.wrongExplanations[i] || '').trim()) && (
             <section className="expl-block rv-wrong">
@@ -287,7 +317,13 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
               </ul>
             </section>
           )}
-          {bad.length === 0 && (
+          {/* This copy is for the wrong answer whose picks were all part of the key: something was
+              left out, nothing was picked against the key. A blank has no pick at all, so it is not
+              that case - the verdict above already says the question was left blank and the row
+              under it names the correct answer. Before this guard a blank fell through to here and
+              the screen said "Nothing you picked was wrong on its own" under a banner that had just
+              said nothing was picked. */}
+          {bad.length === 0 && !skipped && (
             <section className="expl-block rv-wrong">
               <h4>What went wrong</h4>
               <p>

@@ -24,6 +24,8 @@ type Props = {
   maxSelections?: number;
   /** called when the candidate tries to pick one more than the item allows */
   onMaxHit?: () => void;
+  /** the screen around the item already says the key did not arrive, so do not say it twice */
+  hideKeyNotice?: boolean;
 };
 
 const INSTRUCTION: Record<string, string> = {
@@ -146,7 +148,7 @@ function BowtieDiagram({ children, version }: { children: React.ReactNode; versi
   );
 }
 
-export function ItemView({ item, answer, onChange, mode, reveal, disabled, locked, hideContext, letters, struck = [], onStrike, maxSelections = 0, onMaxHit }: Props) {
+export function ItemView({ item, answer, onChange, mode, reveal, disabled, locked, hideContext, letters, struck = [], onStrike, maxSelections = 0, onMaxHit, hideKeyNotice }: Props) {
   /* The answer key is asked for when the answer is checked, not when the question is drawn: a
      visitor who never answers never asks for it, and a signed-out visitor cannot ask at all. */
   const isCase = !!item.caseId;
@@ -168,7 +170,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
   /* The notice exists for a session whose key genuinely did not arrive. Signed out there is no key
      to arrive and the page already says answering needs an account, so the same sentence there
      describes a lost parcel nobody posted. */
-  const keyNotice = keyMissing && hasSession() && !keyAuthRefused() ? (
+  const keyNotice = keyMissing && !hideKeyNotice && hasSession() && !keyAuthRefused() ? (
     <p className="iv-note iv-nokey">The answer key for this question did not arrive, so it is not graded. This is not your answer being marked wrong.</p>
   ) : null;
   // Any item whose answer is a set keeps its own list. This used to name only sata and bowtie, so a
@@ -464,7 +466,8 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
           </table>
         </div>
         {keyMissing && reveal ? (
-          <p className="iv-note" role="status">This answer could not be checked: the key for this item did not arrive, so nothing here is marked right or wrong. Check your connection and answer it again.</p>
+          /* the review screen states this once above the item, and its reader cannot answer again */
+          hideKeyNotice ? null : <p className="iv-note" role="status">This answer could not be checked: the key for this item did not arrive, so nothing here is marked right or wrong. Check your connection and answer it again.</p>
         ) : (
           <p className="iv-note">Note: each row must have 1 response option selected.</p>
         )}

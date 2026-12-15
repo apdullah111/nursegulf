@@ -1,0 +1,675 @@
+#!/bin/bash
+# Deploy and publish with the served-tree audit as a hard gate, in two phases.
+#
+# The fault this exists for: HTML and hashed assets are separate files, swapped by one push and
+# served per-file through a CDN. A reader who gets the new HTML before the chunk it names is
+# reachable sees a page whose entry 404s. The page's own bootstrap now catches that, but catching a
+# failure is worse than never having one: so the assets go up first, and the HTML that references
+# them only goes up once the new entry chunk answers 200 from the live URL. Old HTML keeps working
+# through the window because the tree retains the previous build's assets.
+#
+# usage: deploy-publish.sh <dist-dir> <tree-dir> <commit-message>
+set -uo pipefail
+DIST=${1:?dist dir}; TREE=${2:?tree dir}; MSG=${3:?commit message}
+URL=git@github.com:apdullah111/nursegulf.git
+
+# One publish at a time. A second invocation exits with a clear line rather than racing the first:
+# two writers to main is what stopped the 17:14 publish between its two pushes.
+exec 9>/tmp/nursegulf-publish.lock
+if ! flock -n 9; then
+  echo "STOPPED: another publish holds /tmp/nursegulf-publish.lock; nothing started." >&2
+  exit 1
+fi
+ATTEMPT=${PUBLISH_ATTEMPT:-1}
+
+# A rejected push means main moved under the publish. Rebase and restart the whole script rather
+# than retrying the push alone: a rebase changes the tree the gates just approved, so the build and
+# every check have to run again on what will actually be pushed. Three attempts, then stop loudly.
+push_main() {
+  what=$1
+  if git push "$URL" HEAD:main; then return 0; fi
+  if [ "$ATTEMPT" -ge 3 ]; then
+    echo "STOPPED: the $what push was rejected on attempt $ATTEMPT of 3 and main keeps moving." >&2
+    git log --oneline -3 >&2
+    return 1
+  fi
+  echo "== the $what push was rejected; attempt $ATTEMPT of 3. Rebasing on origin/main and restarting so the gates re-run." >&2
+  git fetch -q "$URL" main || { echo "STOPPED: could not fetch main after a rejected $what push." >&2; return 1; }
+  git rebase FETCH_HEAD || { echo "STOPPED: could not rebase the deploy tree onto main; nothing pushed." >&2; return 1; }
+  exec 9>&-
+  PUBLISH_ATTEMPT=$((ATTEMPT + 1)) exec bash "$0" "$DIST" "$TREE" "$MSG"
+  return 1
+}
+SITE=https://apdullah111.github.io/nursegulf
+POLL_TRIES=${POLL_TRIES:-60}
+POLL_WAIT=${POLL_WAIT:-5}
+export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nursegulf_pages -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+
+# Every publish names the source commit it was built from, and that name is a claim a reader can
+# check. A publish whose message omits it leaves provenance unbound, and nothing downstream says so:
+# the check goes quiet and looks healthy. So the message must END with "(source <sha>)". The assets
+# companion commit is this same message with " (assets)" appended, so it carries the name too.
+if ! printf '%s' "$MSG" | grep -Eq '\(source [0-9a-f]{7,40}\)[[:space:]]*$'; then
+  echo "STOPPED: the commit message does not end with the source commit it was built from." >&2
+  echo "         Write it as '<what changed> (source <sha>)', e.g. '... (source 74f7d884)'." >&2
+  echo "         Nothing fetched, nothing committed, nothing pushed." >&2
+  exit 1
+fi
+
+# Nothing publishes unless CI says the source it was built from is green.
+#
+# The deploy pushes straight to main, and GitHub Pages deploys from main, so the "build and smoke"
+# job on the source branch gates nothing on its own: a commit whose build:site fails can still reach
+# a reader, and did on 9 December. The gate belongs where the publish happens, and it fails closed.
+# A run that has not appeared yet, a conclusion that is anything but success, an API that will not
+# answer, and a wait that runs out all stop the publish rather than pass it. "No answer yet" is not
+# a pass; that is the same defect as a check that cannot fail, in a new place.
+SRC=$(printf '%s' "$MSG" | sed -n 's/.*(source \([0-9a-f]\{7,40\}\))[[:space:]]*$/\1/p')
+if [ -z "$SRC" ]; then
+  echo "STOPPED: could not read the source sha out of the message. Nothing committed, nothing pushed." >&2
+  exit 1
+fi
+# The head_sha query parameter only matches a full 40-character sha, and a publish names the short
+# one, so the list is filtered on the branch and matched on the prefix here. A query that silently
+# returns nothing because the sha was short is the same "no answer reads as a pass" defect.
+API="https://api.github.com/repos/apdullah111/nursegulf/actions/runs?branch=source&per_page=100"
+CI_TRIES=${CI_TRIES:-40}
+CI_SECS=${CI_SECS:-15}
+
+# Pre-flight. An unauthenticated caller gets 60 Actions requests an hour, and a spent allowance
+# answers 403. Reading the allowance first and waiting out the reset is honest; spending forty
+# attempts against a 403 is not, because every one of them reads as "no run yet" and sends whoever
+# looks at the log hunting a broken build that does not exist. A token would raise the ceiling to
+# 5,000 an hour and is the better fix when one is available.
+rl=$(curl -sS --max-time 20 -H 'Accept: application/vnd.github+json' \
+      https://api.github.com/rate_limit 2>/dev/null | python3 -c '
+import json, sys
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    print("")
+    raise SystemExit
+c = d.get("resources", {}).get("core", {})
+print("%s %s" % (c.get("remaining", ""), c.get("reset", "")))
+' 2>/dev/null)
+rl_remaining=${rl%% *}
+rl_reset=${rl##* }
+if [ -n "$rl_remaining" ] && [ "$rl_remaining" = "0" ]; then
+  rl_wait=$(( ${rl_reset:-0} - $(date +%s) + 5 ))
+  [ "$rl_wait" -lt 5 ] && rl_wait=5
+  echo "== ci gate: the anonymous Actions allowance is spent (0 of 60 left); waiting ${rl_wait}s for the reset at $(date -d @${rl_reset:-0} '+%H:%M:%S' 2>/dev/null)"
+  sleep "$rl_wait"
+fi
+
+ci_conclusion=""
+for i in $(seq 1 "$CI_TRIES"); do
+  code=$(curl -sS --max-time 20 -H 'Accept: application/vnd.github+json' \
+           -o /tmp/ci-body.$$ -D /tmp/ci-head.$$ -w '%{http_code}' "$API" 2>/dev/null)
+  body=$(cat /tmp/ci-body.$$ 2>/dev/null)
+  if [ "$code" = "403" ] || [ "$code" = "429" ]; then
+    rl_left=$(grep -i '^x-ratelimit-remaining:' /tmp/ci-head.$$ | tr -d '\r' | awk '{print $2}')
+    rl_at=$(grep -i '^x-ratelimit-reset:' /tmp/ci-head.$$ | tr -d '\r' | awk '{print $2}')
+    echo "STOPPED: the Actions API answered $code, so the gate has no trustworthy answer." >&2
+    echo "         rate limit: ${rl_left:-unknown} left, reset at $(date -d @${rl_at:-0} '+%H:%M:%S' 2>/dev/null || echo unknown)." >&2
+    echo "         Nothing committed, nothing pushed. Publish again after the reset." >&2
+    rm -f /tmp/ci-body.$$ /tmp/ci-head.$$
+    exit 1
+  fi
+  if [ -n "$body" ] && [ "$code" = "200" ]; then
+    ci_conclusion=$(printf '%s' "$body" | python3 -c '
+import json, sys
+sha = sys.argv[1]
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    print("")
+    raise SystemExit
+runs = [r for r in d.get("workflow_runs", [])
+        if r.get("name") == "build and smoke" and str(r.get("head_sha", "")).startswith(sha)]
+done = [r for r in runs if r.get("status") == "completed"]
+if done:
+    print(done[0].get("conclusion") or "null")
+' "$SRC" 2>/dev/null)
+    case "$ci_conclusion" in
+      success)
+        echo "== ci gate: build and smoke on $SRC is success"
+        break
+        ;;
+      "")
+        echo "  ci gate: waiting for a completed build and smoke run on $SRC ($i/$CI_TRIES)"
+        ;;
+      *)
+        echo "STOPPED: CI for source $SRC concluded '$ci_conclusion', not success." >&2
+        echo "         Nothing committed, nothing pushed. Fix the build, push, then publish again." >&2
+        exit 1
+        ;;
+    esac
+  else
+    echo "  ci gate: no usable answer from the Actions API (http ${code:-none}, $i/$CI_TRIES)"
+  fi
+  sleep "$CI_SECS"
+done
+rm -f /tmp/ci-body.$$ /tmp/ci-head.$$
+if [ "$ci_conclusion" != "success" ]; then
+  echo "STOPPED: no completed successful build and smoke run for source $SRC after $((CI_TRIES * CI_SECS))s." >&2
+  echo "         An unanswered gate is not a pass. Nothing committed, nothing pushed." >&2
+  exit 1
+fi
+
+# The tree is a checkout of main, and main is not written only by this script: the forms and documents
+# collectors commit their own output there on a schedule, straight to main, without touching source.
+# A tree that has fallen behind still builds and still commits, and then the push is rejected - a green
+# build that published nothing, with every status line looking successful until the last one. So fetch
+# first and take the fast-forward while the tree is still clean, before rsync writes the build over it.
+# When the histories have diverged the only ways past are a merge or a force, and neither belongs to a
+# deploy: refuse, say why, and leave the tree exactly as it was.
+(
+  cd "$TREE" || exit 1
+  git fetch -q "$URL" main || { echo "STOPPED: could not fetch main. Nothing committed, nothing pushed." >&2; exit 1; }
+  behind=$(git rev-list --count HEAD..FETCH_HEAD 2>/dev/null || echo 0)
+  ahead=$(git rev-list --count FETCH_HEAD..HEAD 2>/dev/null || echo 0)
+  if [ "$behind" -gt 0 ] && [ "$ahead" -gt 0 ]; then
+    echo "STOPPED: the deploy tree has diverged from origin/main ($behind behind, $ahead ahead)." >&2
+    echo "         Refusing to publish: a merge or a force is a person's decision, not a deploy's." >&2
+    echo "         Nothing committed, nothing pushed. Reconcile the tree, then run again." >&2
+    exit 1
+  fi
+  if [ "$behind" -gt 0 ]; then
+    if ! git merge --ff-only -q FETCH_HEAD; then
+      echo "STOPPED: could not fast-forward the deploy tree to origin/main. Nothing committed, nothing pushed." >&2
+      exit 1
+    fi
+    echo "== deploy tree was $behind commit(s) behind main; fast-forwarded to $(git log --oneline -1)"
+  fi
+  # The liveness gate, before anything is built or pushed. It reads the stamps the scheduled jobs
+  # write on main, which is why it runs after the fast-forward above: a stale clone judges an old
+  # state. There is no --force and no warn-only mode on purpose - a gate that can be muted gets muted.
+  if ! python3 scripts/liveness_gate.py --root "$PWD"; then
+    echo "STOPPED: the liveness gate refused this publish; the jobs it named have not proved they are alive. Nothing built, nothing pushed." >&2
+    exit 1
+  fi
+) || exit 1
+
+# The answer key must not be published. On 14 December a publish shipped a dist built before
+# strip-bank-exports ran and the 126 bank batch files - correct_index and explanations_wrong for
+# every item - were downloadable from github.io for 46 minutes. The files were removed by hand
+# twice and nearly restored twice, so the absence is asserted here, before anything is built or
+# pushed, and again by the hourly surface check on the served hosts.
+if ! node /downloads/pub/scripts/check-bank-batches-absent.mjs --root "$DIST" --offline >/dev/null 2>&1; then
+  echo "STOPPED: the dist about to be published carries bank batch files. Run scripts/strip-bank-exports.mjs on the build first." >&2
+  node /downloads/pub/scripts/check-bank-batches-absent.mjs --root "$DIST" --offline >&2 || true
+  exit 1
+fi
+if ! node /downloads/pub/scripts/check-bank-batches-absent.mjs --root "$TREE" --offline >/dev/null 2>&1; then
+  echo "STOPPED: the deploy tree already carries bank batch files; a publish must not be the thing that ships them." >&2
+  node /downloads/pub/scripts/check-bank-batches-absent.mjs --root "$TREE" --offline >&2 || true
+  exit 1
+fi
+
+# /forms/ is rendered on main by forms-recheck.yml and committed there; the build's copy in dist comes
+# from the source tree, which that sweep never writes. So a publish that ships the build's page silently
+# replaces the collector's with an older one, and the page then claims a cadence it has not kept - which
+# is what pages.dev did for a day. Take main's page into dist BEFORE the rsync, because the rsync
+# refuses a tree naming an asset the build does not carry, and the source tree's page names a
+# stylesheet hash no build produced. Keep this build's stylesheet, the one thing in the page the build
+# owns. Fails closed if either side does not name exactly one site stylesheet.
+if git -C "$TREE" show HEAD:forms/index.html > /tmp/pub-forms-main.$$ 2>/dev/null && [ -f "$DIST/forms/index.html" ]; then
+  if ! python3 - /tmp/pub-forms-main.$$ "$DIST/forms/index.html" "$DIST/index.html" <<'FORMS'
+import re, sys
+page_path, dist_path, home_path = sys.argv[1], sys.argv[2], sys.argv[3]
+pat = re.compile(r'/nursegulf/assets/index-[A-Za-z0-9_-]+\.css')
+page = open(page_path, encoding='utf-8').read()
+# The stylesheet this build actually wrote is the one its own home page names; the page in dist is
+# itself a copy of the source tree's and can name a hash no build produced.
+new = pat.findall(open(home_path, encoding='utf-8').read())
+old = pat.findall(page)
+if len(old) != 1 or len(new) != 1:
+    sys.exit('forms page: main names %d site stylesheet(s), this build names %d' % (len(old), len(new)))
+if not re.search(r'<tr', page):
+    sys.exit('forms page: main\'s page carries no document rows')
+open(page_path, 'w', encoding='utf-8').write(page.replace(old[0], new[0]))
+FORMS
+  then
+    echo "STOPPED: could not take main's forms page into this build: see the line above" >&2
+    rm -f /tmp/pub-forms-main.$$
+    exit 1
+  fi
+  cp /tmp/pub-forms-main.$$ "$DIST/forms/index.html"
+  echo "     forms/index.html: taken from main - $(grep -o 'last sweep[^<]*' "$DIST/forms/index.html" | head -1)"
+  rm -f /tmp/pub-forms-main.$$
+else
+  echo "     forms/index.html: main has no copy or the build has none - leaving the build's in place"
+fi
+
+# /documents/ used to be stamped here from main's manifest, on the theory that the prerendered page
+# could name a sweep older than the manifest served beside it. That was wrong about which value is
+# the sweep: the manifest's probe_at is the EMIT clock (06:39:33 on 15 December), while the newest
+# probe finished at 06:38:43, and scripts/documents-bundle.mjs already refuses an untrusted probe_at
+# for exactly that reason - it uses the manifest value only when the manifest carries probe_source,
+# and otherwise falls back to the newest last_probe in documents/state.json. Forcing the manifest
+# value here bypassed that rule and made github.io the host that printed the wrong minute while
+# pages.dev printed the right one. The page's sentence promises the newest COMPLETED sweep, so the
+# bundle's own value is the one to publish, and no publish-side override belongs here.
+# Verified 15 December: with the override in place github.io printed 06:39 and pages.dev 06:38.
+
+bash /downloads/nightly/deploy-rsync.sh "$DIST" "$TREE"
+status=$?
+if [ "$status" -ne 0 ]; then
+  echo "STOPPED: deploy-rsync exited $status. Nothing committed, nothing pushed." >&2
+  exit "$status"
+fi
+
+bash /downloads/nightly/prune-assets.sh "$TREE"
+prune_status=$?
+if [ "$prune_status" -ne 0 ]; then
+  echo "STOPPED: prune-assets exited $prune_status. Nothing committed, nothing pushed." >&2
+  exit "$prune_status"
+fi
+
+cd "$TREE" || exit 1
+
+# The phases below are an ordering, not a set of steps that can be run in any order: the page may
+# reach main only after the chunk it names answers 200 from the live site. On 12 December a rejected
+# pages push restarted this script from the top, and the restarted run carried the previous attempt's
+# page commit into the assets push - so the HTML went up before its chunk was live, and phase two
+# then found nothing to publish. It ended correct only because the two happened to finish in the
+# right order. So the tree is unwound onto main here, before anything is committed: whatever a
+# previous attempt left on the branch cannot ride along with the assets.
+if ! git fetch -q "$URL" main; then
+  echo "STOPPED: could not fetch main before the phases; nothing committed, nothing pushed." >&2
+  exit 1
+fi
+if ! git diff --quiet FETCH_HEAD -- '*.html'; then
+  # The HTML always differs from main's on a build that stamps its feeds, so the interesting case is
+  # the branch, not the working tree: commits already sitting on it are what a previous attempt left
+  # behind, and those are what used to ride along inside the assets push.
+  carried=$(git rev-list --count FETCH_HEAD..HEAD 2>/dev/null || echo 0)
+  if [ "$carried" != "0" ]; then
+    echo "== the tree carried $carried commit(s) that are not on main (a previous attempt's); unwinding onto main so the assets commit cannot carry HTML"
+  fi
+fi
+git reset -q --soft FETCH_HEAD || { echo "STOPPED: could not unwind the tree onto main; nothing committed." >&2; exit 1; }
+git reset -q -- '*.html' || true
+
+# What main serves now, and what this build would replace it with. Both are read here, before any
+# commit, so the phases can be checked against them afterwards rather than assumed.
+this_entry=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' "$DIST/index.html" | head -1)
+pre_entry=$(git show FETCH_HEAD:index.html 2>/dev/null | grep -o 'assets/index-[A-Za-z0-9_-]*\.js' | head -1)
+page_change=0
+if [ -n "$this_entry" ] && [ "$this_entry" != "$pre_entry" ]; then page_change=1; fi
+
+# Collector-owned output, taken from origin/main instead of from the build.
+#
+# documents/ and forms/ are written by two bots that commit straight to main, and the build copies
+# them out of source, which keeps its own older copy. So a publish would carry yesterday's manifests
+# over today's quarantines and silently undo a bot: that is how a page came to link a file the
+# collector had already withdrawn. These paths are the bots' to own. After rsync has laid the build
+# down, put main's version back and say which files that rescued.
+# Data only. The two generated HTML pages are NOT taken from main: the build rewrites their asset
+# references to this build's entry chunk, so restoring main's copy would leave /documents/ and /forms/
+# pointing at the previous bundle while every other page moved on - the page still loads, on old code,
+# and the day prune-assets drops that bundle it stops loading at all.
+# Collector-owned paths are declared in ONE file, deploy/ownership.txt in the source tree, and
+# read here. They used to be a literal on this line, and on 13 December that literal was one group
+# short: documents/ and forms/ were protected, the three feeds were not, and a publish shipped a dist
+# built an hour earlier over the collector's fresher feed on main. Read, not repeated: a path is
+# collector-owned everywhere or not at all.
+# ONE READER. deploy/ownership.txt is the only place a direction is written down, and
+# scripts/ownership.mjs is the only thing that reads it, so a direction cannot land in one publisher
+# and miss another. This half needs two things from it: every protect path (what a publish may not
+# commit) and, inside that set, the carry! paths - "main is the only copy, always taken, never
+# compared" - which the loop below branches on. The `!` and `?` prefixes this used to strip are gone
+# with the list that carried them; direction and role say the same thing in one place now.
+OWNERSHIP_FILE="${OWNERSHIP_FILE:-/downloads/pub/deploy/ownership.txt}"
+if [ ! -f "$OWNERSHIP_FILE" ]; then
+  echo "STOPPED: $OWNERSHIP_FILE is missing, so the publish cannot tell which paths the collectors own." >&2
+  exit 1
+fi
+BOT_PATHS=$( { ( cd /downloads/pub && node scripts/ownership.mjs --paths protect-plain);
+                ( cd /downloads/pub && node scripts/ownership.mjs --paths carry! | sed 's/^/!/' ); } \
+             | sed 's:/\*$:/:' | tr '\n' ' ' )
+if [ -z "$BOT_PATHS" ]; then
+  echo "STOPPED: $OWNERSHIP_FILE lists no protect path." >&2
+  exit 1
+fi
+# A publish that does not rebuild ships whatever dist happens to hold, and dist holds collector-owned
+# data as well as the bundle. On 13 December 2026 three workflow-only publishes shipped a dist built at
+# 14:24 and wrote 14:25's courses feed over the collector's 15:33 one on main, silently. So this step
+# does not restore blindly: it compares each collector-owned path, prints both stamps when they differ,
+# and takes origin/main's copy. Blind restore is right when the list is right and silent when it is
+# wrong; comparing is right either way, and the print is what shows a human the list drifting.
+# The comparison itself lives in scripts/collector-feed-compare.py, in the source tree, so the publisher
+# and the feeds carry job use one implementation and one self-test rather than two that drift. It is
+# read from the same tree deploy/ownership.txt comes from. On 14 December a stamp-only comparison
+# here called a 125-row courses feed and a 119-row one "identical" because both carried the same
+# generated_at; the bytes are what decide that, and the stamp only decides direction.
+COLLECTOR_COMPARE="${COLLECTOR_COMPARE:-/downloads/pub/scripts/collector-feed-compare.py}"
+if [ ! -f "$COLLECTOR_COMPARE" ]; then
+  echo "STOPPED: $COLLECTOR_COMPARE is missing, so the publish cannot compare a collector-owned file with main's." >&2
+  exit 1
+fi
+DISTBUILD=$(stat -c %y dist/index.html 2>/dev/null | cut -c1-19); echo "== dist build: ${DISTBUILD:-unreadable} (a publish that does not rebuild ships this build's files)"
+# Collector-owned files are compared against main and may only move forwards. This went through three
+# shapes on 13 December and only the third is safe, so the history matters to whoever reads it next:
+#   1. restore blindly from main - right when the list is right, silent when it is wrong;
+#   2. newest of tree, main and cf-root - clever, and it picked an older file because a fetch inside the
+#      block rewrote FETCH_HEAD and every "main" comparison was really reading cf-root;
+#   3. this: capture MAIN_SHA first, compare the build's copy against main's only, take main's when it is
+#      newer, keep the build's when it is newer, print both stamps either way. cf-root is not consulted.
+# MAIN_SHA, not FETCH_HEAD: the cf-root fetch below rewrites FETCH_HEAD, and on 13 December that made
+# every "compare against main" read cf-root instead - which is how a publish wrote a 10:54:55 manifest
+# over main's 12:01:15 one while the code looked like it was protecting it.
+MAIN_SHA=$(git rev-parse FETCH_HEAD)
+# No 2>>"$LOG" here: this script has no LOG variable (the caller redirects its output), and under
+# set -u the expansion failed, so every publish on 13 December printed "could not refresh cf-root"
+# while the fetch had never run. The fetch is not needed for the decision - cf-root is deliberately
+# out of it - but a failure here should be visible rather than manufactured, so stderr goes where
+# the rest of the script's stderr goes.
+if ! git fetch -q "$URL" cf-root:refs/remotes/origin/cf-root; then
+  echo "     note: could not refresh cf-root; the comparison uses main and the tree only"
+fi
+# Monotonic: a collector-owned file may only move forwards, and the BYTES decide whether it moved at all.
+# The stamp is not the file: equal stamps on two different files is exactly what 14 December produced,
+# and a comparison that starts with the stamp calls that "identical". So each pair goes through
+# scripts/collector-feed-compare.py, which hashes both copies first and only falls back to the stamp to
+# pick a direction when the bytes differ. When the bytes differ and the stamps do not separate them, it
+# says no-direction: main's copy is taken (a publish cannot undo a collector) and the line says so
+# loudly, because a collector file whose content and stamp disagree is a fact someone should look at.
+# Nothing here is "newest of three", because a rule that can pick an older file is not a rule.
+subs=0
+nodir=0
+considered=0
+taken_names=""; identical_names=""; compared_names=""
+for p in $BOT_PATHS; do
+  # The one list is read by both publishers, so a line may carry a marker: ! is main-only (always
+  # taken, never compared) and ? is optional. A trailing / is a directory rule: the rsync excludes it
+  # through deploy-excludes.txt, and there is nothing to compare file by file here.
+  only=0
+  case "$p" in '!'*) only=1; p=${p#!} ;; '?'*) p=${p#?} ;; esac
+  case "$p" in
+    */) echo "     $p: directory rule - excluded from the rsync, nothing to compare file by file"; continue ;;
+  esac
+  considered=$((considered + 1))
+  compared_names="$compared_names $p"
+  if ! git cat-file -e "$MAIN_SHA:$p" 2>/dev/null; then
+    # Missing on main is not older than main. Two cases and both are printed, because "no output" and
+    # "nothing considered" are the same thing to a reader and they are not the same thing: a path the
+    # build carries and main does not is a new collector file being published for the first time, and it
+    # is kept; a path neither side has is simply absent and nothing is deleted.
+    if [ -e "$p" ]; then
+      echo "     $p: main has no copy, the build does - keeping the build's (new file, nothing to compare)"
+    else
+      echo "     $p: neither main nor the build carries it - nothing to do, nothing deleted"
+    fi
+    continue
+  fi
+  git show "$MAIN_SHA:$p" > /tmp/main-copy.$$ 2>/dev/null || { echo "     $p: could not read main's copy - leaving the build's in place"; rm -f /tmp/main-copy.$$; continue; }
+  if [ ! -f "$p" ]; then
+    echo "     $p: main has it and the build does not - taking main's (a publish does not delete a collector file)"
+    git checkout -q "$MAIN_SHA" -- "$p" || { echo "STOPPED: could not take $p from main. Nothing committed, nothing pushed." >&2; exit 1; }
+    subs=$((subs + 1))
+    rm -f /tmp/main-copy.$$
+    continue
+  fi
+  if [ "$only" = "1" ]; then
+    if cmp -s /tmp/main-copy.$$ "$p"; then
+      echo "     $p: main is the only copy and the build's bytes already match it - nothing to carry"
+      identical_names="$identical_names $p"
+    else
+      echo "     $p: main is the only copy - the build carries a stale mirror of it, taking main's"
+      git checkout -q "$MAIN_SHA" -- "$p" || { echo "STOPPED: could not take $p from main. Nothing committed, nothing pushed." >&2; exit 1; }
+      subs=$((subs + 1)); taken_names="$taken_names $p"
+    fi
+    rm -f /tmp/main-copy.$$
+    continue
+  fi
+  line=$(python3 "$COLLECTOR_COMPARE" "$p" /tmp/main-copy.$$)
+  verdict=${line%% *}; rest=${line#* }
+  set -- $rest
+  osha=$1; tsha=$2; ostamp=$3; tstamp=$4; obytes=$5; tbytes=$6
+  case "$verdict" in
+    identical)
+      echo "     $p: identical bytes (sha ${osha}, ${obytes} B) - nothing to carry, whatever the stamps say"
+      identical_names="$identical_names $p"
+      ;;
+    take-theirs)
+      echo "     $p: the bytes differ (build ${osha} ${obytes} B stamped ${ostamp}, main ${tsha} ${tbytes} B stamped ${tstamp}) - main is newer, taking main's copy"
+      git checkout -q "$MAIN_SHA" -- "$p" || { echo "STOPPED: could not take $p from main. Nothing committed, nothing pushed." >&2; exit 1; }
+      subs=$((subs + 1)); taken_names="$taken_names $p"
+      ;;
+    keep-ours)
+      echo "     $p: the bytes differ (build ${osha} ${obytes} B stamped ${ostamp}, main ${tsha} ${tbytes} B stamped ${tstamp}) - the build is newer, keeping it"
+      ;;
+    no-direction)
+      echo "     $p: THE BYTES DIFFER AND THE STAMPS DO NOT SAY WHICH IS NEWER (build ${osha} ${obytes} B stamped ${ostamp}, main ${tsha} ${tbytes} B stamped ${tstamp}) - taking main's, a publish cannot undo a collector. This pair wants a look: a collector file whose content and stamp disagree."
+      git checkout -q "$MAIN_SHA" -- "$p" || { echo "STOPPED: could not take $p from main. Nothing committed, nothing pushed." >&2; exit 1; }
+      subs=$((subs + 1)); taken_names="$taken_names $p"
+      nodir=$((nodir + 1))
+      ;;
+    *)
+      echo "STOPPED: could not compare $p with main's copy (verdict '${verdict:-none}'). Nothing committed, nothing pushed." >&2
+      rm -f /tmp/main-copy.$$
+      exit 1
+      ;;
+  esac
+  rm -f /tmp/main-copy.$$
+done
+echo "== collector-owned paths: $considered considered, $subs taken from main, $nodir of those with no stamp direction (every file above has a line)"
+echo "   compared:${compared_names:- none}"
+echo "   took from main:${taken_names:- none}"
+echo "   already identical:${identical_names:- none}"
+
+# The page's inline copy of the courses feed is written by the BUILD (scripts/courses-inline.mjs, from
+# prerender). A publish ships a dist it did not rebuild, and the courses sweep re-stamps the feed on
+# main between publishes, so main's page can carry a tag older than main's own feed. On 14 December the
+# page's copy was stamped 03:35:34 while the feed was stamped 07:33:38: the same 125 rows, so nothing
+# was wrong yet, and a course pruned from the feed would have stayed on offer to a crawler until the
+# next publish - silently, with no error and no network request. So the publish re-derives the tag from
+# the feed it is actually shipping, in the tree it is about to commit. One function, one input, and the
+# last writer is the one that knows both.
+if [ -f "$TREE/courses/index.html" ] && [ -f "$TREE/courses/index.json" ]; then
+  if ! EMBED=$(node /downloads/pub/scripts/courses-inline.mjs --tree "$TREE" 2>&1); then
+    echo "STOPPED: could not rebuild the page's inline courses tag from the feed being published: $EMBED" >&2
+    exit 1
+  fi
+  echo "     $EMBED"
+fi
+
+
+# The served marker, so github.io says which source built it. pages.dev has carried one since the
+# cf-root publisher started writing it; github.io carried nothing, which meant that for one of the
+# two hosts the only evidence the two run the same build was a content comparison with a base-path
+# normalising step that had to be trusted. A fact we rely on should be recorded by both sides.
+[ -n "${SRC:-}" ] || { echo "STOPPED: no source sha in the commit message, so the deploy marker would name nothing. Nothing committed, nothing pushed." >&2; exit 1; }
+python3 - "$PWD/deploy-source.json" "$SRC" <<'MARKER' || { echo "STOPPED: could not write the deploy-source marker. Nothing committed, nothing pushed." >&2; exit 1; }
+import json, sys, datetime
+path, source = sys.argv[1], sys.argv[2]
+json.dump({
+    "source": source,
+    "written_at": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
+    "host": "github.io",
+    "written_by": "deploy-publish.sh",
+}, open(path, "w", encoding="utf-8"), indent=2, sort_keys=True)
+MARKER
+echo "== deploy-source.json names source ${SRC:0:10} for github.io"
+
+git add -A
+
+# Phase one: everything that is not HTML. The pages still name the previous build's chunks, which
+# are still in the tree, so nothing a reader can load is broken by this commit.
+git reset -q -- '*.html' 2>/dev/null || true
+if git diff --cached --quiet; then
+  echo "== phase 1: no non-HTML change to publish"
+else
+  git -c user.name="Instinct" -c user.email="instinct@localhost" commit -q -m "$MSG (assets)"
+  commit_status=$?
+  if [ "$commit_status" -ne 0 ]; then
+    echo "STOPPED: the assets commit failed. Nothing pushed." >&2
+    exit "$commit_status"
+  fi
+  push_main assets || { echo "STOPPED: the assets push failed." >&2; exit 1; }
+  echo "PUBLISHED (assets): $(git log --oneline -1)"
+fi
+
+# The ordering is checked, not assumed. A page change is pending (page_change). If main now names this
+# build's entry chunk, the HTML went up with the assets commit and the wait below would be measuring a
+# page that is already live: the one state this script must never carry on from.
+if ! git fetch -q "$URL" main; then
+  echo "STOPPED: could not re-read main after the assets push, so the ordering cannot be checked. Nothing more pushed." >&2
+  exit 1
+fi
+post_entry=$(git show FETCH_HEAD:index.html 2>/dev/null | grep -o 'assets/index-[A-Za-z0-9_-]*\.js' | head -1)
+if [ "$page_change" = "1" ] && [ "$post_entry" = "$this_entry" ]; then
+  echo "STOPPED: main named $pre_entry before this publish and now names $this_entry, while the pages are still unpushed: the HTML reached main with the assets and its chunk was never waited for. The phases ran out of order; nothing more pushed." >&2
+  exit 1
+fi
+
+# Wait for the entry chunk this build's HTML names to answer from the live site. If it never does,
+# the HTML stays where it is: the site keeps serving the previous build, which is intact, instead
+# of switching to a page whose script is not there.
+entry=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' "$DIST/index.html" | head -1)
+if [ -n "$entry" ]; then
+  ok=0
+  for i in $(seq 1 "$POLL_TRIES"); do
+    code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/$entry?p=$i" || echo 000)
+    if [ "$code" = "200" ]; then ok=1; echo "== entry live: $entry answered 200 on try $i"; break; fi
+    sleep "$POLL_WAIT"
+  done
+  if [ "$ok" -ne 1 ]; then
+    echo "STOPPED: $entry did not answer 200 from $SITE; the HTML was not pushed." >&2
+    exit 1
+  fi
+else
+  echo "== no entry chunk in dist/index.html; nothing to wait for"
+fi
+
+# ---- every asset the new HTML names must already be served ---------------------------------------
+# 12 December 2026: this script waited for the entry chunk and for nothing else. At 15:58:27Z
+# /nursegulf/assets/index-raGXlV7O.css answered 404 with the 27,457-byte SPA fallback page as its
+# body, while the HTML that named it was already reachable; twenty seconds later the same URL
+# answered 200 text/css at 346,682 bytes. A reader in that window got an unstyled page, and
+# max-age=600 on the 404 keeps it that way for ten minutes after the asset lands. So the HTML may
+# only become reachable once every stylesheet and module script its head names answers with the
+# bytes the tag asked for. The gap was exactly one asset wide, and this is the wait that closes it.
+HEADS="$TREE/scripts/check-head-assets.mjs"
+HEAD_ALLOW="$TREE/scripts/head-asset-allowlist.json"
+if [ ! -f "$HEADS" ]; then
+  echo "STOPPED: no head-asset checker at $HEADS, so this publish cannot prove the pages it is about to push are renderable. Nothing pushed." >&2
+  echo "         The checker and its allowlist live in scripts/ on source; a publish whose tree is missing them is a tree that lost a file, not a check to skip." >&2
+  exit 1
+fi
+HEAD_PAGES=/tmp/head-pages.$$
+find "$DIST" -name '*.html' > "$HEAD_PAGES"
+if ! node "$HEADS" --base "$SITE" --dist-root "$DIST" --html-list "$HEAD_PAGES" \
+     --allowlist "$HEAD_ALLOW" --sitemap "$DIST/sitemap.xml" --wait 120; then
+  rm -f "$HEAD_PAGES"
+  echo "STOPPED: a page about to be published names an asset that is not being served yet, or names none at all. The HTML was not pushed; the pages in the tree are unchanged." >&2
+  exit 1
+fi
+rm -f "$HEAD_PAGES"
+
+# Phase two: the pages.
+git add -A
+if git diff --cached --quiet; then
+  # Nothing to stage while the pages still differ from main's means the page change went out somewhere
+  # else - the assets commit, or an earlier attempt. That is the out-of-order state, and it must be
+  # loud rather than a line that reads like a quiet publish.
+  if [ "$page_change" = "1" ]; then
+    echo "STOPPED: the pages differ from main's but nothing is staged for them, so the page change reached main by another path. Nothing more pushed." >&2
+    exit 1
+  fi
+  echo "== phase 2: no page change to publish"
+else
+  git -c user.name="Instinct" -c user.email="instinct@localhost" commit -q -m "$MSG"
+  commit_status=$?
+  if [ "$commit_status" -ne 0 ]; then
+    echo "STOPPED: the pages commit failed. Nothing pushed." >&2
+    exit "$commit_status"
+  fi
+  push_main pages || { echo "STOPPED: the pages push failed." >&2; exit 1; }
+  echo "PUBLISHED (pages): $(git log --oneline -1)"
+fi
+
+# ---- the site has to answer for the tree -------------------------------------------------------
+# A page deleted from the tree can keep answering 200 from an edge copy the origin no longer has.
+# The only test is the same URL twice: as written, and with a query string the edge has never seen.
+# The retired ids are probed by name because they are absent from the sitemap, so a crawl of the
+# sitemap alone would call a stale site clean. The two classes are not the same claim: a published
+# path answering differently blocks the publish; a withdrawn path still answering from a stale edge
+# copy is reported and does not, because that copy can be one we have no lever to clear and blocking
+# every publish on it would stop the site improving until the host changes.
+PROBE=/downloads/nightly/check-served-probe.mjs
+RETIRED=/downloads/nightly/retired-ids.txt
+if [ -f "$PROBE" ]; then
+  probe_ok=0
+  for i in 1 2 3 4 5 6; do
+    if node "$PROBE" --base "$SITE" --sitemap --retired-file "$RETIRED"; then probe_ok=1; break; fi
+    echo "== served probe disagreed on try $i; re-probing in 20s"
+    sleep 20
+  done
+  if [ "$probe_ok" -ne 1 ]; then
+    echo "STOPPED: the served site does not answer for the tree; the paths are named above." >&2
+    exit 1
+  fi
+else
+  echo "== no served probe at $PROBE; this publish was not gated on the site answering"
+fi
+
+# ---- phase three: the pages.dev origin ----------------------------------------------------------
+# pages.dev is built by Cloudflare from the cf-root branch. That is a different ref, not a second
+# host of the same one: writing main alone reaches github.io and leaves the main site on an older
+# generation, which is how a week of green same-generation checks compared two hosts while only one
+# of them was being written. Same source commit, same subject naming it, same run. A publish that
+# reaches one host is not a publish.
+if [ "${SKIP_CFROOT:-0}" = "1" ]; then
+  echo "== phase 3: skipped by SKIP_CFROOT"
+else
+  export CFROOT_LOG="${CFROOT_LOG:-/tmp/publish-cfroot.log}"
+  if bash /downloads/publish-cfroot.sh "$MSG"; then
+    echo "PUBLISHED (pages.dev): $(git -C /downloads/root-tree log --oneline -1)"
+    # Both trees are pushed. That is not the same as both hosts serving the same site: pages.dev is
+    # built by Cloudflare after the push, and twice on 11 Dec a publish reported success while the
+    # two hosts were on different builds. So the last thing a publish does is read what a reader
+    # receives on both, with a bounded wait for the Cloudflare build.
+    if ! bash /downloads/nightly/check-hosts-agree.sh; then
+      echo "STOPPED: both trees were pushed but the two hosts do not serve the same site; the table above says which file and what each host said." >&2
+      exit 1
+    fi
+  else
+    echo "STOPPED: main was published but the pages.dev tree was not; the two hosts are now on different generations." >&2
+    exit 1
+  fi
+fi
+
+# ---- the refresh dispatch, last --------------------------------------------------------------
+# This was written before the pages push until 12 Dec 2026. That made every publish dispatch a
+# refresh which then raced the publish's own phase three: the run's carry commits landed on cf-root
+# mid-rebase and phase three stopped with "rebase onto cf-root failed", leaving main published and
+# pages.dev on an older generation. The signal is now the last thing a publish does, after both
+# hosts agree, so the work it starts cannot collide with the publish that started it.
+# A dispatch that does not go out is a warning, not a stop: the site is already published and
+# agreeing, and the five-hourly cron carries the refresh too.
+PUB_TS="$(date -Is)"
+printf '# Dispatch signal for feeds-refresh.yml. The publish rewrites the line below on every deploy;\n# the workflow reads none of it and only watches this path.\ndispatched %s by publish %s\n' \
+  "$PUB_TS" "$(git -C /downloads/pub rev-parse --short HEAD)" > feeds-refresh.trigger
+if git add feeds-refresh.trigger \
+   && git commit -q -m "$MSG (dispatch)" \
+   && { git push "$URL" HEAD:main || { git fetch -q "$URL" main && git rebase FETCH_HEAD && git push "$URL" HEAD:main; }; }; then
+  echo "== dispatched feeds-refresh.yml from $(git rev-parse --short HEAD)"
+else
+  echo "WARNING: the site is published and both hosts agree, but the refresh dispatch did not push. The five-hourly cron still runs it." >&2
+fi
+
+# ---- the publish's own stamp, last ---------------------------------------------------------------
+# publish.publish is stamped with the instant this publish wrote into feeds-refresh.trigger, not the
+# shell's clock at the end, so the record is the publish's own and a slow publish cannot look fresher
+# than it was. It has "gates": false in the registry: a gate that refused on the stamp the gate itself
+# refreshes could never let a publish through. A stamp that does not land is a warning, not a stop -
+# the site is already published and agreeing - but the daily checker will report it MISSING, which is
+# the message the next person needs.
+PUB_UTC="$(date -u -d "$PUB_TS" +%Y-%m-%dT%H:%M:%SZ)"
+if python3 scripts/liveness_stamp.py --job publish.publish --timestamp "$PUB_UTC" --push-url "$URL" --commit; then
+  echo "== stamped publish.publish at $PUB_UTC"
+else
+  echo "WARNING: the site is published and both hosts agree, but the publish's liveness stamp did not land." >&2
+fi

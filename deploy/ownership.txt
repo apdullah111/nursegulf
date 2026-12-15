@@ -1,0 +1,63 @@
+# deploy/ownership.txt - one fact, one line per path.
+#
+# path <TAB> direction <TAB> roles
+#
+# direction is main or source. There is no third value: a path a publish carries or protects names an
+# owner, and a path nobody owns does not belong in this file. Direction is a DECLARED property of the
+# path and is never inferred from a commit timestamp - on 15 December two correct publishes were
+# stopped because a comparison read identical bytes copied by a later commit as "newer".
+#
+# roles:
+#   mirror   the copies on both branches must be byte-identical, and direction names the winner.
+#            A BUILT PAGE CAN NEVER BE A MIRROR: pages.dev builds at base '/' and github.io at
+#            '/nursegulf/', so every line carrying an asset path differs between the two copies of
+#            any page. Seven built pages were measured on 15 December and each differed by 48-50
+#            lines, all of them the base. A mirror row proposed for a built page is wrong for that
+#            reason, before any question of which copy is newer.
+#   carry    compared: main is authoritative, and the tree's copy is taken only when it is older.
+#   carry!   always taken: main is the only copy, so it is taken unconditionally and never compared.
+#            The old lists wrote this as a `!` prefix; direction stays a separate column, so `!` has
+#            moved into the role rather than being folded into main.
+#   carry?   taken when present: reported and skipped when missing, never a reason to stop.
+#   protect  a publish never commits this path unless its bytes are the direction side's. On the
+#            github.io half that restores the collector's copy before staging; on the pages.dev half
+#            the built pages never enter the tree at all, so the row has nothing to act on there.
+#   `dir`    a modifier: the path is a directory and the rule covers everything under it.
+#
+# events/ deliberately has no row. deploy-excludes.txt, 11 Dec: "events/ was on this list until
+# 11 Dec, on the theory that its collector owned it. It does not: the collector wrote main and the
+# publish was forbidden to, so the two hosts drifted... The publish now owns events the way it owns
+# courses; the collector writes source instead." A row here would take that ownership back, so its
+# absence is the rule, not an omission. Read that before adding one.
+#
+courses/index.json                     main    carry?,protect
+events/index.json                      main    carry?,protect
+scholarships/index.json                main    carry?,protect
+jobs/index.json                        main    carry?,protect
+documents/manifest.json                main    carry?,protect
+documents/state.json                   main    carry?,protect
+documents/log.jsonl                    main    carry?,protect
+documents/catalog.json                 main    carry?,protect
+documents/files                        main    carry?,protect,dir
+public/documents/files                 main    carry?,protect,dir
+forms/manifest.json                    main    carry!,protect
+forms/state.json                       main    carry!,protect
+forms/log.jsonl                        main    carry,protect
+forms/files                            main    carry,protect,dir
+forms/build.py                         main    carry!,mirror,protect
+scholarships/refresh.py                main    carry!,mirror,protect
+cv/req-*.json                          main    carry,protect
+jobs                                   main    protect,dir
+courses                                main    protect,dir
+scholarships                           main    protect,dir
+documents                              main    protect,dir
+cv                                     main    protect,dir
+diplomas                               main    protect,dir
+public/scholarships/refresh.py         main    mirror
+.github/workflows/smoke.yml            source  mirror
+package.json                           source  mirror
+scripts/check-keys-present.mjs         source  mirror
+scripts/events_recheck.py              source  mirror
+.github/workflows/feeds-refresh.yml    main    mirror
+.github/workflows/forms-recheck.yml    main    mirror
+.github/workflows/a11y.yml             source  mirror
