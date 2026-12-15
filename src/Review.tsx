@@ -89,7 +89,11 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
       items.map((it) => {
         const a = answers[it.id] ?? null;
         const ok = isCorrect(it, a);
-        return { it, a, ok, skipped: a === null || a === undefined, unknown: keyMissing(it) };
+        /* A set-type answer that holds no picks is the same state as a blank one: a candidate who
+           selects an option and then clears it has answered nothing, and the screen must not explain
+           a pick that is not there. */
+        const blank = a === null || a === undefined || (Array.isArray(a) && pickedIdx(a).length === 0);
+        return { it, a, ok, skipped: blank, unknown: keyMissing(it) };
       }),
     [items, answers, arrivedKeys],
   );
