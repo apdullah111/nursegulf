@@ -67,7 +67,7 @@
    "paths": [
     ".github/workflows/forms-recheck.yml"
    ],
-   "sha256": "cfb96a2c69028da8eaea416a0ac39a6df14a2c61ff03deef6c7718ccf7aa76f9",
+   "sha256": "cd751c637d5b25181520bd410bd726bfb3d6c9da2744c39503d19c3e4fb2db2e",
    "authoritative": "main",
    "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it."
   },
@@ -89,6 +89,24 @@
    "sha256": "6d02761bed1c11dc3f562c36d2fa587996889505c100185677e3ebb60f510487",
    "authoritative": "source",
    "authoritative_why": "documents/build.py is a build program, not collector output. Until 15 December the blanket 'documents main protect,dir' row covered it, so a publish never carried a fix to it and the sweep's own carry rsynced main's older copy back over source - which reverted patches 09 and 10 on source at 19:39:48Z (aa140103b0) ten seconds after the sweep that needed them. Both copies are now byte-identical and the carry excludes *.py. public/documents/build.py is a third copy that vite copies into dist, and the publish rsyncs dist over the deploy tree - so an unpatched copy there overwrote main's build.py on every publish, which is how the 19:38Z sweep ran old code even after the file on main was patched."
+  },
+  {
+   "name": "the forms floor",
+   "paths": [
+    "scripts/dispatch-forms-floor.sh"
+   ],
+   "sha256": "5917f589ff89b67d591333e736c3b114eb581a22f6e1c593bb342d9d6c0a75fb",
+   "authoritative": "main",
+   "authoritative_why": "floors.yml checks out main and runs this file from there, so main's copy is the one that acts; source carries the same bytes because that is where the edits are made. Until 15 December nothing compared the two - the same defect that let three copies of documents/build.py ship the unpatched one, and it cost an hour tonight when a publish carried the runbook but not the script."
+  },
+  {
+   "name": "the documents floor",
+   "paths": [
+    "scripts/dispatch-documents-floor.sh"
+   ],
+   "sha256": "408105d36a03ea30b8a48431c7e087192703242dc37d9a7a04c4d95686b36fee",
+   "authoritative": "main",
+   "authoritative_why": "same shape as the forms floor: floors.yml runs main's copy, source carries a copy at the same path, and nothing compared them until 15 December."
   }
  ]
 }
