@@ -68,8 +68,9 @@ while IFS= read -r _p; do
 done < <(_own protect)
 while IFS= read -r _p; do
   [ -n "$_p" ] || continue
-  COLLECTOR_MAIN_ONLY+=("${_p%/*}")
-done < <(_own main)
+  case "$_p" in *'/*') continue ;; esac
+  COLLECTOR_MAIN_ONLY+=("$_p")   # the reader emits plain paths; a dir row was skipped above
+done < <(_own 'carry!')
 if [ "${#COLLECTOR_PREFIXES[@]}" -eq 0 ]; then
   echo "STOPPED: $OWNERSHIP names no protect path, so nothing would be protected." >&2
   exit 1
