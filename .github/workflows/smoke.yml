@@ -55,6 +55,12 @@ jobs:
         run: npm run typecheck
       - name: smoke the built routes
         run: node scripts/smoke.mjs dist
+      - name: a page may not promise a cadence its own stamp cannot support
+        # 15 December: /forms/ promised a five-hour re-check while its own stamp was six hours old,
+        # and the sentence was removed, restored, removed and restored again by hand - three edits,
+        # three wrong pages. The sentence is not the defect; the absence of a check is. This reads the
+        # built page, where the template's copy and the prerendered stamp are visible together.
+        run: node scripts/check-page-claims.mjs dist/forms/index.html dist/documents/index.html
       # The canary: walk the SERVED site from the root and ask the host for every link a page
       # actually carries. It reads no route list on purpose - a list checked against its own copy
       # is how /interview/general/ stayed invisible for a day, because both copies were filtered the
