@@ -25,6 +25,59 @@
    ],
    "sha256": "7199aaadfc1284371ddf4d65e6e1cac1bc89903264410ee92c00f344d79b707f",
    "why": "main's copy is the one that produces the served /forms/ page, because the collector runs on main and the carry brings it into every build tree. Source's copy only ever affected what CI built, and on 15 December it still carried the 're-checked every five hours' sentence with a manifest a day old, so CI built a page that promised a cadence it could not meet and the page-claims guard refused it. main is authoritative; source mirrors it."
+  },
+  {
+   "name": "the build definition",
+   "paths": [
+    "package.json"
+   ],
+   "sha256": "d966f9df0139a7cefa81cdc5904c3e443da7149515998c881815509840371e3a",
+   "authoritative": "source",
+   "authoritative_why": "source is the tree CI builds and the tree the publish builds from; main is the served output tree and nothing runs its package.json, so main's copy is a stale description of a build that never happens."
+  },
+  {
+   "name": "the bank key guard",
+   "paths": [
+    "scripts/check-keys-present.mjs"
+   ],
+   "sha256": "074e41b91875b23ad0d79553a90f40b5262232c74b7fedf66f8825f7a8252de1",
+   "authoritative": "source",
+   "authoritative_why": "source reads the bank through scripts/bank-dir.mjs; main still hardcoded public/bank, the same latent bug fixed in the duplicate guard on 15 December. Harmless only because nothing builds main, which is not a reason to leave it."
+  },
+  {
+   "name": "the events sweep",
+   "paths": [
+    "scripts/events_recheck.py"
+   ],
+   "sha256": "a182ec8af9d1e39d80630fcf70e3b0d9ec0fabd513dd3e0173ce35101c725016",
+   "authoritative": "source",
+   "authoritative_why": "source carries the written_by line the sweep writes into the feed; main's copy is older."
+  },
+  {
+   "name": "the feeds refresh workflow",
+   "paths": [
+    ".github/workflows/feeds-refresh.yml"
+   ],
+   "sha256": "86e0132a466bc4659547a34c103cf8f20d34776786cc1d3b36633f5383184237",
+   "authoritative": "main",
+   "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line."
+  },
+  {
+   "name": "the forms recheck workflow",
+   "paths": [
+    ".github/workflows/forms-recheck.yml"
+   ],
+   "sha256": "cfb96a2c69028da8eaea416a0ac39a6df14a2c61ff03deef6c7718ccf7aa76f9",
+   "authoritative": "main",
+   "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it."
+  },
+  {
+   "name": "the entry document",
+   "paths": [
+    "index.html"
+   ],
+   "intentional": true,
+   "why": "source holds the Vite template with %BASE_URL% placeholders; main holds the built page with absolute /nursegulf/ paths. One is an input and one is an output, so they are meant to differ and neither is a stale copy of the other."
   }
  ]
 }
