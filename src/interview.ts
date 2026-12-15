@@ -96,6 +96,13 @@ export type Collection = {
   reported?: ReportedGroup[];
   /** the heading over the reported questions, when the default one would be wrong */
   reported_title?: string | null;
+  /** what this collection's questions are, in the bank's own words: a label the reader can act on
+   *  ("General preparation.") and the sentence the roster recorded behind it. The page rendered
+   *  neither, so a clinical item filed under a hospital's name read as that hospital's own
+   *  question - which a multiple-choice item invites far more than a conversation question does. */
+  framing?: { labelled?: string | null; parts?: string[] } | null;
+  /** the roster's own summary of where the questions came from, for the page's one line */
+  finding?: string | null;
   items?: Item[];
 };
 

@@ -391,6 +391,34 @@ const Read = ({ c, find }: { c: Collection; find: (id: string) => Item | undefin
     .filter((r) => r.text);
   return (
     <>
+      {/* What the questions on this page are for, said once and said plainly. The bank carries a
+          framing label for some hospital collections and a finding sentence for others, and the
+          page rendered neither - so an item filed under a hospital's name read as that hospital's
+          own question, which a clinical MCQ invites far more than a conversation question does.
+          The bank's `framing.labelled` is deliberately NOT printed above it: the same field carries
+          "General preparation." on some collections and "Third-party notes" on others, where it
+          describes where the page's facts came from rather than what the questions are, so printing
+          it here would put a provenance label over a sentence about questions and create exactly
+          the misreading this block exists to remove. One sentence, true on every hospital page:
+          the questions are written for preparation, and none is published by the hospital as its
+          own question list. It claims neither more nor less than that, so it cannot overclaim for
+          the collections whose bank record is a bare count. */}
+      {c.kind === 'hospital' && (itemsOf(c).length > 0 || (c.reported?.length ?? 0) > 0) ? (
+        <section className="iv-block iv-frame">
+          <p className="iv-frame-note">
+            Practice questions to help you prepare for this hospital's interview.
+            {/* The provenance clause is conditional because the claim is not true everywhere. An item
+                whose origin is "account" is a question someone reported being asked here, so on a
+                collection carrying one, the page says so. On a collection where every item is
+                "generic" there is nothing to report and the sentence stops at its purpose. It never
+                says the hospital published these questions, and it never claims the page shows a
+                source line, because interview pages render none by design. */}
+            {accountItems(c).length > 0
+              ? ' Some of these questions were reported from this hospital\'s interview.'
+              : ''}
+          </p>
+        </section>
+      ) : null}
       {c.hiring && (c.hiring.lines?.length || c.hiring.source) ? (
         <section className="iv-block">
           <h2>How they hire</h2>
