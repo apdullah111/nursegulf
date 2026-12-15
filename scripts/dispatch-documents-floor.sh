@@ -1,0 +1,221 @@
+#!/bin/bash
+# The documents floor: a push to documents-recheck.trigger when the completed probe has gone stale,
+# so the sweep runs on the one path that has ever worked.
+#
+# Modelled on scripts/dispatch-forms-floor.sh, with one deliberate difference: what it measures.
+#
+# The forms floor reads state/liveness/forms-recheck.recheck.json last_success, which moves on any
+# successful run. That is not good enough here. A documents run can finish having written only a
+# liveness stamp and no new probe, and smoke.yml's old catch-up read exactly that kind of timestamp -
+# so a liveness-only run reset the six-hour clock and suppressed a real probe for another six hours.
+# That is the confusion this floor exists to prevent, and it must not contain it. So staleness here is
+# measured from documents/manifest.json probe_at: the as_of of the last COMPLETED probe, which is the
+# same value the served page prints. A run that wrote no probe does not move it, and does not quiet
+# this floor.
+#
+# The window is 300 minutes, not the forms floor's 360. Forms keeps an hour of slack because its cron
+# sometimes fires; documents' does not - its scheduled runs stopped after 14 December and nothing since
+# has produced one. So the floor is not belt-and-braces, it is the only thing keeping that page fresh,
+# and it is sized to the collector's own cadence rather than to a schedule that is not arriving.
+#
+# Why a push and not a cron: a push starts the workflow every time it is made, which is the only path
+# that has ever worked in this repository.
+#
+# Why it reads the API before it pushes: a collector that started minutes ago still shows a stale
+# probe, and documents-recheck.yml queues rather than cancels, so a blind push costs a full second
+# sweep. The floor no-ops while any run is queued or in progress, and no-ops while the probe is inside
+# the window. If the API cannot be read it does not dispatch: a duplicate sweep is a write on main, a
+# missed sweep is a page that says honestly when it was last swept.
+#
+# What it commits: state/liveness/documents-floor.json on every settled decision, so a floor finding
+# no work is separable from a floor that never ran. It does not commit on in-flight or api-unreadable,
+# and it skips the commit when the previous stamp is under an hour old with an unchanged decision.
+#
+# Modes:
+#   check                       decide, stamp, and push the trigger only when stale and nothing is in
+#                               flight. Prints the probe_at it saw, for verify.
+#   verify <probe_at> [s]       poll for documents/manifest.json probe_at to move past that value.
+#
+# Test the decision without touching main:
+#   DRY_RUN=1 REPO=/path/to/clone sh scripts/dispatch-documents-floor.sh check
+set -uo pipefail
+REPO=${REPO:-/downloads/ng-final}
+REMOTE=${REMOTE:-git@github.com:apdullah111/nursegulf.git}
+API=${API:-https://api.github.com/repos/apdullah111/nursegulf}
+
+# How the sweep is started, and why the push alone was not enough.
+# The trigger push below is a dispatch when a human or a deploy key makes it - that is the one path
+# that has ever started documents-recheck.yml. It is not a dispatch when CI makes it: GitHub does not start a workflow
+# run from an event created by GITHUB_TOKEN, and this floor runs in floors.yml holding exactly that
+# token. On 15 December the floor pushed the trigger at 17:24:00Z and again at 17:28:04Z; no run was
+# created either time, and the probe sat at 12:07:15Z for eight minutes against the 76 seconds a
+# deploy-key push had taken at 12:06Z. workflow_dispatch is the documented exception to that rule, so
+# when a token is present the floor starts the sweep itself and the trigger push stays as the record
+# of the decision. No token means a hand run, where the push is the dispatch.
+start_workflow() {
+  [ -n "${GITHUB_TOKEN:-}" ] || return 2
+  code=$(curl -sS -o /tmp/floor-dispatch.json -w '%{http_code}' --max-time 20 \
+    -X POST \
+    -H "Authorization: Bearer $GITHUB_TOKEN" \
+    -H 'Accept: application/vnd.github+json' \
+    "$API/actions/workflows/$1/dispatches" \
+    -d '{"ref":"main"}' 2>/dev/null)
+  case "$code" in
+    204) return 0 ;;
+    *) echo "dispatch of $1 failed: HTTP ${code:-none} $(head -c 300 /tmp/floor-dispatch.json 2>/dev/null)"; return 1 ;;
+  esac
+}
+WINDOW_MIN=${WINDOW_MIN:-300}
+DRY_RUN=${DRY_RUN:-0}
+PROBE=documents/manifest.json
+STAMP=state/liveness/documents-floor.json
+TRIGGER=documents-recheck.trigger
+export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nursegulf_pages -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
+cd "$REPO" || { echo "FAIL no repo at $REPO"; exit 1; }
+MODE=${1:-check}
+
+push_main() {
+  for attempt in 1 2 3; do
+    if git push -q "$REMOTE" HEAD:main; then return 0; fi
+    echo "push rejected (attempt $attempt), rebasing on main"
+    git fetch -q origin main && git rebase -q origin/main || return 1
+  done
+  return 1
+}
+
+if [ "$MODE" = "verify" ]; then
+  before=${2:?verify needs the probe_at value check printed}
+  budget=${3:-100}
+  for i in $(seq 1 $((budget / 10))); do
+    sleep 10
+    git fetch -q origin main || continue
+    now=$(git show "origin/main:$PROBE" 2>/dev/null | jq -r .probe_at)
+    if [ -n "$now" ] && [ "$now" \> "$before" ]; then
+      echo "VERIFIED the completed probe moved: $before -> $now"
+      exit 0
+    fi
+  done
+  echo "PENDING no completed probe moved yet (before $before)"
+  exit 1
+fi
+
+git fetch -q origin main || { echo "FAIL fetch origin main"; exit 1; }
+last=$(git show "origin/main:$PROBE" 2>/dev/null | jq -r .probe_at)
+if [ -z "$last" ] || [ "$last" = "null" ]; then
+  echo "FAIL cannot read probe_at from origin/main:$PROBE"
+  exit 1
+fi
+last_epoch=$(printf '%s' "$last" | jq -Rr 'fromdate' 2>/dev/null)
+[ -n "$last_epoch" ] || last_epoch=$(date -u -d "$last" +%s 2>/dev/null)
+if [ -z "$last_epoch" ]; then
+  echo "FAIL cannot parse probe_at $last"
+  exit 1
+fi
+age_min=$(( ( $(date -u +%s) - last_epoch ) / 60 ))
+
+auth_hdr=()
+[ -n "${GITHUB_TOKEN:-}" ] && auth_hdr=(-H "Authorization: Bearer $GITHUB_TOKEN")
+runs=$(curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/documents-recheck.yml/runs?per_page=5" 2>/dev/null)
+has_runs=$(printf '%s' "$runs" | jq -r 'if (.workflow_runs|type)=="array" then "yes" else "no" end' 2>/dev/null)
+inflight=unreadable
+if [ "$has_runs" = "yes" ]; then
+  inflight=$(printf '%s' "$runs" | jq -r '[.workflow_runs[] | select(.status=="queued" or .status=="in_progress")] | length')
+fi
+
+if [ "$inflight" = "unreadable" ]; then
+  decision=api-unreadable
+elif [ "$inflight" -gt 0 ]; then
+  decision=in-flight
+elif [ "$age_min" -le "$WINDOW_MIN" ]; then
+  decision=inside-window
+else
+  decision=stale
+fi
+
+echo "probe_at: $last"
+echo "age_minutes: $age_min (window $WINDOW_MIN)"
+echo "runs_in_flight: $inflight"
+echo "decision: $decision"
+
+if [ "$decision" = "in-flight" ] || [ "$decision" = "api-unreadable" ]; then
+  echo "main left alone: $decision is a state where a collector may be running, so no stamp is committed"
+  exit 0
+fi
+
+prev=$(git show "origin/main:$STAMP" 2>/dev/null)
+prev_decision=$(printf '%s' "$prev" | jq -r '.decision // ""' 2>/dev/null)
+prev_checked=$(printf '%s' "$prev" | jq -r '.checked_at // ""' 2>/dev/null)
+prev_epoch=$(printf '%s' "$prev_checked" | jq -Rr 'fromdate? // empty' 2>/dev/null)
+if [ -n "$prev_epoch" ]; then
+  stamp_age=$(( ( $(date -u +%s) - prev_epoch ) / 60 ))
+  if [ "$stamp_age" -lt 60 ] && [ "$prev_decision" = "$decision" ] && [ "$decision" != "stale" ]; then
+    echo "stamp is ${stamp_age}m old and the decision is unchanged ($decision); not committing"
+    exit 0
+  fi
+fi
+
+started_by=none
+if [ "$decision" = "stale" ]; then
+  line="dispatched $(date -Iseconds) by documents floor, last completed probe $last, ${age_min}m old"
+  if [ "$DRY_RUN" = "1" ]; then
+    echo "DRY_RUN: would write $TRIGGER: $line"
+    if [ -n "${GITHUB_TOKEN:-}" ]; then
+      echo "DRY_RUN: would start documents-recheck.yml by workflow_dispatch"
+    else
+      echo "DRY_RUN: would start documents-recheck.yml by the trigger push (no token in this shell)"
+    fi
+  else
+    cat > "$TRIGGER" <<EOF
+# Dispatch signal for documents-recheck.yml. The workflow reads none of it and only watches this path.
+$line
+EOF
+    git add "$TRIGGER"
+    if start_workflow documents-recheck.yml; then
+      started_by=workflow_dispatch
+      echo "started: documents-recheck.yml by workflow_dispatch - the trigger push cannot start it from CI"
+    else
+      rc=$?
+      if [ "$rc" = "2" ]; then
+        started_by=push
+        echo "started: documents-recheck.yml by the trigger push (no token in this shell)"
+      else
+        started_by=dispatch-failed
+        echo "FAIL the sweep was not started: the push cannot start it from CI and the dispatch call failed"
+      fi
+    fi
+  fi
+fi
+
+stamp_json=$(cat <<EOF
+{
+ "checked_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+ "decision": "$decision",
+ "age_minutes": $age_min,
+ "window_minutes": $WINDOW_MIN,
+ "basis": "documents/manifest.json probe_at (completed probe, not a run timestamp)",
+ "last_probe_at": "$last",
+ "runs_in_flight": "$inflight",
+ "dispatched": $([ "$decision" = stale ] && echo true || echo false),
+ "started_by": "$started_by",
+ "run_id": "${GITHUB_RUN_ID:-}",
+ "run_url": "${GITHUB_RUN_ID:+${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-apdullah111/nursegulf}/actions/runs/$GITHUB_RUN_ID}"
+}
+EOF
+)
+
+if [ "$DRY_RUN" = "1" ]; then
+  echo "DRY_RUN: would write $STAMP"
+  printf '%s\n' "$stamp_json"
+  echo "DRY_RUN: would commit and push"
+  exit 0
+fi
+
+printf '%s\n' "$stamp_json" > "$STAMP"
+git add "$STAMP"
+
+if ! git -c user.name="Instinct" -c user.email="instinct@localhost" commit -q -m "documents: the floor says $decision (last completed probe $last, ${age_min}m old)"; then
+  echo "note: nothing to commit, the floor's own stamp is unchanged"
+fi
+push_main || { echo "FAIL push"; exit 1; }
+echo "stamped: $decision"
+exit 0

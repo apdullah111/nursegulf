@@ -12,6 +12,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { stampFrom } from './documents-stamp.mjs';
 
 /* The collector writes documents/ at the repo root; public/ is the tree that actually ships. Rather
    than make the deploy remember to copy one into the other, the copy happens here, every build, from
@@ -77,52 +78,22 @@ const pick = (d) => ({
   status: d.status, bytes: d.bytes ?? null, content_type: d.content_type ?? null,
   last_verified: d.last_verified ?? null, download: d.download ?? null, url: d.url,
 });
-/* probe_at is what the page prints as "last sweep". It may only come from a probe.
-   It used to fall back to raw.generated_at, which is the emit's own clock: on 13 December the page
-   dated itself 2026-12-09T13:03:58Z while the newest last_probe in documents/state.json was
-   2026-12-09T01:13:43Z, so a build time stood in for a sweep. The fallback is gone; when there is no
-   probe the field is empty and the page says nothing about a sweep rather than saying something
-   false. WC-B2 in docs/world-class-standard.md. */
-const stateCandidates = ['documents/state.json', 'public/documents/state.json'];
-let newestProbe = '';
-let probeSource = '';
-for (const cand of stateCandidates) {
-  if (!fs.existsSync(cand)) continue;
-  try {
-    const st = JSON.parse(fs.readFileSync(cand, 'utf8'));
-    for (const v of Object.values(st.documents || {})) {
-      const t = v && v.last_probe;
-      if (typeof t === 'string' && t > newestProbe) newestProbe = t;
-    }
-    if (newestProbe) { probeSource = cand; break; }
-  } catch (e) {
-    console.error('documents-bundle: could not read ' + cand + ': ' + e.message);
-  }
-}
-/* Which probe the page may date itself from. The collector now says so itself: probe_source is
-   'probe' when the field is the finish time of a probe this run, 'recorded' when it is the newest
-   probe already on record, and 'verified' when it is the newest verification. All three are probe
-   evidence; none of them is the emit clock. A manifest written before probe_source existed has none,
-   and then the newest last_probe in state is used - the fallback that produced the wrong date on
-   13 December is gone and cannot come back, because raw.generated_at is never consulted. */
-const rawProbe = typeof raw.probe_at === 'string' && raw.probe_at ? raw.probe_at : '';
-/* The list of provenance values lives in src/probe-sources.json and is read by this script AND by
-   the runtime fetcher in src/documents.ts. Two copies of this rule is how the page came to print one
-   stamp in its HTML and another after hydration on 15 December: the bundle refused an untrusted
-   probe_at and the fetcher accepted it. */
+/* Which probe the page may date itself from, and nothing else. The rule lives in
+   scripts/documents-stamp.mjs because this script and the runtime fetcher in src/documents.ts are two
+   readers of one manifest, and two copies of the rule is how the page came to print one stamp in its
+   HTML and another after hydration on 15 December.
+
+   Two fallbacks have been removed from here, and neither may come back. raw.generated_at is the
+   emit's own clock: on 13 December the page dated itself 2026-12-09T13:03:58Z while the newest probe
+   was 2026-12-09T01:13:43Z, so a build time stood in for a sweep. And the newest `last_probe` in
+   documents/state.json is written by the mirror stage (documents/build.py stage_fetch): it records
+   when a file was last FETCHED, not probed. That one printed 12:06:26 - a single unmirrored row's
+   mirror retry - under a sentence promising the newest completed sweep, and without that row's retry
+   it would have printed a mirror date from 9 December. A manifest that cannot say where its date came
+   from now prints no sweep at all, and the page says nothing rather than something invented.
+   WC-B2 in docs/world-class-standard.md. */
 const PROBE_SOURCES = JSON.parse(fs.readFileSync(new URL('../src/probe-sources.json', import.meta.url), 'utf8'));
-const trusted = PROBE_SOURCES.includes(raw.probe_source);
-let probeAt = '';
-let probeNote = '';
-if (rawProbe && trusted) {
-  probeAt = rawProbe; probeNote = `manifest probe_at, probe_source ${raw.probe_source}`;
-} else if (newestProbe) {
-  probeAt = newestProbe;
-  probeNote = 'newest last_probe in ' + probeSource
-    + (rawProbe ? ` (manifest probe_at ${rawProbe} carries no probe_source, so it was not trusted)` : '');
-} else if (rawProbe) {
-  probeAt = rawProbe; probeNote = 'manifest probe_at (no probe state to check it against)';
-}
+const { probeAt, note: probeNote } = stampFrom(raw, PROBE_SOURCES);
 const out = {
   probe_at: probeAt,
   counts: raw.counts || {},
