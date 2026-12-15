@@ -42,7 +42,6 @@ on:
 
 permissions:
   contents: write
-  actions: read
   # actions: write is what lets the floors start a sweep by workflow_dispatch. It is not a spare
   # permission: on 15 December the floor pushed documents-recheck.trigger twice from this workflow and
   # no run was created, because GitHub does not start a workflow from an event created by
