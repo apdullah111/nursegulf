@@ -55,10 +55,15 @@ cv/req-*.json
 diplomas/
 
 # forms-recheck.yml
-forms/manifest.json
-forms/state.json
+!forms/manifest.json
+!forms/state.json
 forms/log.jsonl
 forms/files/
+# forms/manifest.json and forms/state.json are marked ! (main is the only copy) as of 15 December.
+# The collector writes them on main and nothing else writes them anywhere; a cf-root copy exists only
+# because a carry put it there. Direction by commit time got that backwards - the cf-root commit that
+# copied main's bytes has a LATER commit time than main's own commit, so the carry refused main's copy
+# as 'older' and the publish stopped. The writer is the fact, and the writer is main.
 public/forms/files
 
 # The source tree mirrors these two and has drifted from them: its forms/build.py has no NOTE_KEPT
