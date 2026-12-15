@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T06:38:06+00:00",
+  "generated_at": "2026-12-15T07:14:54+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -1507,14 +1507,14 @@
       "last_checked": "2026-12-15",
       "deadline_source": "https://nmu.edu.eg/ar/students/scholarships",
       "deadline_quote": null,
-      "check_status": "unreachable",
+      "check_status": "no_date",
       "stage": "bachelor",
       "stage_quote": "منح الطلبة المقبولين بالجامعة خلال عامهم الدراسي الأول 2025 – 2026",
       "stage_source": "https://nmu.edu.eg/ar/students/scholarships",
       "stage_state": "stated",
       "stage_checked": "2026-12-09",
       "hand_note": "Read 2026-12-09. The page does not name which faculties the rules cover; its own wording is the phrase students accepted at the university. The university has a Faculty of Nursing, so a nursing student is inside the page's own scope. No date is attached to any scholarship on the page, so the card shows none.",
-      "check_note": "URLError",
+      "check_note": "",
       "link_state": "live",
       "link_checked": "2026-12-15",
       "link_dead_url": null,
@@ -1788,8 +1788,8 @@
       "stage_checked": "2026-12-12",
       "last_checked": "2026-12-15",
       "source_checked": "2026-12-15",
-      "check_status": "unreachable",
-      "check_note": "TimeoutError",
+      "check_status": "verified",
+      "check_note": "",
       "hand_note": "Read 2026-12-12. The page gives the application window in the Hijri and the Gregorian calendar and the card uses the Gregorian closing date. It states no minimum school average for a full scholarship; the weighted percentages it prints are for the internal, partial scholarships.",
       "link_state": "live",
       "link_checked": "2026-12-15",
@@ -1847,28 +1847,28 @@
     }
   ],
   "sweep": {
-    "at": "2026-12-15T06:38:06+00:00",
+    "at": "2026-12-15T07:14:54+00:00",
     "entries": 42,
-    "verified": 17,
-    "no_date": 14,
+    "verified": 18,
+    "no_date": 15,
     "blocked": 6,
-    "unreachable": 4,
+    "unreachable": 2,
     "unparsed": 1,
     "date_mismatch": 0,
     "quote_missing": 0,
-    "unverified": 11,
+    "unverified": 9,
     "held_out_unfunded": 15,
     "stale": 0,
     "by": "feeds refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-15T06:03:23+00:00",
-      "verified": 18,
+      "at": "2026-12-15T06:38:06+00:00",
+      "verified": 17,
       "no_date": 14,
       "blocked": 6,
-      "unreachable": 3,
+      "unreachable": 4,
       "unparsed": 1,
-      "unverified": 10
+      "unverified": 11
     }
   },
   "written_by": "feeds-refresh.yml (refresh-scholarships job)"
