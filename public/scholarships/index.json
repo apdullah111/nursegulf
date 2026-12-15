@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T19:20:10+00:00",
+  "generated_at": "2026-12-15T21:39:39+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -37,10 +37,13 @@
       "stage_state": "stated",
       "stage_checked": "2026-12-08",
       "check_note": "TimeoutError",
-      "closed": false,
-      "closed_on": null,
+      "closed": true,
+      "closed_on": "",
       "bar_kind": "unread",
-      "window_state": "dates_not_verified"
+      "window_state": "closed",
+      "window_quote": "Applications for 2027-2028 Chevening Scholarships are now closed.",
+      "window_source": "https://www.chevening.org/scholarship/egypt/",
+      "window_checked": "2026-12-15"
     },
     {
       "id": "commonwealth-masters-gb",
@@ -82,10 +85,13 @@
       "link_state": "live",
       "link_checked": "2026-12-15",
       "link_dead_url": null,
-      "closed": false,
+      "closed": true,
       "closed_on": null,
       "bar_kind": "unread",
-      "window_state": "dates_not_verified"
+      "window_state": "closed",
+      "window_quote": "Applications for Commonwealth Master’s Scholarships for the 2027/28 academic year are now closed.",
+      "window_source": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+      "window_checked": "2026-12-15"
     },
     {
       "id": "erasmus-mundus-eu",
@@ -738,10 +744,13 @@
       "link_state": "live",
       "link_checked": "2026-12-15",
       "link_dead_url": null,
-      "closed": false,
+      "closed": true,
       "closed_on": null,
       "bar_kind": "unread",
-      "window_state": "dates_not_verified"
+      "window_state": "closed",
+      "window_quote": "Applications for Commonwealth PhD Scholarships for the 2027/28 academic year are now closed.",
+      "window_source": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships/",
+      "window_checked": "2026-12-15"
     },
     {
       "id": "msca-dn-eu",
@@ -1952,7 +1961,7 @@
     }
   ],
   "sweep": {
-    "at": "2026-12-15T19:20:10+00:00",
+    "at": "2026-12-15T21:39:39+00:00",
     "entries": 42,
     "verified": 18,
     "no_date": 15,
@@ -1967,7 +1976,7 @@
     "by": "feeds refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-15T16:04:28+00:00",
+      "at": "2026-12-15T19:20:10+00:00",
       "verified": 18,
       "no_date": 15,
       "blocked": 6,
