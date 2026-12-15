@@ -51,6 +51,11 @@ jobs                                   main    protect,dir
 courses                                main    protect,dir
 scholarships                           main    protect,dir
 documents                              main    protect,dir
+# documents/build.py is a BUILD PROGRAM, not collector output. Until 15 December the blanket
+# `documents main protect,dir` row above covered it, so a publish never carried a fix to it and
+# the sweep's own carry rsynced main's older copy back over source - which reverted patches 09
+# and 10 on source at 19:39:48Z (aa140103b0) ten seconds after the sweep that needed them.
+documents/build.py                     source  mirror
 cv                                     main    protect,dir
 diplomas                               main    protect,dir
 public/scholarships/refresh.py         main    mirror
