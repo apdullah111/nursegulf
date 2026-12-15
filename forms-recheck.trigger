@@ -10,3 +10,4 @@ dispatched 2026-12-14T21:08:57+02:00 by the deploy lane: re-render from the prun
 dispatched 2026-12-14T21:15:05+02:00 by the deploy lane: one run to exercise the notice guard.
 dispatched 2026-12-14T21:20:37+02:00 by the deploy lane: re-render from the pruned log.
 dispatched 2026-12-15T03:34:26+02:00 by the 03:35 daily refresh: the last completed sweep was 19:20:41Z and the page's five-hour claim expired at 01:20:41Z, so the sweep runs before this publish carries the page.
+dispatched 2026-12-15T08:04:06+02:00 by the 08:03 morning queue: the 05:23Z slot did not fire and the page crosses its 300-minute cadence at 06:34:52Z, so one sweep keeps github.io honest while the floor lands.
