@@ -287,7 +287,13 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
               </ul>
             </section>
           )}
-          {bad.length === 0 && (
+          {/* This copy is for the wrong answer whose picks were all part of the key: something was
+              left out, nothing was picked against the key. A blank has no pick at all, so it is not
+              that case - the verdict above already says the question was left blank and the row
+              under it names the correct answer. Before this guard a blank fell through to here and
+              the screen said "Nothing you picked was wrong on its own" under a banner that had just
+              said nothing was picked. */}
+          {bad.length === 0 && !skipped && (
             <section className="expl-block rv-wrong">
               <h4>What went wrong</h4>
               <p>
