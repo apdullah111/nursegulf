@@ -32,8 +32,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 
-const DIR = 'public/bank';
-const INDEX = path.join(DIR, 'index.json');
+// The guard reads the BUILD'S INPUT, not public/bank: the batch files are stripped out of the
+// published tree after every build (scripts/strip-bank-exports.mjs), so public/bank holds only
+// index.json and notes.json in a normal checkout. Hardcoding public/bank here made the guard walk
+// zero items and refuse with "walked 0 items, index.json declares 3324" - which is how the first CI
+// run on 15 December went red at npm run build:site. scripts/bank-dir.mjs is the one place that
+// decides where the input lives; this guard asks it instead of guessing.
+import { BANK_INPUT, BANK_SERVED } from './bank-dir.mjs';
+
+const DIR = BANK_INPUT;
+const INDEX = path.join(BANK_SERVED, 'index.json');
 const BASELINE = 'scripts/duplicate-stems-baseline.json';
 const LINE = 0.80;
 const WRITE = process.argv.includes('--write-baseline');
