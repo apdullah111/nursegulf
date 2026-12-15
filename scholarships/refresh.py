@@ -230,6 +230,9 @@ def check(entry, today):
 MONTHS = ('january|february|march|april|may|june|july|august|september|october|november|december'
           '|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec')
 STAGES = ('final_year_bachelor', 'bachelor', 'master', 'registration', 'experience', 'phd_admission')
+# what a row's bar is, as the page words it. `unread` is a value and not an absence, so a filter
+# cannot treat a page nobody has read as a page with no bar.
+BAR_KINDS = ('grade', 'ranking', 'portfolio', 'none_stated', 'unread')
 
 # A funding deadline that moves can move inside a week, so a read older than this stops counting
 # as current: the card says how old the check is, the deadline reads as unconfirmed, and the entry
@@ -280,6 +283,27 @@ def lint(feed):
     for e in feed['entries']:
         if not e.get('last_checked'):
             bad.append((e['id'], 'has no date its page was read', ''))
+    # a bar is required on every row, and "we have not read this page" is one of its values rather
+    # than an absence: a filter that treats a missing bar as clean is how the page came to claim
+    # four bachelor rows were open to a certificate that could not apply to them.
+    for e in feed['entries']:
+        kind = e.get('bar_kind')
+        if kind not in BAR_KINDS:
+            bad.append((e['id'], 'has no bar_kind, or one this file does not know', str(kind)))
+        elif kind == 'grade':
+            if not e.get('min_grade'):
+                bad.append((e['id'], 'is a grade bar with no grade', ''))
+            elif not e.get('min_grade_quote'):
+                bad.append((e['id'], 'has a grade with no quoted sentence', e['min_grade'][:50]))
+            elif not (e.get('min_grade_source') or e.get('url')):
+                bad.append((e['id'], 'has a grade quote but no page it came from', ''))
+        elif kind in ('ranking', 'portfolio'):
+            if not e.get('bar_quote'):
+                bad.append((e['id'], 'carries a bar with no quoted sentence', kind))
+            elif not (e.get('bar_source') or e.get('url')):
+                bad.append((e['id'], 'bar quote with no page it came from', kind))
+        elif kind == 'none_stated' and (e.get('min_grade') or e.get('bar_quote')):
+            bad.append((e['id'], 'claims no bar but carries one', kind))
     return bad
 
 
