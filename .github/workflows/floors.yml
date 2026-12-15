@@ -15,6 +15,16 @@ name: floors
 #
 # Each floor commits state/liveness/<floor>.json on every settled decision, so a floor finding no work
 # is separable from a floor that never ran.
+#
+# What starts a sweep, and the mistake this driver made first. The floors dispatch by pushing
+# documents-recheck.trigger / forms-recheck.trigger, which is the path that has started those workflows
+# every time a human or a deploy key has used it. From here it does nothing: GitHub does not start a
+# workflow run from an event created by GITHUB_TOKEN, and this job's pushes carry exactly that token.
+# The first run on 15 December proved the decision and then failed silently - it pushed the trigger at
+# 17:24:00Z and 17:28:04Z, no run was created, and the probe stayed at 12:07:15Z. So the token is
+# handed to each floor, and a floor that decides stale starts its sweep by workflow_dispatch, which is
+# the exception to that rule. The trigger push stays: it is the record of the decision, and it is the
+# dispatch when the floor is run by hand with a deploy key.
 
 on:
   push:
@@ -33,6 +43,11 @@ on:
 permissions:
   contents: write
   actions: read
+  # actions: write is what lets the floors start a sweep by workflow_dispatch. It is not a spare
+  # permission: on 15 December the floor pushed documents-recheck.trigger twice from this workflow and
+  # no run was created, because GitHub does not start a workflow from an event created by
+  # GITHUB_TOKEN. workflow_dispatch is the documented exception, and creating one needs this.
+  actions: write
 
 concurrency:
   group: floors
@@ -58,6 +73,7 @@ jobs:
           REPO: ${{ github.workspace }}
           REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
           API: https://api.github.com/repos/${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           sh scripts/dispatch-documents-floor.sh check
 
@@ -68,6 +84,7 @@ jobs:
           REPO: ${{ github.workspace }}
           REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
           API: https://api.github.com/repos/${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           git fetch -q origin main && git rebase -q origin/main || true
           sh scripts/dispatch-forms-floor.sh check
