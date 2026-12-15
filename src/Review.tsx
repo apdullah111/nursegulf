@@ -256,13 +256,18 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
                 /* No key, no verdict: a row whose correct column never arrived is reported as
                    unchecked rather than marked wrong. */
                 const known = Number.isFinite(r.correct);
-                const good = known && mine === r.correct;
+                /* A cross is a verdict on an answer, and a row nobody answered has no answer: it
+                   reads "not answered" and carries no mark. */
+                const answered = Number.isFinite(mine) && mine >= 0;
+                const good = known && answered && mine === r.correct;
                 return (
-                  <li key={k} className={known ? (good ? 'ok' : 'bad') : ''}>
+                  <li key={k} className={known && answered ? (good ? 'ok' : 'bad') : ''}>
                     <span className="rv-row-label">{r.label}</span>
-                    <span className="rv-row-pick">{known
-                      ? `${good ? '✓' : '✗'} you: ${cols[mine] ?? 'blank'} · correct: ${cols[r.correct]}`
-                      : 'not checked: the key for this item did not arrive'}</span>
+                    <span className="rv-row-pick">{!known
+                      ? 'not checked: the key for this item did not arrive'
+                      : !answered
+                        ? `not answered · correct: ${cols[r.correct]}`
+                        : `${good ? '✓' : '✗'} you: ${cols[mine] ?? 'blank'} · correct: ${cols[r.correct]}`}</span>
                   </li>
                 );
               })}
