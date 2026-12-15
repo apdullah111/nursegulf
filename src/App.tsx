@@ -1117,13 +1117,20 @@ export function App() {
         /* A section whose file did not arrive says so, names the failure, and retries that module.
            It must not read as a stale deploy: the student's progress and account are untouched. */
         if (itemsError) {
+          /* This branch returns before Practice renders, so the section heading Practice owns was
+             missing here: the failure state had no h1 at all, which is the state a reader is most
+             likely to reach with a slow connection. Same heading, same words, and still exactly one
+             in every other state because those go through Practice. */
           return (
-            <Empty
-              kind="down"
-              title="This section's questions did not load"
-              body="The question batch for this section did not arrive. Your account and progress are unaffected. Try again."
-              actions={<button className="btn s" onClick={retryItems}>Try again</button>}
-            />
+            <>
+              {outerHeading}
+              <Empty
+                kind="down"
+                title="This section's questions did not load"
+                body="The question batch for this section did not arrive. Your account and progress are unaffected. Try again."
+                actions={<button className="btn s" onClick={retryItems}>Try again</button>}
+              />
+            </>
           );
         }
         return <Practice
