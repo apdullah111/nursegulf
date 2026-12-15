@@ -56,6 +56,9 @@ documents                              main    protect,dir
 # the sweep's own carry rsynced main's older copy back over source - which reverted patches 09
 # and 10 on source at 19:39:48Z (aa140103b0) ten seconds after the sweep that needed them.
 documents/build.py                     source  mirror
+# the served copy of the same program: vite copies public/ into dist, and the publish rsyncs dist
+# over the deploy tree, so this copy is what actually reached main. Same owner, same bytes.
+public/documents/build.py              source  mirror
 cv                                     main    protect,dir
 diplomas                               main    protect,dir
 public/scholarships/refresh.py         main    mirror
