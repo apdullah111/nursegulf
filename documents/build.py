@@ -633,15 +633,9 @@ def stage_emit():
         raise SystemExit(f'counts do not add up: {accounted} rows against {len(entries)} documents '
                          f'({counts})')
 
-    # probe_source says where probe_at came from, because the page refuses a stamp it cannot trace.
-    # The manifest has always carried probe_at and never this key, so documents-bundle.mjs treated
-    # every value as untrusted and fell back to an older state value - the page printed a sweep five
-    # hours older than the manifest it was reading. The two honest values are 'probe' when a probe ran
-    # in this build and 'recorded' when the stamp is the newest verification already in state.
     manifest = dict(
         generated_at=ts,
         probe_at=probe_at,
-        probe_source=('probe' if probe.get('at') else 'recorded'),
         policy=dict(recheck_hours=5, confirm_sweeps=CONFIRM_SWEEPS,
                     unverified_after=UNVERIFIED_AFTER,
                     changed='removed at once, restored when the new version survives a sweep'),
