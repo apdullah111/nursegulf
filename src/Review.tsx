@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { InHouseNote, PracticeCredit, practiceCreditOf } from './practiceCredit';
-import { Answer, Item, bowtieBuckets, isCorrect, matrixColumns, matrixRows } from './bank';
+import { Answer, Item, bowtieBuckets, isCorrect, keyMissing, matrixColumns, matrixRows } from './bank';
 import { ItemView } from './ItemView';
 import { useItemKeys } from './keys';
 
@@ -59,15 +59,6 @@ function wrongPicks(item: Item, a: Answer): number[] {
     return arr(a).filter((c, r) => rows[r] && c !== rows[r].correct);
   }
   return pickedIdx(a).filter((i) => !key.has(i));
-}
-
-/* No key, no verdict. The key arrives one item at a time from the account database, and a key that
-   has not arrived is not a wrong answer: graded against an empty key every pick reads as wrong, the
-   correct-answer row prints nothing at all, and a matrix prints "column NaN" in it. The row-by-row
-   list and ItemView already refuse the state; this is the same rule for the verdict they sit under. */
-function keyMissing(item: Item): boolean {
-  if (item.itemType === 'matrix') return matrixRows(item).some((r) => !Number.isFinite(r.correct));
-  return item.correctIndices.length === 0;
 }
 
 /** Key options the candidate left out (multi-select types only). */

@@ -10,7 +10,7 @@ import {
 } from '@tabler/icons-react';
 import { ensureKey, hasSession, keyAuthRefused } from './bank';
 import { useItemKeys } from './keys';
-import { Answer, Bank, emptyAnswer, getSataRule, highlightAsked, isCorrect, Item, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
+import { Answer, Bank, emptyAnswer, getSataRule, highlightAsked, isCorrect, Item, keyMissing, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
 import { pickExamSet } from './examSet';
 import type { ExamResult, ExamState } from './Exam';
 /* Screens nobody lands on get their own chunk: the entry carries the landing, the practice loop and
@@ -2561,7 +2561,15 @@ function Results({ bank, result, go }: any) {
   const items = rows.map((r) => r.it).filter(Boolean) as Item[];
   const score = rows.filter((r) => r.it && r.ok).length;
   const unread = rows.filter((r) => !r.it).length;
-  const pct = Math.round((score / Math.max(1, rows.length)) * 100);
+  /* A question whose key never arrived was not marked, so it is neither right nor wrong: it leaves
+     the numerator and the denominator both, and the line under the score says how many did. The
+     attempt record the exam shell writes already works this way - it grades only the items whose key
+     arrived - so counting them here was the results screen contradicting the record it was drawn
+     from. A site failure must not cost a reader a point, and a denominator that shrinks in silence
+     is its own lie, so the count is said out loud. */
+  const unmarked = rows.filter((r) => r.it && keyMissing(r.it)).length;
+  const marked = rows.length - unmarked - unread;
+  const pct = Math.round((score / Math.max(1, marked)) * 100);
   const secs = Math.round((result.finishedAt - result.startedAt) / 1000);
   // never let a short attempt call itself a full simulation, even from an older saved result
   const honestTitle = /full simulation/i.test(result.title) && rows.length < SPECS[result.track as TrackId].minItems
@@ -2569,7 +2577,7 @@ function Results({ bank, result, go }: any) {
     : result.title;
   const bySection = new Map<string, { n: number; ok: number; name: string }>();
   rows.forEach((r) => {
-    if (!r.it) return;
+    if (!r.it || keyMissing(r.it)) return;
     const meta = sectionMeta(result.track, r.it.section);
     const cur = bySection.get(meta.id) || { n: 0, ok: 0, name: meta.name };
     cur.n += 1; cur.ok += r.ok ? 1 : 0;
@@ -2586,7 +2594,13 @@ function Results({ bank, result, go }: any) {
         <div className="score-ring">
           <Ring value={pct} label="score" size={150} />
           <div className="score-meta">
-            <b>{score} of {rows.length} correct</b>
+            <b>{score} of {marked} correct</b>
+            {unmarked > 0 && (
+              <span>
+                {unmarked} question{unmarked === 1 ? '' : 's'} could not be marked and
+                {unmarked === 1 ? ' is' : ' are'} left out of the score.
+              </span>
+            )}
             {unread > 0 && (
               <span>
                 {unread} question{unread === 1 ? '' : 's'} could not be loaded, so

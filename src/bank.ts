@@ -968,6 +968,18 @@ export function scoreSata(item: Item, answer: Answer, rule: SataRule = SATA_RULE
   };
 }
 
+/** No key, no verdict.
+ *
+ *  An item's key arrives on its own, from the account database. A key that has not arrived is not a
+ *  wrong answer: graded against an empty key every pick reads as wrong, the correct answer prints as
+ *  nothing, and a matrix prints "column NaN". The matrix row list and ItemView already refuse to
+ *  mark that state, and the exam shell already leaves such an item out of the score it stores; this
+ *  is the one question every screen asks about it, asked in one place. */
+export function keyMissing(item: Item): boolean {
+  if (item.itemType === 'matrix') return matrixRows(item).some((r) => !Number.isFinite(r.correct));
+  return item.correctIndices.length === 0;
+}
+
 export function isCorrect(item: Item, answer: Answer): boolean {
   if (answer == null) return false;
   const eq = (a: number[], b: number[]) => a.length === b.length && [...a].sort().join(',') === [...b].sort().join(',');
