@@ -159,8 +159,12 @@ jobs:
             # of this step changed nothing a reader could see. Same rule as the feed carries, which write
             # public/<feed> and dist/<feed> where each exists.
             mkdir -p "/tmp/carry-$branch/public/documents"
-            rsync -a documents/ "/tmp/carry-$branch/public/documents/"
-            if [ -d "/tmp/carry-$branch/documents" ]; then rsync -a documents/ "/tmp/carry-$branch/documents/"; fi
+            # The sweep's outputs and its cache, never its code. On 15 December this rsync carried
+            # documents/build.py back over source's copy ten seconds after a sweep that needed the
+            # patched one, and reverted two patches with it. Source owns the build programs; main owns
+            # the files the sweep writes.
+            rsync -a --exclude='*.py' documents/ "/tmp/carry-$branch/public/documents/"
+            if [ -d "/tmp/carry-$branch/documents" ]; then rsync -a --exclude='*.py' documents/ "/tmp/carry-$branch/documents/"; fi
             local here; here=$(pwd)
             cd "/tmp/carry-$branch" || return 1
             git config user.name "nursegulf forms bot"
