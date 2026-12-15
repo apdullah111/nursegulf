@@ -83,11 +83,12 @@
   {
    "name": "the documents sweep program",
    "paths": [
-    "documents/build.py"
+    "documents/build.py",
+    "public/documents/build.py"
    ],
    "sha256": "6d02761bed1c11dc3f562c36d2fa587996889505c100185677e3ebb60f510487",
    "authoritative": "source",
-   "authoritative_why": "documents/build.py is a build program, not collector output. Until 15 December the blanket 'documents main protect,dir' row covered it, so a publish never carried a fix to it and the sweep's own carry rsynced main's older copy back over source - which reverted patches 09 and 10 on source at 19:39:48Z (aa140103b0) ten seconds after the sweep that needed them. Both copies are now byte-identical and the carry excludes *.py."
+   "authoritative_why": "documents/build.py is a build program, not collector output. Until 15 December the blanket 'documents main protect,dir' row covered it, so a publish never carried a fix to it and the sweep's own carry rsynced main's older copy back over source - which reverted patches 09 and 10 on source at 19:39:48Z (aa140103b0) ten seconds after the sweep that needed them. Both copies are now byte-identical and the carry excludes *.py. public/documents/build.py is a third copy that vite copies into dist, and the publish rsyncs dist over the deploy tree - so an unpatched copy there overwrote main's build.py on every publish, which is how the 19:38Z sweep ran old code even after the file on main was patched."
   }
  ]
 }
