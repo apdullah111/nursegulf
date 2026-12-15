@@ -1,13 +1,31 @@
 {
- "built_at": "2026-12-14T20:57:21.689857Z",
+ "built_at": "2026-12-15T01:35:30.395671Z",
  "country": "IE",
- "source": "advert pages on the employers' own boards; 34 of 39 are the board's summary page, the advert itself being behind a JavaScript application form",
+ "source": "advert pages on the employers' own boards; 30 of 35 are the board's summary page, the advert itself being behind a JavaScript application form",
  "full_text": false,
- "note": "39 postings recorded for this country. 5 were read from their own advert text and 2 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. 34 were read on the board's own page, which carries the post's grade, category and location and links the advert itself to a JavaScript application form at api.occupop.com, careers-hsedne.icims.com, www.rezoomo.com that was not read. 17 of those records carry items that page alone supports, so their items are thin and they are not indexed for ranking. A posting with no record here cannot be ranked.",
- "postings_with_items": 19,
+ "note": "35 postings recorded for this country. 5 were read from their own advert text and 2 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. 30 were read on the board's own page, which carries the post's grade, category and location and links the advert itself to a JavaScript application form at api.occupop.com, careers-hsedne.icims.com, www.rezoomo.com that was not read. 14 of those records carry items that page alone supports, so their items are thin and they are not indexed for ranking. A posting with no record here cannot be ranked.",
+ "postings_with_items": 16,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
+  {
+   "key": "IE|health service executive|enhanced nurse disability services 107639|clare",
+   "posting_id": "ie-hse-f3ea7e8c62",
+   "id": "ie-hse-f3ea7e8c62",
+   "title": "Enhanced Nurse Disability Services 107639",
+   "employer": "Health Service Executive",
+   "city": "Clare",
+   "url": "https://about.hse.ie/jobs/job-search/enhanced-nurse-disability-services-107639/",
+   "posted": "2026-12-14",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 1478,
+   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
+   "cv_indexable": false,
+   "advert_url": "https://www.rezoomo.com/job/107639/"
+  },
   {
    "key": "IE|health service executive|staff nurse residential services staff nurse residential services|dublin north",
    "posting_id": "ie-hse-1b1832b94c",
@@ -29,24 +47,6 @@
    "advert_url": "https://www.rezoomo.com/job/107308/"
   },
   {
-   "key": "IE|health service executive|clinical nurse manager ii minor injury unit cnm2injury amended|louth",
-   "posting_id": "ie-hse-b1d4fa2689",
-   "id": "ie-hse-b1d4fa2689",
-   "title": "Clinical Nurse Manager II Minor Injury Unit CNM2INJURY - Amended",
-   "employer": "Health Service Executive",
-   "city": "Louth",
-   "url": "https://about.hse.ie/jobs/job-search/clinical-nurse-manager-ii-minor-injury-unit-cnm2injury/",
-   "posted": "2026-12-11",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [],
-   "chars": 2061,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5624/job"
-  },
-  {
    "key": "IE|health service executive|residential leader mflwmrl002|westmeath",
    "posting_id": "ie-hse-2ee1bf826a",
    "id": "ie-hse-2ee1bf826a",
@@ -62,27 +62,6 @@
    "chars": 1689,
    "text_source": "advert body",
    "cv_indexable": true
-  },
-  {
-   "key": "IE|health service executive|clinical nurse manager 2 breast care nurse breastcheck south cork nss202630 repost|cork",
-   "posting_id": "ie-hse-0521039479",
-   "id": "ie-hse-0521039479",
-   "title": "Clinical Nurse Manager 2, Breast Care Nurse, BreastCheck South (Cork) NSS202630 - Repost",
-   "employer": "Health Service Executive",
-   "city": "Cork",
-   "url": "https://about.hse.ie/jobs/job-search/clinical-nurse-manager-2-breast-care-nurse-breastcheck-south-cork-nss202630-repost/",
-   "posted": "2026-12-09",
-   "spec": "general",
-   "level": "advanced",
-   "years": 5,
-   "items": [
-    "reg_nmbi_ie",
-    "cert_iv"
-   ],
-   "chars": 3463,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/106820/"
   },
   {
    "key": "IE|health service executive|cnm2 pic enable ireland disability services job106908|cork",
@@ -101,24 +80,6 @@
    "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
    "cv_indexable": false,
    "advert_url": "https://www.rezoomo.com/job/106908/"
-  },
-  {
-   "key": "IE|health service executive|staff nurse or enhanced staff nurse enable ireland disability services job107337|cork",
-   "posting_id": "ie-hse-cb5fc04883",
-   "id": "ie-hse-cb5fc04883",
-   "title": "Staff Nurse or Enhanced Staff Nurse Enable Ireland Disability Services JOB107337",
-   "employer": "Health Service Executive",
-   "city": "Cork",
-   "url": "https://about.hse.ie/jobs/job-search/staff-nurse-or-enhanced-staff-nurse-enable-ireland-disability-services-job107337/",
-   "posted": "2026-12-09",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 2195,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/107337/"
   },
   {
    "key": "IE|health service executive|advanced nurse practitioner candidate canp mental health in consultation liaison psychiatry 107491|dublin south",
@@ -436,46 +397,6 @@
    "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
    "cv_indexable": false,
    "advert_url": "https://www.rezoomo.com/job/107230/"
-  },
-  {
-   "key": "IE|health service executive|clinical nurse manager ii medical cnm2med amended|louth",
-   "posting_id": "ie-hse-52f50b9576",
-   "id": "ie-hse-52f50b9576",
-   "title": "Clinical Nurse Manager II Medical CNM2MED Amended",
-   "employer": "Health Service Executive",
-   "city": "Louth",
-   "url": "https://about.hse.ie/jobs/job-search/clinical-nurse-manager-ii-medical-cnm2med/",
-   "posted": "2026-11-30",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "sk_ventilator"
-   ],
-   "chars": 2079,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5591/job"
-  },
-  {
-   "key": "IE|health service executive|clinical nurse manager 1 medical 2127cnm126|louth",
-   "posting_id": "ie-hse-bad1010e3c",
-   "id": "ie-hse-bad1010e3c",
-   "title": "Clinical Nurse Manager 1 Medical 2127CNM126",
-   "employer": "Health Service Executive",
-   "city": "Louth",
-   "url": "https://about.hse.ie/jobs/job-search/clinical-nurse-manager-1-medical-2127cnm126/",
-   "posted": "2026-11-30",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "sk_ventilator"
-   ],
-   "chars": 2107,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://careers-hsedne.icims.com/jobs/5590/job"
   },
   {
    "key": "IE|health service executive|staff midwife cnaimhseach foirne dml126297|westmeath",
