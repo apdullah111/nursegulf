@@ -103,17 +103,22 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
     [items, answers, arrivedKeys],
   );
 
-  const wrong = rows.filter((r) => !r.ok && !r.skipped);
-  const skipped = rows.filter((r) => r.skipped);
-  const right = rows.filter((r) => r.ok);
+  /* Four groups, because there are four states: a question whose key never arrived was not marked,
+     and counting it under "Wrong" would contradict the item, which says "Not marked". It takes
+     precedence over blank and wrong, because that is what its own verdict says. */
+  const unmarked = rows.filter((r) => r.unknown);
+  const wrong = rows.filter((r) => !r.unknown && !r.ok && !r.skipped);
+  const skipped = rows.filter((r) => !r.unknown && r.skipped);
+  const right = rows.filter((r) => !r.unknown && r.ok);
 
-  const [filter, setFilter] = useState<'all' | 'wrong' | 'skipped' | 'right'>('all');
+  const [filter, setFilter] = useState<'all' | 'wrong' | 'skipped' | 'unmarked' | 'right'>('all');
   const order = useMemo<Row[]>(() => {
     if (filter === 'wrong') return wrong;
     if (filter === 'skipped') return skipped;
+    if (filter === 'unmarked') return unmarked;
     if (filter === 'right') return right;
-    return [...wrong, ...skipped, ...right];
-  }, [filter, wrong, skipped, right]);
+    return [...wrong, ...skipped, ...unmarked, ...right];
+  }, [filter, wrong, skipped, unmarked, right]);
 
   const [pos, setPos] = useState(0);
   useEffect(() => { setPos(0); }, [filter]);
@@ -140,7 +145,7 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
     if (c && c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: 'start' });
   };
 
-  const tab = (key: 'all' | 'wrong' | 'skipped' | 'right', label: string, n: number) => (
+  const tab = (key: 'all' | 'wrong' | 'skipped' | 'unmarked' | 'right', label: string, n: number) => (
     <button className={'rv-tab' + (filter === key ? ' on' : '')} onClick={() => setFilter(key)}>
       {label} <b>{n}</b>
     </button>
@@ -159,12 +164,19 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
           {tab('wrong', 'Wrong', wrong.length)}
           {tab('skipped', 'Skipped', skipped.length)}
           {tab('right', 'Correct', right.length)}
+          {unmarked.length > 0 && tab('unmarked', 'Not marked', unmarked.length)}
         </div>
       </div>
 
       {order.length === 0 ? (
         <p className="note" style={{ marginTop: 14 }}>
-          {filter === 'wrong' ? 'Nothing wrong in this attempt.' : filter === 'skipped' ? 'Nothing skipped in this attempt.' : 'Nothing correct in this attempt.'}
+          {filter === 'wrong'
+            ? 'Nothing wrong in this attempt.'
+            : filter === 'skipped'
+              ? 'Nothing skipped in this attempt.'
+              : filter === 'unmarked'
+                ? 'Every question in this attempt was marked.'
+                : 'Nothing correct in this attempt.'}
         </p>
       ) : (
         <>
