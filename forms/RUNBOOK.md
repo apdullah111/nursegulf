@@ -262,33 +262,49 @@ have not been given the same treatment.
 
 ## The floor
 
-`scripts/dispatch-forms-floor.sh` pushes `forms-recheck.trigger` when the sweep has gone stale, on the
+`scripts/dispatch-forms-floor.sh` starts `forms-recheck.yml` when the sweep has not landed, on the
 path that actually fired on 14 December. It is the same shape as `scripts/dispatch-feeds-floor.sh`,
-with two guards that one does not need.
+with guards that one does not need.
 
-- It reads `state/liveness/forms-recheck.recheck.json` and no-ops while the last success is inside
-  360 minutes, the 300-minute cadence plus the same one hour of slack the page uses, so the floor and
-  the page agree on what "kept" means.
-- It asks the API whether any run of `forms-recheck.yml` is queued or in progress, and no-ops if one
-  is. The liveness file cannot answer that: it is committed at the end of a successful run, so a
+- It asks whether anything has started since the last success, not how old the data is. A run of
+  `forms-recheck.yml` created after `last_success` is an attempt. No attempt, and an age past the
+  cadence, is `stale-unattempted` and it dispatches - true on the first floor cycle after a missed
+  slot. Age alone could not tell "nothing has tried" from "something is trying now": the 360-minute
+  window this script carried until 15 December could only fire 100 minutes after a 300-minute cadence
+  broke, and at 20:16Z that day it declined at 316 minutes while the page went on claiming a five-hour
+  cadence it was not keeping.
+- The cadence comes from the liveness stamp's own `cadence_minutes`, so the floor and the heartbeat
+  cannot disagree about it.
+- A run that is not completed is in flight, whatever GitHub calls the state, and the floor leaves main
+  alone. The liveness file cannot answer that: it is committed at the end of a successful run, so a
   collector that started three minutes ago still shows a stale file. And `concurrency: forms-recheck`
-  with `cancel-in-progress: false` queues a duplicate rather than dropping it, so a blind push costs a
-  second full sweep and a second commit.
+  with `cancel-in-progress: false` queues a duplicate rather than dropping it, so a blind dispatch
+  costs a second full sweep and a second commit.
+- A run that finished without moving the stamp is `attempt-not-landed`, recorded with that attempt's
+  id, conclusion and age rather than a floor quietly declining again. It is retried as `stale-retry`
+  once the attempt is `retry_minutes` (30) old, because a sweep that ran and failed leaves the page
+  exactly as stale as one that never ran; the difference is that the stamp says which, and which run
+  it was.
 - If the API cannot be read it does not dispatch. A duplicate sweep is a write on main; a missed sweep
   is the state the page now reports honestly, naming the last completed check.
 - Every evaluation writes `state/liveness/forms-floor.json` with the decision, the age, the last
-  success and the number of runs it saw, whether or not it dispatched. A floor that has been finding
+  success, the attempts since it and the last attempt's id, conclusion and age, whether or not it
+  dispatched. A floor that saw a sweep fail has to be separable from one that saw nothing try. A floor that has been finding
   no work has to be separable from a floor that never ran.
 
 Two modes, because one shell call cannot wait for a sweep: `check` decides and dispatches, `verify
 <last_success> [seconds]` polls for the liveness stamp to move past that value. Test the decision
 without touching main:
 
-    DRY_RUN=1 REPO=/path/to/clone sh scripts/dispatch-forms-floor.sh check
+    DRY_RUN=1 REPO=/path/to/clone bash scripts/dispatch-forms-floor.sh check
 
-Prove the three no-op paths, not only the dispatch: the real window gives `inside-window`,
-`WINDOW_MIN=0` gives `stale`, and `API=http://127.0.0.1:1/` gives `api-unreadable`. A floor that has
-only ever been seen to dispatch has not been tested at all.
+Prove every branch, not only the dispatch. `RUNS_JSON` points the script at a saved runs response
+instead of the API, and `CADENCE_MIN` / `RETRY_MIN` move the two thresholds, so all six states are
+reachable offline: `inside-cadence` (age under the cadence), `stale-unattempted` (over it, with no run
+created since the last success), `in-flight` (a run not yet completed), `attempt-not-landed` (a run
+finished under `retry_minutes` ago without moving the stamp), `stale-retry` (that run is older than
+`retry_minutes`) and `api-unreadable` (a runs body that is not JSON). A floor that has only ever been
+seen to dispatch has not been tested at all. Run it with bash: it uses arrays and here-strings.
 
 The floor commits its own stamp only when it reaches a settled decision, and skips the commit when
 the previous one is under an hour old and nothing has changed. It never commits on `in-flight` or

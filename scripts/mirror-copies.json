@@ -113,7 +113,7 @@
    "paths": [
     "forms/RUNBOOK.md"
    ],
-   "sha256": "56518e6cae3ec8cdcf1a815dd238b30cf490b4ee2dccd2982d28f6d6e3e7600a",
+   "sha256": "aeb7e0dc2c6840776770852a130d7f55dd602da371314e515ea95763a6ae7880",
    "authoritative": "main",
    "authoritative_why": "the runbook is written where the floor and the collector live, on main, and the publish does not carry it - so source drifted to a 218-line copy against main's 310, missing the whole floor section. A stale runbook is worse than a stale script: it is what someone follows at 3am. Source now carries main's bytes and this record is what keeps them equal."
   }
