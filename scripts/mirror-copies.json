@@ -23,7 +23,7 @@
    "paths": [
     "forms/build.py"
    ],
-   "sha256": "7199aaadfc1284371ddf4d65e6e1cac1bc89903264410ee92c00f344d79b707f",
+   "sha256": "2242099da667cecc7eac117f68f24249bfb04c4cac87f0bf8bf65408a9140fc9",
    "why": "main's copy is the one that produces the served /forms/ page, because the collector runs on main and the carry brings it into every build tree. Source's copy only ever affected what CI built, and on 15 December it still carried the 're-checked every five hours' sentence with a manifest a day old, so CI built a page that promised a cadence it could not meet and the page-claims guard refused it. main is authoritative; source mirrors it."
   },
   {
@@ -31,7 +31,7 @@
    "paths": [
     "package.json"
    ],
-   "sha256": "5541b4705926878756b09365803793d99b230a9ed2737fcb80eb62fa6ac31ad6",
+   "sha256": "0d3d4b0607f5e23fbb6b8954eea4ec31d0ea1e6b0f63dcf8feaf5a0e8e507575",
    "authoritative": "source",
    "authoritative_why": "source is the tree CI builds and the tree the publish builds from; main is the served output tree and nothing runs its package.json, so main's copy is a stale description of a build that never happens."
   },
