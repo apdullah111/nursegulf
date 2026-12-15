@@ -1,0 +1,66 @@
+name: floors
+
+# The two floors had no driver. scripts/dispatch-documents-floor.sh and scripts/dispatch-forms-floor.sh
+# were both written on main and named by nothing - no workflow, no cron, no caller. The documents
+# window expired at 17:07:15Z on 15 December and nothing ran, because nothing was ever going to run;
+# forms had been surviving on its own cron alone. A hand run proved a dispatch works; it could not
+# prove a floor runs.
+#
+# One driver for both, so the two cannot drift:
+#   * push to main - the trigger that has fired every time it was used tonight. Collector commits,
+#     publishes and these floors' own stamps all pass through it.
+#   * schedule, hourly - the backstop for a quiet night, when there are no pushes and a sweep stalls
+#     with nobody watching. Both floors no-op when their probe is inside the window, when a run of
+#     theirs is queued or in flight, and when the API cannot be read, so two triggers cost nothing.
+#
+# Each floor commits state/liveness/<floor>.json on every settled decision, so a floor finding no work
+# is separable from a floor that never ran.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '43 * * * *'   # hourly, off the hour: GitHub delays or drops fires at the top of the hour
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: floors
+  cancel-in-progress: false
+
+jobs:
+  floors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: who is committing
+        run: |
+          git config user.name 'floors'
+          git config user.email 'floors@users.noreply.github.com'
+
+      - name: documents floor
+        env:
+          REPO: ${{ github.workspace }}
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+          API: https://api.github.com/repos/${{ github.repository }}
+        run: |
+          sh scripts/dispatch-documents-floor.sh check
+
+      # A documents dispatch can start a sweep that changes documents/; forms is a different collector
+      # and is decided independently, so it runs after and reads whatever main now holds.
+      - name: forms floor
+        env:
+          REPO: ${{ github.workspace }}
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+          API: https://api.github.com/repos/${{ github.repository }}
+        run: |
+          git fetch -q origin main && git rebase -q origin/main || true
+          sh scripts/dispatch-forms-floor.sh check
