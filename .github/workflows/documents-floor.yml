@@ -1,0 +1,55 @@
+name: documents floor
+
+# The documents floor had no driver. scripts/dispatch-documents-floor.sh was written on main, proved
+# by hand at 12:06Z, and named by nothing - no workflow, no cron, no caller. On 15 December its window
+# expired at 17:07:15Z, 300 minutes after the last completed probe, and nothing ran, because nothing
+# was ever going to run.
+#
+# So the floor is started by a push, the one trigger in this repository that has fired every time it
+# was used. Every push to main - a collector commit, a publish, this floor's own stamp - evaluates
+# staleness. documents-recheck.yml's own cron stays as a second path; it has not fired since
+# 14 December and is not relied on.
+#
+# The floor no-ops while the probe is inside its window, while any documents run is queued or in
+# flight, and when the API cannot be read. It commits state/liveness/documents-floor.json on every
+# settled decision, so a floor finding no work is separable from a floor that never ran.
+#
+# Why it does not loop: its own commit is a push, which starts this workflow again, and the second run
+# reads the stamp it just wrote, finds the probe either fresh or a run in flight, and settles without
+# committing or dispatching.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: documents-floor
+  cancel-in-progress: false
+
+jobs:
+  floor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: who is committing
+        run: |
+          git config user.name 'documents floor'
+          git config user.email 'documents-floor@users.noreply.github.com'
+
+      - name: decide, stamp, and push the trigger when the probe is stale
+        env:
+          REPO: ${{ github.workspace }}
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+          API: https://api.github.com/repos/${{ github.repository }}
+        run: |
+          sh scripts/dispatch-documents-floor.sh check
