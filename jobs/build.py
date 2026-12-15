@@ -2404,6 +2404,16 @@ def removal_ledger(new_rows, prev_rows):
         if dl and str(dl)[:10] < today: reasons.append('closing date passed (%s)' % str(dl)[:10])
         v=lh.get(r['url']) or {}
         if v.get('status') in (404,410): reasons.append('page gone (HTTP %s on %s)' % (v.get('status'), v.get('last_check')))
+        # The posting-age cap is a reason in its own right (2026-12-15): a row the source still returns
+        # but which is older than the window leaves because of our own rule, and the ledger must say so
+        # rather than call it unexplained. Qatar had one such row and the build stopped on it.
+        _p=r.get('posted')
+        if _p:
+            try:
+                _days=(datetime.date.today()-datetime.date.fromisoformat(str(_p)[:10])).days
+                if _days>POSTED_MAX_AGE_DAYS:
+                    reasons.append('older than the %d-day posting cap (posted %s, %d days)' % (POSTED_MAX_AGE_DAYS, str(_p)[:10], _days))
+            except Exception: pass
         if r['url'] not in fetched:
             reasons.append('source did not return it in a fresh fetch')
         if not reasons:
