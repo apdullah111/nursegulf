@@ -76,6 +76,16 @@ jobs:
       # Blocks. The baseline it was waiting on is empty: the two errors it recorded (a duplicate
       # SimLoading identifier and a Vitals.nibp property) no longer occur, so the condition the old
       # comment named is met. A typecheck step that cannot fail is a step nobody reads.
+      - name: a page may not promise a cadence its own stamp cannot support
+        # 15 December: /forms/ promised a five-hour re-check while its own stamp was six hours old,
+        # and the sentence was removed, restored, removed and restored again by hand. This reads the
+        # BUILT page, where the template's copy and the prerendered stamp are visible together.
+        run: node scripts/check-page-claims.mjs dist/forms/index.html dist/documents/index.html
+      - name: the workflows are identical on both branches
+        # This step is here because on 15 December two guards were added to main's copy of this file
+        # and neither ever ran: a push event runs the PUSHED ref's workflow file. The main fetch in
+        # "the collector's jobs feed, for the guard" is what this compares against.
+        run: node scripts/check-workflow-mirror.mjs
       - name: type check
         run: npm run typecheck
       - name: smoke the built routes
