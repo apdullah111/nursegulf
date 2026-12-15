@@ -79,6 +79,14 @@ export type Entry = {
       twice for awards that do not need top marks, so this is the field that lets a reader judge
       that himself instead of trusting a ranking. */
   minGrade: string;
+  /** what the funder's own page says an applicant must have cleared, in their words */
+  barKind: string;
+  barQuote: string;
+  barNote: string;
+  /** whether an application is being accepted, from the funder's own words: open, not_yet_open,
+      closed, or dates_not_verified */
+  windowState: string;
+  windowQuote: string;
   /** the window the row publishes has run. A closed row stays on the page, in its own group below
       the open ones, because the date that closed it is the best evidence of when the next window
       opens. It is counted apart so the open number never absorbs it. */
@@ -247,6 +255,11 @@ export function normalise(raw: any): { feed: Feed; skipped: number } {
       linkDeadUrl: httpUrl(e?.link_dead_url),
       linkChecked: str(e?.link_checked),
       minGrade: str(e?.min_grade),
+      barKind: str(e?.bar_kind),
+      barQuote: str(e?.bar_quote),
+      barNote: str(e?.bar_note),
+      windowState: str(e?.window_state),
+      windowQuote: str(e?.window_quote),
       closed: !!e?.closed,
       closedOn: str(e?.closed_on),
       staleDays: ageDays(str(e?.last_checked)),

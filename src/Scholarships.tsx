@@ -151,6 +151,13 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
             ? <p>{stated(entry.minGrade)}</p>
             : <p className="sch-dash">Not published on the page</p>}
         </div>
+
+        {stated(entry.barQuote) && (
+          <div className="sch-fact wide">
+            <h4>What the funder's page requires</h4>
+            <p>{stated(entry.barQuote)}</p>
+          </div>
+        )}
         <div className="sch-fact wide">
           <h4>Who can apply</h4>
           {stated(entry.eligibility) ? <p>{entry.eligibility}</p> : <p className="sch-dash">{DASH}</p>}
@@ -248,6 +255,10 @@ export function Scholarships() {
     const all = list.filter(keep);
     return { open: all.filter((e) => !e.closed).length, total: all.length };
   };
+  // A chip carries one number: how many rows that group holds. It deliberately does not carry a
+  // count of what is open, because "open" already means two things on this page - open to Egyptians
+  // (nationality) and open for applications (the window) - and a bare number under that word reads
+  // as a contradiction against the count line above it. The line owns the window count.
   const levelCounts = useMemo(() => {
     const byFunding = (e: Entry) => funding === 'all' || e.funding === funding;
     return {
@@ -278,6 +289,19 @@ export function Scholarships() {
   // is therefore a number of open awards, and the closed count is never folded into it.
   const openMatched = useMemo(() => matched.filter((e) => !e.closed), [matched]);
   const closedMatched = useMemo(() => matched.filter((e) => e.closed), [matched]);
+  // Window states, read from the feed's window_state. One award can be two listings - Stipendium
+  // Hungaricum is a bachelor listing and a masters listing of the same programme - so these are
+  // LISTING counts over the rows the current filters show: the Bachelor view counts that programme
+  // once and the whole feed counts it twice, and the two numbers must never be mixed in one figure.
+  const windowCounts = useMemo(() => {
+    const byState = (state: string) => matched.filter((e) => e.windowState === state).length;
+    return {
+      open: byState('open'),
+      closed: byState('closed'),
+      unverified: byState('dates_not_verified'),
+      openNoCutoff: matched.filter((e) => e.windowState === 'open' && e.barKind === 'none_stated').length,
+    };
+  }, [matched]);
   const matchedCounts = counts(matched);
   const matchedStage = counts(matched);
 
@@ -376,6 +400,14 @@ export function Scholarships() {
           {matchedCounts.unverified > 0 && <> · {matchedCounts.unverified} unverified</>}
           {matchedCounts.stale > 0 && <> · {matchedCounts.stale} not re-read in 7 days</>}
           {closedMatched.length > 0 && <> · {closedMatched.length} closed</>}
+          {/* Two counts, two different questions: "open to Egyptians" earlier in this line is
+              nationality eligibility, and the window states here are whether applications are being
+              accepted today. A row can be open to Egyptians and closed for applications, or the
+              reverse. They are never merged into one number, and the words are kept different on
+              purpose so a reader cannot read the two as disagreeing. */}
+          <> · {windowCounts.open === 0 ? 'none confirmed open for applications' : `${windowCounts.open} confirmed open for applications`}</>
+          {windowCounts.unverified > 0 && <> · {windowCounts.unverified} with application dates not verified</>}
+          {windowCounts.open > 0 && <> · {windowCounts.openNoCutoff} of those open with no award-wide grade cutoff</>}
         </span>
         <span>
           {stageLine(matchedStage, level).join(' · ')}
@@ -385,7 +417,7 @@ export function Scholarships() {
 
       <div className="fund-row" role="group" aria-label="Level">
         <button className={'fund-pill level' + (level === 'all' ? ' on' : '')} onClick={() => setLevel('all')}>
-          All levels <b>{levelCounts.all.open}</b>{levelCounts.all.total > levelCounts.all.open && <em> · {levelCounts.all.total} total</em>}
+          All levels <b>{levelCounts.all.total}</b>
         </button>
         {LEVELS.map((l) => (
           <button
@@ -393,14 +425,14 @@ export function Scholarships() {
             className={'fund-pill level' + (level === l.key ? ' on' : '')}
             onClick={() => setLevel(l.key)}
           >
-            {l.label} <b>{levelCounts[l.key].open}</b>{levelCounts[l.key].total > levelCounts[l.key].open && <em> · {levelCounts[l.key].total} total</em>}
+            {l.label} <b>{levelCounts[l.key].total}</b>
           </button>
         ))}
       </div>
 
       <div className="fund-row" role="group" aria-label="Funding">
         <button className={'fund-pill' + (funding === 'all' ? ' on' : '')} onClick={() => setFunding('all')}>
-          All funding <b>{fundingCounts.all.open}</b>{fundingCounts.all.total > fundingCounts.all.open && <em> · {fundingCounts.all.total} total</em>}
+          All funding <b>{fundingCounts.all.total}</b>
         </button>
         {FUNDING.map((f) => (
           <button
@@ -408,7 +440,7 @@ export function Scholarships() {
             className={`fund-pill ${f.key}` + (funding === f.key ? ' on' : '')}
             onClick={() => setFunding(f.key)}
           >
-            {f.label} <b>{fundingCounts[f.key].open}</b>{fundingCounts[f.key].total > fundingCounts[f.key].open && <em> · {fundingCounts[f.key].total} total</em>}
+            {f.label} <b>{fundingCounts[f.key].total}</b>
           </button>
         ))}
       </div>
