@@ -314,14 +314,22 @@ if [ -n "$this_entry" ] && [ "$this_entry" != "$pre_entry" ]; then page_change=1
 # short: documents/ and forms/ were protected, the three feeds were not, and a publish shipped a dist
 # built an hour earlier over the collector's fresher feed on main. Read, not repeated: a path is
 # collector-owned everywhere or not at all.
-COLLECTOR_OWNED_FILE="${COLLECTOR_OWNED_FILE:-/downloads/pub/deploy/collector-owned.txt}"
-if [ ! -f "$COLLECTOR_OWNED_FILE" ]; then
-  echo "STOPPED: $COLLECTOR_OWNED_FILE is missing, so the publish cannot tell which paths the collectors own." >&2
+# ONE READER. deploy/ownership.txt is the only place a direction is written down, and
+# scripts/ownership.mjs is the only thing that reads it, so a direction cannot land in one publisher
+# and miss another. This half needs two things from it: every protect path (what a publish may not
+# commit) and, inside that set, the carry! paths - "main is the only copy, always taken, never
+# compared" - which the loop below branches on. The `!` and `?` prefixes this used to strip are gone
+# with the list that carried them; direction and role say the same thing in one place now.
+OWNERSHIP_FILE="${OWNERSHIP_FILE:-/downloads/pub/deploy/ownership.txt}"
+if [ ! -f "$OWNERSHIP_FILE" ]; then
+  echo "STOPPED: $OWNERSHIP_FILE is missing, so the publish cannot tell which paths the collectors own." >&2
   exit 1
 fi
-BOT_PATHS=$(grep -vE '^\s*(#|$)' "$COLLECTOR_OWNED_FILE" | tr '\n' ' ')
+BOT_PATHS=$( { ( cd /downloads/pub && node scripts/ownership.mjs --paths protect-plain);
+                ( cd /downloads/pub && node scripts/ownership.mjs --paths carry! | sed 's/^/!/' ); } \
+             | sed 's:/\*$:/:' | tr '\n' ' ' )
 if [ -z "$BOT_PATHS" ]; then
-  echo "STOPPED: $COLLECTOR_OWNED_FILE lists no paths." >&2
+  echo "STOPPED: $OWNERSHIP_FILE lists no protect path." >&2
   exit 1
 fi
 # A publish that does not rebuild ships whatever dist happens to hold, and dist holds collector-owned

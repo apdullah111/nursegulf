@@ -45,6 +45,11 @@ const has = (row, role) => {
   if (role === 'main' || role === 'source') return row.direction === role;
   if (role === 'carry?') return row.roles.some((r) => r === 'carry?');
   if (role === 'carry!') return row.roles.some((r) => r === 'carry!');
+  // protect-plain: protect rows that are NOT always-taken. The publishers need the two sets apart,
+  // because a carry! path is taken unconditionally and a plain one is compared first.
+  if (role === 'protect-plain') {
+    return row.roles.some((r) => r === 'protect') && !row.roles.includes('carry!');
+  }
   if (role === 'dir') return row.dir;
   return row.roles.some((r) => r === role || r === role + '?' || r === role + '!');
 };
