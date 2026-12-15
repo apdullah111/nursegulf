@@ -196,7 +196,9 @@ stamp_json=$(cat <<EOF
  "last_probe_at": "$last",
  "runs_in_flight": "$inflight",
  "dispatched": $([ "$decision" = stale ] && echo true || echo false),
- "started_by": "$started_by"
+ "started_by": "$started_by",
+ "run_id": "${GITHUB_RUN_ID:-}",
+ "run_url": "${GITHUB_RUN_ID:+${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-apdullah111/nursegulf}/actions/runs/$GITHUB_RUN_ID}"
 }
 EOF
 )
