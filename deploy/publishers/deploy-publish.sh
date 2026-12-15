@@ -309,7 +309,7 @@ if [ -n "$this_entry" ] && [ "$this_entry" != "$pre_entry" ]; then page_change=1
 # references to this build's entry chunk, so restoring main's copy would leave /documents/ and /forms/
 # pointing at the previous bundle while every other page moved on - the page still loads, on old code,
 # and the day prune-assets drops that bundle it stops loading at all.
-# Collector-owned paths are declared in ONE file, deploy/collector-owned.txt in the source tree, and
+# Collector-owned paths are declared in ONE file, deploy/ownership.txt in the source tree, and
 # read here. They used to be a literal on this line, and on 13 December that literal was one group
 # short: documents/ and forms/ were protected, the three feeds were not, and a publish shipped a dist
 # built an hour earlier over the collector's fresher feed on main. Read, not repeated: a path is
@@ -340,7 +340,7 @@ fi
 # wrong; comparing is right either way, and the print is what shows a human the list drifting.
 # The comparison itself lives in scripts/collector-feed-compare.py, in the source tree, so the publisher
 # and the feeds carry job use one implementation and one self-test rather than two that drift. It is
-# read from the same tree deploy/collector-owned.txt comes from. On 14 December a stamp-only comparison
+# read from the same tree deploy/ownership.txt comes from. On 14 December a stamp-only comparison
 # here called a 125-row courses feed and a 119-row one "identical" because both carried the same
 # generated_at; the bytes are what decide that, and the stamp only decides direction.
 COLLECTOR_COMPARE="${COLLECTOR_COMPARE:-/downloads/pub/scripts/collector-feed-compare.py}"

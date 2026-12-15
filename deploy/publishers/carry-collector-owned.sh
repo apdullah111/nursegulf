@@ -20,7 +20,7 @@
 # its commit time does exist and settles the direction that a stamp-based compare could only refuse.
 # A per-entry stamp field is an override for the rare path where commit time misleads, not the rule.
 #
-# List syntax, one entry per line, in deploy/collector-owned.txt:
+# Entry syntax, as scripts/ownership.mjs emits it from deploy/ownership.txt:
 #   path              required. An unresolvable entry STOPS the publish.
 #   ?path             optional. Reported loudly and skipped, leaving the tree's copy in place.
 #   !path             main is the only copy: always taken, never compared (code the tree mirrors).

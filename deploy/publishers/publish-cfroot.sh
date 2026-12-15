@@ -45,33 +45,36 @@ step "sync source into the root tree"
 # kept a four-day-old manifest, and every publish rsynced that stale copy over cf-root - so pages.dev
 # told visitors 66 documents had last been verified on 9 December while main said 13 December. The
 # rule for membership is the one above: if a job writes the path, a publish must not.
-COLLECTOR_LIST="${COLLECTOR_LIST:-$PUB/deploy/collector-owned.txt}"
-if [ ! -f "$COLLECTOR_LIST" ]; then
-  echo "STOPPED: $COLLECTOR_LIST is missing, so this publish cannot tell which paths the collectors own." >&2
+# ONE LIST, ONE READER. deploy/ownership.txt is the only place a direction is written down, and
+# scripts/ownership.mjs is the only thing that reads it, so a direction cannot land in one publisher
+# and miss the other - which is what happened on 15 December, when forms/manifest.json was marked
+# main-only in one of the two lists that preceded the ownership file and left unmarked in the other, and the publish stopped
+# twice on identical bytes.
+OWNERSHIP="$PUB/deploy/ownership.txt"
+if [ ! -f "$OWNERSHIP" ]; then
+  echo "STOPPED: $OWNERSHIP is missing, so this publish cannot tell which paths the collectors own." >&2
   exit 1
 fi
-# Read, not repeated. This list was a hardcoded array here and a file in deploy-publish.sh, and that
-# is why forms/build.py and scholarships/refresh.py were protected on this half and not on the other.
-# The array is gone; deploy/collector-owned.txt is the one place the fact lives, and both publishers
-# read it. A directory rule (trailing /) also excludes the path from the sync, because source keeps a
-# stale mirror of these trees; a ! entry is main-only and is carried by carry-collector-owned.sh.
+_own() { ( cd "$PUB" && node scripts/ownership.mjs --paths "$1" ); }
 COLLECTOR_EXCLUDES=()
 COLLECTOR_PREFIXES=()
 COLLECTOR_MAIN_ONLY=()
-while IFS= read -r _line; do
-  case "$_line" in ''|'#'*) continue ;; esac
-  _only=0
-  case "$_line" in '!'*) _only=1; _line=${_line#!} ;; '?'*) _line=${_line#?} ;; esac
-  [ -n "$_line" ] || continue
-  COLLECTOR_PREFIXES+=("$_line")
-  COLLECTOR_EXCLUDES+=("--exclude=$_line")
-  [ "$_only" = "1" ] && COLLECTOR_MAIN_ONLY+=("$_line")
-done < "$COLLECTOR_LIST"
+while IFS= read -r _p; do
+  [ -n "$_p" ] || continue
+  case "$_p" in
+    *'/*') _d=${_p%/*}; COLLECTOR_PREFIXES+=("$_d"); COLLECTOR_EXCLUDES+=("--exclude=$_d/") ;;
+    *)     COLLECTOR_PREFIXES+=("$_p"); COLLECTOR_EXCLUDES+=("--exclude=$_p") ;;
+  esac
+done < <(_own protect)
+while IFS= read -r _p; do
+  [ -n "$_p" ] || continue
+  COLLECTOR_MAIN_ONLY+=("${_p%/*}")
+done < <(_own main)
 if [ "${#COLLECTOR_PREFIXES[@]}" -eq 0 ]; then
-  echo "STOPPED: $COLLECTOR_LIST lists no paths, so nothing would be protected." >&2
+  echo "STOPPED: $OWNERSHIP names no protect path, so nothing would be protected." >&2
   exit 1
 fi
-step "collector-owned: ${#COLLECTOR_PREFIXES[@]} rule(s) from $COLLECTOR_LIST, ${#COLLECTOR_MAIN_ONLY[@]} of them main-only (${COLLECTOR_MAIN_ONLY[*]:-none})"
+step "collector-owned: ${#COLLECTOR_PREFIXES[@]} protect rule(s) and ${#COLLECTOR_MAIN_ONLY[@]} main-only path(s) from $OWNERSHIP, read by scripts/ownership.mjs"
 is_collector_owned() {
   local f=$1 p
   for p in "${COLLECTOR_PREFIXES[@]}"; do
