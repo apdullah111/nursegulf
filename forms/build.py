@@ -461,6 +461,64 @@ def stage_probe():
             print(f"  probe {r.get('status')} {r.get('first')} {d['title'][:50]}", file=sys.stderr)
 
 
+def notice_transition(prev, r, vts, ts, day, n):
+    """One notice's state transition, with the SAME confirm sweep the document path uses.
+
+    A notice used to adopt a new text_sha on any 200. That made one blocked read enough to record a
+    challenge page as the previous words, and the next real read then published a "notice changed"
+    row quoting the block page - a false claim to a reader, from the same family as the four Prometric
+    documents. The CHALLENGE marker guard was the only defence and it has never fired on live traffic,
+    so it was protecting by shape rather than by rule.
+
+    The cost is stated here so nobody removes it without knowing what it buys: a genuine notice change
+    is reported one sweep later than it used to be, because it must be seen twice. CONFIRM_SWEEPS is
+    the same constant the document path uses - one rule, one number, one state shape
+    (pending_sha256 / pending_count), so the next person reads one mechanism and not two.
+    """
+    events = []
+    status = r.get('status')
+    if status == 200 and r.get('text_sha'):
+        new = r['text_sha']
+        old = prev.get('text_sha')
+        if not old:
+            prev.update(text_sha=new, last_verified=vts, status='ok')
+            prev.pop('pending_sha256', None)
+            prev.pop('pending_count', None)
+        elif new == old:
+            prev['last_verified'] = vts
+            prev['status'] = 'ok'
+            prev.pop('pending_sha256', None)
+            prev.pop('pending_count', None)
+        else:
+            if prev.get('pending_sha256') == new:
+                prev['pending_count'] = prev.get('pending_count', 0) + 1
+            else:
+                prev['pending_sha256'] = new
+                prev['pending_count'] = 1
+            prev['last_verified'] = vts
+            if prev['pending_count'] >= CONFIRM_SWEEPS:
+                events.append(dict(ts=ts, date=day, event='notice-changed', id=n['id'],
+                                   title=n['title'], url=n['url'],
+                                   detail=('the words on the page carrying this notice changed'
+                                           + (': ' + r['text_delta'] if r.get('text_delta') else '')),
+                                   before=old, after=new))
+                prev['previous_sha256'] = old
+                prev['text_sha'] = new
+                prev['status'] = 'ok'
+                prev.pop('pending_sha256', None)
+                prev.pop('pending_count', None)
+            else:
+                # The baseline stays where it was: an unconfirmed change is a candidate, not a fact.
+                prev['status'] = 'changed'
+        if r.get('publisher_updated'):
+            prev['publisher_updated'] = r['publisher_updated']
+    elif status in BLOCKED:
+        prev.update(blocked_at=ts, status='blocked')
+    elif status == 0:
+        prev['status'] = prev.get('status') or 'unverified'
+    return events
+
+
 def stage_emit():
     """Apply the probe to state, write the files, the manifest and the page. No network."""
     cat = load_json(CATALOG, {})
@@ -619,20 +677,7 @@ def stage_emit():
     for n in cat['notices']:
         r = (probe.get('notices') or {}).get(n['url']) or {}
         prev = st['pages'].get(n['url'], {})
-        if r.get('status') == 200 and r.get('text_sha'):
-            if prev.get('text_sha') and prev['text_sha'] != r['text_sha']:
-                events.append(dict(ts=ts, date=today(), event='notice-changed', id=n['id'],
-                                   title=n['title'], url=n['url'],
-                                   detail=('the words on the page carrying this notice changed'
-                                           + (': ' + r['text_delta'] if r.get('text_delta') else '')),
-                                   before=prev['text_sha'], after=r['text_sha']))
-            prev.update(text_sha=r['text_sha'], last_verified=vts, status='ok')
-            if r.get('publisher_updated'):
-                prev['publisher_updated'] = r['publisher_updated']
-        elif r.get('status') in BLOCKED:
-            prev.update(blocked_at=ts, status='blocked')
-        elif r.get('status') == 0:
-            prev['status'] = prev.get('status') or 'unverified'
+        events.extend(notice_transition(prev, r, vts, ts, today(), n))
         st['pages'][n['url']] = prev
         notices.append(dict(n, last_verified=prev.get('last_verified'),
                             publisher_updated=prev.get('publisher_updated'),
