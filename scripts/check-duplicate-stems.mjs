@@ -32,8 +32,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 
-const DIR = 'public/bank';
-const INDEX = path.join(DIR, 'index.json');
+// The guard reads the BUILD'S INPUT, not public/bank: the batch files are stripped out of the
+// published tree after every build (scripts/strip-bank-exports.mjs), so public/bank holds only
+// index.json and notes.json in a normal checkout. Hardcoding public/bank here made the guard walk
+// zero items and refuse with "walked 0 items, index.json declares 3324" - which is how the first CI
+// run on 15 December went red at npm run build:site. scripts/bank-dir.mjs is the one place that
+// decides where the input lives; this guard asks it instead of guessing.
+import { BANK_INPUT, BANK_SERVED } from './bank-dir.mjs';
+
+const DIR = BANK_INPUT;
+const INDEX = path.join(BANK_SERVED, 'index.json');
 const BASELINE = 'scripts/duplicate-stems-baseline.json';
 const LINE = 0.80;
 const WRITE = process.argv.includes('--write-baseline');
@@ -56,9 +64,12 @@ if (!Number.isInteger(declared) || items.length !== declared) {
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z]+/g, ' ').trim().replace(/\s+/g, ' ');
 const tokens = (s) => new Set(norm(s).split(' ').filter(Boolean));
 
-const rows = items
-  .map((it) => ({ id: it.id, group: it.section || it.track || '?', stem: it.stem || '', t: tokens(it.stem) }))
-  .filter((r) => r.stem && r.t.size >= 4);
+const all = items.map((it) => ({ id: it.id, group: it.section || it.track || '?', stem: it.stem || '', t: tokens(it.stem) }));
+const rows = all.filter((r) => r.stem && r.t.size >= 4);
+// The blind spot, printed rather than hidden: an item whose stem is under four tokens can never be
+// caught by this guard, so the list is on every build and its growth is visible. gulf-1592 ("What is
+// myelomeningocele?", three tokens) was the one such item on 15 December 2026.
+const shortStems = all.filter((r) => r.stem && r.t.size < 4);
 
 const jaccard = (a, b) => {
   let inter = 0;
@@ -141,6 +152,10 @@ const known = fs.existsSync(BASELINE)
   : [];
 const isKnown = (ids) => known.some((k) => ids.every((id) => k.has(id)));
 
+if (shortStems.length) {
+  console.log(`duplicate stems: ${shortStems.length} stem(s) below the four-token floor, not comparable - an item here can never be caught by this guard:`);
+  for (const r of shortStems) console.log(`  short ${r.t.size} token(s)  ${r.id}   (${r.group})  ${r.stem.slice(0, 90)}`);
+}
 console.log(`duplicate stems: ${rows.length} stems compared, ${edges.length} pair(s) at ${LINE}+, ${fam.length} famil(ies) over ${fam.reduce((n, f) => n + f.items, 0)} item(s); collections pooled, digits dropped`);
 
 let fresh = 0;
