@@ -19,6 +19,13 @@ name: floors
 on:
   push:
     branches: [main]
+    # The floors commit their own liveness stamps, so a floor's commit is a push to main and would
+    # start this workflow again. GitHub already refuses to start a workflow from an event created by
+    # GITHUB_TOKEN, which is why the first run produced two stamps and then stopped rather than
+    # looping - but that is a property of the token, not a decision this file makes, and it is one
+    # permission change away from not holding. The stamps are excluded here as well.
+    paths-ignore:
+      - 'state/liveness/**'
   schedule:
     - cron: '43 * * * *'   # hourly, off the hour: GitHub delays or drops fires at the top of the hour
   workflow_dispatch:
