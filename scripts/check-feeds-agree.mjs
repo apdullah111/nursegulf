@@ -15,6 +15,11 @@
 //
 // Usage: node scripts/check-feeds-agree.mjs [--verbose]
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
+const argOf = (n) => { const a = process.argv.find((x) => x.startsWith(`--${n}=`)); return a ? a.slice(n.length + 3) : null; };
+const FIXTURE_A = argOf('fixture-a');
+const FIXTURE_B = argOf('fixture-b');
 
 const HOSTS = [
   ['github.io', 'https://apdullah111.github.io/nursegulf'],
@@ -82,6 +87,18 @@ let bad = 0;
 for (const feed of FEEDS) {
   const read = {};
   for (const [tag, base] of HOSTS) {
+    // --fixture-a=<file> --fixture-b=<file> replaces the two live reads, so the classification can be
+    // watched rather than believed. Added 15 December because a check whose red path has never been
+    // seen is a comment, and the live hosts agree most of the time so the path rarely shows itself.
+    const fx = tag === HOSTS[0][0] ? FIXTURE_A : FIXTURE_B;
+    if (fx) {
+      try {
+        const raw = readFileSync(fx);
+        read[tag] = { status: 200, bytes: raw.length, text: raw.toString('utf8') };
+        read[tag].json = JSON.parse(read[tag].text);
+      } catch (e) { read[tag] = { error: `fixture ${fx}: ${e.message}` }; }
+      continue;
+    }
     const url = `${base}/${feed}/index.json?v=${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
     try {
       const r = await fetch(url);
