@@ -746,6 +746,23 @@ def when(iso):
         return iso[:10]
 
 
+def when_utc(iso):
+    """A stored ISO datetime as '15 Dec 2026, 06:39 UTC'.
+
+    The sweep stamp carries the time as well as the day. A day-granular stamp cannot show that a
+    cadence slipped, which is exactly what the five-hour promise hid, and it cannot tell a reader
+    whether a sweep happened this morning or last night."""
+    if not iso:
+        return ''
+    try:
+        d = datetime.datetime.fromisoformat(iso.replace('Z', '+00:00'))
+        if d.tzinfo is not None:
+            d = d.astimezone(datetime.timezone.utc)
+        return d.strftime('%-d %b %Y, %H:%M UTC')
+    except Exception:
+        return iso[:16].replace('T', ' ')
+
+
 FMT_LABEL = {'pdf-print': 'PDF · print & sign', 'pdf-read': 'PDF · reference',
              'online': 'Online', 'webpage': 'Web page', 'web-tool': 'Web tool',
              'login': 'In your account', 'notice': 'Notice'}
@@ -935,7 +952,7 @@ def render_page(m):
     # The sweep segment is dropped when there is no probe; the counts are not. Written as two
     # expressions because a trailing conditional on one long concatenation would blank the whole
     # stamp, which is what the first version of this change did.
-    sweep = f' · last sweep {when(m["probe_at"])}' if m.get('probe_at') else ''
+    sweep = f' · last sweep {when_utc(m["probe_at"])}' if m.get('probe_at') else ''
     stamp = (f'{total} documents · {ok} verified · {unver} awaiting re-check · '
              f'{changed} taken down · {removed} removed at the publisher · {retired} retired editions'
              + sweep)
