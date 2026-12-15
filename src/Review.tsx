@@ -72,7 +72,12 @@ function correctLabels(item: Item, a: Answer): string[] {
   if (item.itemType === 'matrix') {
     const rows = matrixRows(item);
     const cols = matrixColumns(item);
-    return rows.map((r, k) => `${r.label} → ${cols[r.correct] ?? `column ${r.correct + 1}`}${arr(a)[k] === r.correct ? '' : '  (you chose ' + (cols[arr(a)[k]] ?? 'nothing') + ')'}`);
+    return rows.map((r, k) => {
+      const mine = arr(a)[k];
+      const answered = Number.isFinite(mine) && mine >= 0;
+      const tail = !answered ? '  (not answered)' : mine === r.correct ? '' : `  (you chose ${cols[mine] ?? 'nothing'})`;
+      return `${r.label} → ${cols[r.correct] ?? `column ${r.correct + 1}`}${tail}`;
+    });
   }
   if (item.itemType === 'bowtie') {
     return bowtieBuckets(item).map((b) => `${b.name}: ${b.correct.map((i) => item.options[i]).join(' · ')}`);
