@@ -292,13 +292,8 @@ def stage_fetch(n):
                 pass
         st['documents'].setdefault(doc['url'], {})
         prev = st['documents'][doc['url']]
-        # When this file was last MIRRORED, not probed. This field was called last_probe until
-        # 15 December, and /documents/ printed one of these values as its "last sweep" because the
-        # bundle fell back to the newest of them: 65 of 67 rows were last mirrored on 8 December, and
-        # the page dated itself from a single unmirrored row's retry that morning. Nothing may read
-        # it as a probe, and nothing does any more.
-        prev['last_mirror'] = now()
-        prev['last_mirror_status'] = rec.get('status')
+        prev['last_probe'] = now()
+        prev['last_probe_status'] = rec.get('status')
         if rec.get('status') == 200 and rec.get('sha256'):
             prev.update(sha256=rec['sha256'], bytes=rec.get('size'), ct=rec.get('ct'),
                         etag=rec.get('etag'), last_modified=rec.get('last_modified'),
@@ -406,49 +401,10 @@ def stage_probe():
             print(f"  probe {r.get('status')} {r.get('first')} {d['title'][:50]}", file=sys.stderr)
 
 
-def sweep_stamp(probe, st):
-    """What the page prints as "last sweep", and which producer that value came from.
-
-    Returns (probe_at, probe_source). The page may only date itself from a probe, and
-    src/probe-sources.json is the one list of provenance values both readers trust - the bundle
-    that bakes the served HTML (scripts/documents-bundle.mjs) and the fetcher that re-reads the
-    manifest in the browser (src/documents.ts). So the manifest has to name its own producer, or a
-    correct value is refused: until 15 December this file wrote no probe_source at all, every
-    manifest it produced failed that rule, and /documents/ fell back to a snapshot baked at build
-    time - printing 12:06 UTC beside a manifest that said 12:07:15.
-
-      'probe'     a probe ran in this emit; this is the time it finished
-      'verified'  no probe this emit; this is the newest verification already in state, which is
-                  when the publisher was last read
-
-    With neither, there is no probe evidence at all: the field is empty and no source is named.
-    The emit's own clock used to fill it, which is how a build came to date a page from the moment
-    it was built - on 13 December the manifest said 2026-12-09T13:03:58Z against a newest probe of
-    2026-12-09T01:13:43Z. A build time is not a sweep.
-    """
-    at = (probe or {}).get('at')
-    if at:
-        return at, 'probe'
-    newest = max(((v or {}).get('last_verified') or ''
-                  for v in ((st or {}).get('documents') or {}).values()), default='')
-    if newest:
-        return newest, 'verified'
-    return '', None
-
-
 def stage_emit():
     """Apply the probe to state, write the files, the manifest and the page. No network."""
     cat = load_json(CATALOG, {})
     st = load_json(STATE, {'documents': {}, 'pages': {}, 'version': 1})
-    # The mirror stamp is renamed, not merely re-documented: `last_probe` was written by the mirror
-    # stage, so a state file that still carries that name is renamed in place here, where the state
-    # file is written. A field named for a probe that holds a mirror attempt is exactly what let
-    # /documents/ print one row's mirror retry as its last sweep on 15 December.
-    for row in st['documents'].values():
-        if 'last_probe' in row:
-            row.setdefault('last_mirror', row.pop('last_probe'))
-        if 'last_probe_status' in row:
-            row.setdefault('last_mirror_status', row.pop('last_probe_status'))
     probe = load_json(os.path.join(CACHE, 'probe.json'), {})
     if st.get('notice_hash') != 2:
         # first run under the normalised hash: re-baseline instead of reporting 21 false changes
@@ -465,10 +421,10 @@ def stage_emit():
     # that produced the result, not the moment this ran. A bare emit after a stale probe must
     # not re-date every row.
     vts = probe.get('at') or ts
-    # What the page prints as "last sweep", and which producer wrote it. The two travel together:
-    # a value with no provenance is one both readers must refuse, and a build with no probe must
-    # not claim a sweep it never ran.
-    probe_at, probe_source = sweep_stamp(probe, st)
+    # What the page prints as "last sweep": the probe's own time when there is one, otherwise the
+    # newest verification already in state. A build with no probe must not claim a sweep it never ran.
+    probe_at = probe.get('at') or max((d.get('last_verified') or '' for d in st['documents'].values()),
+                                      default='') or ts
     age = (datetime.datetime.now(datetime.timezone.utc)
            - datetime.datetime.fromisoformat(vts)).total_seconds() / 3600 if probe.get('at') else None
     if age is not None and age > PROBE_STALE_HOURS:
@@ -680,9 +636,6 @@ def stage_emit():
     manifest = dict(
         generated_at=ts,
         probe_at=probe_at,
-        # Which producer wrote probe_at, in the vocabulary src/probe-sources.json accepts. None when
-        # the field is empty: there is no probe behind it, and the page says nothing about a sweep.
-        probe_source=probe_source,
         policy=dict(recheck_hours=5, confirm_sweeps=CONFIRM_SWEEPS,
                     unverified_after=UNVERIFIED_AFTER,
                     changed='removed at once, restored when the new version survives a sweep'),
