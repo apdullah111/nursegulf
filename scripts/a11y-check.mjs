@@ -15,6 +15,7 @@
  * Exit code 1 if any violation is found (useful as a CI gate), 0 otherwise.
  */
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 
@@ -35,8 +36,12 @@ const SETTLE = parseInt(arg('settle', '1500'), 10);
 const SLICE = arg('slice', '');
 const SWEEP_MS = parseInt(arg('sweep-ms', '60'), 10);
 
+// axe-core is a dependency of the PACKAGE, so it lives in the repo's node_modules, not in
+// scripts/node_modules. The hardcoded relative URL pointed at scripts/node_modules and threw ENOENT
+// the first time this was ever run - which is the real reason this instrument had no numbers: it
+// could not start. Resolve it the way node resolves the import.
 const AXE_SRC = fs.readFileSync(
-  new URL('./node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
+  createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -170,7 +175,7 @@ function md(summary, rows) {
   const L = [];
   const t = (k) => summary.byImpact[k] || { violations: 0, nodes: 0, pages: 0 };
   L.push(`# NurseGulf accessibility report`, '');
-  L.push(`Base: ${BASE}  |  viewport ${VW}x${VH}  |  axe-core ${JSON.parse(fs.readFileSync(new URL('./node_modules/axe-core/package.json', import.meta.url))).version}  |  generated ${new Date().toISOString()}`, '');
+  L.push(`Base: ${BASE}  |  viewport ${VW}x${VH}  |  axe-core ${JSON.parse(fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/package.json'))).version}  |  generated ${new Date().toISOString()}`, '');
   L.push(`Pages audited: **${summary.pagesAudited}** (failed to load: ${summary.pagesFailed})`, '');
   L.push(`## 1. Violations by impact`, '', '| Impact | Rule violations | Element instances | Pages affected |', '|---|---|---|---|');
   for (const k of [...ORDER, ...Object.keys(summary.byImpact).filter(x => !ORDER.includes(x))]) {

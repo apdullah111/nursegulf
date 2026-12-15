@@ -439,9 +439,16 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
                   {cols.map((_, ci) => (
                     <td key={ci}>
                       <label className="iv-cell">
+                        {/* The wrapping label's only text is the column header, so a screen reader
+                            hears "With food" for every statement and cannot tell which one it is
+                            answering - and on the two pages where that header text is empty, axe
+                            reports the control as unlabelled outright. The accessible name has to
+                            carry the row as well as the column. Found by the 248-page axe sweep on
+                            15 December: rule "label", critical, 2 pages, 14 instances. */}
                         <input
                           type="radio"
                           name={`${item.id}-r${ri}`}
+                          aria-label={`${r.label || `Statement ${ri + 1}`} - ${cols[ci] || `Option ${ci + 1}`}`}
                           checked={picks[ri] === ci}
                           disabled={disabled}
                           onChange={() => set(ri, ci)}
