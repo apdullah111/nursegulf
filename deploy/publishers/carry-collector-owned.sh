@@ -34,12 +34,20 @@ REF=${2:?usage: carry-collector-owned.sh <tree> <ref> [--dry-run]}
 DRY=0
 [ "${3:-}" = "--dry-run" ] && DRY=1
 
-LIST=${COLLECTOR_CARRY_LIST:-$TREE/deploy/collector-carry.txt}
-[ -f "$LIST" ] || LIST=/downloads/pub/deploy/collector-carry.txt
-[ -f "$LIST" ] || { echo "STOPPED: no deploy/collector-carry.txt found." >&2; exit 1; }
+# ONE READER. deploy/ownership.txt is the only place a direction is written down, and
+# scripts/ownership.mjs emits it in the shape this loop has always consumed: ! always-taken, ? optional,
+# a bare path otherwise. Direction is a declared property of the path now, not something inferred from
+# a commit timestamp - which is what stopped two correct publishes on 15 December, when identical bytes
+# copied by a later commit read as "newer".
+OWNERSHIP=${OWNERSHIP_FILE:-/downloads/pub/deploy/ownership.txt}
+[ -f "$OWNERSHIP" ] || { echo "STOPPED: $OWNERSHIP is missing, so nothing would be carried." >&2; exit 1; }
+LIST=$(mktemp /tmp/carry-list.XXXXXX)
+( cd /downloads/pub && node scripts/ownership.mjs --carry-entries ) > "$LIST" || {
+  echo "STOPPED: could not read $OWNERSHIP." >&2; rm -f "$LIST"; exit 1; }
+[ -s "$LIST" ] || { echo "STOPPED: $OWNERSHIP names no carry path." >&2; rm -f "$LIST"; exit 1; }
 
 SRC=$(mktemp -d /tmp/carry-src.XXXXXX)
-cleanup() { git -C "$TREE" worktree remove --force "$SRC" >/dev/null 2>&1 || rm -rf "$SRC"; }
+cleanup() { git -C "$TREE" worktree remove --force "$SRC" >/dev/null 2>&1 || rm -rf "$SRC"; rm -f "${LIST:-}"; }
 trap cleanup EXIT
 if ! git -C "$TREE" worktree add --detach "$SRC" "$REF" >/dev/null 2>&1; then
   echo "STOPPED: could not check out $REF in $TREE, so nothing was carried." >&2

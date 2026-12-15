@@ -66,6 +66,17 @@ const main = () => {
     }
     return;
   }
+  // --carry-entries: the carry list in the shape carry-collector-owned.sh has always consumed it -
+  // ! for always-taken, ? for optional, a bare path otherwise. Emitted from the roles, so that
+  // script's loop does not change and the direction still lives in one file.
+  if (argv.includes('--carry-entries')) {
+    for (const row of read()) {
+      if (row.roles.includes('carry!')) console.log('!' + row.path);
+      else if (row.roles.some((r) => r === 'carry?')) console.log('?' + row.path);
+      else if (row.roles.includes('carry')) console.log(row.path);
+    }
+    return;
+  }
   const d = argv.indexOf('--direction');
   if (d >= 0) {
     const want = argv[d + 1];
