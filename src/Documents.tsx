@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { IconAlertTriangle, IconSearch, IconX } from '@tabler/icons-react';
 import {
-  Doc, DocumentsState, countryGroups, downloadable, fmtChecked, fmtKind, fmtSize, hostOf, loadDocuments,
+  Doc, DocumentsState, countryGroups, downloadable, fmtChecked, fmtKind, fmtSize, fmtSweep, hostOf, loadDocuments,
   purposeLabel, purposeRank,
 } from './documents';
 import { DOCUMENTS_SNAPSHOT } from './generated/documents';
@@ -165,7 +165,7 @@ export const Documents = () => {
         <h1>Every official form, ready to print</h1>
         <p className="doc-lede">The forms a nurse actually has to print, sign and hand in, taken from the authority that publishes each one. Most are mirrored here and served from this site; where the publisher does not allow a copy, the row opens the document on their site and says so. Print it, fill it in, hand it over.</p>
         {state.kind === 'ok' && (
-          <p className="doc-stamp">{total} documents · {verified} verified{links ? ` · ${links} open on the publisher's site` : ''}{takenDown ? ` · ${takenDown} taken down` : ''}{retired ? ` · ${retired} retired` : ''}{state.probeAt ? ` · last sweep ${fmtChecked(state.probeAt)}` : ''}</p>
+          <p className="doc-stamp">{total} documents · {verified} verified{links ? ` · ${links} open on the publisher's site` : ''}{takenDown ? ` · ${takenDown} taken down` : ''}{retired ? ` · ${retired} retired` : ''}{state.probeAt ? ` · last sweep ${fmtSweep(state.probeAt)}` : ''}</p>
         )}
       </header>
 
@@ -236,7 +236,12 @@ export const Documents = () => {
         </section>
       )}
 
-      <p className="doc-note doc-foot">Every address is re-checked every five hours. A file that changes at the publisher is taken down at once and stays down until the new version has survived a whole sweep, so nothing here is offered on trust. A publisher that refuses automated checks never takes a file down; the date behind Details is the last time we did read it.</p>
+      {/* The sentence states what this page can evidence and nothing it cannot. It used to say every
+          address is re-checked every five hours, which is a promise about a scheduler that delivers
+          about one fire in five: on 15 December the page carried a date with no time while making it.
+          The stamp above names the last completed sweep to the minute, and each card carries the day
+          its own facts were read, so the reader gets the fact rather than the promise. */}
+      <p className="doc-note doc-foot">Each card carries the day we last read that address, and the stamp above names the newest completed sweep to the minute. A file that changes at the publisher is taken down at once and stays down until the new version has survived a whole sweep, so nothing here is offered on trust. A publisher that refuses automated checks never takes a file down; the date behind Details is the last time we did read it.</p>
     </div>
   );
 };

@@ -78,6 +78,22 @@ export const fmtChecked = (iso?: string | null) => {
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 };
 
+/* The sweep stamp prints a time and not only a date. A page that tells a reader when it last ran
+   has to say when: "15 Dec 2026" cannot be told apart from a sweep an hour old or one a day old,
+   and on 15 December this page carried a date with no time while claiming a five-hour cadence. */
+export const fmtSweep = (iso?: string | null) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(+d)) return '';
+  const date = d.toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  });
+  const time = d.toLocaleTimeString('en-GB', {
+    hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC',
+  });
+  return `${date}, ${time} UTC`;
+};
+
 export const hostOf = (url: string) => {
   try {
     return new URL(url).host;
