@@ -263,7 +263,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     if (ended || state.phase !== 'break') return;
     const endsAt = state.breakEndsAt ?? 0;
     if (Date.now() < endsAt) return;
-    update({ phase: 'exam', part: 1, index: half, deadline: endsAt + (state.blockMinutes ?? spec.parts[1].minutes) * 60000 });
+    update({ phase: 'exam', part: 1, index: half, deadline: endsAt + (state.blockMinutes ?? spec.parts[1].minutes) * 60000, limitMs: (state.blockMinutes ?? spec.parts[1].minutes) * 60000 });
   }, [now, state.phase, ended]);
 
   // keep the current question button in view
@@ -304,12 +304,12 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
 
   const startTest = () => {
     setIntro(false);
-    update({ phase: 'exam', part: 0, index: 0, deadline: Date.now() + (state.blockMinutes ?? spec.parts[0].minutes) * 60000 });
+    update({ phase: 'exam', part: 0, index: 0, deadline: Date.now() + (state.blockMinutes ?? spec.parts[0].minutes) * 60000, limitMs: (state.blockMinutes ?? spec.parts[0].minutes) * 60000 });
   };
 
   function resumeBlockTwo() {
     // leaving early forfeits the rest of the pool; nothing rolls into block 2
-    update({ phase: 'exam', part: 1, index: half, deadline: Date.now() + (state.blockMinutes ?? spec.parts[1].minutes) * 60000 });
+    update({ phase: 'exam', part: 1, index: half, deadline: Date.now() + (state.blockMinutes ?? spec.parts[1].minutes) * 60000, limitMs: (state.blockMinutes ?? spec.parts[1].minutes) * 60000 });
   }
 
   function startBreak() {
@@ -326,6 +326,8 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
       startedAt: state.startedAt,
       finishedAt: Date.now(),
       reason,
+      deadline: state.deadline,
+      limitMs: state.limitMs ?? (state.blockMinutes ?? spec.parts[state.part].minutes) * 60000,
     };
     setEnded(result);
     onPersist(state);

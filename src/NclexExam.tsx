@@ -139,6 +139,9 @@ export default function NclexExam({ bank, initial, onPersist, onFinish, onExit, 
       startedAt: initial.startedAt,
       finishedAt: Date.now(),
       reason,
+      deadline: deadline.current,
+      /* the clock this shell was given: one block, set once when the attempt started */
+      limitMs: initial.limitMs ?? (initial.deadline - initial.startedAt),
     });
   };
 

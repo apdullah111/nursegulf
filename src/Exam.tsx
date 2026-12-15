@@ -13,6 +13,10 @@ export type ExamState = {
   flags: Record<string, boolean>;
   startedAt: number;
   deadline: number;
+  /** the time this part's clock was given, in ms: what "time ran out" is measured against. A
+      deadline alone cannot say it, because a resumed attempt rebuilds its deadline from the time
+      that was left rather than from the start. */
+  limitMs?: number;
   breakUsed: boolean;
   phase: 'exam' | 'break';
   /** which part of a multi-part exam is running (0-based) */
@@ -42,6 +46,10 @@ export type ExamResult = {
   startedAt: number;
   finishedAt: number;
   reason: 'submitted' | 'timeout';
+  /** the moment the clock reached zero, for a run that ended by timeout */
+  deadline?: number;
+  /** the time the clock was given, for a run that ended by timeout */
+  limitMs?: number;
 };
 
 const fmt = (ms: number) => {
@@ -144,6 +152,8 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
       startedAt: state.startedAt,
       finishedAt: Date.now(),
       reason,
+      deadline: state.deadline,
+      limitMs: state.limitMs,
     });
   };
 
@@ -151,7 +161,7 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
     if (multiPart) {
       const nextPart = Math.min(part + 1, spec.parts.length - 1);
       const mins = spec.parts[nextPart]?.minutes ?? spec.timeLimitMinutes;
-      update({ phase: 'exam', part: nextPart, deadline: Date.now() + mins * 60000, breakEndsAt: undefined });
+      update({ phase: 'exam', part: nextPart, deadline: Date.now() + mins * 60000, limitMs: mins * 60000, breakEndsAt: undefined });
     } else {
       update({ phase: 'exam', breakEndsAt: undefined });
     }
