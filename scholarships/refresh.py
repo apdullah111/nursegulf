@@ -328,6 +328,13 @@ def lint(feed):
         # deadline has passed, the round it opened is over, and a newer round needs its own sentence
         if w == 'open' and (e.get('deadline_date') or '')[:10] and (e.get('deadline_date') or '')[:10] < datetime.date.today().isoformat():
             bad.append((e['id'], 'reads open past its own closing date', e['deadline_date']))
+    # the flag and the evidence must agree: a card that says closed while the row counts as open is
+    # the most damaging contradiction this file can carry.
+    now = datetime.date.today().isoformat()
+    for e in feed['entries']:
+        if bool(e.get('closed')) != is_closed(e, now):
+            bad.append((e['id'], 'closed flag disagrees with its own evidence',
+                        str(e.get('closed'))))
     return bad
 
 
@@ -385,6 +392,12 @@ def main():
         e.update(r)
         if r.get('check_status') in ('verified', 'no_date', 'unparsed'):
             e['source_checked'] = today
+
+    # The closed flag is derived, never stored by hand. A funder's own sentence saying the round is
+    # closed, or a deadline that has passed, is the only evidence that counts - so a row that reads
+    # "Closed for 2027-28" can no longer arrive flagged open and be shown under live scholarships.
+    for e in entries:
+        e['closed'] = is_closed(e, today)
 
     counts = {}
     for e in entries:
