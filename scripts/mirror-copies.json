@@ -79,6 +79,15 @@
    "sha256": "d3e1daad301c475009071e152dbb676c00015a4a0c9f16b631da83c30807c9ae",
    "authoritative": "source",
    "authoritative_why": "authored on source, mirrored to main because a SCHEDULED trigger runs the default branch's copy - without the copy on main the daily sweep would never fire."
+  },
+  {
+   "name": "the documents sweep program",
+   "paths": [
+    "documents/build.py"
+   ],
+   "sha256": "6d02761bed1c11dc3f562c36d2fa587996889505c100185677e3ebb60f510487",
+   "authoritative": "source",
+   "authoritative_why": "documents/build.py is a build program, not collector output. Until 15 December the blanket 'documents main protect,dir' row covered it, so a publish never carried a fix to it and the sweep's own carry rsynced main's older copy back over source - which reverted patches 09 and 10 on source at 19:39:48Z (aa140103b0) ten seconds after the sweep that needed them. Both copies are now byte-identical and the carry excludes *.py."
   }
  ]
 }
