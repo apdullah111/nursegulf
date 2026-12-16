@@ -39,6 +39,14 @@ push_branch() { # $1 branch, $2 worktree, $3 source dir under branch, $4 label
   mkdir -p "$wt/$dest/countries"
   cp "$REPO/jobs/index.json" "$REPO/jobs/manifest.json" "$wt/$dest/"
   cp "$REPO"/jobs/countries/*.json "$wt/$dest/countries/"
+  # A country file the built tree no longer carries must not linger in the branch: an index that
+  # does not list it beside a file that still does is a mixed tree, which is the fault this carry
+  # exists to avoid (2026-12-16).
+  for _f in "$wt/$dest"/countries/*.json; do
+    [ -e "$_f" ] || continue
+    _b=$(basename "$_f")
+    [ -e "$REPO/jobs/countries/$_b" ] || { rm -f "$_f"; echo "$label: removed $_b (not in the built tree)"; }
+  done
   if [ -z "$(git -C "$wt" status --porcelain)" ]; then echo "$label: nothing to push"; return 0; fi
   # The gate reads the bytes being pushed (owner, 2026-12-11). It used to run in build.py with no
   # --base, which meant the repo copy: a run that had not refreshed it validated yesterday's

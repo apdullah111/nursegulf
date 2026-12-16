@@ -2226,6 +2226,15 @@ def verify_live(rows,probe=False):
     return [r for r in rows if (r.get('url') or '') not in dead]
 
 FRESH_DAYS=90
+# Rows we have decided not to show, with a reason each (owner, 2026-12-16). A posting whose link
+# renders nothing a reader can act on is not a vacancy the site can stand behind, and taking it out
+# has to be a named decision in the ledger rather than a filter that quietly empties a country.
+EXCLUDED_ROWS_FILE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'excluded_rows.json')
+try:
+    EXCLUDED_ROWS=json.load(open(EXCLUDED_ROWS_FILE))
+except Exception:
+    EXCLUDED_ROWS={}
+
 def _freshness(countries,fetched=None):
     """Every country's newest posting, printed on every run, and a hard stop when one ages out.
 
@@ -2242,11 +2251,12 @@ def _freshness(countries,fetched=None):
     def _age(d):
         try: return (today-datetime.date.fromisoformat(d[:10])).days
         except Exception: return None
-    prev={}
+    prev={}; prev_urls={}
     try:
         _pm=json.load(open(os.path.join(base,'index.json')))
         for pc in _pm.get('countries') or []:
             prev[pc.get('code')]=_newest(pc.get('jobs'))
+            prev_urls[pc.get('code')]=[j.get('url') for j in (pc.get('jobs') or []) if j.get('url')]
     except Exception:
         prev={}
     aged=[]
@@ -2257,6 +2267,10 @@ def _freshness(countries,fetched=None):
         print('freshness %s rows=%d newest=%s age_days=%s %s' % (c['code'],len(c.get('jobs') or []),newest or '-',a if a is not None else '-',verdict),file=sys.stderr)
         was=prev.get(c['code']); wa=_age(was) if was else None
         if wa is not None and wa<=FRESH_DAYS and verdict!='fresh':
+            _was=prev_urls.get(c['code']) or []
+            if not (c.get('jobs') or []) and _was and all(u in EXCLUDED_ROWS for u in _was):
+                print('freshness %s: empty because every row it carried was excluded by decision, not because a source went quiet' % c['code'],file=sys.stderr)
+                continue
             aged.append('%s had a posting %s (%dd) and now has %s' % (c['code'],was,wa,newest or 'none'))
     if aged:
         raise SystemExit('freshness_guard: '+'; '.join(aged))
@@ -2415,7 +2429,9 @@ def removal_ledger(new_rows, prev_rows):
                 if _days>POSTED_MAX_AGE_DAYS:
                     reasons.append('older than the %d-day posting cap (posted %s, %d days)' % (POSTED_MAX_AGE_DAYS, str(_p)[:10], _days))
             except Exception: pass
-        if _advert_key(r['url']) in new_adverts:
+        if r['url'] in EXCLUDED_ROWS:
+            reasons.append('excluded by decision: %s' % EXCLUDED_ROWS[r['url']])
+        elif _advert_key(r['url']) in new_adverts:
             # The same advert is still in the feed under a different search parameter: nothing closed,
             # the feed simply publishes one row per advert now.
             reasons.append('duplicate of the same advert')
@@ -2521,6 +2537,10 @@ def emit(rows,probe=False):
     countries=[]
     for code,name,ar in COUNTRIES:
         js=[r for r in ded if r['country']==code]
+        _exr=[r for r in js if r.get('url') in EXCLUDED_ROWS]
+        if _exr:
+            print(f'excluded by decision dropped in {code}: {len(_exr)}',file=sys.stderr)
+            js=[r for r in js if r.get('url') not in EXCLUDED_ROWS]
         js.sort(key=lambda r:r['posted'] or '',reverse=True)
         from collections import Counter as _C
         _uc=_C(r['url'] for r in js)
@@ -2764,9 +2784,24 @@ def emit(rows,probe=False):
     # answer; a country that had 34 yesterday and 0 today is a collector failure until proven
     # otherwise, and a failure is not an empty market.
     held=[]
+    # A country can be empty because its rows were excluded by decision, which is not a source going
+    # quiet: holding yesterday's rows would put back exactly the postings we decided not to show
+    # (Lebanon, 2026-12-16). Name it and let the country be empty.
+    _emptied_by_decision=set()
+    for c in countries:
+        if c['count'] or prev_counts.get(c['code'],0)<=0: continue
+        _prev_urls=[]
+        try:
+            _pf0=json.load(open(os.path.join(base,'countries/%s.json' % c['code'])))
+            _prev_urls=[j.get('url') for j in (_pf0.get('jobs') or []) if j.get('url')]
+        except Exception:
+            _prev_urls=[]
+        if _prev_urls and all(u in EXCLUDED_ROWS for u in _prev_urls):
+            _emptied_by_decision.add(c['code'])
+            print('country_emptied_by_decision %s: %d rows, every one excluded by decision' % (c['code'],len(_prev_urls)),file=sys.stderr)
     for c in countries:
         cf=f"countries/{c['code']}.json"
-        if not c['count'] and prev_counts.get(c['code'],0)>0:
+        if not c['count'] and prev_counts.get(c['code'],0)>0 and c['code'] not in _emptied_by_decision:
             # The held country goes through the ordinary path with yesterday's rows put back into
             # it (owner, 2026-12-11). Writing the manifest entry alone left the index saying 0 rows
             # while the country file served 10, and check_feed refused the tree - correctly: an
