@@ -384,3 +384,18 @@ export async function loadCountryRows(file: string): Promise<{ generatedAt: stri
   const { feed } = normalise({ countries: [{ ...raw, jobs: raw.jobs || [] }] });
   return { generatedAt: raw.generated_at || null, jobs: feed.countries[0]?.jobs || [] };
 }
+
+/* A note written when a country carried no rows stays in the feed after rows arrive, and then the
+   page tells a reader the list is empty directly above the cards it is showing. Jordan read that
+   way on 16 December: "Jordan is empty today rather than padded" above four vacancies.
+
+   Suppress a note only when it claims emptiness while rows exist. Every other note is left alone,
+   because a provenance note or a licensing note is still true when rows are present, and the guard
+   must not become a reason to hide the sentences that tell a reader where the data came from. */
+export function countryNote(country: { note?: string; jobs?: unknown[] }): string {
+  const note = (country.note || '').trim();
+  if (!note) return '';
+  const claimsEmpty = /\b(empty|no vacancies|no rows|nothing open|is empty)\b/i.test(note);
+  const hasRows = Array.isArray(country.jobs) && country.jobs.length > 0;
+  return claimsEmpty && hasRows ? '' : note;
+}
