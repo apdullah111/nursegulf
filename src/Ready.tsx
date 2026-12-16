@@ -41,7 +41,9 @@ type CatalogDoc = {
 
 const TONE: Record<string, string> = { ready: 'ready', borderline: 'borderline', 'not-yet': 'low', unplaced: 'none' };
 
-export function Ready({ bank, result, go }: { bank: Bank | null; result: ExamResult | null; go: (name: string, arg?: string) => void }) {
+export function Ready({ bank, result, go, standalone = false }: { bank: Bank | null; result: ExamResult | null; go: (name: string, arg?: string) => void; standalone?: boolean }) {
+  // App already owns the main landmark. Only the standalone prerender needs one here.
+  const Shell = standalone ? 'main' : 'div';
   const access = useAccessState();
   const reportOpen = can('gulf-ready-report', access);
   const trial = access === 'entitled' && trialPlan();
@@ -85,7 +87,7 @@ export function Ready({ bank, result, go }: { bank: Bank | null; result: ExamRes
 
   if (!result) {
     return (
-      <main className="wrap">
+      <Shell className="wrap ready-wrap">
         <header className="ui-head">
           <span className="ui-kicker">Gulf Ready</span>
           <h1 className="ui-title">The report one sitting earns you</h1>
@@ -97,7 +99,7 @@ export function Ready({ bank, result, go }: { bank: Bank | null; result: ExamRes
             <button className="rp-btn" type="button" onClick={() => go('mock')}>Sit a mock exam</button>
           </div>
         </section>
-      </main>
+      </Shell>
     );
   }
 
@@ -108,7 +110,7 @@ export function Ready({ bank, result, go }: { bank: Bank | null; result: ExamRes
   if (!reportOpen) return <ReportPreview result={result} />;
   if (opensBlocked) {
     return (
-      <main className="wrap">
+      <Shell className="wrap ready-wrap">
         <header className="ui-head">
           <span className="ui-kicker">Gulf Ready</span>
           <h1 className="ui-title">This report has been opened a lot</h1>
@@ -118,7 +120,7 @@ export function Ready({ bank, result, go }: { bank: Bank | null; result: ExamRes
             nursegulf.eg@gmail.com.
           </p>
         </header>
-      </main>
+      </Shell>
     );
   }
 
@@ -127,7 +129,7 @@ export function Ready({ bank, result, go }: { bank: Bank | null; result: ExamRes
   const tone = TONE[report.band] || 'none';
 
   return (
-    <main className="wrap">
+    <Shell className="wrap ready-wrap">
       <header className="ui-head">
         <span className="ui-kicker">Gulf Ready report</span>
         <h1 className="ui-title">{report.bandLabel}</h1>
@@ -244,7 +246,7 @@ export function Ready({ bank, result, go }: { bank: Bank | null; result: ExamRes
       <footer className="rp-foot">
         <button className="rp-btn" type="button" onClick={onPrint}>Print or save as PDF</button>
       </footer>
-    </main>
+    </Shell>
   );
 }
 
@@ -254,7 +256,7 @@ export function Ready({ bank, result, go }: { bank: Bank | null; result: ExamRes
 function ReportPreview({ result }: { result: ExamResult }) {
   const sits = result && result.itemIds ? result.itemIds.length : 0;
   return (
-    <main className="wrap">
+    <div className="wrap ready-wrap">
       <header className="ui-head">
         <span className="ui-kicker">Gulf Ready</span>
         <h1 className="ui-title">Your sitting is saved</h1>
@@ -284,7 +286,7 @@ function ReportPreview({ result }: { result: ExamResult }) {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

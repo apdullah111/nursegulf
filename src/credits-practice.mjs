@@ -26,7 +26,7 @@ export function practiceCardHtml(c) {
   return (
     `<li id="${esc(c.anchor)}" class="ui-card credit">` +
     '<p class="credit-what">Practice question source</p>' +
-    `<h4 class="credit-who">${esc(c.title)}</h4>` +
+    `<h3 class="credit-who">${esc(c.title)}</h3>` +
     `<p class="credit-licence">${esc(c.creator)}</p>` +
     (c.copyright_notice ? `<p class="credit-line">${esc(c.copyright_notice)}</p>` : '') +
     `<p class="credit-line">Licence: <a href="${esc(c.licence_url)}" target="_blank" rel="noopener noreferrer">${esc(c.licence)}</a></p>` +

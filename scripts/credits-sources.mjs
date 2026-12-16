@@ -62,7 +62,7 @@ export function documentCardHtml(d, hostNotes) {
   return (
     '<li class="ui-card credit">' +
     '<p class="credit-what">Document</p>' +
-    `<h4 class="credit-who">${esc(d.label)}</h4>` +
+    `<h3 class="credit-who">${esc(d.label)}</h3>` +
     `<p class="credit-licence">${esc(d.licence)}</p>` +
     `<p class="credit-note">Cited by: ${esc(d.sets.join(', '))}</p>` +
     (d.url ? `<a class="credit-link" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(host)}</a>` : '') +

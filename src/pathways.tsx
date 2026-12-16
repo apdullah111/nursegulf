@@ -566,7 +566,7 @@ export function PathwaysHub({ go }: { go: (n: string, a?: string) => void }) {
         <li>
           <span className="pw-seq-n">01</span>
           <div>
-            <h3>The Egyptian licence and the paper behind it</h3>
+            <h2>The Egyptian licence and the paper behind it</h2>
             <p>The qualification exam, the Ministry licence, the syndicate card, the academic record and the two separate verifications.</p>
             <button className="pw-link" onClick={() => go('pathway', 'egypt')}>Open <IconChevronRight size={15} /></button>
           </div>
@@ -574,7 +574,7 @@ export function PathwaysHub({ go }: { go: (n: string, a?: string) => void }) {
         <li>
           <span className="pw-seq-n">02</span>
           <div>
-            <h3>Choose the route</h3>
+            <h2>Choose the route</h2>
             <p>Saudi Arabia runs through SCFHS and Prometric. The United States runs through a state board, TruMerit and Pearson VUE.</p>
           </div>
         </li>

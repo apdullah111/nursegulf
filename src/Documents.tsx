@@ -44,7 +44,8 @@ const Button = ({ doc }: { doc: Doc }) => {
   );
 };
 
-const Card = ({ doc }: { doc: Doc }) => {
+const Card = ({ doc, level = 'h4' }: { doc: Doc; level?: 'h3' | 'h4' }) => {
+  const Title = level;
   const rows: [string, React.ReactNode][] = [
     ['Issued by', doc.authority || ''],
     ['Country', doc.country || ''],
@@ -58,7 +59,7 @@ const Card = ({ doc }: { doc: Doc }) => {
     /* A stable address per document, so a pathway step can send a reader to the exact card
        instead of the top of a long page: /documents/#d-<id>. */
     <article className="doc-card" id={'d-' + doc.id}>
-      <h4 className="doc-title">{doc.title}</h4>
+      <Title className="doc-title">{doc.title}</Title>
       {doc.link_only ? (
         /* No mirrored copy: the publisher refuses automated fetches. The control says where the file
            opens rather than offering a download that would fail. */
@@ -240,7 +241,7 @@ export const Documents = () => {
           <h2>Guides and reference</h2>
           <p className="doc-count">{guides.length} document{guides.length === 1 ? '' : 's'}</p>
           <div className="doc-grid">
-            {guides.slice().sort((a, b) => a.title.localeCompare(b.title)).map((d) => <Card key={d.id} doc={d} />)}
+            {guides.slice().sort((a, b) => a.title.localeCompare(b.title)).map((d) => <Card key={d.id} doc={d} level="h3" />)}
           </div>
         </section>
       )}

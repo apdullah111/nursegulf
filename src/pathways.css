@@ -117,7 +117,7 @@
 .pw-seq li { display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
 .pw-seq li:first-child { border-top: 0; }
 .pw-seq-n { flex: none; font-size:var(--fs-meta); font-weight: 700; color: var(--teal-bright); letter-spacing: .08em; padding-top: 3px; font-variant-numeric: tabular-nums; }
-.pw-seq h3 { font-size:var(--fs-lead); margin-bottom: 5px; }
+.pw-seq h2 { font-size:var(--fs-lead); margin-bottom: 5px; }
 .pw-seq p { margin: 0; font-size:var(--fs-small); line-height: 1.6; color: var(--ink-2); max-width: 70ch; }
 
 /* Choices under step 02: same rhythm as the steps, no numeral, no surface. The indent is the

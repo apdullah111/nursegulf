@@ -158,7 +158,7 @@ function routeBody(id: string, summary?: any): string | null {
   if (id === 'documents') return staticNav('documents') + renderToStaticMarkup(<Documents />);
   /* The report with no sitting: it renders the explanation of what it does, which is what a
      crawler and a first-time visitor should see. A verdict needs a result held in memory. */
-  if (id === 'ready') return staticNav('ready') + renderToStaticMarkup(<Ready bank={null} result={null} go={noop} />);
+  if (id === 'ready') return staticNav('ready') + renderToStaticMarkup(<Ready bank={null} result={null} go={noop} standalone />);
   /* The builder with no answers: the three questions and the paragraph that says what a plan is
      composed from. A plan needs answers, and answers live in the query string, so the served page
      is the questions - which is exactly what a reader arriving cold should get. */
