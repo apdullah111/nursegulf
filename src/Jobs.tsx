@@ -121,7 +121,13 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount, 
   onShowWithJobs: () => void;
   withJobsCount: number;
 }) {
-  const [city, setCity] = useState('');
+  /* The city lives in the address as well as in the select, so a city view can be linked and shared
+     the way a country view already can. A city this country does not publish falls back to the whole
+     list rather than to an empty page: a shared link that renders nothing is worse than one that
+     renders everything. */
+  const [city, setCity] = useState<string>(() => {
+    try { return new URLSearchParams(window.location.search).get('city') || ''; } catch { return ''; }
+  });
   const [kw, setKw] = useState('');
   const [sort, setSort] = useState<Sort>('best');
 
@@ -136,6 +142,20 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount, 
     () => Array.from(new Set(country.jobs.flatMap((j) => (j.cities && j.cities.length ? j.cities : [j.city])).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
     [country.jobs],
   );
+  useEffect(() => { if (city && !cities.includes(city)) setCity(''); }, [cities, city]);
+  /* Keep the address in step with the select, and follow back and forward into a city view. */
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (city) url.searchParams.set('city', city); else url.searchParams.delete('city');
+    window.history.replaceState(null, '', url.toString());
+  }, [city]);
+  useEffect(() => {
+    const onPop = () => {
+      try { setCity(new URLSearchParams(window.location.search).get('city') || ''); } catch { /* keep the current city */ }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   /* The vacancies a filter leaves, in the chosen order. `shown` then collapses the ones a board
      published more than once into a single card, so the vacancy count and the card count differ

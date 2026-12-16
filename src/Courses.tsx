@@ -54,13 +54,16 @@ function cardIssuerName(c: Course): string {
  * the route with it. A route with no rows draws nothing at all.
  */
 function Routes({
-  rows, open, onOpen, onCourse, onFilter,
+  rows, open, onOpen, onCourse, onFilter, live,
 }: {
   rows: Course[];
   open: string | null;
   onOpen: (id: string | null) => void;
   onCourse: (id: string) => void;
   onFilter: (ids: string[]) => void;
+  /* true only when these rows came from the network in this tab. The snap is held off until then:
+     see the .routes-grid rule in style.css for what a snap container does when its list grows. */
+  live: boolean;
 }) {
   const built = useMemo(
     () => START_ROUTES.map((route: StartRoute) => ({ route, eligible: route.pick(rows) })).filter((b) => b.eligible.length > 0),
@@ -73,7 +76,7 @@ function Routes({
     <section className="routes" aria-label="Start here">
       <h2 className="routes-h">Start here</h2>
       <p className="routes-line">Every course on a route is in the list below, with the provider that runs it and the certificate it carries.</p>
-      <div className="routes-grid">
+      <div className={'routes-grid' + (live ? ' is-live' : '')}>
         {built.map(({ route, eligible }) => (
           <button
             key={route.id}
@@ -513,7 +516,7 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
       )}
 
       {part === 'courses' && !isEvents && courseRows.length > 0 && (
-        <Routes rows={courseRows} open={routeId} onOpen={(id) => { setRouteId(id); setRouteIds(null); }} onCourse={(id) => setOpenId(id)} onFilter={(ids) => setRouteIds(ids)} />
+        <Routes rows={courseRows} live={courses.kind === 'ok' && courses.live === true} open={routeId} onOpen={(id) => { setRouteId(id); setRouteIds(null); }} onCourse={(id) => setOpenId(id)} onFilter={(ids) => setRouteIds(ids)} />
       )}
 
       {part === 'courses' && Object.keys(doneMap).length > 0 && (

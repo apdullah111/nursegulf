@@ -43,8 +43,14 @@
 .qnote p { margin: 0 0 var(--sp-2); }
 .qnote p:last-child { margin-bottom: 0; }
 
-/* The sign-in gate carries two actions: sign in first, create an account second. They need to sit
-   as a pair on a 390px screen rather than run together. */
+/* The account note and the question are consecutive blocks inside the same card.
+   Keep the button shadow clear of the first line and separate the two visually. */
+.ans-gate {
+  padding-block-end: var(--sp-4);
+  border-block-end: 1px solid var(--line);
+  margin-block-end: var(--sp-4);
+}
+/* Keep both account actions together at narrow widths. */
 .ans-gate-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
 /* The verdict badge on an answered option row. It floats so only the first line shortens and every

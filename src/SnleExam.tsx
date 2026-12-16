@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Answer, Bank, Item, markSeen } from './bank';
 import { SPECS } from './taxonomy';
 import type { ExamResult, ExamState } from './Exam';
@@ -113,6 +113,13 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
   const [prefs, setPrefs] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [dialog, setDialog] = useState<null | 'sec1' | 'sec2' | 'test1' | 'test2' | 'exit'>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const opened = useRef(false);
+  const openDialog = (kind: NonNullable<typeof dialog>, trigger?: HTMLElement) => {
+    if (!opened.current) opener.current = trigger ?? (document.activeElement as HTMLElement | null);
+    setDialog(kind);
+  };
   // Escape opens the way out, the one key the general shell binds. Options and the Next control are
   // native buttons, so Tab and Enter already work; this was the only key with no equivalent.
   // Escape asks the way out when nothing is open, and CLOSES the dialog when one is. It used to swap
@@ -121,53 +128,65 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      setDialog((d) => (d ? null : 'exit'));
+      if (!opened.current) opener.current = document.activeElement as HTMLElement | null;
+      setDialog((current) => current ? null : 'exit');
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  // A dialog that is only a div is invisible to assistive tech and, with no focus move, the reader
-  // keeps tabbing through the page behind the overlay: the guardian counted sixteen tabs before
-  // reaching it. This gives every .sn-dlg an alertdialog role, a name from its own header, focus on
-  // open, a Tab trap while open, and the opener's focus back on close. The MARKUP AND CLASSES ARE
-  // UNTOUCHED - the dialog looks exactly as it did, because that layout mirrors the official exam.
-  useEffect(() => {
+  // The five confirmations share one naming, focus and keyboard path. The surrounding exam
+  // controls are inert while a confirmation is rendered, never the overlay or its ancestor.
+  useLayoutEffect(() => {
+    const shell = shellRef.current;
+    const el = dialog ? shell?.querySelector<HTMLElement>(':scope > .sn-ov > .sn-dlg[data-confirmation]') : null;
+    if (!el) {
+      if (!opened.current) return;
+      opened.current = false;
+      // A timeout can move to the break with the confirmation still selected. Do not let it
+      // reopen when the next question renders.
+      if (dialog) setDialog(null);
+      const prev = opener.current;
+      opener.current = null;
+      // The exam may advance to the break and remove Finish Section, or the opener may have
+      // become disabled. Only try the original control if it still belongs to this shell.
+      const candidates = [prev, ...['.sn-q.cur', '.sn-ft .sn-btn.next:not([disabled])', '.sn-hd .sn-exit']
+        .map((selector) => shell?.querySelector<HTMLElement>(selector))];
+      for (const node of candidates) {
+        if (!node || !shell?.contains(node) || node.closest('[inert]') || node.matches(':disabled')) continue;
+        node.focus({ preventScroll: true });
+        if (document.activeElement === node) break;
+      }
+      return;
+    }
     if (!dialog) return;
-    const el = document.querySelector<HTMLElement>('.sn-ov .sn-dlg');
-    if (!el) return;
-    const prev = document.activeElement as HTMLElement | null;
+    opened.current = true;
     const hd = el.querySelector<HTMLElement>('.sn-dlg-hd');
-    /* One id per dialog, not one id shared: only one renders at a time today, but two on a page would
-       be a duplicate id and aria-labelledby would resolve to whichever came first. */
     const titleId = `sn-dlg-title-${dialog}`;
     if (hd) hd.id = titleId;
     el.setAttribute('role', 'alertdialog');
     el.setAttribute('aria-modal', 'true');
     if (hd) el.setAttribute('aria-labelledby', titleId);
-    if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
+    el.tabIndex = -1;
     const focusables = () => [...el.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
-      .filter((n) => !(n as HTMLButtonElement).disabled && n.offsetParent !== null);
+      .filter((n) => !n.matches(':disabled') && n.offsetParent !== null);
     (focusables()[0] ?? el).focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Tab') return;
       const f = focusables();
-      if (!f.length) return;
+      if (!f.length) { e.preventDefault(); return; }
       const first = f[0];
       const last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
     el.addEventListener('keydown', onKey);
-    return () => {
-      el.removeEventListener('keydown', onKey);
-      if (prev && document.contains(prev)) prev.focus();
-    };
-  }, [dialog]);
+    return () => el.removeEventListener('keydown', onKey);
+  }, [dialog, state.phase, intro]);
 
   // the browser back gesture asks the same question instead of dropping him somewhere else
   useEffect(() => {
-    const ask = () => setDialog('exit');
+    const ask = () => openDialog('exit');
     window.addEventListener('ng:exit-ask', ask);
     return () => window.removeEventListener('ng:exit-ask', ask);
   }, []);
@@ -369,8 +388,13 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
 
   /* ---------- chrome pieces ---------- */
 
+  // React 18 treats inert as an HTML attribute, not a boolean prop. An empty string enables it;
+  // omit it entirely when the modal is closed. Apply it to siblings so a timer alert or an already
+  // open review/preferences overlay cannot remain reachable behind the confirmation.
+  const confirmationBackground = dialog && !ended && !intro && state.phase === 'exam' && item?.itemType === 'mcq'
+    ? { inert: '' } : {};
   const header = (opts: { leftA: string; leftB: string; clockLabel: string; clockValue: string; showProgress: boolean }) => (
-    <div className="sn-hd">
+    <div {...confirmationBackground} className="sn-hd">
       <div className="sn-hd-left">
         <div className="sn-hd-line"><b>{opts.leftA}</b></div>
         <div className="sn-hd-line">{opts.leftB}</div>
@@ -393,11 +417,11 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
         </div>
       )}
       {opts.showProgress && (
-        <button className="sn-finish" onClick={() => setDialog(block === 0 && twoBlocks ? 'sec1' : 'test1')}>
+        <button className="sn-finish" onClick={(e) => openDialog(block === 0 && twoBlocks ? 'sec1' : 'test1', e.currentTarget)}>
           {block === 0 && twoBlocks ? 'Finish Section' : 'Finish Test'}
         </button>
       )}
-      <button className="sn-exit" onClick={() => setDialog('exit')} title="Exit the exam" aria-label="Exit the exam">
+      <button className="sn-exit" onClick={(e) => openDialog('exit', e.currentTarget)} title="Exit the exam" aria-label="Exit the exam">
         <Cross s={11} />
         <span className="sn-exit-long">Exit exam</span>
         {/* the phone header has no room for the full label, so the word shortens rather than
@@ -408,7 +432,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
   );
 
   const strip = (
-    <div className="sn-strip">
+    <div {...confirmationBackground} className="sn-strip">
       <span className="sn-strip-test">Test: {TEST_NAME}</span>
       <span className="sn-strip-test short">Test: SNLE</span>
       <span className="sn-strip-cand">Candidate: {CANDIDATE}</span>
@@ -416,7 +440,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
   );
 
   const footer = (opts: { back?: boolean; next?: boolean; nextLabel?: string; start?: boolean; flag?: boolean; reviewOff?: boolean; onNext?: () => void }) => (
-    <div className="sn-ft">
+    <div {...confirmationBackground} className="sn-ft">
       <div className="sn-ft-left">
         <button className="sn-ic" onClick={() => setPrefs(true)} title="Preferences"><Gear /></button>
         <button className="sn-ic" onClick={() => setReview(true)} title="Section review" disabled={intro || !!ended || !!opts.reviewOff}><Grid /></button>
@@ -449,10 +473,10 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
 
   if (ended) {
     return (
-      <div className="sn" style={shellStyle}>
+      <div ref={shellRef} className="sn" style={shellStyle}>
         {header({ leftA: 'Test: complete', leftB: 'Section: closed', clockLabel: 'Session closed', clockValue: '00:00:00', showProgress: false })}
         {strip}
-        <div className="sn-body">
+        <div {...confirmationBackground} className="sn-body">
           <div className="sn-rail" />
           <main className="sn-main">
             <div className="sn-end">
@@ -468,10 +492,10 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
 
   if (state.phase === 'break') {
     return (
-      <div className="sn" style={shellStyle}>
+      <div ref={shellRef} className="sn" style={shellStyle}>
         {header({ leftA: 'Section: Break', leftB: 'Block 2 follows', clockLabel: 'Total Break Time Remaining', clockValue: hms(breakLeft), showProgress: false })}
         {strip}
-        <div className="sn-body">
+        <div {...confirmationBackground} className="sn-body">
           <div className="sn-rail" />
           <main className="sn-main">
             <div className="sn-break">
@@ -498,10 +522,10 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
 
   if (intro) {
     return (
-      <div className="sn" style={shellStyle}>
+      <div ref={shellRef} className="sn" style={shellStyle}>
         {header({ leftA: 'Page: 1', leftB: 'Section: Introduction', clockLabel: 'Introduction Time Remaining', clockValue: '00:10:00', showProgress: false })}
         {strip}
-        <div className="sn-body">
+        <div {...confirmationBackground} className="sn-body">
           <div className="sn-rail">
             <div className="sn-rail-scroll">
               <button className="sn-q cur">1</button>
@@ -535,14 +559,14 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     );
   }
 
-  if (!item) return <div className="sn" style={shellStyle} />;
+  if (!item) return <div ref={shellRef} className="sn" style={shellStyle} />;
 
   if (item.itemType !== 'mcq') {
     return (
-      <div className="sn" style={shellStyle}>
+      <div ref={shellRef} className="sn" style={shellStyle}>
         {header({ leftA: `Question: ${localIndex + 1}`, leftB: `Section: ${block + 1}`, clockLabel: 'Section Time Remaining', clockValue: hms(left), showProgress: true })}
         {strip}
-        <div className="sn-body">
+        <div {...confirmationBackground} className="sn-body">
           <div className="sn-rail" />
           <main className="sn-main">
             <div className="sn-panel">This question type is not part of the SNLE exam.</div>
@@ -557,7 +581,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
   const options = item.options || [];
 
   return (
-    <div className="sn" style={shellStyle}>
+    <div ref={shellRef} className="sn" style={shellStyle}>
       {header({
         leftA: `Question: ${localIndex + 1}`,
         leftB: `Section: ${block + 1}`,
@@ -567,12 +591,12 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
       })}
       {strip}
       {alertBand > 0 && !alertOff && (
-        <div className="sn-alert">
+        <div {...confirmationBackground} className="sn-alert">
           <span>{alertBand} minutes remaining in this section</span>
           <button onClick={() => setAlertOff(true)} aria-label="Dismiss"><Cross s={10} /></button>
         </div>
       )}
-      <div className="sn-body">
+      <div {...confirmationBackground} className="sn-body">
         <div className="sn-rail" data-more={railMore ? '1' : '0'}>
           <div className="sn-rail-scroll" ref={railRef}>
             {blockItems.map((it, k) => {
@@ -625,7 +649,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
       {footer({ back: true, next: true, flag: true })}
 
       {review && (
-        <div className="sn-review" role="dialog" aria-label="Section Review">
+        <div {...confirmationBackground} className="sn-review" role="dialog" aria-label="Section Review">
           <div className="sn-review-hd">
             <span>Section Review</span>
             <div className="sn-review-hd-btns">
@@ -684,7 +708,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     if (dialog === 'sec1') {
       return (
         <div className="sn-ov">
-          <div className="sn-dlg">
+          <div className="sn-dlg" data-confirmation="">
             <div className="sn-dlg-hd">Confirm Finish section</div>
             <div className="sn-dlg-body">
               <p>If you select <b>Finish Section</b>, you will not be able to return to the section.</p>
@@ -702,7 +726,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     if (dialog === 'sec2') {
       return (
         <div className="sn-ov">
-          <div className="sn-dlg">
+          <div className="sn-dlg" data-confirmation="">
             <div className="sn-dlg-hd">Confirm Finish section</div>
             <div className="sn-dlg-body center">
               <div className="sn-warn" aria-hidden="true">!</div>
@@ -725,7 +749,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     if (dialog === 'exit') {
       return (
         <div className="sn-ov">
-          <div className="sn-dlg">
+          <div className="sn-dlg" data-confirmation="">
             <div className="sn-dlg-hd">Exit the exam?</div>
             <div className="sn-dlg-body center">
               <div className="sn-warn" aria-hidden="true">!</div>
@@ -745,7 +769,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     if (dialog === 'test1') {
       return (
         <div className="sn-ov">
-          <div className="sn-dlg">
+          <div className="sn-dlg" data-confirmation="">
             <div className="sn-dlg-hd">Confirm Finish</div>
             <div className="sn-dlg-body center">
               <div className="sn-qmark" aria-hidden="true">?</div>
@@ -764,7 +788,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     }
     return (
       <div className="sn-ov">
-        <div className="sn-dlg">
+        <div className="sn-dlg" data-confirmation="">
           <div className="sn-dlg-hd">Confirm Finish</div>
           <div className="sn-dlg-body center">
             <div className="sn-qmark" aria-hidden="true">?</div>
@@ -785,7 +809,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
 
   function preferencesOverlay() {
     return (
-      <div className="sn-ov">
+      <div {...confirmationBackground} className="sn-ov">
         <div className="sn-dlg sn-dlg-prefs">
           <div className="sn-dlg-hd">Preferences <span className="sn-dlg-hd-ic"><Gear /></span></div>
           <div className="sn-dlg-body">
@@ -818,7 +842,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
 
   function helpOverlay() {
     return (
-      <div className="sn-ov">
+      <div {...confirmationBackground} className="sn-ov">
         <div className="sn-dlg">
           <div className="sn-dlg-hd">Help</div>
           <div className="sn-dlg-body">

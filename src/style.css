@@ -1115,7 +1115,13 @@ body.exam-live .ng-auth-user{display:none !important}
 /* On a phone the four routes become one swipeable row: stacked, they pushed the first course
    below the fold, which is the opposite of what a "start here" strip is for. */
 @media(max-width:759px){
-  .routes-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .routes-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:none;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  /* Snap turns on only once the live list is in place. Measured on 16 December at 390: the row paints
+     first from the embedded copy with a single card, the live feed then replaces it with four, and a
+     mandatory snap container re-resolved to the END of the new list - scrollLeft 772 of a possible
+     772 - so the row opened on its last card, sliced mid-word at the left edge. With snap off until
+     the list is final the row opens on its first card, and a reader who swipes still gets snap. */
+  .routes-grid.is-live{scroll-snap-type:x mandatory}
   .route-card{flex:0 0 78%;scroll-snap-align:start}
   .route-l{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 }

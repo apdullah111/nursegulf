@@ -102,6 +102,33 @@ if [ -n "$rl_remaining" ] && [ "$rl_remaining" = "0" ]; then
 fi
 
 ci_conclusion=""
+# The publish audit that gates this deploy runs from /downloads/block, a checkout that is NOT this
+# tree and is not refreshed with it. On 16 December that copy was eight days old (HEAD 8 December,
+# branch gate-on-splash, file dated 11 December), so every audit rule added to source since then had
+# never gated a single publish. This WARNS rather than refuses for now: the block was stale in the
+# other direction too, and refreshing it from today's source would have carried the mapping-less copy
+# and refused every publish on a healthy tree. Flip to a refusal once the block is reconciled with
+# source and proved on a real tree.
+BLOCK_AUDIT=/downloads/block/scripts/audit-served.mjs
+TREE_AUDIT=""
+for candidate in "$(dirname "$DIST")/scripts/audit-served.mjs" "$TREE/deploy/pipeline/audit-served.mjs" "$TREE/scripts/audit-served.mjs"; do
+  [ -f "$candidate" ] && { TREE_AUDIT=$candidate; break; }
+done
+if [ ! -f "$BLOCK_AUDIT" ]; then
+  echo "WARN the publish audit the gate runs is missing: $BLOCK_AUDIT does not exist, so nothing checked the served tree"
+elif [ -z "$TREE_AUDIT" ]; then
+  echo "WARN cannot compare the publish audit: no audit-served.mjs in the source or deploy tree, so there is nothing to compare the gate's copy against"
+else
+  block_sha=$(sha256sum "$BLOCK_AUDIT" | cut -d' ' -f1)
+  tree_sha=$(sha256sum "$TREE_AUDIT" | cut -d' ' -f1)
+  if [ "$block_sha" != "$tree_sha" ]; then
+    echo "WARN the audit that gates this publish is not the copy in the tree being deployed:"
+    echo "       $BLOCK_AUDIT ${block_sha:0:12} dated $(date -r "$BLOCK_AUDIT" -u +%Y-%m-%dT%H:%M:%SZ 2>/dev/null)"
+    echo "       $TREE_AUDIT ${tree_sha:0:12}"
+    echo "     Rules added to the tree since that block copy was taken do not gate this publish."
+  fi
+fi
+
 for i in $(seq 1 "$CI_TRIES"); do
   code=$(curl -sS --max-time 20 -H 'Accept: application/vnd.github+json' \
            -o /tmp/ci-body.$$ -D /tmp/ci-head.$$ -w '%{http_code}' "$API" 2>/dev/null)
@@ -363,10 +390,13 @@ MAIN_SHA=$(git rev-parse FETCH_HEAD)
 # No 2>>"$LOG" here: this script has no LOG variable (the caller redirects its output), and under
 # set -u the expansion failed, so every publish on 13 December printed "could not refresh cf-root"
 # while the fetch had never run. The fetch is not needed for the decision - cf-root is deliberately
-# out of it - but a failure here should be visible rather than manufactured, so stderr goes where
-# the rest of the script's stderr goes.
+# out of it - but the REFRESH is: on 16 December a fetch failed for a missing key, this script carried
+# on, and `git rev-parse origin/cf-root` then answered with a remote-tracking ref left from an earlier
+# fetch, nine hours old. A publish was told a tip that no longer existed. A failed fetch leaves the old
+# ref in place, so the ref is evidence of nothing: this stops the publish instead of noting it.
 if ! git fetch -q "$URL" cf-root:refs/remotes/origin/cf-root; then
-  echo "     note: could not refresh cf-root; the comparison uses main and the tree only"
+  echo "FAIL could not refresh cf-root from $URL - stopping, because a fetch that fails leaves the old remote-tracking ref in place and every read of it after that is yesterday's truth"
+  exit 1
 fi
 # Monotonic: a collector-owned file may only move forwards, and the BYTES decide whether it moved at all.
 # The stamp is not the file: equal stamps on two different files is exactly what 14 December produced,
