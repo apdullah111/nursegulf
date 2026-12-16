@@ -102,6 +102,33 @@ if [ -n "$rl_remaining" ] && [ "$rl_remaining" = "0" ]; then
 fi
 
 ci_conclusion=""
+# The publish audit that gates this deploy runs from /downloads/block, a checkout that is NOT this
+# tree and is not refreshed with it. On 16 December that copy was eight days old (HEAD 8 December,
+# branch gate-on-splash, file dated 11 December), so every audit rule added to source since then had
+# never gated a single publish. This WARNS rather than refuses for now: the block was stale in the
+# other direction too, and refreshing it from today's source would have carried the mapping-less copy
+# and refused every publish on a healthy tree. Flip to a refusal once the block is reconciled with
+# source and proved on a real tree.
+BLOCK_AUDIT=/downloads/block/scripts/audit-served.mjs
+TREE_AUDIT=""
+for candidate in "$(dirname "$DIST")/scripts/audit-served.mjs" "$TREE/deploy/pipeline/audit-served.mjs" "$TREE/scripts/audit-served.mjs"; do
+  [ -f "$candidate" ] && { TREE_AUDIT=$candidate; break; }
+done
+if [ ! -f "$BLOCK_AUDIT" ]; then
+  echo "WARN the publish audit the gate runs is missing: $BLOCK_AUDIT does not exist, so nothing checked the served tree"
+elif [ -z "$TREE_AUDIT" ]; then
+  echo "WARN cannot compare the publish audit: no audit-served.mjs in the source or deploy tree, so there is nothing to compare the gate's copy against"
+else
+  block_sha=$(sha256sum "$BLOCK_AUDIT" | cut -d' ' -f1)
+  tree_sha=$(sha256sum "$TREE_AUDIT" | cut -d' ' -f1)
+  if [ "$block_sha" != "$tree_sha" ]; then
+    echo "WARN the audit that gates this publish is not the copy in the tree being deployed:"
+    echo "       $BLOCK_AUDIT ${block_sha:0:12} dated $(date -r "$BLOCK_AUDIT" -u +%Y-%m-%dT%H:%M:%SZ 2>/dev/null)"
+    echo "       $TREE_AUDIT ${tree_sha:0:12}"
+    echo "     Rules added to the tree since that block copy was taken do not gate this publish."
+  fi
+fi
+
 for i in $(seq 1 "$CI_TRIES"); do
   code=$(curl -sS --max-time 20 -H 'Accept: application/vnd.github+json' \
            -o /tmp/ci-body.$$ -D /tmp/ci-head.$$ -w '%{http_code}' "$API" 2>/dev/null)
