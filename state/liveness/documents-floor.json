@@ -1,11 +1,11 @@
 {
- "checked_at": "2026-12-16T19:21:30Z",
- "decision": "stale-unattempted",
- "age_minutes": 301,
+ "checked_at": "2026-12-16T19:29:01Z",
+ "decision": "inside-cadence",
+ "age_minutes": 5,
  "cadence_minutes": 300,
  "retry_minutes": 30,
  "basis": "documents/manifest.json probe_at (completed probe, not a run timestamp)",
- "last_probe_at": "2026-12-16T14:20:09+00:00",
+ "last_probe_at": "2026-12-16T19:23:12+00:00",
  "runs_in_flight": "0",
  "attempts_since_probe": 0,
  "last_attempt": {
@@ -16,8 +16,8 @@
   "age_minutes": 0,
   "url": ""
  },
- "dispatched": true,
- "started_by": "workflow_dispatch",
- "run_id": "49883272266",
- "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/49883272266"
+ "dispatched": false,
+ "started_by": "none",
+ "run_id": "49884757447",
+ "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/49884757447"
 }
