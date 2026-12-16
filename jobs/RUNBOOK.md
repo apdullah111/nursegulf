@@ -41,6 +41,13 @@ Writes `demonstrator/index.json` (نursing colleges, Gulf universities, `track: 
 - Rows past their closing date are dropped at build time. A row restricted to nationals says so in `eligibility`.
 - A university whose terms forbid reproduction is left out and named in SOURCES.md. RAKMHSU is out on its terms; do not add it back without a licence.
 
+**What makes the page's "rebuilt every day" sentence true.** The academic track's page prints that
+sentence, so two things have to stay a pair: the 03:15 refresh runs `demonstrator_build.py`, and
+`jobs/push-feed.sh` carries `jobs/demonstrator/index.json` to main, cf-root and source in the same
+push as the jobs generation. Until 16 December only the first half existed in someone's habit - the
+file stood four days old while the page promised a daily rebuild (2026-12-16). Change one half
+without the other and the page starts lying again.
+
 ## 3. Publish
 git pull --rebase origin main (the site build agent also pushes), copy index.json, build.py,
 kfshrc.json into jobs/, commit, push with the nursegulf-jobs-bot deploy key.

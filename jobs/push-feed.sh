@@ -39,6 +39,14 @@ push_branch() { # $1 branch, $2 worktree, $3 source dir under branch, $4 label
   mkdir -p "$wt/$dest/countries"
   cp "$REPO/jobs/index.json" "$REPO/jobs/manifest.json" "$wt/$dest/"
   cp "$REPO"/jobs/countries/*.json "$wt/$dest/countries/"
+  # The academic track is a jobs file too, and it used to travel only by hand: the page promised a
+  # daily rebuild while jobs/demonstrator/index.json stood four days old (2026-12-16). Carried here,
+  # in the same push as the generation it belongs to, because a file refreshed on a schedule but not
+  # carried is the same lie in a different place.
+  if [ -f "$REPO/jobs/demonstrator/index.json" ]; then
+    mkdir -p "$wt/$dest/demonstrator"
+    cp "$REPO/jobs/demonstrator/index.json" "$wt/$dest/demonstrator/"
+  fi
   # A country file the built tree no longer carries must not linger in the branch: an index that
   # does not list it beside a file that still does is a mixed tree, which is the fault this carry
   # exists to avoid (2026-12-16).
@@ -62,7 +70,9 @@ push_branch() { # $1 branch, $2 worktree, $3 source dir under branch, $4 label
     echo "FAIL $label: feed check refused the staged tree: $(tail -3 /tmp/check-feed-$label.log | tr '\n' ' ')"; return 1
   fi
   echo "$label: check ok on the staged tree $sha_wt"
-  git -C "$wt" add "$dest/index.json" "$dest/manifest.json" "$dest/countries" >/dev/null
+  _add="$dest/index.json $dest/manifest.json $dest/countries"
+  [ -d "$wt/$dest/demonstrator" ] && _add="$_add $dest/demonstrator"
+  git -C "$wt" add $_add >/dev/null
   git -C "$wt" commit -q -m "jobs: feed $STAMP" || { echo "FAIL commit $br"; return 1; }
   if ! git -C "$wt" push -q origin "HEAD:$br"; then
     echo "$label: push rejected, fetching and retrying on top"
