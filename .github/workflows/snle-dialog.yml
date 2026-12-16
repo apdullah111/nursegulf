@@ -1,0 +1,34 @@
+name: SNLE confirmation accessibility
+on:
+  push:
+    branches: [source]
+    paths:
+      - '.github/workflows/snle-dialog.yml'
+      - 'scripts/snle-dialog-test.mjs'
+      - 'tests/snle-dialog/**'
+      - 'src/SnleExam.tsx'
+      - 'src/snle.css'
+      - 'src/bank.ts'
+      - 'src/families.ts'
+      - 'src/taxonomy.ts'
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions:
+  contents: read
+
+jobs:
+  keyboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The fixture needs no bank, feeds, account, or site build. Let it fail on its own merits
+      # rather than skip the browser test whenever the full site build stops before smoke.
+      - name: check modal focus and accessible names in Chrome
+        run: node scripts/snle-dialog-test.mjs

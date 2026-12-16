@@ -17,7 +17,7 @@ const state: ExamState = {
   breakUsed: false, phase: 'exam', part: 0, shell: 'snle',
 };
 createRoot(document.getElementById('fixture')!).render(
-  <SnleExam bank={{ items, cases: [] }} initial={state} onPersist={() => {}}
+  <SnleExam bank={{ items, cases: [], loaded: [], errors: [], disclaimer: '', title: 'Fixture' }} initial={state} onPersist={() => {}}
     onFinish={() => { throw new Error('The test must not submit a mock'); }}
     onExit={() => { throw new Error('The test must not abandon a mock'); }} />,
 );

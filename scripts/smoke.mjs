@@ -95,6 +95,4 @@ async function titleOf(route) {
 server.close();
 console.log(`smoke: ${ok}/${routes.length} routes clean, ${built.length} built pages, ${fail.length} problem(s)`);
 for (const f of fail) console.log(`  FAIL ${f}`);
-if (fail.length) process.exit(1);
-// A DOM proof in real Chrome, with a disposable exam fixture rather than a production account.
-await import('./snle-dialog-test.mjs');
+process.exit(fail.length ? 1 : 0);
