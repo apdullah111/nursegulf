@@ -2,10 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   IconAlertTriangle, IconArrowLeft, IconBriefcase, IconExternalLink, IconMapPin, IconRefresh, IconSearch, IconX,
 } from '@tabler/icons-react';
-import {
-  Country, JobsState, Job, byBestForYou, byHighestPay, feedAgeHours, fmtDate, fmtSalary, fmtStamp, groupRequisitions,
-  loadJobs,
-} from './jobs';
+import { byBestForYou, byHighestPay, Country, countryNote, feedAgeHours, fmtDate, fmtSalary, fmtStamp, groupRequisitions, Job, JobsState, loadJobs } from './jobs';
 import { TeachingState, byApplyBy, isOpen, isRestricted, loadTeaching } from './jobsTeaching';
 import { parseFeedCheck } from './linkhealth';
 import { Empty } from './Empty';
@@ -209,7 +206,7 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount, 
         <span className={'jobs-badge' + (country.jobs.length ? ' on' : '')}>{filtering ? matched.length : country.jobs.length}</span>
       </div>
 
-      {country.note && <p className="jobs-note">{country.note}</p>}
+      {countryNote(country) ? <p className="jobs-note">{countryNote(country)}</p> : null}
 
       {country.jobs.length === 0 ? (
         <Empty
