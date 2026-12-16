@@ -2458,17 +2458,61 @@ def removal_ledger(new_rows, prev_rows):
     print('removals: %d posting(s) left, by reason %s' % (len(out), byreason), file=sys.stderr)
     return out
 
+# The removal ledger is only honest when it diffs against the generation the site actually serves.
+# On 2026-12-16 a stray `build.py emit` rewrote index.json, so the next run diffed against an
+# intermediate generation and would have published 89 removals with 79 of them unexplained; it was
+# caught by hand. Comparing the baseline with the host is not enough, because the tree is the thing
+# that moved: the ledger now takes its baseline FROM the served file, so a stray build cannot move it
+# at all. An unreachable host stops the build - a guard that passes when the network fails is the same
+# defect one layer out.
+SERVED_HOSTS=('https://apdullah111.github.io/nursegulf/jobs/manifest.json',
+              'https://nursegulf.pages.dev/jobs/manifest.json')
+def served_feed(timeout=25):
+    """(generation, rows) as the site serves them, or a stop. Both hosts are read; where they disagree
+    the newer generation is used, because that is the one a reader may already be seeing."""
+    seen={}
+    for u in SERVED_HOSTS:
+        try:
+            req=urllib.request.Request(u+'?cb=%d'%int(time.time()), headers={'User-Agent':'nursegulf-build/1'})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                seen[u]=json.loads(r.read(200000).decode('utf-8','replace')).get('generated_at')
+        except Exception as e:
+            seen[u]='ERROR %s: %s' % (type(e).__name__, str(e)[:60])
+    good={u:g for u,g in seen.items() if g and not str(g).startswith('ERROR')}
+    if not good:
+        raise SystemExit('baseline_guard: cannot read the served manifest, so the removal ledger has no '
+                         'reference to diff against; refusing to build. %s' % seen)
+    gen=max(good.values())
+    for u,g in good.items():
+        if g!=gen: continue
+        idx=u.replace('/manifest.json','/index.json')
+        try:
+            req=urllib.request.Request(idx+'?cb=%d'%int(time.time()), headers={'User-Agent':'nursegulf-build/1'})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                doc=json.loads(r.read(20000000).decode('utf-8','replace'))
+            rows=[row for c in doc.get('countries') or [] for row in (c.get('jobs') or [])]
+            if rows:
+                return gen, rows, seen
+        except Exception as e:
+            seen[u]='index unreadable: %s: %s' % (type(e).__name__, str(e)[:60])
+    raise SystemExit('baseline_guard: the manifest names generation %s but its index.json could not be '
+                     'read, so the removal ledger has no baseline; refusing to build. %s' % (gen, seen))
+
 def emit(rows,probe=False):
     global CHECKED
     CHECKED={}
     # The previous generation, kept so every posting that leaves can be named and explained
     # (owner, 2026-12-13). A removal without a reason is a defect: it is a claim we did not verify.
-    _PREV_ROWS=[]
+    _served_gen,_PREV_ROWS,_seen=served_feed()
+    _tree_gen=None
     try:
-        _pi=json.load(open('/downloads/nursegulf/index.json'))
-        for _c in _pi.get('countries') or []:
-            _PREV_ROWS.extend(_c.get('jobs') or [])
+        _tree_gen=json.load(open('/downloads/nursegulf/index.json')).get('generated_at')
     except Exception: pass
+    if _tree_gen==_served_gen:
+        print('baseline_guard: ledger baseline is the served generation %s' % _served_gen,file=sys.stderr)
+    else:
+        print('baseline_guard: ledger baseline is the SERVED generation %s; the tree holds %s, which is '
+              'ignored for the ledger' % (_served_gen,_tree_gen),file=sys.stderr)
     # The checker is the only writer of a real reading. Several copies of its state can exist on
     # this box (the repo's own, and one under /downloads from an older layout), so take whichever
     # holds the most job readings: a stale copy must never make a checked feed look unchecked.
