@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-16T15:52:29.539Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-16T16:03:40.422Z
 
 Pages audited: **124** (failed to load: 0)
 
@@ -31,8 +31,8 @@ Pages audited: **124** (failed to load: 0)
 - **https://nursegulf.pages.dev/pathways/** — score 2 — heading-order(1)
 - **https://nursegulf.pages.dev/interview/licensing/** — score 2 — heading-order(1)
 - **https://nursegulf.pages.dev/events/** — score 2 — heading-order(1)
-- **https://nursegulf.pages.dev/cases/** — score 2 — heading-order(1)
 - **https://nursegulf.pages.dev/mock/** — score 2 — heading-order(1)
+- **https://nursegulf.pages.dev/cases/** — score 2 — heading-order(1)
 - **https://nursegulf.pages.dev/interview/al-seef-hospital/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/kuwait-hospital/** — score 0 — 
 
