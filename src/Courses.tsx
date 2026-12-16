@@ -427,7 +427,11 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
   const openCourse = !isEvents && openId ? rows.find((c) => c.id === openId) || null : null;
   const openEvent = isEvents && openId ? eventRows.find((e) => e.id === openId) || null : null;
   const activeFeed = part === 'courses' ? courses : part === 'diplomas' ? diplomas : events;
-  const stamp = fmtStamp(activeFeed.kind === 'ok' ? activeFeed.generatedAt : null);
+  /* Only a live read may print a date. The prerendered HTML carries the build's copy of the feed,
+     and a stamp taken from it is a number the feed may already have moved past - a reader, or a
+     crawler, with no way to know. No baked seed, no fresher guess: the line is omitted until the
+     page has read the feed itself, and if that read fails the line stays omitted. */
+  const stamp = activeFeed.kind === 'ok' && activeFeed.live ? fmtStamp(activeFeed.generatedAt) : null;
 
   if (openCourse) {
     const rec = doneMap[openCourse.id] || null;
@@ -503,7 +507,7 @@ export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => voi
 
       {total > 0 && (
         <div className="jobs-meta">
-          <span className="tag teal">{stamp ? `Updated ${stamp}` : 'No timestamp in the file'}</span>
+          {stamp && <span className="tag teal">Updated {stamp}</span>}
           <span>{total} {part === 'events' ? (total === 1 ? 'event' : 'events') : part === 'diplomas' ? (total === 1 ? 'diploma' : 'diplomas') : (total === 1 ? 'course' : 'courses')}</span>
         </div>
       )}
