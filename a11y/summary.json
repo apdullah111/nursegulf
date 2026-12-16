@@ -14,9 +14,9 @@
    "pages": 0
   },
   "moderate": {
-   "violations": 18,
-   "nodes": 28,
-   "pages": 14
+   "violations": 17,
+   "nodes": 27,
+   "pages": 13
   },
   "minor": {
    "violations": 0,
@@ -111,26 +111,6 @@
    "sampleTargets": [
     {
      "url": "https://nursegulf.pages.dev/forms/",
-     "target": [
-      "html"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "page-has-heading-one",
-   "impact": "moderate",
-   "help": "Page should contain a level-one heading",
-   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI",
-   "tags": [
-    "cat.semantics",
-    "best-practice"
-   ],
-   "pages": 1,
-   "nodes": 1,
-   "sampleTargets": [
-    {
-     "url": "https://nursegulf.pages.dev/interview/american-mission-hospital/",
      "target": [
       "html"
      ]
@@ -316,20 +296,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/american-mission-hospital/",
-   "score": 2,
-   "counts": {
-    "moderate": 1
-   },
-   "rules": [
-    "page-has-heading-one(1)"
-   ],
-   "title": "American Mission Hospital interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 0,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/interview/general/",
    "score": 2,
    "counts": {
@@ -508,6 +474,16 @@
    "lang": "en",
    "h1Count": 1,
    "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/aminophylline",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Aminophylline: the loading dose, the infusion and the level behind both · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
   }
  ],
  "pages": [
@@ -625,20 +601,6 @@
    "title": "Nursing events and exam sittings · NurseGulf",
    "lang": "en",
    "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/american-mission-hospital/",
-   "score": 2,
-   "counts": {
-    "moderate": 1
-   },
-   "rules": [
-    "page-has-heading-one(1)"
-   ],
-   "title": "American Mission Hospital interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 0,
    "status": 200
   },
   {
@@ -2192,6 +2154,16 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/interview/american-mission-hospital/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "American Mission Hospital interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/interview/baheya/",
    "score": 0,
    "counts": {},
@@ -3056,9 +3028,7 @@
   "missingTitle": [],
   "missingLang": [],
   "badLang": [],
-  "noH1": [
-   "https://nursegulf.pages.dev/interview/american-mission-hospital/"
-  ],
+  "noH1": [],
   "multiH1": [],
   "noMain": [
    "https://nursegulf.pages.dev/forms/"
