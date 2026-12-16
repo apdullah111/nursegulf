@@ -8,6 +8,7 @@ import { parseFeedCheck } from './linkhealth';
 import { Empty } from './Empty';
 import { LinkCheck } from './LinkCheck';
 import { cardCheckLabel } from './linkhealth';
+import { englishOnly } from './english';
 
 const STALE_HOURS = 36;
 
@@ -71,7 +72,7 @@ function JobRow({ job }: { job: Job }) {
     <div className="job-card">
     <a className="job" href={job.url} target="_blank" rel="noopener noreferrer">
       <div className="job-main">
-        <h3>{job.title}</h3>
+        <h3>{englishOnly(job.title)}</h3>
         <p className="job-sub">
           <span className="job-employer">{job.employer}</span>
           <City city={job.city} cities={job.cities} />

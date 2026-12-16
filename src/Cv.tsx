@@ -8,6 +8,7 @@ import { CANNOT_KNOW, evaluate, rankPostings, type CvProfile, type Evaluation, t
 import { readGeneral } from './cv/general';
 import { DESTINATIONS } from './cv/requirements';
 import { loadJobs, loadManifest, type Job } from './jobs';
+import { englishOnly } from './english';
 import './cv.css';
 
 const BASE = (import.meta as any).env?.BASE_URL || '/';
@@ -453,7 +454,7 @@ export function Cv() {
                       <li key={r.job.id} className="cv-match" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
                         <a href={r.job.url} target="_blank" rel="noopener noreferrer">
                           <div className="cv-match-main">
-                            <h3>{r.job.title}</h3>
+                            <h3>{englishOnly(r.job.title)}</h3>
                             <p className="cv-match-sub">{r.job.employer}{r.job.city ? ` · ${r.job.city}` : ''}</p>
                             {r.missing.length > 0 && (
                               <p className="cv-match-miss">Not in your CV: {r.missing.slice(0, 3).join(', ')}{r.missing.length > 3 ? ` and ${r.missing.length - 3} more` : ''}</p>

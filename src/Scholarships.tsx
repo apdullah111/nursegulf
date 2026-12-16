@@ -8,6 +8,7 @@ import {
 } from './scholarships';
 import { Empty } from './Empty';
 import { LinkCheck } from './LinkCheck';
+import { englishOnly } from './english';
 
 /** the requirement line names what the rows on screen actually ask for: a bachelor's row asks for a
     secondary-school certificate, a master's or PhD row asks for a completed degree, and a row whose
@@ -83,7 +84,7 @@ function Card({ entry, onOpen }: { entry: Entry; onOpen: () => void }) {
   return (
     <button className="sch-card" onClick={onOpen}>
       <div className="sch-card-top">
-        <h3>{entry.name}</h3>
+        <h3>{englishOnly(entry.name, 'parenthetical')}</h3>
         <FundingBadge funding={entry.funding} />
       </div>
       <div className="sch-card-line">
@@ -129,8 +130,8 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
         <span className="tag level">{levelLabel(entry.level)}</span>
         {typeLabel(entry) && <span className="tag">{typeLabel(entry)}</span>}
       </div>
-      <h1>{entry.name}</h1>
-      <p className="sub sch-detail-sub">{entry.institution || entry.country}</p>
+      <h1>{englishOnly(entry.name, 'parenthetical')}</h1>
+      <p className="sub sch-detail-sub">{englishOnly(entry.institution) || entry.country}</p>
 
       <div className="sch-facts">
         <div className="sch-fact wide">
@@ -171,7 +172,7 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
           <div className="sch-elig-line"><EligibleBadge eligible={entry.eligible} /></div>
         </div>
 
-        <Fact label="University" value={entry.institution} />
+        <Fact label="University" value={englishOnly(entry.institution)} />
         <Fact label="Country and city" value={[entry.country, entry.city].filter(Boolean).join(' · ')} />
         <Fact label="Level" value={levelLabel(entry.level)} />
         {/* the file's own field, as given: three entries are health sciences, not nursing proper */}
