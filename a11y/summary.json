@@ -9,14 +9,14 @@
    "pages": 0
   },
   "serious": {
-   "violations": 1,
-   "nodes": 6,
-   "pages": 1
+   "violations": 0,
+   "nodes": 0,
+   "pages": 0
   },
   "moderate": {
-   "violations": 29,
-   "nodes": 53,
-   "pages": 20
+   "violations": 27,
+   "nodes": 47,
+   "pages": 16
   },
   "minor": {
    "violations": 0,
@@ -25,34 +25,6 @@
   }
  },
  "rules": [
-  {
-   "id": "color-contrast",
-   "impact": "serious",
-   "help": "Elements must meet minimum color contrast ratio thresholds",
-   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-   "tags": [
-    "cat.color",
-    "wcag2aa",
-    "wcag143",
-    "TTv5",
-    "TT13.c",
-    "EN-301-549",
-    "EN-9.1.4.3",
-    "ACT",
-    "RGAAv4",
-    "RGAA-3.2.1"
-   ],
-   "pages": 1,
-   "nodes": 6,
-   "sampleTargets": [
-    {
-     "url": "https://nursegulf.pages.dev/courses/",
-     "target": [
-      ".sch-card[data-rv=\"out\"][data-browse=\"true\"]:nth-child(1) > .sch-card-line > .sch-where"
-     ]
-    }
-   ]
-  },
   {
    "id": "region",
    "impact": "moderate",
@@ -64,23 +36,23 @@
     "RGAAv4",
     "RGAA-9.2.1"
    ],
-   "pages": 14,
-   "nodes": 36,
+   "pages": 12,
+   "nodes": 30,
    "sampleTargets": [
     {
-     "url": "https://nursegulf.pages.dev/cases/",
-     "target": [
-      ".ngi-stage"
-     ]
-    },
-    {
-     "url": "https://nursegulf.pages.dev/cv/",
+     "url": "https://nursegulf.pages.dev/books/",
      "target": [
       ".ngi-stage"
      ]
     },
     {
      "url": "https://nursegulf.pages.dev/documents/",
+     "target": [
+      ".ngi-stage"
+     ]
+    },
+    {
+     "url": "https://nursegulf.pages.dev/events/",
      "target": [
       ".ngi-stage"
      ]
@@ -226,20 +198,6 @@
  ],
  "worstPages": [
   {
-   "url": "https://nursegulf.pages.dev/courses/",
-   "score": 18,
-   "counts": {
-    "serious": 6
-   },
-   "rules": [
-    "color-contrast(6)"
-   ],
-   "title": "Nursing courses and continuing education · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/forms/",
    "score": 14,
    "counts": {
@@ -256,13 +214,30 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/sim/",
-   "score": 14,
+   "url": "https://nursegulf.pages.dev/ready/",
+   "score": 10,
    "counts": {
-    "moderate": 7
+    "moderate": 5
    },
    "rules": [
-    "region(7)"
+    "landmark-main-is-top-level(1)",
+    "landmark-no-duplicate-main(1)",
+    "landmark-unique(1)",
+    "region(2)"
+   ],
+   "title": "The Gulf Ready report: what one mock exam says about your sitting · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/sim/",
+   "score": 10,
+   "counts": {
+    "moderate": 5
+   },
+   "rules": [
+    "region(5)"
    ],
    "title": "ICU simulator: a virtual patient in the bed · NurseGulf",
    "lang": "en",
@@ -270,7 +245,7 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/cases/",
+   "url": "https://nursegulf.pages.dev/books/",
    "score": 6,
    "counts": {
     "moderate": 3
@@ -279,7 +254,7 @@
     "heading-order(1)",
     "region(2)"
    ],
-   "title": "Case studies: clinical judgment in six steps · NurseGulf",
+   "title": "Nursing textbooks, free to download · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -309,6 +284,21 @@
     "region(2)"
    ],
    "title": "Official forms and documents by country · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/events/",
+   "score": 6,
+   "counts": {
+    "moderate": 3
+   },
+   "rules": [
+    "heading-order(1)",
+    "region(2)"
+   ],
+   "title": "Nursing events and exam sittings · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -359,36 +349,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/ready/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "landmark-main-is-top-level(1)",
-    "landmark-no-duplicate-main(1)",
-    "landmark-unique(1)"
-   ],
-   "title": "The Gulf Ready report: what one mock exam says about your sitting · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/cv/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "CV check: what your CV already proves · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/",
    "score": 4,
    "counts": {
@@ -417,20 +377,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/jobs/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Nursing jobs abroad · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/plan/",
    "score": 4,
    "counts": {
@@ -445,35 +391,7 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/practice/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Practice questions with a rationale for every option · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/scholarships/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Nursing scholarships and funding · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/books/",
+   "url": "https://nursegulf.pages.dev/cases/",
    "score": 2,
    "counts": {
     "moderate": 1
@@ -481,21 +399,7 @@
    "rules": [
     "heading-order(1)"
    ],
-   "title": "Nursing textbooks, free to download · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/events/",
-   "score": 2,
-   "counts": {
-    "moderate": 1
-   },
-   "rules": [
-    "heading-order(1)"
-   ],
-   "title": "Nursing events and exam sittings · NurseGulf",
+   "title": "Case studies: clinical judgment in six steps · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -534,6 +438,26 @@
    "counts": {},
    "rules": [],
    "title": "About Abdullah Hassan · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/courses/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Nursing courses and continuing education · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cv/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "CV check: what your CV already proves · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -567,23 +491,39 @@
    "lang": "en",
    "h1Count": 1,
    "status": 200
-  }
- ],
- "pages": [
+  },
   {
-   "url": "https://nursegulf.pages.dev/courses/",
-   "score": 18,
-   "counts": {
-    "serious": 6
-   },
-   "rules": [
-    "color-contrast(6)"
-   ],
-   "title": "Nursing courses and continuing education · NurseGulf",
+   "url": "https://nursegulf.pages.dev/drugs/acetylcysteine",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Acetylcysteine nebulised: thinner secretions and a wheeze to watch for · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
   },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/acyclovir",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Aciclovir IV: 10 mg/kg for encephalitis and the one hour infusion · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/adenosine",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Adenosine in SVT: the rapid push, the flush and the pause · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  }
+ ],
+ "pages": [
   {
    "url": "https://nursegulf.pages.dev/forms/",
    "score": 14,
@@ -601,13 +541,30 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/sim/",
-   "score": 14,
+   "url": "https://nursegulf.pages.dev/ready/",
+   "score": 10,
    "counts": {
-    "moderate": 7
+    "moderate": 5
    },
    "rules": [
-    "region(7)"
+    "landmark-main-is-top-level(1)",
+    "landmark-no-duplicate-main(1)",
+    "landmark-unique(1)",
+    "region(2)"
+   ],
+   "title": "The Gulf Ready report: what one mock exam says about your sitting · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/sim/",
+   "score": 10,
+   "counts": {
+    "moderate": 5
+   },
+   "rules": [
+    "region(5)"
    ],
    "title": "ICU simulator: a virtual patient in the bed · NurseGulf",
    "lang": "en",
@@ -615,7 +572,7 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/cases/",
+   "url": "https://nursegulf.pages.dev/books/",
    "score": 6,
    "counts": {
     "moderate": 3
@@ -624,7 +581,7 @@
     "heading-order(1)",
     "region(2)"
    ],
-   "title": "Case studies: clinical judgment in six steps · NurseGulf",
+   "title": "Nursing textbooks, free to download · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -654,6 +611,21 @@
     "region(2)"
    ],
    "title": "Official forms and documents by country · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/events/",
+   "score": 6,
+   "counts": {
+    "moderate": 3
+   },
+   "rules": [
+    "heading-order(1)",
+    "region(2)"
+   ],
+   "title": "Nursing events and exam sittings · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -704,36 +676,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/ready/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "landmark-main-is-top-level(1)",
-    "landmark-no-duplicate-main(1)",
-    "landmark-unique(1)"
-   ],
-   "title": "The Gulf Ready report: what one mock exam says about your sitting · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/cv/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "CV check: what your CV already proves · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/",
    "score": 4,
    "counts": {
@@ -762,20 +704,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/jobs/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Nursing jobs abroad · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/plan/",
    "score": 4,
    "counts": {
@@ -790,35 +718,7 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/practice/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Practice questions with a rationale for every option · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/scholarships/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Nursing scholarships and funding · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/books/",
+   "url": "https://nursegulf.pages.dev/cases/",
    "score": 2,
    "counts": {
     "moderate": 1
@@ -826,21 +726,7 @@
    "rules": [
     "heading-order(1)"
    ],
-   "title": "Nursing textbooks, free to download · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/events/",
-   "score": 2,
-   "counts": {
-    "moderate": 1
-   },
-   "rules": [
-    "heading-order(1)"
-   ],
-   "title": "Nursing events and exam sittings · NurseGulf",
+   "title": "Case studies: clinical judgment in six steps · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -879,6 +765,26 @@
    "counts": {},
    "rules": [],
    "title": "About Abdullah Hassan · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/courses/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Nursing courses and continuing education · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cv/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "CV check: what your CV already proves · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -2864,6 +2770,16 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/jobs/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Nursing jobs abroad · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/learn/adult/",
    "score": 0,
    "counts": {},
@@ -3024,6 +2940,16 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/practice/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Practice questions with a rationale for every option · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/practice/adult/",
    "score": 0,
    "counts": {},
@@ -3139,6 +3065,16 @@
    "counts": {},
    "rules": [],
    "title": "Safety and Infection Prevention and Control practice questions · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/scholarships/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
