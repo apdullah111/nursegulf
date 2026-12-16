@@ -1,4 +1,11 @@
 #!/usr/bin/env node
+/* THIS FILE EXISTS TWICE IN THIS REPOSITORY. scripts/audit-served.mjs and
+   deploy/pipeline/audit-served.mjs must stay byte-identical: the build and the publish each run one
+   of them, and the runtime copy at /downloads/block/scripts/audit-served.mjs is refreshed from this
+   path. The pair drifted twice in five days - the clean-URL mapping reached only the deploy copy on
+   11 December, and the probe_source chain reached only the scripts copy on 13 December - so each
+   copy was wrong in a way the other was not. Change both in one commit; scripts/mirror-copies.json
+   pins the pair and scripts/check-mirror-copies.mjs refuses when the two disagree. */
 /* Audit the SERVED tree, not the source.
 
    The site's own standard says committed, built and served are three different states.
@@ -160,7 +167,10 @@ for (const p of pages) {
   if (own !== expected) {
     /* An alias (/study/ -> /learn/) is deliberate, and only wrong if its target is absent. */
     const target = own.replace(BASE.slice(0, -1), '').replace(/^\//, '').replace(/\/$/, '');
-    const served = target === '' ? onDisk.has('index.html') : onDisk.has(target + '/index.html') || onDisk.has(target);
+    /* the clean-URL mapping again: a canonical of drugs/<slug> is served by drugs/<slug>.html,
+       which Cloudflare answers at the extensionless address */
+    const served = target === '' ? onDisk.has('index.html')
+      : onDisk.has(target + '/index.html') || onDisk.has(target) || onDisk.has(target + '.html');
     if (served) softNote('page canonicalises to another page (alias)', `${p} -> ${own}`);
     else hardFail('canonical points at nothing that is served', `${p}: ${own}`);
   }
@@ -173,12 +183,20 @@ if (!existsSync(sitemapPath)) hardFail('no sitemap.xml', ROOT);
 else {
   const locs = [...readFileSync(sitemapPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const servedPaths = new Set(pages.filter((p) => p !== '404.html').map((p) => urlOf(p).replace(/\/$/, '') || '/'));
+  /* Cloudflare serves drugs/<slug>.html at drugs/<slug> and 308s the .html away, so the sitemap
+     names the extensionless URL while the tree holds the file. Without this mapping the audit called
+     139 correctly-listed pages unserved - the same clean-URL fact the sitemap change was made for. */
+  const servedFor = (path) => servedPaths.has(path) || servedPaths.has(`${path}.html`);
   for (const loc of locs) {
     const path = loc.replace(/^https?:\/\/[^/]+/, '').replace(BASE.slice(0, -1), '').replace(/\/$/, '') || '/';
-    if (!servedPaths.has(path)) hardFail('sitemap lists a page that is not served', `${loc} -> ${path}`);
+    if (!servedFor(path)) hardFail('sitemap lists a page that is not served', `${loc} -> ${path}`);
   }
   const listed = new Set(locs.map((l) => l.replace(/^https?:\/\/[^/]+/, '').replace(BASE.slice(0, -1), '').replace(/\/$/, '') || '/'));
-  const unlisted = [...servedPaths].filter((p) => !listed.has(p)).sort();
+  const unlisted = [...servedPaths]
+    .filter((p) => !listed.has(p))
+    /* the mirror of the mapping above: a file served at its extensionless URL is listed by that URL */
+    .filter((p) => !(p.endsWith('.html') && listed.has(p.slice(0, -5))))
+    .sort();
   if (unlisted.length) softNote('served pages missing from the sitemap', `${unlisted.length}: ${unlisted.slice(0, 6).join(', ')}${unlisted.length > 6 ? ', ...' : ''}`);
 }
 

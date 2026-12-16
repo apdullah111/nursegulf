@@ -1,4 +1,11 @@
 #!/usr/bin/env node
+/* THIS FILE EXISTS TWICE IN THIS REPOSITORY. scripts/audit-served.mjs and
+   deploy/pipeline/audit-served.mjs must stay byte-identical: the build and the publish each run one
+   of them, and the runtime copy at /downloads/block/scripts/audit-served.mjs is refreshed from this
+   path. The pair drifted twice in five days - the clean-URL mapping reached only the deploy copy on
+   11 December, and the probe_source chain reached only the scripts copy on 13 December - so each
+   copy was wrong in a way the other was not. Change both in one commit; scripts/mirror-copies.json
+   pins the pair and scripts/check-mirror-copies.mjs refuses when the two disagree. */
 /* Audit the SERVED tree, not the source.
 
    The site's own standard says committed, built and served are three different states.
