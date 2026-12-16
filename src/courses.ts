@@ -74,7 +74,11 @@ export type EventItem = {
 };
 
 export type Loaded<T> =
-  | { kind: 'ok'; rows: T[]; generatedAt: string | null }
+  /* `live` says whether these rows came from the network in this tab. It exists because the stamp
+     the page prints is the feed's own generated_at, and a prerendered page carries the build's copy
+     of the feed: a crawler or a no-JS reader would otherwise be shown a date the feed has since
+     moved past, with no way to know. Only a live read is allowed to print a date. */
+  | { kind: 'ok'; rows: T[]; generatedAt: string | null; live?: boolean }
   | { kind: 'missing' }
   | { kind: 'error' };
 
@@ -301,7 +305,7 @@ async function read<T>(path: string, normalise: (raw: any) => T[]): Promise<Load
     } catch {
       return fallback() || { kind: 'error' };
     }
-    return { kind: 'ok', rows: normalise(raw), generatedAt: str(raw?.generated_at) || null };
+    return { kind: 'ok', rows: normalise(raw), generatedAt: str(raw?.generated_at) || null, live: true };
   })();
   inflight.set(path, job);
   const result = await job;
