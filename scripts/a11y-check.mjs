@@ -11,6 +11,7 @@
  *   <out>/results.json   raw per-page axe output + page facts (title, lang, h1s)
  *   <out>/summary.json   aggregated violations by impact and by rule
  *   <out>/report.md      human-readable report
+ *   <out>/findings.json  one row per failing node (url, rule, impact, target, html, opacity)
  *
  * Exit code 1 if any violation is found (useful as a CI gate), 0 otherwise.
  */
@@ -93,7 +94,21 @@ async function auditPage(browser, url) {
         violations: r.violations.map(v => ({
           id: v.id, impact: v.impact, help: v.help, helpUrl: v.helpUrl,
           tags: v.tags,
-          nodes: v.nodes.map(n => ({ target: n.target, html: (n.html || '').slice(0, 300), failureSummary: (n.failureSummary || '').slice(0, 400) })),
+          nodes: v.nodes.map(n => {
+            /* Why a node failed, in the node itself. A count cannot be argued with after the run:
+               the first serious finding this instrument ever stored was 21 color-contrast elements
+               on one feed page, and with only a summary committed nobody could say what they were.
+               They turned out to be cards whose scroll-reveal had not run yet (opacity near zero,
+               data-rv still "out"), which axe composites to a failing contrast ratio. The tell is
+               on the element, so it is recorded on the element. */
+            const el = document.querySelector(n.target.join(' '));
+            const diag = el ? {
+              opacity: getComputedStyle(el).opacity,
+              reveal: el.closest('[data-rv]') ? el.closest('[data-rv]').getAttribute('data-rv') : null,
+              inIntro: !!el.closest('#ng-intro'),
+            } : null;
+            return { target: n.target, html: (n.html || '').slice(0, 300), failureSummary: (n.failureSummary || '').slice(0, 400), diag };
+          }),
         })),
         incomplete: r.incomplete.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length })),
         passes: r.passes.length,
@@ -124,6 +139,25 @@ async function auditPage(browser, url) {
     await page.close().catch(() => {});
   }
   return row;
+}
+
+/* One row per failing node, small enough to commit. The summary says how many; this says which,
+   so a number on the board can be opened and argued with after the run that produced it. */
+function findings(rows) {
+  const nodes = [];
+  for (const r of rows) {
+    if (!r.ok) continue;
+    for (const v of r.violations) {
+      for (const n of v.nodes) {
+        nodes.push({
+          url: r.url, rule: v.id, impact: v.impact, target: n.target,
+          html: n.html, opacity: n.diag ? n.diag.opacity : null,
+          reveal: n.diag ? n.diag.reveal : null, inIntro: n.diag ? n.diag.inIntro : null,
+        });
+      }
+    }
+  }
+  return { generated: new Date().toISOString(), base: BASE, viewport: `${VW}x${VH}`, count: nodes.length, nodes };
 }
 
 const WEIGHT = { critical: 4, serious: 3, moderate: 2, minor: 1 };
@@ -208,6 +242,17 @@ if (args.includes('--merge')) {
   fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(rows, null, 1));
   fs.writeFileSync(path.join(OUT, 'summary.json'), JSON.stringify(summary, null, 1));
   fs.writeFileSync(path.join(OUT, 'report.md'), md(summary, rows));
+  fs.writeFileSync(path.join(OUT, 'findings.json'), JSON.stringify(findings(rows), null, 1));
+  /* The workflow commits whatever is in a11y/, and it copies named files out of the output
+     directory rather than guessing. Writing the merged findings straight into a11y/ is what lets
+     the node-level evidence be committed without editing the workflow, whose copy has to stay
+     byte-identical to the default branch's. Only a full merge with no explicit URL list writes
+     there: a hand-run of a few pages must not overwrite the committed record of the last full
+     sweep. */
+  if (!arg('urls', '') && fs.existsSync('a11y')) {
+    fs.writeFileSync(path.join('a11y', 'findings.json'), JSON.stringify(findings(rows), null, 1));
+    console.error('wrote a11y/findings.json');
+  }
   console.error(`merged ${rows.length} pages from ${files.length} files`);
   process.exit(0);
 }
@@ -241,6 +286,7 @@ const suffix = SLICE ? '-' + SLICE.replace('/', 'of') : '';
 fs.writeFileSync(path.join(OUT, `results${suffix}.json`), JSON.stringify(rows, null, 1));
 fs.writeFileSync(path.join(OUT, `summary${suffix}.json`), JSON.stringify(summary, null, 1));
 fs.writeFileSync(path.join(OUT, `report${suffix}.md`), md(summary, rows));
+fs.writeFileSync(path.join(OUT, `findings${suffix}.json`), JSON.stringify(findings(rows), null, 1));
 console.error(`\n${summary.pagesAudited} pages, ${summary.rules.length} rule ids, ` +
   `${Object.values(summary.byImpact).reduce((a, b) => a + b.nodes, 0)} element instances`);
 process.exit(Object.values(summary.byImpact).some(v => v.nodes > 0) ? 1 : 0);
