@@ -1,18 +1,18 @@
 {
  "cadence_minutes": 1440,
  "gates": true,
- "head_sha": "0eed068c5ad266fed5bd3faa7e67217a27737501",
+ "head_sha": "5dcb6c40a82b232280910aeb312ce0e675a71a50",
  "job": "jobs-refresh",
- "last_success": "2026-12-16T08:44:59Z",
- "previous_success": "2026-12-16T01:39:11Z",
+ "last_success": "2026-12-16T09:37:48Z",
+ "previous_success": "2026-12-16T08:44:59Z",
  "run_id": null,
  "run_url": null,
  "stale_after_minutes": 2880,
  "state": {
-  "as_of": "2026-12-16T08:16:16Z",
+  "as_of": "2026-12-16T09:16:36Z",
   "field": "generated_at",
   "file": "jobs/index.json",
-  "previous_as_of": "2026-12-16T01:39:11Z",
+  "previous_as_of": "2026-12-16T08:44:59Z",
   "stale_after_minutes": 2880
  },
  "workflow": "jobs-refresh (agent sandbox)"
