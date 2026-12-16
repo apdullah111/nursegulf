@@ -19,6 +19,7 @@ The site guardian's ledger and instruments, kept here so a sandbox wipe costs a 
 - `instruments/prometric_rows.py` - the four Prometric rows on /forms/ read as table rows rather than from page text, because the page holds one large segment and a text search reports the whole page as every row. Proved in four directions on the live page, including the two that must fail.
 
 - `instruments/sweeps.py` - is a sweep dead, from three free sources and no API: the liveness stamp's last_success, the floor's checked_at, and the sentence each host's own page prints, each aged against the clock. A stale sweep with a live floor means the sweep is failing; a stale sweep with a silent floor means nothing is dispatching - two different repairs. It fails safe: an unreadable source reports NOT-RUN, never OK.
+- `instruments/jobcheck.py` - whether a jobs row's own link still reaches that employer's posting, by the employer name and a title word rather than by status code: a dead url on the same employer answers 200 with their soft page and still fails, and a live url paired with the wrong employer fails too. A 200 alone cannot satisfy it.
 - `instruments/bootstrap.sh` - restores all of the above from this branch after a wipe, into /tmp/ng/inst and the legacy paths.
 - `instruments/COVERAGE.md` - what each instrument proves and what it does not cover, plus the rule for reporting a missing one.
 - `edge-population.txt` - the interview-path population records, with their derivation.
