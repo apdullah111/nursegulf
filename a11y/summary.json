@@ -14,8 +14,8 @@
    "pages": 0
   },
   "moderate": {
-   "violations": 27,
-   "nodes": 49,
+   "violations": 29,
+   "nodes": 53,
    "pages": 18
   },
   "minor": {
@@ -36,8 +36,8 @@
     "RGAAv4",
     "RGAA-9.2.1"
    ],
-   "pages": 12,
-   "nodes": 32,
+   "pages": 14,
+   "nodes": 36,
    "sampleTargets": [
     {
      "url": "https://nursegulf.pages.dev/books/",
@@ -228,6 +228,23 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/ready/",
+   "score": 10,
+   "counts": {
+    "moderate": 5
+   },
+   "rules": [
+    "landmark-main-is-top-level(1)",
+    "landmark-no-duplicate-main(1)",
+    "landmark-unique(1)",
+    "region(2)"
+   ],
+   "title": "The Gulf Ready report: what one mock exam says about your sitting · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/books/",
    "score": 6,
    "counts": {
@@ -302,6 +319,21 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/mock/",
+   "score": 6,
+   "counts": {
+    "moderate": 3
+   },
+   "rules": [
+    "heading-order(1)",
+    "region(2)"
+   ],
+   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/pathways/",
    "score": 6,
    "counts": {
@@ -312,22 +344,6 @@
     "region(2)"
    ],
    "title": "Pathways: from the Egyptian licence to a licence abroad · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/ready/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "landmark-main-is-top-level(1)",
-    "landmark-no-duplicate-main(1)",
-    "landmark-unique(1)"
-   ],
-   "title": "The Gulf Ready report: what one mock exam says about your sitting · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -375,6 +391,20 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/plan/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "Build your plan: three answers, one ordered route · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/practice/",
    "score": 4,
    "counts": {
@@ -384,20 +414,6 @@
     "region(2)"
    ],
    "title": "Practice questions with a rationale for every option · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/scholarships/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -440,20 +456,6 @@
     "heading-order(1)"
    ],
    "title": "Study: one screen per section · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/mock/",
-   "score": 2,
-   "counts": {
-    "moderate": 1
-   },
-   "rules": [
-    "heading-order(1)"
-   ],
-   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -561,6 +563,23 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/ready/",
+   "score": 10,
+   "counts": {
+    "moderate": 5
+   },
+   "rules": [
+    "landmark-main-is-top-level(1)",
+    "landmark-no-duplicate-main(1)",
+    "landmark-unique(1)",
+    "region(2)"
+   ],
+   "title": "The Gulf Ready report: what one mock exam says about your sitting · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/books/",
    "score": 6,
    "counts": {
@@ -635,6 +654,21 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/mock/",
+   "score": 6,
+   "counts": {
+    "moderate": 3
+   },
+   "rules": [
+    "heading-order(1)",
+    "region(2)"
+   ],
+   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/pathways/",
    "score": 6,
    "counts": {
@@ -645,22 +679,6 @@
     "region(2)"
    ],
    "title": "Pathways: from the Egyptian licence to a licence abroad · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/ready/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "landmark-main-is-top-level(1)",
-    "landmark-no-duplicate-main(1)",
-    "landmark-unique(1)"
-   ],
-   "title": "The Gulf Ready report: what one mock exam says about your sitting · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -708,6 +726,20 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/plan/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "Build your plan: three answers, one ordered route · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/practice/",
    "score": 4,
    "counts": {
@@ -717,20 +749,6 @@
     "region(2)"
    ],
    "title": "Practice questions with a rationale for every option · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/scholarships/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -773,20 +791,6 @@
     "heading-order(1)"
    ],
    "title": "Study: one screen per section · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/mock/",
-   "score": 2,
-   "counts": {
-    "moderate": 1
-   },
-   "rules": [
-    "heading-order(1)"
-   ],
-   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -2962,16 +2966,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/plan/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Build your plan: three answers, one ordered route · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/practice/adult/",
    "score": 0,
    "counts": {},
@@ -3087,6 +3081,16 @@
    "counts": {},
    "rules": [],
    "title": "Safety and Infection Prevention and Control practice questions · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/scholarships/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
