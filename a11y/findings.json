@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-16T12:13:44.265Z",
+ "generated": "2026-12-16T12:18:10.851Z",
  "base": "https://nursegulf.pages.dev",
  "viewport": "1280x800",
- "count": 51,
+ "count": 53,
  "nodes": [
   {
    "url": "https://nursegulf.pages.dev/books/",
@@ -83,32 +83,6 @@
    "inIntro": true
   },
   {
-   "url": "https://nursegulf.pages.dev/courses/",
-   "rule": "color-contrast",
-   "impact": "serious",
-   "target": [
-    ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(41) > .sch-card-top > h3"
-   ],
-   "html": "<h3>CDCF Emerging Threats: Congenital Cytomegalovirus (CMV)</h3>",
-   "opacity": "1",
-   "reveal": "in",
-   "revealOpacity": "0.341833",
-   "inIntro": false
-  },
-  {
-   "url": "https://nursegulf.pages.dev/courses/",
-   "rule": "color-contrast",
-   "impact": "serious",
-   "target": [
-    ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(41) > .sch-card-line > .sch-where"
-   ],
-   "html": "<span class=\"sch-where\">AWHONN</span>",
-   "opacity": "1",
-   "reveal": "in",
-   "revealOpacity": "0.341833",
-   "inIntro": false
-  },
-  {
    "url": "https://nursegulf.pages.dev/credits/",
    "rule": "heading-order",
    "impact": "moderate",
@@ -118,7 +92,7 @@
    "html": "<h4 class=\"credit-who\">Aswan Heart Centre — Magdi Yacoub Foundation</h4>",
    "opacity": "1",
    "reveal": "out",
-   "revealOpacity": "1",
+   "revealOpacity": "0",
    "inIntro": false
   },
   {
@@ -395,6 +369,32 @@
    "inIntro": false
   },
   {
+   "url": "https://nursegulf.pages.dev/jobs/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-stage"
+   ],
+   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
+   "opacity": "1",
+   "reveal": null,
+   "revealOpacity": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/jobs/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-hint"
+   ],
+   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
+   "opacity": "0",
+   "reveal": null,
+   "revealOpacity": null,
+   "inIntro": true
+  },
+  {
    "url": "https://nursegulf.pages.dev/learn/",
    "rule": "heading-order",
    "impact": "moderate",
@@ -447,32 +447,6 @@
    "inIntro": false
   },
   {
-   "url": "https://nursegulf.pages.dev/mock/",
-   "rule": "region",
-   "impact": "moderate",
-   "target": [
-    ".ngi-stage"
-   ],
-   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
-   "opacity": "1",
-   "reveal": null,
-   "revealOpacity": null,
-   "inIntro": true
-  },
-  {
-   "url": "https://nursegulf.pages.dev/mock/",
-   "rule": "region",
-   "impact": "moderate",
-   "target": [
-    ".ngi-hint"
-   ],
-   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
-   "opacity": "0",
-   "reveal": null,
-   "revealOpacity": null,
-   "inIntro": true
-  },
-  {
    "url": "https://nursegulf.pages.dev/pathways/",
    "rule": "heading-order",
    "impact": "moderate",
@@ -500,6 +474,32 @@
   },
   {
    "url": "https://nursegulf.pages.dev/pathways/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-hint"
+   ],
+   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
+   "opacity": "0",
+   "reveal": null,
+   "revealOpacity": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/plan/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-stage"
+   ],
+   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
+   "opacity": "1",
+   "reveal": null,
+   "revealOpacity": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/plan/",
    "rule": "region",
    "impact": "moderate",
    "target": [
@@ -607,6 +607,32 @@
    "rule": "region",
    "impact": "moderate",
    "target": [
+    ".ngi-stage"
+   ],
+   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
+   "opacity": "1",
+   "reveal": null,
+   "revealOpacity": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/sim/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-hint"
+   ],
+   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
+   "opacity": "0",
+   "reveal": null,
+   "revealOpacity": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/sim/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
     ".sim-mscroll > .sim-eyebrow"
    ],
    "html": "<span class=\"sim-eyebrow\">Before you begin</span>",
@@ -669,9 +695,52 @@
   }
  ],
  "unrevealed": {
-  "count": 0,
-  "pages": [],
-  "note": "every audited element was revealed before sampling",
-  "elements": []
+  "count": 5,
+  "pages": [
+   "https://nursegulf.pages.dev/scholarships/"
+  ],
+  "note": "5 element(s) on 1 page(s) were still unrevealed at sampling time and were excluded from the contrast count.",
+  "elements": [
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     "section:nth-child(6) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.514598"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     "section:nth-child(6) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.514598"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-badges > .conditional.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.514598"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     "section:nth-child(6) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .text.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.514598"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(4) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.841431"
+   }
+  ]
  }
 }
