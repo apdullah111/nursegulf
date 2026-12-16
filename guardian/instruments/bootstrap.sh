@@ -36,7 +36,7 @@ MANIFEST="deployclock.py edgeprobe.py treeband.py treeband-anchors.json hostdate
 perfbaseline.py anon401.py creditsread.py licence_scan.py asset_audit3.py documents_rights.py hostparity.py deployledger.py dmca.py ivcount.py
 tiles3s.py scholcheck.py probe.sh assetcheck.sh textcheck.js nojs.js measure.js cdp.js sweep.js
 simvitals4.js ivpop.sh feedsnap.sh ex.py hb.py tiles.py acadgroup.py plancheck.py perf.py feedage.py
-count9.py sections.py prometric_rows.py COVERAGE.md edge-population.txt"
+count9.py sections.py prometric_rows.py sweeps.py COVERAGE.md edge-population.txt"
 missing=""
 for f in $MANIFEST; do
   # check the source, not just the destination: a leftover file from an earlier run would
