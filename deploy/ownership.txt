@@ -73,3 +73,5 @@ scripts/events_recheck.py              source  mirror
 .github/workflows/feeds-refresh.yml    main    mirror
 .github/workflows/forms-recheck.yml    main    mirror
 .github/workflows/a11y.yml             source  mirror
+scripts/audit-served.mjs                source  mirror
+deploy/pipeline/audit-served.mjs        source  mirror
