@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T12:52:40.576Z",
+ "generated": "2026-12-16T13:09:55.810Z",
  "base": "https://nursegulf.pages.dev",
  "viewport": "1280x800",
  "count": 27,
@@ -35,11 +35,11 @@
    "rule": "heading-order",
    "impact": "moderate",
    "target": [
-    "li[data-credit-collection=\"magdi-yacoub\"][data-rv=\"out\"][data-credit-card=\"photograph\"] > h4"
+    "li[data-credit-collection=\"magdi-yacoub\"][data-credit-card=\"photograph\"][data-rv=\"in\"] > h4"
    ],
    "html": "<h4 class=\"credit-who\">Aswan Heart Centre — Magdi Yacoub Foundation</h4>",
    "opacity": "1",
-   "reveal": "out",
+   "reveal": "in",
    "revealOpacity": "1",
    "inIntro": false
   },
@@ -357,92 +357,9 @@
   }
  ],
  "unrevealed": {
-  "count": 10,
-  "pages": [
-   "https://nursegulf.pages.dev/scholarships/"
-  ],
-  "note": "10 element(s) on 1 page(s) were still unrevealed at sampling time and were excluded from the contrast count.",
-  "elements": [
-   {
-    "url": "https://nursegulf.pages.dev/scholarships/",
-    "target": [
-     "section:nth-child(6) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-top > h3"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.0833379"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/scholarships/",
-    "target": [
-     "section:nth-child(6) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-line > .sch-where"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.0833379"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/scholarships/",
-    "target": [
-     "section:nth-child(6) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-line > .tag.level"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.0833379"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/scholarships/",
-    "target": [
-     ".sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-badges > .conditional.elig-badge"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.0833379"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/scholarships/",
-    "target": [
-     "section:nth-child(6) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .text.sch-dead"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.0833379"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/scholarships/",
-    "target": [
-     ".sch-card[data-rv=\"out\"]:nth-child(4) > .sch-card-top > h3"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.170275"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/scholarships/",
-    "target": [
-     ".sch-card[data-rv=\"out\"]:nth-child(4) > .sch-card-line > .sch-where"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.170275"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/scholarships/",
-    "target": [
-     ".sch-card[data-rv=\"out\"]:nth-child(4) > .sch-card-line > .tag.level"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.170275"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/scholarships/",
-    "target": [
-     ".sch-card[data-rv=\"out\"]:nth-child(4) > .sch-card-badges > .yes.elig-badge"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.170275"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/scholarships/",
-    "target": [
-     ".sch-card[data-rv=\"out\"]:nth-child(4) > .text.sch-dead"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.170275"
-   }
-  ]
+  "count": 0,
+  "pages": [],
+  "note": "every audited element was revealed before sampling",
+  "elements": []
  }
 }
