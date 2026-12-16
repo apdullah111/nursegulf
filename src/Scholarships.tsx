@@ -299,6 +299,7 @@ export function Scholarships() {
     return {
       open: byState('open'),
       closed: byState('closed'),
+      noWindow: byState('no_window_published'),
       unverified: byState('dates_not_verified'),
       openNoCutoff: matched.filter((e) => e.windowState === 'open' && e.barKind === 'none_stated').length,
     };
@@ -407,6 +408,11 @@ export function Scholarships() {
               reverse. They are never merged into one number, and the words are kept different on
               purpose so a reader cannot read the two as disagreeing. */}
           <> · {windowCounts.open === 0 ? 'none confirmed open for applications' : `${windowCounts.open} confirmed open for applications`}</>
+          {/* Two different sentences, two different owners: a funder who publishes no window is a fact
+              about them, and a row we have not verified is a fact about us. The stronger claim is only
+              reachable from a row that carries the date its page was read, so an unchecked row falls
+              to the second sentence rather than the first. */}
+          {windowCounts.noWindow > 0 && <> · {windowCounts.noWindow} whose funder publishes no application window</>}
           {windowCounts.unverified > 0 && <> · {windowCounts.unverified} with application dates not verified</>}
           {windowCounts.open > 0 && <> · {windowCounts.openNoCutoff} of those open with no award-wide grade cutoff</>}
         </span>
