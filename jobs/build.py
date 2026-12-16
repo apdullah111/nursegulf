@@ -2386,6 +2386,7 @@ def _fresh_fetch_index():
 def removal_ledger(new_rows, prev_rows):
     """One line per posting that left, with the reason, and a stop if a line cannot be explained."""
     new={r.get('url') for r in new_rows if r.get('url')}
+    new_adverts={_advert_key(r.get('url') or '') for r in new_rows}
     gone=[r for r in prev_rows if r.get('url') and r['url'] not in new]
     if not gone: return []
     fetched, fresh = _fresh_fetch_index()
@@ -2414,7 +2415,11 @@ def removal_ledger(new_rows, prev_rows):
                 if _days>POSTED_MAX_AGE_DAYS:
                     reasons.append('older than the %d-day posting cap (posted %s, %d days)' % (POSTED_MAX_AGE_DAYS, str(_p)[:10], _days))
             except Exception: pass
-        if r['url'] not in fetched:
+        if _advert_key(r['url']) in new_adverts:
+            # The same advert is still in the feed under a different search parameter: nothing closed,
+            # the feed simply publishes one row per advert now.
+            reasons.append('duplicate of the same advert')
+        elif r['url'] not in fetched:
             reasons.append('source did not return it in a fresh fetch')
         if not reasons:
             unexplained.append(r)
@@ -2499,6 +2504,18 @@ def emit(rows,probe=False):
             dup_url_dropped.append((r['source'],r['title']))
             continue
         seen.add(k1); seen.add(k2); url_seen.add(r['url']); ded.append(r)
+    # One advert is one row. A board that appends its own search parameters produced a second row for
+    # the same posting (Germany had 24 of them on 2026-12-16): the page treats them as one advert, so
+    # the feed must not count them as two vacancies and then serve one of them.
+    _adv={}
+    for r in ded:
+        k=_advert_key(r.get('url') or '')
+        cur=_adv.get(k)
+        if cur is None or _richness(r)>_richness(cur): _adv[k]=r
+    if len(_adv)!=len(ded):
+        print('duplicate advert rows dropped: %d' % (len(ded)-len(_adv)),file=sys.stderr)
+        _keep=set(id(v) for v in _adv.values())
+        ded=[r for r in ded if id(r) in _keep]
     global AGED_OUT
     AGED_OUT={}
     countries=[]
@@ -2860,6 +2877,21 @@ NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
     return sum(1 for k in ('description','salary','posted','deadline','city') if r.get(k))
+
+# The advert's own identity, with the parameters a board adds for its own search stripped off.
+# This is the same rule the jobs page applies before it groups requisitions: two links that differ
+# only in a tracking parameter are one advert, not two vacancies (2026-12-16).
+_TRACKING_PARAM=re.compile(r'^(utm_.*|career_page_search|ref|src|gclid|fbclid|mc_cid|mc_eid|page|lang|source|_gl)$',re.I)
+def _advert_key(url):
+    try:
+        u=urllib.parse.urlsplit(url or '')
+        q=urllib.parse.parse_qsl(u.query,keep_blank_values=True)
+        jn=dict(q).get('in_jnCounter')
+        if jn: return 'jn:'+jn
+        q=sorted((k,v) for k,v in q if not _TRACKING_PARAM.match(k))
+        return urllib.parse.urlunsplit((u.scheme,u.netloc,u.path,urllib.parse.urlencode(q),''))
+    except Exception:
+        return (url or '').split('?')[0]
 
 def load_caches():
     seen={}; order=[]

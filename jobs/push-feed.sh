@@ -28,6 +28,14 @@ push_branch() { # $1 branch, $2 worktree, $3 source dir under branch, $4 label
   local br=$1 wt=$2 dest=$3 label=$4
   git -C "$REPO" fetch -q origin "$br" || { echo "FAIL fetch $br"; return 1; }
   rm -rf "$wt"; git -C "$REPO" worktree prune >/dev/null 2>&1; git -C "$REPO" worktree add -q -f --detach "$wt" "origin/$br" || { echo "FAIL worktree $br"; return 1; }
+  # Never older over newer, the rule the feeds and cv already keep: a branch that holds a later
+  # generation is left alone rather than rewound to this one.
+  if [ -f "$wt/$dest/manifest.json" ]; then
+    theirs=$(jq -r '.generated_at // empty' "$wt/$dest/manifest.json" 2>/dev/null || true)
+    if [ -n "$theirs" ] && [ "$theirs" \> "$STAMP" ]; then
+      echo "$label: already holds a newer generation ($theirs > $STAMP); not pushed"; return 0
+    fi
+  fi
   mkdir -p "$wt/$dest/countries"
   cp "$REPO/jobs/index.json" "$REPO/jobs/manifest.json" "$wt/$dest/"
   cp "$REPO"/jobs/countries/*.json "$wt/$dest/countries/"
@@ -102,6 +110,12 @@ push_cv() {
 fail=0
 push_branch main   /tmp/ng/push-main   jobs         "main"   || fail=1
 push_branch cf-root /tmp/ng/push-cf    public/jobs  "cf-root" || fail=1
+# Source carries the feed too (owner, 2026-12-16). The source build reads public/jobs/index.json to
+# render its counts, and that copy is produced here, not by that tree's build: it is carry material,
+# not a generated artefact. It had drifted to two days old and nothing noticed until a check compared
+# the number the page prints with the links it can open. Carried in the same push as the generation it
+# describes, and a failed carry fails this run rather than leaving the build to read whatever is there.
+push_branch source /tmp/ng/push-src    public/jobs  "source" || fail=1
 push_cv || fail=1
 
 # Liveness stamp (owner, 2026-12-13), contract state/liveness/README.md. Written on main, after the

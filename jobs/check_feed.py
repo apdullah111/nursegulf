@@ -11,7 +11,7 @@ published from two generations is the whole defect, and nothing noticed it for a
     python3 jobs/check_feed.py            # checks jobs/ next to this file
     python3 jobs/check_feed.py --base DIR
 """
-import json, os, sys, urllib.parse
+import json, os, re, sys, urllib.parse
 
 def load(p):
     with open(p) as f:
@@ -22,6 +22,62 @@ def host_of(u):
         return (urllib.parse.urlsplit(u or '').hostname or '').lower()
     except Exception:
         return ''
+
+# The advert's own identity, with the parameters a board adds for its own search stripped off. This
+# repeats the rule the jobs page applies before it groups requisitions, deliberately: the point of the
+# check below is to compare the feed against the page's own arithmetic, not against itself.
+_TRACKING_PARAM = re.compile(r'^(utm_.*|career_page_search|ref|src|gclid|fbclid|mc_cid|mc_eid|page|lang|source|_gl)$', re.I)
+
+def advert_key(url):
+    try:
+        u = urllib.parse.urlsplit(url or '')
+        q = urllib.parse.parse_qsl(u.query, keep_blank_values=True)
+        jn = dict(q).get('in_jnCounter')
+        if jn:
+            return 'jn:' + jn
+        q = sorted((k, v) for k, v in q if not _TRACKING_PARAM.match(k))
+        return urllib.parse.urlunsplit((u.scheme, u.netloc, u.path, urllib.parse.urlencode(q), ''))
+    except Exception:
+        return (url or '').split('?')[0]
+
+def check_openable(base):
+    """The number a country prints must equal the number of postings a reader can open.
+
+    The page prints the row count and renders one card per advert, carrying every requisition of
+    that advert, so the two numbers agree only when no two rows are the same advert and every row
+    has a link. On 2026-12-16 Saudi Arabia printed 24 vacancies and opened 21 links, Lebanon 4 and
+    1, Italy 28 and 1, because the page's canonicaliser stripped the query that named the advert;
+    Germany printed 565 against 541 because the feed carried the same advert twice. A row that
+    cannot be opened is a row the count must not include, so this fails rather than tolerating it.
+    """
+    errs = []
+    ip = os.path.join(base, 'index.json')
+    if not os.path.exists(ip):
+        return ['no index.json in ' + base]
+    for c in load(ip).get('countries', []):
+        code = c.get('code')
+        fp = os.path.join(base, 'countries', f'{code}.json')
+        if not os.path.exists(fp):
+            continue
+        jobs = load(fp).get('jobs', [])
+        rows = len(jobs)
+        nolink = [j.get('id') or j.get('title') for j in jobs
+                  if not re.match(r'^https?://', str(j.get('url') or ''))]
+        seen = {}
+        for j in jobs:
+            seen.setdefault(advert_key(j.get('url')), []).append(j)
+        dup = {k: v for k, v in seen.items() if len(v) > 1}
+        if nolink:
+            errs.append('%s: prints %d vacancies but %d row(s) carry no openable link (%s)'
+                        % (code, rows, len(nolink), ', '.join(str(x) for x in nolink[:3])))
+        if dup:
+            k = next(iter(dup))
+            v = dup[k]
+            errs.append('%s: prints %d vacancies but holds %d distinct adverts - %d row(s) repeat an '
+                        'advert already in the file (e.g. %s and %s)'
+                        % (code, rows, len(seen), sum(len(x) for x in dup.values()),
+                           v[0].get('id'), v[1].get('id')))
+    return errs
 
 def check(base):
     errs = []
@@ -124,7 +180,7 @@ def main(argv):
     expect = None
     if '--expect-sha' in argv:
         expect = argv[argv.index('--expect-sha') + 1]
-    errs = check(base) + check_terms(base)
+    errs = check(base) + check_terms(base) + check_openable(base)
     if errs:
         print('feed check FAILED:', file=sys.stderr)
         for e in errs:
@@ -135,7 +191,7 @@ def main(argv):
         print('feed check FAILED: this check read a different tree from the one being pushed', file=sys.stderr)
         print('  checked %s, expected %s' % (sha, expect), file=sys.stderr)
         return 1
-    print('feed check ok: index and country files are one generation, no excluded board in the tree tree_sha256=%s' % sha)
+    print('feed check ok: index and country files are one generation, no excluded board in the tree, every printed vacancy openable tree_sha256=%s' % sha)
     return 0
 
 if __name__ == '__main__':
