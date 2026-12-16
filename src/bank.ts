@@ -7,6 +7,7 @@ import { sourceLines } from '../scripts/source-line.mjs';
 // @ts-ignore - plain ESM, shared with scripts/fact-groups-test.mjs so the rule the test proves and
 // the rule a session runs cannot drift into two rules.
 import { pickFromQueues } from '../scripts/fact-groups.mjs';
+import { familyGroupOf, oneMemberPerFamily } from './families';
 import type { TrackId } from './taxonomy';
 import { sectionMeta } from './taxonomy';
 import { GROUP_OF_SECTION } from './generated/bank/groups';
@@ -797,8 +798,12 @@ export function unseenCount(items: Item[]) {
 /* A mixed session has to actually be mixed: one item per section in turn, so every section the
    pool holds is in the session. */
 export function pickMixed(items: Item[], count: number, seed = Date.now()): Item[] {
+  /* One member per duplicate family, before the pool is split into sections: a mixed set is the
+     session where two rewrites of one fact hurt most, and the split would otherwise put the siblings
+     in different queues and serve both. */
+  const pool = oneMemberPerFamily(items);
   const by = new Map<string, Item[]>();
-  for (const it of items) {
+  for (const it of pool) {
     const k = String((it as any).section || '');
     if (!by.has(k)) by.set(k, []);
     by.get(k)!.push(it);
@@ -810,18 +815,22 @@ export function pickMixed(items: Item[], count: number, seed = Date.now()): Item
     .map((x) => x.item);
   /* Round-robin over the sections, one item per fact group per session: the same rule the plain
      picker applies, because a mixed set is the session where nine rewrites of one fact hurt most. */
-  return pickFromQueues([...by.values()].map(order), count);
+  return pickFromQueues([...by.values()].map(order), count, { groupOf: familyGroupOf });
 }
 
 export function pickItems(items: Item[], count: number, seed = Date.now()): Item[] {
   const seen = readSeen();
-  const shuffled = [...items]
+  /* The duplicate families from scripts/duplicate-stems-baseline.json, one member per family per
+     draw. The filter runs before the order is chosen so the member the baseline keeps is the one that
+     survives; pickFromQueues gets the same families as a group so a queue can never spend two slots
+     on one family even if a caller passes an unfiltered pool. */
+  const shuffled = [...oneMemberPerFamily(items)]
     .map((item) => ({ item, r: pseudoRandom(seed, item.id) }))
     .sort((a, b) => (seen[a.item.id] || 0) - (seen[b.item.id] || 0) || a.r - b.r)
     .map((x) => x.item);
   /* At most one item per ruled duplicate group. Items with no group are untouched: each is a fact of
      its own. A session returns fewer items rather than repeating a fact to reach the count. */
-  return pickFromQueues([shuffled], count);
+  return pickFromQueues([shuffled], count, { groupOf: familyGroupOf });
 }
 
 function pseudoRandom(seed: number, key: string) {

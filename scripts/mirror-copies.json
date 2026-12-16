@@ -31,7 +31,7 @@
    "paths": [
     "package.json"
    ],
-   "sha256": "fe650c09ac33cadc30a0e7df7eed7a9e337db59b6b29f6a6cee78fcd75b47992",
+   "sha256": "fbf7b65702747e3fff8020979aba97b4bd3601008e538af0ade7292edb010e69",
    "authoritative": "source",
    "authoritative_why": "source is the tree CI builds and the tree the publish builds from; main is the served output tree and nothing runs its package.json, so main's copy is a stale description of a build that never happens."
   },
@@ -76,9 +76,9 @@
    "paths": [
     ".github/workflows/a11y.yml"
    ],
-   "sha256": "d3e1daad301c475009071e152dbb676c00015a4a0c9f16b631da83c30807c9ae",
+   "sha256": "102a231c81fcf5c717f163d411f1a1535254c7545b44b0476fa2d8cef17dc97f",
    "authoritative": "source",
-   "authoritative_why": "authored on source, mirrored to main because a SCHEDULED trigger runs the default branch's copy - without the copy on main the daily sweep would never fire."
+   "authoritative_why": "source is authoritative here, which is the reverse of feeds-refresh.yml and forms-recheck.yml: those are authored on main because their scheduled trigger reads the default branch, while this workflow's working trigger is a push on source and its cron backstop is dead in this repository - a main copy carrying only cron describes a run that never happens. Do not assume all workflow files go the same way."
   },
   {
    "name": "the documents sweep program",
@@ -113,7 +113,7 @@
    "paths": [
     "forms/RUNBOOK.md"
    ],
-   "sha256": "aeb7e0dc2c6840776770852a130d7f55dd602da371314e515ea95763a6ae7880",
+   "sha256": "f224b2762bf5475349c9abc1a18ffc0441637030258338cad4a876052b5fdb24",
    "authoritative": "main",
    "authoritative_why": "the runbook is written where the floor and the collector live, on main, and the publish does not carry it - so source drifted to a 218-line copy against main's 310, missing the whole floor section. A stale runbook is worse than a stale script: it is what someone follows at 3am. Source now carries main's bytes and this record is what keeps them equal."
   },

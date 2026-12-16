@@ -97,10 +97,47 @@ const canon = (j) => {
    is one cadence plus the hour a dispatch can take to land, so it cannot be red between the
    boundary and the stamp moving. Measured on 16 December: the floor fired at 09:05Z and the stamps
    moved from 05:16:08Z to 07:05:56Z within two minutes, so the headroom is real, not assumed. */
-const STALE_BOUND_MIN = 360;
+/* HOW OFTEN EACH FEED RUNS, AND HOW LATE IT MAY BE - declared once per feed, next to the cadence it
+   describes, and required: a feed with no entry here fails the check rather than defaulting to
+   something. That is deliberate. The bound is a promise about how often a collector runs, so adding a
+   feed has to force someone to state that promise; a default would pass today and rot the moment the
+   next collector arrives with a different schedule.
+
+   16 December: the first version used one 360-minute bound for every feed and failed jobs at 394
+   minutes. Jobs is a daily collector (generations 2026-12-14T01:31Z and 2026-12-16T01:38Z), so five
+   hours was the wrong promise for it, not a fault in the feed. The check was measuring the wrong
+   thing; the fix was to state the right cadence per feed, not to widen one number. */
+const FEED_CADENCE = {
+  courses: {
+    stale_after_min: 360,
+    why: 'refreshed every five hours; one cadence plus the hour a dispatch can take to land',
+  },
+  events: {
+    stale_after_min: 360,
+    why: 'refreshed every five hours on the same schedule as courses',
+  },
+  scholarships: {
+    stale_after_min: 360,
+    why: 'refreshed every five hours on the same schedule as courses',
+  },
+  jobs: {
+    stale_after_min: 1560,
+    why: 'one daily generation plus two hours for the collector to be late',
+  },
+  bank: {
+    exempt: true,
+    why: 'bank/index.json carries no stamp at all, so there is nothing to age',
+  },
+};
 let bad = 0;
 let lagged = 0;
 for (const feed of FEEDS) {
+  const cadence = FEED_CADENCE[feed];
+  if (!cadence) {
+    console.log(`${feed}: FAIL no staleness bound is declared for this feed - state how often it runs and how late it may be in FEED_CADENCE`);
+    bad++;
+    continue;
+  }
   const read = {};
   for (const [tag, base] of HOSTS) {
     // --fixture-a=<file> --fixture-b=<file> replaces the two live reads, so the classification can be
@@ -143,11 +180,15 @@ for (const feed of FEEDS) {
     return Number.isNaN(d) ? null : d;
   };
   const ageMin = (t) => { const ms = stampMs(t); return ms === null ? null : Math.round((Date.now() - ms) / 60000); };
-  const stale = [a, b].filter((t) => ageMin(t) !== null && ageMin(t) > STALE_BOUND_MIN);
-  if (stale.length) {
-    console.log(`${feed}: FAIL ${stale.join(' and ')} past the ${STALE_BOUND_MIN}-minute staleness bound - ${a} ${ageMin(a)} min old, ${b} ${ageMin(b)} min old`);
-    bad++;
-    continue;
+  if (cadence.exempt) {
+    console.log(`${feed}: exempt from the staleness bound - ${cadence.why}`);
+  } else {
+    const stale = [a, b].filter((t) => ageMin(t) !== null && ageMin(t) > cadence.stale_after_min);
+    if (stale.length) {
+      console.log(`${feed}: FAIL ${stale.join(' and ')} past the ${cadence.stale_after_min}-minute staleness bound (${cadence.why}) - ${a} ${ageMin(a)} min old, ${b} ${ageMin(b)} min old`);
+      bad++;
+      continue;
+    }
   }
   const stamp = (t) => read[t].json.generated_at || '(none)';
   const detail = `${a} ${read[a].bytes}B stamp ${stamp(a)} | ${b} ${read[b].bytes}B stamp ${stamp(b)}`;
@@ -180,7 +221,7 @@ for (const feed of FEEDS) {
   if (ta !== null && tb !== null && ta !== tb) {
     const older = ta < tb ? a : b;
     const lagMin = Math.abs(ta - tb) / 60000;
-    console.log(`${feed}: LAG  ${older} is ${lagMin.toFixed(0)} min behind the other host, both inside the ${STALE_BOUND_MIN}-minute bound (${a} ${ageMin(a)} min old, ${b} ${ageMin(b)} min old) - ${detail}`);
+    console.log(`${feed}: LAG  ${older} is ${lagMin.toFixed(0)} min behind the other host, both inside the ${cadence.stale_after_min}-minute bound (${a} ${ageMin(a)} min old, ${b} ${ageMin(b)} min old) - ${detail}`);
     lagged += 1;
     continue;
   }
@@ -192,4 +233,4 @@ if (bad) {
   console.log(`feeds-agree: ${bad} feed(s) differ`);
   process.exit(1);
 }
-console.log(`feeds-agree: ${FEEDS.length - lagged} feed(s) identical apart from the stamp each host writes${lagged ? `, ${lagged} one generation apart and inside the ${STALE_BOUND_MIN}-minute staleness bound` : ''}`);
+console.log(`feeds-agree: ${FEEDS.length - lagged} feed(s) identical apart from the stamp each host writes${lagged ? `, ${lagged} one generation apart and inside its own staleness bound` : ''}`);
