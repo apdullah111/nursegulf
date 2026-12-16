@@ -10,7 +10,7 @@
   },
   "serious": {
    "violations": 1,
-   "nodes": 12,
+   "nodes": 21,
    "pages": 1
   },
   "moderate": {
@@ -43,12 +43,12 @@
     "RGAA-3.2.1"
    ],
    "pages": 1,
-   "nodes": 12,
+   "nodes": 21,
    "sampleTargets": [
     {
-     "url": "https://nursegulf.pages.dev/courses/",
+     "url": "https://nursegulf.pages.dev/scholarships/",
      "target": [
-      ".sch-card[data-rv=\"out\"][data-browse=\"true\"]:nth-child(1) > .sch-card-top > h3"
+      "section:nth-child(6) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-top > h3"
      ]
     }
    ]
@@ -80,6 +80,12 @@
      ]
     },
     {
+     "url": "https://nursegulf.pages.dev/cv/",
+     "target": [
+      ".ngi-stage"
+     ]
+    },
+    {
      "url": "https://nursegulf.pages.dev/documents/",
      "target": [
       ".ngi-stage"
@@ -89,12 +95,6 @@
      "url": "https://nursegulf.pages.dev/forms/",
      "target": [
       "#snle"
-     ]
-    },
-    {
-     "url": "https://nursegulf.pages.dev/",
-     "target": [
-      ".ngi-stage"
      ]
     }
    ]
@@ -126,7 +126,7 @@
     {
      "url": "https://nursegulf.pages.dev/credits/",
      "target": [
-      "li[data-credit-collection=\"magdi-yacoub\"][data-rv=\"out\"][data-credit-card=\"photograph\"] > h4"
+      "li[data-credit-collection=\"magdi-yacoub\"][data-credit-card=\"photograph\"][data-rv=\"in\"] > h4"
      ]
     },
     {
@@ -226,15 +226,15 @@
  ],
  "worstPages": [
   {
-   "url": "https://nursegulf.pages.dev/courses/",
-   "score": 36,
+   "url": "https://nursegulf.pages.dev/scholarships/",
+   "score": 63,
    "counts": {
-    "serious": 12
+    "serious": 21
    },
    "rules": [
-    "color-contrast(12)"
+    "color-contrast(21)"
    ],
-   "title": "Nursing courses and continuing education · NurseGulf",
+   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -390,6 +390,20 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/cv/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "CV check: what your CV already proves · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/",
    "score": 4,
    "counts": {
@@ -441,20 +455,6 @@
     "region(2)"
    ],
    "title": "Practice questions with a rationale for every option · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/scholarships/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -512,11 +512,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/cv/",
+   "url": "https://nursegulf.pages.dev/courses/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "CV check: what your CV already proves · NurseGulf",
+   "title": "Nursing courses and continuing education · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -564,15 +564,15 @@
  ],
  "pages": [
   {
-   "url": "https://nursegulf.pages.dev/courses/",
-   "score": 36,
+   "url": "https://nursegulf.pages.dev/scholarships/",
+   "score": 63,
    "counts": {
-    "serious": 12
+    "serious": 21
    },
    "rules": [
-    "color-contrast(12)"
+    "color-contrast(21)"
    ],
-   "title": "Nursing courses and continuing education · NurseGulf",
+   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -728,6 +728,20 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/cv/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "CV check: what your CV already proves · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/",
    "score": 4,
    "counts": {
@@ -779,20 +793,6 @@
     "region(2)"
    ],
    "title": "Practice questions with a rationale for every option · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/scholarships/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -850,11 +850,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/cv/",
+   "url": "https://nursegulf.pages.dev/courses/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "CV check: what your CV already proves · NurseGulf",
+   "title": "Nursing courses and continuing education · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200

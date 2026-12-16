@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-16T11:48:09.259Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-16T11:56:46.922Z
 
 Pages audited: **248** (failed to load: 0)
 
@@ -9,7 +9,7 @@ Pages audited: **248** (failed to load: 0)
 | Impact | Rule violations | Element instances | Pages affected |
 |---|---|---|---|
 | critical | 0 | 0 | 0 |
-| serious | 1 | 12 | 1 |
+| serious | 1 | 21 | 1 |
 | moderate | 28 | 49 | 18 |
 | minor | 0 | 0 | 0 |
 
@@ -17,7 +17,7 @@ Pages audited: **248** (failed to load: 0)
 
 | Rule | Impact | Pages | Instances | What it is |
 |---|---|---|---|---|
-| color-contrast | serious | 1 | 12 | Elements must meet minimum color contrast ratio thresholds |
+| color-contrast | serious | 1 | 21 | Elements must meet minimum color contrast ratio thresholds |
 | region | moderate | 13 | 32 | All page content should be contained by landmarks |
 | heading-order | moderate | 11 | 13 | Heading levels should only increase by one |
 | landmark-one-main | moderate | 1 | 1 | Document should have one main landmark |
@@ -27,7 +27,7 @@ Pages audited: **248** (failed to load: 0)
 
 ## 3. Worst pages
 
-- **https://nursegulf.pages.dev/courses/** — score 36 — color-contrast(12)
+- **https://nursegulf.pages.dev/scholarships/** — score 63 — color-contrast(21)
 - **https://nursegulf.pages.dev/forms/** — score 14 — heading-order(1), landmark-one-main(1), region(5)
 - **https://nursegulf.pages.dev/sim/** — score 10 — region(5)
 - **https://nursegulf.pages.dev/books/** — score 6 — heading-order(1), region(2)
