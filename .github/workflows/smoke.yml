@@ -106,42 +106,39 @@ jobs:
       # Blocks. The baseline it was waiting on is empty: the two errors it recorded (a duplicate
       # SimLoading identifier and a Vitals.nibp property) no longer occur, so the condition the old
       # comment named is met. A typecheck step that cannot fail is a step nobody reads.
-      - name: a page may not promise a cadence its own stamp cannot support
-        # 15 December: /forms/ promised a five-hour re-check while its own stamp was six hours old,
-        # and the sentence was removed, restored, removed and restored again by hand. This reads the
-        # BUILT page, where the template's copy and the prerendered stamp are visible together.
-        run: node scripts/check-page-claims.mjs dist/forms/index.html dist/documents/index.html
-      - name: the workflows are identical on both branches
-        # This step is here because on 15 December two guards were added to main's copy of this file
-        # and neither ever ran: a push event runs the PUSHED ref's workflow file. The main fetch in
-        # "the collector's jobs feed, for the guard" is what this compares against.
-        run: node scripts/check-workflow-mirror.mjs
-      - name: type check
-        run: npm run typecheck
-      - name: smoke the built routes
-        run: node scripts/smoke.mjs dist
-      # The canary: walk the SERVED site from the root and ask the host for every link a page
-      # actually carries. It reads no route list on purpose - a list checked against its own copy
-      # is how /interview/general/ stayed invisible for a day, because both copies were filtered the
-      # same wrong way and agreed. It BLOCKS. A 404 on an internal link fails on the first attempt;
-      # a network error, a 5xx or a 429 is retried once first, so a Pages hiccup does not turn into a
-      # red run people learn to ignore.
-      - name: every link the served site carries has a page
-        run: node scripts/check-links.mjs --live --crawl-only
-      # The two guards that decide whether a page is thin, and whether every served page is in the
-      # sitemap or excluded with a reason, both run only inside a build. These prove they can fail,
-      # on a synthetic tree, in milliseconds - so neither can rot into a check that always passes.
-      # The two bank gates that used to run only when a person remembered to run them. Both
-      # shipped defects in data: an explanation printed under the wrong option, and reasons that
-      # did not belong to their option. They also run inside build:site; they run here on their
-      # own so a red run names them instead of the build.
-      - name: bank explanations and reasons
+      # The post-build checks, unchanged in what they run and in what order, but each named. A red
+      # run used to say only that one of these failed, and the run log needs admin rights on this
+      # repository, so the name of the failing check was unreadable. Each failure now lands in a
+      # ::error annotation, which is readable anonymously.
+      #
+      # page-claims: 15 December, /forms/ promised a five-hour re-check while its own stamp was six
+      # hours old. It reads the BUILT page, where the template copy and the prerendered stamp meet.
+      # workflow-mirror: a push runs the PUSHED ref's workflow file and a schedule runs the default
+      # branch's, so the two copies are two programs and must be compared.
+      # live-links is the canary: it walks the SERVED site and asks the host for every link a page
+      # carries, reading no route list, because a list checked against its own copy is how
+      # /interview/general/ stayed invisible for a day.
+      - name: the post-build checks
         run: |
-          node scripts/check-bank-explanations.mjs
-          node scripts/check-reasons.mjs
-      - name: prove the coverage, content, word and inline-summary guards can fail
-        run: |
-          node scripts/coverage-test.mjs
-          node scripts/page-text-test.mjs
-          node scripts/page-words-test.mjs
-          node scripts/bank-inline-test.mjs
+          set -o pipefail
+          run_one() {
+            name=$1; shift
+            if ! "$@" > /tmp/step.log 2>&1; then
+              tail -25 /tmp/step.log
+              msg=$(grep -iE 'fail|error|refus|cannot|not found|missing' /tmp/step.log | tail -2 | tr '\n' ' ' | cut -c1-700)
+              echo ::error title=post-build-failed-at-$name::$msg
+              exit 1
+            fi
+            echo "ok: $name"
+          }
+          run_one page-claims node scripts/check-page-claims.mjs dist/forms/index.html dist/documents/index.html
+          run_one workflow-mirror node scripts/check-workflow-mirror.mjs
+          run_one typecheck npm run typecheck
+          run_one smoke-routes node scripts/smoke.mjs dist
+          run_one live-links node scripts/check-links.mjs --live --crawl-only
+          run_one bank-explanations node scripts/check-bank-explanations.mjs
+          run_one bank-reasons node scripts/check-reasons.mjs
+          run_one coverage-test node scripts/coverage-test.mjs
+          run_one page-text-test node scripts/page-text-test.mjs
+          run_one page-words-test node scripts/page-words-test.mjs
+          run_one bank-inline-test node scripts/bank-inline-test.mjs
