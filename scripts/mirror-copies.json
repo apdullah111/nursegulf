@@ -31,7 +31,7 @@
    "paths": [
     "package.json"
    ],
-   "sha256": "fbf7b65702747e3fff8020979aba97b4bd3601008e538af0ade7292edb010e69",
+   "sha256": "192492da68a3961221ad225777c6cd3bafe8b935949750d1bdfb8ecf09bcb8e7",
    "authoritative": "source",
    "authoritative_why": "source is the tree CI builds and the tree the publish builds from; main is the served output tree and nothing runs its package.json, so main's copy is a stale description of a build that never happens."
   },
@@ -104,7 +104,7 @@
    "paths": [
     "scripts/dispatch-documents-floor.sh"
    ],
-   "sha256": "408105d36a03ea30b8a48431c7e087192703242dc37d9a7a04c4d95686b36fee",
+   "sha256": "291ca0e1b683f1f65679beac95851aa920957a33532eabc3e1fa5fc56853b263",
    "authoritative": "main",
    "authoritative_why": "same shape as the forms floor: floors.yml runs main's copy, source carries a copy at the same path, and nothing compared them until 15 December."
   },
