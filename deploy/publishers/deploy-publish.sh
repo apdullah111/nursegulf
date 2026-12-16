@@ -655,6 +655,26 @@ if [ "${SKIP_CFROOT:-0}" = "1" ]; then
   echo "== phase 3: skipped by SKIP_CFROOT"
 else
   export CFROOT_LOG="${CFROOT_LOG:-/tmp/publish-cfroot.log}"
+  # npm ci is the command Cloudflare runs, and it refuses a tree whose package.json and lock disagree.
+  # On 15 December cf-root's lock was missing axe-core@4.14.1 and every pages.dev build from 19:13Z
+  # failed, while every green run of ours was a build of source: smoke.yml triggers on pushes to source
+  # only, so the two refs the host installs were never installed by anything of ours. This is the cheap
+  # half of closing that hole - seconds, on every publish, on both trees the host builds.
+  # This guard lived only in the hand-kept /downloads/nightly copy from 15 December until 16 December,
+  # which is why it is here now: the copy that ran every publish was not the copy in the repo.
+  for T in /downloads/ng-final /downloads/root-tree; do
+    if [ ! -f "$T/package-lock.json" ]; then
+      echo "STOPPED: $T has no package-lock.json, so npm ci cannot install it and Cloudflare would refuse this tree" >&2
+      exit 1
+    fi
+    if ( cd "$T" && npm ci --dry-run > "/tmp/ci-dry-$(basename "$T").log" 2>&1 ); then
+      echo "lock check: $(basename "$T") npm ci --dry-run ok"
+    else
+      echo "STOPPED: $(basename "$T") cannot npm ci - package.json and package-lock.json disagree, and Cloudflare refuses such a tree. The install says:" >&2
+      tail -8 "/tmp/ci-dry-$(basename "$T").log" >&2
+      exit 1
+    fi
+  done
   if bash /downloads/publish-cfroot.sh "$MSG"; then
     echo "PUBLISHED (pages.dev): $(git -C /downloads/root-tree log --oneline -1)"
     # Both trees are pushed. That is not the same as both hosts serving the same site: pages.dev is
