@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   IconAlertTriangle, IconArrowLeft, IconBriefcase, IconExternalLink, IconMapPin, IconRefresh, IconSearch, IconX,
 } from '@tabler/icons-react';
-import { byBestForYou, byHighestPay, Country, countryNote, feedAgeHours, fmtDate, fmtSalary, fmtStamp, groupRequisitions, Job, JobsState, loadJobs } from './jobs';
+import { byBestForYou, byHighestPay, Country, countryNote, feedAgeHours, fmtDate, fmtSalary, fmtStamp, groupRequisitions, Job, JobsState, loadJobs, noteClaimsEmpty } from './jobs';
 import { TeachingState, byApplyBy, isOpen, isRestricted, loadTeaching } from './jobsTeaching';
 import { parseFeedCheck } from './linkhealth';
 import { Empty } from './Empty';
@@ -173,6 +173,10 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount, 
      counts the listings reads the gap as a broken page. "Listing", not "card": a nurse reads a
      page, and "card" is our word for the box it sits in. */
   const cardCount = shown.length;
+  const note = countryNote(country);
+  /* A note that explains the emptiness is the specific claim; the card must not make a second,
+     weaker one beside it. The card keeps its title and its way out, and defers the reason. */
+  const noteExplainsEmpty = Boolean(note) && noteClaimsEmpty(country.note);
 
   return (
     <section className="jobs-detail">
@@ -207,13 +211,15 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount, 
         <span className={'jobs-badge' + (country.jobs.length ? ' on' : '')}>{filtering ? matched.length : country.jobs.length}</span>
       </div>
 
-      {countryNote(country) ? <p className="jobs-note">{countryNote(country)}</p> : null}
+      {note ? <p className="jobs-note">{note}</p> : null}
 
       {country.jobs.length === 0 ? (
         <Empty
           kind="place"
           title={`Nothing open in ${country.name} today`}
-          body={`No board the feed reads has a nursing vacancy in ${country.name} right now. That is the current state of the feed, not a filter hiding anything.`}
+          body={noteExplainsEmpty
+            ? 'The note above says why this list is empty. Nothing here is being held back by a filter.'
+            : `No board the feed reads has a nursing vacancy in ${country.name} right now. That is the current state of the feed, not a filter hiding anything.`}
           actions={
             withJobsCount > 0
               ? <button className="btn s" onClick={onShowWithJobs}>Show countries with listings</button>
