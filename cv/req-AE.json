@@ -1,13 +1,47 @@
 {
- "built_at": "2026-12-16T00:24:09.712137Z",
+ "built_at": "2026-12-16T01:40:01.953653Z",
  "country": "AE",
  "source": "advert pages on the employers' own boards",
  "full_text": true,
- "note": "Requirement records for 100 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
- "postings_with_items": 100,
+ "note": "Requirement records for 101 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
+ "postings_with_items": 101,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
+  {
+   "key": "AE|nmc healthcare|registered nurse obg|abu dhabi",
+   "posting_id": "ae-nmc-healthca-59a8174814",
+   "id": "ae-nmc-healthca-59a8174814",
+   "title": "Registered Nurse -OBG",
+   "employer": "NMC Healthcare",
+   "city": "Abu Dhabi",
+   "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13202",
+   "posted": "2026-12-15",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "cert_infection",
+    "edu_diploma",
+    "sk_medication"
+   ],
+   "chars": 3004,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "ae-nmc-healthca-508ff8fb7b",
+     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13333",
+     "posted": "2026-12-14"
+    },
+    {
+     "id": "ae-nmc-healthca-d2c651895d",
+     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12329",
+     "posted": "2026-09-17"
+    }
+   ]
+  },
   {
    "key": "AE|nmc healthcare|assistant nurse dental nurse|abu dhabi",
    "posting_id": "ae-nmc-healthca-9a468d6d56",
@@ -417,6 +451,11 @@
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
+    {
+     "id": "ae-nmc-healthca-59a8174814",
+     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13202",
+     "posted": "2026-12-15"
+    },
     {
      "id": "ae-nmc-healthca-d2c651895d",
      "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12329",
@@ -1029,6 +1068,11 @@
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
+    {
+     "id": "ae-nmc-healthca-59a8174814",
+     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13202",
+     "posted": "2026-12-15"
+    },
     {
      "id": "ae-nmc-healthca-508ff8fb7b",
      "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13333",

@@ -1,13 +1,92 @@
 {
- "built_at": "2026-12-16T00:25:47.973825Z",
+ "built_at": "2026-12-16T01:41:42.498820Z",
  "country": "IE",
- "source": "advert pages on the employers' own boards; 30 of 35 are the board's summary page, the advert itself being behind a JavaScript application form",
+ "source": "advert pages on the employers' own boards; 31 of 37 are the board's summary page, the advert itself being behind a JavaScript application form",
  "full_text": false,
- "note": "35 postings recorded for this country. 5 were read from their own advert text and 2 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. 30 were read on the board's own page, which carries the post's grade, category and location and links the advert itself to a JavaScript application form at api.occupop.com, careers-hsedne.icims.com, www.rezoomo.com that was not read. 14 of those records carry items that page alone supports, so their items are thin and they are not indexed for ranking. A posting with no record here cannot be ranked.",
- "postings_with_items": 16,
+ "note": "37 postings recorded for this country. 6 were read from their own advert text and 3 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. 31 were read on the board's own page, which carries the post's grade, category and location and links the advert itself to a JavaScript application form at api.occupop.com, careers-hsedne.icims.com, www.rezoomo.com that was not read. 14 of those records carry items that page alone supports, so their items are thin and they are not indexed for ranking. A posting with no record here cannot be ranked.",
+ "postings_with_items": 17,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
+  {
+   "key": "IE|health service executive|clinical nurse manager 1 theatre 107753|dublin south",
+   "posting_id": "ie-hse-c4ad0743b2",
+   "id": "ie-hse-c4ad0743b2",
+   "title": "Clinical Nurse manager 1 - Theatre 107753",
+   "employer": "Health Service Executive",
+   "city": "Dublin South",
+   "url": "https://about.hse.ie/jobs/job-search/clinical-nurse-manager-1-theatre-107753/",
+   "posted": "2026-12-15",
+   "spec": "theatre",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "cl_theatre"
+   ],
+   "chars": 1517,
+   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
+   "cv_indexable": false,
+   "advert_url": "https://www.rezoomo.com/job/107753/"
+  },
+  {
+   "key": "IE|health service executive|neonatal high dependency foundation programme coordinator 107728|dublin south",
+   "posting_id": "ie-hse-38013b1ba3",
+   "id": "ie-hse-38013b1ba3",
+   "title": "Neonatal High Dependency Foundation Programme Coordinator 107728",
+   "employer": "Health Service Executive",
+   "city": "Dublin South",
+   "url": "https://about.hse.ie/jobs/job-search/neonatal-high-dependency-foundation-programme-coordinator-107728/",
+   "posted": "2026-12-15",
+   "spec": "paeds",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_paeds",
+    "cl_nicu"
+   ],
+   "chars": 1570,
+   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
+   "cv_indexable": false,
+   "advert_url": "https://www.rezoomo.com/job/107728/"
+  },
+  {
+   "key": "IE|health service executive|enhanced nurse ed supplementary campaign slkde26ed|kilkenny",
+   "posting_id": "ie-hse-4aaf77423a",
+   "id": "ie-hse-4aaf77423a",
+   "title": "Enhanced Nurse ED Supplementary Campaign SLKDE26ED",
+   "employer": "Health Service Executive",
+   "city": "Kilkenny",
+   "url": "https://about.hse.ie/jobs/job-search/enhanced-nurse-ed-supplementary-campaign-slkde26ed/",
+   "posted": "2026-12-15",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 1672,
+   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
+   "cv_indexable": false,
+   "advert_url": "https://www.rezoomo.com/job/107693/"
+  },
+  {
+   "key": "IE|health service executive|candidate clinical nurse specialist cnm1 grade in child and adolescent mental health 107702|dublin south",
+   "posting_id": "ie-hse-b093db0fd2",
+   "id": "ie-hse-b093db0fd2",
+   "title": "Candidate Clinical Nurse Specialist (CNM1 grade) in Child and Adolescent Mental Health 107702",
+   "employer": "Health Service Executive",
+   "city": "Dublin South",
+   "url": "https://about.hse.ie/jobs/job-search/candidate-clinical-nurse-specialist-cnm1-grade-in-child-and-adolescent-mental-health-107702/",
+   "posted": "2026-12-15",
+   "spec": "paeds",
+   "level": "specialist",
+   "years": null,
+   "items": [
+    "cl_paeds",
+    "cl_mental"
+   ],
+   "chars": 1569,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
   {
    "key": "IE|health service executive|enhanced nurse disability services 107639|clare",
    "posting_id": "ie-hse-f3ea7e8c62",
@@ -249,26 +328,6 @@
    "advert_url": "https://www.rezoomo.com/job/107346/"
   },
   {
-   "key": "IE|health service executive|clinical nurse manager 1 theatre hsemw32126|tipperary north",
-   "posting_id": "ie-hse-ea121357f8",
-   "id": "ie-hse-ea121357f8",
-   "title": "Clinical Nurse Manager 1 Theatre HSEMW32126",
-   "employer": "Health Service Executive",
-   "city": "Tipperary (North)",
-   "url": "https://about.hse.ie/jobs/job-search/clinical-nurse-manager-1-theatre-hsemw32126/",
-   "posted": "2026-12-04",
-   "spec": "theatre",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "cl_theatre"
-   ],
-   "chars": 1746,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/107378/"
-  },
-  {
    "key": "IE|health service executive|staff nurse enhanced nurse corlann disability services 107332|galway",
    "posting_id": "ie-hse-5d6db9dcec",
    "id": "ie-hse-5d6db9dcec",
@@ -377,26 +436,6 @@
    "chars": 3763,
    "text_source": "advert body",
    "cv_indexable": true
-  },
-  {
-   "key": "IE|health service executive|clinical midwife manager 3 bainisteoir cnaimhseach cliniciuil 3 l8805|donegal",
-   "posting_id": "ie-hse-f9f70518f5",
-   "id": "ie-hse-f9f70518f5",
-   "title": "Clinical Midwife Manager 3, Bainisteoir Cnáimhseach Cliniciúil 3 L8805",
-   "employer": "Health Service Executive",
-   "city": "Donegal",
-   "url": "https://about.hse.ie/jobs/job-search/clinical-midwife-manager-3-bainisteoir-cnaimhseach-cliniciuil-3/",
-   "posted": "2026-12-01",
-   "spec": "maternity",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "cl_midwifery"
-   ],
-   "chars": 1648,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/107230/"
   },
   {
    "key": "IE|health service executive|staff midwife cnaimhseach foirne dml126297|westmeath",
