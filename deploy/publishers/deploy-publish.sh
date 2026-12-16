@@ -707,6 +707,27 @@ else
   fi
 fi
 
+# ---- the deploy ledger, in this publish own last commit ------------------------------------------
+# A record written by the thing that did the deploy, inside the same commit series as the publish, so
+# it cannot be lost between the publish and the record. The key is (source, entry, written_at): at is
+# write time and legitimately differs between two copies of one record, so it stays out of the
+# identity. Append only - a wrong record is still evidence of what was believed. items and cases are
+# left null here rather than guessed: they are the reader-side counts the guardian measures, and a
+# null says "the publisher did not measure this" instead of inventing a number.
+PUB_TS="${PUB_TS:-$(date -Is)}"
+PUB_UTC_EARLY="$(date -u -d "$PUB_TS" +%Y-%m-%dT%H:%M:%SZ)"
+LEDGER_ENTRY="$(basename "$(ls -1 dist/assets/index-*.js 2>/dev/null | head -1)" 2>/dev/null)"
+LEDGER_CFROOT="$(git -C /downloads/root-tree rev-parse HEAD 2>/dev/null)"
+LEDGER_CFROOT_AT="$(git -C /downloads/root-tree log -1 --format=%ci 2>/dev/null)"
+LEDGER_BUILT_AT="$(jq -r ".built_at // empty" dist/build-id.json 2>/dev/null)"
+LEDGER_SRC="$(git rev-parse HEAD)"
+LEDGER_SUBJ="$(git log -1 --format=%s "$LEDGER_SRC" 2>/dev/null)"
+python3 scripts/write-deploy-ledger.py --path guardian/deploy-ledger.jsonl \
+  --source "$LEDGER_SRC" --entry "${LEDGER_ENTRY:-unknown}" --written-at "$PUB_UTC_EARLY" \
+  --built-at "${LEDGER_BUILT_AT:-}" --cf-root-tip "${LEDGER_CFROOT:-}" \
+  --cf-root-tip-at "${LEDGER_CFROOT_AT:-}" --source-subject "${LEDGER_SUBJ:-}" \
+  || echo "WARNING: the deploy ledger record was not written; the publish is unaffected" >&2
+
 # ---- the refresh dispatch, last --------------------------------------------------------------
 # This was written before the pages push until 12 Dec 2026. That made every publish dispatch a
 # refresh which then raced the publish's own phase three: the run's carry commits landed on cf-root
@@ -715,10 +736,10 @@ fi
 # hosts agree, so the work it starts cannot collide with the publish that started it.
 # A dispatch that does not go out is a warning, not a stop: the site is already published and
 # agreeing, and the five-hourly cron carries the refresh too.
-PUB_TS="$(date -Is)"
+PUB_TS="${PUB_TS:-$(date -Is)}"
 printf '# Dispatch signal for feeds-refresh.yml. The publish rewrites the line below on every deploy;\n# the workflow reads none of it and only watches this path.\ndispatched %s by publish %s\n' \
   "$PUB_TS" "$(git -C /downloads/pub rev-parse --short HEAD)" > feeds-refresh.trigger
-if git add feeds-refresh.trigger \
+if git add feeds-refresh.trigger guardian/deploy-ledger.jsonl \
    && git commit -q -m "$MSG (dispatch)" \
    && { git push "$URL" HEAD:main || { git fetch -q "$URL" main && git rebase FETCH_HEAD && git push "$URL" HEAD:main; }; }; then
   echo "== dispatched feeds-refresh.yml from $(git rev-parse --short HEAD)"

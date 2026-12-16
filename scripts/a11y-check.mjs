@@ -11,6 +11,7 @@
  *   <out>/results.json   raw per-page axe output + page facts (title, lang, h1s)
  *   <out>/summary.json   aggregated violations by impact and by rule
  *   <out>/report.md      human-readable report
+ *   <out>/findings.json  one row per failing node (url, rule, impact, target, html, opacity)
  *
  * Exit code 1 if any violation is found (useful as a CI gate), 0 otherwise.
  */
@@ -71,16 +72,32 @@ async function auditPage(browser, url) {
     // to their final state before sampling (otherwise axe reads mid-fade text
     // and reports false contrast failures)
     await new Promise(r => setTimeout(r, 600));
-    await page.evaluate(async (sweepMs) => {
+    /* Sweep until the page stops growing. The height is measured once per pass, not once per run:
+       a feed page's rows arrive after load, so a single measurement from before they landed sweeps
+       a document that no longer exists and leaves every row below the old height unrevealed. That
+       is how this instrument once produced a serious on /scholarships/ - 21 color-contrast
+       elements that were cards at opacity ~0 with data-rv still "out" - a page no reader has ever
+       seen a problem on. Three passes, stopping as soon as the height holds. */
+    const passes = await page.evaluate(async (sweepMs) => {
       const step = Math.max(200, window.innerHeight * 0.8);
-      const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-      for (let y = 0; y < h; y += step) {
-        window.scrollTo(0, y);
-        await new Promise(r => setTimeout(r, sweepMs));
+      const height = () => Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      let last = 0, done = 0;
+      for (let pass = 0; pass < 3; pass++) {
+        const h = height();
+        if (h === last) break;
+        last = h;
+        for (let y = 0; y < h; y += step) {
+          window.scrollTo(0, y);
+          await new Promise(r => setTimeout(r, sweepMs));
+        }
+        done = pass + 1;
+        await new Promise(r => setTimeout(r, 120));
       }
       window.scrollTo(0, 0);
       document.querySelectorAll('video,audio').forEach(el => { try { el.pause(); } catch {} });
+      return { passes: done, height: height() };
     }, SWEEP_MS);
+    row.sweep = passes;
     // freeze CSS animation/transition so axe samples final-state colours, not mid-fade
     await page.addStyleTag({ content: '*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important;}' });
     await new Promise(r => setTimeout(r, SETTLE));
@@ -93,12 +110,51 @@ async function auditPage(browser, url) {
         violations: r.violations.map(v => ({
           id: v.id, impact: v.impact, help: v.help, helpUrl: v.helpUrl,
           tags: v.tags,
-          nodes: v.nodes.map(n => ({ target: n.target, html: (n.html || '').slice(0, 300), failureSummary: (n.failureSummary || '').slice(0, 400) })),
+          nodes: v.nodes.map(n => {
+            /* Why a node failed, in the node itself. A count cannot be argued with after the run:
+               the first serious finding this instrument ever stored was 21 color-contrast elements
+               on one feed page, and with only a summary committed nobody could say what they were.
+               They turned out to be cards whose scroll-reveal had not run yet (opacity near zero,
+               data-rv still "out"), which axe composites to a failing contrast ratio. The tell is
+               on the element, so it is recorded on the element. */
+            const el = document.querySelector(n.target.join(' '));
+            /* The reveal animates the container, not the text inside it, so the opacity that
+               decides whether this text is actually visible is the nearest [data-rv] element's. */
+            const holder = el && el.closest('[data-rv]');
+            const diag = el ? {
+              opacity: getComputedStyle(el).opacity,
+              reveal: holder ? holder.getAttribute('data-rv') : null,
+              revealOpacity: holder ? getComputedStyle(holder).opacity : null,
+              inIntro: !!el.closest('#ng-intro'),
+            } : null;
+            return { target: n.target, html: (n.html || '').slice(0, 300), failureSummary: (n.failureSummary || '').slice(0, 400), diag };
+          }),
         })),
         incomplete: r.incomplete.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length })),
         passes: r.passes.length,
       };
     }, runOpts);
+    /* A contrast ratio computed on text that has not been revealed yet is not a finding about the
+       page: the element is at opacity ~0 because its reveal has not run, and axe composites that
+       toward the background. So after the last sweep, any contrast node still sitting in an
+       unrevealed container is taken out of the count and named in the record instead. Not forced
+       to "in": a card that never reveals is a real defect, and it belongs in the record as an
+       instrument note rather than disguised as a contrast failure. */
+    row.unrevealed = [];
+    axe.violations = axe.violations.map(v => {
+      if (v.id !== 'color-contrast') return v;
+      const keep = [];
+      for (const n of v.nodes) {
+        /* Any container that is not yet fully opaque, not only one still marked "out". The reveal
+           attribute flips to "in" when the transition starts, not when it ends, so a card caught
+           mid-fade is revealed by name and half-visible in fact - and its text scores the same way
+           an invisible one does. */
+        const dim = n.diag && n.diag.revealOpacity !== null && parseFloat(n.diag.revealOpacity) < 0.95;
+        if (dim) row.unrevealed.push({ target: n.target, reveal: n.diag.reveal, revealOpacity: n.diag.revealOpacity });
+        else keep.push(n);
+      }
+      return { ...v, nodes: keep };
+    }).filter(v => v.nodes.length > 0);
     const facts = await page.evaluate(() => {
       const q = s => Array.from(document.querySelectorAll(s));
       const h = q('h1');
@@ -124,6 +180,44 @@ async function auditPage(browser, url) {
     await page.close().catch(() => {});
   }
   return row;
+}
+
+/* One row per failing node, small enough to commit. The summary says how many; this says which,
+   so a number on the board can be opened and argued with after the run that produced it. */
+function findings(rows) {
+  const nodes = [];
+  const unrevealed = [];
+  for (const r of rows) {
+    for (const u of (r.unrevealed || [])) unrevealed.push({ url: r.url, target: u.target, reveal: u.reveal, revealOpacity: u.revealOpacity });
+  }
+  for (const r of rows) {
+    if (!r.ok) continue;
+    for (const v of r.violations) {
+      for (const n of v.nodes) {
+        nodes.push({
+          url: r.url, rule: v.id, impact: v.impact, target: n.target,
+          html: n.html, opacity: n.diag ? n.diag.opacity : null,
+          reveal: n.diag ? n.diag.reveal : null, revealOpacity: n.diag ? n.diag.revealOpacity : null,
+          inIntro: n.diag ? n.diag.inIntro : null,
+        });
+      }
+    }
+  }
+  /* The completeness line: what this run could not reach, and where. A measurement that could not
+     see part of the page says so, so that a later reader cannot mistake its silence for a pass. */
+  const pagesUnrevealed = [...new Set(unrevealed.map(u => u.url))];
+  return {
+    generated: new Date().toISOString(), base: BASE, viewport: `${VW}x${VH}`,
+    count: nodes.length, nodes,
+    unrevealed: {
+      count: unrevealed.length,
+      pages: pagesUnrevealed,
+      note: unrevealed.length
+        ? `${unrevealed.length} element(s) on ${pagesUnrevealed.length} page(s) were still unrevealed at sampling time and were excluded from the contrast count.`
+        : 'every audited element was revealed before sampling',
+      elements: unrevealed,
+    },
+  };
 }
 
 const WEIGHT = { critical: 4, serious: 3, moderate: 2, minor: 1 };
@@ -171,7 +265,7 @@ function aggregate(rows) {
   };
 }
 
-function md(summary, rows) {
+function md(summary, rows, findingsReport) {
   const L = [];
   const t = (k) => summary.byImpact[k] || { violations: 0, nodes: 0, pages: 0 };
   L.push(`# NurseGulf accessibility report`, '');
@@ -196,6 +290,11 @@ function md(summary, rows) {
   L.push(`- multiple h1: ${f.multiH1.length} ${f.multiH1.slice(0,5).map(x=>x.url).join(' ')}`);
   L.push(`- no main landmark: ${f.noMain.length}`);
   if (summary.failed.length) L.push('', `## Pages that failed to load`, '', ...summary.failed.map(x => `- ${x.url} — ${x.error}`));
+  if (findingsReport) {
+    const u = findingsReport.unrevealed;
+    L.push('', `## What the sweep could not reach`, '', u.note);
+    for (const p of u.pages.slice(0, 10)) L.push(`- ${p}`);
+  }
   return L.join('\n');
 }
 
@@ -207,7 +306,19 @@ if (args.includes('--merge')) {
   const summary = aggregate(rows);
   fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(rows, null, 1));
   fs.writeFileSync(path.join(OUT, 'summary.json'), JSON.stringify(summary, null, 1));
-  fs.writeFileSync(path.join(OUT, 'report.md'), md(summary, rows));
+  const F = findings(rows);
+  fs.writeFileSync(path.join(OUT, 'report.md'), md(summary, rows, F));
+  fs.writeFileSync(path.join(OUT, 'findings.json'), JSON.stringify(F, null, 1));
+  /* The workflow commits whatever is in a11y/, and it copies named files out of the output
+     directory rather than guessing. Writing the merged findings straight into a11y/ is what lets
+     the node-level evidence be committed without editing the workflow, whose copy has to stay
+     byte-identical to the default branch's. Only a full merge with no explicit URL list writes
+     there: a hand-run of a few pages must not overwrite the committed record of the last full
+     sweep. */
+  if (!arg('urls', '') && fs.existsSync('a11y')) {
+    fs.writeFileSync(path.join('a11y', 'findings.json'), JSON.stringify(F, null, 1));
+    console.error('wrote a11y/findings.json');
+  }
   console.error(`merged ${rows.length} pages from ${files.length} files`);
   process.exit(0);
 }
@@ -241,6 +352,7 @@ const suffix = SLICE ? '-' + SLICE.replace('/', 'of') : '';
 fs.writeFileSync(path.join(OUT, `results${suffix}.json`), JSON.stringify(rows, null, 1));
 fs.writeFileSync(path.join(OUT, `summary${suffix}.json`), JSON.stringify(summary, null, 1));
 fs.writeFileSync(path.join(OUT, `report${suffix}.md`), md(summary, rows));
+fs.writeFileSync(path.join(OUT, `findings${suffix}.json`), JSON.stringify(findings(rows), null, 1));
 console.error(`\n${summary.pagesAudited} pages, ${summary.rules.length} rule ids, ` +
   `${Object.values(summary.byImpact).reduce((a, b) => a + b.nodes, 0)} element instances`);
 process.exit(Object.values(summary.byImpact).some(v => v.nodes > 0) ? 1 : 0);

@@ -2621,14 +2621,25 @@ function Results({ bank, result, go }: any) {
       </p>
       <div className="score-hero card pad glow sheet-in">
         <div className="score-ring">
-          <Ring value={pct} label="score" size={150} />
+          {/* The dial is a score. With nothing marked there is no score, so it is not drawn: the
+              card keeps the sentence and the buttons and states no number at all. */}
+          {marked > 0 && <Ring value={pct} label="score" size={150} />}
           <div className="score-meta">
-            <b>{score} of {marked} correct</b>
-            {unmarked > 0 && (
-              <span>
-                {unmarked} question{unmarked === 1 ? '' : 's'} could not be marked and
-                {unmarked === 1 ? ' is' : ' are'} left out of the score.
-              </span>
+            {marked === 0 ? (
+              /* Nothing was marked, so there is no score to state and no denominator to state it
+                 against: "0 of 0 correct" reads as a score of zero, and the sentence about what was
+                 left out has no marked question to be left out of. */
+              <b>No question in this attempt could be marked.</b>
+            ) : (
+              <>
+                <b>{score} of {marked} correct</b>
+                {unmarked > 0 && (
+                  <span>
+                    {unmarked} question{unmarked === 1 ? '' : 's'} could not be marked and
+                    {unmarked === 1 ? ' is' : ' are'} left out of the score.
+                  </span>
+                )}
+              </>
             )}
             {unread > 0 && (
               <span>
@@ -2637,7 +2648,10 @@ function Results({ bank, result, go }: any) {
                 the page once the bank has arrived shows {unread === 1 ? 'it' : 'them'}.
               </span>
             )}
-            <span>{pct >= 70 ? 'At or above the usual pass line.' : 'Below the usual pass line. Review the wrong answers below.'}</span>
+            {/* A paper with nothing marked has no verdict, so it gets neither sentence. */}
+            {marked > 0 && (
+              <span>{pct >= 70 ? 'At or above the usual pass line.' : 'Below the usual pass line. Review the wrong answers below.'}</span>
+            )}
           </div>
         </div>
         <div className="actions" style={{ margin: 0 }}>
@@ -2653,15 +2667,18 @@ function Results({ bank, result, go }: any) {
         </div>
       </div>
       <Review items={items} answers={result.answers} title={honestTitle} />
-      <div className="card pad sheet-in" style={{ marginTop: 18 }}>
-        <h3 style={{ marginBottom: 14 }}>By section</h3>
-        {[...bySection.values()].map((s) => (
-          <div key={s.name} style={{ marginBottom: 14 }}>
-            <div className="meta"><b>{s.name}</b><span>{s.ok}/{s.n}</span></div>
-            <Bar pct={(s.ok / s.n) * 100} label={`${s.name}: ${s.ok} of ${s.n} correct`} />
-          </div>
-        ))}
-      </div>
+      {/* A heading over no rows reads as a section that failed rather than one that is empty. */}
+      {bySection.size > 0 && (
+        <div className="card pad sheet-in" style={{ marginTop: 18 }}>
+          <h3 style={{ marginBottom: 14 }}>By section</h3>
+          {[...bySection.values()].map((s) => (
+            <div key={s.name} style={{ marginBottom: 14 }}>
+              <div className="meta"><b>{s.name}</b><span>{s.ok}/{s.n}</span></div>
+              <Bar pct={(s.ok / s.n) * 100} label={`${s.name}: ${s.ok} of ${s.n} correct`} />
+            </div>
+          ))}
+        </div>
+      )}
     </>
   );
 }
