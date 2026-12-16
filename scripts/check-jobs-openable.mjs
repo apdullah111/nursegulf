@@ -36,19 +36,37 @@ if (!feedPath) {
    tsconfig in it is the one arrangement tsc accepts a single file in on every version we build with. */
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'jobs-openable-'));
 const scratch = path.join(tmp, 'src');
+const outDir = path.join(tmp, 'out');
 fs.mkdirSync(scratch, { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src', 'jobs.ts'), path.join(scratch, 'jobs.ts'));
+/* A project file of our own, in our own directory: passing a file on the command line while the
+   repo's tsconfig.json is in scope makes tsc refuse (TS5112), and the repo's config also carries
+   settings this check does not want. */
+fs.writeFileSync(path.join(scratch, 'tsconfig.json'), JSON.stringify({
+  compilerOptions: { target: 'es2022', module: 'esnext', moduleResolution: 'bundler', skipLibCheck: true, outDir: '../out', rootDir: '.' },
+  files: ['jobs.ts'],
+}, null, 2));
+/* The repo's own compiler, by path, not `npx` from a scratch directory: npx resolves relative to the
+   working directory, which here has no node_modules, so on a runner without a global TypeScript it
+   finds nothing and the step fails for a reason that has nothing to do with the feed. */
+const localTsc = path.join(ROOT, 'node_modules', 'typescript', 'bin', 'tsc');
+const tscArgs = ['-p', path.join(scratch, 'tsconfig.json')];
 try {
-  execFileSync('npx', ['--no-install', 'tsc', path.join(scratch, 'jobs.ts'),
-    '--outDir', path.join(tmp, 'out'), '--target', 'es2022', '--module', 'esnext',
-    '--moduleResolution', 'bundler', '--skipLibCheck'], { cwd: tmp, stdio: ['ignore', 'pipe', 'pipe'] });
+  if (fs.existsSync(localTsc)) {
+    execFileSync(process.execPath, [localTsc, ...tscArgs], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
+  } else {
+    execFileSync('npx', ['--no-install', 'tsc', ...tscArgs], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
+  }
 } catch (e) {
   console.error('jobs-openable FAILED: could not compile src/jobs.ts to test the grouping');
   console.error(String(e.stdout || '') + String(e.stderr || ''));
   process.exit(1);
 }
+/* tsc emits ESM; a bare .js in a directory with no package.json is CommonJS to Node 20, which is what
+   CI runs, so the import below would fail there while passing on a newer local Node. Say what it is. */
+fs.writeFileSync(path.join(outDir, 'package.json'), JSON.stringify({ type: 'module' }));
 
-const compiled = path.join(tmp, 'out', 'jobs.js');
+const compiled = path.join(outDir, 'jobs.js');
 if (!fs.existsSync(compiled)) {
   console.error(`jobs-openable FAILED: tsc produced no ${compiled}`);
   process.exit(1);
