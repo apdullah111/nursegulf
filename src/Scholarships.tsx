@@ -8,6 +8,7 @@ import {
 } from './scholarships';
 import { Empty } from './Empty';
 import { LinkCheck } from './LinkCheck';
+import { englishOnly } from './english';
 
 /** the requirement line names what the rows on screen actually ask for: a bachelor's row asks for a
     secondary-school certificate, a master's or PhD row asks for a completed degree, and a row whose
@@ -83,7 +84,7 @@ function Card({ entry, onOpen }: { entry: Entry; onOpen: () => void }) {
   return (
     <button className="sch-card" onClick={onOpen}>
       <div className="sch-card-top">
-        <h3>{entry.name}</h3>
+        <h3>{englishOnly(entry.name, 'parenthetical')}</h3>
         <FundingBadge funding={entry.funding} />
       </div>
       <div className="sch-card-line">
@@ -129,8 +130,8 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
         <span className="tag level">{levelLabel(entry.level)}</span>
         {typeLabel(entry) && <span className="tag">{typeLabel(entry)}</span>}
       </div>
-      <h1>{entry.name}</h1>
-      <p className="sub sch-detail-sub">{entry.institution || entry.country}</p>
+      <h1>{englishOnly(entry.name, 'parenthetical')}</h1>
+      <p className="sub sch-detail-sub">{englishOnly(entry.institution) || entry.country}</p>
 
       <div className="sch-facts">
         <div className="sch-fact wide">
@@ -171,7 +172,7 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
           <div className="sch-elig-line"><EligibleBadge eligible={entry.eligible} /></div>
         </div>
 
-        <Fact label="University" value={entry.institution} />
+        <Fact label="University" value={englishOnly(entry.institution)} />
         <Fact label="Country and city" value={[entry.country, entry.city].filter(Boolean).join(' · ')} />
         <Fact label="Level" value={levelLabel(entry.level)} />
         {/* the file's own field, as given: three entries are health sciences, not nursing proper */}
@@ -298,6 +299,7 @@ export function Scholarships() {
     return {
       open: byState('open'),
       closed: byState('closed'),
+      noWindow: byState('no_window_published'),
       unverified: byState('dates_not_verified'),
       openNoCutoff: matched.filter((e) => e.windowState === 'open' && e.barKind === 'none_stated').length,
     };
@@ -406,6 +408,11 @@ export function Scholarships() {
               reverse. They are never merged into one number, and the words are kept different on
               purpose so a reader cannot read the two as disagreeing. */}
           <> · {windowCounts.open === 0 ? 'none confirmed open for applications' : `${windowCounts.open} confirmed open for applications`}</>
+          {/* Two different sentences, two different owners: a funder who publishes no window is a fact
+              about them, and a row we have not verified is a fact about us. The stronger claim is only
+              reachable from a row that carries the date its page was read, so an unchecked row falls
+              to the second sentence rather than the first. */}
+          {windowCounts.noWindow > 0 && <> · {windowCounts.noWindow} whose funder publishes no application window</>}
           {windowCounts.unverified > 0 && <> · {windowCounts.unverified} with application dates not verified</>}
           {windowCounts.open > 0 && <> · {windowCounts.openNoCutoff} of those open with no award-wide grade cutoff</>}
         </span>

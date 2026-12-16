@@ -24,6 +24,26 @@ const COLLECTOR = 'documents';
 function publishTree() {
   const man = path.join(COLLECTOR, 'manifest.json');
   if (!fs.existsSync(man)) return false;
+  /* The collector's working state never ships: its cache (probe results, notice text, and the fetched
+     bodies of the documents it watches) and the two files the collector keeps beside it - state.json,
+     the per-document etags and statuses, and log.jsonl, the change history. Until 16 December 2026 the
+     sweep's carry copied all of it into public/documents/, so /documents/cache/ answered 200 on both
+     hosts (372 files, 176 MB, bodies included) and so did /documents/state.json and
+     /documents/log.jsonl. Nothing reads any of it at runtime: the section's only fetch is
+     documents/manifest.json. The writer is fixed (the carry now excludes them), and this refuses
+     rather than shipping them again if anything puts them back. */
+  for (const [name, what] of [
+    ['cache', 'the probe results, notice text and fetched bodies of the documents it watches'],
+    ['state.json', 'the per-document etags and statuses'],
+    ['log.jsonl', 'the change history'],
+  ]) {
+    const p = path.join(OUT, name);
+    if (!fs.existsSync(p)) continue;
+    console.error(`documents-bundle: ${p} exists, and the collector's working state is not published.`);
+    console.error(`  ${name} is ${what}.`);
+    console.error('  remove it; the sweep carry in .github/workflows/documents-recheck.yml excludes it.');
+    process.exit(1);
+  }
   fs.mkdirSync(OUT, { recursive: true });
   for (const f of ['manifest.json', 'catalog.json']) {
     const s = path.join(COLLECTOR, f);

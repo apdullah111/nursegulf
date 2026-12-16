@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { InHouseNote, PracticeCredit, practiceCreditOf } from './practiceCredit';
-import { Answer, Item, bowtieBuckets, isCorrect, keyMissing, matrixColumns, matrixRows } from './bank';
+import { Answer, Item, bowtieBuckets, isCorrect, keyIsPending, keyMissing, matrixColumns, matrixRows } from './bank';
 import { ItemView } from './ItemView';
 import { useItemKeys } from './keys';
 
 /* Question-by-question review after an attempt is submitted.
    Nothing here can run inside the exam: it only receives a finished result. */
 
-type Row = { it: Item; a: Answer; ok: boolean; skipped: boolean; unknown: boolean };
+type Row = { it: Item; a: Answer; ok: boolean; skipped: boolean; unknown: boolean; pending: boolean };
 
 const LETTER = (i: number) => String.fromCharCode(65 + i);
 
@@ -98,7 +98,9 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
            selects an option and then clears it has answered nothing, and the screen must not explain
            a pick that is not there. */
         const blank = a === null || a === undefined || (Array.isArray(a) && pickedIdx(a).length === 0);
-        return { it, a, ok, skipped: blank, unknown: keyMissing(it) };
+        const unknown = keyMissing(it);
+        /* asked for and not answered yet is a third thing again, and not a failure */
+        return { it, a, ok, skipped: blank, unknown, pending: unknown && keyIsPending(it.id) };
       }),
     [items, answers, arrivedKeys],
   );
@@ -106,10 +108,14 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
   /* Four groups, because there are four states: a question whose key never arrived was not marked,
      and counting it under "Wrong" would contradict the item, which says "Not marked". It takes
      precedence over blank and wrong, because that is what its own verdict says. */
-  const unmarked = rows.filter((r) => r.unknown);
+  const pending = rows.filter((r) => r.pending);
+  const unmarked = rows.filter((r) => r.unknown && !r.pending);
   const wrong = rows.filter((r) => !r.unknown && !r.ok && !r.skipped);
   const skipped = rows.filter((r) => !r.unknown && r.skipped);
   const right = rows.filter((r) => !r.unknown && r.ok);
+  /* While a key is in flight the counts are not known, so only the total is shown: "Wrong 0" beside
+     a question that has not been marked yet is the same lie as "0 of 0 correct". */
+  const anyPending = pending.length > 0;
 
   const [filter, setFilter] = useState<'all' | 'wrong' | 'skipped' | 'unmarked' | 'right'>('all');
   const order = useMemo<Row[]>(() => {
@@ -117,8 +123,8 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
     if (filter === 'skipped') return skipped;
     if (filter === 'unmarked') return unmarked;
     if (filter === 'right') return right;
-    return [...wrong, ...skipped, ...unmarked, ...right];
-  }, [filter, wrong, skipped, unmarked, right]);
+    return [...wrong, ...skipped, ...unmarked, ...pending, ...right];
+  }, [filter, wrong, skipped, unmarked, pending, right]);
 
   const [pos, setPos] = useState(0);
   useEffect(() => { setPos(0); }, [filter]);
@@ -161,10 +167,14 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
         </div>
         <div className="rv-tabs">
           {tab('all', 'All', rows.length)}
-          {tab('wrong', 'Wrong', wrong.length)}
-          {tab('skipped', 'Skipped', skipped.length)}
-          {tab('right', 'Correct', right.length)}
-          {unmarked.length > 0 && tab('unmarked', 'Not marked', unmarked.length)}
+          {!anyPending && (
+            <>
+              {tab('wrong', 'Wrong', wrong.length)}
+              {tab('skipped', 'Skipped', skipped.length)}
+              {tab('right', 'Correct', right.length)}
+              {unmarked.length > 0 && tab('unmarked', 'Not marked', unmarked.length)}
+            </>
+          )}
         </div>
       </div>
 
@@ -186,7 +196,7 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
             </button>
             <span className="rv-count">
               Question&nbsp;<b>{pos + 1}</b>&nbsp;of {order.length}
-              {row && <span className={'pill ' + (row.unknown ? 'a' : row.ok ? 'g' : row.skipped ? 'a' : 'r')} style={{ marginLeft: 10 }}>{row.unknown ? 'Not marked' : row.ok ? 'Correct' : row.skipped ? 'Skipped' : 'Wrong'}</span>}
+              {row && <span className={'pill ' + (row.unknown ? 'a' : row.ok ? 'g' : row.skipped ? 'a' : 'r')} style={{ marginLeft: 10 }}>{row.pending ? 'Checking' : row.unknown ? 'Not marked' : row.ok ? 'Correct' : row.skipped ? 'Skipped' : 'Wrong'}</span>}
             </span>
             <button className="rv-step" onClick={() => goTo(pos + 1)} disabled={pos >= order.length - 1} aria-label="Next question">
               Next ›
@@ -199,7 +209,7 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
                 key={r.it.id}
                 className={'rv-chip' + (k === pos ? ' cur' : '') + (r.unknown ? ' sk' : r.ok ? ' ok' : r.skipped ? ' sk' : ' bad')}
                 onClick={() => goTo(k)}
-                title={r.unknown ? 'Not marked' : r.ok ? 'Correct' : r.skipped ? 'Skipped' : 'Wrong'}
+                title={r.pending ? 'Checking' : r.unknown ? 'Not marked' : r.ok ? 'Correct' : r.skipped ? 'Skipped' : 'Wrong'}
               >
                 {k + 1}
               </button>
@@ -215,7 +225,7 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
 
 function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: number; title?: string }) {
   useItemKeys([row.it]);
-  const { it, a, ok, skipped, unknown } = row;
+  const { it, a, ok, skipped, unknown, pending } = row;
   const picks = pickedLabels(it, a);
   const bad = wrongPicks(it, a);
   const missed = missedKey(it, a);
@@ -230,7 +240,9 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
   return (
     <div className="rv-body">
       <div className={'rv-verdict ' + (unknown ? 'sk' : ok ? 'ok' : skipped ? 'sk' : 'bad')}>
-        {unknown ? (
+        {pending ? (
+          <b>This question is still being checked. The answer key has not come back yet.</b>
+        ) : unknown ? (
           <b>The answer key for this question did not arrive, so it is not marked. This is not your answer being marked wrong.</b>
         ) : ok ? (
           <b>You answered this one correctly.</b>
@@ -246,7 +258,7 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
               <span className="rv-val">{picks.join('  ·  ') || '—'}</span>
             </div>
           )}
-          {!unknown && (
+          {!unknown && !pending && (
             <div className="rv-line">
               <span className="rv-tag key">Correct answer</span>
               <span className="rv-val">{correctLabels(it, a).join('  ·  ')}</span>
@@ -255,9 +267,9 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
         </div>
       </div>
 
-      <ItemView item={it} answer={a} onChange={() => {}} mode="app" disabled reveal letters hideKeyNotice={unknown} />
+      <ItemView item={it} answer={a} onChange={() => {}} mode="app" disabled reveal letters hideKeyNotice={unknown || pending} />
 
-      {it.itemType === 'matrix' && !unknown && (
+      {it.itemType === 'matrix' && !unknown && !pending && (
         <div className="rv-why">
           <section className="expl-block rv-rows">
             <h4>Row by row</h4>
@@ -302,7 +314,7 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
         </div>
       )}
 
-      {!ok && !unknown && it.itemType !== 'matrix' && (
+      {!ok && !unknown && !pending && it.itemType !== 'matrix' && (
         <div className="rv-why">
           {bad.some((i) => (it.wrongExplanations[i] || '').trim()) && (
             <section className="expl-block rv-wrong">
@@ -339,7 +351,7 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
         </div>
       )}
 
-      {ok && it.itemType !== 'matrix' && (
+      {ok && !pending && it.itemType !== 'matrix' && (
         <div className="rv-why">
           <section className="expl-block expl-right">
             <h4>{key.length > 1 ? 'Why these are right' : 'Why this is right'}</h4>
@@ -348,7 +360,7 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
         </div>
       )}
 
-      {others.length > 0 && it.itemType !== 'matrix' && (
+      {others.length > 0 && !pending && it.itemType !== 'matrix' && (
         <section className="expl-block expl-wrong rv-others">
           <h4>Why the other options are wrong</h4>
           <ul>

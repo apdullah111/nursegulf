@@ -2,12 +2,22 @@
  "note": "One file that lives in more than one place, and the sha256 every copy must equal. The build refuses when a copy in this tree differs. A change to any copy updates this file in the same commit as the copies themselves. This is not a suggestion about which copy is right; the gate only refuses.",
  "pairs": [
   {
+   "name": "the served-tree audit",
+   "paths": [
+    "scripts/audit-served.mjs",
+    "deploy/pipeline/audit-served.mjs"
+   ],
+   "sha256": "3f330e860aa60a0e36d470110bdb97ec205bb7f26e00d026f9749a3c2353df30",
+   "authoritative": "source",
+   "authoritative_why": "scripts/ is where the runtime copy at /downloads/block/scripts/audit-served.mjs is refreshed from, and the path CI would run; deploy/pipeline/ is the repo record of the publish pipeline, which its README says is not the runtime. The pair drifted twice in five days - the clean-URL mapping reached only the deploy copy on 11 December, the probe_source chain only the scripts copy on 13 December - so neither copy was safe to copy over the other, and the gate that runs publishes was reading a third copy all along. Edit both copies and this hash in one commit."
+  },
+  {
    "name": "the scholarship sweep parser",
    "paths": [
     "scholarships/refresh.py",
     "public/scholarships/refresh.py"
    ],
-   "sha256": "75e62a8f8a94d3dccd201557e3a269eaa5faad881891c14862f574a1bec3cafc",
+   "sha256": "f2099660eb796093d8ab2129cfcee5a9bdc3b10568bfb6be86981c1015a1c375",
    "why": "main's scholarships/refresh.py is what .github/workflows/feeds-refresh.yml runs, source carries a copy at the same path, and source also serves one at public/scholarships/refresh.py. Nothing syncs them, so a fix to the runner reached one of three copies on 13 December."
   },
   {
@@ -23,7 +33,7 @@
    "paths": [
     "forms/build.py"
    ],
-   "sha256": "a36d3d60925d5d42b3cae3914506344bf52dfb25c4cbebd55857e6097255acae",
+   "sha256": "e543bea79d4be08a827727976dfa52e4eecd50f030e068d30d0297994daf2b68",
    "why": "main's copy is the one that produces the served /forms/ page, because the collector runs on main and the carry brings it into every build tree. Source's copy only ever affected what CI built, and on 15 December it still carried the 're-checked every five hours' sentence with a manifest a day old, so CI built a page that promised a cadence it could not meet and the page-claims guard refused it. main is authoritative; source mirrors it."
   },
   {

@@ -10,7 +10,7 @@ import {
 } from '@tabler/icons-react';
 import { ensureKey, hasSession, keyAuthRefused } from './bank';
 import { useItemKeys } from './keys';
-import { Answer, Bank, emptyAnswer, getSataRule, highlightAsked, isCorrect, Item, keyMissing, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
+import { Answer, Bank, emptyAnswer, getSataRule, highlightAsked, isCorrect, Item, keyIsPending, keyMissing, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
 import { pickExamSet } from './examSet';
 import { oneMemberPerFamily } from './families';
 import type { ExamResult, ExamState } from './Exam';
@@ -51,6 +51,7 @@ import { useMotionPref } from './scene/motionPref';
 import { applyRouteMeta } from './meta';
 import { practiceCreditOf } from './practiceCredit';
 import { Empty } from './Empty';
+import { isChunkFailure, isReloading, reloadForMissingChunk } from './chunkReload';
 import { SiteFooter } from './SiteFooter';
 /* The simulation is the heaviest thing in the app and nothing on any other route touches it, so it
    loads the way the exam shells do: on its own chunk, when its route is opened. */
@@ -515,7 +516,16 @@ function AnswerGate() {
 class RouteBoundary extends React.Component<{ children: any; keep?: string }, { error: any }> {
   state = { error: null as any };
   static getDerivedStateFromError(error: any) { return { error }; }
+  /* A chunk this build expects and the server no longer has is the one failure a reload repairs,
+     so it is repaired here without asking the reader. Everything else - a render that threw, a data
+     file that is missing, and a chunk still missing after the retry - falls through to the card. */
+  componentDidCatch(error: any) {
+    if (isChunkFailure(error)) reloadForMissingChunk();
+  }
   render() {
+    /* On its way out to a reload: paint nothing rather than the card, so a reader with a stale tab
+       never sees an error they did not have to act on. */
+    if (isReloading()) return null;
     if (this.state.error) {
       /* What threw, on the card. A boundary that says only "could not load" costs a round trip with
          whoever saw it: on 12 December a reader reported a page that "hangs and then tells me to
@@ -1208,7 +1218,16 @@ export function App() {
       case 'sim':
         return <SimPage onLeave={() => go('home')} />;
       case 'results':
-        return <Results bank={bank} result={result} go={go} />;
+        /* loading: the bank is on its way (the first pass, or the whole bank a paper can span).
+           failed: a load settled and reported an error rather than finishing. */
+        return <Results
+          bank={bank}
+          result={result}
+          go={go}
+          loading={itemsLoading || !bankWhole}
+          failed={!!itemsError || !!((bank && bank.errors && bank.errors.length) || 0)}
+          onRetry={retryItems}
+        />;
       case 'ready':
         return <Ready bank={bank} result={result} go={go} />;
       case 'notfound':
@@ -2552,7 +2571,7 @@ const limitWords = (ms: number) => {
 const moment = (ms: number) =>
   new Date(ms).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
-function Results({ bank, result, go }: any) {
+function Results({ bank, result, go, loading, failed, onRetry }: any) {
   /* Every reviewed item needs its key; each is one request, and only for the attempt on screen. */
   useItemKeys(result ? result.itemIds.map((id: string) => bank.items.find((i: Item) => i.id === id)).filter(Boolean) : []);
   if (!result) {
@@ -2576,7 +2595,7 @@ function Results({ bank, result, go }: any) {
   });
   const items = rows.map((r) => r.it).filter(Boolean) as Item[];
   const score = rows.filter((r) => r.it && r.ok).length;
-  const unread = rows.filter((r) => !r.it).length;
+  const missing = rows.filter((r) => !r.it).length;
   /* A question whose key never arrived was not marked, so it is neither right nor wrong: it leaves
      the numerator and the denominator both, and the line under the score says how many did. The
      attempt record the exam shell writes already works this way - it grades only the items whose key
@@ -2584,13 +2603,50 @@ function Results({ bank, result, go }: any) {
      from. A site failure must not cost a reader a point, and a denominator that shrinks in silence
      is its own lie, so the count is said out loud. */
   const unmarked = rows.filter((r) => r.it && keyMissing(r.it)).length;
-  const marked = rows.length - unmarked - unread;
+  const marked = rows.length - unmarked - missing;
+  /* A key that has been asked for and has not come back is a count nobody knows yet, so the score
+     says it is marking rather than printing a total that will change under the reader's eyes. */
+  const marking = rows.some((r) => r.it && keyMissing(r.it) && keyIsPending(r.it.id));
   const pct = Math.round((score / Math.max(1, marked)) * 100);
   const secs = Math.round((result.finishedAt - result.startedAt) / 1000);
   // never let a short attempt call itself a full simulation, even from an older saved result
   const honestTitle = /full simulation/i.test(result.title) && rows.length < SPECS[result.track as TrackId].minItems
     ? `Simulation · ${rows.length} items`
     : result.title;
+
+  /* Two different waits, and neither of them is a failure.
+     The bank is still arriving: the screen says it is loading and shows no count at all, because a
+     count that is not known yet is a guess and "0 of 0 correct" is a lie while it waits. This is the
+     state a reader on a slow connection sits in, and it used to read as "18 questions could not be
+     loaded" and "2 questions could not be marked" for as long as the load took.
+     The bank arrived and the paper's questions did not: that is a failure, it has its own sentence,
+     and it offers the one action that can help. */
+  if (missing > 0) {
+    const heading = <h1 style={{ marginBottom: 6 }}>{honestTitle}</h1>;
+    if (loading && !failed) {
+      return (
+        <>
+          {heading}
+          <div className="card pad empty" role="status">
+            <h3>Loading your result</h3>
+            <p>The questions from this attempt are still arriving. The score appears when they do.</p>
+          </div>
+        </>
+      );
+    }
+    return (
+      <>
+        {heading}
+        <Empty
+          kind="down"
+          title="Your result could not be loaded"
+          body="The questions from this attempt did not arrive, so the paper cannot be marked. Your answers and your progress are unaffected."
+          actions={<button className="btn s" onClick={onRetry}>Try again</button>}
+        />
+      </>
+    );
+  }
+
   const bySection = new Map<string, { n: number; ok: number; name: string }>();
   rows.forEach((r) => {
     if (!r.it || keyMissing(r.it)) return;
@@ -2622,10 +2678,16 @@ function Results({ bank, result, go }: any) {
       <div className="score-hero card pad glow sheet-in">
         <div className="score-ring">
           {/* The dial is a score. With nothing marked there is no score, so it is not drawn: the
-              card keeps the sentence and the buttons and states no number at all. */}
-          {marked > 0 && <Ring value={pct} label="score" size={150} />}
+              card keeps the sentence and the buttons and states no number at all, and while the keys
+              are still arriving it states nothing rather than a zero. */}
+          {!marking && marked > 0 && <Ring value={pct} label="score" size={150} />}
           <div className="score-meta">
-            {marked === 0 ? (
+            {marking ? (
+              <>
+                <b>Marking your answers…</b>
+                <span>The score appears when every question has been marked.</span>
+              </>
+            ) : marked === 0 ? (
               /* Nothing was marked, so there is no score to state and no denominator to state it
                  against: "0 of 0 correct" reads as a score of zero, and the sentence about what was
                  left out has no marked question to be left out of. */
@@ -2641,15 +2703,9 @@ function Results({ bank, result, go }: any) {
                 )}
               </>
             )}
-            {unread > 0 && (
-              <span>
-                {unread} question{unread === 1 ? '' : 's'} could not be loaded, so
-                {unread === 1 ? ' it is' : ' they are'} counted in the paper but not marked. Reloading
-                the page once the bank has arrived shows {unread === 1 ? 'it' : 'them'}.
-              </span>
-            )}
-            {/* A paper with nothing marked has no verdict, so it gets neither sentence. */}
-            {marked > 0 && (
+            {/* A paper with nothing marked has no verdict, so it gets neither sentence; a paper
+                still being marked has no verdict yet, so it gets neither sentence either. */}
+            {!marking && marked > 0 && (
               <span>{pct >= 70 ? 'At or above the usual pass line.' : 'Below the usual pass line. Review the wrong answers below.'}</span>
             )}
           </div>
@@ -2667,8 +2723,9 @@ function Results({ bank, result, go }: any) {
         </div>
       </div>
       <Review items={items} answers={result.answers} title={honestTitle} />
-      {/* A heading over no rows reads as a section that failed rather than one that is empty. */}
-      {bySection.size > 0 && (
+      {/* A heading over no rows reads as a section that failed rather than one that is empty, and a
+          bar drawn while keys are still arriving would change under the reader. */}
+      {!marking && bySection.size > 0 && (
         <div className="card pad sheet-in" style={{ marginTop: 18 }}>
           <h3 style={{ marginBottom: 14 }}>By section</h3>
           {[...bySection.values()].map((s) => (

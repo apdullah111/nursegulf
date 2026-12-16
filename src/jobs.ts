@@ -392,10 +392,21 @@ export async function loadCountryRows(file: string): Promise<{ generatedAt: stri
    Suppress a note only when it claims emptiness while rows exist. Every other note is left alone,
    because a provenance note or a licensing note is still true when rows are present, and the guard
    must not become a reason to hide the sentences that tell a reader where the data came from. */
+/** True when a note says the country's list is bare.
+ *
+ *  One rule, two jobs: whether the note may stand beside rows (countryNote) and whether the
+ *  empty-state card may make a claim of its own (the country view). Canada's note explains the
+ *  emptiness from our own limits and a publisher's terms; the card underneath used to say the
+ *  emptiness was "the current state of the feed, not a filter hiding anything", which denies the
+ *  note four lines above it. The more specific claim wins, so the card defers to the note.
+ */
+export function noteClaimsEmpty(note?: string): boolean {
+  return /\b(empty|no vacancies|no rows|nothing open|is empty)\b/i.test((note || '').trim());
+}
+
 export function countryNote(country: { note?: string; jobs?: unknown[] }): string {
   const note = (country.note || '').trim();
   if (!note) return '';
-  const claimsEmpty = /\b(empty|no vacancies|no rows|nothing open|is empty)\b/i.test(note);
   const hasRows = Array.isArray(country.jobs) && country.jobs.length > 0;
-  return claimsEmpty && hasRows ? '' : note;
+  return noteClaimsEmpty(note) && hasRows ? '' : note;
 }

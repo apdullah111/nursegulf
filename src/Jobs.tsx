@@ -2,12 +2,13 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   IconAlertTriangle, IconArrowLeft, IconBriefcase, IconExternalLink, IconMapPin, IconRefresh, IconSearch, IconX,
 } from '@tabler/icons-react';
-import { byBestForYou, byHighestPay, Country, countryNote, feedAgeHours, fmtDate, fmtSalary, fmtStamp, groupRequisitions, Job, JobsState, loadJobs } from './jobs';
+import { byBestForYou, byHighestPay, Country, countryNote, feedAgeHours, fmtDate, fmtSalary, fmtStamp, groupRequisitions, Job, JobsState, loadJobs, noteClaimsEmpty } from './jobs';
 import { TeachingState, byApplyBy, isOpen, isRestricted, loadTeaching } from './jobsTeaching';
 import { parseFeedCheck } from './linkhealth';
 import { Empty } from './Empty';
 import { LinkCheck } from './LinkCheck';
 import { cardCheckLabel } from './linkhealth';
+import { englishOnly } from './english';
 
 const STALE_HOURS = 36;
 
@@ -71,7 +72,7 @@ function JobRow({ job }: { job: Job }) {
     <div className="job-card">
     <a className="job" href={job.url} target="_blank" rel="noopener noreferrer">
       <div className="job-main">
-        <h3>{job.title}</h3>
+        <h3>{englishOnly(job.title)}</h3>
         <p className="job-sub">
           <span className="job-employer">{job.employer}</span>
           <City city={job.city} cities={job.cities} />
@@ -172,6 +173,10 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount, 
      counts the listings reads the gap as a broken page. "Listing", not "card": a nurse reads a
      page, and "card" is our word for the box it sits in. */
   const cardCount = shown.length;
+  const note = countryNote(country);
+  /* A note that explains the emptiness is the specific claim; the card must not make a second,
+     weaker one beside it. The card keeps its title and its way out, and defers the reason. */
+  const noteExplainsEmpty = Boolean(note) && noteClaimsEmpty(country.note);
 
   return (
     <section className="jobs-detail">
@@ -206,13 +211,15 @@ function CountryDetail({ country, stamp, onBack, onShowWithJobs, withJobsCount, 
         <span className={'jobs-badge' + (country.jobs.length ? ' on' : '')}>{filtering ? matched.length : country.jobs.length}</span>
       </div>
 
-      {countryNote(country) ? <p className="jobs-note">{countryNote(country)}</p> : null}
+      {note ? <p className="jobs-note">{note}</p> : null}
 
       {country.jobs.length === 0 ? (
         <Empty
           kind="place"
           title={`Nothing open in ${country.name} today`}
-          body={`No board the feed reads has a nursing vacancy in ${country.name} right now. That is the current state of the feed, not a filter hiding anything.`}
+          body={noteExplainsEmpty
+            ? 'The note above says why this list is empty. Nothing here is being held back by a filter.'
+            : `No board the feed reads has a nursing vacancy in ${country.name} right now. That is the current state of the feed, not a filter hiding anything.`}
           actions={
             withJobsCount > 0
               ? <button className="btn s" onClick={onShowWithJobs}>Show countries with listings</button>
@@ -421,12 +428,17 @@ function TeachingTrack({
 
       {attribution}
 
+      {/* The sentence states the fact once and names the cadence as what the page expects, not as what
+          happened. It used to say "It is rebuilt every day" in the clause after "last rebuilt 4 days
+          ago", which is the page arguing with itself in the one situation this banner is ever shown:
+          it appears only when the file is stale, so a reader meeting it was meeting the promise and
+          its denial in the same breath. */}
       {age !== null && age > STALE_HOURS && (
         <p className="jobs-warn">
           <IconAlertTriangle size={15} stroke={2} />
           This file was last rebuilt {Math.floor(age / 24)} {Math.floor(age / 24) === 1 ? 'day' : 'days'} ago, so the
-          apply-by dates below may already have passed. It is rebuilt every day; if that stops, the page keeps the date it was
-          built rather than calling old posts current.
+          apply-by dates below may already have passed. It is rebuilt daily, so that has stopped for now; the page keeps
+          the date it was built rather than calling old posts current.
         </p>
       )}
 
@@ -446,17 +458,14 @@ function TeachingTrack({
           {open.map((r) => (
             <a key={r.id} className="jobs-teach-row" href={r.url} target="_blank" rel="noreferrer">
               <span className="jobs-teach-title">{r.title}</span>
-              {/* The announcement's own Arabic heading, under the English gloss, only when the two
-                  differ: an English reader gets the post and an Arabic reader can check it against
-                  the original on the same row. The field is the feed's, not ours to invent. */}
-              {academic && (r.title_native || r.pool) && (
+              {/* The announcement's own Arabic heading used to be printed here, under the English
+                  gloss, on the rows whose feed record carried one. The interface is English (owner,
+                  11 December, final), so the native field stays in the feed for matching and is not
+                  printed. A pool row keeps its sentence, because that sentence is ours. */}
+              {academic && r.pool && (
                 <span className="jobs-teach-native">
-                  {r.title_native && r.title_native !== r.title && (
-                    <span dir="rtl" lang="ar">{r.title_native}</span>
-                  )}
-                  {r.title_native && r.title_native !== r.title && r.pool ? ' · ' : null}
                   {/* the flag is the fact, the sentence is ours: the file never carries copy */}
-                  {r.pool ? 'Open pool, no closing date' : null}
+                  Open pool, no closing date
                 </span>
               )}
               <span className="jobs-teach-emp">{r.employer}</span>

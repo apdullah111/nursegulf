@@ -1,4 +1,11 @@
 #!/usr/bin/env node
+/* THIS FILE EXISTS TWICE IN THIS REPOSITORY. scripts/audit-served.mjs and
+   deploy/pipeline/audit-served.mjs must stay byte-identical: the build and the publish each run one
+   of them, and the runtime copy at /downloads/block/scripts/audit-served.mjs is refreshed from this
+   path. The pair drifted twice in five days - the clean-URL mapping reached only the deploy copy on
+   11 December, and the probe_source chain reached only the scripts copy on 13 December - so each
+   copy was wrong in a way the other was not. Change both in one commit; scripts/mirror-copies.json
+   pins the pair and scripts/check-mirror-copies.mjs refuses when the two disagree. */
 /* Audit the SERVED tree, not the source.
 
    The site's own standard says committed, built and served are three different states.
@@ -205,6 +212,9 @@ for (const f of files) {
 }
 
 /* -------------------------------------------------------------------- forms */
+/* This section is kept identical in scripts/audit-served.mjs and deploy/pipeline/audit-served.mjs.
+   Change the forms checks in one, change them in the other in the same commit: these two copies are
+   what the build and the publish each run, and they had already drifted apart once. */
 
 /* The forms page's dates are its product: every document it shows must still have its
    mirrored file, and the manifest must be dated from a real probe, not from an emit. */
@@ -236,15 +246,45 @@ if (existsSync(manPath)) {
   if (noFile.length) softNote('forms manifest download path does not resolve (record stale, page checked above)', `${noFile.length} of ${docs.length}`);
   const noState = docs.filter((d) => d.url && !state.documents[d.url]);
   if (noState.length) softNote('forms document not present in state.json (emit without a probe)', `${noState.length} of ${docs.length}`);
-  const probes = docs.map((d) => state.documents[d.url] && state.documents[d.url].last_probe).filter(Boolean).sort();
-  if (probes.length && man.probe_at) {
-    const newest = probes[probes.length - 1];
-    if (man.probe_at < newest) hardFail('forms manifest probe_at predates its own probe', `manifest ${man.probe_at} < state ${newest}`);
-    /* probe_at is what the page prints as "last sweep". If it is minutes later than the
-       newest probe it is the emit's clock, not a probe's, and the page is dating itself
-       from a build. */
-    else if (Date.parse(man.probe_at) - Date.parse(newest) > 120000) {
-      softNote('forms manifest probe_at is later than the newest probe (emit time, not probe time)', `manifest ${man.probe_at}, newest probe ${newest}`);
+  /* The manifest says where its probe_at came from, so this no longer has to guess by comparing
+     timestamps against a different job's record. forms/state.json is the five-hourly forms watcher's
+     state, pulled back into the tree before every build, and the mirror stamp in it (last_mirror,
+     called last_probe until 16 December) is when that watcher last FETCHED a file - not when it
+     probed one.
+       probe_source 'probe'    - a probe ran in this emit, nothing to say;
+       'manifest'              - the page dates itself from the sweep the tree already recorded, and
+                                 the note says how old that is;
+       absent                  - a manifest written before the field existed: cross-check it below,
+                                 and fail if the state cannot supply a mirror stamp to check it with. */
+  if (man.probe_source === 'probe') {
+    /* nothing to note: the sweep time is this run's own probe */
+  } else if (man.probe_source && man.probe_at) {
+    const ageH = Math.round((Date.now() - Date.parse(man.probe_at)) / 3600000);
+    softNote(`forms manifest dates its sweep from an older probe (probe_source ${man.probe_source})`,
+             `${man.probe_at}, ${ageH}h old at publish`);
+  } else {
+    /* A manifest that does not say where its date came from can only be checked against what this
+       tree did, and that check has to be able to fail. It read state's last_probe until 16 December,
+       which the mirror stage writes (when a file was last FETCHED, not probed), and it skipped the
+       whole comparison when the field was absent - so a renamed field, a missing state file or an
+       empty documents map produced a green line out of an absent input. Both are fixed: the field it
+       reads is last_mirror, and a state that supplies no mirror stamp at all is a hard failure. */
+    const mirrors = docs.map((d) => state.documents[d.url] && state.documents[d.url].last_mirror).filter(Boolean).sort();
+    if (!mirrors.length) {
+      hardFail('forms manifest cannot be dated: forms/state.json carries no last_mirror stamp',
+        `${docs.length} document(s) in the manifest, ${Object.keys(state.documents || {}).length} in state`
+        + (man.probe_at ? `, manifest probe_at ${man.probe_at}` : ', and the manifest carries no probe_at either'));
+    } else if (man.probe_at) {
+      const newest = mirrors[mirrors.length - 1];
+      if (man.probe_at < newest) {
+        hardFail('forms manifest probe_at predates the newest mirror in its own state', `manifest ${man.probe_at} < state ${newest}`);
+      } else if (man.probe_at === man.generated_at) {
+        /* No producer named, and the date it prints is the moment it was built: that is the shape an
+           emit clock has. The check this replaces compared probe_at against state's newest
+           last_probe, which the mirror stage writes, so it was asking a mirror attempt to vouch for
+           a sweep. */
+        softNote('forms manifest carries no probe_source and its probe_at equals its generated_at, so the page may be dating itself from a build', `probe_at ${man.probe_at} = generated_at`);
+      }
     }
   }
   const stale = docs.filter((d) => d.last_verified && man.probe_at && d.last_verified < man.probe_at);
