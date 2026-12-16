@@ -392,6 +392,37 @@ const keyListeners = new Set<() => void>();
 /* One retry, short backoff. A key request that fails on a flaky phone connection used to leave the
    item ungraded until the reader pressed Check answer again, which reads as the site being broken. */
 const KEY_RETRY_MS = 400;
+/* The account bundle is a separate download that the page starts on load plus idle, and it is what
+   defines window.NurseGulfAuth. A reader who finishes a mock in ninety seconds can beat it, and the
+   key ask that arrives first used to answer "did not arrive" at once - no request, no pending state,
+   nothing to re-ask when the session turned up - so a fast attempt went unmarked. This waits for the
+   bundle, once for the whole page, with a bound, and never sends a request without a token. */
+const AUTH_WAIT_MS = 6000;
+const AUTH_POLL_MS = 250;
+let authWait: Promise<void> | null = null;
+
+function authBundleReady(): boolean {
+  try {
+    const auth = (window as any).NurseGulfAuth;
+    return !!(auth && typeof auth.getSession === 'function');
+  } catch {
+    return false;
+  }
+}
+
+function waitForAuthBundle(): Promise<void> {
+  if (authBundleReady()) return Promise.resolve();
+  if (authWait) return authWait;
+  authWait = new Promise<void>((resolve) => {
+    const started = Date.now();
+    const tick = () => {
+      if (authBundleReady() || Date.now() - started >= AUTH_WAIT_MS) { authWait = null; resolve(); return; }
+      setTimeout(tick, AUTH_POLL_MS);
+    };
+    tick();
+  });
+  return authWait;
+}
 
 export const keyIsLoaded = (id: string) => keyLoaded.has(id);
 /** A key that has been asked for and has not answered yet. Not the same as one that did not arrive:
@@ -451,8 +482,20 @@ export function ensureKey(item: Item): Promise<boolean> {
   if (started) return started;
   const api = KEY_API();
   /* No account, no request. The function refuses anon by design, so calling it signed out buys a
-     401 and nothing else, and the screen that asked then has to explain a failure it created. */
-  if (!api.token) return Promise.resolve(false);
+     401 and nothing else, and the screen that asked then has to explain a failure it created.
+
+     A token that is absent because the account bundle has not landed yet is a different thing from a
+     reader who is not signed in, and it is the one that cost a submitted attempt its whole score: the
+     results screen asked, the bundle was still downloading, every item answered false at once, and
+     nothing asked again. So wait for the bundle - once for the page, bounded, shared by every item
+     that is waiting - and only then decide. A reader whose bundle is already here and who has no
+     session still gets an immediate no, which is the case that must not sit for seconds. */
+  if (!api.token) {
+    if (!authBundleReady()) {
+      return waitForAuthBundle().then(() => (KEY_API().token ? ensureKey(item) : false));
+    }
+    return Promise.resolve(false);
+  }
   const post = () => fetch(api.url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', apikey: api.anon, Authorization: 'Bearer ' + (api.token || api.anon) },

@@ -16,7 +16,7 @@ function BookCard({ b }: { b: Book }) {
     .filter(Boolean) as string[];
   return (
     <article className="books-card">
-      <h3 className="books-title">{b.title}</h3>
+      <h2 className="books-title">{b.title}</h2>
       <p className="books-pub">{b.publisher}</p>
       <p className="books-meta">Edition {b.edition}{b.year ? ` · ${b.year}` : ''} · {b.pages.toLocaleString('en-GB')} pages</p>
       <p className="books-authors">{b.authors}</p>

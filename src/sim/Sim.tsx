@@ -1328,10 +1328,10 @@ export function SimPage({ onLeave }: { onLeave?: () => void } = {}) {
               scrolling body with the button pinned under it: the clinical picture is
               the first thing read, the briefing sits behind a disclosure, and Begin
               is always reachable without a scroll. */}
-          <div className="sim-modal-in sim-mcard">
+          <div className="sim-modal-in sim-mcard" role="region" aria-labelledby="sim-prebrief-title">
             <div className="sim-mscroll">
               <span className="sim-eyebrow">Before you begin</span>
-              <h2>{scenario.title}</h2>
+              <h2 id="sim-prebrief-title">{scenario.title}</h2>
               <p className="sim-lead">{scenario.presentation}</p>
               <dl className="sim-chart">
                 {scenario.chart.map((c) => (<React.Fragment key={c.label}><dt>{c.label}</dt><dd>{c.value}</dd></React.Fragment>))}

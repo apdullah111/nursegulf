@@ -167,7 +167,7 @@ export function Credits() {
             {/* The block's own label already says Photograph or Logo, so a line repeats it only when
                 the block mixes kinds - an interior shot inside a set of photographs. */}
             <p className="credit-what">{c.kind === 'logo' ? 'Logo' : 'Photograph'}</p>
-            <h4 className="credit-who">{c.hospital}</h4>
+            <h3 className="credit-who">{c.hospital}</h3>
             {c.entries.length ? (
               <ul className="credit-sources">
                 {c.entries.map((e, i) => (
@@ -201,7 +201,7 @@ export function Credits() {
         {CITED.map((d) => (
           <li key={d.label + d.url} className="ui-card credit">
             <p className="credit-what">Document</p>
-            <h4 className="credit-who">{d.label}</h4>
+            <h3 className="credit-who">{d.label}</h3>
             <p className="credit-licence">{d.licence}</p>
             <p className="credit-note">Cited by: {d.sets.join(', ')}</p>
             {d.url ? (

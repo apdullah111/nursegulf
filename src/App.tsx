@@ -1670,7 +1670,7 @@ function Learn({ bank, track, go, counts }: any) {
         {sections.map((s: SectionMeta) => (
           <button key={s.id} className="topic" onClick={() => go('learn', s.id)}>
             <div className="top"><div className="ic"><Icon name={s.icon} /></div><span className="tag">{counts.get(s.id) || 0} items</span></div>
-            <div><h3>{s.name}</h3><p>{s.blurb}</p></div>
+            <div><h2>{s.name}</h2><p>{s.blurb}</p></div>
           </button>
         ))}
       </div>
@@ -2288,7 +2288,7 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
         <div className="card pad resume" style={{ marginBottom: 18 }}>
           <div>
             <span className="tag teal">Exam in progress</span>
-            <h3>{resume.title}</h3>
+            <h2>{resume.title}</h2>
           </div>
           <button className="btn p" data-gate="" onClick={() => resumeExam && resumeExam()}>Resume</button>
         </div>
@@ -2318,7 +2318,7 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
                   a sentence goes in the body. */}
               <div className="top"><div className="ic"><IconClock /></div><span className="tag">{loading ? 'Loading…'
                 : `${n} items · ${o.minutes} min`}</span></div>
-              <div><h3>{o.title}</h3><p>{o.blurb}</p>
+              <div><h2>{o.title}</h2><p>{o.blurb}</p>
                 {!loading && splitInTwo(o) && (
                   <p className="note">Two blocks of {Math.ceil(n / 2)}, {Math.round(o.minutes / 2)} minutes each.</p>
                 )}
@@ -2409,7 +2409,7 @@ function Cases({ bank, track, go, startExam, pace, loading }: any) {
       return (
         <>
           {header}
-          <div className="card pad empty"><h3>Loading case studies</h3><p>The case sets are on their way.</p></div>
+          <div className="card pad empty"><h2>Loading case studies</h2><p>The case sets are on their way.</p></div>
         </>
       );
     }
@@ -2472,7 +2472,7 @@ function Cases({ bank, track, go, startExam, pace, loading }: any) {
         {cases.map((c: any) => (
           <button key={c.id} className="topic" onClick={() => setOpen(c.id)}>
             <div className="top"><div className="ic"><IconLayersLinked /></div><span className="tag">{c.items.length} screens</span></div>
-            <div><h3>{c.title}</h3><p className="clamp-3">{clipWords(c.stem, 108)}</p></div>
+            <div><h2>{c.title}</h2><p className="clamp-3">{clipWords(c.stem, 108)}</p></div>
           </button>
         ))}
       </div>

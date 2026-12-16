@@ -177,7 +177,7 @@ function EventCard({ event, onOpen }: { event: EventItem; onOpen: () => void }) 
   return (
     <button className="sch-card" data-browse onClick={onOpen}>
       <div className="sch-card-top">
-        <h3>{event.title}</h3>
+        <h2>{event.title}</h2>
         <span className="tag level">{event.mode === 'online' ? ON : 'In person'}</span>
       </div>
       <div className="sch-card-line">

@@ -63,7 +63,7 @@ export const PracticeSources = () => (
       {PAGES.map((c) => (
         <li key={c.anchor} id={c.anchor} className="ui-card credit">
           <p className="credit-what">Practice question source</p>
-          <h4 className="credit-who">{c.title}</h4>
+          <h3 className="credit-who">{c.title}</h3>
           <p className="credit-licence">{c.creator}</p>
           {c.copyright_notice ? <p className="credit-line">{c.copyright_notice}</p> : null}
           <p className="credit-line">

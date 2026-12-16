@@ -357,7 +357,7 @@ const ReportedQuestions = ({ c }: { c: Collection }) => {
     <div className="iv-asked">
       {groups.map((g, gi) => (
         <div className="iv-asked-g" key={g.title || `group-${gi}`}>
-          {g.title ? <h3 className="iv-asked-h">{g.title}</h3> : null}
+          {g.title ? <h2 className="iv-asked-h">{g.title}</h2> : null}
           <ol className="iv-asked-list">
             {g.questions.map((q, qi) => (
               <li className="iv-asked-q" key={`${gi}-${qi}`}>

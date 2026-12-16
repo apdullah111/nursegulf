@@ -101,7 +101,7 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
 /* .app is a flex column, and a flex item's min-width is auto, so a wide child - the jobs filter row,
    the section tabs - stretched main.wrap to 382px at a 320px viewport while overflow-x:clip hid the
    right 62px with no way to scroll to it. The column is fluid; its children are told so here. */
-main.wrap,.ui-head{min-width:0}
+main.wrap,.ready-wrap,.ui-head{min-width:0}
 /* A route's content arrives after the shell does, and an empty main left the footer sitting in the
    middle of the first screen until it landed: measured on /learn/adult/ at 390 the footer was at
    548px in a 844px viewport for the length of the bank fetch, then dropped to 1633 when the rows
@@ -109,7 +109,7 @@ main.wrap,.ui-head{min-width:0}
    real container keeps the footer below the fold while the page is empty, so the rows arrive without
    moving anything a reader can see. Nothing is lazy-loaded to get this: the content loads exactly
    as it did. */
-main.wrap{min-height:calc(100dvh - 65px)}
+main.wrap,.ready-wrap{min-height:calc(100dvh - 65px)}
 /* The number has to be the header's own height, not a round guess. The first version reserved
    calc(100dvh - var(--nav-h) - 96px), which is 689px on a 390x844 phone against a 75px header, so
    the footer's top started at 764 and its first 80px sat inside the viewport: 80/844 is exactly the
@@ -117,7 +117,7 @@ main.wrap{min-height:calc(100dvh - 65px)}
    strip to be painted and then emptied. /learn/adult/ showed 0.038 on the same rule only because its
    rows arrived before the footer was ever on screen. Reserving the header as well puts the footer at
    the fold instead of across it. Measured header heights: 75px at a phone width, 65px above it. */
-@media (max-width:819px){main.wrap{min-height:calc(100dvh - 75px)}}
+@media (max-width:819px){:is(main.wrap,.ready-wrap){min-height:calc(100dvh - 75px)}}
 @media(min-width:820px){.wrap{padding:40px 28px 56px}}
 
 /* ---------- type ---------- */
@@ -192,7 +192,7 @@ main.wrap{min-height:calc(100dvh - 65px)}
 .topic,.card{min-width:0;max-width:100%}
 .resume{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;min-width:0}
 .topic .ic{width:40px;height:40px;border-radius:var(--r-3);background:var(--teal-soft);color:var(--teal);display:grid;place-items:center}
-.topic h3{font-size:var(--fs-card);margin:0}
+.topic :is(h2,h3){font-size:var(--fs-card);margin:0}
 .topic p{margin:5px 0 0;font-size:var(--fs-small);line-height:1.55;color:var(--ink-2)}
 .tag{flex:none;align-self:flex-start;font:600 var(--fs-micro)/1.35 var(--ff-body);letter-spacing:.06em;text-transform:uppercase;color:var(--c-ink-2);background:var(--c-surface-2);border:1px solid var(--c-line);border-radius:var(--r-pill);padding:5px 10px;white-space:nowrap}
 /* level keeps its own case: PhD, not PHD */
@@ -276,7 +276,7 @@ main.wrap{min-height:calc(100dvh - 65px)}
 /* ---------- empty ---------- */
 .empty{text-align:center;padding:36px 20px}
 .empty .ic{width:54px;height:54px;border-radius:var(--r-4);background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;margin:0 auto 16px}
-.empty h3{font-size:var(--fs-sec);margin-bottom:8px}
+.empty :is(h2,h3){font-size:var(--fs-sec);margin-bottom:8px}
 .empty p{color:var(--ink-2);margin:0 auto 18px;max-width:380px;line-height:1.6;font-size:var(--fs-body)}
 .app-hidden{display:none!important}
 
@@ -359,7 +359,7 @@ header.top .more-btn::after {
 
 /* ---------- resume ---------- */
 .resume{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.resume h3{font-size:var(--fs-card);margin:8px 0 4px}
+.resume :is(h2,h3){font-size:var(--fs-card);margin:8px 0 4px}
 
 /* ---------- study sheet ---------- */
 .back{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--ink-2);font:500 var(--fs-small) 'Inter Variable';cursor:pointer;padding:6px 0;margin-bottom:14px}
@@ -384,7 +384,7 @@ header.top .more-btn::after {
 .iv-app .iv-opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 15px;min-height:54px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:var(--r-3);font:400 var(--fs-body)/1.5 'Inter Variable';color:var(--ink);cursor:pointer;transition:border-color var(--dur-2),background var(--dur-2)}
 .iv-app .iv-opt:hover{border-color:var(--line-strong);background:rgba(255,255,255,.05)}
 .iv-app .iv-opt input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:2px 0 0;border-radius:50%;border:1.5px solid var(--line-strong);flex:none;position:relative;background:none}
-.iv-app .iv-opt input[type='checkbox']{border-radius:var(--r-1)}
+.iv-app .iv-opt input[type='checkbox']{border-radius:2px}
 .iv-app .iv-opt input:checked{background:var(--teal);border-color:var(--teal)}
 .iv-app .iv-opt input:checked::after{content:'';position:absolute;inset:4px;border-radius:50%;background:#04100f}
 .iv-app .iv-opt input[type='checkbox']:checked::after{border-radius:var(--r-1);inset:5px}
@@ -774,7 +774,7 @@ header.top .more-btn::after {
 .sch-card{display:grid;justify-items:stretch;gap:8px;width:100%;text-align:left;padding:16px 18px;border-radius:var(--r-4);background:var(--surface);border:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
 .sch-card:hover{border-color:rgba(45,212,191,.45);background:rgba(255,255,255,.05);transform:translateY(-1px)}
 .sch-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.sch-card h3{font-size:var(--fs-card);line-height:1.3}
+.sch-card :is(h2,h3){font-size:var(--fs-card);line-height:1.3}
 .sch-inst{margin:0;font-size:var(--fs-small);line-height:1.5;color:var(--ink-3)}
 .sch-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:var(--fs-small);color:var(--ink-2)}
 .sch-where{font-weight:600}
@@ -853,7 +853,7 @@ header.top .more-btn::after {
 /* a card never widens the page: a long tag, a long fee line or a long word wraps instead */
 .sch-card{min-width:0;max-width:100%}
 .sch-card-top,.sch-card-line,.sch-card-badges{min-width:0}
-.sch-card h3,.sch-card .sch-where{overflow-wrap:anywhere}
+.sch-card :is(h2,h3),.sch-card .sch-where{overflow-wrap:anywhere}
 .sch-card .tag{white-space:normal;max-width:100%;text-align:start}
 /* the card's key line never grows past two lines, whatever the file put in it; the detail shows it whole */
 .sch-key{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-align:start}

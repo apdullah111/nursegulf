@@ -412,7 +412,7 @@ export function cardCreditsHtml(blocks) {
       : '<p class="credit-line credit-unrecorded">' + esc(c.note) + '</p>';
     return '<li class="ui-card credit" data-credit-card="' + esc(c.kind) + '" data-credit-collection="' + esc(c.collection) + '">'
       + '<p class="credit-what">' + label + '</p>'
-      + '<h4 class="credit-who">' + esc(c.hospital) + '</h4>'
+      + '<h3 class="credit-who">' + esc(c.hospital) + '</h3>'
       + body
       + '</li>';
   }).join('');
