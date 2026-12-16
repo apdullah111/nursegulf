@@ -87,8 +87,19 @@ jobs:
           git config user.email deploy@nursegulf.invalid
           git config user.name 'NurseGulf deploy lane'
           git add a11y
-          git diff --cached --quiet || git commit -m "a11y: the sweep's numbers"
-          git push origin HEAD:source
+          git diff --cached --quiet && exit 0
+          git commit -m "a11y: the sweep's numbers"
+          # Other lanes commit to source while a sweep runs - the first CI run of this workflow lost
+          # its push to exactly that race and reported only "exit code 1". Rebase onto whatever
+          # landed and try again, five times, before calling it a failure.
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:source; then exit 0; fi
+            echo "a11y: push rejected (attempt $attempt), rebasing on source"
+            git fetch -q origin source
+            git rebase origin/source || { git rebase --abort; exit 1; }
+          done
+          echo "a11y: could not push the numbers after 5 attempts"
+          exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
