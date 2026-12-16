@@ -163,6 +163,12 @@ jobs:
             # documents/build.py back over source's copy ten seconds after a sweep that needed the
             # patched one, and reverted two patches with it. Source owns the build programs; main owns
             # the files the sweep writes.
+            # public/ is what ships, and the collector's working state is not something a reader is
+            # served: on 16 December the cache alone was 372 files and 176 MB in the published tree,
+            # including the fetched bodies of the documents it watches, all reachable under
+            # /documents/cache/, and state.json (the per-document etags and statuses) and log.jsonl
+            # (the change history) answered 200 beside it. All of it stays in documents/, where the
+            # collector writes and reads it.
             rsync -a --exclude='*.py' --exclude='cache/' --exclude='state.json' --exclude='log.jsonl' documents/ "/tmp/carry-$branch/public/documents/"
             if [ -d "/tmp/carry-$branch/documents" ]; then rsync -a --exclude='*.py' documents/ "/tmp/carry-$branch/documents/"; fi
             local here; here=$(pwd)
