@@ -1,0 +1,668 @@
+{
+ "generated": "2026-12-16T12:09:35.029Z",
+ "base": "https://nursegulf.pages.dev",
+ "viewport": "1280x800",
+ "count": 55,
+ "nodes": [
+  {
+   "url": "https://nursegulf.pages.dev/books/",
+   "rule": "heading-order",
+   "impact": "moderate",
+   "target": [
+    "article[data-rv=\"in\"]:nth-child(1) > h3"
+   ],
+   "html": "<h3 class=\"books-title\">Anatomy, Physiology and Medical Language</h3>",
+   "opacity": "1",
+   "reveal": "in",
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cases/",
+   "rule": "heading-order",
+   "impact": "moderate",
+   "target": [
+    ".topic:nth-child(1) > div:nth-child(2) > h3"
+   ],
+   "html": "<h3>Acute exacerbation of COPD</h3>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cases/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-stage"
+   ],
+   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cases/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-hint"
+   ],
+   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
+   "opacity": "0",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/courses/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-stage"
+   ],
+   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/courses/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-hint"
+   ],
+   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
+   "opacity": "0",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/credits/",
+   "rule": "heading-order",
+   "impact": "moderate",
+   "target": [
+    "li[data-credit-collection=\"magdi-yacoub\"][data-credit-card=\"photograph\"][data-rv=\"in\"] > h4"
+   ],
+   "html": "<h4 class=\"credit-who\">Aswan Heart Centre — Magdi Yacoub Foundation</h4>",
+   "opacity": "1",
+   "reveal": "in",
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/credits/",
+   "rule": "heading-order",
+   "impact": "moderate",
+   "target": [
+    "#ncbi-nlm-nih-gov-books-nbk430773 > h4"
+   ],
+   "html": "<h4 class=\"credit-who\">Thermal Burns</h4>",
+   "opacity": "1",
+   "reveal": "in",
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/credits/",
+   "rule": "heading-order",
+   "impact": "moderate",
+   "target": [
+    ".credit-list:nth-child(11) > .ui-card.credit[data-rv=\"in\"]:nth-child(1) > h4"
+   ],
+   "html": "<h4 class=\"credit-who\">Al Nas Hospital careers page and job ads; read 8 Dec 2026 (careers page, no reuse terms stated)</h4>",
+   "opacity": "1",
+   "reveal": "in",
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cv/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-stage"
+   ],
+   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cv/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-hint"
+   ],
+   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
+   "opacity": "0",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/documents/",
+   "rule": "heading-order",
+   "impact": "moderate",
+   "target": [
+    "#d-in-delhi-metro-step-free-access > h4"
+   ],
+   "html": "<h4 class=\"doc-title\">Delhi Metro step-free access: lifts and gates station by station</h4>",
+   "opacity": "1",
+   "reveal": "in",
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/documents/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-stage"
+   ],
+   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/documents/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-hint"
+   ],
+   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
+   "opacity": "0",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/events/",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "target": [
+    ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(3) > .sch-card-top > h3"
+   ],
+   "html": "<h3>Learn With Nurses webinar series</h3>",
+   "opacity": "1",
+   "reveal": "in",
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/events/",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "target": [
+    ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(3) > .sch-card-top > .level.tag"
+   ],
+   "html": "<span class=\"tag level\">Online</span>",
+   "opacity": "1",
+   "reveal": "in",
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/events/",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "target": [
+    ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(3) > .sch-card-line > .sch-where"
+   ],
+   "html": "<span class=\"sch-where\">Learn With Nurses (LWN), United Kingdom</span>",
+   "opacity": "1",
+   "reveal": "in",
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/events/",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "target": [
+    ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(3) > .sch-card-line > .level.tag"
+   ],
+   "html": "<span class=\"tag level\">United Kingdom</span>",
+   "opacity": "1",
+   "reveal": "in",
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/events/",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "target": [
+    ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(3) > .sch-card-badges > .fee.tag"
+   ],
+   "html": "<span class=\"tag fee\">Free</span>",
+   "opacity": "1",
+   "reveal": "in",
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/events/",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "target": [
+    ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(3) > .sch-dead.date"
+   ],
+   "html": "<span class=\"sch-dead date\">",
+   "opacity": "1",
+   "reveal": "in",
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/events/",
+   "rule": "heading-order",
+   "impact": "moderate",
+   "target": [
+    ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(1) > .sch-card-top > h3"
+   ],
+   "html": "<h3>Contemporary Mental Health and Holistic Nursing Care webinar series</h3>",
+   "opacity": "1",
+   "reveal": "in",
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/forms/",
+   "rule": "heading-order",
+   "impact": "moderate",
+   "target": [
+    ".fg-notice:nth-child(1) > h4"
+   ],
+   "html": "<h4>Prometric does not sell test preparation or practice content</h4>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/forms/",
+   "rule": "landmark-one-main",
+   "impact": "moderate",
+   "target": [
+    "html"
+   ],
+   "html": "<html lang=\"en\">",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/forms/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    "#snle"
+   ],
+   "html": "<section class=\"pw-sec\" id=\"snle\">",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/forms/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    "#nclex"
+   ],
+   "html": "<section class=\"pw-sec\" id=\"nclex\">",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/forms/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    "#warnings"
+   ],
+   "html": "<section class=\"pw-sec\" id=\"warnings\">",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/forms/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    "#changes"
+   ],
+   "html": "<section class=\"pw-sec\" id=\"changes\">",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/forms/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".pw-note-block"
+   ],
+   "html": "<p class=\"pw-note-block\">",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-stage"
+   ],
+   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-hint"
+   ],
+   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
+   "opacity": "0",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-stage"
+   ],
+   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-hint"
+   ],
+   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
+   "opacity": "0",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/general/",
+   "rule": "heading-order",
+   "impact": "moderate",
+   "target": [
+    ".iv-asked-g:nth-child(1) > .iv-asked-h"
+   ],
+   "html": "<h3 class=\"iv-asked-h\">Patient safety</h3>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/licensing/",
+   "rule": "heading-order",
+   "impact": "moderate",
+   "target": [
+    ".iv-asked-g:nth-child(1) > h3"
+   ],
+   "html": "<h3 class=\"iv-asked-h\">Saudi Arabia</h3>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/learn/",
+   "rule": "heading-order",
+   "impact": "moderate",
+   "target": [
+    "main > .grid-t > .topic:nth-child(1) > div:nth-child(2) > h3"
+   ],
+   "html": "<h3>Adult nursing</h3>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/learn/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-stage"
+   ],
+   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/learn/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-hint"
+   ],
+   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
+   "opacity": "0",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/mock/",
+   "rule": "heading-order",
+   "impact": "moderate",
+   "target": [
+    ".topic:nth-child(1) > div:nth-child(2) > h3"
+   ],
+   "html": "<h3>Quick mock</h3>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/mock/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-stage"
+   ],
+   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/mock/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-hint"
+   ],
+   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
+   "opacity": "0",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/pathways/",
+   "rule": "heading-order",
+   "impact": "moderate",
+   "target": [
+    "ol > li:nth-child(1) > div > h3"
+   ],
+   "html": "<h3>The Egyptian licence and the paper behind it</h3>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/pathways/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-stage"
+   ],
+   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/pathways/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-hint"
+   ],
+   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
+   "opacity": "0",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/plan/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-stage"
+   ],
+   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/plan/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-hint"
+   ],
+   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
+   "opacity": "0",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/practice/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-stage"
+   ],
+   "html": "<div class=\"ngi-stage\">\n    <p class=\"ngi-sign\"><span class=\"ngi-eyebrow\">This website was designed by</span> <b>Abdullah Hassan</b>,<br class=\"ngi-br\"> a nursing student at the Egyptian Chinese University.</p>\n  </div>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/practice/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".ngi-hint"
+   ],
+   "html": "<div class=\"ngi-hint\">tap anywhere to skip</div>",
+   "opacity": "0",
+   "reveal": null,
+   "inIntro": true
+  },
+  {
+   "url": "https://nursegulf.pages.dev/ready/",
+   "rule": "landmark-main-is-top-level",
+   "impact": "moderate",
+   "target": [
+    "main > main"
+   ],
+   "html": "<main class=\"wrap\">",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/ready/",
+   "rule": "landmark-no-duplicate-main",
+   "impact": "moderate",
+   "target": [
+    ".app > main"
+   ],
+   "html": "<main class=\"wrap\">",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/ready/",
+   "rule": "landmark-unique",
+   "impact": "moderate",
+   "target": [
+    ".app > main"
+   ],
+   "html": "<main class=\"wrap\">",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/sim/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".sim-mscroll > .sim-eyebrow"
+   ],
+   "html": "<span class=\"sim-eyebrow\">Before you begin</span>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/sim/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".sim-mscroll > h2"
+   ],
+   "html": "<h2>Septic shock from pneumonia</h2>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/sim/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".sim-lead"
+   ],
+   "html": "<p class=\"sim-lead\">Hot, clammy, confused. Breathing fast and shallow, speaking in short phrases. Blood pressure has fallen over the last hour.</p>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/sim/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    "dl"
+   ],
+   "html": "<dl class=\"sim-chart\"><dt>Temp</dt><dd>38.9 °C</dd><dt>Lactate</dt><dd>3.8 mmol/L</dd><dt>Urine</dt><dd>15 mL in 2 h</dd><dt>O₂</dt><dd>Nasal cannula 4 L/min</dd><dt>Art line</dt><dd>Radial, in situ</dd></dl>",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/sim/",
+   "rule": "region",
+   "impact": "moderate",
+   "target": [
+    ".sim-clock"
+   ],
+   "html": "<p class=\"sim-clock\">",
+   "opacity": "1",
+   "reveal": null,
+   "inIntro": false
+  }
+ ]
+}

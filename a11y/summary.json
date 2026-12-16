@@ -10,13 +10,13 @@
   },
   "serious": {
    "violations": 1,
-   "nodes": 21,
+   "nodes": 6,
    "pages": 1
   },
   "moderate": {
    "violations": 28,
    "nodes": 49,
-   "pages": 18
+   "pages": 19
   },
   "minor": {
    "violations": 0,
@@ -43,12 +43,12 @@
     "RGAA-3.2.1"
    ],
    "pages": 1,
-   "nodes": 21,
+   "nodes": 6,
    "sampleTargets": [
     {
-     "url": "https://nursegulf.pages.dev/scholarships/",
+     "url": "https://nursegulf.pages.dev/events/",
      "target": [
-      "section:nth-child(6) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-top > h3"
+      ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(3) > .sch-card-top > h3"
      ]
     }
    ]
@@ -68,13 +68,13 @@
    "nodes": 32,
    "sampleTargets": [
     {
-     "url": "https://nursegulf.pages.dev/books/",
+     "url": "https://nursegulf.pages.dev/cases/",
      "target": [
       ".ngi-stage"
      ]
     },
     {
-     "url": "https://nursegulf.pages.dev/cases/",
+     "url": "https://nursegulf.pages.dev/courses/",
      "target": [
       ".ngi-stage"
      ]
@@ -226,15 +226,17 @@
  ],
  "worstPages": [
   {
-   "url": "https://nursegulf.pages.dev/scholarships/",
-   "score": 63,
+   "url": "https://nursegulf.pages.dev/events/",
+   "score": 20,
    "counts": {
-    "serious": 21
+    "serious": 6,
+    "moderate": 1
    },
    "rules": [
-    "color-contrast(21)"
+    "color-contrast(6)",
+    "heading-order(1)"
    ],
-   "title": "Nursing scholarships and funding · NurseGulf",
+   "title": "Nursing events and exam sittings · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -265,21 +267,6 @@
     "region(5)"
    ],
    "title": "ICU simulator: a virtual patient in the bed · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/books/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "heading-order(1)",
-    "region(2)"
-   ],
-   "title": "Nursing textbooks, free to download · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -390,6 +377,20 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/courses/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "Nursing courses and continuing education · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/cv/",
    "score": 4,
    "counts": {
@@ -460,7 +461,7 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/events/",
+   "url": "https://nursegulf.pages.dev/books/",
    "score": 2,
    "counts": {
     "moderate": 1
@@ -468,7 +469,7 @@
    "rules": [
     "heading-order(1)"
    ],
-   "title": "Nursing events and exam sittings · NurseGulf",
+   "title": "Nursing textbooks, free to download · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -507,16 +508,6 @@
    "counts": {},
    "rules": [],
    "title": "About Abdullah Hassan · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/courses/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Nursing courses and continuing education · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -560,19 +551,31 @@
    "lang": "en",
    "h1Count": 1,
    "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/acyclovir",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Aciclovir IV: 10 mg/kg for encephalitis and the one hour infusion · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
   }
  ],
  "pages": [
   {
-   "url": "https://nursegulf.pages.dev/scholarships/",
-   "score": 63,
+   "url": "https://nursegulf.pages.dev/events/",
+   "score": 20,
    "counts": {
-    "serious": 21
+    "serious": 6,
+    "moderate": 1
    },
    "rules": [
-    "color-contrast(21)"
+    "color-contrast(6)",
+    "heading-order(1)"
    ],
-   "title": "Nursing scholarships and funding · NurseGulf",
+   "title": "Nursing events and exam sittings · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -603,21 +606,6 @@
     "region(5)"
    ],
    "title": "ICU simulator: a virtual patient in the bed · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/books/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "heading-order(1)",
-    "region(2)"
-   ],
-   "title": "Nursing textbooks, free to download · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -728,6 +716,20 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/courses/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "Nursing courses and continuing education · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/cv/",
    "score": 4,
    "counts": {
@@ -798,7 +800,7 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/events/",
+   "url": "https://nursegulf.pages.dev/books/",
    "score": 2,
    "counts": {
     "moderate": 1
@@ -806,7 +808,7 @@
    "rules": [
     "heading-order(1)"
    ],
-   "title": "Nursing events and exam sittings · NurseGulf",
+   "title": "Nursing textbooks, free to download · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -845,16 +847,6 @@
    "counts": {},
    "rules": [],
    "title": "About Abdullah Hassan · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/courses/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Nursing courses and continuing education · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -3125,6 +3117,16 @@
    "counts": {},
    "rules": [],
    "title": "Safety and Infection Prevention and Control practice questions · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/scholarships/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200

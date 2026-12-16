@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-16T11:55:50.841Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-16T12:08:37.510Z
 
 Pages audited: **124** (failed to load: 0)
 
@@ -10,7 +10,7 @@ Pages audited: **124** (failed to load: 0)
 |---|---|---|---|
 | critical | 0 | 0 | 0 |
 | serious | 0 | 0 | 0 |
-| moderate | 14 | 25 | 9 |
+| moderate | 14 | 25 | 10 |
 | minor | 0 | 0 | 0 |
 
 ## 2. Violations by rule
@@ -26,13 +26,13 @@ Pages audited: **124** (failed to load: 0)
 - **https://nursegulf.pages.dev/forms/** — score 14 — heading-order(1), landmark-one-main(1), region(5)
 - **https://nursegulf.pages.dev/documents/** — score 6 — heading-order(1), region(2)
 - **https://nursegulf.pages.dev/learn/** — score 6 — heading-order(1), region(2)
-- **https://nursegulf.pages.dev/books/** — score 6 — heading-order(1), region(2)
 - **https://nursegulf.pages.dev/** — score 4 — region(2)
-- **https://nursegulf.pages.dev/plan/** — score 4 — region(2)
 - **https://nursegulf.pages.dev/practice/** — score 4 — region(2)
+- **https://nursegulf.pages.dev/plan/** — score 4 — region(2)
+- **https://nursegulf.pages.dev/courses/** — score 4 — region(2)
 - **https://nursegulf.pages.dev/cv/** — score 4 — region(2)
 - **https://nursegulf.pages.dev/interview/general/** — score 2 — heading-order(1)
-- **https://nursegulf.pages.dev/interview/taiba-hospital/** — score 0 — 
+- **https://nursegulf.pages.dev/books/** — score 2 — heading-order(1)
 
 ## Page facts (language, title, headings)
 
