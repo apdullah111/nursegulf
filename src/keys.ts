@@ -10,7 +10,7 @@
  * correctIndices, the explanations or the matrix rows keeps working unchanged.
  */
 import { useEffect, useReducer } from 'react';
-import { Item, ensureKey, keyMissing, onKeyReady } from './bank';
+import { Item, ensureKey, keyMissing, onAuthArrived, onKeyReady } from './bank';
 
 /** Loads the keys for the items on screen and re-renders when they arrive.
  *
@@ -29,11 +29,16 @@ export function useItemKeys(items: (Item | null | undefined)[]): number {
      It has to change in both directions: a key arriving must re-run it too, or a swap that happens
      after the keys land leaves the effect stale the other way round. Do not simplify this back to
      the id list. */
+  const [authEpoch, bumpAuth] = useReducer((n: number) => n + 1, 0);
   const ids = items
     .filter(Boolean)
     .map((i) => (i as Item).id + (keyMissing(i as Item) ? '·0' : '·1'))
-    .join('|');
+    .join('|') + '·' + authEpoch;
   useEffect(() => onKeyReady(() => bump()), []);
+  /* A session that arrives after the wait expired. It is in the dependency for the same reason the
+     flags are: the objects on screen have not changed, so nothing else would make the effect run
+     again and re-ask them. onAuthArrived fires at most once per page, so this is one round. */
+  useEffect(() => onAuthArrived(() => bumpAuth()), []);
   useEffect(() => {
     items.forEach((it) => { if (it) ensureKey(it); });
     /* ids is the dependency: the same items re-rendered must not refetch */
