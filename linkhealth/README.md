@@ -26,6 +26,9 @@ Wired into the existing refresh: `python3 jobs/build.py liveness` runs the jobs 
 this checker, and `jobs/build.py emit` then drops the rows it has removed. For the other
 three feeds, run `--feed courses,events,scholarships` in the same refresh, before the push.
 
+That builder lives on the `feed` branch only (jobs/RUNBOOK.md section 5); this branch carries
+no jobs builder, so the command above is not runnable from a checkout of `main`.
+
 ## What counts as what
 
 Every reading becomes one of four verdicts. Only one of them can ever remove a record.
