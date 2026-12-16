@@ -14,8 +14,8 @@
    "pages": 0
   },
   "moderate": {
-   "violations": 28,
-   "nodes": 51,
+   "violations": 26,
+   "nodes": 45,
    "pages": 18
   },
   "minor": {
@@ -36,17 +36,11 @@
     "RGAAv4",
     "RGAA-9.2.1"
    ],
-   "pages": 13,
-   "nodes": 34,
+   "pages": 11,
+   "nodes": 28,
    "sampleTargets": [
     {
      "url": "https://nursegulf.pages.dev/books/",
-     "target": [
-      ".ngi-stage"
-     ]
-    },
-    {
-     "url": "https://nursegulf.pages.dev/cases/",
      "target": [
       ".ngi-stage"
      ]
@@ -64,7 +58,13 @@
      ]
     },
     {
-     "url": "https://nursegulf.pages.dev/events/",
+     "url": "https://nursegulf.pages.dev/forms/",
+     "target": [
+      "#snle"
+     ]
+    },
+    {
+     "url": "https://nursegulf.pages.dev/",
      "target": [
       ".ngi-stage"
      ]
@@ -214,20 +214,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/sim/",
-   "score": 14,
-   "counts": {
-    "moderate": 7
-   },
-   "rules": [
-    "region(7)"
-   ],
-   "title": "ICU simulator: a virtual patient in the bed · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/ready/",
    "score": 10,
    "counts": {
@@ -245,6 +231,20 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/sim/",
+   "score": 10,
+   "counts": {
+    "moderate": 5
+   },
+   "rules": [
+    "region(5)"
+   ],
+   "title": "ICU simulator: a virtual patient in the bed · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/books/",
    "score": 6,
    "counts": {
@@ -255,21 +255,6 @@
     "region(2)"
    ],
    "title": "Nursing textbooks, free to download · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/cases/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "heading-order(1)",
-    "region(2)"
-   ],
-   "title": "Case studies: clinical judgment in six steps · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -299,21 +284,6 @@
     "region(2)"
    ],
    "title": "Official forms and documents by country · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/events/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "heading-order(1)",
-    "region(2)"
-   ],
-   "title": "Nursing events and exam sittings · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -376,20 +346,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/plan/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Build your plan: three answers, one ordered route · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/practice/",
    "score": 4,
    "counts": {
@@ -399,6 +355,48 @@
     "region(2)"
    ],
    "title": "Practice questions with a rationale for every option · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/scholarships/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "Nursing scholarships and funding · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cases/",
+   "score": 2,
+   "counts": {
+    "moderate": 1
+   },
+   "rules": [
+    "heading-order(1)"
+   ],
+   "title": "Case studies: clinical judgment in six steps · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/events/",
+   "score": 2,
+   "counts": {
+    "moderate": 1
+   },
+   "rules": [
+    "heading-order(1)"
+   ],
+   "title": "Nursing events and exam sittings · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -548,20 +546,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/sim/",
-   "score": 14,
-   "counts": {
-    "moderate": 7
-   },
-   "rules": [
-    "region(7)"
-   ],
-   "title": "ICU simulator: a virtual patient in the bed · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/ready/",
    "score": 10,
    "counts": {
@@ -579,6 +563,20 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/sim/",
+   "score": 10,
+   "counts": {
+    "moderate": 5
+   },
+   "rules": [
+    "region(5)"
+   ],
+   "title": "ICU simulator: a virtual patient in the bed · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/books/",
    "score": 6,
    "counts": {
@@ -589,21 +587,6 @@
     "region(2)"
    ],
    "title": "Nursing textbooks, free to download · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/cases/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "heading-order(1)",
-    "region(2)"
-   ],
-   "title": "Case studies: clinical judgment in six steps · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -633,21 +616,6 @@
     "region(2)"
    ],
    "title": "Official forms and documents by country · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/events/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "heading-order(1)",
-    "region(2)"
-   ],
-   "title": "Nursing events and exam sittings · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -710,20 +678,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/plan/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Build your plan: three answers, one ordered route · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/practice/",
    "score": 4,
    "counts": {
@@ -733,6 +687,48 @@
     "region(2)"
    ],
    "title": "Practice questions with a rationale for every option · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/scholarships/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "Nursing scholarships and funding · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cases/",
+   "score": 2,
+   "counts": {
+    "moderate": 1
+   },
+   "rules": [
+    "heading-order(1)"
+   ],
+   "title": "Case studies: clinical judgment in six steps · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/events/",
+   "score": 2,
+   "counts": {
+    "moderate": 1
+   },
+   "rules": [
+    "heading-order(1)"
+   ],
+   "title": "Nursing events and exam sittings · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -2964,6 +2960,16 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/plan/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Build your plan: three answers, one ordered route · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/practice/adult/",
    "score": 0,
    "counts": {},
@@ -3079,16 +3085,6 @@
    "counts": {},
    "rules": [],
    "title": "Safety and Infection Prevention and Control practice questions · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/scholarships/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
