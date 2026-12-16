@@ -163,7 +163,7 @@ jobs:
             # documents/build.py back over source's copy ten seconds after a sweep that needed the
             # patched one, and reverted two patches with it. Source owns the build programs; main owns
             # the files the sweep writes.
-            rsync -a --exclude='*.py' documents/ "/tmp/carry-$branch/public/documents/"
+            rsync -a --exclude='*.py' --exclude='cache/' --exclude='state.json' --exclude='log.jsonl' documents/ "/tmp/carry-$branch/public/documents/"
             if [ -d "/tmp/carry-$branch/documents" ]; then rsync -a --exclude='*.py' documents/ "/tmp/carry-$branch/documents/"; fi
             local here; here=$(pwd)
             cd "/tmp/carry-$branch" || return 1
