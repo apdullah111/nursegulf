@@ -23,7 +23,7 @@
    "paths": [
     "forms/build.py"
    ],
-   "sha256": "a36d3d60925d5d42b3cae3914506344bf52dfb25c4cbebd55857e6097255acae",
+   "sha256": "e543bea79d4be08a827727976dfa52e4eecd50f030e068d30d0297994daf2b68",
    "why": "main's copy is the one that produces the served /forms/ page, because the collector runs on main and the carry brings it into every build tree. Source's copy only ever affected what CI built, and on 15 December it still carried the 're-checked every five hours' sentence with a manifest a day old, so CI built a page that promised a cadence it could not meet and the page-claims guard refused it. main is authoritative; source mirrors it."
   },
   {
