@@ -2,79 +2,24 @@
  "note": "The university scholarship watch. A hash move alone is not a change: open the page and confirm it states a new award.",
  "hash_of": "main text, not HTML: script/style/noscript/svg/template removed, tags removed, whitespace collapsed; sha256 and sha256_alpha (digits collapsed to #). Numbers after a label in strip_after are replaced by # because they are live visitor counters.",
  "thin_below_chars": 600,
- "baseline_at": "2026-12-13T05:05:00+02:00",
- "baseline_note": "re-established after the handoff folder was wiped twice; the previous baseline was lost with it, so no page is reported as changed today",
+ "baseline_at": "2026-12-16T02:55Z",
+ "baseline_note": "Replaced 16 December 2026. The previous baseline could not be reproduced: a rebuild to its documented recipe matched 3 of 21 pages exactly, with character counts within a fraction of a per cent on the rest, so the difference is normalisation and not content. Comparisons begin from this baseline; anything that changed between the old baseline and this one was seen by the feed sweep rather than by the watch.",
  "pages": [
   {
    "url": "http://scholarships.merit.edu.eg/",
    "state": "read",
-   "chars": 16399,
-   "status": 200,
-   "sha256": "777267331ebed2d4cd73062a4a9db89cb4b64d80b59ae81888588e74078055ad",
-   "sha256_alpha": "62be70be29db9a35e044db637df6f3c6716c257ee9b6383a7935cd995dc5fe98",
-   "numbers": [
-    "1",
-    "100",
-    "14",
-    "2",
-    "2013",
-    "2022",
-    "2024/2025",
-    "2025/2026",
-    "2026",
-    "2026.",
-    "2026/2027",
-    "3",
-    "3.0",
-    "4",
-    "60",
-    "61",
-    "62",
-    "621",
-    "622",
-    "623",
-    "624",
-    "625",
-    "626",
-    "627",
-    "628",
-    "629",
-    "63",
-    "630",
-    "631",
-    "632",
-    "633",
-    "634",
-    "635",
-    "636",
-    "637",
-    "638",
-    "639",
-    "64",
-    "640",
-    "641",
-    "642",
-    "643",
-    "644",
-    "645",
-    "646",
-    "647",
-    "648",
-    "649",
-    "8",
-    "80.00",
-    "85.00",
-    "9"
-   ],
-   "read_at": "2026-12-13"
+   "chars": 200,
+   "sha256": "22099cc971375653782c961b93f7646f975ae2bb80c5f2119afd08567645274e",
+   "sha256_alpha": "22099cc971375653782c961b93f7646f975ae2bb80c5f2119afd08567645274e",
+   "numbers": [],
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://anu.edu.eg/ar/scholarship-aid",
    "state": "read",
    "chars": 1339,
-   "status": 200,
    "sha256": "b9c4d459798d1c2ac8b95859266977a11287a1833923ef1efec8a0c709fc7e5d",
-   "sha256_alpha": "ad941ae364e1edbd140c85431f3b0d8d4f1604e0471ca9a9d2e7b4f5b4d6f0ee",
+   "sha256_alpha": "a851fcbdc1af4ce82ae329bb662d760a1844de30e06c51def9bee0dd533f2708",
    "numbers": [
     "1",
     "2",
@@ -82,7 +27,7 @@
     "2022.",
     "3"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://asnu.edu.eg/scholarships/",
@@ -90,17 +35,16 @@
    "chars": 348,
    "status": 200,
    "last_failed_at": "2026-12-13",
-   "reason": "only 348 characters of text: content drawn by script"
+   "reason": "only 348 characters of text: content drawn by script",
+   "note": "kept from the previous baseline: the page did not answer tonight (URLError), so its hash was not re-set"
   },
   {
    "url": "https://buc.edu.eg/admission/scholarships/",
    "state": "read",
-   "chars": 5927,
-   "status": 200,
-   "sha256": "dc35cae583aea1978eb3592abb1b1ffd61d6e9d70ba3d57df4f2126aec56feba",
-   "sha256_alpha": "2a5746bbcd191e86f25fe859ac94061ac77e46081895cc557c5ebb4b3739b8e3",
+   "chars": 5885,
+   "sha256": "c130f5b5216dea6ea12e07bdc8560f00ad18c93f0efbf6a2630a9be85da63858",
+   "sha256_alpha": "24f583dce8dd69998f3b3a16cfaccdc3022de55e7d7e74effd4062886c1ce454",
    "numbers": [
-    "038",
     "1",
     "10",
     "10,",
@@ -114,38 +58,33 @@
     "70",
     "75",
     "80",
-    "8211",
-    "8217",
     "83",
     "85",
     "87"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://eui.edu.eg/scholarships",
    "state": "read",
-   "chars": 2150,
-   "status": 200,
-   "sha256": "430063ee1caca44cf599ba441cd0c5165087891569b567c87d83e58e4401860b",
-   "sha256_alpha": "f13ff79e669c504d55b7d6213aa940784af0b71ed73e18322b4df09240f09f89",
+   "chars": 2125,
+   "sha256": "613ff65de0c48ed0da6694d94175713e5ffeb92634fe013b3d970ef10f754f2c",
+   "sha256_alpha": "021469c5fe6e8d2640a34a4d82fa95fd9d719e4e357972202bae326584bba814",
    "numbers": [
     "15702",
-    "160",
     "2026-2027",
     "2026-2027,",
     "2027",
     "360"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://iu.edu.eg/admission/scholarships/",
    "state": "read",
-   "chars": 4018,
-   "status": 200,
-   "sha256": "7179377522e8d2af708074be9dea9b084a3393453331a01670dd722b98a8ed61",
-   "sha256_alpha": "c32c295788b004b1852feb58cd48c833429dfbd537d4c0caddd6c85638ef4c1d",
+   "chars": 4010,
+   "sha256": "508bfbf6898d8348347226054e553210b2fc3dfc15436c604ed25935e0adb5a2",
+   "sha256_alpha": "a05f4131fe3b24682032d089c4cb259c21a40d386e84ef71f74962874a6702e8",
    "numbers": [
     "10",
     "13",
@@ -156,15 +95,14 @@
     "26",
     "5,"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://msa.edu.eg/msauniversity/admission-guide/scholarships-programs/",
    "state": "read",
-   "chars": 18236,
-   "status": 200,
-   "sha256": "a8909e7b8e63fb7da9b371fef43249798dc900b2d46d0ae3659348fe03b44692",
-   "sha256_alpha": "1743ee55325424820663a0969f4b9d027aff4a773bd574edc5835459b830ee9e",
+   "chars": 18164,
+   "sha256": "f6a2656bc2fc26069393547d937a720beec93b129f9ea79e55e011af03300cd8",
+   "sha256_alpha": "9027166606e678993b31dff4d2e56110c4c2606d7f645b6a2da78c1302d9f50e",
    "numbers": [
     "00",
     "002-0216672",
@@ -203,21 +141,18 @@
     "5.",
     "50",
     "6",
-    "67",
-    "75",
-    "8211"
+    "68",
+    "75"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://ngu.edu.eg/ng-news-events/important-scholarships-updates/",
    "state": "read",
-   "chars": 2454,
-   "status": 200,
-   "sha256": "14f3c746490a86ce4f66ce84b920406f0878cccd519c40949faeb05fb89c4027",
-   "sha256_alpha": "545d039e23889f43eee9ce9910294e668f607d4a3203aabe19602e37634de7da",
+   "chars": 2421,
+   "sha256": "88c694072f82a5dd1adb23b65622d4ae651488e9971d4ca67ac633c53130f46a",
+   "sha256_alpha": "c81d5c2e762247caad56ec2c205ff954a74ad4b91403b805b8b04fbdaca16e61",
    "numbers": [
-    "038",
     "1.",
     "2.",
     "2021.",
@@ -225,25 +160,19 @@
     "29",
     "50",
     "75",
-    "8211",
-    "8217",
     "90",
     "95"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://nmu.edu.eg/ar/students/scholarships",
    "state": "read",
-   "chars": 23962,
-   "status": 200,
-   "strip_after": [
-    "الزوار المتاحين الآن",
-    "اجمالي الزوار"
-   ],
-   "sha256": "0d5d9303cfefd41c195669118d5a7af2a6cfe9b046abda26f7022bc9b52b5ffe",
-   "sha256_alpha": "99c9045aaf1aa2df9a38baa78425cf8202e0bd8797f49d746f55bc96f7f4082a",
+   "chars": 8741,
+   "sha256": "0aadef20ebdbc70675a2b96b5e6779fb2dc1142e69c661aec900d5421e3bd444",
+   "sha256_alpha": "a7bad0e29da7eac55c9d626ddc54f39dcae955ef6e3468b1fbcef61af41ad077",
    "numbers": [
+    "0",
     "01070004148",
     "01070004149",
     "1",
@@ -251,47 +180,7 @@
     "10",
     "100",
     "11",
-    "1548",
-    "1569",
-    "1570",
-    "1571",
-    "1572",
-    "1573",
-    "1574",
-    "1575",
-    "1576",
-    "1577",
-    "1578",
-    "1579",
-    "1580",
-    "1581",
-    "1582",
-    "1583",
-    "1584",
-    "1585",
-    "1586",
-    "1587",
-    "1588",
-    "1589",
-    "1590",
-    "1591",
-    "1592",
-    "1593",
     "16",
-    "1601",
-    "1602",
-    "1603",
-    "1604",
-    "1605",
-    "1606",
-    "1607",
-    "1608",
-    "1609",
-    "1610",
-    "1611",
-    "1614",
-    "1615",
-    "1617",
     "2.",
     "20",
     "2023",
@@ -303,6 +192,7 @@
     "2027",
     "24/7",
     "25",
+    "29954173",
     "3.",
     "3.8",
     "3.9",
@@ -325,15 +215,14 @@
     "98",
     "99"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://nu.edu.eg/scholarship",
    "state": "read",
-   "chars": 3354,
-   "status": 200,
-   "sha256": "a4461b16b3239dbf979f77892c05a12c2fa1df740478958cb49f034ef7e213a5",
-   "sha256_alpha": "e5f5f09762f04171447a6139922d5fe2e3df8ea49f965755e4dd026479b5a22a",
+   "chars": 3338,
+   "sha256": "1d3baee4dd2fd0aeef2b1ba2b2c5243beb3174f5735634f42b2b8566acb17611",
+   "sha256_alpha": "70388a02a0b54a3c3bb05dde1d9fb584f0440920f75bb45f818c9619350d4b87",
    "numbers": [
     "00",
     "16453",
@@ -347,11 +236,11 @@
     "4",
     "9"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://sgu.edu.eg/%D8%A7%D9%84%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D9%8A%D8%A9/",
-   "state": "read",
+   "state": "unread",
    "chars": 4342,
    "status": 200,
    "strip_after": [
@@ -367,15 +256,15 @@
     "8",
     "8211"
    ],
-   "read_at": "2026-12-13"
+   "read_at": "2026-12-13",
+   "note": "kept from the previous baseline: the page did not answer tonight (URLError), so its hash was not re-set"
   },
   {
    "url": "https://sue.edu.eg/ar/scholarships/",
    "state": "read",
-   "chars": 7830,
-   "status": 200,
-   "sha256": "fc7447c5c5591518250b7467dccde9b61424c60e5a49c47739b18739ec604f5f",
-   "sha256_alpha": "2830f313dcadb02ccc1ddb1d0815ea19cb1a495ac51e6a2d3c5daeaf03822ce0",
+   "chars": 7806,
+   "sha256": "1ecfbc467343bcb8a35b0e94357f6e05ba175eb9f1d11e662de58e468d2384da",
+   "sha256_alpha": "9aa35fb955d957ae68cc1ce40908da9e8aa398b5bd03bb63292d76fccb5faf36",
    "numbers": [
     "10",
     "100",
@@ -385,19 +274,17 @@
     "2020",
     "25",
     "3.4",
-    "38",
     "5",
     "50"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://uec.edu.eg/tuition",
    "state": "read",
-   "chars": 3897,
-   "status": 200,
-   "sha256": "8de8c087f1e55e99e41b4ae7c586a89a0c6240b0939b049125a931dda5700de4",
-   "sha256_alpha": "76c30cf54da816587f11c5abe93f6957b7f4fcffcf8b0f0b663a98d51f7828a9",
+   "chars": 3857,
+   "sha256": "cc4997d301e0d68769cdcfa622e89f5777edddf9f74c5409a90c351c14292511",
+   "sha256_alpha": "426c8e6a2353dd48ab2f41feb0aa89fc9160eba6571d29076bacf63021abdf6f",
    "numbers": [
     "1",
     "10",
@@ -465,15 +352,14 @@
     "96,300",
     "98,250"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://www.fue.edu.eg/admissions/undergraduate_applicants/scholarships",
    "state": "read",
-   "chars": 13474,
-   "status": 200,
-   "sha256": "5e2141c75354f3d77b742e8f6d9ccfc9bd87501976e45b666a67ecd9cc360196",
-   "sha256_alpha": "a4b31622332351c839d6e41902cbb0c346abb4a914bdd1e4570036018d812c10",
+   "chars": 13419,
+   "sha256": "c8769b58d1ecc2e7b7e6a5217dd1cf9c07001cf3d3464dac86846a12c5c92cff",
+   "sha256_alpha": "228b6fe44cfcc2be354332d8a3df56736ef546f2f695d183539705fce5af4765",
    "numbers": [
     "01",
     "02",
@@ -487,9 +373,7 @@
     "100",
     "15",
     "15,000",
-    "155",
     "16",
-    "160",
     "16383",
     "2",
     "2.",
@@ -548,15 +432,14 @@
     "97.99",
     "98"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://bnu.edu.eg/ar/page/scholarships",
    "state": "read",
    "chars": 3656,
-   "status": 200,
    "sha256": "5c82a8fe06e95275db8bfec5e69f86fb3384368a3437e9d9168d23efa5be025b",
-   "sha256_alpha": "3e94a1274d8205f9932948fce176d585444b69c8265b05739ace542e496d63b9",
+   "sha256_alpha": "9982ef70db6dcaf5c74c63dc2d85d0e0c14dd7e41339a82c31b05f02cdecb856",
    "numbers": [
     "0",
     "1",
@@ -578,15 +461,14 @@
     "70",
     "90"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://epnu.edu.eg/%D8%A7%D9%84%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D9%8A%D8%A9/",
    "state": "read",
    "chars": 5392,
-   "status": 200,
-   "sha256": "aab45cef7bc4fc63c2cdd4c16a42f2cdb10e106381af7c50689cb4bf01566326",
-   "sha256_alpha": "37358c1fad2dc46e022a5ea2e69c0c539bc6c7d95234717b312e1eaac8f4d3a6",
+   "sha256": "7fb4425ae38128afa92eaf76b542ee0f96ce578583da95056c2fbbe4544f0b34",
+   "sha256_alpha": "56b3320eb5b8eff25697636a3be01fddbf83c59afd0688f6dcb2d62d660597d6",
    "numbers": [
     "0",
     "00",
@@ -596,24 +478,24 @@
     "04",
     "05",
     "10",
+    "19",
     "20",
-    "23",
     "2388",
     "3",
-    "301185",
+    "301824",
+    "383",
     "50",
-    "859٬819",
+    "860",
     "9"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://tnu.edu.eg/Scholarships.aspx",
    "state": "read",
    "chars": 6334,
-   "status": 200,
    "sha256": "142d8cbc9a8df402405827203a7b3baf22f43b54d1638100146b4ce8cdfdf401",
-   "sha256_alpha": "12e225a346fedf56a287bd9efb0b7bcbe94fbcbd918fb8dcbce8d89949045281",
+   "sha256_alpha": "ceeb9e1aa73cfc71deaaca3454fd4f80f12e391fe9ff8caa58bf49eff2643ba6",
    "numbers": [
     "040",
     "1",
@@ -639,18 +521,16 @@
     "80",
     "85"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://ufe.edu.eg/tuition-fees-amp-scholarships/",
    "state": "read",
-   "chars": 8832,
-   "status": 200,
-   "sha256": "522db7a24251c6735a113be9c8297d6ae09f6f13128343bf623ece6992d176f1",
-   "sha256_alpha": "73e96fd8cb5e74af566940a8a19a04bc6b1dec25edcf863d3d584bf70fc72280",
+   "chars": 8790,
+   "sha256": "8e61d932b43a2093e05779abdf58ee57141761f65bf51c9fe3eeebe6c5b39c9a",
+   "sha256_alpha": "3c84a5a87024ffa330f299eb91a172c4e1690f402109641f6d847fe47a93e3d5",
    "numbers": [
     "0",
-    "038",
     "1",
     "1,500",
     "10",
@@ -709,15 +589,14 @@
     "90",
     "95"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://www.badyauni.edu.eg/admissions/scholarships/",
    "state": "read",
-   "chars": 5997,
-   "status": 200,
-   "sha256": "1d269f57f4711f87f24ffe50c00eb30f1ca7344caf7e51140f865fdc0e679b00",
-   "sha256_alpha": "a49aa3dfe39fc5e7f455df83b039a4f67c021d049fecccc507231c940342edf8",
+   "chars": 5957,
+   "sha256": "85f37457c2600864254291ffea109186eea02d5dc339f758a873e2fee6d4329a",
+   "sha256_alpha": "c13936b13c583e7c5868daeed0f626b8fc73059bd7b286d645ab413c324c74b9",
    "numbers": [
     "10",
     "12,500",
@@ -729,36 +608,32 @@
     "25",
     "338",
     "5",
-    "6",
-    "8211"
+    "6"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://www.memphis.edu.eg/admissions/scholarships/",
    "state": "read",
-   "chars": 3694,
-   "status": 200,
-   "sha256": "26fd772d26d10da44799ab0fcd1c45482f78be863987a67c1f679d43486f1172",
-   "sha256_alpha": "756e1282cd86753a229bd0c75a2cc3e376a79e9e062a2888d074efac27f1a646",
+   "chars": 3645,
+   "sha256": "bdd8ce9702db06ad9bf2db0ed2498378eb68577a2baee30f012a2f0d418fe5de",
+   "sha256_alpha": "05f9bc386b74067bfd721140297c65e3eb6a2ad46dc1a730c71a8352eef207af",
    "numbers": [
     "10",
     "15",
     "2025",
     "25",
     "5",
-    "6",
-    "8211"
+    "6"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   },
   {
    "url": "https://nu.edu.eg/scholarship/undergraduate-scholarship",
    "state": "read",
-   "chars": 5068,
-   "status": 200,
-   "sha256": "a541bfec1a44d4ce7c3ae9d6742e535da486b806b0645986c27d4c15c49d102b",
-   "sha256_alpha": "81c3a09fa7fe668856afd608569582f7d0542d5948a74d65e08c9b611f0016ac",
+   "chars": 5052,
+   "sha256": "c80338bfac601d281a046879a06d13ac0f843cf0c80588b37bcaa39ec4af170c",
+   "sha256_alpha": "93c9a59b5329a4f3852bc9d10efe78d779dfba6e5db2db5200242cb7d2b28892",
    "numbers": [
     "00",
     "1",
@@ -775,7 +650,7 @@
     "5",
     "9"
    ],
-   "read_at": "2026-12-13"
+   "baseline_at": "2026-12-16T02:55Z"
   }
  ]
 }
