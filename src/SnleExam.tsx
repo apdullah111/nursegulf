@@ -135,6 +135,21 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  // A confirmation belongs to the surface it was asked on. The break, the introduction and the paper
+  // are different surfaces, and a selected confirmation must not survive into the next one. Before
+  // this, a pending exit was carried across the break because the break shell had no dialog host to
+  // open it in, and then appeared over the first item of block 2 - a question the candidate never
+  // asked at that moment, one reflexive press from abandoning a timed block.
+  const surface = intro ? 'intro' : state.phase;
+  const surfaceRef = useRef(surface);
+  useLayoutEffect(() => {
+    if (surfaceRef.current === surface) return;
+    surfaceRef.current = surface;
+    // Clear only a confirmation that is still selected. The focus restoration below belongs to the
+    // dialog effect and needs opened/opener intact, so this must not touch them.
+    if (dialog) setDialog(null);
+  }, [surface, dialog]);
+
   // The five confirmations share one naming, focus and keyboard path. The surrounding exam
   // controls are inert while a confirmation is rendered, never the overlay or its ancestor.
   useLayoutEffect(() => {
@@ -393,7 +408,11 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
   // React 18 treats inert as an HTML attribute, not a boolean prop. An empty string enables it;
   // omit it entirely when the modal is closed. Apply it to siblings so a timer alert or an already
   // open review/preferences overlay cannot remain reachable behind the confirmation.
-  const confirmationBackground = dialog && !ended && !intro && state.phase === 'exam' && item?.itemType === 'mcq'
+  // A confirmation makes the surrounding controls inert in every phase that can show one. The break
+  // carries its own exit control, so the break body has to be inert too, or the break text stays in
+  // the accessibility tree behind the question being asked.
+  const confirmationBackground = dialog && !ended && !intro
+    && (state.phase === 'break' || (state.phase === 'exam' && item?.itemType === 'mcq'))
     ? { inert: '' } : {};
   const header = (opts: { leftA: string; leftB: string; clockLabel: string; clockValue: string; showProgress: boolean }) => (
     <div {...confirmationBackground} className="sn-hd">
@@ -505,7 +524,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
               <div className="sn-candbox">{CANDIDATE}</div>
               <p className="sn-stop"><b>STOP!</b> Please read this message.</p>
               <p>You have a break pool of {spec.breakMinutes} minutes between the two blocks. Time you do not use is not added to block 2.</p>
-              <p>If you take longer than {spec.breakMinutes} minutes, block 2 starts automatically and the extra time is deducted from your 120 minutes for that block.</p>
+              <p>If you take longer than {spec.breakMinutes} minutes, block 2 starts automatically and the extra time is deducted from your {state.blockMinutes ?? spec.parts[1].minutes} minutes for that block.</p>
               <p><b>WARNING:</b> during a break you may not use study materials or a phone, and you may not talk to other candidates about this examination.</p>
               <p>Click <b>Next</b> when you are ready to start block 2.</p>
               <div className="sn-break-times">
@@ -516,6 +535,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
           </main>
         </div>
         {footer({ next: true, nextLabel: 'Next', reviewOff: true, onNext: resumeBlockTwo })}
+        {dialog === 'exit' && <React.Fragment key={dialog}>{exitDialog()}</React.Fragment>}
         {prefs && preferencesOverlay()}
         {helpOpen && helpOverlay()}
       </div>
@@ -698,15 +718,45 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
 
   /* ---------- overlays ---------- */
 
-  function dialogOverlay() {
-    const unanswered = blockItems.length - answeredInBlock;
-    const flagged = flaggedInBlock;
-    const yes = (label: string, onClick: () => void, glyph: 'tick' | 'cross') => (
+  // Hoisted on purpose: the exam render calls dialogOverlay() from a return statement that sits above
+  // this section of the component body, so anything the overlays use must exist before it is reached.
+  function dialogButton(label: string, onClick: () => void, glyph: 'tick' | 'cross') {
+    return (
       <button className="sn-dlg-btn" type="button" onClick={onClick}>
         <span className="sn-dlg-glyph">{glyph === 'tick' ? <Tick /> : <Cross s={13} />}</span>
         {label}
       </button>
     );
+  }
+
+  // The way out is the one confirmation that belongs to every phase with an exit control, so it is
+  // built here rather than inside dialogOverlay: the break shell needs the same dialog, and a dialog
+  // only one shell could render is what let a pending exit wait for the next block to appear.
+  function exitDialog() {
+    return (
+      <div className="sn-ov">
+        <div className="sn-dlg" data-confirmation="">
+          <div className="sn-dlg-hd">Exit the exam?</div>
+          <div className="sn-dlg-body center">
+            <div className="sn-warn" aria-hidden="true">!</div>
+            <p className="sn-dlg-warn">
+              Leaving now <b>abandons this attempt</b>. Nothing you have answered is scored and this mock is not saved.
+            </p>
+            <p className="sn-dlg-sub">You will go back to the Mock exam screen, where you can start a fresh attempt.</p>
+            <div className="sn-dlg-row">
+              {dialogButton('Stay in the exam', () => setDialog(null), 'tick')}
+              {dialogButton('Exit and abandon', () => { setDialog(null); onExit(); }, 'cross')}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  function dialogOverlay() {
+    const unanswered = blockItems.length - answeredInBlock;
+    const flagged = flaggedInBlock;
+    const yes = dialogButton;
     if (dialog === 'sec1') {
       return (
         <div className="sn-ov">
@@ -748,26 +798,7 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
         </div>
       );
     }
-    if (dialog === 'exit') {
-      return (
-        <div className="sn-ov">
-          <div className="sn-dlg" data-confirmation="">
-            <div className="sn-dlg-hd">Exit the exam?</div>
-            <div className="sn-dlg-body center">
-              <div className="sn-warn" aria-hidden="true">!</div>
-              <p className="sn-dlg-warn">
-                Leaving now <b>abandons this attempt</b>. Nothing you have answered is scored and this mock is not saved.
-              </p>
-              <p className="sn-dlg-sub">You will go back to the Mock exam screen, where you can start a fresh attempt.</p>
-              <div className="sn-dlg-row">
-                {yes('Stay in the exam', () => setDialog(null), 'tick')}
-                {yes('Exit and abandon', () => { setDialog(null); onExit(); }, 'cross')}
-              </div>
-            </div>
-          </div>
-        </div>
-      );
-    }
+    if (dialog === 'exit') return exitDialog();
     if (dialog === 'test1') {
       return (
         <div className="sn-ov">

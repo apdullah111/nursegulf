@@ -103,6 +103,44 @@ try {
       await page.waitForSelector('.sn-break');
       await closed('.sn-ft .sn-btn.next');
       assert.equal(await finish.evaluate(node => node.isConnected), false, 'fixture must really lose its opener');
+      // The break is its own shell with its own exit control. The confirmation must open there, and a
+      // pending one must not be carried into block 2 when the phase changes underneath it.
+      await page.click('.sn-hd .sn-exit');
+      await page.waitForSelector(`${confirm}[aria-labelledby="sn-dlg-title-exit"]`);
+      assert.equal(await page.evaluate(() => ['sn-hd', 'sn-strip', 'sn-body', 'sn-ft']
+        .every(c => document.querySelector(`.sn > .${c}`).inert)), true, 'break background must be inert');
+      assert.equal(await page.evaluate(() => !document.querySelector('.sn-dlg[data-confirmation]').closest('[inert]')), true,
+        'the break dialog must not sit inside an inert subtree');
+      assert.ok((await ax()).some(([role, name]) => role === 'alertdialog' && name === 'Exit the exam?'),
+        'accessible name for the break exit dialog');
+      assert.equal((await ax()).some(([, name]) => name?.includes('Scheduled Break')), false,
+        'break text still in the accessibility tree behind the exit dialog');
+      await page.click(first);
+      await page.waitForSelector(confirm, { hidden: true });
+      assert.equal(await page.$('.sn > [inert]'), null, 'closing the break exit dialog must clear inert');
+      assert.equal(await page.$('.sn-break') === null, false, 'the break must still be the surface after Stay');
+      // Escape is the second way out and must work in the break too, returning focus to the control
+      // that asked the question.
+      await page.click('.sn-hd .sn-exit');
+      await page.waitForSelector(`${confirm}[aria-labelledby="sn-dlg-title-exit"]`);
+      await page.keyboard.press('Escape');
+      await page.waitForSelector(confirm, { hidden: true });
+      assert.equal(await page.$('.sn > [inert]'), null, 'Escape in the break must clear inert');
+      await page.waitForFunction(sel => document.activeElement === document.querySelector(sel), { timeout: 4000 }, '.sn-hd .sn-exit')
+        .catch(error => { throw new Error('Escape in the break did not return focus to the exit control', { cause: error }); });
+      await page.click('.sn-hd .sn-exit');
+      await page.waitForSelector(`${confirm}[aria-labelledby="sn-dlg-title-exit"]`);
+      await page.evaluate(() => document.querySelector('.sn-ft .sn-btn.next').click());
+      await page.waitForSelector(confirm, { hidden: true });
+      assert.equal(await page.$('.sn-dlg[data-confirmation]'), null,
+        'a pending exit must not surface over the first item of the next block');
+      assert.equal(await page.$('.sn-break'), null, 'the phase change must really leave the break');
+      // The inert flags belong to the confirmation. A phase change under an open dialog must clear
+      // them too, or the next block would be unusable with no way back.
+      assert.equal(await page.$('.sn > [inert]'), null, 'a phase change under an open dialog must clear inert');
+      await page.$eval('.sn-opt-box', button => button.focus());
+      assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('sn-opt-box')), true,
+        'the new block must accept focus again after the phase change');
       await page.click('.sn-ft .sn-btn.next');
       await page.click('.sn-finish');
       await opened('test1', 'Confirm Finish');

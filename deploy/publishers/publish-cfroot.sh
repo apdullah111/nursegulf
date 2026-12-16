@@ -178,6 +178,31 @@ if ! git fetch -q origin cf-root 2>>"$LOG"; then
   echo "STOPPED: could not fetch cf-root, so this cannot tell whether the tree is already carried. Nothing was touched." >&2
   exit 1
 fi
+# The tree must be ON the cf-root tip before it builds. Until 16 December this script built whatever
+# state /downloads/root-tree happened to be in, so a publish that followed a jobs-lane push to cf-root
+# carried the new index into a tree whose twenty country files were still a generation behind, and the
+# root build refused it. That was all three partial publishes on 16 December: github.io moved,
+# pages.dev did not, and each time a person fast-forwarded the tree by hand and re-ran. Bring the tree
+# to origin/cf-root first, and stop rather than build a tree that cannot be brought there - a stale
+# build tree is not a build to publish.
+echo "== bringing the root tree to the cf-root tip"
+export GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-ssh -i $HOME/.ssh/nursegulf_pages -o IdentitiesOnly=yes -o StrictHostKeyChecking=no}"
+if ! git -C "$RT" fetch -q git@github.com:apdullah111/nursegulf.git +refs/heads/cf-root:refs/remotes/origin/cf-root >> "$LOG" 2>&1; then
+  echo "STOPPED: the root tree could not fetch cf-root, so it cannot be shown to be on the tip" >&2
+  exit 1
+fi
+_rt_head=$(git -C "$RT" rev-parse HEAD)
+_rt_tip=$(git -C "$RT" rev-parse refs/remotes/origin/cf-root)
+if [ "$_rt_head" = "$_rt_tip" ]; then
+  echo "root tree already at cf-root ${_rt_head:0:10}"
+elif git -C "$RT" merge --ff-only refs/remotes/origin/cf-root >> "$LOG" 2>&1; then
+  echo "root tree fast-forwarded ${_rt_head:0:10} -> $(git -C "$RT" rev-parse --short=10 HEAD)"
+else
+  echo "STOPPED: the root tree is at ${_rt_head:0:10} but cf-root is at ${_rt_tip:0:10} and it cannot be fast-forwarded - the tree carries local changes. Nothing was built; reconcile the tree and publish again." >&2
+  git -C "$RT" status --porcelain | head -5 >&2
+  exit 1
+fi
+
 # Every collector-owned path, carried from main into this tree before the build, in one step.
 # The three faults this week were one fault - a build tree keeping its own stale copy of a
 # collector-owned path - and this is the place that stops the next one. Direction is decided by each
