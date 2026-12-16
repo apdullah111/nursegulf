@@ -9,14 +9,14 @@
    "pages": 0
   },
   "serious": {
-   "violations": 2,
-   "nodes": 16,
-   "pages": 2
+   "violations": 0,
+   "nodes": 0,
+   "pages": 0
   },
   "moderate": {
-   "violations": 14,
-   "nodes": 25,
-   "pages": 10
+   "violations": 13,
+   "nodes": 23,
+   "pages": 9
   },
   "minor": {
    "violations": 0,
@@ -25,40 +25,6 @@
   }
  },
  "rules": [
-  {
-   "id": "color-contrast",
-   "impact": "serious",
-   "help": "Elements must meet minimum color contrast ratio thresholds",
-   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-   "tags": [
-    "cat.color",
-    "wcag2aa",
-    "wcag143",
-    "TTv5",
-    "TT13.c",
-    "EN-301-549",
-    "EN-9.1.4.3",
-    "ACT",
-    "RGAAv4",
-    "RGAA-3.2.1"
-   ],
-   "pages": 2,
-   "nodes": 16,
-   "sampleTargets": [
-    {
-     "url": "https://nursegulf.pages.dev/jobs/",
-     "target": [
-      ".jobs-track.on[role=\"tab\"] > .jobs-track-en"
-     ]
-    },
-    {
-     "url": "https://nursegulf.pages.dev/courses/",
-     "target": [
-      ".on[role=\"tab\"] > b"
-     ]
-    }
-   ]
-  },
   {
    "id": "region",
    "impact": "moderate",
@@ -70,8 +36,8 @@
     "RGAAv4",
     "RGAA-9.2.1"
    ],
-   "pages": 8,
-   "nodes": 19,
+   "pages": 7,
+   "nodes": 17,
    "sampleTargets": [
     {
      "url": "https://nursegulf.pages.dev/",
@@ -86,7 +52,7 @@
      ]
     },
     {
-     "url": "https://nursegulf.pages.dev/learn/",
+     "url": "https://nursegulf.pages.dev/practice/",
      "target": [
       ".ngi-stage"
      ]
@@ -98,7 +64,7 @@
      ]
     },
     {
-     "url": "https://nursegulf.pages.dev/practice/",
+     "url": "https://nursegulf.pages.dev/cv/",
      "target": [
       ".ngi-stage"
      ]
@@ -172,20 +138,6 @@
  ],
  "worstPages": [
   {
-   "url": "https://nursegulf.pages.dev/jobs/",
-   "score": 45,
-   "counts": {
-    "serious": 15
-   },
-   "rules": [
-    "color-contrast(15)"
-   ],
-   "title": "Nursing jobs abroad · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/forms/",
    "score": 14,
    "counts": {
@@ -197,22 +149,6 @@
     "region(5)"
    ],
    "title": "Official forms and documents, mirrored and re-checked · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/courses/",
-   "score": 7,
-   "counts": {
-    "serious": 1,
-    "moderate": 2
-   },
-   "rules": [
-    "color-contrast(1)",
-    "region(2)"
-   ],
-   "title": "Nursing courses and continuing education · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -233,7 +169,7 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/learn/",
+   "url": "https://nursegulf.pages.dev/books/",
    "score": 6,
    "counts": {
     "moderate": 3
@@ -242,7 +178,7 @@
     "heading-order(1)",
     "region(2)"
    ],
-   "title": "Study: one screen per section · NurseGulf",
+   "title": "Nursing textbooks, free to download · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -262,20 +198,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/plan/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Build your plan: three answers, one ordered route · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/practice/",
    "score": 4,
    "counts": {
@@ -285,6 +207,20 @@
     "region(2)"
    ],
    "title": "Practice questions with a rationale for every option · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/plan/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "Build your plan: three answers, one ordered route · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -318,7 +254,7 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/books/",
+   "url": "https://nursegulf.pages.dev/learn/",
    "score": 2,
    "counts": {
     "moderate": 1
@@ -326,7 +262,7 @@
    "rules": [
     "heading-order(1)"
    ],
-   "title": "Nursing textbooks, free to download · NurseGulf",
+   "title": "Study: one screen per section · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -362,21 +298,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/al-nas/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Al Nas Hospital interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/interview/dar-al-fouad/",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "Dar Al Fouad Hospital interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/al-nas/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Al Nas Hospital interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -412,11 +348,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/ssmc-abu-dhabi/",
+   "url": "https://nursegulf.pages.dev/interview/dubai-hospital/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Sheikh Shakhbout Medical City, Abu Dhabi interview questions for nurses · NurseGulf",
+   "title": "Dubai Hospital, Dubai interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -432,11 +368,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/dubai-hospital/",
+   "url": "https://nursegulf.pages.dev/interview/ssmc-abu-dhabi/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Dubai Hospital, Dubai interview questions for nurses · NurseGulf",
+   "title": "Sheikh Shakhbout Medical City, Abu Dhabi interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -457,318 +393,6 @@
    "counts": {},
    "rules": [],
    "title": "Children's Cancer Hospital Egypt 57357 interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/frankfurt-university-hospital/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "University Hospital Frankfurt interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  }
- ],
- "pages": [
-  {
-   "url": "https://nursegulf.pages.dev/jobs/",
-   "score": 45,
-   "counts": {
-    "serious": 15
-   },
-   "rules": [
-    "color-contrast(15)"
-   ],
-   "title": "Nursing jobs abroad · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/forms/",
-   "score": 14,
-   "counts": {
-    "moderate": 7
-   },
-   "rules": [
-    "heading-order(1)",
-    "landmark-one-main(1)",
-    "region(5)"
-   ],
-   "title": "Official forms and documents, mirrored and re-checked · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/courses/",
-   "score": 7,
-   "counts": {
-    "serious": 1,
-    "moderate": 2
-   },
-   "rules": [
-    "color-contrast(1)",
-    "region(2)"
-   ],
-   "title": "Nursing courses and continuing education · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/documents/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "heading-order(1)",
-    "region(2)"
-   ],
-   "title": "Official forms and documents by country · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/learn/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "heading-order(1)",
-    "region(2)"
-   ],
-   "title": "Study: one screen per section · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "NurseGulf Practice · Gulf nursing licensing exam question bank",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/plan/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Build your plan: three answers, one ordered route · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/practice/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "Practice questions with a rationale for every option · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/cv/",
-   "score": 4,
-   "counts": {
-    "moderate": 2
-   },
-   "rules": [
-    "region(2)"
-   ],
-   "title": "CV check: what your CV already proves · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/general/",
-   "score": 2,
-   "counts": {
-    "moderate": 1
-   },
-   "rules": [
-    "heading-order(1)"
-   ],
-   "title": "General nursing interview questions · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/books/",
-   "score": 2,
-   "counts": {
-    "moderate": 1
-   },
-   "rules": [
-    "heading-order(1)"
-   ],
-   "title": "Nursing textbooks, free to download · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/royale-hayat-hospital/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Royale Hayat Hospital nursing recruitment · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/taiba-hospital/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Taiba Hospital interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/baheya/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Baheya Hospital interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/al-nas/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Al Nas Hospital interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/dar-al-fouad/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Dar Al Fouad Hospital interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/khoula-hospital/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Khoula Hospital interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/nizwa-hospital/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Nizwa Hospital interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/kamc-riyadh/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "King Abdulaziz Medical City, Riyadh interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/ssmc-abu-dhabi/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Sheikh Shakhbout Medical City, Abu Dhabi interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/rashid-hospital/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Rashid Hospital, Dubai interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/dubai-hospital/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Dubai Hospital, Dubai interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/kamc-makkah/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "King Abdullah Medical City, Makkah interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/hospital-57357/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Children's Cancer Hospital Egypt 57357 interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/frankfurt-university-hospital/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "University Hospital Frankfurt interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -784,6 +408,16 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/interview/frankfurt-university-hospital/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "University Hospital Frankfurt interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/interview/king-hussein-cancer-center/",
    "score": 0,
    "counts": {},
@@ -792,33 +426,295 @@
    "lang": "en",
    "h1Count": 1,
    "status": 200
-  },
+  }
+ ],
+ "pages": [
   {
-   "url": "https://nursegulf.pages.dev/interview/royal-bahrain-hospital/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Royal Bahrain Hospital interview questions for nurses · NurseGulf",
+   "url": "https://nursegulf.pages.dev/forms/",
+   "score": 14,
+   "counts": {
+    "moderate": 7
+   },
+   "rules": [
+    "heading-order(1)",
+    "landmark-one-main(1)",
+    "region(5)"
+   ],
+   "title": "Official forms and documents, mirrored and re-checked · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/montreal-general-hospital/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Montreal General Hospital interview questions for nurses · NurseGulf",
+   "url": "https://nursegulf.pages.dev/documents/",
+   "score": 6,
+   "counts": {
+    "moderate": 3
+   },
+   "rules": [
+    "heading-order(1)",
+    "region(2)"
+   ],
+   "title": "Official forms and documents by country · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/sheikh-khalifa-medical-city/",
+   "url": "https://nursegulf.pages.dev/books/",
+   "score": 6,
+   "counts": {
+    "moderate": 3
+   },
+   "rules": [
+    "heading-order(1)",
+    "region(2)"
+   ],
+   "title": "Nursing textbooks, free to download · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "NurseGulf Practice · Gulf nursing licensing exam question bank",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/practice/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "Practice questions with a rationale for every option · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/plan/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "Build your plan: three answers, one ordered route · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cv/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "CV check: what your CV already proves · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/general/",
+   "score": 2,
+   "counts": {
+    "moderate": 1
+   },
+   "rules": [
+    "heading-order(1)"
+   ],
+   "title": "General nursing interview questions · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/learn/",
+   "score": 2,
+   "counts": {
+    "moderate": 1
+   },
+   "rules": [
+    "heading-order(1)"
+   ],
+   "title": "Study: one screen per section · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/royale-hayat-hospital/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Sheikh Khalifa Medical City interview questions for nurses · NurseGulf",
+   "title": "Royale Hayat Hospital nursing recruitment · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/taiba-hospital/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Taiba Hospital interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/baheya/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Baheya Hospital interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/dar-al-fouad/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Dar Al Fouad Hospital interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/al-nas/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Al Nas Hospital interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/khoula-hospital/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Khoula Hospital interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/nizwa-hospital/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Nizwa Hospital interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/kamc-riyadh/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "King Abdulaziz Medical City, Riyadh interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/dubai-hospital/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Dubai Hospital, Dubai interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/rashid-hospital/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Rashid Hospital, Dubai interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/ssmc-abu-dhabi/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Sheikh Shakhbout Medical City, Abu Dhabi interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/kamc-makkah/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "King Abdullah Medical City, Makkah interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/hospital-57357/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Children's Cancer Hospital Egypt 57357 interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/american-mission-hospital/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "American Mission Hospital interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/frankfurt-university-hospital/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "University Hospital Frankfurt interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/king-hussein-cancer-center/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "King Hussein Cancer Center interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -834,31 +730,41 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/interview/montreal-general-hospital/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Montreal General Hospital interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/royal-bahrain-hospital/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Royal Bahrain Hospital interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/sheikh-khalifa-medical-city/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Sheikh Khalifa Medical City interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/interview/stanford-hospital/",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "Stanford Hospital interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/vancouver-general-hospital/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Vancouver General Hospital interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/cleveland-clinic-ohio/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Cleveland Clinic interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -874,11 +780,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/st-thomas-hospital/",
+   "url": "https://nursegulf.pages.dev/interview/vancouver-general-hospital/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "St Thomas' Hospital interview questions for nurses · NurseGulf",
+   "title": "Vancouver General Hospital interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -894,11 +800,31 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/interview/cleveland-clinic-ohio/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Cleveland Clinic interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/interview/royal-brompton-hospital/",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "Royal Brompton Hospital interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/st-thomas-hospital/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "St Thomas' Hospital interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -919,6 +845,26 @@
    "counts": {},
    "rules": [],
    "title": "Toronto General Hospital interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/jobs/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Nursing jobs abroad · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/courses/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Nursing courses and continuing education · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -954,21 +900,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/pathway/nclex/",
+   "url": "https://nursegulf.pages.dev/practice/fundamentals/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "US NCLEX-RN from Egypt: state board, TruMerit, visa · NurseGulf",
+   "title": "Nursing fundamentals practice questions · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/practice/management/",
+   "url": "https://nursegulf.pages.dev/pathway/nclex/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Management and leadership practice questions · NurseGulf",
+   "title": "US NCLEX-RN from Egypt: state board, TruMerit, visa · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -984,11 +930,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/practice/fundamentals/",
+   "url": "https://nursegulf.pages.dev/practice/management/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Nursing fundamentals practice questions · NurseGulf",
+   "title": "Management and leadership practice questions · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1014,6 +960,16 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/practice/reduction_risk/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Reduction of Risk Potential practice questions · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/practice/safety_infection/",
    "score": 0,
    "counts": {},
@@ -1024,11 +980,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/practice/reduction_risk/",
+   "url": "https://nursegulf.pages.dev/practice/health_promotion/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Reduction of Risk Potential practice questions · NurseGulf",
+   "title": "Health Promotion and Maintenance practice questions · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1054,16 +1010,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/practice/health_promotion/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Health Promotion and Maintenance practice questions · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/drugs/acetylcysteine-iv",
    "score": 0,
    "counts": {},
@@ -1074,21 +1020,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/drugs/acyclovir",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Aciclovir IV: 10 mg/kg for encephalitis and the one hour infusion · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/drugs/alteplase",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "Alteplase in stroke: 0.9 mg/kg, the 90 mg cap and the bolus · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/acyclovir",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Aciclovir IV: 10 mg/kg for encephalitis and the one hour infusion · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1154,21 +1100,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/drugs/azithromycin",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Azithromycin: 500 mg a day by infusion for at least two days · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/drugs/budesonide",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "Budesonide nebulised: maintenance for a child, not a rescue for an attack · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/azithromycin",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Azithromycin: 500 mg a day by infusion for at least two days · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1254,21 +1200,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/drugs/diltiazem",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Diltiazem infusion: 10 mg/hour, the 15 mg/h limit and 24 hours · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/drugs/diazepam",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "Diazepam IV: 5 to 10 mg, repeat doses and apnoea · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/diltiazem",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Diltiazem infusion: 10 mg/hour, the 15 mg/h limit and 24 hours · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1294,21 +1240,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/drugs/esmolol",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Esmolol infusion: 50 to 200 mcg/kg/min and the 300 ceiling · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/drugs/etomidate",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "Etomidate induction: 0.3 mg/kg and the cortisol it blocks · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/esmolol",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Esmolol infusion: 50 to 200 mcg/kg/min and the 300 ceiling · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1414,21 +1360,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/drugs/insulin-nph",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "NPH insulin: the cloudy suspension that is subcutaneous only · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/drugs/ipratropium",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "Ipratropium: 500 mcg six to eight hours apart and what it will not do alone · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/insulin-nph",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "NPH insulin: the cloudy suspension that is subcutaneous only · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1474,21 +1420,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/drugs/lidocaine",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Lidocaine infusion in ICU: 1 to 4 mg/min and the brain first · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/drugs/lorazepam",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "Lorazepam IV: 2 to 4 mg, status epilepticus and apnoea · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/lidocaine",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Lidocaine infusion in ICU: 1 to 4 mg/min and the brain first · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1654,21 +1600,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/drugs/rocuronium",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Rocuronium: 0.6 mg/kg intubating dose and maintenance · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/drugs/sodium-bicarbonate",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "Sodium bicarbonate: the arrest dose and the 8 mEq/kg/day limit · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/rocuronium",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Rocuronium: 0.6 mg/kg intubating dose and maintenance · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1694,21 +1640,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/drugs/theophylline",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Theophylline: the tablet that must not be crushed · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/drugs/tenecteplase",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "Tenecteplase: 25 mg in stroke, 50 mg in STEMI, one bolus · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/theophylline",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Theophylline: the tablet that must not be crushed · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
