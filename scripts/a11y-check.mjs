@@ -145,8 +145,12 @@ async function auditPage(browser, url) {
       if (v.id !== 'color-contrast') return v;
       const keep = [];
       for (const n of v.nodes) {
-        const dim = n.diag && n.diag.reveal === 'out' && parseFloat(n.diag.revealOpacity) < 0.1;
-        if (dim) row.unrevealed.push({ target: n.target, revealOpacity: n.diag.revealOpacity });
+        /* Any container that is not yet fully opaque, not only one still marked "out". The reveal
+           attribute flips to "in" when the transition starts, not when it ends, so a card caught
+           mid-fade is revealed by name and half-visible in fact - and its text scores the same way
+           an invisible one does. */
+        const dim = n.diag && n.diag.revealOpacity !== null && parseFloat(n.diag.revealOpacity) < 0.95;
+        if (dim) row.unrevealed.push({ target: n.target, reveal: n.diag.reveal, revealOpacity: n.diag.revealOpacity });
         else keep.push(n);
       }
       return { ...v, nodes: keep };
@@ -184,7 +188,7 @@ function findings(rows) {
   const nodes = [];
   const unrevealed = [];
   for (const r of rows) {
-    for (const u of (r.unrevealed || [])) unrevealed.push({ url: r.url, target: u.target, revealOpacity: u.revealOpacity });
+    for (const u of (r.unrevealed || [])) unrevealed.push({ url: r.url, target: u.target, reveal: u.reveal, revealOpacity: u.revealOpacity });
   }
   for (const r of rows) {
     if (!r.ok) continue;
