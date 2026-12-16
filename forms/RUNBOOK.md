@@ -61,6 +61,22 @@ Every transition is appended to `log.jsonl` and the last 24 appear on the page u
 - **`/forms/` must keep an `index.html`.** A directory holding only a JSON file gets served as JSON,
   which is what happened to `/jobs/`, `/scholarships/`, `/courses/` and `/events/`. The manifest is
   `manifest.json`, a filename, so it can never be mistaken for the directory index.
+- **A stale bootstrap copy lies about what it will restore.** On 16 December the guardian box was
+  wiped, and the local `bootstrap.sh` was an older copy whose MANIFEST did not name `sections.py`,
+  so a manifest patch that was already on the branch looked unapplied and cost time to re-derive.
+  Re-fetch bootstrap from the branch before trusting what it claims to restore; a stale copy reports
+  a restore set it no longer performs, and reports it confidently.
+- **A guard that ages what it ages.** The guardian's host-parity check ages each host's stamp
+  against the clock, and its deliberate-age test therefore reports two failures rather than one:
+  ageing a host ages both of the stamps that host serves. That is the instrument being consistent,
+  not a second fault, and the next reader should not "fix" it into one.
+- **A check that compares two things to each other goes green when both are equally wrong.**
+  `check-feeds-agree` compared the two hosts, so two hosts serving an eight-hour-old feed agreed
+  perfectly and passed; it only caught staleness once it measured each host against the clock. The
+  guardian's parity check had the same blind spot in another shape - a stamp present on one host and
+  missing on the other was swallowed until the rule changed. Parity is not freshness: a comparison
+  between two things needs a third, independent reference, and for a served stamp that reference is
+  the clock.
 
 ## Publishing
 
