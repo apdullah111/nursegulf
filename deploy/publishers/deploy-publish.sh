@@ -103,12 +103,30 @@ fi
 
 ci_conclusion=""
 # The publish audit that gates this deploy runs from /downloads/block, a checkout that is NOT this
-# tree and is not refreshed with it. On 16 December that copy was eight days old (HEAD 8 December,
-# branch gate-on-splash, file dated 11 December), so every audit rule added to source since then had
-# never gated a single publish. This WARNS rather than refuses for now: the block was stale in the
-# other direction too, and refreshing it from today's source would have carried the mapping-less copy
-# and refused every publish on a healthy tree. Flip to a refusal once the block is reconciled with
-# source and proved on a real tree.
+# tree and is not refreshed with it. On 16 December that copy was eight days old (8 December, branch
+# gate-on-splash), so every audit rule added to source since then had never gated a single publish.
+# Until the block is reconciled with source this WARNS rather than refuses: a refusal today would
+# block every publish on a copy that is stale in the other direction too. Once the block is refreshed
+# and proved on a real tree, flip this to a refusal. A warning that names both hashes and the date is
+# enough to stop it recurring silently.
+# The dist must say which commit it was built from, and it must be the commit being stamped.
+# On 16 December the publisher shipped an existing dist - its own log said "a publish that does not
+# rebuild ships this build's files" - so a dist built at 10:42 from 7daaf78599 was published labelled
+# 009cd847bb. The SnleExam chunk in it was the old one, at the same 25,163 bytes, and every "this fix
+# is live" claim that day was unproven. A missing build id is a rebuild, never a pass.
+BUILD_ID="$DIST/build-id.json"
+if [ ! -f "$BUILD_ID" ]; then
+  echo "STOPPED: $BUILD_ID is missing, so this dist cannot say which commit it was built from. Run /downloads/build.sh first; a publish does not rebuild by default and an absent id is not agreement." >&2
+  exit 1
+fi
+dist_sha=$(jq -r '.source_sha // ""' "$BUILD_ID" 2>/dev/null)
+dist_at=$(jq -r '.built_at // ""' "$BUILD_ID" 2>/dev/null)
+echo "== dist built from ${dist_sha:-nothing} at ${dist_at:-unknown}; stamping ${SRC:-nothing}"
+if [ "$dist_sha" != "$SRC" ]; then
+  echo "STOPPED: the dist was built from ${dist_sha:-nothing} but this publish stamps ${SRC:-nothing}. Rebuild with /downloads/build.sh; shipping a dist older than its stamp publishes older code under a newer name." >&2
+  exit 1
+fi
+
 BLOCK_AUDIT=/downloads/block/scripts/audit-served.mjs
 TREE_AUDIT=""
 for candidate in "$(dirname "$DIST")/scripts/audit-served.mjs" "$TREE/deploy/pipeline/audit-served.mjs" "$TREE/scripts/audit-served.mjs"; do
@@ -117,7 +135,7 @@ done
 if [ ! -f "$BLOCK_AUDIT" ]; then
   echo "WARN the publish audit the gate runs is missing: $BLOCK_AUDIT does not exist, so nothing checked the served tree"
 elif [ -z "$TREE_AUDIT" ]; then
-  echo "WARN cannot compare the publish audit: no audit-served.mjs in the source or deploy tree, so there is nothing to compare the gate's copy against"
+  echo "WARN cannot compare the publish audit: no audit-served.mjs in $TREE at deploy/pipeline/ or scripts/, so there is nothing to compare the gate's copy against"
 else
   block_sha=$(sha256sum "$BLOCK_AUDIT" | cut -d' ' -f1)
   tree_sha=$(sha256sum "$TREE_AUDIT" | cut -d' ' -f1)
@@ -660,8 +678,6 @@ else
   # failed, while every green run of ours was a build of source: smoke.yml triggers on pushes to source
   # only, so the two refs the host installs were never installed by anything of ours. This is the cheap
   # half of closing that hole - seconds, on every publish, on both trees the host builds.
-  # This guard lived only in the hand-kept /downloads/nightly copy from 15 December until 16 December,
-  # which is why it is here now: the copy that ran every publish was not the copy in the repo.
   for T in /downloads/ng-final /downloads/root-tree; do
     if [ ! -f "$T/package-lock.json" ]; then
       echo "STOPPED: $T has no package-lock.json, so npm ci cannot install it and Cloudflare would refuse this tree" >&2
