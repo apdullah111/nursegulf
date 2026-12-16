@@ -1,8 +1,20 @@
 #!/usr/bin/env node
 /* Exercise the real SNLE component with synthetic questions in Chrome. No site login or attempt data. */
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import puppeteer from 'puppeteer-core';
+
+// The synthetic page is a Vite test dependency, never part of the site's TypeScript project.
+// Check the compiler's actual input list so a broad tsconfig edit cannot silently include it.
+const root = fileURLToPath(new URL('../', import.meta.url));
+const tsc = fileURLToPath(new URL('../node_modules/typescript/bin/tsc', import.meta.url));
+const inputs = execFileSync(process.execPath, [tsc, '--project', 'tsconfig.json', '--listFilesOnly'],
+  { cwd: root, encoding: 'utf8' }).replaceAll('\\', '/').split(/\r?\n/);
+assert.ok(!inputs.some(file => /\/tests\/snle-dialog\/|\/scripts\/snle-dialog-test\.mjs$/.test(file)),
+  'The synthetic SNLE fixture and its runner must stay outside the site TypeScript project');
+console.log('SNLE compiler boundary: fixture and runner excluded from the site TypeScript project');
 
 const server = await createServer({
   configFile: false,
