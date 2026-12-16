@@ -300,7 +300,7 @@
    own sans. */
 @font-face{
   font-family:'NG Signature';
-  src:url('/fonts/ng-signature.woff2') format('woff2');
+  src:url('/nursegulf/fonts/ng-signature.woff2') format('woff2');
   font-weight:400; font-style:normal; font-display:swap;
   unicode-range:U+0020-007E,U+2013-2014,U+2018-201D;
 }
@@ -419,8 +419,11 @@ html.ng-intro-on #ng-intro{display:block}
    simply never appears and the site is untouched. */
 (function () {
   try {
-    var seg = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean);
-    var isRoot = seg.length <= 1;
+    // Segment count cannot distinguish the GitHub Pages base from a one-segment
+    // page on the root host. Compare against the base Vite actually built for.
+    var path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
+    var base = '%BASE_URL%'.replace(/\/+$/, '') || '/';
+    var isRoot = path === base;
     var isHome = !location.hash || location.hash === '#' || location.hash === '#/';
     var seen = false;
     try { seen = !!sessionStorage.getItem('ng-intro-seen'); } catch (e) { seen = true; }
@@ -461,11 +464,11 @@ html.ng-intro-on #ng-intro{display:block}
   } catch (e) {}
 })();
 </script>
-<script defer src="/intro/ng-intro.js"></script>
+<script defer src="/nursegulf/intro/ng-intro.js"></script>
 </head>
 <body>
 <div id="ng-poster" aria-hidden="true"></div>
-<div id="ng-intro" data-lang="en" role="note">
+<div id="ng-intro" data-lang="en" role="note" aria-hidden="true">
   <div class="ngi-bg"></div>
   <div class="ngi-spill"></div>
   <div class="ngi-stage">
@@ -475,6 +478,30 @@ html.ng-intro-on #ng-intro{display:block}
   <div class="ngi-bloom" aria-hidden="true"></div>
   <div class="ngi-hint">tap anywhere to skip</div>
 </div>
+<script id="ng-intro-escape">
+/* The splash's own dismissal, before ng-intro.js exists.
+   Measured 13 December: a click, a Space and a touchscreen tap at 1,200 ms all did nothing, because
+   the module that binds the handlers had not loaded yet - on a throttled phone it lands two to three
+   seconds in, which is exactly when a reader who wants out tries. These listeners are inline and run
+   the moment the markup is parsed, so the overlay can always be dismissed. ng-intro.js bails out
+   cleanly when #ng-intro is already gone (it returns early on a missing element), so this does not
+   fight it. Removing the node is the same end state the module's own skip reaches, just without the
+   200 ms fade. */
+(function () {
+  var el = document.getElementById('ng-intro');
+  if (!el) return;
+  var done = false;
+  function out() {
+    if (done) return;
+    done = true;
+    try { if (el.parentNode) el.parentNode.removeChild(el); } catch (e) {}
+    try { document.documentElement.classList.remove('ng-intro-on'); } catch (e) {}
+  }
+  ['pointerdown', 'touchstart', 'wheel', 'touchmove', 'keydown'].forEach(function (t) {
+    window.addEventListener(t, out, { capture: true, passive: true });
+  });
+})();
+</script>
 <!-- /ng-intro -->
 <div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>
