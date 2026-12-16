@@ -96,17 +96,84 @@ def get(url):
         return getattr(e, 'code', None) or 0, ''
 
 HASH = re.compile(rb'([A-Za-z0-9_./-]*?)-[A-Za-z0-9_-]{8}\.(js|css)\b')
+# Every asset the entry names, with its hash suffix KEPT. On 16 Dec 2026 the entry line read "same"
+# while the two hosts served different exam code: pages.dev named SnleExam-BOErJ-UB.js (26,295 B) and
+# github.io named SnleExam-CVVHB2Nm.js (26,565 B). The hash suffix is exactly where that difference
+# lives, and HASH below strips it, so the comparison had nothing left to fail on. This set is compared
+# as served, names and hashes intact; only the base path is removed, because that is a deployment
+# detail rather than content.
+ASSET = re.compile(rb'assets/([A-Za-z0-9_][A-Za-z0-9_.-]*\.(?:js|css))')
+STEM = re.compile(r'-[A-Za-z0-9_-]{8}\.(js|css)$')
+
+def fetch_bytes(url):
+    r = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': '*/*'})
+    with urllib.request.urlopen(r, timeout=45) as x:
+        return x.read()
+
+def asset_map(base, entry, body):
+    """{stem: normalised sha256} for every asset the entry names, so the comparison is of CONTENT.
+
+    The names themselves cannot be compared across hosts. Each host builds the same source under a
+    different base path, every chunk that references another chunk carries its hashed name, and the
+    hashes cascade from the entry, so identical code arrives under different filenames on the two
+    hosts. That is the whole reason the entry comparison normalises them, and it is why a raw name
+    comparison would be permanently red - measured 16 Dec 2026: 24 of 34 names differ between two
+    hosts serving the same source.
+
+    What is comparable is the stem plus the content behind it. The stem is stable (SnleExam.js on
+    both hosts), and the hash below is of the file's bytes with the base path stripped and hashed
+    names masked, so the same code hashes the same on both hosts and a 270-byte change does not.
+    """
+    names = sorted({m.decode() for m in ASSET.findall(body.replace(b'/nursegulf/', b'/'))})
+    out = {}
+    for n in names:
+        if n == entry:
+            continue
+        try:
+            b = fetch_bytes(base + '/assets/' + n)
+        except Exception:
+            return None, names
+        norm = HASH.sub(rb'\1.\2', b.replace(b'/nursegulf/', b'/'))
+        # The SIZE is of the normalised bytes, not the raw file. Eight chunks on 16 Dec 2026 differed
+        # from their twin by exactly 10 bytes, which is the /nursegulf base path appearing once as a
+        # string literal in each; measuring raw bytes would have failed the run on the deployment's
+        # own path and hidden the 270-byte exam difference inside that noise.
+        out[STEM.sub(r'\1', n)] = (len(norm), hashlib.sha256(norm).hexdigest()[:16])
+    return out, names
 
 def bundle(base, entry):
-    """Entry bytes, its normalised size and hash. Normalisation removes the two things that differ
-    between the hosts for the same source: the /nursegulf/ base path, and the chunk hash suffixes
-    that cascade from it. Anything left is a real difference."""
+    """Entry bytes, its normalised size and hash, and the asset names it references as served.
+
+    Normalisation removes the two things that differ between the hosts for the same source: the
+    /nursegulf/ base path, and the chunk hash suffixes that cascade from it. Anything left is a real
+    difference. The returned asset set is NOT normalised: it is the per-host answer to "which files
+    does this entry load", which is the question the normalised hash cannot answer."""
     try:
         r = urllib.request.Request(base + '/assets/' + entry, headers={'User-Agent': UA, 'Accept': '*/*'})
         with urllib.request.urlopen(r, timeout=45) as x:
             d = x.read()
     except Exception:
-        return None, None, None
+        return None, None, None, None
+    assets, names = asset_map(base, entry, d)
+    # SIZES are the failing signal, not content hashes. A changed chunk changes length, while the
+    # minifier's choice of local identifier names does not: measured 16 Dec 2026, the same source
+    # built for the two hosts differs inside Documents.js and Scholarships.js only by single-letter
+    # identifiers (u against h, le against ae) at identical length. A content hash would be red
+    # forever on that. The 26,295 against 26,565 exam difference is exactly a size, so a size catches
+    # the case this instrument was written for.
+    #
+    # DO NOT "IMPROVE" THIS TO A CONTENT HASH. It has already been tried twice in one afternoon: raw
+    # size fails on the base path (eight false alarms on 16 Dec), content hash fails on the minifier's
+    # identifier assignment, which is not reproducible between two builds of the same source (two
+    # false alarms). Either one produces a check nobody can satisfy, and a check nobody can satisfy is
+    # one everybody learns to ignore.
+    #
+    # WHAT THIS CANNOT SEE: a content change that preserves length. This field answers "are the two
+    # hosts serving the same build", not "is the content byte-identical". That is why the equal-size
+    # hash class below is PRINTED on every run instead of masked: a third chunk joining Documents and
+    # Scholarships shows up by name on the line, even though it does not fail the run.
+    sizes = sorted('%s:%d' % (k, v[0]) for k, v in (assets or {}).items()) if assets is not None else None
+    hashes = sorted('%s:%s' % (k, v[1]) for k, v in (assets or {}).items()) if assets is not None else None
     norm = HASH.sub(rb'\1.\2', d.replace(b'/nursegulf/', b'/'))
     # The documents probe timestamp is embedded in the bundle and differs whenever the two hosts'
     # probes ran at different minutes. Leaving it in makes the entry line red on the expected case
@@ -118,8 +185,7 @@ def bundle(base, entry):
     # twice per row. Mask it here; the documents divergence has its own fields (own_origin_cards,
     # link_only_cards) so masking the timestamp hides nothing a reader needs.
     norm = re.sub(rb'last_verified:"[^"]*"', b'last_verified:"X"', norm)
-    return len(d), len(norm), hashlib.sha256(norm).hexdigest()
-
+    return len(d), len(norm), hashlib.sha256(norm).hexdigest(), (sizes, hashes)
 def probe(host):
     name, base = host
     out = {'host': name, 'base': base, 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
@@ -128,10 +194,11 @@ def probe(host):
     m = re.search(r'assets/(index-[A-Za-z0-9_-]+\.js)', root)
     out['entry'] = m.group(1) if m else None
     if out['entry']:
-        raw_bytes, norm_bytes, norm_sha = bundle(base, out['entry'])
+        raw_bytes, norm_bytes, norm_sha, assets = bundle(base, out['entry'])
         out['entry_bytes'] = raw_bytes
         out['entry_norm_bytes'] = norm_bytes
         out['entry_norm_sha'] = norm_sha
+        out['entry_assets'], out['entry_asset_hashes'] = assets if assets else (None, None)
     st, bank = get(base + '/bank/index.json')
     out['bank_status'] = st
     try:
@@ -325,6 +392,7 @@ if SAMPLE:
 
 
 FIELDS = [('entry_norm_sha', 'entry, base-normalised', True), ('entry_bytes', 'entry bytes served', False),
+          ('entry_assets', 'entry asset sizes', True),
           ('items', 'items (gulf+nclex)', True),
           ('cases', 'case items', True), ('sitemap_urls', 'sitemap URLs', True),
           ('own_origin_pdfs', 'own-origin document PDFs', True),
@@ -392,11 +460,44 @@ def verdict(a, b, SAMPLE, sample_div, sample_edge, write=True):
             elif p in sample_div:
                 print('    DIFFERS document %s: %s=%s  %s=%s' % (p.split('/')[-1], a['host'], r[1], b['host'], r[2]))
     print('  raw entry names: %s=%s  %s=%s' % (a['host'], a.get('entry'), b['host'], b.get('entry')))
+    # The content behind each asset the entry loads, printed whether or not it agrees. This is the
+    # line that would have caught the 16 Dec divergence while the normalised entry hash still said
+    # "same": pages.dev's SnleExam chunk was 26,295 B and github.io's was 26,565 B.
+    def amap(key):
+        return (dict(x.split(':', 1) for x in (a.get(key) or []) if ':' in x),
+                dict(x.split(':', 1) for x in (b.get(key) or []) if ':' in x))
+    sa, sb = amap('entry_assets')
+    ha, hb = amap('entry_asset_hashes')
+    if not sa and not sb:
+        print('  entry assets: neither host named an asset - NOT-RUN for this field')
+    else:
+        diff = sorted(k for k in set(sa) | set(sb) if sa.get(k) != sb.get(k))
+        if diff:
+            print('  entry assets: %s=%d %s=%d | size differs for %d: %s'
+                  % (a['host'], len(sa), b['host'], len(sb), len(diff),
+                     ', '.join('%s(%s/%s B)' % (k, sa.get(k, '-'), sb.get(k, '-')) for k in diff[:6])))
+        else:
+            print('  entry assets: same size for all %d referenced asset(s)' % len(sa))
+        # A NAMED EXPECTED-DIFFERENCE CLASS, printed on every run rather than masked away: the same
+        # source built twice gets different minified identifier names, at identical length. If that
+        # explanation is ever wrong the sizes will disagree and the line above fails, and if a chunk
+        # changes length without changing its identifier names it fails too.
+        same_size_diff_hash = sorted(k for k in set(sa) & set(sb) if sa[k] == sb[k] and ha.get(k) != hb.get(k))
+        if same_size_diff_hash:
+            print('  entry assets: expected class - %d asset(s) differ only in minified identifiers at'
+                  ' equal size (%s). Not a code difference and not failed; a size change would fail.'
+                  % (len(same_size_diff_hash), ', '.join(same_size_diff_hash[:5])))
     # The generation the two hosts are on. A two-phase publisher serves the new build on one host
     # before the other, so a field differing across generations is a lag, not a disagreement; the
     # fields are only asserted identical when both hosts name the same sweep.
     gens = {k: (a.get(k) == b.get(k) and a.get(k) not in (None, '')) for k, _ in STAMP_KEYS}
     level = all(gens.values())
+    def cell(k, v):
+        # An asset set is a list; printing it in a 60-character column would truncate two different
+        # sets to the same prefix, which is the failure this instrument already had once.
+        if k == 'entry_assets':
+            return '%d names' % len(v or [])
+        return str(v)[:width]
     for k, label, comparable in FIELDS:
         same = a.get(k) == b.get(k)
         stamp_field = k in gens
@@ -410,7 +511,7 @@ def verdict(a, b, SAMPLE, sample_div, sample_edge, write=True):
             v = 'DIFFERS'; div.append((k, a.get(k), b.get(k)))
         else:
             v = 'differs (expected: %s)' % INFO.get(k, 'informational')
-        print('  %-30s %-*s %-*s %s' % (label, width, str(a.get(k))[:width], width, str(b.get(k))[:width], v))
+        print('  %-30s %-*s %-*s %s' % (label, width, cell(k, a.get(k)), width, cell(k, b.get(k)), v))
     # Ages against the clock, printed for every run whether or not anything is wrong: an age is the
     # only figure that says whether a host is late, and comparing the two stamps to each other cannot
     # tell a host that is 20 minutes into a build from a host that stopped sweeping six hours ago.
@@ -580,7 +681,19 @@ def self_test():
     b = dict(template); b['host'] = 'b'
     cases = [('one generation, all agree', a, b, 0),
              ('one generation, entry differs', a, dict(b, entry_norm_sha='y'), 1),
-             ('one generation, a count differs', a, dict(b, own_origin_cards=1), 1)]
+             ('one generation, a count differs', a, dict(b, own_origin_cards=1), 1),
+             # The 16 Dec 2026 case, reconstructed: the normalised entry hash is identical and the
+             # content behind one asset the entry loads is not. Before this was compared, exit 0.
+             ('one generation, same normalised entry, different asset content',
+              dict(a, entry_assets=['SnleExam:26295']),
+              dict(b, entry_assets=['SnleExam:26565']), 1),
+             ('one generation, asset content identical',
+              dict(a, entry_assets=['SnleExam:26565']),
+              dict(b, entry_assets=['SnleExam:26565']), 0),
+             # Same size, different content hash: the minifier's identifier choice. Must NOT fail.
+             ('one generation, same size, different content hash',
+              dict(a, entry_assets=['SnleExam:26565'], entry_asset_hashes=['SnleExam:aaaa1111']),
+              dict(b, entry_assets=['SnleExam:26565'], entry_asset_hashes=['SnleExam:bbbb2222']), 0)]
     lag_b = dict(b, documents_stamp=st(200))
     cases.append(('a generation apart, both inside the bound', a, lag_b, 0))
     cases.append(('a generation apart, content differs -> LAG not failure', a, dict(lag_b, items=1), 0))

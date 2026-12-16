@@ -35,6 +35,7 @@ HOSTS = (('pages.dev', 'https://nursegulf.pages.dev'),
 CADENCE_MIN = 300      # the sweep's own cadence
 PROMISE_MIN = 360      # what the page's foot sentence promises the reader
 FLOOR_SILENT_MIN = 75  # an hourly driver that has not evaluated in 75 minutes has stopped
+HOST_SKEW_MIN = 60     # two hosts more than this far apart are not the same generation in practice
 UA = {'User-Agent': 'guardian'}
 MONTHS = {m: i + 1 for i, m in enumerate(
     ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
@@ -115,6 +116,23 @@ def sweep_state(sweeps, now):
                 row['verdict'] = 'OVERDUE' if row['verdict'] == 'OK' else row['verdict']
                 row['why'].append('%s serves a stamp %.1f min old, past the %d-minute promise'
                                   % (host, h['age'], PROMISE_MIN))
+        # A FRESH SWEEP IS NOT A FRESH PAGE. On 16 Dec 2026 at 12:39Z this instrument printed "every
+        # sweep inside its cadence and every floor still evaluating" while github.io served a 9.2-minute
+        # stamp and pages.dev served a 314.2-minute one: the sweep had landed and updated one host, and
+        # the other only rebuilds on a publish. Both were inside the 360-minute promise, so the age rule
+        # was satisfied and the OK line overstated what it knew. A skew between the two hosts is the
+        # specific, diagnosable condition: the publish lane has not rebuilt the host that is behind.
+        aged = {h: v['age'] for h, v in row['hosts'].items() if v.get('age') is not None}
+        if len(aged) == 2:
+            behind = max(aged, key=aged.get)
+            ahead = min(aged, key=aged.get)
+            if aged[behind] - aged[ahead] > HOST_SKEW_MIN:
+                if row['verdict'] == 'OK':
+                    row['verdict'] = 'HOST-BEHIND'
+                row['why'].append('%s serves %s (%.1f min) while %s serves %s (%.1f min): the sweep is '
+                                  'fresh but the publish lane has not rebuilt %s'
+                                  % (behind, row['hosts'][behind]['stamp'], aged[behind],
+                                     ahead, row['hosts'][ahead]['stamp'], aged[ahead], behind))
         out.append(row)
     return out
 
@@ -138,7 +156,8 @@ def report(rows, now):
             print('      -> %s' % w)
         if r['verdict'] != 'OK':
             bad += 1
-    print('sweeps: %s' % ('every sweep inside its cadence and every floor still evaluating'
+    print('sweeps: %s' % ('every sweep inside its cadence, every floor still evaluating, and both hosts'
+                          ' within %d minutes of each other' % HOST_SKEW_MIN
                           if not bad else '%d sweep(s) need reporting' % bad))
     return 0 if not bad else 1
 
@@ -148,7 +167,7 @@ def self_test():
     now = datetime.datetime(2026, 12, 16, 8, 0, tzinfo=datetime.timezone.utc)
     cases = []
 
-    def mk(success_age, floor_age, stamp_age, floor_decision='inside-cadence'):
+    def mk(success_age, floor_age, stamp_age, floor_decision='inside-cadence', sibling_age=None):
         def stamp(a):
             t = now - datetime.timedelta(minutes=a)
             return 'last sweep %d %s %d, %02d:%02d UTC' % (t.day, list(MONTHS)[t.month - 1], t.year, t.hour, t.minute)
@@ -158,7 +177,8 @@ def self_test():
                     floor_checked=now - datetime.timedelta(minutes=floor_age),
                     floor_decision=floor_decision, floor_dispatched=False, floor_age=floor_age,
                     hosts={'pages.dev': dict(stamp=stamp(stamp_age), age=stamp_age),
-                           'github.io': dict(stamp=stamp(stamp_age), age=stamp_age)},
+                           'github.io': dict(stamp=stamp(sibling_age if sibling_age is not None else stamp_age),
+                                             age=sibling_age if sibling_age is not None else stamp_age)},
                     verdict='OK', why=[])
 
     # the same evaluation the live path applies, on fabricated rows
@@ -172,6 +192,9 @@ def self_test():
         for h in row['hosts'].values():
             if h['age'] is not None and h['age'] > PROMISE_MIN and row['verdict'] == 'OK':
                 row['verdict'] = 'OVERDUE'
+        aged = {h: v['age'] for h, v in row['hosts'].items() if v['age'] is not None}
+        if len(aged) == 2 and max(aged.values()) - min(aged.values()) > HOST_SKEW_MIN and row['verdict'] == 'OK':
+            row['verdict'] = 'HOST-BEHIND'
         return row['verdict']
 
     cases = [('healthy', mk(20, 7, 20), 'OK'),
@@ -179,7 +202,11 @@ def self_test():
              ('past the promise', mk(400, 7, 400), 'OVERDUE'),
              ('stale sweep, live floor (the sweep is failing)', mk(400, 5, 400), 'OVERDUE'),
              ('stale sweep, silent floor (nothing is trying)', mk(400, 200, 400), 'OVERDUE'),
-             ('floor silent while the sweep is fresh', mk(20, 200, 20), 'FLOOR-SILENT')]
+             ('floor silent while the sweep is fresh', mk(20, 200, 20), 'FLOOR-SILENT'),
+             # The 16 Dec 2026 12:39Z case: sweep fresh at 9.8 min, one host 9.2 min behind the stamp,
+             # the other 314.2 min, both inside the 360-minute promise. Used to print OK.
+             ('one host rebuilt, the other 5 hours behind', mk(9.8, 9.9, 9.2, sibling_age=314.2), 'HOST-BEHIND'),
+             ('both hosts inside the promise and within the skew', mk(20, 7, 20, sibling_age=40), 'OK')]
     bad = 0
     for name, row, want in cases:
         got = evaluate(row)
