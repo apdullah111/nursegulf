@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-16T08:56:52.312Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-16T08:59:20.749Z
 
 Pages audited: **248** (failed to load: 0)
 
@@ -9,16 +9,16 @@ Pages audited: **248** (failed to load: 0)
 | Impact | Rule violations | Element instances | Pages affected |
 |---|---|---|---|
 | critical | 0 | 0 | 0 |
-| serious | 1 | 1 | 1 |
-| moderate | 31 | 57 | 19 |
+| serious | 1 | 6 | 1 |
+| moderate | 29 | 53 | 20 |
 | minor | 0 | 0 | 0 |
 
 ## 2. Violations by rule
 
 | Rule | Impact | Pages | Instances | What it is |
 |---|---|---|---|---|
-| color-contrast | serious | 1 | 1 | Elements must meet minimum color contrast ratio thresholds |
-| region | moderate | 16 | 40 | All page content should be contained by landmarks |
+| color-contrast | serious | 1 | 6 | Elements must meet minimum color contrast ratio thresholds |
+| region | moderate | 14 | 36 | All page content should be contained by landmarks |
 | heading-order | moderate | 11 | 13 | Heading levels should only increase by one |
 | landmark-one-main | moderate | 1 | 1 | Document should have one main landmark |
 | landmark-main-is-top-level | moderate | 1 | 1 | Main landmark should not be contained in another landmark |
@@ -27,16 +27,16 @@ Pages audited: **248** (failed to load: 0)
 
 ## 3. Worst pages
 
+- **https://nursegulf.pages.dev/courses/** — score 18 — color-contrast(6)
 - **https://nursegulf.pages.dev/forms/** — score 14 — heading-order(1), landmark-one-main(1), region(5)
 - **https://nursegulf.pages.dev/sim/** — score 14 — region(7)
-- **https://nursegulf.pages.dev/ready/** — score 10 — landmark-main-is-top-level(1), landmark-no-duplicate-main(1), landmark-unique(1), region(2)
-- **https://nursegulf.pages.dev/books/** — score 6 — heading-order(1), region(2)
 - **https://nursegulf.pages.dev/cases/** — score 6 — heading-order(1), region(2)
 - **https://nursegulf.pages.dev/credits/** — score 6 — heading-order(3)
 - **https://nursegulf.pages.dev/documents/** — score 6 — heading-order(1), region(2)
-- **https://nursegulf.pages.dev/events/** — score 6 — heading-order(1), region(2)
 - **https://nursegulf.pages.dev/learn/** — score 6 — heading-order(1), region(2)
 - **https://nursegulf.pages.dev/mock/** — score 6 — heading-order(1), region(2)
+- **https://nursegulf.pages.dev/pathways/** — score 6 — heading-order(1), region(2)
+- **https://nursegulf.pages.dev/ready/** — score 6 — landmark-main-is-top-level(1), landmark-no-duplicate-main(1), landmark-unique(1)
 
 ## Page facts (language, title, headings)
 

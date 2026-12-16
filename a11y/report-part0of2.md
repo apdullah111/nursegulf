@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-16T08:55:48.424Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-16T08:58:20.057Z
 
 Pages audited: **124** (failed to load: 0)
 
@@ -9,28 +9,29 @@ Pages audited: **124** (failed to load: 0)
 | Impact | Rule violations | Element instances | Pages affected |
 |---|---|---|---|
 | critical | 0 | 0 | 0 |
-| serious | 0 | 0 | 0 |
-| moderate | 15 | 27 | 10 |
+| serious | 1 | 6 | 1 |
+| moderate | 14 | 25 | 10 |
 | minor | 0 | 0 | 0 |
 
 ## 2. Violations by rule
 
 | Rule | Impact | Pages | Instances | What it is |
 |---|---|---|---|---|
-| region | moderate | 9 | 21 | All page content should be contained by landmarks |
+| color-contrast | serious | 1 | 6 | Elements must meet minimum color contrast ratio thresholds |
+| region | moderate | 8 | 19 | All page content should be contained by landmarks |
 | heading-order | moderate | 5 | 5 | Heading levels should only increase by one |
 | landmark-one-main | moderate | 1 | 1 | Document should have one main landmark |
 
 ## 3. Worst pages
 
+- **https://nursegulf.pages.dev/courses/** — score 18 — color-contrast(6)
 - **https://nursegulf.pages.dev/forms/** — score 14 — heading-order(1), landmark-one-main(1), region(5)
 - **https://nursegulf.pages.dev/documents/** — score 6 — heading-order(1), region(2)
 - **https://nursegulf.pages.dev/learn/** — score 6 — heading-order(1), region(2)
-- **https://nursegulf.pages.dev/books/** — score 6 — heading-order(1), region(2)
 - **https://nursegulf.pages.dev/** — score 4 — region(2)
-- **https://nursegulf.pages.dev/plan/** — score 4 — region(2)
+- **https://nursegulf.pages.dev/jobs/** — score 4 — region(2)
 - **https://nursegulf.pages.dev/practice/** — score 4 — region(2)
-- **https://nursegulf.pages.dev/courses/** — score 4 — region(2)
+- **https://nursegulf.pages.dev/plan/** — score 4 — region(2)
 - **https://nursegulf.pages.dev/cv/** — score 4 — region(2)
 - **https://nursegulf.pages.dev/interview/general/** — score 2 — heading-order(1)
 
