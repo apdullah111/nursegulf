@@ -1,2 +1,3 @@
-# Dispatch signal for feeds-refresh.yml. The workflow reads none of it and only watches this path.
-dispatched 2026-12-16T03:34:23+02:00 by the daily refresh (03:00 Cairo)
+# Dispatch signal for feeds-refresh.yml. The publish rewrites the line below on every deploy;
+# the workflow reads none of it and only watches this path.
+dispatched 2026-12-16T03:59:09+02:00 by publish b20f9a638a
