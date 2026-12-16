@@ -19,6 +19,11 @@
 //               down tonight is visibly unverified rather than silently passed. A link that stays
 //               unreachable for days is a card that should stop promising vacancies, and the record
 //               above is what shows it.
+//   throttled   HTTP 429: the host is rate-limiting this probe, which says nothing about whether the
+//               page exists. Not broken, and not pinnable either, because a pin would keep a card
+//               unchecked; it is recorded with the unreachable hosts and re-checked on every run.
+//               A shared CI runner's IP meets these, and failing the build on one turned a rate
+//               limit into a red build on 16 December for a card that was fine.
 //
 // Plants, so the checker can be seen to fail rather than assumed to work:
 //   --plant=dead      one hospital's URL replaced with a host that does not exist
@@ -31,7 +36,12 @@ const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/6
   + '(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TIMEOUT_MS = 25000;
 const HIRING_WORDS = ['nurs', 'vacanc', 'career', 'recruit', 'apply', 'وظائف', 'توظيف', 'التوظيف', 'شاغر'];
-/* 429 is not a refusal by the host, it is this probe asking too often; it fails rather than pinning. */
+/* 429 is not a refusal by the host, it is this probe asking too often, and it is not evidence that
+   the page is gone. It is asked again after a pause, and if the host still says 429 it is recorded
+   as throttled rather than failed: failing the build on a rate limit says the card is wrong when
+   what is wrong is the probe's timing. It is deliberately not in REFUSAL_CODES, so no pin can
+   cover it and a throttled link is re-checked on the next run. */
+const THROTTLE_CODES = new Set([429]);
 const BLOCK_CODES = new Set([401, 403, 406, 451, 503]);
 /* The host did not answer. 52x is Cloudflare's family for an origin that timed out or dropped the
    connection, 502 and 504 are the same fact from another proxy. None of them is evidence that the
@@ -50,6 +60,9 @@ function classify(recorded, finalUrl, status, body) {
   const words = HIRING_WORDS.some((w) => text.includes(w));
   if (BLOCK_CODES.has(status) || BLOCK_TITLES.some((t) => title.includes(t))) {
     return { state: 'blocked', why: `HTTP ${status || 'challenge'}, bot protection rather than a dead page` };
+  }
+  if (THROTTLE_CODES.has(status)) {
+    return { state: 'throttled', why: `HTTP ${status}, the host is rate-limiting this probe; the page was not read`, status };
   }
   if (status === 404 || status === 410) return { state: 'broken', why: `HTTP ${status}` };
   if (UNREACHABLE_CODES.has(status)) {
@@ -92,8 +105,13 @@ async function check(recorded, attempt = 1) {
       signal: ctrl.signal,
       headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml' },
     });
-    const body = await res.text();
     clearTimeout(timer);
+    /* A 429 is the probe asking too often, so ask again after a pause before recording it. */
+    if (THROTTLE_CODES.has(res.status) && attempt < 3) {
+      await new Promise((r) => setTimeout(r, 1500 * attempt));
+      return check(recorded, attempt + 1);
+    }
+    const body = await res.text();
     return { ...classify(recorded, res.url || recorded, res.status, body), final: res.url, ms: Date.now() - started };
   } catch (e) {
     const msg = String(e && e.message ? e.message : e);
@@ -138,6 +156,8 @@ function selfTest() {
       'https://hospital.example/en/careers', 'https://hospital.example/en/careers', 522, 'error'],
     ['a 504 from the proxy', 'unreachable',
       'https://hospital.example/en/careers', 'https://hospital.example/en/careers', 504, 'gateway timeout'],
+    ['a 429 rate limit', 'throttled',
+      'https://hospital.example/en/careers', 'https://hospital.example/en/careers', 429, 'too many requests'],
     ['a 410 gone', 'broken', 'https://hospital.example/en/careers', 'https://hospital.example/en/careers', 410, 'gone'],
   ];
   let bad = 0;
@@ -268,13 +288,14 @@ const blocked = results.filter((r) => r.state === 'blocked');
 const unreadable = results.filter((r) => r.state === 'unreadable');
 const broken = results.filter((r) => r.state === 'broken' && r.asserts);
 const unreachable = results.filter((r) => r.state === 'unreachable');
+const throttled = results.filter((r) => r.state === 'throttled');
 const profile = results.filter((r) => !r.asserts);
 
 for (const r of results) {
-  const tag = !r.asserts ? 'PROFILE' : r.state === 'ok' ? 'ok     ' : r.state === 'recorded' ? 'RECORDED' : r.state === 'blocked' ? 'BLOCKED' : r.state === 'unreadable' ? 'UNREAD ' : r.state === 'unreachable' ? 'UNREACH' : 'BROKEN ';
+  const tag = !r.asserts ? 'PROFILE' : r.state === 'ok' ? 'ok     ' : r.state === 'recorded' ? 'RECORDED' : r.state === 'blocked' ? 'BLOCKED' : r.state === 'unreadable' ? 'UNREAD ' : r.state === 'unreachable' ? 'UNREACH' : r.state === 'throttled' ? 'THROTTL' : 'BROKEN ';
   console.log(`${tag} ${r.id.padEnd(14)} ${r.why.padEnd(70)} ${r.final || r.url}`);
 }
-console.log(`interview-hiring-links: ${results.length} link(s): ${ok.length} verified by this run, ${recorded.length} recorded by hand and NOT verified by a script, ${blocked.length} blocked, ${unreadable.length} unreadable, ${unreachable.length} unreachable, ${broken.length} broken, ${profile.length} profile-only (not a careers page, not asserted on)`);
+console.log(`interview-hiring-links: ${results.length} link(s): ${ok.length} verified by this run, ${recorded.length} recorded by hand and NOT verified by a script, ${blocked.length} blocked, ${unreadable.length} unreadable, ${unreachable.length} unreachable, ${throttled.length} throttled, ${broken.length} broken, ${profile.length} profile-only (not a careers page, not asserted on)`);
 for (const r of recorded) console.log(`  recorded: ${r.id} ${r.url} - ${r.pinned.why} (read ${r.pinned.read_at}, pin expires ${r.pinned.recheck_after})`);
 for (const n of pinNotes) console.log(`  pin note: ${n}`);
 
@@ -298,16 +319,17 @@ if (unreadable.length) {
 
 /* Unreachable is a fact worth keeping, not a pass. It goes to a file with the status and the time so
    the next run, and the person watching, can see how long a link has been down without reading a log. */
-if (unreachable.length) {
+if (unreachable.length || throttled.length) {
+  const couldNotRead = [...unreachable, ...throttled];
   const report = {
     checked_at: new Date().toISOString(),
-    note: 'Links whose host did not answer. Not evidence that the page is gone; evidence that it could not be read. A link unreachable for days means the card should stop claiming vacancies there.',
-    links: unreachable.map((r) => ({ id: r.id, url: r.url, status: r.status || null, why: r.why, at: new Date().toISOString() })),
+    note: 'Links whose host did not answer, or answered 429 to this probe. Not evidence that the page is gone; evidence that it could not be read. A link unreadable for days means the card should stop claiming vacancies there.',
+    links: couldNotRead.map((r) => ({ id: r.id, url: r.url, status: r.status || null, state: r.state, why: r.why, at: new Date().toISOString() })),
   };
   fs.mkdirSync('reports', { recursive: true });
   fs.writeFileSync(UNREACHABLE_REPORT, JSON.stringify(report, null, 2) + '\n');
-  console.log(`\nunreachable hosts - recorded in ${UNREACHABLE_REPORT}, not counted as dead links:`);
-  for (const r of unreachable) console.log(`  ${r.id}: ${r.url} - ${r.why}`);
+  console.log(`\nunreachable or throttled hosts - recorded in ${UNREACHABLE_REPORT}, not counted as dead links:`);
+  for (const r of couldNotRead) console.log(`  ${r.id}: ${r.url} - ${r.why}`);
 }
 
 if (broken.length) {
