@@ -26,6 +26,7 @@ import json
 import os
 import shutil
 import sys
+import subprocess
 
 FAMILY = "interview"
 REQ_DIR = "cv"
@@ -65,20 +66,96 @@ def load_sets(dist):
     return codes, hashlib.sha256(raw).hexdigest(), None
 
 
+# What the build reads. A commit that touches none of these cannot have changed the dist, so a
+# stamp naming an ancestor of HEAD is still a true statement about this tree - and a commit that
+# touches any of them makes it a false one, however new the stamp is.
+#
+# Two things learned the hard way on 16 December, kept here because they are why this list exists.
+# THE BUNDLE AGREEING IS NOT EVIDENCE THE BUILD IS CURRENT: the splash fix lived in the inline boot
+# script inside index.html, so the bundle was byte-identical between a build with the fix and one
+# without, every normalised asset size agreed, and every bundle-level check passed while the served
+# HTML was older than its stamp. And a workflow run head_sha names the commit that TRIGGERED it, not
+# the tree that was built, whenever the build carries files from another branch - so the carried
+# files are inputs too, alongside index.html and src/.
+BUNDLE_INPUTS = (
+    'src/', 'public/', 'bank-input/', 'scripts/', 'forms/', 'documents/', 'jobs/',
+    'courses/', 'scholarships/', 'events/', 'cv/', 'index.html', 'package.json',
+    'package-lock.json', 'vite.config', 'postcss.config', 'tsconfig',
+)
+
+
+def _run(argv, cwd=None):
+    try:
+        out = subprocess.run(argv, capture_output=True, text=True, cwd=cwd)
+    except Exception as exc:
+        return None, str(exc)
+    if out.returncode != 0:
+        return None, (out.stderr or '').strip()[:200]
+    return out.stdout.strip(), None
+
+
+def _git(tree, *args):
+    return _run(('git', '-C', tree) + args)
+
+
+def _is_bundle_input(path, owned):
+    if path in owned:
+        return True
+    return any(path == p or path.startswith(p) for p in BUNDLE_INPUTS)
+
+
 def build_ok(marker, dist):
-    """Was the whole build reported successful? Nothing is deleted on a partial or failed build."""
+    # Was the whole build reported successful, and does its stamp name the tree it was cut from?
+    # Nothing is deleted on a partial or failed build, and nothing is deleted on a build whose stamp
+    # names a tree this one has moved past in a way that changes what the build would produce.
     if not marker:
-        return False, "no --build-ok marker was given"
+        return False, 'no --build-ok marker was given'
     if not os.path.isfile(marker):
-        return False, "the build-success marker %s is missing" % marker
+        return False, 'the build-success marker %s is missing' % marker
     with open(marker) as fh:
         text = fh.read().strip()
-    if "EXIT=0" not in text:
-        return False, "the marker does not report EXIT=0 (%s)" % text[:80]
-    index = os.path.join(dist, "index.html")
+    if 'EXIT=0' not in text:
+        return False, 'the marker does not report EXIT=0 (%s)' % text[:80]
+    index = os.path.join(dist, 'index.html')
     if os.path.isfile(index) and os.path.getmtime(marker) < os.path.getmtime(index):
-        return False, "the marker is older than the build output, so it describes another run"
-    return True, text
+        return False, 'the marker is older than the build output, so it describes another run'
+
+    fields = dict(part.split('=', 1) for part in text.split() if '=' in part)
+    sha, tree = fields.get('sha'), fields.get('tree')
+    if not sha:
+        return False, 'the marker names no sha=, so it cannot say which tree was built (%s)' % text[:80]
+    if not tree or not os.path.isdir(tree):
+        return False, 'the marker names tree=%s, which is not here, so its sha cannot be checked' % tree
+    head, err = _git(tree, 'rev-parse', 'HEAD')
+    if not head:
+        return False, 'cannot read HEAD of %s: %s' % (tree, err)
+    if head.startswith(sha) or sha.startswith(head):
+        return True, text + ' (built from HEAD)'
+    found, err = _git(tree, 'merge-base', '--is-ancestor', sha, head)
+    if found is None:
+        return False, 'the sha in the stamp (%s) is not an ancestor of HEAD (%s): %s' % (sha[:10], head[:10], err)
+
+    changed, err = _git(tree, 'diff', '--name-only', '%s..%s' % (sha, head))
+    if changed is None:
+        return False, 'cannot diff %s..%s: %s' % (sha[:10], head[:10], err)
+    paths = [p for p in changed.splitlines() if p.strip()]
+    owned = set()
+    reader = os.path.join(tree, 'scripts', 'ownership.mjs')
+    if os.path.isfile(reader):
+        for role in ('protect-plain', 'carry!'):
+            out, _ = _run(('node', reader, '--paths', role), cwd=tree)
+            owned.update(p.strip() for p in (out or '').splitlines() if p.strip())
+    touched = [p for p in paths if _is_bundle_input(p, owned)]
+    # Name the code first: src/ and index.html are what a reader meets, and a message that
+    # lists 388 cache files before src/App.tsx tells the reader the wrong thing about why.
+    touched.sort(key=lambda p: (0 if p.startswith('src/') else 1 if p == 'index.html' else 2, p))
+    if touched:
+        return False, ('the stamp names %s but the tree is at %s, and the difference changes what the '
+                       'build would produce: %s' % (sha[:10], head[:10], ', '.join(touched[:6])))
+    if paths:
+        return True, text + ' (behind HEAD by %d path(s), none a build input: %s)' % (
+            len(paths), ', '.join(paths[:6]))
+    return True, text + ' (built from HEAD)'
 
 
 def req_files(root):
