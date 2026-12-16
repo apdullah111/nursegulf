@@ -1,0 +1,202 @@
+{
+ "items": [
+  {
+   "id": "gulf-1646",
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A district reports that 40 people were newly diagnosed with tuberculosis during the year, and that 130 people were living with the disease at the end of that year. Which pair of terms does the chapter use for these two figures?",
+   "options": [
+    "40 is the incidence rate, the new cases; 130 is the prevalence rate, new and existing cases",
+    "40 is the prevalence rate, all cases; 130 is the incidence rate, the new cases only",
+    "40 is the mortality rate, deaths in the district; 130 is the morbidity rate, illness among residents",
+    "40 is the morbidity rate, illness in the district; 130 is the mortality rate, deaths among residents"
+   ],
+   "correct_index": 0,
+   "explanation_correct": "The incidence rate counts the occurrences of new cases in a period, so the 40 new diagnoses are incidence. The prevalence rate counts the cases in the population at a given time and includes both new and existing cases, so the 130 people living with the disease are prevalence.",
+   "explanations_wrong": {
+    "1": "This reverses the two. The 40 are new cases, which is incidence; the 130 include people diagnosed earlier, which is prevalence.",
+    "2": "No deaths are given in the stem. Mortality counts deaths, and morbidity is the rate of illness in the population rather than the count of people living with a disease.",
+    "3": "The terms are swapped. The 40 new diagnoses are incidence, and the 130 living with the disease at a point in time are prevalence."
+   },
+   "key_point": "Incidence is the new cases in a period; prevalence is every case, new and existing, at a point in time.",
+   "source": {
+    "title": "Community and Public Health Nursing: A Call to Action, Chapter Four: Epidemiology (VIVA / Virginia's Academic Library Consortium)",
+    "url": "https://viva.pressbooks.pub/communityhealthnursing/chapter/chapter-four-epidemiology/",
+    "section": "Understanding Incidence and Prevalence",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "noncommercial": false,
+    "grounds": "The chapter states that the incidence rate is the rate of occurrences of new cases of a disease in a certain period, and that the prevalence rate is the number of cases of a disease in the population at a given time, containing new and existing cases whereas incidence looks only at new cases. It also defines morbidity as the rate of illness in a community and mortality as the rate of death.",
+    "adaptation": "Nothing is quoted as a quotation; the grounds restate the section in our words. Page read by me on 16 December 2026; the book states CC BY 4.0 at book level and the chapter names its own adaptations from CDC and HSC Public Health Agency material."
+   }
+  },
+  {
+   "id": "gulf-1647",
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A nurse practitioner diagnoses measles in a clinic patient who has a high fever, cough, watery eyes and a full-body rash. According to the chapter, what has to happen next?",
+   "options": [
+    "The clinic reports the case to the state health department, which passes it to the CDC without the local department",
+    "The clinic reports the case straight to the CDC, which then informs the state and local departments",
+    "The clinic notifies the patient's household contacts and enters the diagnosis in the clinic's own log",
+    "The clinic reports the case to the local health department, which reports it to the state and then to the CDC"
+   ],
+   "correct_index": 3,
+   "explanation_correct": "Measles is on the nationally notifiable list, and the chapter describes the route for a notifiable diagnosis as the clinic reporting to the local health department, which reports to the state health department, which reports to the CDC, ideally within days.",
+   "explanations_wrong": {
+    "0": "This skips the local health department, which is the first body the clinic reports a notifiable diagnosis to.",
+    "1": "The clinic does not report to the CDC directly; the report travels from the local department to the state and then to the CDC.",
+    "2": "Contact tracing and a clinic record are not the reporting the chapter describes; the diagnosis has to be reported up the health department chain."
+   },
+   "key_point": "A notifiable diagnosis goes from the clinic to the local health department, then the state, then the CDC.",
+   "source": {
+    "title": "Community and Public Health Nursing: A Call to Action, Chapter Four: Epidemiology (VIVA / Virginia's Academic Library Consortium)",
+    "url": "https://viva.pressbooks.pub/communityhealthnursing/chapter/chapter-four-epidemiology/",
+    "section": "Notifiable Conditions",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "noncommercial": false,
+    "grounds": "The chapter states that certain conditions must be reported to the CDC whenever clinicians or health department officials encounter them, and gives the measles example: the clinic reports the case to the local health department, which reports it to the state health department, which reports it to the CDC, ideally in days or within hours for a major threat.",
+    "adaptation": "Nothing is quoted as a quotation; the grounds restate the section in our words. Page read by me on 16 December 2026; the book states CC BY 4.0 at book level and the chapter names its own adaptations from CDC and HSC Public Health Agency material."
+   }
+  },
+  {
+   "id": "gulf-1648",
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "A community nurse investigating a shigellosis outbreak works from the epidemiologic triangle. Which three corners does the model name, and what is the nurse trying to do with them?",
+   "options": [
+    "Agent, vector and reservoir, and the nurse plans to remove the vector",
+    "Host, immunity and exposure, and the nurse plans to raise immunity across the group",
+    "Agent, host and environment, and the nurse plans to break one side of the triangle",
+    "Cause, effect and time, and the nurse plans to separate the cases from the exposure"
+   ],
+   "correct_index": 2,
+   "explanation_correct": "The triangle's three corners are the agent, the microbe that causes the disease; the host, the organism harbouring it; and the environment, the external factors that allow transmission. All three have to be present, so the plan is to break at least one side and disrupt the connection between them.",
+   "explanations_wrong": {
+    "0": "Vector and reservoir are not the triangle's corners, and removing a vector addresses only the environment side of transmission.",
+    "1": "Immunity and exposure are not the model's corners; host, agent and environment are, and the aim is to break a side of the triangle.",
+    "3": "Cause, effect and time are not the model's corners. The triangle names the agent, the host and the environment."
+   },
+   "key_point": "The epidemiologic triangle is agent, host and environment, and the nurse breaks one side of it.",
+   "source": {
+    "title": "Community and Public Health Nursing: A Call to Action, Chapter Four: Epidemiology (VIVA / Virginia's Academic Library Consortium)",
+    "url": "https://viva.pressbooks.pub/communityhealthnursing/chapter/chapter-four-epidemiology/",
+    "section": "Surveillance and the Epidemiologic Triangle",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "noncommercial": false,
+    "grounds": "The chapter states that the epidemiologic triangle has three corners: agent, the microbe that causes the disease; host, the organism harbouring the disease; and environment, the external factors that cause or allow transmission. It states that all three corners need to be present for disease to occur, and that the aim is to break at least one side of the triangle to stop the disease continuing.",
+    "adaptation": "Nothing is quoted as a quotation; the grounds restate the section in our words. Page read by me on 16 December 2026; the book states CC BY 4.0 at book level and the chapter names its own adaptations from CDC and HSC Public Health Agency material."
+   }
+  },
+  {
+   "id": "gulf-1649",
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Which statement matches the chapter's definition of surveillance?",
+   "options": [
+    "A single survey of a neighbourhood's health needs, carried out to plan a clinic",
+    "Ongoing collection, analysis and interpretation of health data, then sharing it",
+    "Laboratory testing of specimens to identify the organism behind an outbreak",
+    "The yearly revision of the list of conditions that clinicians must report to the CDC"
+   ],
+   "correct_index": 1,
+   "explanation_correct": "Surveillance is the ongoing systematic collection, analysis and interpretation of health-related data that is essential to planning, implementing and evaluating public health practice, and the information is disseminated to those responsible for prevention and control.",
+   "explanations_wrong": {
+    "0": "A single survey is a one-time assessment, not the ongoing collection and interpretation that surveillance is.",
+    "2": "Laboratory testing identifies an organism but is one input to surveillance, not the definition of it.",
+    "3": "The yearly revision is how the notifiable conditions list is maintained, which is a different thing from surveillance itself."
+   },
+   "key_point": "Surveillance is ongoing collection, analysis and interpretation of health data, shared with those who prevent and control the problem.",
+   "source": {
+    "title": "Community and Public Health Nursing: A Call to Action, Chapter Four: Epidemiology (VIVA / Virginia's Academic Library Consortium)",
+    "url": "https://viva.pressbooks.pub/communityhealthnursing/chapter/chapter-four-epidemiology/",
+    "section": "Surveillance and the Epidemiologic Triangle",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "noncommercial": false,
+    "grounds": "The chapter defines surveillance as an ongoing systematic collection, analysis and interpretation of health-related data essential to planning, implementation and evaluation of public health practice, and states that the information collected is disseminated to those responsible for prevention and control of the identified health problem.",
+    "adaptation": "Nothing is quoted as a quotation; the grounds restate the section in our words. Page read by me on 16 December 2026; the book states CC BY 4.0 at book level and the chapter names its own adaptations from CDC and HSC Public Health Agency material."
+   }
+  },
+  {
+   "id": "gulf-1650",
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "The chapter's own exercise asks the reader to classify measles among employees at one factory in Fort Worth, Texas, in March 1981. Which classification does it give?",
+   "options": [
+    "Endemic, because measles is present in the city all the time",
+    "Pandemic, because measles spreads from country to country",
+    "A cluster, because the cases are grouped in one time and place",
+    "An epidemic, because any number above expectation is an epidemic"
+   ],
+   "correct_index": 2,
+   "explanation_correct": "A cluster is a group of cases in a specific time and place that exceeds what is expected, which is what a set of cases confined to the employees of one factory in one month is.",
+   "explanations_wrong": {
+    "0": "Endemic describes a disease present at a high level in a population all the time, which is not a group of cases confined to one factory in one month.",
+    "1": "A pandemic spreads globally; a single factory's employees are the opposite of a global spread.",
+    "3": "An epidemic is more cases than expected in a given area or group over a period, and the chapter keeps the tighter time-and-place grouping of cases as a cluster."
+   },
+   "key_point": "A cluster is a group of cases in one specific time and place that exceeds expectation.",
+   "source": {
+    "title": "Community and Public Health Nursing: A Call to Action, Chapter Four: Epidemiology (VIVA / Virginia's Academic Library Consortium)",
+    "url": "https://viva.pressbooks.pub/communityhealthnursing/chapter/chapter-four-epidemiology/",
+    "section": "Key Epidemiology Terms to Know",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "noncommercial": false,
+    "grounds": "The chapter states that an outbreak or epidemic exists when there are more cases of a disease than expected in a given area or among a specific group over a particular period, that endemic describes a high level of the disease in a population all the time, that a pandemic spreads globally, and that a cluster is a group of cases in a specific time and place that exceeds what is expected. Its exercise asks the reader to classify measles among employees at Factory X in Fort Worth in March 1981.",
+    "adaptation": "Nothing is quoted as a quotation; the grounds restate the section in our words. Page read by me on 16 December 2026; the book states CC BY 4.0 at book level and the chapter names its own adaptations from CDC and HSC Public Health Agency material."
+   }
+  },
+  {
+   "id": "gulf-1651",
+   "track": "gulf",
+   "section": "adult",
+   "topic": "community_health",
+   "difficulty": "medium",
+   "item_type": "mcq",
+   "stem": "Smallpox has been eradicated, yet it is still on the list of nationally notifiable conditions. What reason does the chapter give?",
+   "options": [
+    "The list is revised only every ten years, so a removed condition stays until then",
+    "The expected level is zero, and one suspected case would call for immediate action",
+    "Eradicated conditions stay listed as a record of what surveillance has achieved",
+    "The vaccine is still held in stockpiles, and cases have to be counted to justify them"
+   ],
+   "correct_index": 1,
+   "explanation_correct": "The chapter explains that for conditions such as human rabies, plague or smallpox the expected level, also called the endemic level, is zero, and that these conditions are dangerous enough that even one suspected case would be cause for an immediate public health intervention.",
+   "explanations_wrong": {
+    "0": "The chapter says the notifiable list is reviewed every year or so, not every ten years.",
+    "2": "The reason given is the zero expected level and the danger of a single case, not a record of past achievement.",
+    "3": "Stockpiles are not the reason the chapter gives; the reason is that the expected level is zero and one suspected case warrants immediate action."
+   },
+   "key_point": "A disease whose expected level is zero stays notifiable because a single suspected case calls for immediate action.",
+   "source": {
+    "title": "Community and Public Health Nursing: A Call to Action, Chapter Four: Epidemiology (VIVA / Virginia's Academic Library Consortium)",
+    "url": "https://viva.pressbooks.pub/communityhealthnursing/chapter/chapter-four-epidemiology/",
+    "section": "Notifiable Conditions",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "noncommercial": false,
+    "grounds": "The chapter states that some notifiable conditions are extremely rare, such as human rabies and plague, or have been eradicated, such as smallpox, and that they remain on the list because the expected level, also called the endemic level, is zero and these conditions are dangerous enough that even one suspected case would be cause for an immediate public health intervention. It also states that the list is reviewed every year or so.",
+    "adaptation": "Nothing is quoted as a quotation; the grounds restate the section in our words. Page read by me on 16 December 2026; the book states CC BY 4.0 at book level and the chapter names its own adaptations from CDC and HSC Public Health Agency material."
+   }
+  }
+ ]
+}
