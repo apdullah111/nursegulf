@@ -10,13 +10,13 @@
   },
   "serious": {
    "violations": 1,
-   "nodes": 18,
+   "nodes": 1,
    "pages": 1
   },
   "moderate": {
-   "violations": 27,
-   "nodes": 49,
-   "pages": 17
+   "violations": 31,
+   "nodes": 57,
+   "pages": 19
   },
   "minor": {
    "violations": 0,
@@ -43,12 +43,12 @@
     "RGAA-3.2.1"
    ],
    "pages": 1,
-   "nodes": 18,
+   "nodes": 1,
    "sampleTargets": [
     {
-     "url": "https://nursegulf.pages.dev/events/",
+     "url": "https://nursegulf.pages.dev/scholarships/",
      "target": [
-      ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(14) > .sch-card-top > h3"
+      "section:nth-child(7) > .sch-list > .sch-card[data-rv=\"in\"]:nth-child(3) > .sch-card-badges > .yes.elig-badge"
      ]
     }
    ]
@@ -64,8 +64,8 @@
     "RGAAv4",
     "RGAA-9.2.1"
    ],
-   "pages": 12,
-   "nodes": 32,
+   "pages": 16,
+   "nodes": 40,
    "sampleTargets": [
     {
      "url": "https://nursegulf.pages.dev/books/",
@@ -86,15 +86,15 @@
      ]
     },
     {
-     "url": "https://nursegulf.pages.dev/documents/",
+     "url": "https://nursegulf.pages.dev/cv/",
      "target": [
       ".ngi-stage"
      ]
     },
     {
-     "url": "https://nursegulf.pages.dev/forms/",
+     "url": "https://nursegulf.pages.dev/documents/",
      "target": [
-      "#snle"
+      ".ngi-stage"
      ]
     }
    ]
@@ -126,7 +126,7 @@
     {
      "url": "https://nursegulf.pages.dev/credits/",
      "target": [
-      "li[data-credit-collection=\"magdi-yacoub\"][data-rv=\"out\"][data-credit-card=\"photograph\"] > h4"
+      "li[data-credit-collection=\"magdi-yacoub\"][data-credit-card=\"photograph\"][data-rv=\"in\"] > h4"
      ]
     },
     {
@@ -226,22 +226,6 @@
  ],
  "worstPages": [
   {
-   "url": "https://nursegulf.pages.dev/events/",
-   "score": 56,
-   "counts": {
-    "serious": 18,
-    "moderate": 1
-   },
-   "rules": [
-    "color-contrast(18)",
-    "heading-order(1)"
-   ],
-   "title": "Nursing events and exam sittings · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/forms/",
    "score": 14,
    "counts": {
@@ -348,6 +332,21 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/events/",
+   "score": 6,
+   "counts": {
+    "moderate": 3
+   },
+   "rules": [
+    "heading-order(1)",
+    "region(2)"
+   ],
+   "title": "Nursing events and exam sittings · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/learn/",
    "score": 6,
    "counts": {
@@ -358,6 +357,21 @@
     "region(2)"
    ],
    "title": "Study: one screen per section · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/mock/",
+   "score": 6,
+   "counts": {
+    "moderate": 3
+   },
+   "rules": [
+    "heading-order(1)",
+    "region(2)"
+   ],
+   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -392,6 +406,20 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/cv/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "CV check: what your CV already proves · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/",
    "score": 4,
    "counts": {
@@ -420,6 +448,20 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/plan/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "Build your plan: three answers, one ordered route · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/practice/",
    "score": 4,
    "counts": {
@@ -429,6 +471,20 @@
     "region(2)"
    ],
    "title": "Practice questions with a rationale for every option · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/scholarships/",
+   "score": 3,
+   "counts": {
+    "serious": 1
+   },
+   "rules": [
+    "color-contrast(1)"
+   ],
+   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -462,35 +518,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/mock/",
-   "score": 2,
-   "counts": {
-    "moderate": 1
-   },
-   "rules": [
-    "heading-order(1)"
-   ],
-   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/about/",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "About Abdullah Hassan · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/cv/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "CV check: what your CV already proves · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -534,45 +566,9 @@
    "lang": "en",
    "h1Count": 1,
    "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/drugs/acyclovir",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Aciclovir IV: 10 mg/kg for encephalitis and the one hour infusion · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/drugs/adenosine",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Adenosine in SVT: the rapid push, the flush and the pause · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
   }
  ],
  "pages": [
-  {
-   "url": "https://nursegulf.pages.dev/events/",
-   "score": 56,
-   "counts": {
-    "serious": 18,
-    "moderate": 1
-   },
-   "rules": [
-    "color-contrast(18)",
-    "heading-order(1)"
-   ],
-   "title": "Nursing events and exam sittings · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
   {
    "url": "https://nursegulf.pages.dev/forms/",
    "score": 14,
@@ -680,6 +676,21 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/events/",
+   "score": 6,
+   "counts": {
+    "moderate": 3
+   },
+   "rules": [
+    "heading-order(1)",
+    "region(2)"
+   ],
+   "title": "Nursing events and exam sittings · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/learn/",
    "score": 6,
    "counts": {
@@ -690,6 +701,21 @@
     "region(2)"
    ],
    "title": "Study: one screen per section · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/mock/",
+   "score": 6,
+   "counts": {
+    "moderate": 3
+   },
+   "rules": [
+    "heading-order(1)",
+    "region(2)"
+   ],
+   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -724,6 +750,20 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/cv/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "CV check: what your CV already proves · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/",
    "score": 4,
    "counts": {
@@ -752,6 +792,20 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/plan/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "Build your plan: three answers, one ordered route · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/practice/",
    "score": 4,
    "counts": {
@@ -761,6 +815,20 @@
     "region(2)"
    ],
    "title": "Practice questions with a rationale for every option · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/scholarships/",
+   "score": 3,
+   "counts": {
+    "serious": 1
+   },
+   "rules": [
+    "color-contrast(1)"
+   ],
+   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -794,35 +862,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/mock/",
-   "score": 2,
-   "counts": {
-    "moderate": 1
-   },
-   "rules": [
-    "heading-order(1)"
-   ],
-   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/about/",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "About Abdullah Hassan · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/cv/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "CV check: what your CV already proves · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -2978,16 +3022,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/plan/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Build your plan: three answers, one ordered route · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/practice/adult/",
    "score": 0,
    "counts": {},
@@ -3103,16 +3137,6 @@
    "counts": {},
    "rules": [],
    "title": "Safety and Infection Prevention and Control practice questions · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/scholarships/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
