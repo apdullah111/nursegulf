@@ -7,18 +7,22 @@ from places that cost no API quota, and each one answers a different question:
 
   1. the liveness stamp     state/liveness/<sweep>-recheck.recheck.json on main (raw.githubusercontent)
                             last_success says when the sweep last *succeeded*. Age against the
-                            300-minute cadence and the 360-minute promise the page makes.
+                            cadence and against the workflow's OWN freshness bound
+                            (stale_after_minutes in the same file: 720 for documents).
   2. the floor decision     state/liveness/<floor>-floor.json on main
                             checked_at says when the driver last *evaluated*. A floor that stops
                             evaluating is the leading indicator: a stale sweep with a live floor means
                             the sweep is failing, a stale sweep with a silent floor means nothing is
                             even trying.
   3. the served stamp       the "last sweep ... UTC" sentence on each host's page
-                            The reader's copy, not the log's. A host past the bound is the page
-                            breaking its own promise, whatever the run log says.
+                            The reader's copy, not the log's. A host past the bound is serving a
+                            stamp older than its workflow's own freshness bound, whatever the run
+                            log says. The page itself makes no cadence claim: it says only that the
+                            stamp names the newest completed sweep to the minute, which stays true.
 
-A run log can only tell you a run was created. These three tell you whether the page's own sentence is
-still true, and they cannot be satisfied by a run that started and failed.
+A run log can only tell you a run was created. These three tell you how old the served stamp is, whether
+the sweep behind it succeeded, and whether anything is still trying to dispatch - and none of them can be
+satisfied by a run that started and failed.
 
 Usage: python3 sweeps.py [--self-test]
 Exit: 0 nothing overdue, 1 something overdue or a floor silent, 3 NOT-RUN.
@@ -33,7 +37,12 @@ RAW = 'https://raw.githubusercontent.com/apdullah111/nursegulf/main/state/livene
 HOSTS = (('pages.dev', 'https://nursegulf.pages.dev'),
          ('github.io', 'https://apdullah111.github.io/nursegulf'))
 CADENCE_MIN = 300      # the sweep's own cadence
-PROMISE_MIN = 360      # what the page's foot sentence promises the reader
+# NOT a promise the page makes. Checked 16 Dec 2026 against the served HTML of /documents/ on both
+# hosts: zero occurrences of 360, hour, cadence, stale or within. The page says only "the stamp above
+# names the newest completed sweep to the minute", which stays true on a host that has not rebuilt.
+# The number is the freshness bound, inherited from the deploy lane's check-feeds-agree; where the
+# workflow's own liveness state carries stale_after_minutes (documents: 720), THAT is the bound used.
+PROMISE_MIN = 360      # fallback freshness bound when the liveness state does not carry one
 FLOOR_SILENT_MIN = 75  # an hourly driver that has not evaluated in 75 minutes has stopped
 HOST_SKEW_MIN = 60     # two hosts more than this far apart are not the same generation in practice
 UA = {'User-Agent': 'guardian'}
@@ -71,11 +80,12 @@ def sweep_state(sweeps, now):
     """Everything the report needs, from three free sources. `sweeps` maps name -> route."""
     out = []
     for name, route in sweeps.items():
-        row = dict(name=name, route=route, last_success=None, written_at=None, success_age=None,
+        row = dict(name=name, route=route, last_success=None, written_at=None, success_age=None, bound_min=None,
                    floor_checked=None, floor_decision='', floor_dispatched=None, floor_age=None,
                    hosts={}, verdict='OK', why=[])
         try:
             d = json.loads(get(RAW + name + '.recheck.json'))
+            row['bound_min'] = d.get('stale_after_minutes') or PROMISE_MIN
             row['last_success'] = iso(d.get('last_success'))
             row['written_at'] = iso(d.get('written_at'))
             row['success_age'] = age_min(row['last_success'], now)
@@ -98,13 +108,14 @@ def sweep_state(sweeps, now):
                 row['hosts'][host] = dict(stamp=s, age=age_min(t, now))
             except Exception as e:
                 row['hosts'][host] = dict(stamp='', age=None, error=str(e))
-        if row['success_age'] is not None and row['success_age'] > PROMISE_MIN:
+        bound = row.get('bound_min') or PROMISE_MIN
+        if row['success_age'] is not None and row['success_age'] > bound:
             row['verdict'] = 'OVERDUE'
-            row['why'].append('last success %.1f min old, past the %d-minute promise the page makes'
-                              % (row['success_age'], PROMISE_MIN))
+            row['why'].append('last success %.1f min old, past the %d-minute freshness bound'
+                              % (row['success_age'], bound))
         elif row['success_age'] is not None and row['success_age'] > CADENCE_MIN:
             row['verdict'] = 'PAST-CADENCE'
-            row['why'].append('last success %.1f min old, past the %d-minute cadence but inside the promise'
+            row['why'].append('last success %.1f min old, past the %d-minute cadence but inside the bound'
                               % (row['success_age'], CADENCE_MIN))
         if row['floor_age'] is None or row['floor_age'] > FLOOR_SILENT_MIN:
             row['verdict'] = 'FLOOR-SILENT' if row['verdict'] == 'OK' else row['verdict']
@@ -112,10 +123,10 @@ def sweep_state(sweeps, now):
                               % ('never' if row['floor_age'] is None else '%.1f min' % row['floor_age'],
                                  FLOOR_SILENT_MIN))
         for host, h in row['hosts'].items():
-            if h.get('age') is not None and h['age'] > PROMISE_MIN:
+            if h.get('age') is not None and h['age'] > bound:
                 row['verdict'] = 'OVERDUE' if row['verdict'] == 'OK' else row['verdict']
-                row['why'].append('%s serves a stamp %.1f min old, past the %d-minute promise'
-                                  % (host, h['age'], PROMISE_MIN))
+                row['why'].append('%s serves a stamp %.1f min old, past the %d-minute freshness bound'
+                                  % (host, h['age'], bound))
         # A FRESH SWEEP IS NOT A FRESH PAGE. On 16 Dec 2026 at 12:39Z this instrument printed "every
         # sweep inside its cadence and every floor still evaluating" while github.io served a 9.2-minute
         # stamp and pages.dev served a 314.2-minute one: the sweep had landed and updated one host, and
@@ -139,16 +150,20 @@ def sweep_state(sweeps, now):
 
 def report(rows, now):
     bad = 0
+    print('sweeps: question - is each sweep still running, and is each host serving a stamp inside that'
+          " workflow's own freshness bound?")
     print('sweeps: read %s' % now.strftime('%Y-%m-%dT%H:%M:%SZ'))
     for r in rows:
         mark = 'OK' if r['verdict'] == 'OK' else r['verdict']
-        print('  %-22s %-12s last_success %s (%s) | floor %s (%s, %s)'
+        print('  %-22s %-12s last_success %s (%s) | floor %s (%s, %s) | bound %d min (%s)'
               % (r['name'], mark,
                  r['last_success'].strftime('%Y-%m-%dT%H:%M:%SZ') if r['last_success'] else 'none',
                  '%.1f min' % r['success_age'] if r['success_age'] is not None else 'unknown',
                  r['floor_checked'].strftime('%H:%M:%SZ') if r['floor_checked'] else 'none',
                  r['floor_decision'] or 'no decision',
-                 '%.1f min' % r['floor_age'] if r['floor_age'] is not None else 'never'))
+                 '%.1f min' % r['floor_age'] if r['floor_age'] is not None else 'never',
+                 r.get('bound_min') or PROMISE_MIN,
+                 'stale_after_minutes' if r.get('bound_min') else 'fallback'))
         for host, h in r['hosts'].items():
             print('      %-10s %s | %s' % (host, h['stamp'] or 'no stamp',
                                            '%.1f min old' % h['age'] if h.get('age') is not None else 'unaged'))
@@ -198,15 +213,15 @@ def self_test():
         return row['verdict']
 
     cases = [('healthy', mk(20, 7, 20), 'OK'),
-             ('past the cadence, inside the promise', mk(320, 7, 320), 'PAST-CADENCE'),
-             ('past the promise', mk(400, 7, 400), 'OVERDUE'),
+             ('past the cadence, inside the bound', mk(320, 7, 320), 'PAST-CADENCE'),
+             ('past the bound', mk(400, 7, 400), 'OVERDUE'),
              ('stale sweep, live floor (the sweep is failing)', mk(400, 5, 400), 'OVERDUE'),
              ('stale sweep, silent floor (nothing is trying)', mk(400, 200, 400), 'OVERDUE'),
              ('floor silent while the sweep is fresh', mk(20, 200, 20), 'FLOOR-SILENT'),
              # The 16 Dec 2026 12:39Z case: sweep fresh at 9.8 min, one host 9.2 min behind the stamp,
-             # the other 314.2 min, both inside the 360-minute promise. Used to print OK.
+             # the other 314.2 min, both inside the freshness bound. Used to print OK.
              ('one host rebuilt, the other 5 hours behind', mk(9.8, 9.9, 9.2, sibling_age=314.2), 'HOST-BEHIND'),
-             ('both hosts inside the promise and within the skew', mk(20, 7, 20, sibling_age=40), 'OK')]
+             ('both hosts inside the bound and within the skew', mk(20, 7, 20, sibling_age=40), 'OK')]
     bad = 0
     for name, row, want in cases:
         got = evaluate(row)

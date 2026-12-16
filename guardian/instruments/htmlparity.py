@@ -129,6 +129,8 @@ def main():
         rows.append(row)
     level = len(gens) == 2 and gens.get('pages.dev') == gens.get('github.io')
     now = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    print('htmlparity: question - does this route serve the same HTML on both hosts, and if not, is the'
+          ' difference a publish in flight?')
     print('htmlparity: %d route(s), read %s' % (len(rows), now))
     print('  generations: %s' % (', '.join('%s %s' % (h, gens.get(h, 'no stamp')) for h, _ in HOSTS)))
     print('  %-16s %-22s %-22s %s' % ('route', 'pages.dev', 'github.io', 'verdict'))

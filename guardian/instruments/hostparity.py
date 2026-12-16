@@ -55,6 +55,8 @@ SPACING = 0.12
 # The bound is the deploy agent's, not a second number invented here: check-feeds-agree uses 360
 # minutes - one refresh cadence (300) plus the hour a dispatch can take. Same constant, same meaning,
 # so the two checkers cannot drift into disagreeing about how stale is too stale.
+# The freshness bound, not a page promise: the served /documents/ HTML carries no cadence sentence
+# (checked 16 Dec 2026 - zero hits for 360, hour, cadence, stale). It is the deploy lane's number.
 STAMP_BOUND_MIN = int(os.environ.get('HOSTPARITY_STAMP_BOUND', '360'))
 STAMP_KEYS = (('documents_stamp', '/documents/'), ('forms_stamp', '/forms/'))
 MONTHS = {m: i + 1 for i, m in enumerate(
@@ -256,10 +258,11 @@ def probe(host):
         out['doc_cards'] = out['own_origin_pdfs'] = out['external_pdf_links'] = None
         out['own_paths'] = []
         out['documents_stamp'] = out['documents_cadence'] = None
-    # The stamp and the cadence sentence the two pages print. Same class as the document counts and a
-    # different kind of claim: on 15 December the hosts served different /documents/ stamps - 22:52 UTC
-    # against 06:38 UTC - while this check passed, because it compared how many cards each page carried
-    # and not the field the page's own foot sentence promises. A check whose name is wider than what it
+    # The stamp the two pages print. Same class as the document counts and a different kind of claim: on
+    # 15 December the hosts served different /documents/ stamps - 22:52 UTC against 06:38 UTC - while this
+    # check passed, because it compared how many cards each page carried and not the stamp. The page's own
+    # sentence is "the stamp above names the newest completed sweep to the minute" - a description of the
+    # field, not a cadence claim, so the stamp is compared as served and no bound is read into it here. A check whose name is wider than what it
     # measures hides exactly this, so the sentence is compared as served, not as intended.
     st, forms = get(base + '/forms/')
     out['forms_status'] = st
@@ -435,6 +438,8 @@ def verdict(a, b, SAMPLE, sample_div, sample_edge, write=True):
     for k, _, _ in FIELDS:
         width = max(width, len(str(a.get(k))), len(str(b.get(k))))
     width = min(width, 60)
+    print('hostparity: question - are the two hosts serving the same product, and if a field differs,'
+          ' is it the build or the base path?')
     print('hostparity: %s vs %s, read %s' % (a['host'], b['host'], a['at']))
     print('  %-30s %-*s %-*s %s' % ('field', width, a['host'], width, b['host'], 'verdict'))
     # Every deliberate non-comparison, named on every run. A field that quietly leaves the comparison is
