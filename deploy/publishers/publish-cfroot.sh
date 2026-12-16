@@ -91,6 +91,15 @@ for d in public src scripts docs deploy; do
   [ -d "$PUB/$d" ] || continue
   rsync -a "${COLLECTOR_EXCLUDES[@]}" "$PUB/$d/" "$RT/$d/" >> "$LOG" 2>&1 || { echo "STOPPED: rsync $d failed" >&2; exit 1; }
 done
+# The HTML entry is a template carrying %BASE_URL% placeholders AND the inline boot script that decides
+# whether the intro splash shows. Until 16 December this publish never copied it, so cf-root kept its own
+# copy from 10 December: the bundle updated on every publish and the HTML did not, which is why an
+# HTML-resident fix could be live on github.io and absent from pages.dev while both stamped the same
+# source. Carry the template, not the built file - the root build substitutes its own base into it.
+if [ -f "$PUB/index.html" ]; then
+  cp "$PUB/index.html" "$RT/index.html" >> "$LOG" 2>&1 || { echo "STOPPED: could not carry index.html into the root tree" >&2; exit 1; }
+  echo "index.html carried from source: $(grep -c "BASE_URL" "$RT/index.html") BASE_URL placeholder(s)" >> "$LOG"
+fi
 # bank-input/ is the bank the build reads, and it sits at the repo root, so the public/ src/ scripts/
 # docs/ sweep above never carried it. On 14 December that left cf-root building from public/bank, a
 # copy nothing writes any more, dated 11 December: pages.dev served a bank 517 option edits behind
