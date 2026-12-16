@@ -1,13 +1,13 @@
 {
- "checked_at": "2026-12-16T06:17:55Z",
- "decision": "inside-window",
- "age_minutes": 281,
+ "checked_at": "2026-12-16T06:44:29Z",
+ "decision": "stale",
+ "age_minutes": 308,
  "window_minutes": 300,
  "basis": "documents/manifest.json probe_at (completed probe, not a run timestamp)",
  "last_probe_at": "2026-12-16T01:36:01+00:00",
  "runs_in_flight": "0",
- "dispatched": false,
- "started_by": "none",
+ "dispatched": true,
+ "started_by": "push",
  "run_id": "",
  "run_url": ""
 }
