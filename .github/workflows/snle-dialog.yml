@@ -5,6 +5,10 @@ on:
     paths:
       - '.github/workflows/snle-dialog.yml'
       - 'scripts/snle-dialog-test.mjs'
+      - 'scripts/check-built-snle-dialog.mjs'
+      - 'index.html'
+      - 'vite.config.ts'
+      - 'src/App.tsx'
       - 'tests/snle-dialog/**'
       - 'src/SnleExam.tsx'
       - 'src/snle.css'
@@ -33,3 +37,27 @@ jobs:
       # rather than skip the browser test whenever the full site build stops before smoke.
       - name: check modal focus and accessible names in Chrome
         run: node scripts/snle-dialog-test.mjs
+
+  production-bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Use the real site client entry and Vite production config, independently of the full
+      # build:site/link-check job. Only generate the tracked-input modules needed by the client.
+      - name: build the production client
+        run: |
+          node scripts/photo-widths.mjs
+          node scripts/photo-wall.mjs
+          node scripts/bank-bundle.mjs
+          node scripts/documents-bundle.mjs
+          node scripts/check-credits-ledger.mjs
+          node scripts/interview-bank-bundle.mjs
+          npx vite build
+      - name: check the SNLE confirmation bundle referenced by the built entry
+        run: node scripts/check-built-snle-dialog.mjs dist
