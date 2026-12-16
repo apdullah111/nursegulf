@@ -268,13 +268,21 @@ export const byClosingSoonest = (a: Job, b: Job) =>
  */
 /** The advert's own identity, with the search terms a board appends stripped off. Two URLs that
     differ only in a query parameter the search added are one posting, not two. */
+const TRACKING_PARAM = /^(utm_.*|career_page_search|ref|src|gclid|fbclid|mc_cid|mc_eid|page|lang|source|_gl)$/i;
 const canonicalKey = (j: Job): string => {
   try {
     const u = new URL(j.url);
     const jn = u.searchParams.get('in_jnCounter');
     if (jn) return `jn:${jn}`;
+    /* Strip only the parameters a board added for its own search, never the one that names the
+       advert. Stripping the whole query made every posting a board publishes on one path with its
+       id in the query a single advert: Saudi Arabia showed 15 listings for 24 vacancies with 21
+       links reachable, Lebanon 1 listing for 4, Italy 1 listing for 28 (2026-12-16). */
+    const keep = [...u.searchParams.entries()].filter(([k]) => !TRACKING_PARAM.test(k));
+    keep.sort((a, b) => `${a[0]}=${a[1]}`.localeCompare(`${b[0]}=${b[1]}`));
     u.search = '';
-    return u.toString().replace(/\/+$/, '');
+    const base = u.toString().replace(/\/+$/, '');
+    return keep.length ? `${base}?${keep.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&')}` : base;
   } catch {
     return j.url.split('?')[0].replace(/\/+$/, '');
   }
