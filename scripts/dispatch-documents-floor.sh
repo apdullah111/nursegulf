@@ -66,6 +66,13 @@ start_workflow() {
   esac
 }
 WINDOW_MIN=${WINDOW_MIN:-300}
+# How long an attempt is allowed to land a newer completed probe before it counts as failed rather
+# than pending. The same 30 minutes as the forms floor, and the same words, on purpose: a reader who
+# has learned one floor's stamp should not have to learn a second vocabulary for the other. Until
+# 16 December this floor had only two outcomes - inside-window and stale - so it could not tell a
+# sweep that is late from one that is running and failing, which is the distinction the retry set
+# exists for.
+RETRY_MIN=${RETRY_MIN:-30}
 DRY_RUN=${DRY_RUN:-0}
 PROBE=documents/manifest.json
 STAMP=state/liveness/documents-floor.json
@@ -115,26 +122,61 @@ age_min=$(( ( $(date -u +%s) - last_epoch ) / 60 ))
 
 auth_hdr=()
 [ -n "${GITHUB_TOKEN:-}" ] && auth_hdr=(-H "Authorization: Bearer $GITHUB_TOKEN")
-runs=$(curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/documents-recheck.yml/runs?per_page=5" 2>/dev/null)
+if [ -n "${RUNS_JSON:-}" ]; then
+  runs=$(cat "$RUNS_JSON" 2>/dev/null)
+else
+  runs=$(curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/documents-recheck.yml/runs?per_page=50" 2>/dev/null)
+fi
 has_runs=$(printf '%s' "$runs" | jq -r 'if (.workflow_runs|type)=="array" then "yes" else "no" end' 2>/dev/null)
 inflight=unreadable
+attempts=0
+prev_created=""; prev_conclusion=""; prev_id=""; prev_url=""; prev_status=""; prev_age=0
 if [ "$has_runs" = "yes" ]; then
-  inflight=$(printf '%s' "$runs" | jq -r '[.workflow_runs[] | select(.status=="queued" or .status=="in_progress")] | length')
+  # anything GitHub has not finished with is in flight, whatever it calls the state
+  inflight=$(printf '%s' "$runs" | jq -r '[.workflow_runs[] | select(.status != "completed")] | length')
+  # An attempt is a run CREATED after the completed probe. The run that produced this probe was
+  # created before it, so the comparison is strict and that run is not counted as an attempt on
+  # itself - the same rule the forms floor applies to its last_success.
+  attempt_line=$(printf '%s' "$runs" | jq -r --arg last "$last" '
+    [ .workflow_runs[] | select(.created_at > $last) ] | sort_by(.created_at) | reverse
+    | [ length, (.[0].created_at // ""), (.[0].conclusion // ""), (.[0].id // ""),
+        (.[0].html_url // ""), (.[0].status // "") ] | map(tostring) | join("|")' 2>/dev/null)
+  # '|' and not a tab: IFS treats tab as whitespace, so a run with no conclusion would collapse the
+  # field and shift every value after it one place left.
+  IFS='|' read -r attempts prev_created prev_conclusion prev_id prev_url prev_status <<<"$attempt_line"
+  [ -n "$attempts" ] || attempts=0
+  if [ -n "$prev_created" ]; then
+    prev_epoch=$(printf '%s' "$prev_created" | jq -Rr 'fromdate' 2>/dev/null)
+    [ -n "$prev_epoch" ] || prev_epoch=$(date -u -d "$prev_created" +%s 2>/dev/null)
+    if [ -n "$prev_epoch" ]; then prev_age=$(( ( $(date -u +%s) - prev_epoch ) / 60 )); fi
+  fi
 fi
 
+# The same decision set as the forms floor, in the same words. A probe inside the window is
+# inside-cadence; past it, the difference between "nobody tried" and "something tried and did not
+# land" is the whole point of the retry set, so the three outcomes are named separately.
+dispatch=false
 if [ "$inflight" = "unreadable" ]; then
   decision=api-unreadable
 elif [ "$inflight" -gt 0 ]; then
   decision=in-flight
 elif [ "$age_min" -le "$WINDOW_MIN" ]; then
-  decision=inside-window
+  decision=inside-cadence
+elif [ "$attempts" -eq 0 ]; then
+  decision=stale-unattempted
+  dispatch=true
+elif [ "$prev_age" -ge "$RETRY_MIN" ]; then
+  decision=stale-retry
+  dispatch=true
 else
-  decision=stale
+  decision=attempt-not-landed
 fi
 
 echo "probe_at: $last"
-echo "age_minutes: $age_min (window $WINDOW_MIN)"
+echo "age_minutes: $age_min (cadence $WINDOW_MIN)"
 echo "runs_in_flight: $inflight"
+echo "attempts_since_probe: $attempts"
+[ -n "$prev_id" ] && echo "last_attempt: $prev_id $prev_created status=$prev_status conclusion=$prev_conclusion (${prev_age}m old)"
 echo "decision: $decision"
 
 if [ "$decision" = "in-flight" ] || [ "$decision" = "api-unreadable" ]; then
@@ -148,14 +190,14 @@ prev_checked=$(printf '%s' "$prev" | jq -r '.checked_at // ""' 2>/dev/null)
 prev_epoch=$(printf '%s' "$prev_checked" | jq -Rr 'fromdate? // empty' 2>/dev/null)
 if [ -n "$prev_epoch" ]; then
   stamp_age=$(( ( $(date -u +%s) - prev_epoch ) / 60 ))
-  if [ "$stamp_age" -lt 60 ] && [ "$prev_decision" = "$decision" ] && [ "$decision" != "stale" ]; then
+  if [ "$stamp_age" -lt 60 ] && [ "$prev_decision" = "$decision" ] && [ "$dispatch" != true ]; then
     echo "stamp is ${stamp_age}m old and the decision is unchanged ($decision); not committing"
     exit 0
   fi
 fi
 
 started_by=none
-if [ "$decision" = "stale" ]; then
+if [ "$dispatch" = true ]; then
   line="dispatched $(date -Iseconds) by documents floor, last completed probe $last, ${age_min}m old"
   if [ "$DRY_RUN" = "1" ]; then
     echo "DRY_RUN: would write $TRIGGER: $line"
@@ -191,11 +233,21 @@ stamp_json=$(cat <<EOF
  "checked_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
  "decision": "$decision",
  "age_minutes": $age_min,
- "window_minutes": $WINDOW_MIN,
+ "cadence_minutes": $WINDOW_MIN,
+ "retry_minutes": $RETRY_MIN,
  "basis": "documents/manifest.json probe_at (completed probe, not a run timestamp)",
  "last_probe_at": "$last",
  "runs_in_flight": "$inflight",
- "dispatched": $([ "$decision" = stale ] && echo true || echo false),
+ "attempts_since_probe": ${attempts:-0},
+ "last_attempt": {
+  "id": "$prev_id",
+  "created_at": "$prev_created",
+  "status": "$prev_status",
+  "conclusion": "$prev_conclusion",
+  "age_minutes": $prev_age,
+  "url": "$prev_url"
+ },
+ "dispatched": $dispatch,
  "started_by": "$started_by",
  "run_id": "${GITHUB_RUN_ID:-}",
  "run_url": "${GITHUB_RUN_ID:+${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-apdullah111/nursegulf}/actions/runs/$GITHUB_RUN_ID}"
