@@ -33,7 +33,7 @@
 
 .fg-notices{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .fg-notice{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:7px}
-.fg-notice h4{margin:0;font-size:var(--fs-body);line-height:1.35;color:var(--ink)}
+.fg-notice :is(h3,h4){margin:0;font-size:var(--fs-body);line-height:1.35;color:var(--ink)}
 .fg-notice p{margin:0;font-size:var(--fs-small);line-height:1.6;color:var(--ink-2)}
 .fg-nhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .fg-date{font-size:var(--fs-meta);font-variant-numeric:tabular-nums;color:var(--teal-bright);font-weight:700;letter-spacing:.02em}
