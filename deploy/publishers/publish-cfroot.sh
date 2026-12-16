@@ -499,9 +499,19 @@ for attempt in 1 2 3; do
     continue
   fi
   competing=$(git rev-parse --short FETCH_HEAD)
+  pre_rebase=$(git rev-parse HEAD)
   if ! git rebase FETCH_HEAD >> "$LOG" 2>&1; then
     git rebase --abort >> "$LOG" 2>&1 || true
     echo "STOPPED: rebase onto cf-root ($competing) failed. That is a content conflict rather than a race, so it is not retried; resolve by hand." >&2
+    exit 1
+  fi
+  # The rebase rewrites commits by definition, so ancestry cannot be compared across it. What must not
+  # happen is a commit DISAPPEARING: on 16 December a rebase against a stale idea of the tip dropped
+  # commits and three lanes then read three different shas. This compares the subjects near the tip
+  # before the operation with the subjects in the result. It is a heuristic - subjects rather than shas,
+  # so duplicate subjects could mask a drop - and a pass is not a proof.
+  if ! node /downloads/pub/scripts/assert-no-dropped-commits.mjs --before "$pre_rebase" --after HEAD >> "$LOG" 2>&1; then
+    echo "STOPPED: the rebase onto cf-root dropped commit(s) that were on the branch before it. See $LOG; re-apply them rather than pushing." >&2
     exit 1
   fi
   if git push git@github.com:apdullah111/nursegulf.git HEAD:cf-root >> "$LOG" 2>&1; then
