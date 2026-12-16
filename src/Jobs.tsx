@@ -428,12 +428,17 @@ function TeachingTrack({
 
       {attribution}
 
+      {/* The sentence states the fact once and names the cadence as what the page expects, not as what
+          happened. It used to say "It is rebuilt every day" in the clause after "last rebuilt 4 days
+          ago", which is the page arguing with itself in the one situation this banner is ever shown:
+          it appears only when the file is stale, so a reader meeting it was meeting the promise and
+          its denial in the same breath. */}
       {age !== null && age > STALE_HOURS && (
         <p className="jobs-warn">
           <IconAlertTriangle size={15} stroke={2} />
           This file was last rebuilt {Math.floor(age / 24)} {Math.floor(age / 24) === 1 ? 'day' : 'days'} ago, so the
-          apply-by dates below may already have passed. It is rebuilt every day; if that stops, the page keeps the date it was
-          built rather than calling old posts current.
+          apply-by dates below may already have passed. It is rebuilt daily, so that has stopped for now; the page keeps
+          the date it was built rather than calling old posts current.
         </p>
       )}
 
