@@ -1015,6 +1015,7 @@ export function App() {
         flags: {},
         startedAt: Date.now(),
         deadline: Date.now() + 3600 * 1000,
+        limitMs: 3600 * 1000,
         breakUsed: false,
         phase: 'exam',
         part: 0,
@@ -1117,6 +1118,7 @@ export function App() {
       flags: {},
       startedAt: Date.now(),
       deadline: Date.now() + (blockMinutes ?? minutes) * 60000,
+      limitMs: (blockMinutes ?? minutes) * 60000,
       breakUsed: false,
       phase: 'exam',
       part: 0,
@@ -2540,6 +2542,16 @@ function Mistakes({ bank, track, store, startExam, go }: any) {
 
 // ------------------------------------------------------------------ results
 
+/** A clock's length in words: 48 minutes, 1 minute, 25.5 minutes. */
+const limitWords = (ms: number) => {
+  const m = ms / 60000;
+  const shown = Number.isInteger(m) ? String(m) : m.toFixed(1);
+  return `${shown} ${shown === '1' ? 'minute' : 'minutes'}`;
+};
+/** A moment, as a date and a time: 11 Dec 2026, 16:12. */
+const moment = (ms: number) =>
+  new Date(ms).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
 function Results({ bank, result, go }: any) {
   /* Every reviewed item needs its key; each is one request, and only for the attempt on screen. */
   useItemKeys(result ? result.itemIds.map((id: string) => bank.items.find((i: Item) => i.id === id)).filter(Boolean) : []);
@@ -2591,8 +2603,21 @@ function Results({ bank, result, go }: any) {
     <>
       <h1 style={{ marginBottom: 6 }}>{honestTitle}</h1>
       <p className="sub">
-        {result.reason === 'timeout' ? 'Time ran out. ' : ''}
-        {secs < 60 ? `Finished in ${secs} seconds.` : `Finished in ${Math.floor(secs / 60)} min ${secs % 60} s.`}
+        {/* A run that ended by timeout names the limit its clock was given, not the gap between the
+            first question and the moment the record was closed: a candidate who closed the tab and
+            came back two days later was reading "Finished in 6240 min 56 s" on a forty-eight minute
+            paper. Capping that number would print a duration nobody measured, so the moment it
+            expired is given as a date and time instead. A run the candidate finished themselves
+            keeps its real elapsed time, which is a fact about them. */}
+        {result.reason === 'timeout' ? (
+          <>
+            Time ran out.
+            {typeof result.limitMs === 'number' && result.limitMs > 0 && <> The paper's time limit was {limitWords(result.limitMs)}.</>}
+            {typeof result.deadline === 'number' && <> It expired on {moment(result.deadline)}.</>}
+          </>
+        ) : (
+          secs < 60 ? `Finished in ${secs} seconds.` : `Finished in ${Math.floor(secs / 60)} min ${secs % 60} s.`
+        )}
       </p>
       <div className="score-hero card pad glow sheet-in">
         <div className="score-ring">
