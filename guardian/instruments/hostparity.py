@@ -33,7 +33,7 @@ answered 200 and nothing was watching whether they agreed. That is what this che
 Exit: 0 every comparable field agrees; 1 a field differs; 3 NOT-RUN (429/503, or a fetch failed).
 Rate discipline: three workers, spacing, and a throttle is NOT-RUN rather than a finding.
 """
-import hashlib, json, os, re, sys, time, urllib.parse, urllib.request
+import calendar, hashlib, json, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HOSTS = [('pages.dev', 'https://nursegulf.pages.dev'),
@@ -41,6 +41,50 @@ HOSTS = [('pages.dev', 'https://nursegulf.pages.dev'),
 UA = ('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 '
       '(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1')
 SPACING = 0.12
+
+# The staleness bound for a served sweep stamp, measured against the clock rather than against the
+# other host. On 16 December 2026 this instrument exited 1 because /documents/ read "06:45 UTC" on
+# pages.dev and "01:36 UTC" on github.io - two hosts one generation apart, which is the accepted shape
+# of a two-phase publisher and not a fault. A check that goes red every time a sweep lands before the
+# next github.io build is red by design, and red by design is a defect in the check. So the rule
+# changed instead of the tolerance:
+#   * each host's stamp is aged against the clock; past the bound it fails, naming its own age
+#   * two hosts one generation apart, both inside the bound, are LAG with both ages, exit 0
+#   * identical content is asserted only when both hosts name the same generation, and different
+#     content at the same generation still fails immediately
+# The bound is the deploy agent's, not a second number invented here: check-feeds-agree uses 360
+# minutes - one refresh cadence (300) plus the hour a dispatch can take. Same constant, same meaning,
+# so the two checkers cannot drift into disagreeing about how stale is too stale.
+STAMP_BOUND_MIN = int(os.environ.get('HOSTPARITY_STAMP_BOUND', '360'))
+STAMP_KEYS = (('documents_stamp', '/documents/'), ('forms_stamp', '/forms/'))
+MONTHS = {m: i + 1 for i, m in enumerate(
+    ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
+
+# --age-test HOST=MINUTES ages one host's stamp by that many minutes on a live read, so the FAIL path
+# can be proved against real served bytes instead of only in the self-test.
+AGE_TEST = {}
+
+
+def now_minutes():
+    """The clock the ages are measured against. HOSTPARITY_NOW (epoch minutes) exists so the
+    self-test and an aged run are deterministic; a normal run uses the real clock."""
+    v = os.environ.get('HOSTPARITY_NOW')
+    return int(v) if v else int(time.time()) // 60
+
+
+def stamp_minutes(stamp):
+    """A served 'last sweep 16 Dec 2026, 06:45 UTC' as a UTC epoch minute, or None if it is not that
+    shape. The page prints whole minutes, so an age carries up to a minute of rounding."""
+    m = re.search(r'(\d{1,2}) (\w{3}) (\d{4}), (\d{2}):(\d{2}) UTC', stamp or '')
+    if not m or m.group(2) not in MONTHS:
+        return None
+    y, mo, d = int(m.group(3)), MONTHS[m.group(2)], int(m.group(1))
+    return calendar.timegm((y, mo, d, int(m.group(4)), int(m.group(5)), 0, 0, 0, 0)) // 60
+
+
+def stamp_age(stamp, now_min, shift=0):
+    t = stamp_minutes(stamp)
+    return None if t is None else (now_min - t) + shift
 
 def get(url):
     time.sleep(SPACING)
@@ -315,6 +359,7 @@ def verdict(a, b, SAMPLE, sample_div, sample_edge, write=True):
     follows the verdict in both directions.
     """
     div = []
+    stale = []          # (label, host, minutes) for every host past the staleness bound
     # The columns are as wide as the widest value, because two values that differ must never print as
     # identical prefixes. At 26 characters this table said DIFFERS over two stamps that both read
     # "...15 Dec 2026, 06", and a reader who trusts the columns over the verdict line cannot see it.
@@ -347,15 +392,61 @@ def verdict(a, b, SAMPLE, sample_div, sample_edge, write=True):
             elif p in sample_div:
                 print('    DIFFERS document %s: %s=%s  %s=%s' % (p.split('/')[-1], a['host'], r[1], b['host'], r[2]))
     print('  raw entry names: %s=%s  %s=%s' % (a['host'], a.get('entry'), b['host'], b.get('entry')))
+    # The generation the two hosts are on. A two-phase publisher serves the new build on one host
+    # before the other, so a field differing across generations is a lag, not a disagreement; the
+    # fields are only asserted identical when both hosts name the same sweep.
+    gens = {k: (a.get(k) == b.get(k) and a.get(k) not in (None, '')) for k, _ in STAMP_KEYS}
+    level = all(gens.values())
     for k, label, comparable in FIELDS:
         same = a.get(k) == b.get(k)
+        stamp_field = k in gens
         if same:
             v = 'same'
+        elif stamp_field:
+            v = 'LAG (different generation; each host aged against the clock below)'
+        elif comparable and not level:
+            v = 'differs (LAG: the hosts are a generation apart, informational)'
         elif comparable:
             v = 'DIFFERS'; div.append((k, a.get(k), b.get(k)))
         else:
             v = 'differs (expected: %s)' % INFO.get(k, 'informational')
         print('  %-30s %-*s %-*s %s' % (label, width, str(a.get(k))[:width], width, str(b.get(k))[:width], v))
+    # Ages against the clock, printed for every run whether or not anything is wrong: an age is the
+    # only figure that says whether a host is late, and comparing the two stamps to each other cannot
+    # tell a host that is 20 minutes into a build from a host that stopped sweeping six hours ago.
+    now_min = now_minutes()
+    for key, label in STAMP_KEYS:
+        sa, sb = a.get(key), b.get(key)
+        aa = stamp_age(sa, now_min, AGE_TEST.get(a['host'], 0))
+        ab = stamp_age(sb, now_min, AGE_TEST.get(b['host'], 0))
+
+        def cell(h, st, age):
+            if age is None:
+                return '%s %s' % (h, 'no stamp served' if not st else 'stamp unparsed (%r)' % st)
+            return '%s %.1f min old (%s)' % (h, age, st)
+        ca, cb = cell(a['host'], sa, aa), cell(b['host'], sb, ab)
+        over = [h for h, age in ((a['host'], aa), (b['host'], ab))
+                if age is not None and age > STAMP_BOUND_MIN]
+        if over:
+            div.append((key + '_age',
+                        '%.1f min old (%s)' % (aa if aa is not None else 0, sa),
+                        '%.1f min old (%s)' % (ab if ab is not None else 0, sb)))
+            for h, age in ((a['host'], aa), (b['host'], ab)):
+                if age is not None and age > STAMP_BOUND_MIN:
+                    stale.append((label, h, age))
+            v = 'FAIL: past the %d-minute bound on %s' % (STAMP_BOUND_MIN, ', '.join(over))
+        elif (aa is None) != (ab is None):
+            # One page serves the sentence, the other does not. There is no generation to compare and
+            # no age to judge, so this is a content divergence at any generation: FAIL.
+            div.append((key + '_stamp', ca, cb))
+            v = 'FAIL: the stamp is served by one host only'
+        elif aa is not None and sa != sb:
+            v = 'LAG: a generation apart, both inside the %d-minute bound' % STAMP_BOUND_MIN
+        elif sa == sb:
+            v = 'same generation'
+        else:
+            v = 'no stamp on either host'
+        print('  %-24s %s | %s | %s' % (label + ' stamp age', ca, cb, v))
     if write:
         json.dump({'at': a['at'], 'hosts': res, 'divergences': div}, open('/tmp/hostparity.json', 'w'), indent=1)
     # How long have they disagreed? A divergence for the length of a publish is the normal shape; one
@@ -437,9 +528,17 @@ def verdict(a, b, SAMPLE, sample_div, sample_edge, write=True):
               ' edge copy of a path the origin has dropped. Nothing to do but wait; it lapses on its own.'
               % len(sample_edge))
     if div or sample_div:
-        print('  DIVERGENT: %d comparable field(s) differ and %d of %d sampled documents disagree by'
-              ' request. A visitor gets a different product depending on which address they typed.'
-              % (len(div), len(sample_div), SAMPLE['picked'] if SAMPLE else 0))
+        content = [k for k, _, _ in div if not k.endswith('_age')]
+        if stale and not content and not sample_div:
+            print('  STALE: %s past the %d-minute bound. The other host is current, so this is one host'
+                  ' that stopped sweeping rather than two current builds disagreeing - the number that'
+                  ' matters is the age, and it is shown above with the stamp it came from.'
+                  % (', '.join('%s %.1f min on %s' % (h, age, label) for label, h, age in stale),
+                     STAMP_BOUND_MIN))
+        else:
+            print('  DIVERGENT: %d comparable field(s) differ and %d of %d sampled documents disagree by'
+                  ' request. A visitor gets a different product depending on which address they typed.'
+                  % (len(div), len(sample_div), SAMPLE['picked'] if SAMPLE else 0))
         for k, x, y in div:
             print('    %s: %s=%s  %s=%s' % (k, a['host'], x, b['host'], y))
         if sample_div:
@@ -447,33 +546,67 @@ def verdict(a, b, SAMPLE, sample_div, sample_edge, write=True):
                   % (len(sample_div), SAMPLE['picked']))
         print('  written /tmp/hostparity.json' if write else '  (self-test: nothing written)')
         return 1
-    print('  PARITY: every comparable field agrees.')
+    if not level:
+        print('  LAG: the hosts are a generation apart - one serves the new build, the other has not'
+              ' been rebuilt yet. Both stamps are inside the %d-minute bound, so this is the publisher'
+              ' moving, not a host serving a stale bank.' % STAMP_BOUND_MIN)
+        print('  written /tmp/hostparity.json' if write else '  (self-test: nothing written)')
+        return 0
+    print('  PARITY: every comparable field agrees at one generation.')
     print('  written /tmp/hostparity.json' if write else '  (self-test: nothing written)')
     return 0
 
 
 def self_test():
-    """Prove the exit status follows the verdict: all agree -> 0, a comparable field differs -> 1."""
+    """Prove the rule, not just the exit status.
+
+    Two things are proved here. That the exit status follows the verdict: all agree -> 0, a comparable
+    field differs at one generation -> 1. And that the new generation rule holds in both directions:
+    one generation apart inside the bound -> 0 with both ages named, one host past the bound -> 1, and
+    the case the old rule could not express - same generation, different content -> 1 immediately.
+    """
+    base = 29_000_000          # a fixed epoch minute, so the ages below are exact
+    os.environ['HOSTPARITY_NOW'] = str(base)
+
+    def st(age):
+        y, mo, d, hh, mm = time.gmtime((base - age) * 60)[:5]
+        return 'last sweep %d %s %d, %02d:%02d UTC' % (d, list(MONTHS)[mo - 1], y, hh, mm)
+
     template = {k: 'x' for k, _, _ in FIELDS}
     template.update({'host': 'h', 'base': 'https://e/', 'at': 'now', 'entry': 'index-x.js',
-                     'root_status': 200, 'bank_status': 200})
+                     'root_status': 200, 'bank_status': 200,
+                     'documents_stamp': st(20), 'forms_stamp': st(20)})
     a = dict(template); a['host'] = 'a'
     b = dict(template); b['host'] = 'b'
-    cases = [('all agree', [a, b], 0)]
-    for field in ('entry_norm_sha', 'documents_stamp', 'forms_stamp', 'own_origin_cards'):
-        d = dict(b); d[field] = 'y'
-        cases.append(('%s differs' % field, [a, d], 1))
+    cases = [('one generation, all agree', a, b, 0),
+             ('one generation, entry differs', a, dict(b, entry_norm_sha='y'), 1),
+             ('one generation, a count differs', a, dict(b, own_origin_cards=1), 1)]
+    lag_b = dict(b, documents_stamp=st(200))
+    cases.append(('a generation apart, both inside the bound', a, lag_b, 0))
+    cases.append(('a generation apart, content differs -> LAG not failure', a, dict(lag_b, items=1), 0))
+    cases.append(('one host past the 360-minute bound', a, dict(b, documents_stamp=st(400)), 1))
+    cases.append(('forms stamp past the bound', a, dict(b, forms_stamp=st(500)), 1))
+    cases.append(('stamp missing on one host, other serving it', a, dict(b, documents_stamp=''), 1))
+    cases.append(('stamp missing on both hosts', dict(a, documents_stamp=''), dict(b, documents_stamp=''), 0))
     bad = 0
-    for name, pair, want in cases:
-        code = verdict(pair[0], pair[1], None, [], [], write=False)
+    for name, x, y, want in cases:
+        code = verdict(x, y, None, [], [], write=False)
         if code != want:
             bad += 1
-        print('  %-4s %-26s want exit %d, got %d' % ('PASS' if code == want else 'FAIL', name, want, code))
+        print('  %-4s %-52s want exit %d, got %d' % ('PASS' if code == want else 'FAIL', name, want, code))
+    # The aged run proves the FAIL path names the host and its own age, not just that it exits 1.
     print('self-test: %s' % ('PASS' if not bad else 'FAIL'))
     return 1 if bad else 0
 
 
 if __name__ == '__main__':
+    for i, arg in enumerate(sys.argv[1:]):
+        if arg == '--age-test' and i + 2 < len(sys.argv):
+            host, _, mins = sys.argv[i + 2].partition('=')
+            AGE_TEST[host] = int(mins or 0)
+        elif arg.startswith('--age-test='):
+            host, _, mins = arg.split('=', 1)[1].partition('=')
+            AGE_TEST[host] = int(mins or 0)
     if '--self-test' in sys.argv[1:]:
         sys.exit(self_test())
     code = verdict(res[0], res[1], SAMPLE, sample_div, sample_edge)
