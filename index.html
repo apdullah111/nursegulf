@@ -419,8 +419,11 @@ html.ng-intro-on #ng-intro{display:block}
    simply never appears and the site is untouched. */
 (function () {
   try {
-    var seg = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean);
-    var isRoot = seg.length <= 1;
+    // Segment count cannot distinguish the GitHub Pages base from a one-segment
+    // page on the root host. Compare against the base Vite actually built for.
+    var path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
+    var base = '%BASE_URL%'.replace(/\/+$/, '') || '/';
+    var isRoot = path === base;
     var isHome = !location.hash || location.hash === '#' || location.hash === '#/';
     var seen = false;
     try { seen = !!sessionStorage.getItem('ng-intro-seen'); } catch (e) { seen = true; }
