@@ -15,6 +15,7 @@ The site guardian's ledger and instruments, kept here so a sandbox wipe costs a 
 - `instruments/ivpop.sh` - the interview-path population re-derived from the served bundles, and how each path answers on both hosts (live / stale at the edge / dead).
 - `instruments/textcheck.js` - every /interview/ tile classified by the image path in its frame, so a mark in the photo frame is not counted as a photograph.
 - `instruments/assetcheck.sh` - served entry and its assets, every retained entry and the assets each names; exits 3 when the retained half could not run.
+- `instruments/sections.py` - every route that exists as a page in the built tree, checked 200 on both hosts; a route that is DATA (a directory of JSON) or GATED (answers without being 200 on both) is listed rather than alarmed, so /bank/ answering JSON on one host and 404 on the other is not reported as a missing page. Only a PAGE that is not 200 on both hosts fails it.
 - `instruments/bootstrap.sh` - restores all of the above from this branch after a wipe, into /tmp/ng/inst and the legacy paths.
 - `instruments/COVERAGE.md` - what each instrument proves and what it does not cover, plus the rule for reporting a missing one.
 - `edge-population.txt` - the interview-path population records, with their derivation.
