@@ -394,6 +394,10 @@ const keyListeners = new Set<() => void>();
 const KEY_RETRY_MS = 400;
 
 export const keyIsLoaded = (id: string) => keyLoaded.has(id);
+/** A key that has been asked for and has not answered yet. Not the same as one that did not arrive:
+ *  a screen that says "did not arrive" while the request is still in flight is telling a reader on a
+ *  slow connection that something failed when nothing has. */
+export const keyIsPending = (id: string) => keyPending.has(id);
 export function onKeyReady(fn: () => void) {
   keyListeners.add(fn);
   return () => { keyListeners.delete(fn); };
