@@ -131,7 +131,10 @@ jobs:
             fi
             echo "ok: $name"
           }
-          run_one page-claims node scripts/check-page-claims.mjs dist/forms/index.html dist/documents/index.html
+          run_one page-claims node scripts/check-page-claims.mjs dist/forms/index.html
+          # /documents/ prints its sweep stamp from the manifest in the browser, so the built HTML must
+          # carry none. This asserts the absence: a stamp reappearing in the bytes is a regression.
+          run_one page-claims-documents node scripts/check-page-claims.mjs --stamp-is-render-time dist/documents/index.html
           run_one workflow-mirror node scripts/check-workflow-mirror.mjs
           run_one typecheck npm run typecheck
           run_one smoke-routes node scripts/smoke.mjs dist
