@@ -15,7 +15,7 @@
   },
   "moderate": {
    "violations": 14,
-   "nodes": 26,
+   "nodes": 24,
    "pages": 9
   },
   "minor": {
@@ -56,13 +56,13 @@
      ]
     },
     {
-     "url": "https://nursegulf.pages.dev/cases/",
+     "url": "https://nursegulf.pages.dev/mock/",
      "target": [
       ".topic:nth-child(1) > div:nth-child(2) > h3"
      ]
     },
     {
-     "url": "https://nursegulf.pages.dev/mock/",
+     "url": "https://nursegulf.pages.dev/cases/",
      "target": [
       ".topic:nth-child(1) > div:nth-child(2) > h3"
      ]
@@ -81,7 +81,7 @@
     "RGAA-9.2.1"
    ],
    "pages": 5,
-   "nodes": 15,
+   "nodes": 13,
    "sampleTargets": [
     {
      "url": "https://nursegulf.pages.dev/pathways/",
@@ -96,13 +96,13 @@
      ]
     },
     {
-     "url": "https://nursegulf.pages.dev/cases/",
+     "url": "https://nursegulf.pages.dev/events/",
      "target": [
       ".ngi-stage"
      ]
     },
     {
-     "url": "https://nursegulf.pages.dev/mock/",
+     "url": "https://nursegulf.pages.dev/ready/",
      "target": [
       ".ngi-stage"
      ]
@@ -110,7 +110,7 @@
     {
      "url": "https://nursegulf.pages.dev/sim/",
      "target": [
-      ".ngi-stage"
+      ".sim-mscroll > .sim-eyebrow"
      ]
     }
    ]
@@ -178,13 +178,30 @@
  ],
  "worstPages": [
   {
-   "url": "https://nursegulf.pages.dev/sim/",
-   "score": 14,
+   "url": "https://nursegulf.pages.dev/ready/",
+   "score": 10,
    "counts": {
-    "moderate": 7
+    "moderate": 5
    },
    "rules": [
-    "region(7)"
+    "landmark-main-is-top-level(1)",
+    "landmark-no-duplicate-main(1)",
+    "landmark-unique(1)",
+    "region(2)"
+   ],
+   "title": "The Gulf Ready report: what one mock exam says about your sitting · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/sim/",
+   "score": 10,
+   "counts": {
+    "moderate": 5
+   },
+   "rules": [
+    "region(5)"
    ],
    "title": "ICU simulator: a virtual patient in the bed · NurseGulf",
    "lang": "en",
@@ -207,23 +224,7 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/ready/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "landmark-main-is-top-level(1)",
-    "landmark-no-duplicate-main(1)",
-    "landmark-unique(1)"
-   ],
-   "title": "The Gulf Ready report: what one mock exam says about your sitting · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/cases/",
+   "url": "https://nursegulf.pages.dev/events/",
    "score": 6,
    "counts": {
     "moderate": 3
@@ -232,22 +233,7 @@
     "heading-order(1)",
     "region(2)"
    ],
-   "title": "Case studies: clinical judgment in six steps · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/mock/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "heading-order(1)",
-    "region(2)"
-   ],
-   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
+   "title": "Nursing events and exam sittings · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -295,7 +281,7 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/events/",
+   "url": "https://nursegulf.pages.dev/mock/",
    "score": 2,
    "counts": {
     "moderate": 1
@@ -303,7 +289,31 @@
    "rules": [
     "heading-order(1)"
    ],
-   "title": "Nursing events and exam sittings · NurseGulf",
+   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cases/",
+   "score": 2,
+   "counts": {
+    "moderate": 1
+   },
+   "rules": [
+    "heading-order(1)"
+   ],
+   "title": "Case studies: clinical judgment in six steps · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/kuwait-hospital/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Kuwait Hospital nursing recruitment · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -324,16 +334,6 @@
    "counts": {},
    "rules": [],
    "title": "Aswan Heart Centre — Magdi Yacoub Foundation interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/kuwait-hospital/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Kuwait Hospital nursing recruitment · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -399,16 +399,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/dsfh-jeddah/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Dr. Soliman Fakeeh Hospital, Jeddah interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/interview/king-fahad-medical-city/",
    "score": 0,
    "counts": {},
@@ -419,11 +409,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/johns-hopkins-aramco-healthcare/",
+   "url": "https://nursegulf.pages.dev/interview/dsfh-jeddah/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Johns Hopkins Aramco Healthcare interview questions for nurses · NurseGulf",
+   "title": "Dr. Soliman Fakeeh Hospital, Jeddah interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -439,6 +429,16 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/interview/johns-hopkins-aramco-healthcare/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Johns Hopkins Aramco Healthcare interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/interview/changi-general-hospital/",
    "score": 0,
    "counts": {},
@@ -449,11 +449,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/md-anderson/",
+   "url": "https://nursegulf.pages.dev/interview/istishari-hospital/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "MD Anderson Cancer Center interview questions for nurses · NurseGulf",
+   "title": "Istishari Hospital interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -471,13 +471,30 @@
  ],
  "pages": [
   {
-   "url": "https://nursegulf.pages.dev/sim/",
-   "score": 14,
+   "url": "https://nursegulf.pages.dev/ready/",
+   "score": 10,
    "counts": {
-    "moderate": 7
+    "moderate": 5
    },
    "rules": [
-    "region(7)"
+    "landmark-main-is-top-level(1)",
+    "landmark-no-duplicate-main(1)",
+    "landmark-unique(1)",
+    "region(2)"
+   ],
+   "title": "The Gulf Ready report: what one mock exam says about your sitting · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/sim/",
+   "score": 10,
+   "counts": {
+    "moderate": 5
+   },
+   "rules": [
+    "region(5)"
    ],
    "title": "ICU simulator: a virtual patient in the bed · NurseGulf",
    "lang": "en",
@@ -500,23 +517,7 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/ready/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "landmark-main-is-top-level(1)",
-    "landmark-no-duplicate-main(1)",
-    "landmark-unique(1)"
-   ],
-   "title": "The Gulf Ready report: what one mock exam says about your sitting · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/cases/",
+   "url": "https://nursegulf.pages.dev/events/",
    "score": 6,
    "counts": {
     "moderate": 3
@@ -525,22 +526,7 @@
     "heading-order(1)",
     "region(2)"
    ],
-   "title": "Case studies: clinical judgment in six steps · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/mock/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "heading-order(1)",
-    "region(2)"
-   ],
-   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
+   "title": "Nursing events and exam sittings · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -588,7 +574,7 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/events/",
+   "url": "https://nursegulf.pages.dev/mock/",
    "score": 2,
    "counts": {
     "moderate": 1
@@ -596,7 +582,31 @@
    "rules": [
     "heading-order(1)"
    ],
-   "title": "Nursing events and exam sittings · NurseGulf",
+   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cases/",
+   "score": 2,
+   "counts": {
+    "moderate": 1
+   },
+   "rules": [
+    "heading-order(1)"
+   ],
+   "title": "Case studies: clinical judgment in six steps · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/kuwait-hospital/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Kuwait Hospital nursing recruitment · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -617,16 +627,6 @@
    "counts": {},
    "rules": [],
    "title": "Aswan Heart Centre — Magdi Yacoub Foundation interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/kuwait-hospital/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Kuwait Hospital nursing recruitment · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -692,16 +692,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/dsfh-jeddah/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Dr. Soliman Fakeeh Hospital, Jeddah interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/interview/king-fahad-medical-city/",
    "score": 0,
    "counts": {},
@@ -712,11 +702,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/johns-hopkins-aramco-healthcare/",
+   "url": "https://nursegulf.pages.dev/interview/dsfh-jeddah/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Johns Hopkins Aramco Healthcare interview questions for nurses · NurseGulf",
+   "title": "Dr. Soliman Fakeeh Hospital, Jeddah interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -732,6 +722,16 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/interview/johns-hopkins-aramco-healthcare/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Johns Hopkins Aramco Healthcare interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/interview/changi-general-hospital/",
    "score": 0,
    "counts": {},
@@ -742,11 +742,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/md-anderson/",
+   "url": "https://nursegulf.pages.dev/interview/istishari-hospital/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "MD Anderson Cancer Center interview questions for nurses · NurseGulf",
+   "title": "Istishari Hospital interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -762,11 +762,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/istishari-hospital/",
+   "url": "https://nursegulf.pages.dev/interview/sickkids/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Istishari Hospital interview questions for nurses · NurseGulf",
+   "title": "The Hospital for Sick Children (SickKids) interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/md-anderson/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "MD Anderson Cancer Center interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -787,16 +797,6 @@
    "counts": {},
    "rules": [],
    "title": "Salmaniya Medical Complex interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/sickkids/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "The Hospital for Sick Children (SickKids) interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -842,16 +842,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/mayo-clinic/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Mayo Clinic interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/interview/heidelberg-university-hospital/",
    "score": 0,
    "counts": {},
@@ -872,11 +862,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/uclh/",
+   "url": "https://nursegulf.pages.dev/interview/mayo-clinic/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "University College London Hospitals NHS Foundation Trust interview questions for nurses · NurseGulf",
+   "title": "Mayo Clinic interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -892,31 +882,21 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/interview/uclh/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "University College London Hospitals NHS Foundation Trust interview questions for nurses · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/scholarships/",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "Nursing scholarships and funding · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/learn/adult/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Adult nursing: the section, its weights and its items · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/pathway/india/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Sitting the NCLEX in India: Delhi and Mumbai · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -932,11 +912,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/learn/maternal_child/",
+   "url": "https://nursegulf.pages.dev/pathway/india/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Maternal-child nursing: the section, its weights and its items · NurseGulf",
+   "title": "Sitting the NCLEX in India: Delhi and Mumbai · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/learn/adult/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Adult nursing: the section, its weights and its items · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -952,21 +942,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/learn/management/",
+   "url": "https://nursegulf.pages.dev/learn/maternal_child/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Management and leadership: the section, its weights and its items · NurseGulf",
+   "title": "Maternal-child nursing: the section, its weights and its items · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/learn/physiological_adaptation/",
+   "url": "https://nursegulf.pages.dev/learn/management/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Physiological Adaptation: the section, its weights and its items · NurseGulf",
+   "title": "Management and leadership: the section, its weights and its items · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -987,6 +977,16 @@
    "counts": {},
    "rules": [],
    "title": "Pharmacological and Parenteral Therapies: the section, its weights and its items · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/learn/physiological_adaptation/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Physiological Adaptation: the section, its weights and its items · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1202,16 +1202,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/drugs/dalteparin",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Dalteparin: 120 units/kg and why the aPTT will not show it · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/drugs/colistin",
    "score": 0,
    "counts": {},
@@ -1222,11 +1212,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/drugs/dexmedetomidine",
+   "url": "https://nursegulf.pages.dev/drugs/dalteparin",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Dexmedetomidine: 0.2 to 0.7 mcg/kg/hour and bradycardia · NurseGulf",
+   "title": "Dalteparin: 120 units/kg and why the aPTT will not show it · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1237,6 +1227,16 @@
    "counts": {},
    "rules": [],
    "title": "Dextrose 50%: 10 to 25 grams once, and the vein it has to go into · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/dexmedetomidine",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Dexmedetomidine: 0.2 to 0.7 mcg/kg/hour and bradycardia · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1282,21 +1282,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/drugs/famotidine",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Famotidine: 20 mg every 12 hours, and the reflux regimen that was never set · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/drugs/epinephrine",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "Adrenaline (epinephrine) infusion: dose and overdose signs · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/famotidine",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Famotidine: 20 mg every 12 hours, and the reflux regimen that was never set · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1512,6 +1512,16 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/drugs/morphine",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Morphine in ICU: 1 to 2 mg/hour and failing kidneys · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/drugs/midazolam",
    "score": 0,
    "counts": {},
@@ -1527,16 +1537,6 @@
    "counts": {},
    "rules": [],
    "title": "Nefopam IV: 20 mg over 15 minutes and why it is slow · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/drugs/morphine",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Morphine in ICU: 1 to 2 mg/hour and failing kidneys · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1592,11 +1592,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/drugs/phenylephrine",
+   "url": "https://nursegulf.pages.dev/drugs/phytonadione",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Phenylephrine infusion: dose and reflex bradycardia · NurseGulf",
+   "title": "Vitamin K1 for warfarin reversal: 2.5 to 10 mg and the 1 mg/min ceiling · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1612,21 +1612,11 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/drugs/phytonadione",
+   "url": "https://nursegulf.pages.dev/drugs/phenylephrine",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "Vitamin K1 for warfarin reversal: 2.5 to 10 mg and the 1 mg/min ceiling · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/drugs/rivaroxaban",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Rivaroxaban: 20 mg with the evening meal and the renal dose · NurseGulf",
+   "title": "Phenylephrine infusion: dose and reflex bradycardia · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1637,6 +1627,16 @@
    "counts": {},
    "rules": [],
    "title": "Propofol infusion in ICU: the 4 mg/kg/hour ceiling · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/rivaroxaban",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Rivaroxaban: 20 mg with the evening meal and the renal dose · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -1672,21 +1672,21 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/drugs/sugammadex",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Sugammadex: dose by block depth and the bradycardia after · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/drugs/terbutaline",
    "score": 0,
    "counts": {},
    "rules": [],
    "title": "Terbutaline: 0.25 mg under the skin, and never into the line · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/sugammadex",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Sugammadex: dose by block depth and the bradycardia after · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
