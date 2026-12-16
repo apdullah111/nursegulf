@@ -13,6 +13,16 @@
 // through with it, so the assertion is content: same rows, same values, with the host-owned stamps
 // excluded. A host that is a generation behind shows up as a content difference, not a number.
 //
+// 16 DECEMBER, main's ruling: the two hosts are not expected to be level between publishes.
+// github.io serves main directly and picks up a collector's refresh the moment it lands; cf-root
+// only receives a feed when a publish carries it. That is a property of the arrangement, not a
+// fault, so the check no longer measures one host against the other. It measures each host against
+// the clock: a host whose served feed is older than STALE_BOUND_MIN fails, and a host that is a
+// generation behind passes while it is inside that bound. Host-to-host content equality is still
+// asserted whenever both hosts name the same generation, because that is the case where a
+// difference cannot be a queue. The page each host serves states the generation it holds, read at
+// runtime from the feed itself, so a reader is told the age of what they are looking at.
+//
 // Usage: node scripts/check-feeds-agree.mjs [--verbose]
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -82,7 +92,12 @@ const canon = (j) => {
   if (verbose) console.log('feeds-agree: a stamp-only difference compares equal, a moved count and a moved row do not');
 }
 
-const LAG_BOUND_MIN = 60;
+/* How stale a served feed may be before it is a fault rather than a queue. The refresh cadence is
+   five hours (the feeds floor's own interval and the liveness stamp's cadence_minutes); six hours
+   is one cadence plus the hour a dispatch can take to land, so it cannot be red between the
+   boundary and the stamp moving. Measured on 16 December: the floor fired at 09:05Z and the stamps
+   moved from 05:16:08Z to 07:05:56Z within two minutes, so the headroom is real, not assumed. */
+const STALE_BOUND_MIN = 360;
 let bad = 0;
 let lagged = 0;
 for (const feed of FEEDS) {
@@ -118,6 +133,22 @@ for (const feed of FEEDS) {
   }
   const ca = canon(read[a].json);
   const cb = canon(read[b].json);
+  /* Staleness is measured on every feed, before anything is said about the hosts agreeing. Two
+     hosts that both serve an eight-hour-old feed agree perfectly and are both wrong; that is the
+     green check that means nothing, and it is why this runs first. A feed with no stamp at all
+     (bank carries none) cannot be aged and is not failed for it. */
+  const stampMs = (t) => {
+    const v = read[t].json.generated_at || read[t].json?.sweep?.at;
+    const d = v ? Date.parse(v) : NaN;
+    return Number.isNaN(d) ? null : d;
+  };
+  const ageMin = (t) => { const ms = stampMs(t); return ms === null ? null : Math.round((Date.now() - ms) / 60000); };
+  const stale = [a, b].filter((t) => ageMin(t) !== null && ageMin(t) > STALE_BOUND_MIN);
+  if (stale.length) {
+    console.log(`${feed}: FAIL ${stale.join(' and ')} past the ${STALE_BOUND_MIN}-minute staleness bound - ${a} ${ageMin(a)} min old, ${b} ${ageMin(b)} min old`);
+    bad++;
+    continue;
+  }
   const stamp = (t) => read[t].json.generated_at || '(none)';
   const detail = `${a} ${read[a].bytes}B stamp ${stamp(a)} | ${b} ${read[b].bytes}B stamp ${stamp(b)}`;
   if (ca === cb) {
@@ -139,29 +170,18 @@ for (const feed of FEEDS) {
     }
   };
 
-  /* TRAILING GENERATION IS A LAG; DIVERGENCE AT ONE GENERATION IS A FAULT.
-     A host that has not caught up yet is the normal state for a few minutes after every publish -
-     measured at 2 to 25 minutes for a Cloudflare deploy on 15 December, and 34 minutes for one
-     collector carry that had not reached cf-root. Failing on that every hour is how a red check
-     gets muted by its third hour, which is the same failure as a green check that means nothing.
-     So: different generations and the gap inside LAG_BOUND_MIN is reported as LAG and passes;
-     beyond the bound it fails; and the same generation with different content fails at once,
-     because that cannot be a queue. 60 minutes is one missed carry cycle of headroom above the
-     worst lag measured today, and no wider than that. */
-  const at = (t) => {
-    const v = read[t].json.generated_at || read[t].json?.sweep?.at;
-    const d = v ? Date.parse(v) : NaN;
-    return Number.isNaN(d) ? null : d;
-  };
-  const ta = at(a);
-  const tb = at(b);
+  /* TRAILING GENERATION IS A LAG.
+     One host is normally a generation behind the other between publishes (see the header), and the
+     staleness of each host has already been measured above, so a difference here is a queue and not
+     a fault. The same generation with different content still fails at once, because that cannot be
+     a queue. */
+  const ta = stampMs(a);
+  const tb = stampMs(b);
   if (ta !== null && tb !== null && ta !== tb) {
+    const older = ta < tb ? a : b;
     const lagMin = Math.abs(ta - tb) / 60000;
-    const behind = ta < tb ? a : b;
-    const over = lagMin > LAG_BOUND_MIN;
-    console.log(`${feed}: ${over ? 'FAIL' : 'LAG '} the hosts name different generations, ${behind} is ${lagMin.toFixed(0)} min behind (bound ${LAG_BOUND_MIN} min) - ${detail}`);
-    keysOut();
-    if (over) bad++; else lagged += 1;
+    console.log(`${feed}: LAG  ${older} is ${lagMin.toFixed(0)} min behind the other host, both inside the ${STALE_BOUND_MIN}-minute bound (${a} ${ageMin(a)} min old, ${b} ${ageMin(b)} min old) - ${detail}`);
+    lagged += 1;
     continue;
   }
   console.log(`${feed}: FAIL the two hosts serve different content at the same generation - ${detail}`);
@@ -172,4 +192,4 @@ if (bad) {
   console.log(`feeds-agree: ${bad} feed(s) differ`);
   process.exit(1);
 }
-console.log(`feeds-agree: ${FEEDS.length - lagged} feed(s) identical apart from the stamp each host writes${lagged ? `, ${lagged} trailing its other host inside the ${LAG_BOUND_MIN}-minute bound` : ''}`);
+console.log(`feeds-agree: ${FEEDS.length - lagged} feed(s) identical apart from the stamp each host writes${lagged ? `, ${lagged} one generation apart and inside the ${STALE_BOUND_MIN}-minute staleness bound` : ''}`);
