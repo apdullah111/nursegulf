@@ -635,7 +635,7 @@ header.top .more-btn::after {
 .jobs-toggle:hover{color:var(--ink)}
 .jobs-toggle.on{background:var(--teal-soft);border-color:rgba(45,212,191,.45);color:var(--teal)}
 .jobs-group-h{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-5) 0 var(--sp-3);font:700 var(--fs-micro)/1 var(--ff-body);letter-spacing:var(--ls-micro);text-transform:uppercase;color:var(--c-ink-2)}
-.jobs-group-h span{font:600 var(--fs-micro) 'Inter Variable';letter-spacing:.04em;color:var(--teal);background:var(--teal-soft);border:1px solid rgba(45,212,191,.28);border-radius:var(--r-pill);padding:3px 9px}
+.jobs-group-h span{font:600 var(--fs-micro) 'Inter Variable';letter-spacing:.04em;color:var(--c-accent-ink);background:var(--teal-soft);border:1px solid rgba(45,212,191,.28);border-radius:var(--r-pill);padding:3px 9px}
 .jobs-group-h.muted{color:var(--ink-3)}
 .jobs-group-h.muted span{color:var(--ink-3);background:var(--surface-2);border-color:var(--line)}
 .jobs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-3)}
@@ -644,7 +644,7 @@ header.top .more-btn::after {
 .jobs-country-name{display:grid;gap:3px;font:600 var(--fs-body) 'Inter Variable';line-height:1.25}
 .jobs-country-name em{font:400 var(--fs-meta) 'Inter Variable';font-style:normal;color:var(--ink-3)}
 .jobs-country-count{flex:none;min-width:30px;text-align:center;font:700 var(--fs-small) 'Inter Variable';color:var(--ink-3);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-pill);padding:4px 8px}
-.jobs-country.on .jobs-country-count{color:var(--teal);background:var(--teal-soft);border-color:rgba(45,212,191,.3)}
+.jobs-country.on .jobs-country-count{color:var(--c-accent-ink);background:var(--teal-soft);border-color:rgba(45,212,191,.3)}
 .jobs-back{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:8px 12px 8px 9px;border-radius:var(--r-2);background:none;border:1px solid var(--line);color:var(--ink-2);font:600 var(--fs-small) 'Inter Variable';cursor:pointer}
 .jobs-back:hover{color:var(--ink);border-color:var(--line-strong)}
 .jobs-country-bar{position:sticky;top:var(--nav-h,0px);z-index:6;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;margin-bottom:4px;background:var(--bg);border-bottom:1px solid var(--line,rgba(255,255,255,.08))}
@@ -743,7 +743,7 @@ header.top .more-btn::after {
 .sec-tabs button:hover{color:var(--ink)}
 .sec-tabs button.on{background:var(--surface-2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .sec-tabs button b{font:700 var(--fs-meta) 'Inter Variable';color:var(--ink-3);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:var(--r-pill);padding:2px 7px}
-.sec-tabs button.on b{color:var(--teal);background:var(--teal-soft);border-color:rgba(45,212,191,.28)}
+.sec-tabs button.on b{color:var(--c-accent-ink);background:var(--teal-soft);border-color:rgba(45,212,191,.28)}
 @media (max-width:720px){.sec-tabs{width:100%}.sec-tabs button{flex:1;justify-content:center}}
 .sch-group{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:var(--r-3);background:var(--surface);border:1px solid var(--line)}
 .sch-group>span{padding:0 8px;font:600 var(--fs-micro) 'Inter Variable';letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
@@ -752,7 +752,7 @@ header.top .more-btn::after {
 .sch-group-sec{margin-top:26px}
 .sch-h{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-5) 0 var(--sp-3);font:700 var(--fs-micro)/1 var(--ff-body);letter-spacing:var(--ls-micro);text-transform:uppercase;color:var(--c-ink-2)}
 .sch-h span{font:700 var(--fs-micro)/1 var(--ff-body);color:var(--c-ink-3);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-pill);padding:3px 9px}
-.sch-h.fund-full span{color:var(--teal);background:var(--teal-soft);border-color:rgba(45,212,191,.3)}
+.sch-h.fund-full span{color:var(--c-accent-ink);background:var(--teal-soft);border-color:rgba(45,212,191,.3)}
 .sch-h.fund-partial span{color:#f7c98a;background:rgba(245,183,97,.12);border-color:rgba(245,183,97,.32)}
 .sch-h.muted{color:var(--ink-3);font-size:var(--fs-small)}
 .sch-list{display:grid;gap:var(--sp-3)}
@@ -1022,7 +1022,7 @@ body.exam-live .ng-auth-user{display:none !important}
 .jobs-track.on{border-color:var(--teal);background:var(--teal-soft);color:var(--ink)}
 .jobs-track-ar{font:600 var(--fs-body)/1.2 var(--ff-body)}
 .jobs-track-en{font:500 var(--fs-micro)/1.2 'Inter Variable';letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.jobs-track.on .jobs-track-en{color:var(--teal)}
+.jobs-track.on .jobs-track-en{color:var(--c-accent-ink)}
 .jobs-attrib{margin:0 0 var(--sp-4);font:400 var(--fs-meta)/1.6 var(--ff-body);color:var(--ink-3)}
 .jobs-attrib a{display:inline-flex;align-items:center;gap:4px;color:var(--ink-2);text-decoration:underline}
 .jobs-attrib-lic{display:block;margin-top:2px}
