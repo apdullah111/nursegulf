@@ -363,10 +363,13 @@ MAIN_SHA=$(git rev-parse FETCH_HEAD)
 # No 2>>"$LOG" here: this script has no LOG variable (the caller redirects its output), and under
 # set -u the expansion failed, so every publish on 13 December printed "could not refresh cf-root"
 # while the fetch had never run. The fetch is not needed for the decision - cf-root is deliberately
-# out of it - but a failure here should be visible rather than manufactured, so stderr goes where
-# the rest of the script's stderr goes.
+# out of it - but the REFRESH is: on 16 December a fetch failed for a missing key, this script carried
+# on, and `git rev-parse origin/cf-root` then answered with a remote-tracking ref left from an earlier
+# fetch, nine hours old. A publish was told a tip that no longer existed. A failed fetch leaves the old
+# ref in place, so the ref is evidence of nothing: this stops the publish instead of noting it.
 if ! git fetch -q "$URL" cf-root:refs/remotes/origin/cf-root; then
-  echo "     note: could not refresh cf-root; the comparison uses main and the tree only"
+  echo "FAIL could not refresh cf-root from $URL - stopping, because a fetch that fails leaves the old remote-tracking ref in place and every read of it after that is yesterday's truth"
+  exit 1
 fi
 # Monotonic: a collector-owned file may only move forwards, and the BYTES decide whether it moved at all.
 # The stamp is not the file: equal stamps on two different files is exactly what 14 December produced,
