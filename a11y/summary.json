@@ -10,13 +10,13 @@
   },
   "serious": {
    "violations": 4,
-   "nodes": 18,
+   "nodes": 67,
    "pages": 4
   },
   "moderate": {
-   "violations": 27,
-   "nodes": 47,
-   "pages": 17
+   "violations": 26,
+   "nodes": 45,
+   "pages": 19
   },
   "minor": {
    "violations": 0,
@@ -43,7 +43,7 @@
     "RGAA-3.2.1"
    ],
    "pages": 4,
-   "nodes": 18,
+   "nodes": 67,
    "sampleTargets": [
     {
      "url": "https://nursegulf.pages.dev/courses/",
@@ -82,17 +82,17 @@
     "RGAAv4",
     "RGAA-9.2.1"
    ],
-   "pages": 12,
-   "nodes": 30,
+   "pages": 11,
+   "nodes": 28,
    "sampleTargets": [
     {
-     "url": "https://nursegulf.pages.dev/books/",
+     "url": "https://nursegulf.pages.dev/courses/",
      "target": [
       ".ngi-stage"
      ]
     },
     {
-     "url": "https://nursegulf.pages.dev/cases/",
+     "url": "https://nursegulf.pages.dev/cv/",
      "target": [
       ".ngi-stage"
      ]
@@ -244,6 +244,20 @@
  ],
  "worstPages": [
   {
+   "url": "https://nursegulf.pages.dev/scholarships/",
+   "score": 150,
+   "counts": {
+    "serious": 50
+   },
+   "rules": [
+    "color-contrast(50)"
+   ],
+   "title": "Nursing scholarships and funding · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/jobs/",
    "score": 45,
    "counts": {
@@ -288,31 +302,17 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/books/",
-   "score": 6,
+   "url": "https://nursegulf.pages.dev/courses/",
+   "score": 7,
    "counts": {
-    "moderate": 3
+    "serious": 1,
+    "moderate": 2
    },
    "rules": [
-    "heading-order(1)",
+    "color-contrast(1)",
     "region(2)"
    ],
-   "title": "Nursing textbooks, free to download · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/cases/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "heading-order(1)",
-    "region(2)"
-   ],
-   "title": "Case studies: clinical judgment in six steps · NurseGulf",
+   "title": "Nursing courses and continuing education · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -362,21 +362,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/mock/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "heading-order(1)",
-    "region(2)"
-   ],
-   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/pathways/",
    "score": 6,
    "counts": {
@@ -419,6 +404,20 @@
     "heading-order(1)"
    ],
    "title": "Nursing events and exam sittings · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cv/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "CV check: what your CV already proves · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -480,29 +479,29 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/courses/",
-   "score": 3,
+   "url": "https://nursegulf.pages.dev/books/",
+   "score": 2,
    "counts": {
-    "serious": 1
+    "moderate": 1
    },
    "rules": [
-    "color-contrast(1)"
+    "heading-order(1)"
    ],
-   "title": "Nursing courses and continuing education · NurseGulf",
+   "title": "Nursing textbooks, free to download · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/scholarships/",
-   "score": 3,
+   "url": "https://nursegulf.pages.dev/cases/",
+   "score": 2,
    "counts": {
-    "serious": 1
+    "moderate": 1
    },
    "rules": [
-    "color-contrast(1)"
+    "heading-order(1)"
    ],
-   "title": "Nursing scholarships and funding · NurseGulf",
+   "title": "Case studies: clinical judgment in six steps · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -536,21 +535,25 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/about/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "About Abdullah Hassan · NurseGulf",
+   "url": "https://nursegulf.pages.dev/mock/",
+   "score": 2,
+   "counts": {
+    "moderate": 1
+   },
+   "rules": [
+    "heading-order(1)"
+   ],
+   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/cv/",
+   "url": "https://nursegulf.pages.dev/about/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "CV check: what your CV already proves · NurseGulf",
+   "title": "About Abdullah Hassan · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -588,6 +591,20 @@
  ],
  "pages": [
   {
+   "url": "https://nursegulf.pages.dev/scholarships/",
+   "score": 150,
+   "counts": {
+    "serious": 50
+   },
+   "rules": [
+    "color-contrast(50)"
+   ],
+   "title": "Nursing scholarships and funding · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/jobs/",
    "score": 45,
    "counts": {
@@ -632,31 +649,17 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/books/",
-   "score": 6,
+   "url": "https://nursegulf.pages.dev/courses/",
+   "score": 7,
    "counts": {
-    "moderate": 3
+    "serious": 1,
+    "moderate": 2
    },
    "rules": [
-    "heading-order(1)",
+    "color-contrast(1)",
     "region(2)"
    ],
-   "title": "Nursing textbooks, free to download · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/cases/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "heading-order(1)",
-    "region(2)"
-   ],
-   "title": "Case studies: clinical judgment in six steps · NurseGulf",
+   "title": "Nursing courses and continuing education · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -706,21 +709,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/mock/",
-   "score": 6,
-   "counts": {
-    "moderate": 3
-   },
-   "rules": [
-    "heading-order(1)",
-    "region(2)"
-   ],
-   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/pathways/",
    "score": 6,
    "counts": {
@@ -763,6 +751,20 @@
     "heading-order(1)"
    ],
    "title": "Nursing events and exam sittings · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cv/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "CV check: what your CV already proves · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -824,29 +826,29 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/courses/",
-   "score": 3,
+   "url": "https://nursegulf.pages.dev/books/",
+   "score": 2,
    "counts": {
-    "serious": 1
+    "moderate": 1
    },
    "rules": [
-    "color-contrast(1)"
+    "heading-order(1)"
    ],
-   "title": "Nursing courses and continuing education · NurseGulf",
+   "title": "Nursing textbooks, free to download · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/scholarships/",
-   "score": 3,
+   "url": "https://nursegulf.pages.dev/cases/",
+   "score": 2,
    "counts": {
-    "serious": 1
+    "moderate": 1
    },
    "rules": [
-    "color-contrast(1)"
+    "heading-order(1)"
    ],
-   "title": "Nursing scholarships and funding · NurseGulf",
+   "title": "Case studies: clinical judgment in six steps · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -880,21 +882,25 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/about/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "About Abdullah Hassan · NurseGulf",
+   "url": "https://nursegulf.pages.dev/mock/",
+   "score": 2,
+   "counts": {
+    "moderate": 1
+   },
+   "rules": [
+    "heading-order(1)"
+   ],
+   "title": "Mock exam: timed and blueprint-weighted · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/cv/",
+   "url": "https://nursegulf.pages.dev/about/",
    "score": 0,
    "counts": {},
    "rules": [],
-   "title": "CV check: what your CV already proves · NurseGulf",
+   "title": "About Abdullah Hassan · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
