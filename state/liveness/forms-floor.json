@@ -1,7 +1,7 @@
 {
- "checked_at": "2026-12-16T12:13:20Z",
- "decision": "inside-cadence",
- "age_minutes": 288,
+ "checked_at": "2026-12-16T12:29:20Z",
+ "decision": "stale-unattempted",
+ "age_minutes": 304,
  "cadence_minutes": 300,
  "retry_minutes": 30,
  "last_success": "2026-12-16T07:25:01Z",
@@ -15,8 +15,8 @@
   "age_minutes": 0,
   "url": ""
  },
- "dispatched": false,
- "started_by": "none",
- "run_id": "49793799426",
- "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/49793799426"
+ "dispatched": true,
+ "started_by": "push",
+ "run_id": "",
+ "run_url": ""
 }
