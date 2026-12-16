@@ -17,7 +17,7 @@
     "scholarships/refresh.py",
     "public/scholarships/refresh.py"
    ],
-   "sha256": "75e62a8f8a94d3dccd201557e3a269eaa5faad881891c14862f574a1bec3cafc",
+   "sha256": "f2099660eb796093d8ab2129cfcee5a9bdc3b10568bfb6be86981c1015a1c375",
    "why": "main's scholarships/refresh.py is what .github/workflows/feeds-refresh.yml runs, source carries a copy at the same path, and source also serves one at public/scholarships/refresh.py. Nothing syncs them, so a fix to the runner reached one of three copies on 13 December."
   },
   {
