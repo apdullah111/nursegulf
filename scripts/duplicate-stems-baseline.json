@@ -1,5 +1,5 @@
 {
-  "note": "Duplicate-stem FAMILIES at 0.80 overlap that existed before this guard, measured with digits and punctuation dropped and collections pooled. This is a record of the debt, not a waiver: every family is printed on every build, a family whose items are a subset of a known one passes so resolving an item is progress, and any family with an item not here fails the build.",
+  "note": "Duplicate-stem FAMILIES at 0.80 overlap that existed before this guard, measured with digits and punctuation dropped and collections pooled. This is a record of the debt, not a waiver: every family is printed on every build, a family whose items are a subset of a known one passes so resolving an item is progress, and any family with an item not here fails the build. Each family now also records how a session treats it: \"keeps\" names the one member a draw serves and why, or \"coexist\" says the family is a template match rather than one fact twice. The draw reads these fields (scripts/family-draw.mjs); nothing is deleted, and the rest of the family stays visible in practice mode.",
   "threshold": 0.8,
   "normalisation": "lowercase, [a-z] runs only - digits and punctuation dropped",
   "generation_sha": "7db1d7be22f5019e95a35d89e659d8fb16ff04a3",
@@ -16,7 +16,10 @@
       "edges": 4,
       "best": 0.941,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Dose calculations with different numbers and different answers: four separate arithmetic facts behind one stem template, and the guard sees them as one because it drops digits."
     },
     {
       "ids": [
@@ -29,7 +32,10 @@
       "edges": 3,
       "best": 0.889,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Priority screens from four different cases (a maternal case and three medical-surgical ones): the generic stem is the case format, and the case carries the fact."
     },
     {
       "ids": [
@@ -42,7 +48,10 @@
       "edges": 6,
       "best": 0.818,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "The four letters of PICOT, each a different fact with a different answer. Capping this family would teach one letter per session."
     },
     {
       "ids": [
@@ -54,7 +63,10 @@
       "edges": 2,
       "best": 0.905,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "gulf-0069",
+      "why": "Transfusion reaction: same situation and same first action in all three. gulf-0069 keeps it because its explanation states the action and the reason in full, and it is the gulf-track wording for the SNLE audience."
     },
     {
       "ids": [
@@ -65,7 +77,10 @@
       "edges": 1,
       "best": 0.833,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "gulf-0087",
+      "why": "Nasal cannula instruction: one fact, two wordings. gulf-0087 keeps it because it names the hazard and the instruction rather than the instruction alone."
     },
     {
       "ids": [
@@ -76,7 +91,10 @@
       "edges": 1,
       "best": 0.818,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "gulf-0140",
+      "why": "Cleansing enema position: one fact, two wordings, same key. gulf-0140 keeps it as the fuller explanation of why left lateral is used."
     },
     {
       "ids": [
@@ -87,7 +105,10 @@
       "edges": 1,
       "best": 0.813,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Two \"which of four patients first\" items with different casts and different answers: the same prioritisation skill against different clinical facts, which is what a bank is for."
     },
     {
       "ids": [
@@ -98,7 +119,10 @@
       "edges": 1,
       "best": 0.95,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "gulf-0636",
+      "why": "Epidural hypotension: one fact, two wordings, same key. gulf-0636 keeps it because its explanation carries the mechanism and the action together."
     },
     {
       "ids": [
@@ -109,7 +133,10 @@
       "edges": 1,
       "best": 0.9,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "gulf-0758",
+      "why": "Newborn blood spot timing: one fact, same keyed window. gulf-0758 keeps it because its explanation says why the timing is what it is."
     },
     {
       "ids": [
@@ -120,7 +147,10 @@
       "edges": 1,
       "best": 0.864,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "gulf-0533",
+      "why": "Unresponsive hypoglycaemia with no intravenous access: one fact, same keyed action. gulf-0533 keeps it because its explanation states the reason oral glucose cannot be used."
     },
     {
       "ids": [
@@ -131,7 +161,10 @@
       "edges": 1,
       "best": 0.88,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "gulf-0631",
+      "why": "Autonomic dysreflexia at T4: one fact, two wordings. gulf-0631 keeps it as the fuller explanation."
     },
     {
       "ids": [
@@ -142,7 +175,10 @@
       "edges": 1,
       "best": 0.857,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "gulf-1143",
+      "why": "Needlestick injury: one fact, two wordings. gulf-1143 keeps it because it is the only member carrying a source block, so the one a reader meets is the checkable one."
     },
     {
       "ids": [
@@ -153,7 +189,10 @@
       "edges": 1,
       "best": 0.813,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "gulf-0652",
+      "why": "Pursed-lip breathing: one fact, two wordings. gulf-0652 keeps it as the fuller explanation."
     },
     {
       "ids": [
@@ -164,7 +203,10 @@
       "edges": 1,
       "best": 0.833,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "gulf-0746",
+      "why": "Osteoporosis fracture-risk advice: one fact, two wordings. gulf-0746 keeps it because its explanation is the one that teaches the discrimination rather than the topic."
     },
     {
       "ids": [
@@ -175,7 +217,10 @@
       "edges": 1,
       "best": 0.875,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "gulf-0828",
+      "why": "Consent through an interpreter: one fact, two wordings. gulf-0828 keeps it because its stem is written for this audience (a patient who speaks little Arabic) and its explanation is fuller."
     },
     {
       "ids": [
@@ -186,7 +231,10 @@
       "edges": 1,
       "best": 0.9,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "gulf-1024",
+      "why": "Delegation to an assistant: one fact, two option sets. gulf-1024 keeps it as the fuller explanation of what the assistant may and may not do."
     },
     {
       "ids": [
@@ -197,7 +245,10 @@
       "edges": 1,
       "best": 0.8,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Priority screens from two different paediatric cases: the fact is in the case, not the stem."
     },
     {
       "ids": [
@@ -208,7 +259,10 @@
       "edges": 1,
       "best": 0.864,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Flow-rate calculations with different volumes, times and drop factors: separate arithmetic facts behind one template, digits dropped by the guard."
     },
     {
       "ids": [
@@ -219,7 +273,10 @@
       "edges": 1,
       "best": 0.818,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "gulf-1230",
+      "why": "Anaphylaxis after an antibiotic: one fact, two wordings. gulf-1230 keeps it as the fuller explanation."
     },
     {
       "ids": [
@@ -230,7 +287,10 @@
       "edges": 1,
       "best": 0.84,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Two screens of one asthma case, asking different questions about the same client: a case is served as a scenario, and both screens are part of it."
     },
     {
       "ids": [
@@ -241,7 +301,10 @@
       "edges": 1,
       "best": 0.923,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Dose calculations with different orders and vials: separate arithmetic facts, digits dropped by the guard."
     },
     {
       "ids": [
@@ -252,7 +315,10 @@
       "edges": 1,
       "best": 0.813,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "nclex-0214",
+      "why": "Leaving against medical advice: one fact, two wordings. nclex-0214 keeps it because its stem carries the capacity finding that makes the answer right."
     },
     {
       "ids": [
@@ -263,7 +329,10 @@
       "edges": 1,
       "best": 0.818,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "nclex-0360",
+      "why": "Thyroid storm: one fact, two wordings. nclex-0360 keeps it as the fuller explanation."
     },
     {
       "ids": [
@@ -274,7 +343,10 @@
       "edges": 1,
       "best": 0.8,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "nclex-0266",
+      "why": "Vancomycin infusion reaction: one fact, two wordings. nclex-0266 keeps it as the fuller explanation."
     },
     {
       "ids": [
@@ -285,7 +357,10 @@
       "edges": 1,
       "best": 0.833,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Priority screens from two different cases (one risk-potential, one over-anticoagulated): the case carries the fact."
     },
     {
       "ids": [
@@ -296,7 +371,10 @@
       "edges": 1,
       "best": 0.875,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Two different cases asking which actions are correct: the fact is in the case."
     },
     {
       "ids": [
@@ -307,7 +385,10 @@
       "edges": 1,
       "best": 0.875,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Two different cases asking which problem comes first: the fact is in the case."
     },
     {
       "ids": [
@@ -318,7 +399,10 @@
       "edges": 1,
       "best": 0.8,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Two different cases asking for the next set of actions: the fact is in the case."
     },
     {
       "ids": [
@@ -329,7 +413,10 @@
       "edges": 1,
       "best": 0.8,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Two different cases asking for immediate actions: the fact is in the case."
     },
     {
       "ids": [
@@ -340,7 +427,10 @@
       "edges": 1,
       "best": 0.818,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "nclex-0795",
+      "why": "Breast awareness: one fact, two wordings. nclex-0795 keeps it as the fuller explanation of what breast awareness covers."
     },
     {
       "ids": [
@@ -351,7 +441,10 @@
       "edges": 1,
       "best": 0.818,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Levothyroxine and sucralfate are different medicines with different teaching: the shared phrase is the teaching template, not the fact."
     },
     {
       "ids": [
@@ -362,7 +455,10 @@
       "edges": 1,
       "best": 0.8,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Metronidazole and tetracycline are different medicines with different teaching: the shared phrase is the template, not the fact."
     },
     {
       "ids": [
@@ -373,7 +469,10 @@
       "edges": 1,
       "best": 1,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "No action: the family is a template match, not one fact written twice, and the record above says why.",
+      "selection": "coexist",
+      "coexist": true,
+      "coexist_why": "Heparin infusion rates at different concentrations: separate arithmetic facts that the guard sees as identical because it drops digits."
     },
     {
       "ids": [
@@ -384,7 +483,10 @@
       "edges": 1,
       "best": 0.867,
       "added": "2026-12-15",
-      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone."
+      "resolve": "Rewrite one of the two, or retire it; the family shrinks on the commit that does and leaves this file when it is gone.",
+      "selection": "one per draw",
+      "keeps": "nclex-1469",
+      "why": "Delegation to assistive personnel: one fact, two option sets. nclex-1469 keeps it as the fuller explanation."
     }
   ]
 }

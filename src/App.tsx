@@ -12,6 +12,7 @@ import { ensureKey, hasSession, keyAuthRefused } from './bank';
 import { useItemKeys } from './keys';
 import { Answer, Bank, emptyAnswer, getSataRule, highlightAsked, isCorrect, Item, keyMissing, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
 import { pickExamSet } from './examSet';
+import { oneMemberPerFamily } from './families';
 import type { ExamResult, ExamState } from './Exam';
 /* Screens nobody lands on get their own chunk: the entry carries the landing, the practice loop and
    the shared parts, not the exam shells and the three feed pages. */
@@ -2317,9 +2318,12 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
                   const rpool = ready.items.filter((i: Item) => i.track === track && !i.caseId && (track !== 'gulf' || i.itemType === 'mcq'));
                   const rcases = ready.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
                   const forcedId = (import.meta as any).env?.DEV ? new URLSearchParams(location.search).get('item') : null;
+                  /* The gulf paper is assembled to the blueprint, so its pool goes through the
+                     duplicate-family filter here: a 200-item paper is where two members of one family
+                     would do the most damage, and pickItems covers the other track's path. */
                   const list = forcedId ? forcedId.split(',').map((id) => ready.items.find((i: Item) => i.id === id.trim())).filter(Boolean)
                     : (o as any).caseId ? (rcases.find((c: any) => c.id === (o as any).caseId)?.items || [])
-                      : track === 'gulf' ? pickExamSet(rpool, n, GULF_WEIGHTS, readSeen()) : pickItems(rpool, n);
+                      : track === 'gulf' ? pickExamSet(oneMemberPerFamily<Item>(rpool), n, GULF_WEIGHTS, readSeen()) : pickItems(rpool, n);
                   startExam(list, `${spec.name} · ${o.title}`, o.minutes);
                 } finally { setStarting(null); }
               }}>
