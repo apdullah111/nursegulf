@@ -89,7 +89,21 @@ jobs:
             git show FETCH_HEAD:forms/state.json > forms/state.json
           fi
           node -e 'const m=require("./forms/manifest.json");console.log("forms manifest carried from main:", m.probe_at || m.generated_at || "(no stamp)")'
-      - run: npm run build:site
+      # A failing build:site is 69 steps deep and its output is long; the run log is not readable
+      # without admin rights on this repository, so a red run has twice tonight told us only that
+      # "build:site" failed. The last lines of the failure are lifted into a workflow annotation,
+      # which IS readable anonymously, so the next red names its own step and its own message.
+      - name: build the site
+        run: |
+          set -o pipefail
+          if npm run build:site > /tmp/build.log 2>&1; then
+            tail -5 /tmp/build.log
+            exit 0
+          fi
+          tail -40 /tmp/build.log
+          msg=$(grep -viE '^[[:space:]]*$' /tmp/build.log | tail -3 | tr '\n' ' ' | cut -c1-900)
+          echo "::error title=build:site failed::${msg}"
+          exit 1
       # Blocks. The baseline it was waiting on is empty: the two errors it recorded (a duplicate
       # SimLoading identifier and a Vitals.nibp property) no longer occur, so the condition the old
       # comment named is met. A typecheck step that cannot fail is a step nobody reads.
