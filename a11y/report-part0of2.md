@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-16T08:48:10.077Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-16T08:50:32.405Z
 
 Pages audited: **124** (failed to load: 0)
 
@@ -28,11 +28,11 @@ Pages audited: **124** (failed to load: 0)
 - **https://nursegulf.pages.dev/learn/** — score 6 — heading-order(1), region(2)
 - **https://nursegulf.pages.dev/books/** — score 6 — heading-order(1), region(2)
 - **https://nursegulf.pages.dev/** — score 4 — region(2)
-- **https://nursegulf.pages.dev/courses/** — score 4 — region(2)
-- **https://nursegulf.pages.dev/plan/** — score 4 — region(2)
 - **https://nursegulf.pages.dev/practice/** — score 4 — region(2)
+- **https://nursegulf.pages.dev/plan/** — score 4 — region(2)
+- **https://nursegulf.pages.dev/cv/** — score 4 — region(2)
 - **https://nursegulf.pages.dev/interview/general/** — score 2 — heading-order(1)
-- **https://nursegulf.pages.dev/interview/royale-hayat-hospital/** — score 0 — 
+- **https://nursegulf.pages.dev/interview/taiba-hospital/** — score 0 — 
 
 ## Page facts (language, title, headings)
 
