@@ -14,9 +14,9 @@
    "pages": 0
   },
   "moderate": {
-   "violations": 27,
-   "nodes": 47,
-   "pages": 17
+   "violations": 30,
+   "nodes": 53,
+   "pages": 19
   },
   "minor": {
    "violations": 0,
@@ -36,11 +36,17 @@
     "RGAAv4",
     "RGAA-9.2.1"
    ],
-   "pages": 12,
-   "nodes": 30,
+   "pages": 15,
+   "nodes": 36,
    "sampleTargets": [
     {
      "url": "https://nursegulf.pages.dev/books/",
+     "target": [
+      ".ngi-stage"
+     ]
+    },
+    {
+     "url": "https://nursegulf.pages.dev/cases/",
      "target": [
       ".ngi-stage"
      ]
@@ -61,12 +67,6 @@
      "url": "https://nursegulf.pages.dev/events/",
      "target": [
       ".ngi-stage"
-     ]
-    },
-    {
-     "url": "https://nursegulf.pages.dev/forms/",
-     "target": [
-      "#snle"
      ]
     }
    ]
@@ -260,6 +260,21 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/cases/",
+   "score": 6,
+   "counts": {
+    "moderate": 3
+   },
+   "rules": [
+    "heading-order(1)",
+    "region(2)"
+   ],
+   "title": "Case studies: clinical judgment in six steps · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/credits/",
    "score": 6,
    "counts": {
@@ -376,6 +391,20 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/plan/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "Build your plan: three answers, one ordered route · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/practice/",
    "score": 4,
    "counts": {
@@ -390,15 +419,15 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/cases/",
-   "score": 2,
+   "url": "https://nursegulf.pages.dev/scholarships/",
+   "score": 4,
    "counts": {
-    "moderate": 1
+    "moderate": 2
    },
    "rules": [
-    "heading-order(1)"
+    "region(2)"
    ],
-   "title": "Case studies: clinical judgment in six steps · NurseGulf",
+   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -504,26 +533,6 @@
    "lang": "en",
    "h1Count": 1,
    "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/drugs/acyclovir",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Aciclovir IV: 10 mg/kg for encephalitis and the one hour infusion · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/drugs/adenosine",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Adenosine in SVT: the rapid push, the flush and the pause · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
   }
  ],
  "pages": [
@@ -585,6 +594,21 @@
     "region(2)"
    ],
    "title": "Nursing textbooks, free to download · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/cases/",
+   "score": 6,
+   "counts": {
+    "moderate": 3
+   },
+   "rules": [
+    "heading-order(1)",
+    "region(2)"
+   ],
+   "title": "Case studies: clinical judgment in six steps · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -706,6 +730,20 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/plan/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "region(2)"
+   ],
+   "title": "Build your plan: three answers, one ordered route · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/practice/",
    "score": 4,
    "counts": {
@@ -720,15 +758,15 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/cases/",
-   "score": 2,
+   "url": "https://nursegulf.pages.dev/scholarships/",
+   "score": 4,
    "counts": {
-    "moderate": 1
+    "moderate": 2
    },
    "rules": [
-    "heading-order(1)"
+    "region(2)"
    ],
-   "title": "Case studies: clinical judgment in six steps · NurseGulf",
+   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -2946,16 +2984,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/plan/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Build your plan: three answers, one ordered route · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/practice/adult/",
    "score": 0,
    "counts": {},
@@ -3071,16 +3099,6 @@
    "counts": {},
    "rules": [],
    "title": "Safety and Infection Prevention and Control practice questions · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/scholarships/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Nursing scholarships and funding · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
