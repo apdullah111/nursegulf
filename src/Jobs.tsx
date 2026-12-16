@@ -447,17 +447,14 @@ function TeachingTrack({
           {open.map((r) => (
             <a key={r.id} className="jobs-teach-row" href={r.url} target="_blank" rel="noreferrer">
               <span className="jobs-teach-title">{r.title}</span>
-              {/* The announcement's own Arabic heading, under the English gloss, only when the two
-                  differ: an English reader gets the post and an Arabic reader can check it against
-                  the original on the same row. The field is the feed's, not ours to invent. */}
-              {academic && (r.title_native || r.pool) && (
+              {/* The announcement's own Arabic heading used to be printed here, under the English
+                  gloss, on the rows whose feed record carried one. The interface is English (owner,
+                  11 December, final), so the native field stays in the feed for matching and is not
+                  printed. A pool row keeps its sentence, because that sentence is ours. */}
+              {academic && r.pool && (
                 <span className="jobs-teach-native">
-                  {r.title_native && r.title_native !== r.title && (
-                    <span dir="rtl" lang="ar">{r.title_native}</span>
-                  )}
-                  {r.title_native && r.title_native !== r.title && r.pool ? ' · ' : null}
                   {/* the flag is the fact, the sentence is ours: the file never carries copy */}
-                  {r.pool ? 'Open pool, no closing date' : null}
+                  Open pool, no closing date
                 </span>
               )}
               <span className="jobs-teach-emp">{r.employer}</span>
