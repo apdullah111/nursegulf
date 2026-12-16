@@ -89,7 +89,20 @@ jobs:
             git show FETCH_HEAD:forms/state.json > forms/state.json
           fi
           node -e 'const m=require("./forms/manifest.json");console.log("forms manifest carried from main:", m.probe_at || m.generated_at || "(no stamp)")'
-      - run: npm run build:site
+      # build:site is one npm script of 69 commands joined by &&, so a red run says only that
+      # build:site failed - and the run log needs admin rights on this repository, so the one line
+      # that matters is the one nobody can read. This keeps the same single command but lifts the
+      # failure into a ::error annotation, which IS readable anonymously: the last error-shaped
+      # lines of the build output, which name the check that failed.
+      - name: build the site
+        run: |
+          if npm run build:site > /tmp/build.log 2>&1; then
+            tail -5 /tmp/build.log
+            exit 0
+          fi
+          tail -40 /tmp/build.log
+          echo ::error title=build-site-failed::$(grep -iE 'fail|error|refus|cannot|not found|missing' /tmp/build.log | tail -3 | tr '\n' ' ' | cut -c1-800)
+          exit 1
       # Blocks. The baseline it was waiting on is empty: the two errors it recorded (a duplicate
       # SimLoading identifier and a Vitals.nibp property) no longer occur, so the condition the old
       # comment named is met. A typecheck step that cannot fail is a step nobody reads.
