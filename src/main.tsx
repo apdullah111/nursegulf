@@ -20,15 +20,15 @@ import './bg/bg.css';
 import { MantineProvider, createTheme } from '@mantine/core';
 import { App } from './App';
 import { capturePrerenderedBody, prerenderedBodyFor } from './prerenderedBody';
+import { BANK_GROUP, installChunkRecovery, reloadForMissingChunk } from './chunkReload';
 
 /* A publish replaces every hashed file, so a tab that is already open holds chunk URLs that no
    longer exist: the dynamic import 404s and the route renders with nothing in it. Vite fires
-   `vite:preloadError` when that happens, on every lazy route in the app. Reload once onto the new
-   build, which is the same as pressing reload, and if a reload inside ten seconds did not fix it,
-   say so plainly instead of looping. */
-const RELOAD_STAMP = 'ng.chunk-reload-at';
-const RELOAD_WINDOW_MS = 10000;
-
+   `vite:preloadError` when that happens, on every lazy route in the app. The reload-once rule lives
+   in src/chunkReload.ts now, because the route boundary hits the same failure by a different route
+   and two copies of the rule drifted: this one reloaded inside ten seconds and never looked at the
+   path, so a second section opened in the same tab could reload the page again and again. What is
+   left here is the screen to show when the retry was already spent. */
 function chunkFailureScreen() {
   const root = document.getElementById('root');
   if (!root) return;
@@ -83,12 +83,6 @@ function chunkFailureScreen() {
   }
 }
 
-/* A bank group is not a route chunk. When one fails the practice screen can say which section did
-   not arrive and retry that module; reloading the tab would re-fetch the same group over the same
-   bad link, which is the loop this handler exists to avoid. So a bank group failure is left to the
-   route, and only everything else takes the reload-once path. */
-const BANK_GROUP = /(?:exam|review)-group-\d+[-.]/;
-
 window.addEventListener('vite:preloadError' as any, ((event: Event) => {
   event.preventDefault();
   /* The payload is an Error for a failed dynamic import and an event or string for a failed
@@ -103,15 +97,13 @@ window.addEventListener('vite:preloadError' as any, ((event: Event) => {
     if (detail.filename) where.push(String(detail.filename));
   }
   try { where.push(JSON.stringify(detail)); } catch { /* circular or unstringifiable */ }
+  /* A bank group is not a route chunk. When one fails the practice screen can say which section did
+     not arrive and retry that module; reloading the tab would re-fetch the same group over the same
+     bad link, which is the loop this handler exists to avoid. So a bank group failure is left to the
+     route, and only everything else takes the reload-once path. */
   if (BANK_GROUP.test(where.join(' '))) return;
-  let recent = false;
-  try {
-    const at = Number(sessionStorage.getItem(RELOAD_STAMP) || 0);
-    recent = at > 0 && Date.now() - at < RELOAD_WINDOW_MS;
-    if (!recent) sessionStorage.setItem(RELOAD_STAMP, String(Date.now()));
-  } catch { /* storage blocked: one reload is still worth trying */ }
-  if (recent) { chunkFailureScreen(); return; }
-  location.reload();
+  if (reloadForMissingChunk()) return;
+  chunkFailureScreen();
 }) as EventListener);
 
 const theme = createTheme({
@@ -130,6 +122,10 @@ const theme = createTheme({
    #root's children, and the route chunk has not arrived yet. See src/prerenderedBody.ts. */
 const __host = document.getElementById('root')!;
 capturePrerenderedBody(__host);
+/* A stale tab is recovered here, before the first paint: the listener catches a chunk that fails
+   outside a React boundary, and the boundary in App handles the route chunks. */
+installChunkRecovery();
+
 const __root = createRoot(__host);
 __root.render(<MantineProvider theme={theme} forceColorScheme="dark"><App /></MantineProvider>);
 /* The document's own bootstrap (inline in index.html) has to know that the app really mounted, not

@@ -51,6 +51,7 @@ import { useMotionPref } from './scene/motionPref';
 import { applyRouteMeta } from './meta';
 import { practiceCreditOf } from './practiceCredit';
 import { Empty } from './Empty';
+import { isChunkFailure, isReloading, reloadForMissingChunk } from './chunkReload';
 import { SiteFooter } from './SiteFooter';
 /* The simulation is the heaviest thing in the app and nothing on any other route touches it, so it
    loads the way the exam shells do: on its own chunk, when its route is opened. */
@@ -515,7 +516,16 @@ function AnswerGate() {
 class RouteBoundary extends React.Component<{ children: any; keep?: string }, { error: any }> {
   state = { error: null as any };
   static getDerivedStateFromError(error: any) { return { error }; }
+  /* A chunk this build expects and the server no longer has is the one failure a reload repairs,
+     so it is repaired here without asking the reader. Everything else - a render that threw, a data
+     file that is missing, and a chunk still missing after the retry - falls through to the card. */
+  componentDidCatch(error: any) {
+    if (isChunkFailure(error)) reloadForMissingChunk();
+  }
   render() {
+    /* On its way out to a reload: paint nothing rather than the card, so a reader with a stale tab
+       never sees an error they did not have to act on. */
+    if (isReloading()) return null;
     if (this.state.error) {
       /* What threw, on the card. A boundary that says only "could not load" costs a round trip with
          whoever saw it: on 12 December a reader reported a page that "hangs and then tells me to
