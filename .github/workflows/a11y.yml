@@ -4,13 +4,25 @@
 # start: it resolved axe-core under scripts/node_modules instead of the package's. The first real
 # sweep ran on 15 December 2026 over 248 sitemap URLs and is recorded in a11y/.
 #
-# It runs on a schedule and on demand rather than on every push, for one reason: the sweep takes
-# about three minutes against the live site and would double the length of the push gate for a
-# number nobody reads on every commit. The push gate already refuses a page that promises a cadence
-# it cannot support (smoke.yml); this is the slower instrument that says how the site reads to a
-# screen reader, and daily is enough to catch a regression within a day.
+# It ran on a cron and on demand for a week and never ran once, for the same reason every other cron
+# in this repository never fires: the schedule trigger is not the path that works here. Every run
+# this repo has ever had is a push. So the sweep now hangs off the same trigger the rest of the repo
+# uses, and keeps the schedule as the backstop for a quiet night.
+#
+#   * push to source - a collector commit, a fix, or a touch of a11y.trigger. Its own commits under
+#     a11y/ are excluded, or the sweep's own output would start the next sweep.
+#   * workflow_dispatch - for a token holder who wants the numbers without a commit.
+#   * schedule, daily 04:17Z - kept, but no longer the only path, because it has never fired.
+#
+# Two slices, not one call. One sweep of 248 pages outlived a single runner call on 15 December, so
+# the work is split `--slice 0/2` and `--slice 1/2`, each writing its own page files, and a merge
+# step reads them back into one summary. That is why a11y/ carries part files as well as a whole.
 name: accessibility
 on:
+  push:
+    branches: [source]
+    paths-ignore:
+      - 'a11y/**'
   schedule:
     - cron: '17 4 * * *'   # 04:17 UTC daily, off the hour so it does not compete with the sweeps
   workflow_dispatch:
@@ -23,12 +35,15 @@ on:
         description: 'Audit only the first N URLs (0 = the whole sitemap)'
         required: false
         default: '0'
+concurrency:
+  group: a11y
+  cancel-in-progress: false
 jobs:
   axe:
     runs-on: ubuntu-latest
     permissions:
       contents: write   # to record the numbers in a11y/
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,24 +53,41 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - name: audit the served pages
+      - name: audit the served pages, slice 0 of 2
         env:
           BASE: ${{ github.event.inputs.base || 'https://nursegulf.pages.dev' }}
-          LIMIT: ${{ github.event.inputs.limit || '0' }}
         run: |
           set -euo pipefail
-          node scripts/a11y-check.mjs --base "$BASE" --limit "$LIMIT" --concurrency 8 --out a11y-out
+          node scripts/a11y-check.mjs --base "$BASE" --slice 0/2 --concurrency 8 --out a11y-out
         continue-on-error: true   # the numbers are the point; a violation must not hide them
+      - name: audit the served pages, slice 1 of 2
+        env:
+          BASE: ${{ github.event.inputs.base || 'https://nursegulf.pages.dev' }}
+        run: |
+          set -euo pipefail
+          node scripts/a11y-check.mjs --base "$BASE" --slice 1/2 --concurrency 8 --out a11y-out
+        continue-on-error: true
+      - name: merge the two slices into one summary
+        env:
+          BASE: ${{ github.event.inputs.base || 'https://nursegulf.pages.dev' }}
+        run: |
+          set -euo pipefail
+          node scripts/a11y-check.mjs --base "$BASE" --merge --out a11y-out
+        continue-on-error: true
       - name: record the numbers
         run: |
           set -euo pipefail
           mkdir -p a11y
-          cp a11y-out/summary.json a11y/summary.json
-          cp a11y-out/report.md a11y/report.md
+          cp a11y-out/summary-0of2.json a11y/summary-part0of2.json
+          cp a11y-out/summary-1of2.json a11y/summary-part1of2.json
+          cp a11y-out/report-0of2.md a11y/report-part0of2.md
+          cp a11y-out/report-1of2.md a11y/report-part1of2.md
+          if [ -f a11y-out/summary.json ]; then cp a11y-out/summary.json a11y/summary.json; fi
+          if [ -f a11y-out/report.md ]; then cp a11y-out/report.md a11y/report.md; fi
           git config user.email deploy@nursegulf.invalid
           git config user.name 'NurseGulf deploy lane'
           git add a11y
-          git diff --cached --quiet || git commit -m "a11y: the daily sweep's numbers"
+          git diff --cached --quiet || git commit -m "a11y: the sweep's numbers"
           git push origin HEAD:source
       - uses: actions/upload-artifact@v4
         if: always()
