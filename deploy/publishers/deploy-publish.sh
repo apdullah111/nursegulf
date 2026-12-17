@@ -268,7 +268,16 @@ fi
   #                       (forms-recheck.yml: ref: main, python3 forms/build.py all), so main used to be
   #                       the only copy and the program could not be changed except by hand. Authorship
   #                       is source; execution stays main, by this route.
-  CARRIED_SCRIPTS="scripts/liveness_stamp.py forms/build.py"
+  # THE PATTERN: a file that is AUTHORED on source, CONSUMED on main, and ABSENT from the build
+  # output travels to main by this list and by nothing else. rsync lays only the dist over the
+  # deploy tree, so a file the build does not emit cannot arrive there any other way, and phase
+  # one only commits what changed in the tree. Three files in, this is the rule, not a special
+  # case: if a path is not in dist and main must have source's bytes, add it here.
+  #   liveness_stamp.py            - the --dispatch flag and the field it writes
+  #   forms/build.py               - a BUILD PROGRAM; the forms collector runs main's copy
+  #   forms/RUNBOOK.md             - prose a reader opens on main; absent from dist
+  #   scripts/dispatch-forms-floor.sh - the floor script that RUNS on main; absent from dist
+  CARRIED_SCRIPTS="scripts/liveness_stamp.py forms/build.py forms/RUNBOOK.md scripts/dispatch-forms-floor.sh"
   SRC_TREE=$(cd "$(dirname "$DIST")" && pwd)
   if ! git -C "$SRC_TREE" fetch -q "$URL" source; then
     echo "STOPPED: could not fetch source to carry $CARRIED_SCRIPTS; nothing committed, nothing pushed." >&2
