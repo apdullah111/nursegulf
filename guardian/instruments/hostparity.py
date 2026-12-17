@@ -30,6 +30,13 @@ On 14 Dec 2026 pages.dev served 3,293 items on index-Cx5cWwci.js while github.io
 index-fAn2b1CY.js, and pages.dev served 64 own-origin PDFs where github.io served none. Both hosts
 answered 200 and nothing was watching whether they agreed. That is what this checks.
 
+TWO HOSTS AGREEING IS NOT CORROBORATION. Comparing pages.dev with github.io says the two are serving
+the same thing; it cannot say whether the thing they serve is true. The only independent record that a
+collector ran is state/liveness/<job>.recheck.json on main, so each served sweep stamp is also checked
+against it: a stamp naming a sweep the liveness record does not show is a failure, and a repo that
+cannot be read is a failure for that check rather than a quiet pass. That sentence belongs in the
+instrument, not only in a report about the instrument.
+
 Exit: 0 every comparable field agrees; 1 a field differs; 3 NOT-RUN (429/503, or a fetch failed).
 Rate discipline: three workers, spacing, and a throttle is NOT-RUN rather than a finding.
 """
@@ -59,6 +66,47 @@ SPACING = 0.12
 # (checked 16 Dec 2026 - zero hits for 360, hour, cadence, stale). It is the deploy lane's number.
 STAMP_BOUND_MIN = int(os.environ.get('HOSTPARITY_STAMP_BOUND', '360'))
 STAMP_KEYS = (('documents_stamp', '/documents/'), ('forms_stamp', '/forms/'))
+LIVENESS = {'documents_stamp': 'documents-recheck', 'forms_stamp': 'forms-recheck'}
+REPO = next((c for c in ('/tmp/ngrepo', '/tmp/guardian')
+             if os.path.isdir(os.path.join(c, '.git'))), None)
+
+
+def liveness(job):
+    """(last_success, written_at) from main's own liveness record for that collector."""
+    if not REPO:
+        return None, 'no repo to read state/liveness from'
+    import subprocess
+    raw = subprocess.run(['git', '-C', REPO, 'show',
+                          'origin/main:state/liveness/%s.recheck.json' % job],
+                         capture_output=True, text=True, timeout=30).stdout
+    if not raw:
+        return None, 'state/liveness/%s.recheck.json unreadable from origin/main' % job
+    try:
+        d = json.loads(raw)
+    except ValueError:
+        return None, 'state/liveness/%s.recheck.json is not JSON' % job
+    return d.get('last_success'), d.get('written_at')
+
+
+def stamp_vs_liveness(stamp, last_success, tolerance_min=2):
+    """(ok, line). The served stamp is to the minute; the liveness record is to the second."""
+    sm = stamp_minutes(stamp)
+    if sm is None:
+        # An absent stamp is a different finding from a false one: the page prints no sweep to check.
+        # The parity row above already covers absence, and it covers it the same on both hosts, so
+        # this check says so and does not fail - a check that is red every cycle for a known state is
+        # a check nobody reads.
+        return None, 'no sweep stamp on the page to check against the record'
+    if not last_success:
+        return False, 'no liveness last_success to check it against'
+    try:
+        t = calendar.timegm(time.strptime(last_success[:19], '%Y-%m-%dT%H:%M:%S')) // 60
+    except Exception:
+        return False, 'unparseable liveness last_success %r' % last_success
+    d = sm - t
+    if abs(d) <= tolerance_min:
+        return True, 'agrees with the liveness record (%s)' % last_success
+    return False, 'names a sweep the liveness record does not: %+d min from last_success %s' % (d, last_success)
 MONTHS = {m: i + 1 for i, m in enumerate(
     ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
 
@@ -728,5 +776,22 @@ if __name__ == '__main__':
     if '--self-test' in sys.argv[1:]:
         sys.exit(self_test())
     code = verdict(res[0], res[1], SAMPLE, sample_div, sample_edge)
+    # Each stamp is also checked against the liveness record, because two hosts agreeing on a stamp
+    # only proves they were built from the same tree. A stamp can name a sweep that never ran, and
+    # only the record can settle that.
+    lv_bad = []
+    print('  each stamp against the liveness record, the only independent record that a collector ran:')
+    for key, label in STAMP_KEYS:
+        last, written = liveness(LIVENESS[key])
+        for (host, _), rec in zip(HOSTS, res):
+            ok, line = stamp_vs_liveness(rec.get(key), last)
+            tag = 'ok  ' if ok else ('n/a ' if ok is None else 'FAIL')
+            print('    %-10s %-12s %s %s' % (host, label, tag, line))
+            if ok is False:
+                lv_bad.append('%s %s: %s' % (host, label, line))
+    if lv_bad:
+        print('  stamp-versus-liveness: %d disagreement(s), so exit 1 whatever the hosts said to each'
+              ' other' % len(lv_bad))
+        code = 1
     print('  exit %d' % code)
     sys.exit(code)
