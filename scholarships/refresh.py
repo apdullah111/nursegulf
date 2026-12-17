@@ -236,7 +236,7 @@ BAR_KINDS = ('grade', 'ranking', 'portfolio', 'none_stated', 'unread')
 # whether an application is being accepted, from the funder's own words. open needs an opening
 # statement or a passed opening date plus a closing date in the future; a future closing date alone
 # is not evidence that a window has opened.
-WINDOW_STATES = ('open', 'not_yet_open', 'closed', 'dates_not_verified')
+WINDOW_STATES = ('open', 'not_yet_open', 'closed', 'dates_not_verified', 'no_window_published')
 
 # A funding deadline that moves can move inside a week, so a read older than this stops counting
 # as current: the card says how old the check is, the deadline reads as unconfirmed, and the entry
