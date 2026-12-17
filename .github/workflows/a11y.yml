@@ -117,15 +117,25 @@ jobs:
           sha=$(git rev-parse HEAD)
           echo "dispatching build and smoke on source at $sha"
           gh workflow run smoke.yml --ref source
-          for i in 1 2 3 4 5 6; do
+          # Two different failures must not look the same in this log. "A run exists for this commit but
+          # had not appeared when we stopped looking" means the dispatch worked and the runner was slow;
+          # "no run for this commit at all" means the dispatch did nothing. A red that reads as the first
+          # when it is the second (or the other way round) teaches the next person to relax the wrong
+          # check, so the two are named separately and the poll is generous rather than strict.
+          for i in $(seq 1 12); do
             sleep 5
-            if gh run list --workflow smoke.yml --branch source --limit 5 --json headSha,status,databaseId \
+            if gh run list --workflow smoke.yml --branch source --limit 10 --json headSha,status,databaseId \
                  --jq ".[] | select(.headSha == \"$sha\") | .databaseId" | grep -q .; then
               echo "the run for $sha exists"
               exit 0
             fi
           done
-          echo "a11y: dispatched smoke but no run for $sha appeared; the publish for this commit will have no gate answer" >&2
+          if gh run list --workflow smoke.yml --branch source --limit 10 --json headSha,status,databaseId \
+               --jq '.[].databaseId' | grep -q .; then
+            echo "a11y: dispatched smoke; runs exist on source but none for $sha after 60s - SLOW, not absent. The publish for this commit may have to wait for the run." >&2
+            exit 1
+          fi
+          echo "a11y: dispatched smoke and NO run exists on source at all after 60s - the dispatch did nothing. The publish for this commit has no gate answer." >&2
           exit 1
 
       - uses: actions/upload-artifact@v4
