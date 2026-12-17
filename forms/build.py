@@ -356,8 +356,12 @@ def stage_fetch(n):
                 pass
         st['documents'].setdefault(doc['url'], {})
         prev = st['documents'][doc['url']]
-        prev['last_probe'] = now()
-        prev['last_probe_status'] = rec.get('status')
+        # When this file was last MIRRORED, not probed. This field was called last_probe until
+        # 16 December, and both the page's sweep rule and the publish audit read it as a probe: on
+        # 15 December that made the audit compare a manifest's sweep against a mirror attempt and
+        # call the result a probe. Nothing may read it as a probe, and nothing does any more.
+        prev['last_mirror'] = now()
+        prev['last_mirror_status'] = rec.get('status')
         if rec.get('status') == 200 and rec.get('sha256'):
             prev.update(sha256=rec['sha256'], bytes=rec.get('size'), ct=rec.get('ct'),
                         etag=rec.get('etag'), last_modified=rec.get('last_modified'),
@@ -523,10 +527,47 @@ def notice_transition(prev, r, vts, ts, day, n):
     return events
 
 
+def sweep_stamp(probe, prev_manifest):
+    """What the page prints as "last sweep", and which producer that value came from.
+
+    Returns (probe_at, probe_source):
+
+      'probe'     a probe ran in this emit; this is the time it finished
+      'manifest'  no probe this emit; the manifest already in this tree records the sweep that
+                  produced the page it replaces, and the carry puts main's copy here before a build
+
+    With neither, the field is empty and no producer is named, and the page prints no sweep at all.
+
+    Two fallbacks used to sit here and both are gone, because both dated the page from the wrong
+    event. max(last_probe) over state was called "the newest probe already on record", but
+    last_probe is written by the mirror stage: it records when a file was FETCHED, and it is called
+    last_mirror now. max(last_verified) is a per-row read, written by that same mirror stage as well
+    as by an emit, so it is evidence that a document was read and not that a sweep completed. A page
+    that prints either of them claims a sweep it cannot name; a page that prints nothing claims only
+    what it can prove.
+    """
+    at = (probe or {}).get('at')
+    if at:
+        return at, 'probe'
+    recorded = (prev_manifest or {}).get('probe_at')
+    if isinstance(recorded, str) and recorded:
+        return recorded, 'manifest'
+    return '', None
+
+
 def stage_emit():
     """Apply the probe to state, write the files, the manifest and the page. No network."""
     cat = load_json(CATALOG, {})
     st = load_json(STATE, {'documents': {}, 'pages': {}, 'version': 1})
+    # The mirror stamp is renamed, not merely re-documented: `last_probe` was written by the mirror
+    # stage, so a state file that still carries that name is renamed in place here, where the state
+    # file is written. A field named for a probe that holds a mirror attempt is what made the sweep
+    # rule and the publish audit reason about the wrong event on 15 December.
+    for row in st['documents'].values():
+        if 'last_probe' in row:
+            row.setdefault('last_mirror', row.pop('last_probe'))
+        if 'last_probe_status' in row:
+            row.setdefault('last_mirror_status', row.pop('last_probe_status'))
     probe = load_json(os.path.join(CACHE, 'probe.json'), {})
     if st.get('notice_hash') != 2:
         # first run under the normalised hash: re-baseline instead of reporting 21 false changes
@@ -542,29 +583,10 @@ def stage_emit():
     # that produced the result, not the moment this ran. A bare emit after a stale probe must
     # not re-date every row.
     vts = probe.get('at') or ts
-    # What the page prints as "last sweep": a probe's own time or the newest probe already on record,
-    # and nothing else. The old final `or ts` let an emit with no probe date the page from its own
-    # clock - on 13 December the manifest said 2026-12-09T01:12:20Z against a newest probe of
-    # 2026-12-08T10:35:10Z, and the publish audit noted it on every publish until the note was
-    # wallpaper. With no probe the field is empty and the page prints no sweep time, which is true.
-    # Same change as documents/build.py, and the manifest says which of the two it used.
-    recorded_probes = [v.get('last_probe') for v in st['documents'].values() if v.get('last_probe')]
-    # A build tree emits without probing, and the page it writes has to print the sweep the page it
-    # replaces printed - not a value recomputed from state. Until 15 December this fell through to
-    # max(last_probe), which is a per-document probe time and goes stale on its own: every build of
-    # the source and cf-root trees stamped /forms/ "last sweep 8 Dec 2026" while the collector's own
-    # page on main said 15 Dec, and pages.dev served the older one. The manifest sitting beside this
-    # page already records the sweep that produced it, so that is the recorded value.
+    # What the page prints as "last sweep", and which producer wrote it: a probe this run, or the
+    # sweep the manifest already in this tree records. Nothing else - see sweep_stamp().
     prev = load_json(MANIFEST, {})
-    if probe.get('at'):
-        probe_at, probe_source = probe['at'], 'probe'
-    elif prev.get('probe_at'):
-        probe_at, probe_source = prev['probe_at'], 'manifest'
-    elif recorded_probes:
-        probe_at, probe_source = max(recorded_probes), 'recorded'
-    else:
-        probe_at, probe_source = max((d.get('last_verified') or '' for d in st['documents'].values()),
-                                     default=''), 'verified'
+    probe_at, probe_source = sweep_stamp(probe, prev)
     # Refuse rather than print an old date. A tree whose collector state is a week old should fail
     # its build: the carry puts main's manifest in the tree before the build, so a healthy tree
     # never reaches this, and a tree that does is one whose page would have lied to a reader.
