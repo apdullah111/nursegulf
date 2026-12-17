@@ -1,20 +1,20 @@
 {
   "cadence_minutes": 300,
   "gates": true,
-  "head_sha": "95c402007d46b015ec5fb5da267cd391630bfa0d",
+  "head_sha": "e36641dc9aaeefac9240b82f4f4e71c7ac0d99bb",
   "job": "feeds-refresh.refresh-events",
-  "last_success": "2026-12-17T19:53:32Z",
-  "previous_success": "2026-12-17T19:05:38Z",
-  "run_id": "50143455232",
-  "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/50143455232",
+  "last_success": "2026-12-17T23:11:10Z",
+  "previous_success": "2026-12-17T19:53:32Z",
+  "run_id": "50180509460",
+  "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/50180509460",
   "stale_after_minutes": 720,
   "state": {
-    "as_of": "2026-12-17T21:53:46+02:00",
+    "as_of": "2026-12-18T01:11:24+02:00",
     "field": "generated_at",
     "file": "events/index.json",
-    "previous_as_of": "2026-12-17T21:05:54+02:00",
+    "previous_as_of": "2026-12-17T21:53:46+02:00",
     "stale_after_minutes": 720
   },
   "workflow": "feeds-refresh.yml",
-  "written_at": "2026-12-17T19:54:03Z"
+  "written_at": "2026-12-17T23:11:42Z"
 }
