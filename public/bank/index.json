@@ -3,7 +3,7 @@
   "notes": "notes.json",
   "counts": {
     "gulf": {
-      "adult": 606,
+      "adult": 614,
       "maternal_child": 508,
       "fundamentals": 338,
       "management": 161
@@ -411,7 +411,7 @@
         "nasogastric_feed_care": 1,
         "new_pacemaker_discharge": 1,
         "tablet_count_calculation": 1,
-        "community_health": 72
+        "community_health": 80
       },
       "maternal_child": {
         "maternity": 39,
@@ -2240,7 +2240,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1452,
+      "mcq": 1460,
       "sata": 71,
       "cloze": 18,
       "highlight": 18,
@@ -2258,19 +2258,19 @@
     }
   },
   "totals": {
-    "gulf": 1613,
+    "gulf": 1621,
     "nclex": 1723,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3336,
+    "items": 3344,
     "cases": 43,
     "files": 24,
     "counted_from": "src/generated/bank (24 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1573,
+    "gulf": 1581,
     "nclex": 1513
   },
   "casesByTrack": {
