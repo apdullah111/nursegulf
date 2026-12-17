@@ -1,13 +1,31 @@
 {
- "built_at": "2026-12-16T15:26:11.813649Z",
+ "built_at": "2026-12-17T01:38:02.105619Z",
  "country": "IE",
- "source": "advert pages on the employers' own boards; 31 of 37 are the board's summary page, the advert itself being behind a JavaScript application form",
+ "source": "advert pages on the employers' own boards; 32 of 37 are the board's summary page, the advert itself being behind a JavaScript application form",
  "full_text": false,
- "note": "37 postings recorded for this country. 6 were read from their own advert text and 3 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. 31 were read on the board's own page, which carries the post's grade, category and location and links the advert itself to a JavaScript application form at api.occupop.com, careers-hsedne.icims.com, www.rezoomo.com that was not read. 14 of those records carry items that page alone supports, so their items are thin and they are not indexed for ranking. A posting with no record here cannot be ranked.",
+ "note": "37 postings recorded for this country. 5 were read from their own advert text and 3 of those carry requirement items. 2 were read and the advert stated no requirement we could assign, so they carry no items. 32 were read on the board's own page, which carries the post's grade, category and location and links the advert itself to a JavaScript application form at api.occupop.com, careers-hsedne.icims.com, www.rezoomo.com that was not read. 14 of those records carry items that page alone supports, so their items are thin and they are not indexed for ranking. A posting with no record here cannot be ranked.",
  "postings_with_items": 17,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
+  {
+   "key": "IE|health service executive|enhanced staff nurse general altra foirne ginearalta dml1126298|kildare",
+   "posting_id": "ie-hse-0a9e459c00",
+   "id": "ie-hse-0a9e459c00",
+   "title": "Enhanced Staff Nurse – General Altra Foirne Ginearálta DML1126298",
+   "employer": "Health Service Executive",
+   "city": "Kildare",
+   "url": "https://about.hse.ie/jobs/job-search/enhanced-staff-nurse-general-altra-foirne-ginearalta-dml1126298/",
+   "posted": "2026-12-16",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 1770,
+   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
+   "cv_indexable": false,
+   "advert_url": "https://www.rezoomo.com/job/107084/"
+  },
   {
    "key": "IE|health service executive|clinical nurse manager 1 theatre 107753|dublin south",
    "posting_id": "ie-hse-c4ad0743b2",
@@ -419,23 +437,6 @@
    "text_source": "board summary only: the advert sits behind a JavaScript application form at careers-hsedne.icims.com, which a plain fetch cannot read",
    "cv_indexable": false,
    "advert_url": "https://careers-hsedne.icims.com/jobs/5692/job"
-  },
-  {
-   "key": "IE|health service executive|nurse practice development coordinator nrs15650|dublin",
-   "posting_id": "ie-hse-c6a45d575d",
-   "id": "ie-hse-c6a45d575d",
-   "title": "Nurse Practice Development Coordinator NRS15650",
-   "employer": "Health Service Executive",
-   "city": "Dublin",
-   "url": "https://about.hse.ie/jobs/job-search/nurse-practice-development-coordinator-nrs15650/",
-   "posted": "2026-12-02",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 3763,
-   "text_source": "advert body",
-   "cv_indexable": true
   },
   {
    "key": "IE|health service executive|staff midwife cnaimhseach foirne dml126297|westmeath",
