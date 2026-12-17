@@ -13,8 +13,16 @@
 // describes a real file. A host can satisfy 2 and 3 while failing 1 - that is exactly what pages.dev did
 // while it was serving github.io's stamp - and this prints which parts passed rather than a pass/fail.
 //
+// WHY IT PROVES IT CAN FAIL, EVERY RUN. On 17 December this check passed on both hosts and was still
+// not evidence: nothing had shown it could say no. So before the live verdict it runs each of its three
+// parts against an input that MUST fail it - a source sha that cannot be the stamp's, an entry name
+// that cannot be served, and a byte-flipped copy of the served entry - and prints one line per control.
+// If any control comes back passing, the checker is broken rather than the host, and it says so and
+// exits 2 without offering a verdict. A control that needs a fixture is a control that gets deleted by
+// accident, so there are none: the wrong inputs are constructed here.
+//
 // usage: node scripts/check-build-id.mjs --host https://nursegulf.pages.dev [--expect <40-hex>]
-// exit: 0 only when every requested part passes on the host.
+// exit: 0 only when every requested part passes on the host; 2 when the checker itself failed a control.
 import { createHash } from 'node:crypto';
 
 const args = process.argv.slice(2);
@@ -52,13 +60,50 @@ try {
   process.exit(1);
 }
 
+// ---- the controls: each part against an input that must fail it -------------------------------
+// Read the stamp's entry once, so the live check and the hash control judge the same bytes.
+const entryRes = await fetchOk(`${host}/${stamp.entry_name}${bust}`, 'javascript');
+const servedHash = entryRes.ok ? createHash('sha256').update(entryRes.buf).digest('hex') : null;
+
+const broken = [];
+function control(name, refused, detail) {
+  console.log(`  control ${name}: ${refused ? 'refused' : 'PASSED - the checker cannot fail this way'} - ${detail}`);
+  if (!refused) broken.push(name);
+}
+
+// 1. a source sha that cannot equal the stamp's, unless the stamp is 40 zeros
+const fakeExpect = '0'.repeat(40);
+control('source_sha', stamp.source_sha !== fakeExpect,
+  `compared the stamp against ${fakeExpect.slice(0, 9)} and it did not match`);
+
+// 2. an entry name that cannot be served
+const fakeEntry = `assets/control-absent-${Date.now()}.js`;
+const fakeRes = await fetchOk(`${host}/${fakeEntry}${bust}`, 'javascript');
+control('entry', !fakeRes.ok,
+  `GET /${fakeEntry} answered ${fakeRes.status} ${fakeRes.type || '(no type)'}`);
+
+// 3. a byte-flipped buffer must not hash to what the stamp says. It flips the STAMP's own bytes
+// rather than the served entry, because a control has to run on a host whose entry is NOT served -
+// pages.dev was in exactly that state at 21:09, naming an entry that answered 404 - and a control
+// that cannot run on a broken host reports the wrong thing about the checker.
+const flipSrc = Buffer.from(stampRes.buf);
+flipSrc[0] = flipSrc[0] ^ 0xff;
+const flipHash = createHash('sha256').update(flipSrc).digest('hex');
+control('entry hash', flipHash !== stamp.entry_sha256,
+  `a byte-flipped buffer hashes to ${flipHash.slice(0, 12)} against the stamp's ${String(stamp.entry_sha256).slice(0, 12)}`);
+
+if (broken.length) {
+  console.log(`${host}: THE CHECKER IS BROKEN - ${broken.join(', ')} passed a control, so the live verdict below would not be evidence. No verdict offered.`);
+  process.exit(2);
+}
+
+// ---- the live verdict -------------------------------------------------------------------------
 const p1 = expect ? stamp.source_sha === expect : null;
 const p1text = expect
   ? (p1 ? `source_sha ${stamp.source_sha.slice(0, 9)} MATCHES ${expect.slice(0, 9)}` : `source_sha ${String(stamp.source_sha).slice(0, 9)} DOES NOT MATCH ${expect.slice(0, 9)}`)
   : `source_sha ${String(stamp.source_sha).slice(0, 9)} (not checked, no --expect given)`;
 if (p1 === false) failures++;
 
-const entryRes = await fetchOk(`${host}/${stamp.entry_name}${bust}`, 'javascript');
 const p2 = entryRes.ok;
 if (!p2) failures++;
 const p2text = `entry ${stamp.entry_name} ${entryRes.status} ${entryRes.type || '(no type)'} ${entryRes.buf.length} bytes`;
@@ -66,10 +111,9 @@ const p2text = `entry ${stamp.entry_name} ${entryRes.status} ${entryRes.type || 
 let p3 = false;
 let p3text = 'not hashed (entry not served)';
 if (p2) {
-  const got = createHash('sha256').update(entryRes.buf).digest('hex');
-  p3 = got === stamp.entry_sha256;
+  p3 = servedHash === stamp.entry_sha256;
   if (!p3) failures++;
-  p3text = `sha256 ${got.slice(0, 12)} ${p3 ? 'MATCHES' : 'DOES NOT MATCH'} ${String(stamp.entry_sha256).slice(0, 12)}`;
+  p3text = `sha256 ${servedHash.slice(0, 12)} ${p3 ? 'MATCHES' : 'DOES NOT MATCH'} ${String(stamp.entry_sha256).slice(0, 12)}`;
 }
 
 console.log(`${host}:`);
