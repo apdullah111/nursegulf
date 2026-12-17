@@ -2222,7 +2222,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
    because a flat draw put some section outside its band on one run in three. */
 const GULF_WEIGHTS = SECTIONS.filter((s: SectionMeta) => s.track === 'gulf').map((s: SectionMeta) => ({ id: s.id, weight: s.weight }));
 
-function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
+export function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
   const spec = SPECS[track as TrackId];
   /* The account line below is for a reader who has no account. A signed-in reader was being told
      that sitting a mock needs one, which is false for the person reading it. */
