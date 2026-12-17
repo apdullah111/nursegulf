@@ -424,6 +424,45 @@ function waitForAuthBundle(): Promise<void> {
   return authWait;
 }
 
+/* The bound above is a clock, and what it waits for is a separate 255 KB download on a connection
+   that is often a phone on mobile data. Six seconds can expire with the bundle still in flight, and
+   until now nothing asked again when it landed: the attempt stayed unmarked for good even though the
+   session turned up a second later. So the page keeps one watch past the bound. When a token
+   appears, every key screen is told once and re-asks its own items - the objects the reader is
+   looking at, not the ones that were refused. One round, then the watch stops, so a bundle that
+   announces itself twice or a screen that re-renders cannot start a second round of key traffic. */
+const AUTH_LATE_MS = 90000;
+const AUTH_LATE_POLL_MS = 500;
+let authLateTimer: any = null;
+let authLateDone = false;
+let authLateWanted = false;
+const authArrived = new Set<() => void>();
+
+/** Told once when a session arrives after the wait expired. Not a key event: it fires at most once
+ *  per page, which is what keeps the re-ask to a single round. */
+export function onAuthArrived(fn: () => void) {
+  authArrived.add(fn);
+  return () => { authArrived.delete(fn); };
+}
+
+function watchForLateAuth() {
+  if (authLateDone || authLateWanted) return;
+  authLateWanted = true;
+  const started = Date.now();
+  const tick = () => {
+    authLateTimer = null;
+    if (authLateDone) return;
+    if (KEY_API().token) {
+      authLateDone = true;
+      authArrived.forEach((fn) => { try { fn(); } catch { /* one screen's throw must not stop the rest */ } });
+      return;
+    }
+    if (Date.now() - started >= AUTH_LATE_MS) { authLateDone = true; return; }
+    authLateTimer = setTimeout(tick, AUTH_LATE_POLL_MS);
+  };
+  tick();
+}
+
 export const keyIsLoaded = (id: string) => keyLoaded.has(id);
 /** A key that has been asked for and has not answered yet. Not the same as one that did not arrive:
  *  a screen that says "did not arrive" while the request is still in flight is telling a reader on a
@@ -492,7 +531,13 @@ export function ensureKey(item: Item): Promise<boolean> {
      session still gets an immediate no, which is the case that must not sit for seconds. */
   if (!api.token) {
     if (!authBundleReady()) {
-      return waitForAuthBundle().then(() => (KEY_API().token ? ensureKey(item) : false));
+      return waitForAuthBundle().then(() => {
+        if (KEY_API().token) return ensureKey(item);
+        /* Late, not absent: keep the page watching so this screen is told once when the bundle
+           lands, instead of the refusal being final. */
+        watchForLateAuth();
+        return false;
+      });
     }
     return Promise.resolve(false);
   }

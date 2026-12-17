@@ -99,21 +99,29 @@ const Card = ({ doc, level = 'h4' }: { doc: Doc; level?: 'h3' | 'h4' }) => {
 
 export const Documents = () => {
   /* The build's snapshot renders first, so the rows are in the served HTML and there is no empty
-     flash; the fetch below only replaces it when the manifest answers. */
+     flash; the fetch below only replaces it when the manifest answers.
+
+     The sweep stamp is the exception, and it is deliberately empty here. A stamp in the served HTML
+     is a number baked at build time, and the sweep moves without a rebuild: main's page read "last
+     sweep 14:20 UTC" for six hours while state.json said 19:23, on a host that serves the committed
+     file byte for byte. A number that only exists when the data behind it does cannot be
+     contradicted by its own state file, on either host, at any publish cadence - so the prerendered
+     page carries no sweep sentence at all and the fetch below prints one. A reader with JavaScript
+     off sees no date rather than a stale one, which is the honest trade. */
   const [state, setState] = useState<DocumentsState | { kind: 'loading' }>({
     kind: 'ok',
     documents: DOCUMENTS_SNAPSHOT.documents,
     counts: DOCUMENTS_SNAPSHOT.counts,
-    probeAt: DOCUMENTS_SNAPSHOT.probe_at,
+    probeAt: '',
   });
   const [query, setQuery] = useState('');
 
   const load = useCallback(() => {
-    /* A fetch that carries no trusted probe time says nothing about the sweep, so the build's
-       snapshot value stands - and that value is empty when the manifest the build read could not name
-       its own producer, in which case the page carries no sweep sentence at all. */
+    /* The stamp comes from the manifest this fetch reads, and from nothing else. It used to fall back
+       to the build's snapshot value, which put a build-time number on a page whose own state file had
+       moved on; the fallback is what the absence of a stamp now replaces. */
     loadDocuments().then((next) => {
-      if (next.kind === 'ok') setState({ ...next, probeAt: next.probeAt || DOCUMENTS_SNAPSHOT.probe_at });
+      if (next.kind === 'ok') setState(next);
     });
   }, []);
 

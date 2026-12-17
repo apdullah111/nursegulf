@@ -79,13 +79,29 @@ STAMP=state/liveness/documents-floor.json
 TRIGGER=documents-recheck.trigger
 export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nursegulf_pages -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
 cd "$REPO" || { echo "FAIL no repo at $REPO"; exit 1; }
+
+# Two floors share this checkout and both commit state under state/liveness/. When one is mid-rebase
+# and the other commits, the rebase conflicts on the other's file and the tree is left unusable for
+# every dispatch until someone clears it by hand - twice on 17 December. Clear it here instead.
+if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+  echo "note a rebase was left in progress by an earlier run; aborting it before this one starts"
+  git rebase --abort 2>/dev/null || true
+fi
 MODE=${1:-check}
 
 push_main() {
   for attempt in 1 2 3; do
     if git push -q "$REMOTE" HEAD:main; then return 0; fi
     echo "push rejected (attempt $attempt), rebasing on main"
-    git fetch -q origin main && git rebase -q origin/main || return 1
+    git fetch -q origin main || return 1
+    # A rebase that conflicts used to be left in place, and a tree mid-rebase makes every other
+    # dispatch in this repository refuse with "does not rebase cleanly" - the publisher and the feeds
+    # floor included. Abort it here so a failed floor push costs one stamp and not the deploy tree.
+    if ! git rebase -q origin/main; then
+      git rebase --abort 2>/dev/null
+      echo "FAIL the rebase onto main conflicted; aborted it rather than leaving the tree mid-rebase"
+      return 1
+    fi
   done
   return 1
 }
@@ -103,6 +119,18 @@ if [ "$MODE" = "verify" ]; then
     fi
   done
   echo "PENDING no completed probe moved yet (before $before)"
+  exit 1
+fi
+
+# One lock for both floors. They share this checkout and this branch: on 17 December two runs of the
+# forms floor plus the documents floor committing seconds later left the tree mid-rebase twice, and a
+# tree mid-rebase makes every other dispatch in the repository refuse. The stamps are read ACROSS
+# floors on purpose (dispatch-documents-floor.sh reads forms-recheck.recheck.json and
+# scripts/liveness_check.py reads the whole directory), so the answer is mutual exclusion, not
+# separate paths: a second floor waits here rather than rebasing underneath the first.
+exec 9>"${TMPDIR:-/tmp}/nursegulf-floor.lock"
+if ! flock -w 900 9; then
+  echo "FAIL another floor held the tree lock for 900s; not starting"
   exit 1
 fi
 
