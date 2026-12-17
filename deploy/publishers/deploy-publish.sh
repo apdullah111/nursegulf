@@ -279,7 +279,13 @@ fi
   #   scripts/dispatch-forms-floor.sh - the floor script that RUNS on main; absent from dist
   CARRIED_SCRIPTS="scripts/liveness_stamp.py forms/build.py forms/RUNBOOK.md scripts/dispatch-forms-floor.sh"
   SRC_TREE=$(cd "$(dirname "$DIST")" && pwd)
-  if ! git -C "$SRC_TREE" fetch -q "$URL" source; then
+  # AN EXPLICIT REFSPEC, because `git fetch <url> source` updates FETCH_HEAD and nothing else -
+  # origin/source stays at whatever the tree last fetched, and the copy below reads origin/source.
+  # On 17 December that shipped a stale forms/build.py: the fix was pushed at 14:01:37, the publish
+  # at 14:04 copied the previous version (591b11c8 instead of 5b93cbe9) and the assertion passed,
+  # because it compares the copied bytes with the same stale ref. The copy and its check agreed on
+  # an old file, which is the shape of every silent carry failure.
+  if ! git -C "$SRC_TREE" fetch -q "$URL" "+refs/heads/source:refs/remotes/origin/source"; then
     echo "STOPPED: could not fetch source to carry $CARRIED_SCRIPTS; nothing committed, nothing pushed." >&2
     exit 1
   fi
