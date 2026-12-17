@@ -94,40 +94,86 @@ def served(base, timeout=30):
     return out
 
 
+ROOTS = ('', 'public/')
+# Where a branch serves from. origin/main serves the repo root; origin/cf-root is a build source whose
+# SERVED root is public/, so its deploy-source.json and build-id.json sit one directory down. Reading
+# only the repo root is how this instrument concluded, for ten ledger rows, that cf-root carried no
+# stamp at all: both files were there the whole time, at public/deploy-source.json and
+# public/build-id.json. Corrected 17 Dec 2026 after the deploy lane named the path.
+
+
+def _refresh(repo, ref):
+    """Bring the ref up to date before judging against it, and return the sha actually compared.
+
+    A verdict computed against a stale ref is a false finding: the deploy lane's first run of this
+    check reported github.io DISAGREES quoting a sha hours behind what the host served, and the host
+    was right. Best effort - if the fetch fails the line still names the sha that was used."""
+    branch = ref.split('/', 1)[1] if '/' in ref else ref
+    try:
+        subprocess.run(['git', '-C', repo, 'fetch', '-q', '--depth=1', 'origin',
+                        '+refs/heads/%s:refs/remotes/%s' % (branch, ref)],
+                       capture_output=True, timeout=120)
+    except Exception:
+        pass
+    r = subprocess.run(['git', '-C', repo, 'rev-parse', '--short', ref],
+                       capture_output=True, text=True)
+    return r.stdout.strip() or '?'
+
+
+def served_root(repo, ref):
+    """The directory this branch serves from: the one that carries its deploy stamp or build record."""
+    for root in ROOTS:
+        if (blob(repo, ref, root + 'deploy-source.json') is not None
+                or blob(repo, ref, root + 'build-id.json') is not None):
+            return root
+    return ''
+
+
 def committed(repo, ref):
     """What the branch would build and what stamp it carries. built=False for a source template.
 
-    The stamp is read whatever the outcome: a branch with no built entry still carries a
-    deploy-source.json, and that stamp is the anchor the build-id comparison needs."""
-    html = blob(repo, ref, 'index.html')
-    stamp = _json(blob(repo, ref, 'deploy-source.json'))
+    The stamp and the build record are read whatever the outcome: a branch with no built entry still
+    commits both, and they are the anchor the build-id comparison needs."""
+    tip = _refresh(repo, ref)
+    root = served_root(repo, ref)
+    html = blob(repo, ref, root + 'index.html')
+    stamp = _json(blob(repo, ref, root + 'deploy-source.json'))
+    bid = _json(blob(repo, ref, root + 'build-id.json'))
+    base = {'ref': ref, 'tip': tip, 'root': root, 'stamp': stamp, 'build_id': bid}
     if not html or b'%BASE_URL%' in html:
-        return {'ref': ref, 'built': False, 'template': bool(html), 'stamp': stamp}
+        return dict(base, built=False, template=bool(html))
     entry = entry_of(html)
-    return {'ref': ref, 'built': True, 'html_sha': sha(html), 'entry': entry,
-            'entry_sha': sha(blob(repo, ref, 'assets/' + entry)) if entry else None,
-            'stamp': stamp}
+    return dict(base, built=True, html_sha=sha(html), entry=entry,
+                entry_sha=sha(blob(repo, ref, root + 'assets/' + entry)) if entry else None)
 
 
 def build_id_verdict(srv, com, short=8):
-    """The branch carries a source template, so the branch-side comparison cannot run. Run the others.
+    """The branch commits no built entry, so the branch-side comparison cannot run. Run the others.
 
     What runs, and each can fail:
       1. the served chunk's sha256 against the build-id's entry_sha256
       2. the build-id's entry_name against the entry the served page references
-      3. the build-id's source_sha against the BRANCH's deploy-source.json source - the anchor the
-         host's own self-consistency cannot supply, and it is available even when the branch has no
-         built entry
-    What cannot run: the served entry against the branch's built entry, because there is none.
+      3. the build-id's source_sha against the BRANCH's deploy-source.json source - the external
+         anchor, read from the branch's served root (public/ on cf-root, the repo root on main)
+      4. the served chunk's sha256 against the BRANCH's committed build-id entry_sha256, when that
+         record describes the source the branch's stamp names: a git-anchored byte record, so a host
+         that rewrote both of its own files still has to match what was committed
+    What cannot run: the served entry against the branch's built entry, because the branch commits
+    none (cf-root builds index.html and assets at deploy time; neither is in the tree).
 
     DO NOT SHORTEN THE WORD to CORROBORATED. It would erase the difference between "the branch builds
-    this" and "this host's own build record matches its own bytes".
+    this" and "this host's build record matches its own bytes". The two hosts do not run the same set
+    of comparisons - github.io runs the branch-tree comparison, this host runs the build-record ones -
+    so the line names every comparison that ran, and how many.
     """
     bid = srv.get('build_id') or {}
     bsrc = bid.get('source_sha')
     bentry = bid.get('entry_name')
     bsha = bid.get('entry_sha256')
-    ran, could_not = [], ["served entry against the branch's built entry (the branch carries a source template)"]
+    ref, tip, root = com.get('ref'), com.get('tip'), com.get('root') or ''
+    where = '%s %s %s' % (ref, tip, root or 'repo root')
+    ran, could_not = [], ["served entry against the branch's built entry (%s commits no built %sindex.html)"
+                          % (ref, root)]
     if srv.get('error'):
         return 'UNCORROBORATED', ('stamp %s written %s NOT CORROBORATED: the host could not be read (%s),'
                                   ' so no comparison ran' % (str((srv.get('stamp') or {}).get('source'))[:12],
@@ -151,16 +197,31 @@ def build_id_verdict(srv, com, short=8):
                              % (srv.get('entry'), bentry))
     ran.append('build-id entry_name against the entry the served page references')
     cs = com.get('stamp') or {}
+    cbid = com.get('build_id') or {}
     if cs.get('source') and bsrc:
         if cs['source'] != bsrc:
             return 'DISAGREES', ('BUILD-ID MISMATCH: the host built source %s, %s carries deploy-source %s'
                                  ' - the build on the host is not the one the branch names'
-                                 % (str(bsrc)[:12], com.get('ref'), str(cs['source'])[:12]))
+                                 % (str(bsrc)[:12], where, str(cs['source'])[:12]))
         ran.append('build-id source_sha against the branch deploy-source.json source')
     else:
-        could_not.append('build-id source_sha against the branch deploy-source.json (one side carries no stamp)')
-    return 'BUILD-ID CORROBORATED', ('BUILD-ID CORROBORATED: source %s entry %s; ran: %s; could not run: %s'
-                                     % (str(bsrc)[:12], bentry, '; '.join(ran), '; '.join(could_not)))
+        could_not.append('build-id source_sha against the branch deploy-source.json (%s carries no stamp)'
+                         % where)
+    if cbid.get('entry_sha256') and cs.get('source') and cbid.get('source_sha') == cs.get('source'):
+        if not str(srv['entry_sha']).startswith(str(cbid['entry_sha256'])):
+            return 'DISAGREES', ('BUILD-ID MISMATCH: the served chunk %s %s is not the entry the branch'
+                                 ' committed build record names (%s %s) at %s - the host is serving bytes'
+                                 ' the committed record does not have'
+                                 % (srv.get('entry'), str(srv['entry_sha'])[:short],
+                                    cbid.get('entry_name'), str(cbid['entry_sha256'])[:short], where))
+        ran.append('served chunk hash against the branch committed build-id entry_sha256')
+    else:
+        could_not.append('served chunk hash against the branch committed build-id (no committed record'
+                         ' for the source the branch stamp names)')
+    return 'BUILD-ID CORROBORATED', ('BUILD-ID CORROBORATED: source %s entry %s; compared against %s;'
+                                     ' ran %d: %s; could not run: %s'
+                                     % (str(bsrc)[:12], bentry, where, len(ran), '; '.join(ran),
+                                        '; '.join(could_not)))
 
 
 def verdict(srv, com, short=8, t=None):
@@ -203,7 +264,8 @@ def verdict(srv, com, short=8, t=None):
             % (str(src)[:12], written, com.get('ref'), str(cs.get('source'))[:12], cs.get('written_at')))
     return 'CORROBORATED', (
         'stamp %s written %s CORROBORATED: the served entry %s %s is the entry %s builds, and the'
-        ' served stamp is the branch stamp'
+        ' served stamp is the branch stamp; ran 2: served entry hash against the branch built entry,'
+        ' served stamp against the branch stamp'
         % (str(src)[:12], written, srv.get('entry'), str(srv.get('entry_sha'))[:short], com.get('ref')))
 
 
@@ -331,22 +393,60 @@ if __name__ == '__main__':
     import os
     import sys
     repo = next((c for c in ('/tmp/ngrepo', '/tmp/guardian') if os.path.isdir(os.path.join(c, '.git'))), '/tmp/ngrepo')
-    subprocess.run(['git', '-C', repo, 'fetch', '-q', '--depth=1', 'origin',
-                    '+refs/heads/main:refs/remotes/origin/main',
-                    '+refs/heads/cf-root:refs/remotes/origin/cf-root'], capture_output=True, timeout=90)
     print('servedstamp: the live comparison')
     res = check(repo)
     print('servedstamp: the same instrument on inputs it must refuse, so a green above can be trusted')
+    # Every comparison that can run is shown failing here, on the live served bytes and the live
+    # committed files: a comparison that has never been seen to say no is not evidence when it says yes.
+    bad = []
     srv, com = res['github.io'][2], committed(repo, 'origin/main')
     if com.get('built'):
         broken = dict(srv, entry='index-BgQ7sHtR.js', entry_sha='deadbeefdeadbeef')
-        print('  served-entry-moved   ', verdict(broken, com)[0], '-', verdict(broken, com)[1][:150])
+        st, line = verdict(broken, com)
+        print('  served-entry-moved    %s - %s' % (st, line[:150]))
+        bad += [] if st == 'DISAGREES' else ['served-entry-moved']
         broken2 = dict(srv, stamp=dict(srv.get('stamp') or {}, source='0' * 40))
-        print('  stamp-source-moved   ', verdict(broken2, com)[0], '-', verdict(broken2, com)[1][:150])
-        print('  no-built-entry       ', verdict(srv, {'ref': 'origin/cf-root', 'built': False})[0])
+        st, line = verdict(broken2, com)
+        print('  stamp-source-moved    %s - %s' % (st, line[:150]))
+        bad += [] if st == 'DISAGREES' else ['stamp-source-moved']
         fake = {'ref': 'origin/main', 'built': True, 'entry': 'index-BSf7purG.js', 'entry_sha': 'd6ba0efe',
                 'bid': {'source_sha': 'b4ff3e053', 'built_at': '2026-12-17T10:46:37+02:00',
                         'entry_name': 'index-BgQ7sHtR.js', 'entry_sha256': '00aff1ba'},
                 'unreferenced': [], 'referenced_introduced': '2026-12-17T09:25:18+02:00'}
-        print('  stamp-names-other    ', tree_verdict(fake)[0], '-', tree_verdict(fake)[1][:150])
-    sys.exit(1 if any(v[0] == 'DISAGREES' for v in res.values()) else 0)
+        st, line = tree_verdict(fake)
+        print('  stamp-names-other     %s - %s' % (st, line[:150]))
+        bad += [] if st == 'CONTRADICTS ITSELF' else ['stamp-names-other']
+    srvp = res['pages.dev'][2]
+    comp = committed(repo, 'origin/cf-root')
+    root = comp.get('root') or ''
+    real = blob
+
+    def _forced(path, mutate):
+        def b(r, ref, p):
+            raw = real(r, ref, p)
+            if p == path and raw:
+                d = json.loads(raw)
+                mutate(d)
+                return json.dumps(d).encode()
+            return raw
+        return b
+
+    forced = (
+        ('branch-stamp-moved   ', root + 'deploy-source.json',
+         lambda d: d.__setitem__('source', 'f' * 40), 'DISAGREES'),
+        ('branch-bytes-moved   ', root + 'build-id.json',
+         lambda d: d.__setitem__('entry_sha256', 'deadbeef' * 8), 'DISAGREES'),
+        ('no-build-record      ', None, None, 'UNCORROBORATED'),
+    )
+    for label, path, mutate, want in forced:
+        if path:
+            globals()['blob'] = _forced(path, mutate)
+            st, line = verdict(srvp, committed(repo, 'origin/cf-root'))
+            globals()['blob'] = real
+        else:
+            st, line = verdict(dict(srvp, build_id=None), comp)
+        print('  %s %s - %s' % (label, st, line[:150]))
+        bad += [] if st == want else [label.strip()]
+    if bad:
+        print('  THE INSTRUMENT FAILED ITS OWN CONTROLS: %s' % ', '.join(bad))
+    sys.exit(1 if (bad or any(v[0] == 'DISAGREES' for v in res.values())) else 0)
