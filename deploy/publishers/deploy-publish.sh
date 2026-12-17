@@ -563,20 +563,32 @@ if [ "${SKIP_TELL_GATE:-0}" = "1" ]; then
   echo "== tell gate: skipped by SKIP_TELL_GATE (diagnostic run only; the stamp will not claim it)"
   TELL_GATE_REF=""
 else
-  # THE BASE REF HAS TO EXIST IN THE TREE THAT GRADES. MAIN_SHA is main's tip as this deploy tree
-  # fetched it; the source tree is a separate clone and may never have seen that commit, so the gate
-  # read "cannot diff 9702e2a3..HEAD" on 17 December and the publish stopped with the right verdict and
-  # no batch graded. Fetch main into the source tree here and require the two notions of main to agree:
-  # a mismatch means this check would grade a different base than the one being published over.
-  if ! git -C "$SRC_TREE" fetch -q "$URL" main; then
-    echo "STOPPED: could not fetch main into the source tree to grade this batch. Nothing committed, nothing pushed." >&2
+  # THE BATCH A PUBLISH CARRIES IS THE DELTA SINCE THE LAST PUBLISHED SOURCE COMMIT, and that is not
+  # main's tip. Measured on 17 December: main and source share no ancestor (`git merge-base main
+  # source` empty, `git diff --name-only main..HEAD` 4,132 files), so grading over main graded the whole
+  # bank - 2,072 items, 70.8% at rank 3 - and refused a publish that carried a handful of script
+  # changes. That is the bank frame the gate's own header forbids: a margin rule pointed at the bank
+  # blocks the first publish after it lands.
+  # The publisher already records the last published source commit: every publish commit's subject ends
+  # "(source <40-hex>)". That is the base - read from this deploy tree's own log, graded inside the
+  # source tree where the commit exists. No record, no batch, no publish: an unanswered gate is not a
+  # pass, and guessing a base is how a check grades something other than what is being shipped.
+  LAST_SRC=$(git log -40 --format=%B "$MAIN_SHA" 2>/dev/null | sed -n 's/.*(source \([0-9a-f]\{40\}\)).*/\1/p' | head -1)
+  if [ -z "$LAST_SRC" ]; then
+    echo "STOPPED: no published source commit is recorded in the last 40 commits of main, so this publish has no base to grade its batch against. An unanswered gate is not a pass. Nothing committed, nothing pushed." >&2
     exit 1
   fi
-  GATE_BASE=$(git -C "$SRC_TREE" rev-parse FETCH_HEAD)
-  if [ "$GATE_BASE" != "$MAIN_SHA" ]; then
-    echo "STOPPED: the source tree fetched main $GATE_BASE but this publish grades over $MAIN_SHA; two notions of main is how a check grades the wrong batch. Nothing committed, nothing pushed." >&2
-    exit 1
+  if ! git -C "$SRC_TREE" cat-file -e "$LAST_SRC^{commit}" 2>/dev/null; then
+    if ! git -C "$SRC_TREE" fetch -q "$URL" "+refs/heads/source:refs/remotes/origin/source"; then
+      echo "STOPPED: the last published source commit $LAST_SRC is not in the source tree and it could not be fetched. Nothing committed, nothing pushed." >&2
+      exit 1
+    fi
+    if ! git -C "$SRC_TREE" cat-file -e "$LAST_SRC^{commit}" 2>/dev/null; then
+      echo "STOPPED: the last published source commit $LAST_SRC is still not in the source tree after a fetch. Nothing committed, nothing pushed." >&2
+      exit 1
+    fi
   fi
+  GATE_BASE="$LAST_SRC"
   TELL_GATE_OUT=$(python3 "$SRC_TREE/scripts/bank_tell_gate.py" --changed-from "$GATE_BASE" --head HEAD --bank-ref HEAD --repo "$SRC_TREE" 2>&1)
   tell_rc=$?
   printf '%s\n' "$TELL_GATE_OUT" | sed 's/^/  tell gate: /'
@@ -595,7 +607,7 @@ else
     exit 1
   fi
   TELL_GATE_REF="$GATE_BASE"
-  echo "== tell gate: passed over $GATE_BASE..$(git -C "$SRC_TREE" rev-parse --short HEAD) (the source tree's own HEAD, not a remote ref that could be stale)"
+  echo "== tell gate: passed over $GATE_BASE..$(git -C "$SRC_TREE" rev-parse --short HEAD) (base = the last published source commit, head = the source tree's own checkout)"
 fi
 # No 2>>"$LOG" here: this script has no LOG variable (the caller redirects its output), and under
 # set -u the expansion failed, so every publish on 13 December printed "could not refresh cf-root"
