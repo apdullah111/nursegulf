@@ -11,6 +11,15 @@
 # usage: deploy-publish.sh <dist-dir> <tree-dir> <commit-message>
 set -uo pipefail
 DIST=${1:?dist dir}; TREE=${2:?tree dir}; MSG=${3:?commit message}
+
+# THE SOURCE TREE, resolved once at the top and used by both the carry block below and the tell gate
+# near the end. Until 17 December it was assigned only inside the carry subshell, so the gate - which
+# runs outside that subshell - hit `set -u`, the command substitution failed with empty output and
+# exit 1, and the publish printed "REFUSED this batch" for a batch the gate never opened. Nothing was
+# committed or pushed, so the stop was right; the reason was not. A gate that names the wrong cause is
+# its own defect, and the discrimination at the gate now requires the gate's own verdict before it
+# calls a stop a refusal.
+SRC_TREE=$(cd "$(dirname "$DIST")" && pwd) || { echo "STOPPED: cannot resolve the source tree from $DIST. Nothing committed, nothing pushed." >&2; exit 1; }
 URL=git@github.com:apdullah111/nursegulf.git
 
 # One publish at a time. A second invocation exits with a clear line rather than racing the first:
@@ -557,7 +566,12 @@ else
   TELL_GATE_OUT=$(python3 "$SRC_TREE/scripts/bank_tell_gate.py" --changed-from "$MAIN_SHA" --head HEAD --bank-ref HEAD --repo "$SRC_TREE" 2>&1)
   tell_rc=$?
   printf '%s\n' "$TELL_GATE_OUT" | sed 's/^/  tell gate: /'
-  if [ "$tell_rc" = "1" ]; then
+  # REFUSED only when the gate itself says so. Exit 1 with no verdict is the gate failing to answer -
+  # an unbound variable, a missing file, a crash - and calling that a refusal would blame the bank for
+  # a broken check. Both stop the publish; only one of them is the bank's fault, and the log has to say
+  # which. Measured on 17 December: an unbound SRC_TREE produced exit 1 and empty output, and this
+  # block reported "REFUSED this batch" for a batch that was never read.
+  if [ "$tell_rc" = "1" ] && printf '%s' "$TELL_GATE_OUT" | grep -q "VERDICT: REFUSED"; then
     echo "STOPPED: the option-length tell gate REFUSED this batch - the items it would carry repeat the shape that let a candidate score about 60% by picking the second-longest option." >&2
     echo "         Nothing committed, nothing pushed." >&2
     exit 1
