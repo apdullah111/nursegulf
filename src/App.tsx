@@ -2222,7 +2222,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
    because a flat draw put some section outside its band on one run in three. */
 const GULF_WEIGHTS = SECTIONS.filter((s: SectionMeta) => s.track === 'gulf').map((s: SectionMeta) => ({ id: s.id, weight: s.weight }));
 
-function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
+export function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
   const spec = SPECS[track as TrackId];
   /* The account line below is for a reader who has no account. A signed-in reader was being told
      that sitting a mock needs one, which is false for the person reading it. */
@@ -2238,6 +2238,13 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
      site telling a candidate the mock contains something it does not. The Gulf case sets stay in
      the bank and are reached from Study, where they are practice and are labelled as such. */
   const cases = track === 'gulf' ? [] : bank.cases.filter((c: any) => c.items.some((i: Item) => i.track === track));
+  /* The sentence below says "in the bank", so its count comes from the manifest, which knows how many
+     case sets the track holds. cases.length is what has loaded, which is why a cold load could say
+     "1 case study in the bank" when the bank held 35. The linked-screen total can only be counted
+     over the sets that are here, so it is printed only once every set has arrived rather than
+     counting a fraction and calling it the total. */
+  const caseTotal = typeof bank.casesByTrack?.[track]?.count === 'number' ? bank.casesByTrack[track].count : cases.length;
+  const caseScreenTotal = cases.reduce((n: number, c: any) => n + c.items.length, 0);
   const full = spec.minItems;
   // the exam's own minutes, without the scheduled break: the break is not exam time and the card
   // must not count it as if it were
@@ -2250,8 +2257,16 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
      are in, the same numbers come from the manifest the page already holds; while even that is
      missing the card says it is loading rather than showing a zero. */
   const itemsReady = bank.items.length > 0;
-  const poolCount: number | null = itemsReady ? pool.length
-    : typeof bank.standalone?.[track] === 'number' ? bank.standalone[track] : null;
+  /* The size a card advertises is the bank's own standalone count for the track, read from the
+     manifest the page holds at first paint, and it does not move when the batches land. It used to
+     be the loaded pool, so on a cold load the Gulf half mock said "60 items · 120 min" and became
+     "100 items · 120 min" ten seconds later: a dip in the one number a reader uses to decide
+     whether to start, and a reader who clicked at 60 was handed the longer set. The pool still
+     binds where it must - the short gate below greys a set out when the bank cannot fill it - so
+     nothing that stops an uncompletable set starting is traded away for a steadier card. */
+  const poolCount: number | null = typeof bank.standalone?.[track] === 'number'
+    ? bank.standalone[track]
+    : itemsReady ? pool.length : null;
   const caseScreens: number | null = itemsReady ? (cases[0]?.items.length || 0)
     : bank.casesByTrack?.[track]?.first?.screens ?? null;
   const options = [
@@ -2374,7 +2389,11 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
             </div>
           ))}
         </div>
-        {cases.length > 0 && <p className="note">{cases.length} case stud{cases.length > 1 ? 'ies' : 'y'} in the bank, {cases.reduce((n: number, c: any) => n + c.items.length, 0)} linked screens.</p>}
+        {/* The line belongs to the tracks whose mock offers case sets. On Gulf it does not, and the
+            count now comes from the manifest rather than from what has loaded - so gating on the
+            count alone would print "8 case studies in the bank" under a mock that deliberately
+            contains none, which is the sentence the case card's absence exists to avoid. */}
+        {track !== 'gulf' && caseTotal > 0 && <p className="note">{caseTotal} case stud{caseTotal > 1 ? 'ies' : 'y'} in the bank{cases.length >= caseTotal ? `, ${caseScreenTotal} linked screens` : ''}.</p>}
       </section>
     </>
   );
