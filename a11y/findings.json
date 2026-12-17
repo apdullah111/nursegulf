@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T04:26:23.647Z",
+ "generated": "2026-12-17T06:00:16.554Z",
  "base": "https://nursegulf.pages.dev",
  "viewport": "1280x800",
  "count": 7,
@@ -97,108 +97,52 @@
   }
  ],
  "unrevealed": {
-  "count": 22,
+  "count": 97,
   "pages": [
-   "https://nursegulf.pages.dev/courses/",
+   "https://nursegulf.pages.dev/events/",
    "https://nursegulf.pages.dev/scholarships/"
   ],
-  "note": "22 element(s) on 2 page(s) were still unrevealed at sampling time and were excluded from the contrast count.",
+  "note": "97 element(s) on 2 page(s) were still unrevealed at sampling time and were excluded from the contrast count.",
   "elements": [
    {
-    "url": "https://nursegulf.pages.dev/courses/",
+    "url": "https://nursegulf.pages.dev/events/",
     "target": [
-     ".sch-card[data-rv=\"out\"][data-browse=\"true\"]:nth-child(1) > .sch-card-top > h3"
+     ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(5) > .sch-card-top > .level.tag"
     ],
-    "reveal": "out",
-    "revealOpacity": "0.25887"
+    "reveal": "in",
+    "revealOpacity": "0.582986"
    },
    {
-    "url": "https://nursegulf.pages.dev/courses/",
+    "url": "https://nursegulf.pages.dev/events/",
     "target": [
-     ".sch-card[data-rv=\"out\"][data-browse=\"true\"]:nth-child(1) > .sch-card-line > .sch-where"
+     ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(5) > .sch-card-line > .sch-where"
     ],
-    "reveal": "out",
-    "revealOpacity": "0.25887"
+    "reveal": "in",
+    "revealOpacity": "0.582986"
    },
    {
-    "url": "https://nursegulf.pages.dev/courses/",
+    "url": "https://nursegulf.pages.dev/events/",
     "target": [
-     ".sch-card[data-rv=\"out\"][data-browse=\"true\"]:nth-child(2) > .sch-card-top > h3"
+     ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(5) > .sch-card-line > .level.tag"
     ],
-    "reveal": "out",
-    "revealOpacity": "0.25887"
+    "reveal": "in",
+    "revealOpacity": "0.582986"
    },
    {
-    "url": "https://nursegulf.pages.dev/courses/",
+    "url": "https://nursegulf.pages.dev/events/",
     "target": [
-     ".sch-card[data-rv=\"out\"][data-browse=\"true\"]:nth-child(2) > .sch-card-line > .sch-where"
+     ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(5) > .sch-card-badges > .fee.tag"
     ],
-    "reveal": "out",
-    "revealOpacity": "0.25887"
+    "reveal": "in",
+    "revealOpacity": "0.582986"
    },
    {
-    "url": "https://nursegulf.pages.dev/courses/",
+    "url": "https://nursegulf.pages.dev/events/",
     "target": [
-     ".sch-card[data-rv=\"out\"][data-browse=\"true\"]:nth-child(3) > .sch-card-top > h3"
+     ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(5) > .sch-dead.date"
     ],
-    "reveal": "out",
-    "revealOpacity": "0.25887"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/courses/",
-    "target": [
-     ".sch-card[data-rv=\"out\"][data-browse=\"true\"]:nth-child(3) > .sch-card-line > .sch-where"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.25887"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/courses/",
-    "target": [
-     ".sch-card[data-rv=\"out\"][data-browse=\"true\"]:nth-child(4) > .sch-card-top > h3"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.25887"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/courses/",
-    "target": [
-     ".sch-card[data-rv=\"out\"][data-browse=\"true\"]:nth-child(4) > .sch-card-line > .sch-where"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.25887"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/courses/",
-    "target": [
-     ".sch-card[data-rv=\"out\"][data-browse=\"true\"]:nth-child(5) > .sch-card-top > h3"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.25887"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/courses/",
-    "target": [
-     ".sch-card[data-rv=\"out\"][data-browse=\"true\"]:nth-child(5) > .sch-card-line > .sch-where"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.25887"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/courses/",
-    "target": [
-     ".sch-card[data-rv=\"out\"][data-browse=\"true\"]:nth-child(6) > .sch-card-top > h3"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.25887"
-   },
-   {
-    "url": "https://nursegulf.pages.dev/courses/",
-    "target": [
-     ".sch-card[data-rv=\"out\"][data-browse=\"true\"]:nth-child(6) > .sch-card-line > .sch-where"
-    ],
-    "reveal": "out",
-    "revealOpacity": "0.25887"
+    "reveal": "in",
+    "revealOpacity": "0.582986"
    },
    {
     "url": "https://nursegulf.pages.dev/scholarships/",
@@ -206,7 +150,7 @@
      "section:nth-child(6) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-top > h3"
     ],
     "reveal": "out",
-    "revealOpacity": "0.223894"
+    "revealOpacity": "0.0100626"
    },
    {
     "url": "https://nursegulf.pages.dev/scholarships/",
@@ -214,7 +158,7 @@
      "section:nth-child(6) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-line > .sch-where"
     ],
     "reveal": "out",
-    "revealOpacity": "0.223894"
+    "revealOpacity": "0.0100626"
    },
    {
     "url": "https://nursegulf.pages.dev/scholarships/",
@@ -222,7 +166,7 @@
      "section:nth-child(6) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-line > .tag.level"
     ],
     "reveal": "out",
-    "revealOpacity": "0.223894"
+    "revealOpacity": "0.0100626"
    },
    {
     "url": "https://nursegulf.pages.dev/scholarships/",
@@ -230,7 +174,7 @@
      ".sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-badges > .conditional.elig-badge"
     ],
     "reveal": "out",
-    "revealOpacity": "0.223894"
+    "revealOpacity": "0.0100626"
    },
    {
     "url": "https://nursegulf.pages.dev/scholarships/",
@@ -238,7 +182,7 @@
      "section:nth-child(6) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .text.sch-dead"
     ],
     "reveal": "out",
-    "revealOpacity": "0.223894"
+    "revealOpacity": "0.0100626"
    },
    {
     "url": "https://nursegulf.pages.dev/scholarships/",
@@ -246,7 +190,7 @@
      ".sch-card[data-rv=\"out\"]:nth-child(4) > .sch-card-top > h3"
     ],
     "reveal": "out",
-    "revealOpacity": "0.405914"
+    "revealOpacity": "0.0371723"
    },
    {
     "url": "https://nursegulf.pages.dev/scholarships/",
@@ -254,7 +198,7 @@
      ".sch-card[data-rv=\"out\"]:nth-child(4) > .sch-card-line > .sch-where"
     ],
     "reveal": "out",
-    "revealOpacity": "0.405914"
+    "revealOpacity": "0.0371723"
    },
    {
     "url": "https://nursegulf.pages.dev/scholarships/",
@@ -262,7 +206,7 @@
      ".sch-card[data-rv=\"out\"]:nth-child(4) > .sch-card-line > .tag.level"
     ],
     "reveal": "out",
-    "revealOpacity": "0.405914"
+    "revealOpacity": "0.0371723"
    },
    {
     "url": "https://nursegulf.pages.dev/scholarships/",
@@ -270,7 +214,7 @@
      ".sch-card[data-rv=\"out\"]:nth-child(4) > .sch-card-badges > .yes.elig-badge"
     ],
     "reveal": "out",
-    "revealOpacity": "0.405914"
+    "revealOpacity": "0.0371723"
    },
    {
     "url": "https://nursegulf.pages.dev/scholarships/",
@@ -278,7 +222,663 @@
      ".sch-card[data-rv=\"out\"]:nth-child(4) > .text.sch-dead"
     ],
     "reveal": "out",
-    "revealOpacity": "0.405914"
+    "revealOpacity": "0.0371723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(5) > .sch-card-top > h3"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.0896108"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(5) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.0896108"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(5) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.0896108"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(5) > .sch-card-badges > .conditional.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.0896108"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(5) > .sch-dead > span"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.0896108"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(6) > .sch-card-top > h3"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.180989"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(6) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.180989"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(6) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.180989"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(6) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.180989"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(6) > .text.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.180989"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(7) > .sch-card-top > h3"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.334834"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(7) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.334834"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(7) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.334834"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(7) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.334834"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(7) > .text.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.334834"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(8) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(8) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(8) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(9) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(9) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(9) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(10) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(10) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(10) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(10) > .none.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(11) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(11) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(11) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(11) > .none.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(12) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(12) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(12) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(12) > .none.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(13) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(13) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(13) > .text.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(14) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(14) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(14) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(14) > .none.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(15) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(15) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(15) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(15) > .none.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(16) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(16) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(16) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(16) > .none.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(17) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(17) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(17) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(17) > .none.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(18) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(18) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(18) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(18) > .text.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(19) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(19) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(19) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(20) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(20) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(20) > .text.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(21) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(21) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(21) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(21) > .none.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(22) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(22) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(22) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(23) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(23) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(23) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(23) > .none.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(1) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(1) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(2) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(2) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(2) > .text.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     "section:nth-child(7) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     "section:nth-child(7) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-line > .tag.level"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     ".sch-card[data-rv=\"out\"]:nth-child(3) > .sch-card-badges > .yes.elig-badge"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/scholarships/",
+    "target": [
+     "section:nth-child(7) > .sch-list > .sch-card[data-rv=\"out\"]:nth-child(3) > .text.sch-dead"
+    ],
+    "reveal": "out",
+    "revealOpacity": "0.583723"
    }
   ]
  }
