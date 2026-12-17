@@ -8,16 +8,19 @@ matched somewhere on the page, not in that row. A count of a name is not a count
 sample of a container is not a fact about the container. This parses the row that owns the file.
 
 A row reads one of:
-  OK            row class carries fg-ok and the verified cell prints a date
+  OK            row class carries fg-ok, the verified cell prints a date, and the sha256 the row
+                declares matches the bytes its own download serves
   UNVERIFIED    the row says it could not re-check (the shape that must never be taken down)
   OTHER:<cls>   anything else, printed with its class so it is never silently a pass
 
 Usage: python3 prometric_rows.py [--json]
 Exit: 0 when every row on both hosts is OK, 1 otherwise.
 """
+import hashlib
 import json
 import re
 import sys
+import urllib.parse
 import urllib.request
 
 HOSTS = (('pages.dev', 'https://nursegulf.pages.dev'),
@@ -59,6 +62,29 @@ def rows(base):
     return out
 
 
+def verify(base, row):
+    """Fetch what the row links to and hash it. A sha256 printed on the page is the publisher's claim;
+    the bytes behind the download are the observation, and only they can settle whether the row's hash
+    is true. Until 17 Dec 2026 this instrument printed those four hashes and never checked one."""
+    href = row.get('download') or ''
+    if not href:
+        return 'no download link on the row'
+    # the row's href is relative to the page it sits on (../documents/files/...), so resolve it
+    # against /forms/ rather than against the host root
+    url = href if href.startswith('http') else urllib.parse.urljoin(base.rstrip('/') + '/forms/', href)
+    try:
+        data = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40).read()
+    except Exception as e:
+        return 'download failed: %s' % str(e)[:60]
+    served = hashlib.sha256(data).hexdigest()
+    declared = row.get('sha') or ''
+    if not declared:
+        return 'row declares no sha256'
+    if not served.startswith(declared):
+        return 'HASH MISMATCH: row declares %s, the download hashes %s (%d bytes)' % (declared, served[:12], len(data))
+    return 'hash verified: %s, %d bytes' % (served[:12], len(data))
+
+
 def main():
     result = {}
     bad = 0
@@ -76,9 +102,10 @@ def main():
                 print('  %-10s %-32s ABSENT from the page' % (host, name.rsplit('/', 1)[-1]))
                 bad += 1
                 continue
-            print('  %-10s %-32s %-12s %-12s %s' % (host, name.rsplit('/', 1)[-1], row['state'],
-                                                   row['verified'], row['download']))
-            if row['state'] != 'OK':
+            note = verify(base, row) if row['state'] == 'OK' else ''
+            print('  %-10s %-32s %-12s %-12s %-32s %s' % (host, name.rsplit('/', 1)[-1], row['state'],
+                                                         row['verified'], row['download'], note))
+            if row['state'] != 'OK' or not note.startswith('hash verified'):
                 bad += 1
     if '--json' in sys.argv:
         print(json.dumps(result, indent=1))
