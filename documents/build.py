@@ -623,6 +623,20 @@ def stage_emit():
         ls = st['documents'].setdefault(d['url'], {})
         if lr.get('first') == 'ok':
             ls['last_verified'] = vts
+        else:
+            # The previous date is knowledge only when some earlier sweep earned it. A date equal
+            # to THIS sweep's stamp was never earned - the probe did not reach the file - so it is
+            # the defect's own output coming back round, and carrying it forward would re-derive
+            # the lie from the place that wrote it. us-tx-bon-cbc-fp has exactly that: state holds
+            # no date, the emitted manifest holds 2026-12-17 because this morning's emit stamped it,
+            # and the probe's answer is neterr.
+            prev = ls.get('last_verified') or d.get('last_verified')
+            if prev and str(prev)[:10] == str(vts)[:10]:
+                prev = None
+            if prev:
+                ls['last_verified'] = prev
+            else:
+                ls.pop('last_verified', None)
         ls.setdefault('first_seen', today())
         link_verified = ls.get('last_verified')
         entries.append(dict(
@@ -672,14 +686,25 @@ def stage_emit():
             seen[e['sha256']] = e
     entries = [e for e in entries if not e.pop('_dup', False)]
 
-    # A row may only carry this sweep's date if this sweep actually reached it. This is the check
+    # A row may only carry this sweep's stamp if this sweep actually reached it. This is the check
     # that would have caught the link rows printing today() whatever the probe had said.
+    #
+    # Compare the whole timestamp, never the day. A row verified earlier today and unreachable in a
+    # later sweep keeps that earlier stamp legitimately, and a day-level test fails the build for it
+    # on a completely ordinary run - which is what this assertion did on 17 December at 06:29Z.
+    def _stamp(v):
+        try:
+            return datetime.datetime.fromisoformat(str(v).replace('Z', '+00:00'))
+        except (TypeError, ValueError):
+            return None
+
     for e in entries:
-        if e.get('last_verified') and str(e['last_verified'])[:10] == str(vts)[:10]:
+        lv = _stamp(e.get('last_verified'))
+        if lv is not None and lv == _stamp(vts):
             r = (probe.get('documents') or {}).get(e['url']) or {}
             if r.get('first') != 'ok':
                 raise SystemExit(
-                    "documents/build.py: %s carries this sweep's date (%s) but the probe did not "
+                    "documents/build.py: %s carries this sweep's stamp (%s) but the probe did not "
                     "reach it (%r, status %r)" % (e['id'], e['last_verified'], r.get('first'),
                                                    r.get('status')))
 
