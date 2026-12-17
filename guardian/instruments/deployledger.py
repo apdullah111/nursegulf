@@ -11,8 +11,10 @@ the ledger is not written twice. Four numbers, four questions, none of them infe
                                 rode with the assets half of a publish while the pages half waited on
                                 a rate limit - a row that quotes a stamp nothing checked is a row that
                                 can put a false provenance into history. So every row now carries the
-                                verdict: CORROBORATED, UNCORROBORATED (the host builds at deploy time
-                                and there is nothing committed to compare against), or DISAGREES, in
+                                verdict: CORROBORATED, BUILD-ID CORROBORATED (the branch carries no
+                                built entry, so the host's own bytes are checked against the host's
+                                own build record and that record's source against the branch stamp),
+                                UNCORROBORATED (nothing could be compared at all), or DISAGREES, in
                                 which case the source and written_at are withheld and the served
                                 entry is quoted instead. See servedstamp.py.
   NOT a durable pointer either: the commit may stop existing on the branch after the next rebase.

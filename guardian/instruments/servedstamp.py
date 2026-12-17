@@ -12,17 +12,25 @@ How the two are lined up without trusting the stamp:
   committed side  the entry chunk named in the branch's index.html, hashed from the blob at the tip,
                   plus the stamp committed in the same tree
 
-Three verdicts, and the difference between them is the point:
-  CORROBORATED    the served entry is the entry the branch builds, and the served stamp is the
-                  branch's stamp. The stamp names a source this branch built and this host serves it.
-  DISAGREES       one of those two comparisons fails: the host serves a build the branch does not
-                  have, or carries a stamp the branch does not carry. The stamp is withheld.
-  UNCORROBORATED  the branch carries no built entry to compare against, because the host builds at
-                  deploy time from a source template. The stamp is printed as a claim, never as
-                  verified, and no reader should mistake it for one.
+Four verdicts, and the difference between them is the point:
+  CORROBORATED            the served entry is the entry the branch builds, and the served stamp is the
+                          branch's stamp. The stamp names a source this branch built and this host
+                          serves it.
+  BUILD-ID CORROBORATED   the branch carries no built entry, so the branch comparison cannot run.
+                          Instead the host's own bytes are checked against the host's own build
+                          record, and that record's source against the branch's deploy-source.json.
+                          Added 17 Dec 2026; see build_id_verdict() for why the old early return was
+                          itself the defect. Do not shorten this word to CORROBORATED.
+  DISAGREES               a comparison that ran failed: the host serves a build the branch does not
+                          have, carries a stamp the branch does not carry, or serves bytes its own
+                          build record does not name. The stamp is withheld.
+  UNCORROBORATED          nothing could be compared at all - the host could not be read, or it serves
+                          no stamp and no build record. The stamp is printed as a claim, never as
+                          verified, and no reader should mistake it for one.
 
-A host that builds at deploy time can never be corroborated this way. That is a fact about the host,
-not a pass: it is printed every run so nobody reads silence as agreement.
+A host that builds at deploy time can never be corroborated against its branch. That is a fact about
+the host, not a pass, and it is why the build-id comparison exists: the alternative was a verdict
+fixed before any byte was read, which read as a finding about the host for as long as the site exists.
 """
 import hashlib
 import json
@@ -87,14 +95,72 @@ def served(base, timeout=30):
 
 
 def committed(repo, ref):
-    """What the branch would build and what stamp it carries. built=False for a source template."""
+    """What the branch would build and what stamp it carries. built=False for a source template.
+
+    The stamp is read whatever the outcome: a branch with no built entry still carries a
+    deploy-source.json, and that stamp is the anchor the build-id comparison needs."""
     html = blob(repo, ref, 'index.html')
+    stamp = _json(blob(repo, ref, 'deploy-source.json'))
     if not html or b'%BASE_URL%' in html:
-        return {'ref': ref, 'built': False}
+        return {'ref': ref, 'built': False, 'template': bool(html), 'stamp': stamp}
     entry = entry_of(html)
     return {'ref': ref, 'built': True, 'html_sha': sha(html), 'entry': entry,
             'entry_sha': sha(blob(repo, ref, 'assets/' + entry)) if entry else None,
-            'stamp': _json(blob(repo, ref, 'deploy-source.json'))}
+            'stamp': stamp}
+
+
+def build_id_verdict(srv, com, short=8):
+    """The branch carries a source template, so the branch-side comparison cannot run. Run the others.
+
+    What runs, and each can fail:
+      1. the served chunk's sha256 against the build-id's entry_sha256
+      2. the build-id's entry_name against the entry the served page references
+      3. the build-id's source_sha against the BRANCH's deploy-source.json source - the anchor the
+         host's own self-consistency cannot supply, and it is available even when the branch has no
+         built entry
+    What cannot run: the served entry against the branch's built entry, because there is none.
+
+    DO NOT SHORTEN THE WORD to CORROBORATED. It would erase the difference between "the branch builds
+    this" and "this host's own build record matches its own bytes".
+    """
+    bid = srv.get('build_id') or {}
+    bsrc = bid.get('source_sha')
+    bentry = bid.get('entry_name')
+    bsha = bid.get('entry_sha256')
+    ran, could_not = [], ["served entry against the branch's built entry (the branch carries a source template)"]
+    if srv.get('error'):
+        return 'UNCORROBORATED', ('stamp %s written %s NOT CORROBORATED: the host could not be read (%s),'
+                                  ' so no comparison ran' % (str((srv.get('stamp') or {}).get('source'))[:12],
+                                                             (srv.get('stamp') or {}).get('written_at'), srv['error']))
+    if not bid:
+        return 'UNCORROBORATED', ('stamp %s written %s NOT CORROBORATED: the host serves no build-id.json,'
+                                  ' so its own build record cannot be compared with its own bytes; served'
+                                  ' entry %s %s' % (str((srv.get('stamp') or {}).get('source'))[:12],
+                                                    (srv.get('stamp') or {}).get('written_at'),
+                                                    srv.get('entry'), str(srv.get('entry_sha'))[:short]))
+    if not bsha or not srv.get('entry_sha'):
+        return 'DISAGREES', ('BUILD-ID: entry_sha256 or the served entry hash is missing, so the served'
+                             ' bytes cannot be tied to the build record; the stamp is withheld')
+    if srv['entry_sha'] != bsha:
+        return 'DISAGREES', ('BUILD-ID MISMATCH: the served chunk %s %s is not the entry the build'
+                             ' recorded (%s %s); the host is serving bytes its own build did not name'
+                             % (srv.get('entry'), srv['entry_sha'][:short], bentry, bsha[:short]))
+    ran.append('served chunk hash against build-id entry_sha256')
+    if bentry and srv.get('entry') and not str(bentry).endswith(str(srv.get('entry'))):
+        return 'DISAGREES', ('BUILD-ID MISMATCH: the page references %s while the build recorded %s'
+                             % (srv.get('entry'), bentry))
+    ran.append('build-id entry_name against the entry the served page references')
+    cs = com.get('stamp') or {}
+    if cs.get('source') and bsrc:
+        if cs['source'] != bsrc:
+            return 'DISAGREES', ('BUILD-ID MISMATCH: the host built source %s, %s carries deploy-source %s'
+                                 ' - the build on the host is not the one the branch names'
+                                 % (str(bsrc)[:12], com.get('ref'), str(cs['source'])[:12]))
+        ran.append('build-id source_sha against the branch deploy-source.json source')
+    else:
+        could_not.append('build-id source_sha against the branch deploy-source.json (one side carries no stamp)')
+    return 'BUILD-ID CORROBORATED', ('BUILD-ID CORROBORATED: source %s entry %s; ran: %s; could not run: %s'
+                                     % (str(bsrc)[:12], bentry, '; '.join(ran), '; '.join(could_not)))
 
 
 def verdict(srv, com, short=8, t=None):
@@ -114,10 +180,12 @@ def verdict(srv, com, short=8, t=None):
         return 'UNCORROBORATED', 'stamp %s written %s NOT CORROBORATED: %s' % (
             str(src)[:12], written, srv['error'])
     if not com.get('built'):
-        return 'UNCORROBORATED', (
-            'stamp %s written %s UNCORROBORATED: %s carries no built entry to compare it with, so the'
-            ' stamp is a claim; the served entry is %s %s'
-            % (str(src)[:12], written, com.get('ref'), srv.get('entry'), str(srv.get('entry_sha'))[:short]))
+        # 17 Dec 2026: this used to return UNCORROBORATED here, before reading a single served byte.
+        # pages.dev is compared against origin/cf-root, whose index.html carries %BASE_URL% and so
+        # has no built entry; the verdict was therefore fixed on every cycle since the field existed,
+        # ten rows of ten. A verdict assigned before the evidence is the defect, so the comparisons
+        # that ARE available run here, under their own word.
+        return build_id_verdict(srv, com, short)
     if not src:
         return 'UNCORROBORATED', 'no stamp served; the served entry is %s %s' % (
             srv.get('entry'), str(srv.get('entry_sha'))[:short])
