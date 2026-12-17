@@ -1,7 +1,24 @@
 {
- "pagesAudited": 248,
- "pagesFailed": 0,
- "failed": [],
+ "pagesAudited": 244,
+ "pagesFailed": 4,
+ "failed": [
+  {
+   "url": "https://nursegulf.pages.dev/interview/",
+   "error": "Navigation timeout of 30000 ms exceeded"
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/cleopatra/",
+   "error": "Navigation timeout of 30000 ms exceeded"
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/magdi-yacoub/",
+   "error": "Navigation timeout of 30000 ms exceeded"
+  },
+  {
+   "url": "https://nursegulf.pages.dev/interview/saudi-german/",
+   "error": "Navigation timeout of 30000 ms exceeded"
+  }
+ ],
  "byImpact": {
   "critical": {
    "violations": 0,
@@ -1779,16 +1796,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Hospital interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/interview/addenbrookes-hospital/",
    "score": 0,
    "counts": {},
@@ -1854,16 +1861,6 @@
    "counts": {},
    "rules": [],
    "title": "Changi General Hospital interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/cleopatra/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Cleopatra Hospital — Heliopolis interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -2099,16 +2096,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/interview/magdi-yacoub/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Aswan Heart Centre — Magdi Yacoub Foundation interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/interview/massachusetts-general-hospital/",
    "score": 0,
    "counts": {},
@@ -2224,16 +2211,6 @@
    "counts": {},
    "rules": [],
    "title": "Salmaniya Medical Complex interview questions for nurses · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/interview/saudi-german/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Saudi German Hospital — Cairo interview questions for nurses · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
