@@ -6,10 +6,18 @@
  * which is 78,817 bytes, and 57,424 of those bytes are `topics`: the per-section topic lists.
  *
  * Nothing reads them at that moment. The tag is parsed by readInlineSummary() (src/bank.ts:185),
- * which keeps the keys below, and no component reads `bank.topics` - the picker, the counts and the
- * section lists all come from `counts`, `types`, `totals`, `summary`, `standalone` and
- * `casesByTrack`. A screen that does need topics gets them from the full manifest it fetches when a
- * session starts, which is the same file this is a copy of.
+ * which keeps the keys below. The picker, the counts and the section lists all come from `counts`,
+ * `types`, `totals`, `summary`, `standalone`, `casesByTrack` and `collections`.
+ *
+ * `topics` is the one key a screen does read - the section facts line in App.tsx reads
+ * bank.topics[track][section] - and it stays out of the tag for size: 57 KB against a 4 KB ceiling,
+ * which is the whole saving this module exists for. The consequence is that the Recap route, which
+ * never loads a batch file, has no topic list; a route that needs it should ask for the manifest
+ * with { fresh: true } rather than this tag growing.
+ *
+ * `collections` was missing until 17 December and that was not a size decision: the five focused
+ * practice sets on Study read "0 items" for every visitor, because this tag is the only manifest the
+ * screen has and the field was not on the list. It costs 99 bytes.
  *
  * So the tag carries the keys something reads, and nothing else. The list is explicit rather than a
  * delete-list, because a field added to the manifest later should not silently arrive in 49 pages.
@@ -17,7 +25,7 @@
  * scripts/bank-inline-test.mjs holds this to the manifest on disk, so the saving and the key set are
  * measured rather than asserted in prose.
  */
-export const INLINE_KEYS = ['counts', 'types', 'totals', 'standalone', 'casesByTrack', 'summary'];
+export const INLINE_KEYS = ['counts', 'types', 'totals', 'standalone', 'casesByTrack', 'collections', 'summary'];
 
 export function inlineSummary(manifest) {
   const out = {};
