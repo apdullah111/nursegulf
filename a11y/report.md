@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-17T06:51:20.583Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-17T07:08:42.375Z
 
 Pages audited: **248** (failed to load: 0)
 
@@ -10,20 +10,16 @@ Pages audited: **248** (failed to load: 0)
 |---|---|---|---|
 | critical | 0 | 0 | 0 |
 | serious | 0 | 0 | 0 |
-| moderate | 3 | 7 | 1 |
+| moderate | 0 | 0 | 0 |
 | minor | 0 | 0 | 0 |
 
 ## 2. Violations by rule
 
 | Rule | Impact | Pages | Instances | What it is |
 |---|---|---|---|---|
-| region | moderate | 1 | 5 | All page content should be contained by landmarks |
-| heading-order | moderate | 1 | 1 | Heading levels should only increase by one |
-| landmark-one-main | moderate | 1 | 1 | Document should have one main landmark |
 
 ## 3. Worst pages
 
-- **https://nursegulf.pages.dev/forms/** — score 14 — heading-order(1), landmark-one-main(1), region(5)
 - **https://nursegulf.pages.dev/about/** — score 0 — 
 - **https://nursegulf.pages.dev/books/** — score 0 — 
 - **https://nursegulf.pages.dev/cases/** — score 0 — 
@@ -33,6 +29,7 @@ Pages audited: **248** (failed to load: 0)
 - **https://nursegulf.pages.dev/documents/** — score 0 — 
 - **https://nursegulf.pages.dev/drugs/** — score 0 — 
 - **https://nursegulf.pages.dev/drugs/acetazolamide** — score 0 — 
+- **https://nursegulf.pages.dev/drugs/acetylcysteine-iv** — score 0 — 
 
 ## Page facts (language, title, headings)
 
@@ -41,9 +38,8 @@ Pages audited: **248** (failed to load: 0)
 - invalid html lang: 0
 - no h1: 0 
 - multiple h1: 0 
-- no main landmark: 1
+- no main landmark: 0
 
 ## What the sweep could not reach
 
-19 element(s) on 1 page(s) were still unrevealed at sampling time and were excluded from the contrast count.
-- https://nursegulf.pages.dev/scholarships/
+every audited element was revealed before sampling

@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-17T06:50:22.634Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-17T07:07:39.684Z
 
 Pages audited: **124** (failed to load: 0)
 
@@ -10,28 +10,25 @@ Pages audited: **124** (failed to load: 0)
 |---|---|---|---|
 | critical | 0 | 0 | 0 |
 | serious | 0 | 0 | 0 |
-| moderate | 3 | 7 | 1 |
+| moderate | 0 | 0 | 0 |
 | minor | 0 | 0 | 0 |
 
 ## 2. Violations by rule
 
 | Rule | Impact | Pages | Instances | What it is |
 |---|---|---|---|---|
-| region | moderate | 1 | 5 | All page content should be contained by landmarks |
-| heading-order | moderate | 1 | 1 | Heading levels should only increase by one |
-| landmark-one-main | moderate | 1 | 1 | Document should have one main landmark |
 
 ## 3. Worst pages
 
-- **https://nursegulf.pages.dev/forms/** — score 14 — heading-order(1), landmark-one-main(1), region(5)
+- **https://nursegulf.pages.dev/interview/taiba-hospital/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/royale-hayat-hospital/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/baheya/** — score 0 — 
-- **https://nursegulf.pages.dev/documents/** — score 0 — 
 - **https://nursegulf.pages.dev/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/taiba-hospital/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/al-nas/** — score 0 — 
+- **https://nursegulf.pages.dev/documents/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/dar-al-fouad/** — score 0 — 
+- **https://nursegulf.pages.dev/interview/al-nas/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/general/** — score 0 — 
+- **https://nursegulf.pages.dev/interview/khoula-hospital/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/nizwa-hospital/** — score 0 — 
 
 ## Page facts (language, title, headings)
@@ -41,4 +38,4 @@ Pages audited: **124** (failed to load: 0)
 - invalid html lang: 0
 - no h1: 0 
 - multiple h1: 0 
-- no main landmark: 1
+- no main landmark: 0
