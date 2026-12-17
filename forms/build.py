@@ -279,6 +279,19 @@ def probe_document(doc, st):
         rec['kind'] = prev.get('kind')
     else:
         rec['first'] = classify(rec)
+        # A 200 IS NOT A DOCUMENT. classify() calls any status 200 'ok', and the publisher serves an
+        # HTML interstitial to some automated requests, so the sha comparison below saw a different
+        # body and quarantined the row as "file changed at the publisher". On 17 December that hit
+        # four official Prometric forms, which flapped between quarantined and restored for an hour
+        # with three different hashes recorded for one URL inside twenty minutes, while the same
+        # fetch with the collector's own user-agent returned the recorded bytes every time. kind
+        # already says the body is not a PDF; this is the place that has to use it.
+        # It also repairs the clearing patch above: because a 200 is always 'ok', an interstitial
+        # popped a note that was true and set a quarantine in the same sweep, so the rows went
+        # 20 -> 7 -> 0 for the wrong reason. 'blocked' keeps the row's copy, writes an honest note,
+        # and stops the adoption count resetting on every fetch.
+        if rec['first'] == 'ok' and rec.get('kind') != 'pdf':
+            rec['first'] = 'blocked'
     if rec['first'] in ('dead', 'ok') and rec['first'] != 'ok':
         pass
     # second probe for anything that would quarantine a row
