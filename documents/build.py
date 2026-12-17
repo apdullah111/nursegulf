@@ -197,6 +197,35 @@ def is_challenge(rec):
     return False
 
 
+INTERSTITIAL_WORDING = (
+    'verify you are a human', 'are you a robot', 'request blocked', 'access denied',
+    'captcha', 'unusual traffic', 'checking your browser', 'enable javascript and cookies',
+)
+
+
+def blocked_note(rec):
+    """What was actually seen, so a human can triage a blocked row without re-running the fetch.
+
+    The word 'blocked' alone is untriageable: it cannot separate an interstitial from a PDF served
+    with the wrong content-type from a redirect that landed on a landing page, and the next reader
+    either ignores it or re-fetches blind. 17 December 2026: four official Prometric forms were
+    quarantined as "file changed at the publisher" because any 200 was treated as a document - and
+    this program, the one documents-recheck.yml actually runs, never had the fix that forms/build.py
+    was given. This is the copy that decides what the served page shows.
+    """
+    ct = rec.get('ct') or 'no content-type'
+    head = (rec.get('head') or '').strip()
+    first = ' '.join(head[:40].split()) if head else 'no body'
+    hit = next((w for w in INTERSTITIAL_WORDING if w in head), None)
+    if hit:
+        why = 'matched "%s"' % hit
+    elif rec.get('kind') == 'pdf':
+        why = 'body sniffs as a PDF but the probe did not return ok'
+    else:
+        why = 'no known interstitial wording'
+    return 'blocked: %s, first bytes "%s", %s' % (ct, first, why)
+
+
 def probe_document(doc, st):
     """Conditional fetch, with the second probe the jobs feed uses before it believes a death."""
     url = doc['url']
@@ -215,6 +244,15 @@ def probe_document(doc, st):
         rec['kind'] = prev.get('kind')
     else:
         rec['first'] = classify(rec)
+        # A 200 IS NOT A DOCUMENT. classify() calls any status 200 'ok', and a publisher that serves
+        # an HTML interstitial to an automated request makes the sha comparison below read a
+        # different body as a new edition - which is how four official Prometric forms were
+        # quarantined as "file changed at the publisher" on 17 December without having changed.
+        # kind already says the body is not a PDF; this is the place that has to use it. 'blocked'
+        # keeps the row's copy, writes an honest note, and stops the adoption count resetting on
+        # every fetch.
+        if rec['first'] == 'ok' and rec.get('kind') != 'pdf':
+            rec['first'] = 'blocked'
     if rec['first'] in ('dead', 'ok') and rec['first'] != 'ok':
         pass
     # second probe for anything that would quarantine a row
@@ -503,6 +541,15 @@ def stage_emit():
         if first in ('ok', 'dead'):
             s.pop('last_probe_note', None)
             s.pop('blocked_at', None)
+            # A ROW THAT IS OK MUST NOT CARRY THE MARKS OF A QUARANTINE. These two are written on
+            # the "file changed at the publisher" path and nothing cleared them when the row came
+            # back ok: on 17 December the four Prometric rows read status ok beside
+            # changed_at 11:46:38Z and quarantined_file, so a check reading the state saw a
+            # quarantine and a reader reading it saw a contradiction. documents/log.jsonl keeps the
+            # history; the row keeps only what is true now.
+            if first == 'ok':
+                s.pop('changed_at', None)
+                s.pop('quarantined_file', None)
 
         if first == 'ok' and r.get('sha256'):
             new = r['sha256']
@@ -563,7 +610,7 @@ def stage_emit():
                 s['missing_at'] = ts
         elif first in ('blocked',):
             s['blocked_at'] = ts
-            s['last_probe_note'] = 'blocked'
+            s['last_probe_note'] = blocked_note(r)
             s['fail_count'] = s.get('fail_count', 0) + 1
             if s.get('status') in (None, 'pending'):
                 s['status'] = 'unverified'
