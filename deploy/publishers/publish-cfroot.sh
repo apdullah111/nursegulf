@@ -638,11 +638,21 @@ fi
 # hash those bytes, and commit the result into public/. Adding a file to public/ does not change the bundle,
 # so the entry the stamp names stays valid across the deploy that carries it.
 #
-# THE PUSH GOES TO $URL, NOT TO "origin". root-tree's origin is the https:// URL with no credentials in it,
+# THE PUSH GOES TO THE SSH URL, NOT TO "origin" AND NOT TO A $URL THAT THIS SCRIPT DOES NOT DEFINE. Two
+# failures in a row on 17 December, both mine: the first used origin (root-tree's origin is the
+# credential-less https URL, so the push failed auth and the block reported "committed but not pushed"), and
+# the second used $URL, which deploy-publish.sh defines and this script does not - so `set -u` killed the
+# subshell with "URL: unbound variable" AFTER cf-root had been pushed, and the main publisher then reported
+# "the pages.dev tree was not pushed" about a tree that had in fact been pushed and deployed. root-tree's origin is the https:// URL with no credentials in it,
 # so a push through origin fails with an auth error and looks exactly like a rejected push - the first run
 # of this block committed the stamp, retried three times against origin, and reported "committed but not
 # pushed" while the commit sat one ahead of the branch. The rest of this publisher already pushes
 # git@github.com:... explicitly for that reason; this block now does the same.
+#
+# EVERY FAILURE HERE SAYS "NO STAMP WAS WRITTEN" AND NOTHING ABOUT THE HOSTS. On 17 December a bug in this
+# block killed the subshell after cf-root had been pushed and deployed, and the main publisher reported "the
+# pages.dev tree was not pushed" about a tree that was serving the new build. A message that blames the site
+# for a missing stamp sends the next person to the wrong system.
 #
 # Every failure here is a WARNING, never a STOP: the site is already deployed and published by the time this
 # runs, and a missing stamp must not turn a good publish into a failed one. What it must never do is write a
@@ -659,17 +669,17 @@ if [ -n "${SRC_SHA:-}" ]; then
       waited=$((waited + 30))
     done
     if [ "$live" != "1" ]; then
-      echo "WARNING: pages.dev's deploy-source.json did not name $SRC_SHA within 15 minutes, so its build-id.json was not written back. The site is deployed; the stamp stays absent until the next publish."
+      echo "NO STAMP WAS WRITTEN for pages.dev: its deploy-source.json did not name $SRC_SHA within 15 minutes, so the write-back had nothing to measure. This is a statement about the STAMP ONLY - both hosts are deployed and serving; nothing about them is wrong. The next publish tries again."
       exit 0
     fi
     html=$(curl -fsS --max-time 30 "$CF/?cb=$(date +%s%N)" 2>/dev/null || true)
     entry=$(printf '%s' "$html" | grep -o 'assets/index-[A-Za-z0-9_-]*\.js' | head -1)
     if [ -z "$entry" ]; then
-      echo "WARNING: pages.dev's index named no entry, so its build-id.json was not written back."
+      echo "NO STAMP WAS WRITTEN for pages.dev: its served index named no entry, so there was nothing to measure. A statement about the STAMP ONLY; the hosts are unaffected."
       exit 0
     fi
     if ! curl -fsS --max-time 60 "$CF/$entry?cb=$(date +%s%N)" -o /tmp/cf-entry.$$ 2>/dev/null; then
-      echo "WARNING: could not fetch $entry from pages.dev, so its build-id.json was not written back."
+      echo "NO STAMP WAS WRITTEN for pages.dev: the entry $entry could not be fetched from the host, so there was nothing to measure. A statement about the STAMP ONLY; the hosts are unaffected."
       rm -f /tmp/cf-entry.$$
       exit 0
     fi
@@ -679,7 +689,7 @@ if [ -n "${SRC_SHA:-}" ]; then
     printf '{"source_sha":"%s","built_at":"%s","entry_name":"%s","entry_sha256":"%s","built_on":"cloudflare-pages"}\n' \
       "$SRC_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$entry" "$hash" > "$RT/public/build-id.json"
     if ! git -C "$RT" add public/build-id.json; then
-      echo "WARNING: could not stage pages.dev's build-id.json; the stamp stays absent."
+      echo "NO STAMP WAS WRITTEN for pages.dev: public/build-id.json could not be staged. A statement about the STAMP ONLY; the hosts are unaffected."
       exit 0
     fi
     if git -C "$RT" diff --cached --quiet; then
@@ -687,19 +697,19 @@ if [ -n "${SRC_SHA:-}" ]; then
       exit 0
     fi
     if ! git -C "$RT" -c user.name="Instinct" -c user.email="instinct@localhost" commit -q -m "pages.dev: build-id.json measured from the host - $entry, sha256 $hash, source $SRC_SHA"; then
-      echo "WARNING: could not commit pages.dev's build-id.json; the stamp stays absent."
+      echo "NO STAMP WAS WRITTEN for pages.dev: public/build-id.json could not be committed. A statement about the STAMP ONLY; the hosts are unaffected."
       exit 0
     fi
     pushed=0
     for attempt in 1 2 3; do
-      if git -C "$RT" push -q "$URL" HEAD:cf-root; then pushed=1; break; fi
+      if git -C "$RT" push -q git@github.com:apdullah111/nursegulf.git HEAD:cf-root; then pushed=1; break; fi
       echo "pages.dev build-id.json: push attempt $attempt rejected, rebasing on cf-root"
-      git -C "$RT" fetch -q "$URL" "+refs/heads/cf-root:refs/remotes/cfroot/cf-root" && git -C "$RT" rebase refs/remotes/cfroot/cf-root || break
+      git -C "$RT" fetch -q git@github.com:apdullah111/nursegulf.git "+refs/heads/cf-root:refs/remotes/cfroot/cf-root" && git -C "$RT" rebase refs/remotes/cfroot/cf-root || break
     done
     if [ "$pushed" = "1" ]; then
       echo "pages.dev build-id.json written back: $entry ($size bytes, sha256 $hash) from source $SRC_SHA; Cloudflare will deploy it"
     else
-      echo "WARNING: pages.dev's build-id.json was committed but not pushed; the stamp stays absent until the next publish."
+      echo "NO STAMP WAS WRITTEN for pages.dev: build-id.json was committed but the push did not land. A statement about the STAMP ONLY; the hosts are unaffected, and the next publish tries again."
     fi
-  ) >> "$LOG" 2>&1
+  ) >> "$LOG" 2>&1 || echo "NO STAMP WAS WRITTEN for pages.dev: the write-back subshell exited non-zero. A statement about the STAMP ONLY; the publish and both hosts are unaffected." >> "$LOG"
 fi

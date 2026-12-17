@@ -214,6 +214,86 @@ rm -f /tmp/ci-body.$$ /tmp/ci-head.$$
 # nothing about this one.
 if [ "$ci_conclusion" != "success" ]; then
   SRCGIT=$(cd "$(dirname "$DIST")" && pwd)
+  green=$(curl -sS --max-time 20 -H 'Accept: application/vnd.github+json' "$API" 2>/dev/null | python3 -c '
+import json, sys
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    raise SystemExit
+for r in d.get("workflow_runs", []):
+    if (r.get("name") == "build and smoke" and r.get("status") == "completed"
+            and r.get("conclusion") == "success"):
+        print(r.get("head_sha", ""))
+' 2>/dev/null | sort -u | head -20)
+  if [ -n "$green" ]; then
+    # WHY THIS IS A BUILD-INPUT COMPARISON AND NOT A TREE COMPARISON. Until 17 December this escape asked
+    # whether a green run's TREE was identical to this tip's tree, and it could never answer yes for a tip
+    # whose only change was a file the build does not read. The a11y sweep commits a11y/*.json and pushes
+    # with the workflow's own GITHUB_TOKEN, and A PUSH MADE WITH A WORKFLOW'S OWN GITHUB_TOKEN CREATES NO
+    # WORKFLOW RUNS - so every such tip is born untested, its tree differs from the last green commit by
+    # exactly those files, and the publish was impossible rather than merely unproven. That is the shape
+    # of a gate that can never open, and a gate that can never open is the one somebody eventually
+    # bypasses. So the question is the one that matters: does this tip differ from a tested commit in
+    # anything the build READS? The classifier is scripts/ownership.mjs (the roles reconcile-orphans.py
+    # already trusts) plus the bundle-input prefixes, so the authority is the ownership rule and not a
+    # list invented here. It fails CLOSED: no classifier, no escape.
+    OWNED=$(node "$SRCGIT/scripts/ownership.mjs" --paths protect-plain 2>/dev/null; node "$SRCGIT/scripts/ownership.mjs" --paths 'carry!' 2>/dev/null)
+    if [ ! -f "$SRCGIT/scripts/ownership.mjs" ] || [ -z "$OWNED" ]; then
+      echo "STOPPED: the ownership rule that says which paths the build reads is unavailable or answered nothing, so this gate cannot tell a tested tree from an untested one." >&2
+      echo "         A gate that opens when its classifier breaks is worse than one that blocks. Nothing committed, nothing pushed." >&2
+      exit 1
+    fi
+    echo "== ci gate: no run on $SRC itself; looking for a green run whose diff from this tip touches no build input"
+    for cand in $green; do
+      [ "$cand" = "$SRC" ] && continue
+      git -C "$SRCGIT" cat-file -e "${cand}^{commit}" 2>/dev/null \
+        || git -C "$SRCGIT" fetch -q --no-tags origin "$cand" 2>/dev/null \
+        || { echo "  ci gate: green run on ${cand:0:10} is not in this clone and would not fetch"; continue; }
+      verdict=$(python3 - "$SRCGIT" "$cand" "$SRC" "$OWNED" <<'CLASSIFY' 2>/dev/null
+import subprocess, sys
+repo, cand, src, owned_blob = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+owned = {l.strip() for l in owned_blob.splitlines() if l.strip()}
+BUNDLE_INPUTS = ('src/', 'public/', 'bank-input/', 'scripts/', 'forms/', 'documents/', 'jobs/',
+                 'courses/', 'scholarships/', 'events/', 'cv/', 'index.html', 'package.json',
+                 'package-lock.json', 'vite.config', 'postcss.config', 'tsconfig')
+def is_input(p):
+    if p in owned:
+        return True
+    return any(p == b or p.startswith(b) for b in BUNDLE_INPUTS)
+out = subprocess.run(['git', '-C', repo, 'diff', '--name-only', cand, src], capture_output=True, text=True)
+if out.returncode != 0:
+    print('ERROR')
+    raise SystemExit
+paths = [p for p in out.stdout.splitlines() if p.strip()]
+if not paths:
+    print('IDENTICAL')
+    raise SystemExit
+inputs = [p for p in paths if is_input(p)]
+if inputs:
+    print('REJECT ' + ' '.join(inputs[:6]))
+    raise SystemExit
+print('ACCEPT ' + ' '.join(paths[:8]) + (' ...' if len(paths) > 8 else ''))
+CLASSIFY
+)
+      case "$verdict" in
+        IDENTICAL)
+          echo "== ci gate: build and smoke on $cand is success and its tree is identical to this one - the tree was tested"
+          ci_conclusion=success; break ;;
+        ACCEPT*)
+          echo "== ci gate: build and smoke on $cand is success, and its diff from $SRC touches no build input - the build input was tested"
+          echo "     differing paths: ${verdict#ACCEPT }"
+          echo "     none of them is a build input, per scripts/ownership.mjs (protect-plain, carry!) and the bundle-input prefixes"
+          ci_conclusion=success; break ;;
+        REJECT*)
+          echo "  ci gate: green run on ${cand:0:10} differs in build inputs: ${verdict#REJECT }" ;;
+        *)
+          echo "  ci gate: could not compare ${cand:0:10} with $SRC (${verdict:-no answer})" ;;
+      esac
+    done
+  fi
+fi
+if [ "$ci_conclusion" != "success" ]; then
+  SRCGIT=$(cd "$(dirname "$DIST")" && pwd)
   built_tree=$(git -C "$SRCGIT" rev-parse "${SRC}^{tree}" 2>/dev/null || true)
   green=$(curl -sS --max-time 20 -H 'Accept: application/vnd.github+json' "$API" 2>/dev/null | python3 -c '
 import json, sys
