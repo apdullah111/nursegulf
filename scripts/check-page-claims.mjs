@@ -12,14 +12,23 @@
 //
 //   node scripts/check-page-claims.mjs dist/forms/index.html dist/documents/index.html
 //   node scripts/check-page-claims.mjs --now=2026-12-15T13:00:00Z dist/forms/index.html   (testing)
+//   node scripts/check-page-claims.mjs --stamp-is-render-time dist/documents/index.html   (asserts absence)
+//
+// --stamp-is-render-time is for a page whose stamp is deliberately NOT in the built bytes: it is
+// printed from the manifest in the browser, because a stamp baked at build time is contradicted by
+// the page's own state file as soon as the sweep runs again. For such a page this check asserts the
+// absence rather than skipping the question - a stamp reappearing in the built HTML is a regression
+// back to a baked number, and it goes red here.
 
 import fs from 'node:fs';
 
 const args = process.argv.slice(2);
 let nowArg = null;
+let renderTime = false;
 const files = [];
 for (const a of args) {
   if (a.startsWith('--now=')) nowArg = a.slice(6);
+  else if (a === '--stamp-is-render-time') renderTime = true;
   else files.push(a);
 }
 const now = nowArg ? new Date(nowArg) : new Date();
@@ -47,6 +56,17 @@ let failed = false;
 for (const f of files) {
   if (!fs.existsSync(f)) { console.log(`SKIP ${f} - not built`); continue; }
   const body = text(fs.readFileSync(f, 'utf8'));
+
+  if (renderTime) {
+    const baked = [...body.matchAll(STAMP)];
+    if (baked.length) {
+      for (const m of baked) console.error(`FAIL ${f} is marked render-time but its built HTML carries the stamp "${m[0]}" - that number is baked at build time and the sweep will contradict it`);
+      failed = true;
+      continue;
+    }
+    console.log(`OK   ${f} - stamp is render-time: the built HTML carries none, which is what this page requires`);
+    continue;
+  }
 
   const promises = [];
   for (const m of body.matchAll(CADENCE)) {
