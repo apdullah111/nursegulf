@@ -44,7 +44,7 @@ forms/manifest.json                    main    carry!,protect
 forms/state.json                       main    carry!,protect
 forms/log.jsonl                        main    carry,protect
 forms/files                            main    carry,protect,dir
-forms/build.py                         main    carry!,mirror,protect
+forms/build.py                         source  mirror
 scholarships/refresh.py                main    carry!,mirror,protect
 cv/req-*.json                          main    carry,protect
 jobs                                   main    protect,dir
