@@ -971,6 +971,46 @@ else
   echo "WARNING: the site is published and both hosts agree, but the refresh dispatch did not push. The five-hourly cron still runs it." >&2
 fi
 
+# ---- build-id.json, verified as a THIRD READING on both hosts ---------------------------------------
+# The stamp exists so nobody has to take a report's word for what a host serves, and until now the only
+# thing that checked it was me, by hand, on the afternoon it was written. A gate that exists only on the
+# day it was written is the defect this whole day was about. So it runs here, on every publish, and its
+# three parts are printed whether they pass or fail:
+#   1 source_sha - the stamp names the commit THIS publish pushed
+#   2 entry      - the entry it names is served right now, with a javascript content type
+#   3 entry hash - those bytes hash to entry_sha256
+# Parts 2 and 3 passing while 1 fails is the shape that hid the defect for an hour: pages.dev served
+# github.io's stamp, so it described a real file that this host did not have. One verdict would have said
+# "healthy"; three parts say which question failed.
+#
+# It is a WARNING and not a STOP, deliberately: the site is already published and agreeing by now, and a
+# stop here would mark a good publish failed without unpublishing anything. But it is not silence either -
+# the failing parts are printed and named, and pages.dev gets a bounded wait because its stamp arrives
+# with the write-back's own deploy, which is a second Cloudflare build.
+BID_RESULT=""
+for _bid_host in "https://apdullah111.github.io/nursegulf" "https://nursegulf.pages.dev"; do
+  _bid_ok=0
+  _bid_out=""
+  _bid_tries=1
+  case "$_bid_host" in *pages.dev*) _bid_tries=12 ;; esac   # 12 x 30s = 6 minutes for the second deploy
+  for _bid_i in $(seq 1 "$_bid_tries"); do
+    _bid_out=$(node "$SRC_TREE/scripts/check-build-id.mjs" --host "$_bid_host" --expect "$SRC" 2>&1) && { _bid_ok=1; break; }
+    [ "$_bid_i" -lt "$_bid_tries" ] && sleep 30
+  done
+  printf '%s\n' "$_bid_out" | sed 's/^/  build-id: /'
+  if [ "$_bid_ok" = "1" ]; then
+    BID_RESULT="$BID_RESULT $_bid_host=pass"
+  else
+    BID_RESULT="$BID_RESULT $_bid_host=FAIL"
+  fi
+done
+case "$BID_RESULT" in
+  *FAIL*)
+    echo "WARNING: build-id.json did not verify on:$BID_RESULT - the site is published and both hosts agree, and the failing parts are printed above. A missing or wrong stamp is not a failed publish, but it is not a pass either, and the next publish will print it again until it is fixed." >&2 ;;
+  *)
+    echo "== build-id.json verified on both hosts: source $SRC, the named entry served, its bytes hashed to entry_sha256" ;;
+esac
+
 # ---- the publish's own stamp, last ---------------------------------------------------------------
 # publish.publish is stamped with the instant this publish wrote into feeds-refresh.trigger, not the
 # shell's clock at the end, so the record is the publish's own and a slow publish cannot look fresher
