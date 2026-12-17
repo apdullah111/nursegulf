@@ -608,12 +608,26 @@ def stage_emit():
     for d in cat['documents']:
         if not d.get('link_only'):
             continue
+        # A link row is checked by the same probe as every other row; it simply has no copy here.
+        # last_verified follows the probe that produced the result, exactly as it does for a
+        # mirrored row: the probe's own timestamp when this sweep reached the file (a 304 is a
+        # check - the publisher confirmed the file is unchanged), the previous date when it did
+        # not, and nothing when there is no previous date. today() was wrong in both directions:
+        # it re-dated every link row on a bare emit with no probe behind it, and it stamped a date
+        # on a row whose fetch had just failed. On 17 December the probe recorded ok for eight of
+        # the nine and neterr for us-tx-bon-cbc-fp, and all nine printed 17 Dec.
+        lr = (probe.get('documents') or {}).get(d['url']) or {}
+        ls = st['documents'].setdefault(d['url'], {})
+        if lr.get('first') == 'ok':
+            ls['last_verified'] = vts
+        ls.setdefault('first_seen', today())
+        link_verified = ls.get('last_verified')
         entries.append(dict(
             id=d['id'], pathway=d['pathway'], step=d['step'], step_title=d['step_title'],
             group=d.get('group'), group_idx=d.get('group_idx'), group_source=d.get('group_source'),
             title=d['title'], title_page=d.get('title_page'), format='link', url=d['url'],
             publishing_page=d.get('publishing_page'), sha256=None, bytes=None, content_type=None,
-            first_seen=today(), last_verified=today(), previous_sha256=None, status='link',
+            first_seen=ls['first_seen'], last_verified=link_verified, previous_sha256=None, status='link',
             superseded=bool(d.get('superseded')), edition=d.get('edition'), tls=None,
             download=None, note=d.get('note') or '', country=d.get('country'),
             purpose=d.get('purpose'), authority=d.get('authority'), version=d.get('version'),
@@ -654,6 +668,17 @@ def stage_emit():
         elif e['sha256']:
             seen[e['sha256']] = e
     entries = [e for e in entries if not e.pop('_dup', False)]
+
+    # A row may only carry this sweep's date if this sweep actually reached it. This is the check
+    # that would have caught the link rows printing today() whatever the probe had said.
+    for e in entries:
+        if e.get('last_verified') and str(e['last_verified'])[:10] == str(vts)[:10]:
+            r = (probe.get('documents') or {}).get(e['url']) or {}
+            if r.get('first') != 'ok':
+                raise SystemExit(
+                    "documents/build.py: %s carries this sweep's date (%s) but the probe did not "
+                    "reach it (%r, status %r)" % (e['id'], e['last_verified'], r.get('first'),
+                                                   r.get('status')))
 
     # assertions before anything is written
     ids = [e['id'] for e in entries]
