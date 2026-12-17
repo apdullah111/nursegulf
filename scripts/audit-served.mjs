@@ -256,6 +256,18 @@ if (existsSync(manPath)) {
                                  the note says how old that is;
        absent                  - a manifest written before the field existed: cross-check it below,
                                  and fail if the state cannot supply a mirror stamp to check it with. */
+  /* The mirror stamp is read on EVERY path, not only where a manifest without probe_source lands.
+     A guard behind a door is a guard that will be found open: while probe_source was present the
+     audit accepted the manifest's own date and never consulted state at all, so a state that had
+     silently lost last_mirror - a renamed field, a missing file, an empty documents map - passed
+     quietly, and the loud failure sat in a branch most manifests never reach. Read it once here and
+     fail when it is absent, whatever the manifest says about its own date. */
+  const mirrors = docs.map((d) => state.documents[d.url] && state.documents[d.url].last_mirror).filter(Boolean).sort();
+  if (docs.length && !mirrors.length) {
+    hardFail('forms manifest cannot be dated: forms/state.json carries no last_mirror stamp',
+      `${docs.length} document(s) in the manifest, ${Object.keys(state.documents || {}).length} in state`
+      + (man.probe_at ? `, manifest probe_at ${man.probe_at}` : ', and the manifest carries no probe_at either'));
+  }
   if (man.probe_source === 'probe') {
     /* nothing to note: the sweep time is this run's own probe */
   } else if (man.probe_source && man.probe_at) {
@@ -265,16 +277,9 @@ if (existsSync(manPath)) {
   } else {
     /* A manifest that does not say where its date came from can only be checked against what this
        tree did, and that check has to be able to fail. It read state's last_probe until 16 December,
-       which the mirror stage writes (when a file was last FETCHED, not probed), and it skipped the
-       whole comparison when the field was absent - so a renamed field, a missing state file or an
-       empty documents map produced a green line out of an absent input. Both are fixed: the field it
-       reads is last_mirror, and a state that supplies no mirror stamp at all is a hard failure. */
-    const mirrors = docs.map((d) => state.documents[d.url] && state.documents[d.url].last_mirror).filter(Boolean).sort();
-    if (!mirrors.length) {
-      hardFail('forms manifest cannot be dated: forms/state.json carries no last_mirror stamp',
-        `${docs.length} document(s) in the manifest, ${Object.keys(state.documents || {}).length} in state`
-        + (man.probe_at ? `, manifest probe_at ${man.probe_at}` : ', and the manifest carries no probe_at either'));
-    } else if (man.probe_at) {
+       which the mirror stage writes (when a file was last FETCHED, not probed). The field it reads
+       is last_mirror, and the absence of a mirror stamp is now a hard failure above, on every path. */
+    if (man.probe_at) {
       const newest = mirrors[mirrors.length - 1];
       if (man.probe_at < newest) {
         hardFail('forms manifest probe_at predates the newest mirror in its own state', `manifest ${man.probe_at} < state ${newest}`);
