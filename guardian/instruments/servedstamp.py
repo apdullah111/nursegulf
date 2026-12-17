@@ -121,7 +121,17 @@ def _refresh(repo, ref):
 
 
 def served_root(repo, ref):
-    """The directory this branch serves from: the one that carries its deploy stamp or build record."""
+    """The directory this branch serves from: the one that carries its deploy stamp or build record.
+
+    THE SAME DISTINCTION APPLIES TO EVERY FILE A CHECK READS FROM A HOST, not only to the stamps.
+    17 December 2026: /documents/state.json answers 200 on github.io and 404 on pages.dev, and it is
+    not a defect on either - github.io serves main's REPO ROOT, so the collector's record at
+    documents/state.json is published as a side effect, while pages.dev serves cf-root's public/ and
+    that file sits outside it. So a check that reads a served file must name the host it read, and
+    must not treat one host's 200 as proof that both serve it. Two consequences worth stating: a
+    missing file on one host is evidence about the served root before it is evidence about the file,
+    and a file found on one host only cannot be used to corroborate the other.
+    """
     for root in ROOTS:
         if (blob(repo, ref, root + 'deploy-source.json') is not None
                 or blob(repo, ref, root + 'build-id.json') is not None):
