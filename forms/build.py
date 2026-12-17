@@ -254,6 +254,34 @@ def classify(rec):
     return 'other'
 
 
+INTERSTITIAL_WORDING = (
+    'verify you are a human', 'are you a robot', 'request blocked', 'access denied',
+    'captcha', 'unusual traffic', 'checking your browser', 'enable javascript and cookies',
+)
+
+
+def blocked_note(rec):
+    """What was actually seen, so a human can triage a blocked row without re-running the fetch.
+
+    The word 'blocked' alone is untriageable: it cannot separate an interstitial from a PDF served
+    with the wrong content-type from a redirect that landed on a landing page, and the next reader
+    either ignores it or re-fetches blind. 17 December 2026: four official Prometric forms were
+    quarantined as "file changed at the publisher" because any 200 was treated as a document; the
+    fix makes those blocked, and this is what makes the word useful.
+    """
+    ct = rec.get('ct') or 'no content-type'
+    head = (rec.get('head') or '').strip()
+    first = ' '.join(head[:40].split()) if head else 'no body'
+    hit = next((w for w in INTERSTITIAL_WORDING if w in head), None)
+    if hit:
+        why = 'matched "%s"' % hit
+    elif rec.get('kind') == 'pdf':
+        why = 'body sniffs as a PDF but the probe did not return ok'
+    else:
+        why = 'no known interstitial wording'
+    return 'blocked: %s, first bytes "%s", %s' % (ct, first, why)
+
+
 def is_challenge(rec):
     if rec.get('status') == 403 and rec.get('kind') == 'html':
         t = (rec.get('head') or '')
@@ -700,7 +728,7 @@ def stage_emit():
                 s['missing_at'] = ts
         elif first in ('blocked',):
             s['blocked_at'] = ts
-            s['last_probe_note'] = 'blocked'
+            s['last_probe_note'] = blocked_note(r)
             s['fail_count'] = s.get('fail_count', 0) + 1
             if s.get('status') in (None, 'pending'):
                 s['status'] = 'unverified'
