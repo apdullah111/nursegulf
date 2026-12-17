@@ -410,7 +410,7 @@ function authBundleReady(): boolean {
   }
 }
 
-function waitForAuthBundle(): Promise<void> {
+export function waitForAuthBundle(): Promise<void> {
   if (authBundleReady()) return Promise.resolve();
   if (authWait) return authWait;
   authWait = new Promise<void>((resolve) => {
@@ -514,7 +514,18 @@ export function ensureKey(item: Item): Promise<boolean> {
   if (keyLoaded.has(item.id)) {
     /* Re-apply on every ask: this object may be a rebuild of one that already had the key. */
     const held = keyCache.get(item.id);
-    if (held) applyKey(item, held);
+    if (held) {
+      const wasMissing = keyMissing(item);
+      applyKey(item, held);
+      /* A key that lands from memory has to be announced like one that lands from the network.
+         Without this, a screen that asked a rebuilt item was filled in silently: the results screen
+         of a finished mock drew the twenty questions of the paper, the bank was replaced under it a
+         few seconds later, the new objects were filled from the cache, and the screen kept the
+         verdicts it had computed against an empty key - so a paper that was marked perfectly said
+         its answer keys never arrived. One round: the second ask finds the item already keyed and
+         says nothing, which is what stops the loop. */
+      if (wasMissing && !keyMissing(item)) keyListeners.forEach((fn) => fn());
+    }
     return Promise.resolve(true);
   }
   const started = keyPending.get(item.id);
@@ -934,6 +945,16 @@ function pseudoRandom(seed: number, key: string) {
 // ---------------------------------------------------------------- answers
 
 export type Answer = number | number[] | null;
+
+/** Nothing was picked: no answer at all, or a set-type answer holding no pick. A candidate who
+ *  selects an option and then clears it has answered nothing, and a screen that counts that as an
+ *  answer is describing a pick that is not there. */
+export function answerIsBlank(a: Answer): boolean {
+  if (a === null || a === undefined) return true;
+  if (typeof a === 'number') return !(a >= 0);
+  if (!Array.isArray(a)) return true;
+  return !a.some((x) => typeof x === 'number' && x >= 0);
+}
 
 export function emptyAnswer(item: Item): Answer {
   switch (item.itemType) {

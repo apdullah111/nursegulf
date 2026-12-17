@@ -9,8 +9,11 @@ import {
   IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots, IconInfoCircle,
 } from '@tabler/icons-react';
 import { ensureKey, hasSession, keyAuthRefused } from './bank';
+import { checkAttemptSession, SessionVerdict } from './session';
+import { StartGateCard } from './StartGate';
+import { openAccountCard } from './accountCard';
 import { useItemKeys } from './keys';
-import { Answer, Bank, emptyAnswer, getSataRule, highlightAsked, isCorrect, Item, keyIsPending, keyMissing, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
+import { Answer, Bank, answerIsBlank, emptyAnswer, getSataRule, highlightAsked, isCorrect, Item, keyIsPending, keyMissing, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
 import { pickExamSet } from './examSet';
 import { oneMemberPerFamily } from './families';
 import type { ExamResult, ExamState } from './Exam';
@@ -481,17 +484,6 @@ function LockedLabel({ children, lockedText }: any) {
   return useSignedOut() ? <>{lockedText}</> : <>{children}</>;
 }
 
-/* One way into the account card, shared by every entry point: the nav, the answer gate and the
-   primary button on a practice item. Signed out, that button used to sit disabled while its label
-   promised "Sign in to answer", so the one path from wanting to answer a question to having an
-   account dead-ended on a press that did nothing. */
-function openAccountCard(mode: 'signin' | 'signup') {
-  const a = (window as any).NurseGulfAuth;
-  if (a && a.open) { a.open(mode); return; }
-  const load = (window as any).__ngLoadAuth;
-  if (load) load().then(() => { const b = (window as any).NurseGulfAuth; if (b && b.open) b.open(mode); });
-}
-
 function AnswerGate() {
   const signedOut = useSignedOut();
   if (!signedOut) return null;
@@ -602,6 +594,9 @@ export function App() {
     return parsePath().name === 'mock' && loadedByReload() ? e : null;
   });
   const [result, setResult] = useState<ExamResult | null>(() => readResult());
+  /* Why the last Start did not open a paper: no account, or an account whose session has ended. It
+     is rendered next to the control that was pressed, by the page that owns that control. */
+  const [startGate, setStartGate] = useState<Exclude<SessionVerdict, 'ok'> | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
   const [motion, setMotion] = useMotionPref();
   // the courses section only exists on the site once its data files do: a nav item leading to an
@@ -671,9 +666,14 @@ export function App() {
   }, [go]);
 
   /** resume is deliberate: the candidate picks the attempt back up from the mock screen */
-  const resumeExam = useCallback(() => {
+  const resumeExam = useCallback(async () => {
     const saved = readExam();
     if (!saved) return;
+    /* The same check a fresh paper gets: resuming on a session that has ended spends the time that
+       was left on a paper nothing can mark. */
+    setStartGate(null);
+    const verdict = await checkAttemptSession();
+    if (verdict !== 'ok') { setStartGate(verdict); return; }
     const now = Date.now();
     // The confirm promises they resume where they stopped, so the clock is rebuilt from the time
     // they had left. An attempt paused past its old deadline still resumes with the time it had.
@@ -688,7 +688,6 @@ export function App() {
       breakRemainingMs: undefined,
     });
   }, []);
-
   // Back leaves the exam instead of trapping him in it. A dialog on the back button is the trap,
   // so the attempt is kept and the mock screen offers it back to him when he wants it.
   useEffect(() => {
@@ -1061,6 +1060,14 @@ export function App() {
           const items = r.itemIds.map((id) => bank.items.find((i) => i.id === id)).filter(Boolean) as Item[];
           const arrived = await Promise.all(items.map(async (it) => (await ensureKey(it)) || (await ensureKey(it))));
           const graded = items.filter((_, k) => arrived[k]);
+          /* Why a key did not arrive, recorded with the result so the result screen can say it. A
+             session that ended is a different thing from a key that was asked for and did not come
+             back: the first is the reader's to fix with one sign-in, the second is ours. Recorded
+             here, at submit, so it survives the reload and the sign-in that follow. */
+          const keyGap: ExamResult['keyGap'] = graded.length === items.length
+            ? undefined
+            : (keyAuthRefused() || !hasSession() ? 'session' : 'keys');
+          const rec: ExamResult = keyGap ? { ...r, keyGap } : r;
           const okOf = (it: Item) => isCorrect(it, r.answers[it.id] ?? null);
           const score = graded.filter(okOf).length;
           const record: Store = {
@@ -1080,8 +1087,8 @@ export function App() {
           });
           record.mistakes = mistakes;
           setStore(record);
-          writeResult(r);
-          setResult(r);
+          writeResult(rec);
+          setResult(rec);
           go('results');
         }}
         onExit={() => {
@@ -1101,7 +1108,14 @@ export function App() {
   const sections = trackSections(track);
   const counts = sectionCounts(bank, track);
 
-  const startExam = (rawList: Item[], title: string, minutes: number) => {
+  const startExam = async (rawList: Item[], title: string, minutes: number) => {
+    /* A paper that cannot be marked is not a paper. One check before the clock starts, so a session
+       that has already ended asks for a sign-in here instead of handing in twenty unmarkable
+       questions twelve minutes later. The account layer's click gate covers a visitor who has no
+       account at all; this covers the session that exists on the page and no longer answers. */
+    setStartGate(null);
+    const verdict = await checkAttemptSession();
+    if (verdict !== 'ok') { setStartGate(verdict); return; }
     // Hard gate: an exam may only contain items from its own track, and the SNLE track is
     // four-option MCQ only. This runs after every caller, so no pin, collection or case
     // study can put a bowtie, matrix, cloze or case item into the SNLE shell.
@@ -1179,13 +1193,13 @@ export function App() {
           go={go}
         />;
       case 'cases':
-        return <Cases bank={bank} track={track} go={go} startExam={startExam} pace={spec.paceMinutes} loading={!bankWhole && bank.cases.length === 0 && !itemsError} />;
+        return <Cases bank={bank} track={track} go={go} startExam={startExam} pace={spec.paceMinutes} loading={!bankWhole && bank.cases.length === 0 && !itemsError} startGate={startGate} clearStartGate={() => setStartGate(null)} />;
       case 'mock':
-        return <Mock bank={bank} track={track} startExam={startExam} go={go} counts={counts} resume={readExam()} resumeExam={resumeExam} />;
+        return <Mock bank={bank} track={track} startExam={startExam} go={go} counts={counts} resume={readExam()} resumeExam={resumeExam} startGate={startGate} clearStartGate={() => setStartGate(null)} />;
       case 'progress':
-        return <Analytics bank={bank} store={store} go={go} startExam={startExam} account={auth.phase === 'in' && auth.ready} pending={auth.phase === 'in' && (auth.state === 'loading' || auth.state === 'idle')} />;
+        return <Analytics bank={bank} store={store} go={go} startExam={startExam} account={auth.phase === 'in' && auth.ready} pending={auth.phase === 'in' && (auth.state === 'loading' || auth.state === 'idle')} startGate={startGate} clearStartGate={() => setStartGate(null)} />;
       case 'mistakes':
-        return <Mistakes bank={bank} track={track} store={store} startExam={startExam} go={go} />;
+        return <Mistakes bank={bank} track={track} store={store} startExam={startExam} go={go} startGate={startGate} clearStartGate={() => setStartGate(null)} />;
       case 'plan':
         return <Plan onGo={(n) => go(n)} />;
       case 'pathways':
@@ -2222,7 +2236,7 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
    because a flat draw put some section outside its band on one run in three. */
 const GULF_WEIGHTS = SECTIONS.filter((s: SectionMeta) => s.track === 'gulf').map((s: SectionMeta) => ({ id: s.id, weight: s.weight }));
 
-export function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
+export function Mock({ bank, track, startExam, go, counts, resume, resumeExam, startGate, clearStartGate }: any) {
   const spec = SPECS[track as TrackId];
   /* The account line below is for a reader who has no account. A signed-in reader was being told
      that sitting a mock needs one, which is false for the person reading it. */
@@ -2298,6 +2312,9 @@ export function Mock({ bank, track, startExam, go, counts, resume, resumeExam }:
           <p className="sub" style={{ margin: '8px 0 0' }}>Sitting a mock needs an account. It is free, and it is what keeps your score and your progress.</p>
         ) : null}
       </div>
+
+      {/* The refusal sits directly above the cards, at the control that was pressed. */}
+      <StartGateCard kind={startGate} onClear={clearStartGate} />
 
       {resume && (
         <div className="card pad resume" style={{ marginBottom: 18 }}>
@@ -2401,7 +2418,7 @@ export function Mock({ bank, track, startExam, go, counts, resume, resumeExam }:
 
 // ------------------------------------------------------------------ cases
 
-function Cases({ bank, track, go, startExam, pace, loading }: any) {
+function Cases({ bank, track, go, startExam, pace, loading, startGate, clearStartGate }: any) {
   // Each track keeps its own case library: a Gulf visitor sees the Gulf sets, an NCLEX visitor the
   // NCLEX ones. The sets are written to different step counts, so the line under the title is
   // worked out from the sets actually on screen rather than hard-coded.
@@ -2452,6 +2469,7 @@ function Cases({ bank, track, go, startExam, pace, loading }: any) {
         <p className="sub">{active.stem}</p>
         {startExam && active.items.length > 0 && (
           <div style={{ margin: '0 0 18px' }}>
+            <StartGateCard kind={startGate} onClear={clearStartGate} />
             <button
               className="btn p"
               data-gate=""
@@ -2501,7 +2519,7 @@ function Cases({ bank, track, go, startExam, pace, loading }: any) {
 
 // ------------------------------------------------------------------ mistakes
 
-function Mistakes({ bank, track, store, startExam, go }: any) {
+function Mistakes({ bank, track, store, startExam, go, startGate, clearStartGate }: any) {
   const rows = Object.entries(store.mistakes || {})
     .map(([id, m]: any) => ({ it: bank.items.find((i: Item) => i.id === id) as Item | undefined, m }))
     .filter((r: any) => r.it && r.it.track === track && (r.m.days || []).length < 2)
@@ -2528,6 +2546,8 @@ function Mistakes({ bank, track, store, startExam, go }: any) {
     <>
       <h1 style={{ marginBottom: 8 }}>Mistakes</h1>
       <p className="sub">Every item you have answered wrong on this track.</p>
+
+      <StartGateCard kind={startGate} onClear={clearStartGate} />
 
       {count === 0 ? (
         <Empty
@@ -2627,6 +2647,17 @@ function Results({ bank, result, go, loading, failed, onRetry }: any) {
      says it is marking rather than printing a total that will change under the reader's eyes. */
   const marking = rows.some((r) => r.it && keyMissing(r.it) && keyIsPending(r.it.id));
   const pct = Math.round((score / Math.max(1, marked)) * 100);
+  /* Three states that used to read as one. A reader who answered nothing, a reader whose session
+     ended mid-paper, and a reader whose keys genuinely did not arrive all met the same sentence -
+     "No question in this attempt could be marked." - and only the first of those is about them.
+     Answer state is read before key state, in the same order the review counts it. */
+  const answered = rows.filter((r) => r.it && !answerIsBlank(r.a)).length;
+  const blankPaper = answered === 0;
+  /* Why nothing could be marked, when nothing could. Recorded at submit; a result stored before that
+     was recorded falls back to what the page can see now, which is whether there is an account here
+     to read the keys with. */
+  const sessionEnded = result.keyGap === 'session';
+  const needsSignIn = unmarked > 0 && !hasSession();
   const secs = Math.round((result.finishedAt - result.startedAt) / 1000);
   // never let a short attempt call itself a full simulation, even from an older saved result
   const honestTitle = /full simulation/i.test(result.title) && rows.length < SPECS[result.track as TrackId].minItems
@@ -2698,19 +2729,52 @@ function Results({ bank, result, go, loading, failed, onRetry }: any) {
         <div className="score-ring">
           {/* The dial is a score. With nothing marked there is no score, so it is not drawn: the
               card keeps the sentence and the buttons and states no number at all, and while the keys
-              are still arriving it states nothing rather than a zero. */}
-          {!marking && marked > 0 && <Ring value={pct} label="score" size={150} />}
+              are still arriving it states nothing rather than a zero. A paper nobody answered has no
+              score either: 0% is a verdict on answers that were never given. */}
+          {!marking && marked > 0 && !blankPaper && <Ring value={pct} label="score" size={150} />}
           <div className="score-meta">
             {marking ? (
               <>
                 <b>Marking your answers…</b>
                 <span>The score appears when every question has been marked.</span>
               </>
+            ) : sessionEnded ? (
+              /* The session ended, so the keys were never readable. This is the sentence a signed-out
+                 reader must meet instead of "No question in this attempt could be marked": the
+                 paper was fine, the account was not, and one sign-in puts it right. */
+              <>
+                <b>Your session ended, so this paper could not be marked.</b>
+                <span>
+                  You were signed out during the attempt, and the answer keys are read with your account. Nothing here is your
+                  answers being marked wrong, and nothing in this attempt counts against you. Sign in and sit the paper again.
+                </span>
+              </>
+            ) : blankPaper ? (
+              /* Nobody answered anything. That is a fact about the attempt, not a marking failure,
+                 and saying so is the whole of what this screen knows. */
+              <>
+                <b>You did not answer any question in this attempt.</b>
+                <span>
+                  {marked > 0
+                    ? `All ${marked} questions were left blank, so there is no score to give. A blank scores as incorrect.`
+                    : 'Nothing was picked, so there was nothing to mark. The answer keys for this paper did not arrive either.'}
+                </span>
+              </>
             ) : marked === 0 ? (
-              /* Nothing was marked, so there is no score to state and no denominator to state it
-                 against: "0 of 0 correct" reads as a score of zero, and the sentence about what was
-                 left out has no marked question to be left out of. */
-              <b>No question in this attempt could be marked.</b>
+              needsSignIn ? (
+                <>
+                  <b>Sign in to have this paper marked.</b>
+                  <span>
+                    The answer keys are read with your account, and this browser is signed out, so nothing can be marked here.
+                    This is not your answers being marked wrong.
+                  </span>
+                </>
+              ) : (
+                <>
+                  <b>The answer keys for this paper did not arrive, so nothing could be marked.</b>
+                  <span>This is not your answers being marked wrong, and nothing in this attempt counts against you. Try the paper again.</span>
+                </>
+              )
             ) : (
               <>
                 <b>{score} of {marked} correct</b>
@@ -2720,16 +2784,26 @@ function Results({ bank, result, go, loading, failed, onRetry }: any) {
                     {unmarked === 1 ? ' is' : ' are'} left out of the score.
                   </span>
                 )}
+                {unmarked > 0 && sessionEnded && (
+                  <span>Your session ended during the attempt, so their keys could not be read. This is not your answers being marked wrong.</span>
+                )}
               </>
             )}
             {/* A paper with nothing marked has no verdict, so it gets neither sentence; a paper
-                still being marked has no verdict yet, so it gets neither sentence either. */}
-            {!marking && marked > 0 && (
+                still being marked has no verdict yet, so it gets neither sentence either. A paper
+                nobody answered has no verdict to give: 0 of 20 is a fact, and a pass line drawn
+                over answers that were never given is not. */}
+            {!marking && marked > 0 && !blankPaper && (
               <span>{pct >= 70 ? 'At or above the usual pass line.' : 'Below the usual pass line. Review the wrong answers below.'}</span>
             )}
           </div>
         </div>
         <div className="actions" style={{ margin: 0 }}>
+          {/* The one thing a reader can do about a paper that could not be marked because the
+              session ended, put where the other next steps are. */}
+          {(sessionEnded || (needsSignIn && marked === 0)) && (
+            <button className="btn p" data-auth-open="" onClick={() => openAccountCard('signin')}>Sign in</button>
+          )}
           <button className="btn p" onClick={() => go('mock')}>Another mock</button>
           <button
             className="btn s"

@@ -50,6 +50,11 @@ export type ExamResult = {
   deadline?: number;
   /** the time the clock was given, for a run that ended by timeout */
   limitMs?: number;
+  /** Why at least one question came back without a key, when one did. A session that ended is a
+      different thing from a key that was asked for and did not arrive: the reader can act on the
+      first and not on the second, and the result screen says which it was. Recorded at submit, so
+      it survives a reload and a later sign-in. */
+  keyGap?: 'session' | 'keys';
 };
 
 const fmt = (ms: number) => {
