@@ -1,6 +1,10 @@
 #!/bin/bash
-# The forms floor: starts forms-recheck.yml when the five-hourly sweep has not landed, so the collector
-# runs on the one path that has ever worked.
+# The forms floor: starts forms-recheck.yml when the sweep has not landed, so the collector runs on the
+# one path that has ever worked. The cadence it enforces is five hours, read from the liveness stamp's
+# cadence_minutes and compared strictly, but that is the gate and not what the cron delivers: measured
+# on 17 December, forms-recheck's own cron produced eight scheduled runs in its whole history, 5h30m to
+# 36h58m apart, about 1.5 a day against 4.8 asked for. This floor, on the push trigger, is what makes
+# the sweep five-hourly; the cron alone never has.
 #
 # Why a dispatch and not a cron: on 14 December every scheduled workflow in this repo stopped at 09:04Z
 # and stayed stopped for ten hours, and when the cron was restored at 1f557fd the very next slot,

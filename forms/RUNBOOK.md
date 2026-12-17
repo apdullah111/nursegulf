@@ -238,49 +238,50 @@ That decides the question in one direction and leaves the other open:
 The note under the tables used to say, unconditionally, that the files are re-checked every five
 hours. On 14 December the scheduler stopped for ten hours and the page went on promising it, while
 the stamp read `last sweep 14 Dec 2026` and could not tell a sweep five minutes old from one fourteen
-hours old. `build.py` now does both halves properly:
+hours old. The sentence was then removed, restored, removed again and restored again by hand that
+day: three hand-edits, three wrong pages. The sentence is not the defect. The process was.
 
-- the stamp carries a UTC time as well as a date;
-- the five-hour sentence is printed only while the previous completed read is within
-  `PROMISE_HOURS` plus `PROMISE_SLACK_HOURS` of the read this run made. Otherwise the note names the
-  last completed check with its UTC time and claims no cadence at all.
+So the page now makes no cadence claim at all. `build.py` writes no interval anywhere: the note under
+the tables says what the re-check is ("Files are re-checked with conditional requests ..."), the
+stamp says when the last sweep was, in UTC, and each row says the day that file was last read. A
+reader is told facts and asked to draw no conclusion about how often we come back, which is the only
+honest shape while the cron delivers about 1.5 runs a day against the five its expression asks for
+(see The floor, below).
 
-One hour of slack is deliberate. The cron fires at minute 23 and GitHub starts scheduled runs minutes
-late, and the real gap on 14 December was five hours and twenty-eight seconds; a zero-tolerance rule
-would have called a kept promise broken, which is how a warning turns into wallpaper.
+What keeps a claim from coming back is not this document. It is `scripts/check-page-claims.mjs`,
+which the smoke workflow runs against the BUILT pages, where the copy and the prerendered stamp meet:
 
-`prev_read_at` is the newest `last_verified` in `state.json` as loaded, before the run overwrites it.
-It is written into `manifest.json` so the decision can be read without reading the code.
+    node scripts/check-page-claims.mjs dist/forms/index.html
+    node scripts/check-page-claims.mjs --stamp-is-render-time dist/documents/index.html
 
-Prove both states before you trust it. No network and no fabricated probe are needed, because with no
-`cache/probe.json` the emit falls back to the recorded probe dates:
+It parses any "every N hours" claim out of the built text and fails the run when the stamp cannot
+support it. `/documents/` prints its stamp from the manifest in the browser, so for that page the
+check asserts the ABSENCE of a stamp in the bytes, and a stamp reappearing there is a regression to a
+number baked at build time.
+
+To prove the page is clean by hand, build it and assert the phrase is absent:
 
     cd forms
-    cp state.json /tmp/state.keep.json
-    python3 - <<'EOF'
-    import json
-    s = json.load(open('state.json'))
-    for v in s['documents'].values():
-        v['last_verified'] = '2026-12-01T00:00:00+00:00'
-    json.dump(s, open('state.json','w'))
-    EOF
     python3 build.py emit
-    grep -c 'Files are re-checked every five hours' index.html   # expect 0
-    grep -o 'The last completed re-check of these files was on [^.]*\.' index.html
-    cp /tmp/state.keep.json state.json
-    python3 build.py emit
-    grep -c 'Files are re-checked every five hours' index.html   # expect 1
-    git checkout -- index.html manifest.json state.json
+    ! grep -q 're-checked every five hours' index.html   # expect no match
+    grep -o 'last sweep [^<]*' index.html                # the stamp a reader sees
 
-A run that only ever shows one of the two states has not tested this. The same sentence still appears
-in `documents/build.py` and on `/documents/`, and in the built `assets/Documents-*.js` chunks, which
-have not been given the same treatment.
+There is no second state to test. The sentence has no conditional path any more: it is not written at
+all, so a test that walked the "promise kept" branch would pass by never reaching the code it claims
+to check, which is the failure this section exists to prevent.
 
 ## The floor
 
 `scripts/dispatch-forms-floor.sh` starts `forms-recheck.yml` when the sweep has not landed, on the
 path that actually fired on 14 December. It is the same shape as `scripts/dispatch-feeds-floor.sh`,
 with guards that one does not need.
+
+What the schedule actually delivers, measured on 17 December: `forms-recheck.yml`'s cron asks for
+five-hourly and produced eight scheduled runs in its whole history, 5h30m to 36h58m apart, about 1.5 a
+day against 4.8 asked for. `floors.yml`'s own hourly cron is no better: four fires in twenty-three
+hours against twenty-four due. The dispatch rides the push trigger, which is the only element with
+delivery behind it, and the gate is the cadence itself, so a sweep goes at the first push after the
+last success passes `cadence_minutes`.
 
 - It asks whether anything has started since the last success, not how old the data is. A run of
   `forms-recheck.yml` created after `last_success` is an attempt. No attempt, and an age past the
