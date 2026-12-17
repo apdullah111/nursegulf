@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { InHouseNote, PracticeCredit, practiceCreditOf } from './practiceCredit';
-import { Answer, Item, bowtieBuckets, isCorrect, keyIsPending, keyMissing, matrixColumns, matrixRows } from './bank';
+import { Answer, Item, answerIsBlank, bowtieBuckets, isCorrect, keyIsPending, keyMissing, matrixColumns, matrixRows } from './bank';
 import { ItemView } from './ItemView';
 import { useItemKeys } from './keys';
 
@@ -97,7 +97,7 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
         /* A set-type answer that holds no picks is the same state as a blank one: a candidate who
            selects an option and then clears it has answered nothing, and the screen must not explain
            a pick that is not there. */
-        const blank = a === null || a === undefined || (Array.isArray(a) && pickedIdx(a).length === 0);
+        const blank = answerIsBlank(a);
         const unknown = keyMissing(it);
         /* asked for and not answered yet is a third thing again, and not a failure */
         return { it, a, ok, skipped: blank, unknown, pending: unknown && keyIsPending(it.id) };
@@ -105,14 +105,17 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
     [items, answers, arrivedKeys],
   );
 
-  /* Four groups, because there are four states: a question whose key never arrived was not marked,
-     and counting it under "Wrong" would contradict the item, which says "Not marked". It takes
-     precedence over blank and wrong, because that is what its own verdict says. */
+  /* Four groups, because there are four states, and the answer state is read first.
+     A blank is skipped whether or not its key arrived: what the candidate did is the fact, and the
+     key is ours. Counting it the other way round put every unanswered question under "Not marked"
+     whenever its key was missing, which turned "nobody answered anything" and "the session ended"
+     into a statement about marking. A question that was answered and whose key never came back is
+     the one that is not marked, and that is what "Not marked" now holds. */
   const pending = rows.filter((r) => r.pending);
-  const unmarked = rows.filter((r) => r.unknown && !r.pending);
-  const wrong = rows.filter((r) => !r.unknown && !r.ok && !r.skipped);
-  const skipped = rows.filter((r) => !r.unknown && r.skipped);
-  const right = rows.filter((r) => !r.unknown && r.ok);
+  const skipped = rows.filter((r) => !r.pending && r.skipped);
+  const unmarked = rows.filter((r) => !r.pending && !r.skipped && r.unknown);
+  const wrong = rows.filter((r) => !r.pending && !r.skipped && !r.unknown && !r.ok);
+  const right = rows.filter((r) => !r.pending && !r.skipped && !r.unknown && r.ok);
   /* While a key is in flight the counts are not known, so only the total is shown: "Wrong 0" beside
      a question that has not been marked yet is the same lie as "0 of 0 correct". */
   const anyPending = pending.length > 0;
@@ -185,7 +188,7 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
             : filter === 'skipped'
               ? 'Nothing skipped in this attempt.'
               : filter === 'unmarked'
-                ? 'Every question in this attempt was marked.'
+                ? 'Every question you answered was marked.'
                 : 'Nothing correct in this attempt.'}
         </p>
       ) : (
@@ -196,7 +199,7 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
             </button>
             <span className="rv-count">
               Question&nbsp;<b>{pos + 1}</b>&nbsp;of {order.length}
-              {row && <span className={'pill ' + (row.unknown ? 'a' : row.ok ? 'g' : row.skipped ? 'a' : 'r')} style={{ marginLeft: 10 }}>{row.pending ? 'Checking' : row.unknown ? 'Not marked' : row.ok ? 'Correct' : row.skipped ? 'Skipped' : 'Wrong'}</span>}
+              {row && <span className={'pill ' + (row.skipped ? 'a' : row.unknown ? 'a' : row.ok ? 'g' : 'r')} style={{ marginLeft: 10 }}>{row.pending ? 'Checking' : row.skipped ? 'Skipped' : row.unknown ? 'Not marked' : row.ok ? 'Correct' : 'Wrong'}</span>}
             </span>
             <button className="rv-step" onClick={() => goTo(pos + 1)} disabled={pos >= order.length - 1} aria-label="Next question">
               Next ›
@@ -207,9 +210,9 @@ export function Review({ items, answers, title }: { items: Item[]; answers: Reco
             {order.map((r, k) => (
               <button
                 key={r.it.id}
-                className={'rv-chip' + (k === pos ? ' cur' : '') + (r.unknown ? ' sk' : r.ok ? ' ok' : r.skipped ? ' sk' : ' bad')}
+                className={'rv-chip' + (k === pos ? ' cur' : '') + (r.skipped ? ' sk' : r.unknown ? ' sk' : r.ok ? ' ok' : ' bad')}
                 onClick={() => goTo(k)}
-                title={r.pending ? 'Checking' : r.unknown ? 'Not marked' : r.ok ? 'Correct' : r.skipped ? 'Skipped' : 'Wrong'}
+                title={r.pending ? 'Checking' : r.skipped ? 'Skipped' : r.unknown ? 'Not marked' : r.ok ? 'Correct' : 'Wrong'}
               >
                 {k + 1}
               </button>
@@ -239,11 +242,17 @@ function ReviewItem({ row, n, total, title }: { row: Row; n: number; total: numb
 
   return (
     <div className="rv-body">
-      <div className={'rv-verdict ' + (unknown ? 'sk' : ok ? 'ok' : skipped ? 'sk' : 'bad')}>
+      <div className={'rv-verdict ' + (skipped ? 'sk' : unknown ? 'sk' : ok ? 'ok' : 'bad')}>
         {pending ? (
           <b>This question is still being checked. The answer key has not come back yet.</b>
+        ) : skipped && unknown ? (
+          /* Blank and keyless: the candidate's act comes first, and the missing key is still said,
+             because the row is not graded either. */
+          <b>You left this question blank, and its answer key did not arrive. A blank scores as incorrect.</b>
         ) : unknown ? (
           <b>The answer key for this question did not arrive, so it is not marked. This is not your answer being marked wrong.</b>
+        ) : skipped ? (
+          <b>You left this question blank. A blank scores as incorrect.</b>
         ) : ok ? (
           <b>You answered this one correctly.</b>
         ) : skipped ? (

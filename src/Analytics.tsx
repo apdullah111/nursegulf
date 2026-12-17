@@ -15,6 +15,7 @@ import React, { useMemo } from 'react';
 import type { Bank, Item } from './bank';
 import { BANDS, computeAnalytics } from './analytics';
 import type { Store } from './progress';
+import { StartGateCard } from './StartGate';
 import { progressSource, snapshotOf } from './progress';
 import { CountUp, Gauge, GrowBar, MOTION, Reveal, Sweep, useInView, useReducedMotion } from './analytics-motion';
 import './analytics.css';
@@ -24,8 +25,8 @@ type Go = (route: string, arg?: string) => void;
 const pct = (v: number | null) => (v === null ? null : Math.round(v * 100));
 
 export function Analytics({
-  bank, store, go, startExam, account, pending,
-}: { bank: Bank; store: Store; go: Go; startExam: (items: Item[], title: string, minutes: number) => void; account?: boolean; pending?: boolean }) {
+  bank, store, go, startExam, account, pending, startGate, clearStartGate,
+}: { bank: Bank; store: Store; go: Go; startExam: (items: Item[], title: string, minutes: number) => void; account?: boolean; pending?: boolean; startGate?: any; clearStartGate?: () => void }) {
   const track = store.track;
   const snap = useMemo(() => snapshotOf(store), [store]);
   const a = useMemo(() => computeAnalytics(snap, bank.items || [], track), [snap, bank.items, track]);
@@ -208,6 +209,7 @@ export function Analytics({
               <button className="ana-link" disabled={!drillItems.length} onClick={() => startExam(drillItems, 'Weak topics drill', Math.max(10, Math.round(drillItems.length * 1.2)))}>
                 Drill these {drillItems.length} items
               </button>
+              <StartGateCard kind={startGate} onClear={clearStartGate} />
             </>
           )}
         </Reveal>
