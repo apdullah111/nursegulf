@@ -228,6 +228,19 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
                 : bad ? 'Your answer, incorrect'
                 : '')
               : '';
+            /* THE NAME CARRIES THE OPTION FIRST AND THEN THE VERDICT. Until 17 December the verdict
+               went into aria-label on its own, and an aria-label REPLACES the name the wrapping label
+               would have given - so a screen reader announced "Correct answer, your answer" and never
+               the option it belonged to. The option text was still a sibling inside the same label,
+               which is why a sighted reader saw everything and only the assistive path lost it. Found
+               on 17 December by reading the computed name on a signed-in canary; the a11y sweep
+               reports 0 violations on these pages because this is a naming quality, not a rule.
+               Order matters: what you are on, then how it scored. With nothing to say the attribute
+               is absent and the label's own text names the control, exactly as before. */
+            const letter = letters ? String.fromCharCode(65 + i) : String(i + 1);
+            const spoken = [verdict ? verdict.charAt(0).toLowerCase() + verdict.slice(1) : '', mark]
+              .filter(Boolean).join(', ');
+            const optionName = spoken ? letter + '. ' + opt + ', ' + spoken : undefined;
             return (
               <li key={i}>
                 <label
@@ -244,7 +257,7 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
                     name={item.id}
                     checked={sel}
                     disabled={disabled}
-                    aria-label={verdict || undefined}
+                    aria-label={optionName}
                     onChange={() => set(i)}
                   />
                   <span className="iv-n">{letters ? String.fromCharCode(65 + i) : i + 1}.</span>

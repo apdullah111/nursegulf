@@ -84,6 +84,8 @@ start_workflow() {
 }
 CADENCE_MIN=${CADENCE_MIN:-}
 RETRY_MIN=${RETRY_MIN:-30}
+BLIND_MIN=${BLIND_MIN:-60}
+BLIND_MARKER=${BLIND_MARKER:-/tmp/nursegulf-forms-floor-blind.json}
 DRY_RUN=${DRY_RUN:-0}
 LIVE=state/liveness/forms-recheck.recheck.json
 STAMP=state/liveness/forms-floor.json
@@ -197,9 +199,38 @@ if [ "$has_runs" = "yes" ]; then
   fi
 fi
 
+# One blind dispatch per BLIND_MIN. The marker is local on purpose: the evidence a floor normally
+# leaves is a stamp on main, and on an unreadable API the floor does not know enough to write one.
+blind_dispatch_allowed() {
+  [ -f "$BLIND_MARKER" ] || return 0
+  at=$(jq -r '.at // 0' "$BLIND_MARKER" 2>/dev/null)
+  [ -n "$at" ] || return 0
+  last_epoch=$(date -u -d "$at" +%s 2>/dev/null) || return 0
+  [ -z "$last_epoch" ] && return 0
+  age=$(( ( $(date -u +%s) - last_epoch ) / 60 ))
+  if [ "$age" -lt "$BLIND_MIN" ]; then
+    echo "blind dispatch withheld: the last one was ${age}m ago, inside the ${BLIND_MIN}m window" >&2
+    return 1
+  fi
+  return 0
+}
 dispatch=false
+blind=false
 if [ "$has_runs" != "yes" ]; then
   decision=api-unreadable
+  # main's ruling, 17 December 2026: WHEN THE API IS UNREADABLE, PREFER A BLIND DISPATCH OVER A
+  # STALE COLLECTOR. A duplicate run is cheap and idempotent - the collector re-emits state.json and
+  # nothing downstream counts runs - while a collector that has not run for hours is a silent failure
+  # with a label on the page and nothing announcing it. Between a duplicate and a silent failure, take
+  # the duplicate.
+  #
+  # Bounded so it cannot become a run storm: only once the age has passed cadence plus BLIND_MIN, and
+  # at most once per BLIND_MIN, so the worst case is one extra run an hour while the API is dark.
+  if [ "$age_min" -ge $(( CADENCE_MIN + BLIND_MIN )) ] && blind_dispatch_allowed; then
+    decision=stale-blind
+    dispatch=true
+    blind=true
+  fi
 elif [ "$inflight" -gt 0 ]; then
   decision=in-flight
 elif [ "$age_min" -le "$CADENCE_MIN" ]; then
@@ -246,6 +277,10 @@ fi
 started_by=none
 if [ "$dispatch" = "true" ]; then
   line="dispatched $(date -Iseconds) by forms floor ($decision), last success $last, ${age_min}m old"
+  if [ "$blind" = "true" ]; then
+    line="BLIND dispatch $(date -Iseconds) by forms floor: the API was unreadable, so this floor did not know whether a run was already in flight; last completed probe $last, ${age_min}m old, past cadence ${CADENCE_MIN}m plus ${BLIND_MIN}m"
+    blind_reason="api unreadable; age ${age_min}m past cadence ${CADENCE_MIN}m plus ${BLIND_MIN}m"
+  fi
   if [ "$DRY_RUN" = "1" ]; then
     echo "DRY_RUN: would write forms-recheck.trigger: $line"
     if [ -n "${GITHUB_TOKEN:-}" ]; then
@@ -275,10 +310,18 @@ EOF
   fi
 fi
 
+if [ "$blind" = "true" ] && [ "$started_by" != "none" ] && [ "$started_by" != "dispatch-failed" ]; then
+  printf '{"at":"%s","decision":"%s","age_minutes":%s}\n' \
+    "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$decision" "$age_min" > "$BLIND_MARKER"
+  echo "blind dispatch recorded in $BLIND_MARKER - one per ${BLIND_MIN}m at most"
+fi
+
 stamp_json=$(cat <<EOF
 {
  "checked_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
  "decision": "$decision",
+ "blind": ${blind:-false},
+ "blind_reason": "${blind_reason:-}",
  "age_minutes": $age_min,
  "cadence_minutes": $CADENCE_MIN,
  "retry_minutes": $RETRY_MIN,

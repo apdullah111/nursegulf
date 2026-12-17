@@ -197,6 +197,35 @@ def is_challenge(rec):
     return False
 
 
+INTERSTITIAL_WORDING = (
+    'verify you are a human', 'are you a robot', 'request blocked', 'access denied',
+    'captcha', 'unusual traffic', 'checking your browser', 'enable javascript and cookies',
+)
+
+
+def blocked_note(rec):
+    """What was actually seen, so a human can triage a blocked row without re-running the fetch.
+
+    The word 'blocked' alone is untriageable: it cannot separate an interstitial from a PDF served
+    with the wrong content-type from a redirect that landed on a landing page, and the next reader
+    either ignores it or re-fetches blind. 17 December 2026: four official Prometric forms were
+    quarantined as "file changed at the publisher" because any 200 was treated as a document - and
+    this program, the one documents-recheck.yml actually runs, never had the fix that forms/build.py
+    was given. This is the copy that decides what the served page shows.
+    """
+    ct = rec.get('ct') or 'no content-type'
+    head = (rec.get('head') or '').strip()
+    first = ' '.join(head[:40].split()) if head else 'no body'
+    hit = next((w for w in INTERSTITIAL_WORDING if w in head), None)
+    if hit:
+        why = 'matched "%s"' % hit
+    elif rec.get('kind') == 'pdf':
+        why = 'body sniffs as a PDF but the probe did not return ok'
+    else:
+        why = 'no known interstitial wording'
+    return 'blocked: %s, first bytes "%s", %s' % (ct, first, why)
+
+
 def probe_document(doc, st):
     """Conditional fetch, with the second probe the jobs feed uses before it believes a death."""
     url = doc['url']
@@ -215,6 +244,15 @@ def probe_document(doc, st):
         rec['kind'] = prev.get('kind')
     else:
         rec['first'] = classify(rec)
+        # A 200 IS NOT A DOCUMENT. classify() calls any status 200 'ok', and a publisher that serves
+        # an HTML interstitial to an automated request makes the sha comparison below read a
+        # different body as a new edition - which is how four official Prometric forms were
+        # quarantined as "file changed at the publisher" on 17 December without having changed.
+        # kind already says the body is not a PDF; this is the place that has to use it. 'blocked'
+        # keeps the row's copy, writes an honest note, and stops the adoption count resetting on
+        # every fetch.
+        if rec['first'] == 'ok' and rec.get('kind') != 'pdf':
+            rec['first'] = 'blocked'
     if rec['first'] in ('dead', 'ok') and rec['first'] != 'ok':
         pass
     # second probe for anything that would quarantine a row
@@ -292,8 +330,13 @@ def stage_fetch(n):
                 pass
         st['documents'].setdefault(doc['url'], {})
         prev = st['documents'][doc['url']]
-        prev['last_probe'] = now()
-        prev['last_probe_status'] = rec.get('status')
+        # When this file was last MIRRORED, not probed. This field was called last_probe until
+        # 15 December, and /documents/ printed one of these values as its "last sweep" because the
+        # bundle fell back to the newest of them: 65 of 67 rows were last mirrored on 8 December, and
+        # the page dated itself from a single unmirrored row's retry that morning. Nothing may read
+        # it as a probe, and nothing does any more.
+        prev['last_mirror'] = now()
+        prev['last_mirror_status'] = rec.get('status')
         if rec.get('status') == 200 and rec.get('sha256'):
             prev.update(sha256=rec['sha256'], bytes=rec.get('size'), ct=rec.get('ct'),
                         etag=rec.get('etag'), last_modified=rec.get('last_modified'),
@@ -401,10 +444,49 @@ def stage_probe():
             print(f"  probe {r.get('status')} {r.get('first')} {d['title'][:50]}", file=sys.stderr)
 
 
+def sweep_stamp(probe, st):
+    """What the page prints as "last sweep", and which producer that value came from.
+
+    Returns (probe_at, probe_source). The page may only date itself from a probe, and
+    src/probe-sources.json is the one list of provenance values both readers trust - the bundle
+    that bakes the served HTML (scripts/documents-bundle.mjs) and the fetcher that re-reads the
+    manifest in the browser (src/documents.ts). So the manifest has to name its own producer, or a
+    correct value is refused: until 15 December this file wrote no probe_source at all, every
+    manifest it produced failed that rule, and /documents/ fell back to a snapshot baked at build
+    time - printing 12:06 UTC beside a manifest that said 12:07:15.
+
+      'probe'     a probe ran in this emit; this is the time it finished
+      'verified'  no probe this emit; this is the newest verification already in state, which is
+                  when the publisher was last read
+
+    With neither, there is no probe evidence at all: the field is empty and no source is named.
+    The emit's own clock used to fill it, which is how a build came to date a page from the moment
+    it was built - on 13 December the manifest said 2026-12-09T13:03:58Z against a newest probe of
+    2026-12-09T01:13:43Z. A build time is not a sweep.
+    """
+    at = (probe or {}).get('at')
+    if at:
+        return at, 'probe'
+    newest = max(((v or {}).get('last_verified') or ''
+                  for v in ((st or {}).get('documents') or {}).values()), default='')
+    if newest:
+        return newest, 'verified'
+    return '', None
+
+
 def stage_emit():
     """Apply the probe to state, write the files, the manifest and the page. No network."""
     cat = load_json(CATALOG, {})
     st = load_json(STATE, {'documents': {}, 'pages': {}, 'version': 1})
+    # The mirror stamp is renamed, not merely re-documented: `last_probe` was written by the mirror
+    # stage, so a state file that still carries that name is renamed in place here, where the state
+    # file is written. A field named for a probe that holds a mirror attempt is exactly what let
+    # /documents/ print one row's mirror retry as its last sweep on 15 December.
+    for row in st['documents'].values():
+        if 'last_probe' in row:
+            row.setdefault('last_mirror', row.pop('last_probe'))
+        if 'last_probe_status' in row:
+            row.setdefault('last_mirror_status', row.pop('last_probe_status'))
     probe = load_json(os.path.join(CACHE, 'probe.json'), {})
     if st.get('notice_hash') != 2:
         # first run under the normalised hash: re-baseline instead of reporting 21 false changes
@@ -421,10 +503,10 @@ def stage_emit():
     # that produced the result, not the moment this ran. A bare emit after a stale probe must
     # not re-date every row.
     vts = probe.get('at') or ts
-    # What the page prints as "last sweep": the probe's own time when there is one, otherwise the
-    # newest verification already in state. A build with no probe must not claim a sweep it never ran.
-    probe_at = probe.get('at') or max((d.get('last_verified') or '' for d in st['documents'].values()),
-                                      default='') or ts
+    # What the page prints as "last sweep", and which producer wrote it. The two travel together:
+    # a value with no provenance is one both readers must refuse, and a build with no probe must
+    # not claim a sweep it never ran.
+    probe_at, probe_source = sweep_stamp(probe, st)
     age = (datetime.datetime.now(datetime.timezone.utc)
            - datetime.datetime.fromisoformat(vts)).total_seconds() / 3600 if probe.get('at') else None
     if age is not None and age > PROBE_STALE_HOURS:
@@ -437,14 +519,37 @@ def stage_emit():
                            before=before, after=after))
 
     for d in cat['documents']:
-        # a link-only row has no bytes on this site by design; it is appended after this loop
-        if d.get('link_only'):
+        # a link-only row has no bytes on this site by design; it is appended after this loop.
+        # The manifest marks some of them status 'link' with no link_only flag (us-tx-bon-cbc-fp,
+        # us-uscis-g-1055), and those fell through this loop as if they were mirrored rows that had
+        # failed to fetch, so they carried no date and no link-row card. Same row, same rule.
+        if d.get('link_only') or d.get('status') == 'link':
             continue
         u = d['url']
         s = st['documents'].setdefault(u, {})
         r = probe.get('documents', {}).get(u) or {}
         first = r.get('first')
         status = s.get('status', 'pending')
+
+        # A note explains the LAST probe. When the latest probe came back with a definitive answer
+        # from the publisher, the note is describing something that is no longer true and has to go.
+        # It was only ever written, never cleared: on 17 Dec 2026 that left 20 of the 47 /forms/ rows
+        # reading status ok beside a note saying the last probe was refused, and four of those notes
+        # carried text ("content-type text/html, body does not begin with %PDF") that this collector
+        # no longer produces at all, so nothing could ever have removed them. Cleared here, at the one
+        # point every path passes through, so a branch added later cannot leave a stale note behind.
+        if first in ('ok', 'dead'):
+            s.pop('last_probe_note', None)
+            s.pop('blocked_at', None)
+            # A ROW THAT IS OK MUST NOT CARRY THE MARKS OF A QUARANTINE. These two are written on
+            # the "file changed at the publisher" path and nothing cleared them when the row came
+            # back ok: on 17 December the four Prometric rows read status ok beside
+            # changed_at 11:46:38Z and quarantined_file, so a check reading the state saw a
+            # quarantine and a reader reading it saw a contradiction. documents/log.jsonl keeps the
+            # history; the row keeps only what is true now.
+            if first == 'ok':
+                s.pop('changed_at', None)
+                s.pop('quarantined_file', None)
 
         if first == 'ok' and r.get('sha256'):
             new = r['sha256']
@@ -505,7 +610,7 @@ def stage_emit():
                 s['missing_at'] = ts
         elif first in ('blocked',):
             s['blocked_at'] = ts
-            s['last_probe_note'] = 'blocked'
+            s['last_probe_note'] = blocked_note(r)
             s['fail_count'] = s.get('fail_count', 0) + 1
             if s.get('status') in (None, 'pending'):
                 s['status'] = 'unverified'
@@ -562,14 +667,34 @@ def stage_emit():
     # so there is no size, no hash and no verification claim; the row says where the file opens and
     # the card carries that instead of a download that would fail. These are not counted as verified.
     for d in cat['documents']:
-        if not d.get('link_only'):
+        if not (d.get('link_only') or d.get('status') == 'link'):
             continue
+        # A link row is checked by the same probe as every other row; it simply has no copy here.
+        # last_verified follows the probe that produced the result, exactly as it does for a
+        # mirrored row: the probe's own timestamp when this sweep reached the file (a 304 is a
+        # check - the publisher confirmed the file is unchanged), the previous date when it did
+        # not, and nothing when there is no previous date. today() was wrong in both directions:
+        # it re-dated every link row on a bare emit with no probe behind it, and it stamped a date
+        # on a row whose fetch had just failed. On 17 December the probe recorded ok for eight of
+        # the nine and neterr for us-tx-bon-cbc-fp, and all nine printed 17 Dec.
+        lr = (probe.get('documents') or {}).get(d['url']) or {}
+        ls = st['documents'].setdefault(d['url'], {})
+        if lr.get('first') == 'ok':
+            # A link row's date comes from STATE, which the probe maintains - never from the
+            # manifest's own previous value. State is the record of the last time a probe actually
+            # reached this file, which is exactly what "Checked" claims. Reading the emitted
+            # manifest back as input is how the 01:27 defect came round a second time: this sweep
+            # did not reach us-tx-bon-cbc-fp, so it carries no date at all, and it gains one the
+            # first time a probe reaches it. Mirrored rows have always worked this way.
+            ls['last_verified'] = vts
+        ls.setdefault('first_seen', today())
+        link_verified = ls.get('last_verified')
         entries.append(dict(
             id=d['id'], pathway=d['pathway'], step=d['step'], step_title=d['step_title'],
             group=d.get('group'), group_idx=d.get('group_idx'), group_source=d.get('group_source'),
             title=d['title'], title_page=d.get('title_page'), format='link', url=d['url'],
             publishing_page=d.get('publishing_page'), sha256=None, bytes=None, content_type=None,
-            first_seen=today(), last_verified=today(), previous_sha256=None, status='link',
+            first_seen=ls['first_seen'], last_verified=link_verified, previous_sha256=None, status='link',
             superseded=bool(d.get('superseded')), edition=d.get('edition'), tls=None,
             download=None, note=d.get('note') or '', country=d.get('country'),
             purpose=d.get('purpose'), authority=d.get('authority'), version=d.get('version'),
@@ -611,6 +736,28 @@ def stage_emit():
             seen[e['sha256']] = e
     entries = [e for e in entries if not e.pop('_dup', False)]
 
+    # A row may only carry this sweep's stamp if this sweep actually reached it. This is the check
+    # that would have caught the link rows printing today() whatever the probe had said.
+    #
+    # Compare the whole timestamp, never the day. A row verified earlier today and unreachable in a
+    # later sweep keeps that earlier stamp legitimately, and a day-level test fails the build for it
+    # on a completely ordinary run - which is what this assertion did on 17 December at 06:29Z.
+    def _stamp(v):
+        try:
+            return datetime.datetime.fromisoformat(str(v).replace('Z', '+00:00'))
+        except (TypeError, ValueError):
+            return None
+
+    for e in entries:
+        lv = _stamp(e.get('last_verified'))
+        if lv is not None and lv == _stamp(vts):
+            r = (probe.get('documents') or {}).get(e['url']) or {}
+            if r.get('first') != 'ok':
+                raise SystemExit(
+                    "documents/build.py: %s carries this sweep's stamp (%s) but the probe did not "
+                    "reach it (%r, status %r)" % (e['id'], e['last_verified'], r.get('first'),
+                                                   r.get('status')))
+
     # assertions before anything is written
     ids = [e['id'] for e in entries]
     if len(ids) != len(set(ids)):
@@ -618,9 +765,30 @@ def stage_emit():
     bad = [e['id'] for e in entries if e['status'] in ('ok',) and not e['download']]
     if bad:
         raise SystemExit(f'{len(bad)} rows are ok but have no file: {bad[:5]}')
-    missing_meta = [e['id'] for e in entries if not (e['first_seen'] and e['last_verified'])]
+    # A link row the probe has never reached has no date to carry, and that absence is the fact.
+    # Refusing to build left the page stale instead of honest: on 17 December this guard stopped
+    # every emit because us-tx-bon-cbc-fp had twenty-two probe failures and a null first_seen, so
+    # the false date it was meant to catch stayed live. The rule is narrowed, not removed - a link
+    # row the probe DID reach must still carry its date, and a mirrored row with no date is still a
+    # build failure, because those bytes were fetched and a missing date there means something
+    # went wrong rather than something was never known.
+    def _meta_ok(e):
+        # A row with bytes on this site was fetched, so a missing date there means something went
+        # wrong: strict, unchanged. A row we never fetched can honestly claim only the date the
+        # probe produced for it - none at all when the probe has no result (us-tx-bon-cbc-fp has
+        # twenty-two failures), and its check date when the probe did reach it (us-uscis-g-1055
+        # answered 304). first_seen is not claimable for a file we never fetched, so it is not
+        # required here; inventing one would be the same lie in a different column.
+        if e.get('download'):
+            return bool(e['first_seen'] and e['last_verified'])
+        r = (probe.get('documents') or {}).get(e['url']) or {}
+        if r.get('first') != 'ok':
+            return True
+        return bool(e['last_verified'])
+    missing_meta = [e['id'] for e in entries if not _meta_ok(e)]
     if missing_meta:
-        raise SystemExit(f'{len(missing_meta)} rows have no first_seen/last_verified')
+        raise SystemExit(f'{len(missing_meta)} rows have no first_seen/last_verified: '
+                         + ', '.join(missing_meta[:5]))
 
     counts = {}
     for e in entries:
@@ -636,6 +804,9 @@ def stage_emit():
     manifest = dict(
         generated_at=ts,
         probe_at=probe_at,
+        # Which producer wrote probe_at, in the vocabulary src/probe-sources.json accepts. None when
+        # the field is empty: there is no probe behind it, and the page says nothing about a sweep.
+        probe_source=probe_source,
         policy=dict(recheck_hours=5, confirm_sweeps=CONFIRM_SWEEPS,
                     unverified_after=UNVERIFIED_AFTER,
                     changed='removed at once, restored when the new version survives a sweep'),
