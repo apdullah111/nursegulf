@@ -1,8 +1,8 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-17T16:42:32.169Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-17T17:01:01.589Z
 
-Pages audited: **244** (failed to load: 4)
+Pages audited: **248** (failed to load: 0)
 
 ## 1. Violations by impact
 
@@ -40,13 +40,7 @@ Pages audited: **244** (failed to load: 4)
 - multiple h1: 0 
 - no main landmark: 0
 
-## Pages that failed to load
-
-- https://nursegulf.pages.dev/interview/ — Navigation timeout of 30000 ms exceeded
-- https://nursegulf.pages.dev/interview/cleopatra/ — Navigation timeout of 30000 ms exceeded
-- https://nursegulf.pages.dev/interview/magdi-yacoub/ — Navigation timeout of 30000 ms exceeded
-- https://nursegulf.pages.dev/interview/saudi-german/ — Navigation timeout of 30000 ms exceeded
-
 ## What the sweep could not reach
 
-every audited element was revealed before sampling
+5 element(s) on 1 page(s) were still unrevealed at sampling time and were excluded from the contrast count.
+- https://nursegulf.pages.dev/scholarships/
