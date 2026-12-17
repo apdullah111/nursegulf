@@ -105,7 +105,7 @@
    "paths": [
     "scripts/dispatch-forms-floor.sh"
    ],
-   "sha256": "929e18440a2d62b0949088494d1df1ea1252d0bf7649f3cb7f0c81616cfeb353",
+   "sha256": "8efb4368d096245958435e1d8b717649e5ead3907e9aa6f23744d7f9f9c52166",
    "authoritative": "main",
    "authoritative_why": "floors.yml checks out main and runs this file from there, so main's copy is the one that acts; source carries the same bytes because that is where the edits are made. Until 15 December nothing compared the two - the same defect that let three copies of documents/build.py ship the unpatched one, and it cost an hour tonight when a publish carried the runbook but not the script."
   },
@@ -114,7 +114,7 @@
    "paths": [
     "scripts/dispatch-documents-floor.sh"
    ],
-   "sha256": "3620e3649dca92a8505a0d69e3cd9d5a0d2e354a207f6f81d3f987be88d94143",
+   "sha256": "e05ff7d55415a0730fbf8f2dc8a2a9e2eaef0624fa3bc29dc96547003776d201",
    "authoritative": "main",
    "authoritative_why": "same shape as the forms floor: floors.yml runs main's copy, source carries a copy at the same path, and nothing compared them until 15 December."
   },
