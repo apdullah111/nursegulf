@@ -2250,8 +2250,16 @@ function Mock({ bank, track, startExam, go, counts, resume, resumeExam }: any) {
      are in, the same numbers come from the manifest the page already holds; while even that is
      missing the card says it is loading rather than showing a zero. */
   const itemsReady = bank.items.length > 0;
-  const poolCount: number | null = itemsReady ? pool.length
-    : typeof bank.standalone?.[track] === 'number' ? bank.standalone[track] : null;
+  /* The size a card advertises is the bank's own standalone count for the track, read from the
+     manifest the page holds at first paint, and it does not move when the batches land. It used to
+     be the loaded pool, so on a cold load the Gulf half mock said "60 items · 120 min" and became
+     "100 items · 120 min" ten seconds later: a dip in the one number a reader uses to decide
+     whether to start, and a reader who clicked at 60 was handed the longer set. The pool still
+     binds where it must - the short gate below greys a set out when the bank cannot fill it - so
+     nothing that stops an uncompletable set starting is traded away for a steadier card. */
+  const poolCount: number | null = typeof bank.standalone?.[track] === 'number'
+    ? bank.standalone[track]
+    : itemsReady ? pool.length : null;
   const caseScreens: number | null = itemsReady ? (cases[0]?.items.length || 0)
     : bank.casesByTrack?.[track]?.first?.screens ?? null;
   const options = [
