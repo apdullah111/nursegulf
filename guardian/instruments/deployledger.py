@@ -4,9 +4,18 @@
 Appends one line per (host, deploy) to guardian/deploy-ledger.jsonl. Idempotent: a deploy already in
 the ledger is not written twice. Four numbers, four questions, none of them inferable from another:
 
-  deploy-source.json source     the source identity at build time. The right thing to quote for
-                                "what did this deploy build from", and NOT a durable pointer: the
-                                commit may stop existing on the branch after the next rebase.
+  deploy-source.json source     the source identity at build time, and only when the host's served
+                                entry corroborates it. A stamp is a claim the publisher writes; the
+                                entry chunk is an observation. On 17 Dec 2026 github.io served a stamp
+                                declaring b4ff3e053 beside an entry the branch builds, and the stamp
+                                rode with the assets half of a publish while the pages half waited on
+                                a rate limit - a row that quotes a stamp nothing checked is a row that
+                                can put a false provenance into history. So every row now carries the
+                                verdict: CORROBORATED, UNCORROBORATED (the host builds at deploy time
+                                and there is nothing committed to compare against), or DISAGREES, in
+                                which case the source and written_at are withheld and the served
+                                entry is quoted instead. See servedstamp.py.
+  NOT a durable pointer either: the commit may stop existing on the branch after the next rebase.
   origin/cf-root tip            where the branch is NOW, read from a fresh fetch every run. A tip
                                 cached in a clone is a stale tip wearing a number's clothes.
   cv/sets.json built_at         a CONTENT clock - when that file was generated - not a deploy time.
@@ -35,6 +44,7 @@ not guaranteed to persist. That is the same lesson as the asset retention window
 Usage: python3 deployledger.py [--file PATH] [--dry]
 """
 import json, os, re, subprocess, sys, time, urllib.request
+import servedstamp
 
 HOSTS = ('https://nursegulf.pages.dev', 'https://apdullah111.github.io/nursegulf')
 REPO = next((c for c in ('/tmp/ngrepo', '/tmp/guardian') if os.path.isdir(os.path.join(c, '.git'))), '/tmp/ngrepo')
@@ -50,18 +60,24 @@ def get(base, path):
         return x.read().decode('utf-8', 'replace')
 
 
-def probe(base, tip):
-    """One host's deploy record, or a record with the failure named rather than a guessed value."""
+def probe(base, tip, srv, state, line):
+    """One host's deploy record, or a record with the failure named rather than a guessed value.
+
+    The stamp is recorded as a claim, and quoted as provenance only when the served entry
+    corroborates it. A DISAGREES row keeps the claim in source_claim and leaves source empty, so the
+    ledger can never be read later as "this is what was served"."""
     rec = {'at': now, 'host': base}
     rec['cf_root_tip'], rec['cf_root_tip_at'] = tip
-    try:
-        ds = json.loads(get(base, '/deploy-source.json'))
-        rec['source'] = ds.get('source')
-        rec['written_at'] = ds.get('written_at')
-        rec['cf_root_before'] = ds.get('cf_root_before')
-    except Exception as e:
-        rec['source'] = None
-        rec['deploy_source_error'] = str(e)[:80]
+    ds = srv.get('stamp') or {}
+    rec['stamp_verdict'] = state
+    rec['stamp_line'] = line
+    rec['source_claim'] = ds.get('source')
+    rec['written_at_claim'] = ds.get('written_at')
+    rec['cf_root_before'] = ds.get('cf_root_before')
+    rec['source'] = ds.get('source') if state != 'DISAGREES' else None
+    rec['written_at'] = ds.get('written_at') if state != 'DISAGREES' else None
+    if srv.get('error'):
+        rec['deploy_source_error'] = srv['error']
     # the citation, with its own subject when the source branch has been fetched
     if rec.get('source'):
         try:
@@ -74,11 +90,8 @@ def probe(base, tip):
         rec['built_at'] = json.loads(get(base, '/cv/sets.json')).get('built_at')
     except Exception:
         rec['built_at'] = None
-    try:
-        m = re.search(r'assets/(index-[A-Za-z0-9_-]+\.js)', get(base, '/'))
-        rec['entry'] = m.group(1) if m else None
-    except Exception:
-        rec['entry'] = None
+    rec['entry'] = srv.get('entry')
+    rec['entry_sha'] = srv.get('entry_sha')
     try:
         b = json.loads(get(base, '/bank/index.json'))
         rec['items'] = (b.get('totals') or {}).get('gulf', 0) + (b.get('totals') or {}).get('nclex', 0)
@@ -88,14 +101,18 @@ def probe(base, tip):
     return rec
 
 
-# where the branch is now, from a fresh fetch - never from a cached ref. Repo state, so once per run.
-tip = (None, None)
+# where the branches are now, from a fresh fetch - never from a cached ref. Repo state, once per run.
+BRANCH = {'https://nursegulf.pages.dev': 'origin/cf-root',
+          'https://apdullah111.github.io/nursegulf': 'origin/main'}
+tips = {}
 try:
     subprocess.run(['git', '-C', REPO, 'fetch', '-q', '--depth=1', 'origin',
-                    '+refs/heads/cf-root:refs/remotes/origin/cf-root'], capture_output=True, timeout=90)
-    o = subprocess.run(['git', '-C', REPO, 'log', '-1', '--format=%H %cI', 'origin/cf-root'],
-                       capture_output=True, text=True, timeout=30).stdout.strip()
-    tip = tuple(o.split(' ', 1))
+                    '+refs/heads/cf-root:refs/remotes/origin/cf-root',
+                    '+refs/heads/main:refs/remotes/origin/main'], capture_output=True, timeout=90)
+    for b in set(BRANCH.values()):
+        o = subprocess.run(['git', '-C', REPO, 'log', '-1', '--format=%H %cI', b],
+                           capture_output=True, text=True, timeout=30).stdout.strip()
+        tips[b] = tuple(o.split(' ', 1)) if o else (None, None)
 except Exception:
     pass
 
@@ -111,12 +128,22 @@ if os.path.exists(LEDGER):
             pass
 
 for base in HOSTS:
-    rec = probe(base, tip)
+    ref = BRANCH[base]
+    srv = servedstamp.served(base)
+    com = servedstamp.committed(REPO, ref)
+    t = servedstamp.tree(REPO, ref)
+    state, line = servedstamp.verdict(srv, com, t=t)
+    tstate, tline = servedstamp.tree_verdict(t)
+    rec = probe(base, tips.get(ref, (None, None)), srv, state, line)
+    rec['tree_verdict'], rec['tree_line'] = tstate, tline
     key = (rec.get('host'), rec.get('source'), rec.get('written_at'), rec.get('entry'))
     dupe = any((e.get('host'), e.get('source'), e.get('written_at'), e.get('entry')) == key for e in existing)
-    print('deployledger: %-45s source %s written %s | entry %s | items %s | cases %s'
-          % (base, str(rec.get('source'))[:12], rec.get('written_at'), rec.get('entry'),
+    print('deployledger: %-45s source %s written %s | entry %s %s | items %s | cases %s'
+          % (base, (str(rec.get('source'))[:12] if rec.get('source') else 'WITHHELD'),
+             (rec.get('written_at') or 'WITHHELD'), rec.get('entry'), str(rec.get('entry_sha'))[:8],
              rec.get('items'), rec.get('cases')))
+    print('  stamp: %s' % rec['stamp_line'])
+    print('  tree : %s' % rec['tree_line'])
     if dupe:
         print('  already in the ledger (%d line(s)); nothing written' % len(existing))
         continue
@@ -128,4 +155,5 @@ for base in HOSTS:
         f.write(json.dumps(rec, sort_keys=True) + '\n')
     existing.append(rec)
     print('  appended to %s (%d line(s) now)' % (LEDGER, len(existing)))
-print('deployledger: cf-root tip %s at %s' % (str(tip[0])[:8], tip[1]))
+for b in sorted(tips):
+    print('deployledger: %s tip %s at %s' % (b, str(tips[b][0])[:8], tips[b][1]))
