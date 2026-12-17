@@ -236,7 +236,7 @@ BAR_KINDS = ('grade', 'ranking', 'portfolio', 'none_stated', 'unread')
 # whether an application is being accepted, from the funder's own words. open needs an opening
 # statement or a passed opening date plus a closing date in the future; a future closing date alone
 # is not evidence that a window has opened.
-WINDOW_STATES = ('open', 'not_yet_open', 'closed', 'dates_not_verified', 'no_window_published')
+WINDOW_STATES = ('open', 'not_yet_open', 'closed', 'no_window_published', 'dates_not_verified')
 
 # A funding deadline that moves can move inside a week, so a read older than this stops counting
 # as current: the card says how old the check is, the deadline reads as unconfirmed, and the entry
@@ -315,7 +315,7 @@ def lint(feed):
         w = e.get('window_state')
         if w not in WINDOW_STATES:
             bad.append((e['id'], 'has no window_state, or one this file does not know', str(w)))
-        elif w in ('open', 'not_yet_open', 'closed'):
+        elif w in ('open', 'not_yet_open', 'closed', 'no_window_published'):
             if not e.get('window_quote'):
                 bad.append((e['id'], 'claims a window with no quoted sentence', w))
             elif not e.get('window_source'):
@@ -324,10 +324,21 @@ def lint(feed):
                 bad.append((e['id'], 'reads open with no closing date', ''))
             elif w == 'not_yet_open' and not (e.get('window_opens_text') or e.get('window_opens_md')):
                 bad.append((e['id'], 'reads not yet open with no opening day', ''))
+            elif w == 'no_window_published' and not e.get('window_checked'):
+                # claiming a funder publishes no window is a statement about them, and it may only be
+                # made after looking: the row must carry the date its page was read for this.
+                bad.append((e['id'], 'claims the funder publishes no window with no date it was read', ''))
         # an opening quote does not outlive the closing date it was written for: once the stated
         # deadline has passed, the round it opened is over, and a newer round needs its own sentence
         if w == 'open' and (e.get('deadline_date') or '')[:10] and (e.get('deadline_date') or '')[:10] < datetime.date.today().isoformat():
             bad.append((e['id'], 'reads open past its own closing date', e['deadline_date']))
+    # the flag and the evidence must agree: a card that says closed while the row counts as open is
+    # the most damaging contradiction this file can carry.
+    now = datetime.date.today().isoformat()
+    for e in feed['entries']:
+        if bool(e.get('closed')) != is_closed(e, now):
+            bad.append((e['id'], 'closed flag disagrees with its own evidence',
+                        str(e.get('closed'))))
     return bad
 
 
@@ -385,6 +396,12 @@ def main():
         e.update(r)
         if r.get('check_status') in ('verified', 'no_date', 'unparsed'):
             e['source_checked'] = today
+
+    # The closed flag is derived, never stored by hand. A funder's own sentence saying the round is
+    # closed, or a deadline that has passed, is the only evidence that counts - so a row that reads
+    # "Closed for 2027-28" can no longer arrive flagged open and be shown under live scholarships.
+    for e in entries:
+        e['closed'] = is_closed(e, today)
 
     counts = {}
     for e in entries:

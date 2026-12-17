@@ -73,8 +73,14 @@ const shas = new Set(mirror.pairs.filter((p) => p.sha256).flatMap((p) => p.paths
 
 for (const [path, { roles }] of rows) {
   if (roles.some((r) => r.startsWith('mirror'))) {
+    // `mirror:intentional` is the vocabulary for a path that is meant to differ - the parser above
+    // has always accepted the token, but this loop then demanded a sha for it, which a pair that is
+    // MEANT to differ can never have. Declaring the eight carried-file differences on 17 December hit
+    // exactly that: every one of them failed the build with "its mirror-copies entry carries no sha".
+    // The token means what it says: the entry must exist, and no sha is required of it.
+    const plainMirror = roles.some((r) => r === 'mirror' || r === 'mirror?' || r === 'mirror!');
     if (!mirrorPaths.has(path)) fail(`${path}: mirror role, but no scripts/mirror-copies.json entry`);
-    else if (!shas.has(path)) fail(`${path}: mirror role, but its mirror-copies entry carries no sha`);
+    else if (plainMirror && !shas.has(path)) fail(`${path}: mirror role, but its mirror-copies entry carries no sha`);
   }
 }
 for (const p of mirrorPaths) {
