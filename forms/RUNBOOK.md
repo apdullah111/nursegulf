@@ -61,6 +61,22 @@ Every transition is appended to `log.jsonl` and the last 24 appear on the page u
 - **`/forms/` must keep an `index.html`.** A directory holding only a JSON file gets served as JSON,
   which is what happened to `/jobs/`, `/scholarships/`, `/courses/` and `/events/`. The manifest is
   `manifest.json`, a filename, so it can never be mistaken for the directory index.
+- **A stale bootstrap copy lies about what it will restore.** On 16 December the guardian box was
+  wiped, and the local `bootstrap.sh` was an older copy whose MANIFEST did not name `sections.py`,
+  so a manifest patch that was already on the branch looked unapplied and cost time to re-derive.
+  Re-fetch bootstrap from the branch before trusting what it claims to restore; a stale copy reports
+  a restore set it no longer performs, and reports it confidently.
+- **A guard that ages what it ages.** The guardian's host-parity check ages each host's stamp
+  against the clock, and its deliberate-age test therefore reports two failures rather than one:
+  ageing a host ages both of the stamps that host serves. That is the instrument being consistent,
+  not a second fault, and the next reader should not "fix" it into one.
+- **A check that compares two things to each other goes green when both are equally wrong.**
+  `check-feeds-agree` compared the two hosts, so two hosts serving an eight-hour-old feed agreed
+  perfectly and passed; it only caught staleness once it measured each host against the clock. The
+  guardian's parity check had the same blind spot in another shape - a stamp present on one host and
+  missing on the other was swallowed until the rule changed. Parity is not freshness: a comparison
+  between two things needs a third, independent reference, and for a served stamp that reference is
+  the clock.
 
 ## Publishing
 
@@ -216,3 +232,112 @@ That decides the question in one direction and leaves the other open:
   a page that currently costs nothing.
 - **Until then** `forms/index.html` is served as a static page with its own `pw-snav`. It works, it is
   crawlable, and the only thing missing is the shell.
+
+## The cadence claim is earned, not asserted
+
+The note under the tables used to say, unconditionally, that the files are re-checked every five
+hours. On 14 December the scheduler stopped for ten hours and the page went on promising it, while
+the stamp read `last sweep 14 Dec 2026` and could not tell a sweep five minutes old from one fourteen
+hours old. The sentence was then removed, restored, removed again and restored again by hand that
+day: three hand-edits, three wrong pages. The sentence is not the defect. The process was.
+
+So the page now makes no cadence claim at all. `build.py` writes no interval anywhere: the note under
+the tables says what the re-check is ("Files are re-checked with conditional requests ..."), the
+stamp says when the last sweep was, in UTC, and each row says the day that file was last read. A
+reader is told facts and asked to draw no conclusion about how often we come back, which is the only
+honest shape while the cron delivers about 1.5 runs a day against the five its expression asks for
+(see The floor, below).
+
+What keeps a claim from coming back is not this document. It is `scripts/check-page-claims.mjs`,
+which the smoke workflow runs against the BUILT pages, where the copy and the prerendered stamp meet:
+
+    node scripts/check-page-claims.mjs dist/forms/index.html
+    node scripts/check-page-claims.mjs --stamp-is-render-time dist/documents/index.html
+
+It parses any "every N hours" claim out of the built text and fails the run when the stamp cannot
+support it. `/documents/` prints its stamp from the manifest in the browser, so for that page the
+check asserts the ABSENCE of a stamp in the bytes, and a stamp reappearing there is a regression to a
+number baked at build time.
+
+To prove the page is clean by hand, build it and assert the phrase is absent:
+
+    cd forms
+    python3 build.py emit
+    ! grep -q 're-checked every five hours' index.html   # expect no match
+    grep -o 'last sweep [^<]*' index.html                # the stamp a reader sees
+
+There is no second state to test. The sentence has no conditional path any more: it is not written at
+all, so a test that walked the "promise kept" branch would pass by never reaching the code it claims
+to check, which is the failure this section exists to prevent.
+
+## The floor
+
+`scripts/dispatch-forms-floor.sh` starts `forms-recheck.yml` when the sweep has not landed, on the
+path that actually fired on 14 December. It is the same shape as `scripts/dispatch-feeds-floor.sh`,
+with guards that one does not need.
+
+What the schedule actually delivers, measured on 17 December: `forms-recheck.yml`'s cron asks for
+five-hourly and produced eight scheduled runs in its whole history, 5h30m to 36h58m apart, about 1.5 a
+day against 4.8 asked for. `floors.yml`'s own hourly cron is no better: four fires in twenty-three
+hours against twenty-four due. The dispatch rides the push trigger, which is the only element with
+delivery behind it, and the gate is the cadence itself, so a sweep goes at the first push after the
+last success passes `cadence_minutes`.
+
+- It asks whether anything has started since the last success, not how old the data is. A run of
+  `forms-recheck.yml` created after `last_success` is an attempt. No attempt, and an age past the
+  cadence, is `stale-unattempted` and it dispatches - true on the first floor cycle after a missed
+  slot. Age alone could not tell "nothing has tried" from "something is trying now": the 360-minute
+  window this script carried until 15 December could only fire 100 minutes after a 300-minute cadence
+  broke, and at 20:16Z that day it declined at 316 minutes while the page went on claiming a five-hour
+  cadence it was not keeping.
+- The cadence comes from the liveness stamp's own `cadence_minutes`, so the floor and the heartbeat
+  cannot disagree about it.
+- A run that is not completed is in flight, whatever GitHub calls the state, and the floor leaves main
+  alone. The liveness file cannot answer that: it is committed at the end of a successful run, so a
+  collector that started three minutes ago still shows a stale file. And `concurrency: forms-recheck`
+  with `cancel-in-progress: false` queues a duplicate rather than dropping it, so a blind dispatch
+  costs a second full sweep and a second commit.
+- A run that finished without moving the stamp is `attempt-not-landed`, recorded with that attempt's
+  id, conclusion and age rather than a floor quietly declining again. It is retried as `stale-retry`
+  once the attempt is `retry_minutes` (30) old, because a sweep that ran and failed leaves the page
+  exactly as stale as one that never ran; the difference is that the stamp says which, and which run
+  it was.
+- If the API cannot be read it does not dispatch. A duplicate sweep is a write on main; a missed sweep
+  is the state the page now reports honestly, naming the last completed check.
+- Every evaluation writes `state/liveness/forms-floor.json` with the decision, the age, the last
+  success, the attempts since it and the last attempt's id, conclusion and age, whether or not it
+  dispatched. A floor that saw a sweep fail has to be separable from one that saw nothing try. A floor that has been finding
+  no work has to be separable from a floor that never ran.
+
+Two modes, because one shell call cannot wait for a sweep: `check` decides and dispatches, `verify
+<last_success> [seconds]` polls for the liveness stamp to move past that value. Test the decision
+without touching main:
+
+    DRY_RUN=1 REPO=/path/to/clone bash scripts/dispatch-forms-floor.sh check
+
+Prove every branch, not only the dispatch. `RUNS_JSON` points the script at a saved runs response
+instead of the API, and `CADENCE_MIN` / `RETRY_MIN` move the two thresholds, so all six states are
+reachable offline: `inside-cadence` (age under the cadence), `stale-unattempted` (over it, with no run
+created since the last success), `in-flight` (a run not yet completed), `attempt-not-landed` (a run
+finished under `retry_minutes` ago without moving the stamp), `stale-retry` (that run is older than
+`retry_minutes`) and `api-unreadable` (a runs body that is not JSON). A floor that has only ever been
+seen to dispatch has not been tested at all. Run it with bash: it uses arrays and here-strings.
+
+The floor commits its own stamp only when it reaches a settled decision, and skips the commit when
+the previous one is under an hour old and nothing has changed. It never commits on `in-flight` or
+`api-unreadable`, because a stamp landing during a collector run can make that run's push fail, and a
+rejected push is the failure this whole page has been rebuilt around. No commit in those two states is
+a decision, not a fault.
+
+Where the stamp can live depends on nothing on main firing on an unfiltered push. As of 14 December
+every push trigger on main is path-filtered (cv-rebuild, documents-recheck, feeds-refresh,
+forms-recheck, jobs-carry) and the only unfiltered push trigger in the repo is on the source branch,
+so a stamp commit starts no workflow. Adding a workflow with a bare push trigger on main would change
+that, and this paragraph is the thing to update when one is added.
+
+If the lane's wakes stop, the floor stops with them, and the page is what catches it: it stops
+claiming a five-hour cadence and names the last completed check with its UTC time. That is the order
+of failure by design. The mechanism that keeps the sweep alive can disappear without the page going
+on asserting a cadence nobody is keeping. Until the Worker replaces it, a missing or stale
+`state/liveness/forms-floor.json` is the thing to look for when the page's note has turned into the
+fallback sentence.
