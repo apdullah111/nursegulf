@@ -543,6 +543,32 @@ DISTBUILD=$(stat -c %y dist/index.html 2>/dev/null | cut -c1-19); echo "== dist 
 # every "compare against main" read cf-root instead - which is how a publish wrote a 10:54:55 manifest
 # over main's 12:01:15 one while the code looked like it was protecting it.
 MAIN_SHA=$(git rev-parse FETCH_HEAD)
+# THE OPTION-LENGTH TELL GATE, ONCE PER PUBLISH, OVER THIS PUBLISH'S OWN BASE REF. It grades the
+# items this publish is about to carry - everything that differs between the main it is publishing
+# over and the source it is publishing from - and never the bank, which is deliberate: its header
+# records that a bank-frame rule would refuse 1,086 of the existing 1,604 items and the first publish
+# after it landed would block. Exit 0 = this batch does not repeat the shape; 1 = refused; 2 = it
+# could not run. BOTH non-zero codes stop the publish: a gate that cannot run is not a gate that
+# passed, and a warning that proceeds is how the 200-is-a-document defect survived for an hour.
+if [ "${SKIP_TELL_GATE:-0}" = "1" ]; then
+  echo "== tell gate: skipped by SKIP_TELL_GATE (diagnostic run only; the stamp will not claim it)"
+  TELL_GATE_REF=""
+else
+  TELL_GATE_OUT=$(python3 "$SRC_TREE/scripts/bank_tell_gate.py" --changed-from "$MAIN_SHA" --head origin/source --bank-ref origin/source --repo "$SRC_TREE" 2>&1)
+  tell_rc=$?
+  printf '%s\n' "$TELL_GATE_OUT" | sed 's/^/  tell gate: /'
+  if [ "$tell_rc" = "1" ]; then
+    echo "STOPPED: the option-length tell gate REFUSED this batch - the items it would carry repeat the shape that let a candidate score about 60% by picking the second-longest option." >&2
+    echo "         Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+  if [ "$tell_rc" != "0" ]; then
+    echo "STOPPED: the option-length tell gate could not run (exit $tell_rc). An unanswered gate is not a pass. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+  TELL_GATE_REF="$MAIN_SHA"
+  echo "== tell gate: passed over $MAIN_SHA..origin/source"
+fi
 # No 2>>"$LOG" here: this script has no LOG variable (the caller redirects its output), and under
 # set -u the expansion failed, so every publish on 13 December printed "could not refresh cf-root"
 # while the fetch had never run. The fetch is not needed for the decision - cf-root is deliberately
@@ -917,7 +943,7 @@ PUB_UTC="$(date -u -d "$PUB_TS" +%Y-%m-%dT%H:%M:%SZ)"
 # the record carried the dispatch instant either way, so a failed push read exactly like a successful
 # one and the only trace was a WARNING in a log nobody reads twice.
 if [ "${dispatch_ok:-0}" = "1" ]; then dispatch_state=pushed; else dispatch_state=failed; fi
-if python3 scripts/liveness_stamp.py --job publish.publish --timestamp "$PUB_UTC" --push-url "$URL" \
+if python3 scripts/liveness_stamp.py --job publish.publish --timestamp "$PUB_UTC" --push-url "$URL" ${TELL_GATE_REF:+--gate "bank_tell_gate@$TELL_GATE_REF"} \
    --dispatch "$dispatch_state" --commit; then
   echo "== stamped publish.publish at $PUB_UTC"
 else
