@@ -43,6 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write   # to record the numbers in a11y/
+      actions: write    # to dispatch the smoke run this job's own push cannot trigger (17 Dec 2026)
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -100,6 +101,33 @@ jobs:
           done
           echo "a11y: could not push the numbers after 5 attempts"
           exit 1
+      # 17 December 2026: a push made with a workflow's own GITHUB_TOKEN creates NO workflow run, so
+      # every commit this sweep carries to source is born with no "build and smoke" run at all - and a
+      # publish gates on one. a711f7910 had zero runs of any workflow, which made its publish impossible
+      # rather than merely unproven, and the alternative considered was a repository secret holding the
+      # deploy key, which needs a credential nobody here has. This needs none: it dispatches the smoke
+      # run for the commit this job just pushed, on the same ref, so the commit that had no run has a
+      # real one - of that exact tree, which is what the publish gate asks about.
+      - name: dispatch the smoke run this push cannot trigger
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          sha=$(git rev-parse HEAD)
+          echo "dispatching build and smoke on source at $sha"
+          gh workflow run smoke.yml --ref source
+          for i in 1 2 3 4 5 6; do
+            sleep 5
+            if gh run list --workflow smoke.yml --branch source --limit 5 --json headSha,status,databaseId \
+                 --jq ".[] | select(.headSha == \"$sha\") | .databaseId" | grep -q .; then
+              echo "the run for $sha exists"
+              exit 0
+            fi
+          done
+          echo "a11y: dispatched smoke but no run for $sha appeared; the publish for this commit will have no gate answer" >&2
+          exit 1
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
