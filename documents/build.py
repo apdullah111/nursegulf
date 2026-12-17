@@ -481,8 +481,11 @@ def stage_emit():
                            before=before, after=after))
 
     for d in cat['documents']:
-        # a link-only row has no bytes on this site by design; it is appended after this loop
-        if d.get('link_only'):
+        # a link-only row has no bytes on this site by design; it is appended after this loop.
+        # The manifest marks some of them status 'link' with no link_only flag (us-tx-bon-cbc-fp,
+        # us-uscis-g-1055), and those fell through this loop as if they were mirrored rows that had
+        # failed to fetch, so they carried no date and no link-row card. Same row, same rule.
+        if d.get('link_only') or d.get('status') == 'link':
             continue
         u = d['url']
         s = st['documents'].setdefault(u, {})
@@ -606,14 +609,34 @@ def stage_emit():
     # so there is no size, no hash and no verification claim; the row says where the file opens and
     # the card carries that instead of a download that would fail. These are not counted as verified.
     for d in cat['documents']:
-        if not d.get('link_only'):
+        if not (d.get('link_only') or d.get('status') == 'link'):
             continue
+        # A link row is checked by the same probe as every other row; it simply has no copy here.
+        # last_verified follows the probe that produced the result, exactly as it does for a
+        # mirrored row: the probe's own timestamp when this sweep reached the file (a 304 is a
+        # check - the publisher confirmed the file is unchanged), the previous date when it did
+        # not, and nothing when there is no previous date. today() was wrong in both directions:
+        # it re-dated every link row on a bare emit with no probe behind it, and it stamped a date
+        # on a row whose fetch had just failed. On 17 December the probe recorded ok for eight of
+        # the nine and neterr for us-tx-bon-cbc-fp, and all nine printed 17 Dec.
+        lr = (probe.get('documents') or {}).get(d['url']) or {}
+        ls = st['documents'].setdefault(d['url'], {})
+        if lr.get('first') == 'ok':
+            # A link row's date comes from STATE, which the probe maintains - never from the
+            # manifest's own previous value. State is the record of the last time a probe actually
+            # reached this file, which is exactly what "Checked" claims. Reading the emitted
+            # manifest back as input is how the 01:27 defect came round a second time: this sweep
+            # did not reach us-tx-bon-cbc-fp, so it carries no date at all, and it gains one the
+            # first time a probe reaches it. Mirrored rows have always worked this way.
+            ls['last_verified'] = vts
+        ls.setdefault('first_seen', today())
+        link_verified = ls.get('last_verified')
         entries.append(dict(
             id=d['id'], pathway=d['pathway'], step=d['step'], step_title=d['step_title'],
             group=d.get('group'), group_idx=d.get('group_idx'), group_source=d.get('group_source'),
             title=d['title'], title_page=d.get('title_page'), format='link', url=d['url'],
             publishing_page=d.get('publishing_page'), sha256=None, bytes=None, content_type=None,
-            first_seen=today(), last_verified=today(), previous_sha256=None, status='link',
+            first_seen=ls['first_seen'], last_verified=link_verified, previous_sha256=None, status='link',
             superseded=bool(d.get('superseded')), edition=d.get('edition'), tls=None,
             download=None, note=d.get('note') or '', country=d.get('country'),
             purpose=d.get('purpose'), authority=d.get('authority'), version=d.get('version'),
@@ -655,6 +678,28 @@ def stage_emit():
             seen[e['sha256']] = e
     entries = [e for e in entries if not e.pop('_dup', False)]
 
+    # A row may only carry this sweep's stamp if this sweep actually reached it. This is the check
+    # that would have caught the link rows printing today() whatever the probe had said.
+    #
+    # Compare the whole timestamp, never the day. A row verified earlier today and unreachable in a
+    # later sweep keeps that earlier stamp legitimately, and a day-level test fails the build for it
+    # on a completely ordinary run - which is what this assertion did on 17 December at 06:29Z.
+    def _stamp(v):
+        try:
+            return datetime.datetime.fromisoformat(str(v).replace('Z', '+00:00'))
+        except (TypeError, ValueError):
+            return None
+
+    for e in entries:
+        lv = _stamp(e.get('last_verified'))
+        if lv is not None and lv == _stamp(vts):
+            r = (probe.get('documents') or {}).get(e['url']) or {}
+            if r.get('first') != 'ok':
+                raise SystemExit(
+                    "documents/build.py: %s carries this sweep's stamp (%s) but the probe did not "
+                    "reach it (%r, status %r)" % (e['id'], e['last_verified'], r.get('first'),
+                                                   r.get('status')))
+
     # assertions before anything is written
     ids = [e['id'] for e in entries]
     if len(ids) != len(set(ids)):
@@ -662,9 +707,30 @@ def stage_emit():
     bad = [e['id'] for e in entries if e['status'] in ('ok',) and not e['download']]
     if bad:
         raise SystemExit(f'{len(bad)} rows are ok but have no file: {bad[:5]}')
-    missing_meta = [e['id'] for e in entries if not (e['first_seen'] and e['last_verified'])]
+    # A link row the probe has never reached has no date to carry, and that absence is the fact.
+    # Refusing to build left the page stale instead of honest: on 17 December this guard stopped
+    # every emit because us-tx-bon-cbc-fp had twenty-two probe failures and a null first_seen, so
+    # the false date it was meant to catch stayed live. The rule is narrowed, not removed - a link
+    # row the probe DID reach must still carry its date, and a mirrored row with no date is still a
+    # build failure, because those bytes were fetched and a missing date there means something
+    # went wrong rather than something was never known.
+    def _meta_ok(e):
+        # A row with bytes on this site was fetched, so a missing date there means something went
+        # wrong: strict, unchanged. A row we never fetched can honestly claim only the date the
+        # probe produced for it - none at all when the probe has no result (us-tx-bon-cbc-fp has
+        # twenty-two failures), and its check date when the probe did reach it (us-uscis-g-1055
+        # answered 304). first_seen is not claimable for a file we never fetched, so it is not
+        # required here; inventing one would be the same lie in a different column.
+        if e.get('download'):
+            return bool(e['first_seen'] and e['last_verified'])
+        r = (probe.get('documents') or {}).get(e['url']) or {}
+        if r.get('first') != 'ok':
+            return True
+        return bool(e['last_verified'])
+    missing_meta = [e['id'] for e in entries if not _meta_ok(e)]
     if missing_meta:
-        raise SystemExit(f'{len(missing_meta)} rows have no first_seen/last_verified')
+        raise SystemExit(f'{len(missing_meta)} rows have no first_seen/last_verified: '
+                         + ', '.join(missing_meta[:5]))
 
     counts = {}
     for e in entries:
