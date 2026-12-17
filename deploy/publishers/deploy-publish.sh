@@ -31,6 +31,76 @@ if ! flock -n 9; then
 fi
 ATTEMPT=${PUBLISH_ATTEMPT:-1}
 
+# ---- warnings that recur, counted so they cannot become furniture --------------------------------
+# 17 December 2026: the publisher printed "the deploy ledger record was not written" on seventeen
+# consecutive publishes and nobody acted on it. Both halves were true - the warning was honest and the
+# publish really was unaffected - so the fix is not to gate the publish on a warning, which would fail
+# a good publish over bookkeeping. The fix is position and persistence: the line sat in the middle of
+# a long log, and a line that is printed once per run and read zero times is furniture. So every
+# warning here carries a stable NAME, each run records the names it printed, and a name that has now
+# fired three runs in a row is printed at the TOP of the next run's output with its count, its
+# message and when it was first seen - where it cannot scroll past. Nothing in this block can stop a
+# publish, change its exit status, or reach the site. A name that stops firing resets its count.
+WARN_STATE=${PUBLISH_WARN_STATE:-/downloads/nightly/state/publish-warnings.json}
+WARN_RUN=$(mktemp /tmp/publish-warnings.XXXXXX)
+warn() { printf 'WARNING: %s\n' "$2" >&2; printf '%s\t%s\n' "$1" "$2" >> "$WARN_RUN"; }
+finalize_warnings() {
+  python3 - "$WARN_STATE" "$WARN_RUN" <<'PY'
+import datetime, json, os, sys
+state_path, run_path = sys.argv[1], sys.argv[2]
+now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+try:
+    old = json.load(open(state_path, encoding='utf-8'))
+except Exception:
+    old = {}
+seen = {}
+try:
+    with open(run_path, encoding='utf-8', errors='replace') as fh:
+        for line in fh:
+            line = line.rstrip('\n')
+            if not line:
+                continue
+            name, _, msg = line.partition('\t')
+            seen[name] = msg
+except FileNotFoundError:
+    pass
+new = {}
+for name, msg in seen.items():
+    prev = old.get(name) or {}
+    new[name] = {
+        'count': int(prev.get('count', 0)) + 1,
+        'first_at': prev.get('first_at') or now,
+        'last_at': now,
+        'message': msg,
+    }
+os.makedirs(os.path.dirname(state_path), exist_ok=True)
+tmp = state_path + '.tmp'
+with open(tmp, 'w', encoding='utf-8') as fh:
+    json.dump(new, fh, indent=1, sort_keys=True)
+os.replace(tmp, state_path)
+PY
+}
+trap 'finalize_warnings; rm -f "$WARN_RUN"' EXIT
+# Read before anything else runs: what previous publishes kept printing.
+if [ -f "$WARN_STATE" ]; then
+  python3 - "$WARN_STATE" <<'PY'
+import json, sys
+try:
+    st = json.load(open(sys.argv[1], encoding='utf-8'))
+except Exception:
+    sys.exit(0)
+rows = sorted(((r.get('count', 0), n, r) for n, r in st.items() if isinstance(r, dict)), reverse=True)
+for count, name, rec in rows:
+    if count < 3:
+        continue
+    print('RECURRING WARNING: %s - printed on %d publishes in a row (first %s, last %s)'
+          % (name, count, rec.get('first_at', '?'), rec.get('last_at', '?')))
+    print('  it says: %s' % rec.get('message', ''))
+    print('  it comes from the publisher, and a warning that reaches this line three runs running is a')
+    print('  thing to fix or to delete, not to print again. Nothing is gated on it.')
+PY
+fi
+
 # A rejected push means main moved under the publish. Rebase and restart the whole script rather
 # than retrying the push alone: a rebase changes the tree the gates just approved, so the build and
 # every check have to run again on what will actually be pushed. Three attempts, then stop loudly.
@@ -998,26 +1068,20 @@ else
   fi
 fi
 
-# ---- the deploy ledger, in this publish own last commit ------------------------------------------
-# A record written by the thing that did the deploy, inside the same commit series as the publish, so
-# it cannot be lost between the publish and the record. The key is (source, entry, written_at): at is
-# write time and legitimately differs between two copies of one record, so it stays out of the
-# identity. Append only - a wrong record is still evidence of what was believed. items and cases are
-# left null here rather than guessed: they are the reader-side counts the guardian measures, and a
-# null says "the publisher did not measure this" instead of inventing a number.
+# ---- the deploy ledger: NOT WRITTEN HERE, and that is the decision ---------------------------------
+# This block used to call scripts/write-deploy-ledger.py --path guardian/deploy-ledger.jsonl. That
+# script lives on source and is in no carry list, so it never reached the deploy tree, and the call
+# failed on every publish from the day it shipped (586028481, 16 December 15:06) - seventeen publishes
+# and seventeen honest warnings, no record and no action. On 17 December the record it was aiming at
+# turned out to exist already: origin/guardian carries guardian/deploy-ledger.jsonl, written by
+# guardian/instruments/deployledger.py, one row per (host, deploy) with a corroboration verdict read
+# from the served entry. Two designs at one path - per-host rows with a verdict there, one row with
+# host "both" and a status field here - on different branches, neither reading the other. Carrying the
+# script would have made the publisher a second writer to a ledger it does not own; the publisher was
+# claiming a record it was never writing, so the call is gone rather than fixed. If a publisher-side
+# per-publish record is ever wanted, it belongs at a path of its own with the reader built first.
+# Deliberately NOT reintroduced by adding the script to CARRIED_SCRIPTS.
 PUB_TS="${PUB_TS:-$(date -Is)}"
-PUB_UTC_EARLY="$(date -u -d "$PUB_TS" +%Y-%m-%dT%H:%M:%SZ)"
-LEDGER_ENTRY="$(basename "$(ls -1 dist/assets/index-*.js 2>/dev/null | head -1)" 2>/dev/null)"
-LEDGER_CFROOT="$(git -C /downloads/root-tree rev-parse HEAD 2>/dev/null)"
-LEDGER_CFROOT_AT="$(git -C /downloads/root-tree log -1 --format=%ci 2>/dev/null)"
-LEDGER_BUILT_AT="$(jq -r ".built_at // empty" dist/build-id.json 2>/dev/null)"
-LEDGER_SRC="$(git rev-parse HEAD)"
-LEDGER_SUBJ="$(git log -1 --format=%s "$LEDGER_SRC" 2>/dev/null)"
-python3 scripts/write-deploy-ledger.py --path guardian/deploy-ledger.jsonl \
-  --source "$LEDGER_SRC" --entry "${LEDGER_ENTRY:-unknown}" --written-at "$PUB_UTC_EARLY" \
-  --built-at "${LEDGER_BUILT_AT:-}" --cf-root-tip "${LEDGER_CFROOT:-}" \
-  --cf-root-tip-at "${LEDGER_CFROOT_AT:-}" --source-subject "${LEDGER_SUBJ:-}" \
-  || echo "WARNING: the deploy ledger record was not written; the publish is unaffected" >&2
 
 # ---- the refresh dispatch, last --------------------------------------------------------------
 # This was written before the pages push until 12 Dec 2026. That made every publish dispatch a
@@ -1034,21 +1098,21 @@ printf '# Dispatch signal for feeds-refresh.yml. The publish rewrites the line b
 # The ledger file is absent from the deploy tree on most publishes, so git add exited non-zero, the
 # chain stopped before the commit and the push, and the dispatch never went out - while the publish
 # reported success with a WARNING and then stamped publish.publish with the dispatch instant that had
-# not occurred. A file that is sometimes absent must not be able to take the dispatch with it.
+# not occurred. A file that is sometimes absent must not be able to take the dispatch with it. The
+# ledger half of that chain is now gone entirely: the publisher does not write the deploy ledger at
+# all, so there is nothing to stage and no second file that can fail here.
 dispatch_ok=0
 if ! git add feeds-refresh.trigger; then
-  echo "WARNING: could not stage feeds-refresh.trigger; the dispatch will not go out" >&2
-elif [ -f guardian/deploy-ledger.jsonl ] && ! git add guardian/deploy-ledger.jsonl; then
-  echo "WARNING: could not stage guardian/deploy-ledger.jsonl; the dispatch goes out without it" >&2
+  warn dispatch-stage-trigger "could not stage feeds-refresh.trigger; the dispatch will not go out"
 fi
 if git diff --cached --quiet; then
-  echo "WARNING: nothing was staged for the dispatch, so no commit was made and nothing was pushed" >&2
+  warn dispatch-nothing-staged "nothing was staged for the dispatch, so no commit was made and nothing was pushed"
 elif git commit -q -m "$MSG (dispatch)" \
    && { git push "$URL" HEAD:main || { git fetch -q "$URL" main && git rebase FETCH_HEAD && git push "$URL" HEAD:main; }; }; then
   dispatch_ok=1
   echo "== dispatched feeds-refresh.yml from $(git rev-parse --short HEAD)"
 else
-  echo "WARNING: the site is published and both hosts agree, but the refresh dispatch did not push. The five-hourly cron still runs it." >&2
+  warn dispatch-push-failed "the site is published and both hosts agree, but the refresh dispatch did not push. The five-hourly cron still runs it."
 fi
 
 # ---- build-id.json, verified as a THIRD READING on both hosts ---------------------------------------
@@ -1086,7 +1150,7 @@ for _bid_host in "https://apdullah111.github.io/nursegulf" "https://nursegulf.pa
 done
 case "$BID_RESULT" in
   *FAIL*)
-    echo "WARNING: build-id.json did not verify on:$BID_RESULT - the site is published and both hosts agree, and the failing parts are printed above. A missing or wrong stamp is not a failed publish, but it is not a pass either, and the next publish will print it again until it is fixed." >&2 ;;
+    warn build-id-unverified "build-id.json did not verify on:$BID_RESULT - the site is published and both hosts agree, and the failing parts are printed above. A missing or wrong stamp is not a failed publish, but it is not a pass either, and the next publish will print it again until it is fixed." ;;
   *)
     echo "== build-id.json verified on both hosts: source $SRC, the named entry served, its bytes hashed to entry_sha256" ;;
 esac
@@ -1107,5 +1171,5 @@ if python3 scripts/liveness_stamp.py --job publish.publish --timestamp "$PUB_UTC
    --dispatch "$dispatch_state" --commit; then
   echo "== stamped publish.publish at $PUB_UTC"
 else
-  echo "WARNING: the site is published and both hosts agree, but the publish's liveness stamp did not land." >&2
+  warn publish-stamp-not-landed "the site is published and both hosts agree, but the publish's liveness stamp did not land."
 fi
