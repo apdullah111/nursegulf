@@ -122,6 +122,18 @@ if [ "$MODE" = "verify" ]; then
   exit 1
 fi
 
+# One lock for both floors. They share this checkout and this branch: on 17 December two runs of the
+# forms floor plus the documents floor committing seconds later left the tree mid-rebase twice, and a
+# tree mid-rebase makes every other dispatch in the repository refuse. The stamps are read ACROSS
+# floors on purpose (dispatch-documents-floor.sh reads forms-recheck.recheck.json and
+# scripts/liveness_check.py reads the whole directory), so the answer is mutual exclusion, not
+# separate paths: a second floor waits here rather than rebasing underneath the first.
+exec 9>"${TMPDIR:-/tmp}/nursegulf-floor.lock"
+if ! flock -w 900 9; then
+  echo "FAIL another floor held the tree lock for 900s; not starting"
+  exit 1
+fi
+
 git fetch -q origin main || { echo "FAIL fetch origin main"; exit 1; }
 last=$(git show "origin/main:$PROBE" 2>/dev/null | jq -r .probe_at)
 if [ -z "$last" ] || [ "$last" = "null" ]; then
