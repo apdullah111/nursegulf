@@ -638,7 +638,12 @@ fi
 # hash those bytes, and commit the result into public/. Adding a file to public/ does not change the bundle,
 # so the entry the stamp names stays valid across the deploy that carries it.
 #
-# THE PUSH GOES TO $URL, NOT TO "origin". root-tree's origin is the https:// URL with no credentials in it,
+# THE PUSH GOES TO THE SSH URL, NOT TO "origin" AND NOT TO A $URL THAT THIS SCRIPT DOES NOT DEFINE. Two
+# failures in a row on 17 December, both mine: the first used origin (root-tree's origin is the
+# credential-less https URL, so the push failed auth and the block reported "committed but not pushed"), and
+# the second used $URL, which deploy-publish.sh defines and this script does not - so `set -u` killed the
+# subshell with "URL: unbound variable" AFTER cf-root had been pushed, and the main publisher then reported
+# "the pages.dev tree was not pushed" about a tree that had in fact been pushed and deployed. root-tree's origin is the https:// URL with no credentials in it,
 # so a push through origin fails with an auth error and looks exactly like a rejected push - the first run
 # of this block committed the stamp, retried three times against origin, and reported "committed but not
 # pushed" while the commit sat one ahead of the branch. The rest of this publisher already pushes
@@ -692,14 +697,14 @@ if [ -n "${SRC_SHA:-}" ]; then
     fi
     pushed=0
     for attempt in 1 2 3; do
-      if git -C "$RT" push -q "$URL" HEAD:cf-root; then pushed=1; break; fi
+      if git -C "$RT" push -q git@github.com:apdullah111/nursegulf.git HEAD:cf-root; then pushed=1; break; fi
       echo "pages.dev build-id.json: push attempt $attempt rejected, rebasing on cf-root"
-      git -C "$RT" fetch -q "$URL" "+refs/heads/cf-root:refs/remotes/cfroot/cf-root" && git -C "$RT" rebase refs/remotes/cfroot/cf-root || break
+      git -C "$RT" fetch -q git@github.com:apdullah111/nursegulf.git "+refs/heads/cf-root:refs/remotes/cfroot/cf-root" && git -C "$RT" rebase refs/remotes/cfroot/cf-root || break
     done
     if [ "$pushed" = "1" ]; then
       echo "pages.dev build-id.json written back: $entry ($size bytes, sha256 $hash) from source $SRC_SHA; Cloudflare will deploy it"
     else
       echo "WARNING: pages.dev's build-id.json was committed but not pushed; the stamp stays absent until the next publish."
     fi
-  ) >> "$LOG" 2>&1
+  ) >> "$LOG" 2>&1 || echo "WARNING: the pages.dev build-id write-back subshell exited non-zero; the stamp stays absent and the publish is unaffected." >> "$LOG"
 fi
