@@ -1,13 +1,64 @@
 {
- "generated": "2026-12-17T12:10:48.950Z",
+ "generated": "2026-12-17T12:26:59.771Z",
  "base": "https://nursegulf.pages.dev",
  "viewport": "1280x800",
  "count": 0,
  "nodes": [],
  "unrevealed": {
-  "count": 0,
-  "pages": [],
-  "note": "every audited element was revealed before sampling",
-  "elements": []
+  "count": 6,
+  "pages": [
+   "https://nursegulf.pages.dev/courses/"
+  ],
+  "note": "6 element(s) on 1 page(s) were still unrevealed at sampling time and were excluded from the contrast count.",
+  "elements": [
+   {
+    "url": "https://nursegulf.pages.dev/courses/",
+    "target": [
+     ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(1) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "in",
+    "revealOpacity": "0.539281"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/courses/",
+    "target": [
+     ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(2) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "in",
+    "revealOpacity": "0.539281"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/courses/",
+    "target": [
+     ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(3) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "in",
+    "revealOpacity": "0.539281"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/courses/",
+    "target": [
+     ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(4) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "in",
+    "revealOpacity": "0.539281"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/courses/",
+    "target": [
+     ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(5) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "in",
+    "revealOpacity": "0.539281"
+   },
+   {
+    "url": "https://nursegulf.pages.dev/courses/",
+    "target": [
+     ".sch-card[data-rv=\"in\"][data-browse=\"true\"]:nth-child(6) > .sch-card-line > .sch-where"
+    ],
+    "reveal": "in",
+    "revealOpacity": "0.539281"
+   }
+  ]
  }
 }
