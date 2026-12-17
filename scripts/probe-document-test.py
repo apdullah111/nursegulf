@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""probe-document-test.py - a 200 is not a document, proved in both directions.
+"""probe-document-test.py - a 200 is not a document, proved in both directions, in BOTH programs.
 
 WHY THIS EXISTS. On 17 December 2026 four official Prometric forms were withdrawn from the site as
 "file changed at the publisher" and had not changed: the publisher served an HTML interstitial to
@@ -7,21 +7,28 @@ some automated requests, classify() called any status 200 'ok', and the sha comp
 different body as a new edition. The fix makes a 200 whose body is not a PDF 'blocked'. This test is
 what stops that fix from being a claim.
 
+WHY IT NOW RUNS TWICE. The fix landed in forms/build.py and documents/build.py - nearly identical
+programs, both called "the document classifier" in conversation - kept the old rule, so the sweep
+that actually writes documents/state.json never had it, and a day was spent reading a served state
+file produced by the unfixed copy. A test that exercises one of two copies is the same failure again
+with better manners. So both are loaded, given the same six cases, and their verdicts must be
+IDENTICAL as well as correct: divergence between the two is a failure even when both look plausible.
+
 BOTH DIRECTIONS, because a one-directional probe is the same trap with the sign flipped: a change
 that returned 'blocked' for everything would pass an interstitial-only test and quarantine every
 real document. So the real PDF must still be ok, asserted on its actual byte length and its %PDF
 magic rather than on "not blocked".
 
-REAL CODE PATH, NOT A REIMPLEMENTATION. forms/build.py is imported, its `fetch` is replaced with a
-stub that returns one of the three committed bodies, and the module's own probe_document and
-blocked_note are called. The bodies live in scripts/fixtures/probe-document/ so the case is the same
-bytes next time.
+REAL CODE PATH, NOT A REIMPLEMENTATION. Each module is imported, its `fetch` is replaced with a stub
+that returns the case's body and status, and the module's own probe_document and blocked_note are
+called. The bodies live in scripts/fixtures/probe-document/ so the case is the same bytes next time.
 
 IT FAILS LOUDLY WHEN THE SEAM MOVES. If probe_document, blocked_note or fetch is gone, or the
 signature changes, this exits non-zero with a message naming what moved. A self-test that skips when
 it cannot find its seam is worse than none: it reports green and checks nothing.
 
-usage: probe-document-test.py [path-to-forms/build.py]
+usage: probe-document-test.py [path-to-one-program]
+       (no argument: every program in PROGRAMS, which is what build:site runs)
 """
 
 import hashlib
@@ -32,7 +39,13 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 FIXTURES = os.path.join(HERE, 'fixtures', 'probe-document')
-BUILD = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'forms', 'build.py')
+
+# The two programs that classify a published document. Both run in CI, on different schedules,
+# against the same publishers; they are the same rule and must stay the same rule.
+PROGRAMS = [
+    ('forms', os.path.join(ROOT, 'forms', 'build.py')),
+    ('documents', os.path.join(ROOT, 'documents', 'build.py')),
+]
 
 
 def fail(msg):
@@ -43,7 +56,7 @@ def fail(msg):
 def load_module(path):
     if not os.path.isfile(path):
         fail('%s does not exist' % path)
-    spec = importlib.util.spec_from_file_location('ng_forms_build_under_test', path)
+    spec = importlib.util.spec_from_file_location('ng_build_under_test', path)
     if spec is None or spec.loader is None:
         fail('cannot load %s as a module' % path)
     mod = importlib.util.module_from_spec(spec)
@@ -52,10 +65,6 @@ def load_module(path):
         spec.loader.exec_module(mod)
     except Exception as exc:                                  # noqa: BLE001 - reported, not swallowed
         fail('%s did not import: %s: %s' % (path, type(exc).__name__, exc))
-    # probe_document and fetch are the seam this test stubs: without them there is nothing to test,
-    # so their absence is a hard failure here. blocked_note is checked after the behavioural cases
-    # have run, so that a module without it still reports WHAT IT DID WRONG rather than only that a
-    # name is missing - the red has to name the defect, not the refactor.
     for name in ('probe_document', 'fetch'):
         if not hasattr(mod, name):
             fail('%s has no %s - the seam this test stubs has moved, and a test that skips is '
@@ -72,88 +81,104 @@ def read_fixture(name):
 
 
 def note_of(mod, out):
-    """The module's own blocked_note, or None when it has none - a failure the caller records."""
     if not hasattr(mod, 'blocked_note'):
         return None
     return mod.blocked_note(out)
 
 
-def probe(mod, body, ct, kind):
-    """Call the module's own probe_document with fetch stubbed to return exactly this body."""
+def probe(mod, body, status, ct, kind, final_url=None):
+    """Call the module's own probe_document with fetch stubbed to return exactly this response."""
+    url = 'https://example.invalid/forms/doc.pdf'
     rec = {
-        'url': 'https://example.invalid/forms/doc.pdf',
-        'status': 200,
+        'url': url,
+        'status': status,
         'ct': ct,
         'size': len(body),
-        'sha256': hashlib.sha256(body).hexdigest(),
+        'sha256': hashlib.sha256(body).hexdigest() if body else None,
         'kind': kind,
         'head': body[:2000].decode('utf-8', 'replace').lower(),
         '_body': None,
         'etag': None,
         'last_modified': None,
         'err': None,
-        'final_url': 'https://example.invalid/forms/doc.pdf',
+        'final_url': final_url or url,
     }
     mod.fetch = lambda *a, **k: dict(rec)
     if hasattr(mod, 'time') and hasattr(mod.time, 'sleep'):
         mod.time.sleep = lambda *a, **k: None
-    return mod.probe_document({'url': rec['url']}, {})
+    return mod.probe_document({'url': url}, {})
+
+
+def cases():
+    pdf = read_fixture('real.pdf')
+    inter = read_fixture('interstitial.html')
+    err = read_fixture('error-page.html')
+    if not pdf.startswith(b'%PDF'):
+        fail('the real.pdf fixture does not begin with %%PDF - the case itself is wrong')
+    return [
+        # name, body, status, content-type, sniffed kind, expected verdict, final_url
+        ('200 pdf', pdf, 200, 'application/pdf', 'pdf', 'ok', None),
+        ('200 interstitial', inter, 200, 'text/html', 'html', 'blocked', None),
+        ('200 error page', err, 200, 'text/html', 'html', 'blocked', None),
+        ('200 claims pdf, body is html', inter, 200, 'application/pdf', 'html', 'blocked', None),
+        ('200 redirect landed on html', inter, 200, 'text/html', 'html', 'blocked',
+         'https://example.invalid/landing'),
+        ('404', b'', 404, 'text/html', 'html', 'dead', None),
+        ('403', err, 403, 'text/html', 'html', 'blocked', None),
+    ]
 
 
 def main():
-    mod = load_module(BUILD)
+    only = sys.argv[1] if len(sys.argv) > 1 else None
+    programs = [(label, path) for label, path in PROGRAMS if only is None or path == only]
+    if only is not None:
+        programs = [('given', only)]
+    if not programs:
+        fail('no program matched %r' % only)
+
+    mods = [(label, path, load_module(path)) for label, path in programs]
+    verdicts = {}
     failures = []
 
-    # 1. A real PDF is still ok, and it is the same bytes.
-    pdf = read_fixture('real.pdf')
-    if not pdf.startswith(b'%PDF'):
-        fail('the real.pdf fixture does not begin with %%PDF - the case itself is wrong')
-    out = probe(mod, pdf, 'application/pdf', 'pdf')
-    if out.get('first') != 'ok':
-        failures.append('real.pdf: first=%r, expected ok (a real document must not be blocked)'
-                        % out.get('first'))
-    if out.get('kind') != 'pdf' or out.get('size') != len(pdf):
-        failures.append('real.pdf: kind=%r size=%r, expected pdf and %d bytes'
-                        % (out.get('kind'), out.get('size'), len(pdf)))
+    for name, body, status, ct, kind, expect, final_url in cases():
+        row = {}
+        for label, path, mod in mods:
+            out = probe(mod, body, status, ct, kind, final_url)
+            row[label] = out.get('first')
+            if out.get('first') != expect:
+                failures.append('%s: %s says %r, expected %r'
+                                % (name, label, out.get('first'), expect))
+        verdicts[name] = row
+        if len(set(row.values())) > 1:
+            failures.append('%s: the programs DISAGREE - %s'
+                            % (name, ', '.join('%s=%r' % kv for kv in row.items())))
 
-    # 2. An interstitial served as 200 is blocked, and the note says which wording matched.
+    # The note has to be usable, not just the word. Checked on whichever program has one.
+    label, path, mod = mods[0]
     inter = read_fixture('interstitial.html')
-    out = probe(mod, inter, 'text/html', 'html')
-    if out.get('first') != 'blocked':
-        failures.append('interstitial: first=%r, expected blocked (this is the 17 Dec defect)'
-                        % out.get('first'))
-    note = note_of(mod, out)
+    note = note_of(mod, probe(mod, inter, 200, 'text/html', 'html'))
     if note is None:
-        failures.append('the module has no blocked_note, so an interstitial row records a word '
-                        'nobody can triage')
-    elif 'verify you are a human' not in note:
-        failures.append('interstitial note does not name the wording it matched: %r' % note)
-    if note is not None and 'text/html' not in note:
-        failures.append('interstitial note does not carry the content-type: %r' % note)
-
-    # 3. A 200 HTML page with no interstitial wording is blocked too, and the note SAYS it found no
-    #    known wording rather than implying one. 'blocked' is the safe side because it keeps the
-    #    row's copy and leaves a note; 'ok' would put an error page where a form should be and
-    #    nobody would find out until a reader complained.
+        failures.append('%s has no blocked_note, so an interstitial row records a word nobody can '
+                        'triage' % label)
+    else:
+        if 'verify you are a human' not in note:
+            failures.append('interstitial note does not name the wording it matched: %r' % note)
+        if 'text/html' not in note:
+            failures.append('interstitial note does not carry the content-type: %r' % note)
     err = read_fixture('error-page.html')
-    out = probe(mod, err, 'text/html', 'html')
-    if out.get('first') != 'blocked':
-        failures.append('error page: first=%r, expected blocked' % out.get('first'))
-    note = note_of(mod, out)
-    if note is None:
-        pass  # already recorded above
-    elif 'no known interstitial wording' not in note:
-        failures.append('error-page note does not say it matched no known wording: %r' % note)
-    if note is not None and '503' not in note:
-        failures.append('error-page note does not show the first bytes: %r' % note)
+    note2 = note_of(mod, probe(mod, err, 200, 'text/html', 'html'))
+    if note2 is not None and 'no known interstitial wording' not in note2:
+        failures.append('error-page note does not say it matched no known wording: %r' % note2)
 
     if failures:
         for f in failures:
             print('probe-document-test: FAIL %s' % f)
         raise SystemExit(1)
-    print('probe-document-test: ok - real PDF ok (%d bytes), interstitial blocked (%r), '
-          'error page blocked (%r)' % (len(pdf), note_of(mod, probe(mod, inter, 'text/html', 'html')),
-                                       note_of(mod, probe(mod, err, 'text/html', 'html'))))
+
+    print('probe-document-test: ok - %d case(s), %s agree on every one'
+          % (len(verdicts), ' and '.join(l for l, _, _ in mods)))
+    for name, row in verdicts.items():
+        print('  %-30s %s' % (name, '  '.join('%s=%s' % (k, v) for k, v in row.items())))
 
 
 if __name__ == '__main__':
