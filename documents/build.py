@@ -481,8 +481,11 @@ def stage_emit():
                            before=before, after=after))
 
     for d in cat['documents']:
-        # a link-only row has no bytes on this site by design; it is appended after this loop
-        if d.get('link_only'):
+        # a link-only row has no bytes on this site by design; it is appended after this loop.
+        # The manifest marks some of them status 'link' with no link_only flag (us-tx-bon-cbc-fp,
+        # us-uscis-g-1055), and those fell through this loop as if they were mirrored rows that had
+        # failed to fetch, so they carried no date and no link-row card. Same row, same rule.
+        if d.get('link_only') or d.get('status') == 'link':
             continue
         u = d['url']
         s = st['documents'].setdefault(u, {})
@@ -606,7 +609,7 @@ def stage_emit():
     # so there is no size, no hash and no verification claim; the row says where the file opens and
     # the card carries that instead of a download that would fail. These are not counted as verified.
     for d in cat['documents']:
-        if not d.get('link_only'):
+        if not (d.get('link_only') or d.get('status') == 'link'):
             continue
         # A link row is checked by the same probe as every other row; it simply has no copy here.
         # last_verified follows the probe that produced the result, exactly as it does for a
@@ -687,9 +690,30 @@ def stage_emit():
     bad = [e['id'] for e in entries if e['status'] in ('ok',) and not e['download']]
     if bad:
         raise SystemExit(f'{len(bad)} rows are ok but have no file: {bad[:5]}')
-    missing_meta = [e['id'] for e in entries if not (e['first_seen'] and e['last_verified'])]
+    # A link row the probe has never reached has no date to carry, and that absence is the fact.
+    # Refusing to build left the page stale instead of honest: on 17 December this guard stopped
+    # every emit because us-tx-bon-cbc-fp had twenty-two probe failures and a null first_seen, so
+    # the false date it was meant to catch stayed live. The rule is narrowed, not removed - a link
+    # row the probe DID reach must still carry its date, and a mirrored row with no date is still a
+    # build failure, because those bytes were fetched and a missing date there means something
+    # went wrong rather than something was never known.
+    def _meta_ok(e):
+        # A row with bytes on this site was fetched, so a missing date there means something went
+        # wrong: strict, unchanged. A row we never fetched can honestly claim only the date the
+        # probe produced for it - none at all when the probe has no result (us-tx-bon-cbc-fp has
+        # twenty-two failures), and its check date when the probe did reach it (us-uscis-g-1055
+        # answered 304). first_seen is not claimable for a file we never fetched, so it is not
+        # required here; inventing one would be the same lie in a different column.
+        if e.get('download'):
+            return bool(e['first_seen'] and e['last_verified'])
+        r = (probe.get('documents') or {}).get(e['url']) or {}
+        if r.get('first') != 'ok':
+            return True
+        return bool(e['last_verified'])
+    missing_meta = [e['id'] for e in entries if not _meta_ok(e)]
     if missing_meta:
-        raise SystemExit(f'{len(missing_meta)} rows have no first_seen/last_verified')
+        raise SystemExit(f'{len(missing_meta)} rows have no first_seen/last_verified: '
+                         + ', '.join(missing_meta[:5]))
 
     counts = {}
     for e in entries:
