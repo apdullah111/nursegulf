@@ -103,6 +103,10 @@ def main():
     ap.add_argument('--run-id', default=os.environ.get('GITHUB_RUN_ID', ''))
     ap.add_argument('--head-sha', default=os.environ.get('GITHUB_SHA', ''))
     ap.add_argument('--root', default=DEFAULT_ROOT)
+    ap.add_argument('--gate', action='append', default=[], metavar='NAME@REF',
+                    help='a gate this run executed and passed, and the ref it graded; '
+                         'repeatable. Recorded as gates_run so the stamp says what ran '
+                         'rather than only whether the stamp itself gates.')
     ap.add_argument('--dispatch', choices=['pushed', 'failed'],
                     help="for publish.publish only: whether this publish's refresh dispatch "
                          "reached main. Additive field, added 17 December 2026, because the "
@@ -164,6 +168,9 @@ def main():
         state=witness,
         written_at=iso(now),
     )
+    if args.gate:
+        stamp['gates_run'] = [{'name': g.split('@', 1)[0], 'ref': g.split('@', 1)[1],
+                               'result': 'pass'} for g in args.gate]
     if args.dispatch:
         stamp['dispatch'] = args.dispatch
     if witness is not None:
