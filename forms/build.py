@@ -1030,7 +1030,7 @@ def render_page(m):
         notice_cards.append(
             f'<article class="fg-notice"><div class="fg-nhead">{datebit}'
             f'<span class="fg-src">{esc(n.get("source"))}</span></div>'
-            f'<h4>{esc(n["title"])}</h4><p>{esc(n.get("summary"))}</p>'
+            f'<h3>{esc(n["title"])}</h3><p>{esc(n.get("summary"))}</p>'
             f'<div class="fg-nfoot"><a href="{esc(n["url"])}" target="_blank" rel="noopener">Read it at the publisher</a>'
             f'<span class="fg-seen">{esc(seen)}</span></div></article>')
 
@@ -1064,7 +1064,7 @@ def render_page(m):
 </head>
 <body>
 <nav class="pw-snav" aria-label="Pathways"><a class="pw-snav-brand" href="https://nursegulf.pages.dev/">NurseGulf</a><span class="pw-snav-links"><a href="https://nursegulf.pages.dev/pathways/">Pathways</a><a href="https://nursegulf.pages.dev/pathway/egypt/">The Egyptian paperwork</a><a href="https://nursegulf.pages.dev/pathway/snle/">Saudi SNLE</a><a href="https://nursegulf.pages.dev/pathway/nclex/">US NCLEX-RN</a><a href="https://nursegulf.pages.dev/pathway/india/">Sitting the NCLEX in India</a><a href="https://nursegulf.pages.dev/forms/" aria-current="page">Official forms</a></span></nav>
-<div class="pw">
+<main class="pw">
 <header class="pw-head">
 <span class="pw-kicker">Official forms</span>
 <h1>Every official form, dated, and linked to the body that publishes it</h1>
@@ -1092,7 +1092,7 @@ def render_page(m):
 </section>
 
 <p class="pw-note-block">Files are re-checked with conditional requests, so an unchanged file costs almost nothing to verify. A file that changes at the publisher is removed from this page at once and stays down until the new version has survived a whole sweep; a publisher that merely refuses automated checks (403 or 429, which several government sites do to anything that is not a browser) never takes a file down, and the date shown is the last time we did read it. Nothing here replaces the publisher's own page.</p>
-</div>
+</main>
 </body>
 </html>
 '''
