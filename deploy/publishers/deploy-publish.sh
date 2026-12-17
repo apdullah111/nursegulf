@@ -73,8 +73,8 @@ fi
 # one, so the list is filtered on the branch and matched on the prefix here. A query that silently
 # returns nothing because the sha was short is the same "no answer reads as a pass" defect.
 API="https://api.github.com/repos/apdullah111/nursegulf/actions/runs?branch=source&per_page=100"
-CI_TRIES=${CI_TRIES:-40}
-CI_SECS=${CI_SECS:-15}
+CI_TRIES=${CI_TRIES:-13}
+CI_SECS=${CI_SECS:-45}
 
 # Pre-flight. An unauthenticated caller gets 60 Actions requests an hour, and a spent allowance
 # answers 403. Reading the allowance first and waiting out the reset is honest; spending forty
@@ -181,7 +181,8 @@ if done:
         break
         ;;
       "")
-        echo "  ci gate: waiting for a completed build and smoke run on $SRC ($i/$CI_TRIES)"
+        rl_now=$(grep -i '^x-ratelimit-remaining:' /tmp/ci-head.$$ 2>/dev/null | tr -d '\r' | awk '{print $2}')
+        echo "  ci gate: waiting for a completed build and smoke run on $SRC ($i/$CI_TRIES, allowance ${rl_now:-?}/60 left)"
         ;;
       *)
         echo "STOPPED: CI for source $SRC concluded '$ci_conclusion', not success." >&2
@@ -190,11 +191,48 @@ if done:
         ;;
     esac
   else
-    echo "  ci gate: no usable answer from the Actions API (http ${code:-none}, $i/$CI_TRIES)"
+    echo "  ci gate: no usable answer from the Actions API (http ${code:-none}, $i/$CI_TRIES, allowance ${rl_now:-?}/60 left)"
   fi
   sleep "$CI_SECS"
 done
 rm -f /tmp/ci-body.$$ /tmp/ci-head.$$
+# 17 December: a green run on a sha whose TREE is identical to this build's says everything a run on
+# this sha would say, because smoke tests a tree and the commit hash is only a name for it. This is
+# needed because a push made with a workflow's own GITHUB_TOKEN creates no workflow run at all, so
+# every bot-carried commit on source is born with no smoke run: a711f7910 had zero runs on the API on
+# 17 December, which made its publish impossible rather than merely unproven. Tree identity, not
+# descendant-ness: a descendant with a different tree has different build input and its run says
+# nothing about this one.
+if [ "$ci_conclusion" != "success" ]; then
+  SRCGIT=$(cd "$(dirname "$DIST")" && pwd)
+  built_tree=$(git -C "$SRCGIT" rev-parse "${SRC}^{tree}" 2>/dev/null || true)
+  green=$(curl -sS --max-time 20 -H 'Accept: application/vnd.github+json' "$API" 2>/dev/null | python3 -c '
+import json, sys
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    raise SystemExit
+for r in d.get("workflow_runs", []):
+    if (r.get("name") == "build and smoke" and r.get("status") == "completed"
+            and r.get("conclusion") == "success"):
+        print(r.get("head_sha", ""))
+' 2>/dev/null | sort -u | head -20)
+  if [ -n "$built_tree" ] && [ -n "$green" ]; then
+    echo "== ci gate: no run on $SRC itself; looking for a green run on an identical tree ${built_tree:0:12}"
+    for cand in $green; do
+      [ "$cand" = "$SRC" ] && continue
+      git -C "$SRCGIT" cat-file -e "${cand}^{commit}" 2>/dev/null \
+        || git -C "$SRCGIT" fetch -q --no-tags origin "$cand" 2>/dev/null \
+        || { echo "  ci gate: green run on ${cand:0:10} is not in this clone and would not fetch"; continue; }
+      cand_tree=$(git -C "$SRCGIT" rev-parse "${cand}^{tree}" 2>/dev/null || true)
+      if [ "$cand_tree" = "$built_tree" ]; then
+        echo "== ci gate: build and smoke on $cand is success and its tree is $built_tree, identical to this build - the tree was tested"
+        ci_conclusion=success
+        break
+      fi
+    done
+  fi
+fi
 if [ "$ci_conclusion" != "success" ]; then
   echo "STOPPED: no completed successful build and smoke run for source $SRC after $((CI_TRIES * CI_SECS))s." >&2
   echo "         An unanswered gate is not a pass. Nothing committed, nothing pushed." >&2
@@ -210,6 +248,40 @@ fi
 # deploy: refuse, say why, and leave the tree exactly as it was.
 (
   cd "$TREE" || exit 1
+  # 17 December: scripts the SOURCE tree authors and main RUNS arrive here by copy, not by somebody
+  # having edited this tree. Before this, scripts/liveness_stamp.py lived only as a working-tree edit in
+  # the deploy tree: a git reset --hard would have reverted it, and phase one's `git add -A` would have
+  # committed it to main with no record of why. One list drives both the copy and the check, so the two
+  # cannot drift. Adding a path here is the whole change, and the reason on the line is the only record
+  # of a decision that is otherwise invisible in a diff of identical-looking script paths.
+  #
+  # NOT a directory copy, and that was measured rather than assumed: source's scripts/ holds 187 files
+  # and main's holds 15. Copying the directory would add 172 source-only files to main, including the
+  # build's own checkers that nothing on main runs, and would revert scripts/events_recheck.py, where
+  # MAIN is ahead and is the copy feeds-refresh.yml actually executes. Both facts are recorded here
+  # because the next person to want a file carried will look at this list.
+  # Files the deploy tree takes from source rather than from main, because source is where they are
+  # AUTHORED. Each one is copied after the fast-forward, asserted against origin/source, and committed
+  # only if it differs. Two entries, two reasons, one mechanism:
+  #   liveness_stamp.py - the --dispatch flag and the field it writes; source authors it, main runs it
+  #   forms/build.py    - a BUILD PROGRAM, not collector output. The forms collector runs main's copy
+  #                       (forms-recheck.yml: ref: main, python3 forms/build.py all), so main used to be
+  #                       the only copy and the program could not be changed except by hand. Authorship
+  #                       is source; execution stays main, by this route.
+  CARRIED_SCRIPTS="scripts/liveness_stamp.py forms/build.py"
+  SRC_TREE=$(cd "$(dirname "$DIST")" && pwd)
+  if ! git -C "$SRC_TREE" fetch -q "$URL" source; then
+    echo "STOPPED: could not fetch source to carry $CARRIED_SCRIPTS; nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+  # A hand edit to a carried file must not be able to block the fast-forward below, and it must not be
+  # the thing that reaches main. Discard it here; the copy at the end of this block replaces it with
+  # origin/source's bytes, which is the only copy that should ever land.
+  # HEAD, not the index: `git checkout -- <path>` restores the INDEX copy, so a hand edit that was
+  # `git add`ed survives it and the fast-forward below then refuses with the file named. Measured on
+  # the real deploy tree on 17 December: forms/build.py was staged (`M ` in status), plain
+  # `git checkout -- forms/build.py` left it staged, `git checkout HEAD -- forms/build.py` cleared it.
+  for p in $CARRIED_SCRIPTS; do git checkout HEAD -- "$p" 2>/dev/null || true; done
   git fetch -q "$URL" main || { echo "STOPPED: could not fetch main. Nothing committed, nothing pushed." >&2; exit 1; }
   behind=$(git rev-list --count HEAD..FETCH_HEAD 2>/dev/null || echo 0)
   ahead=$(git rev-list --count FETCH_HEAD..HEAD 2>/dev/null || echo 0)
@@ -225,6 +297,57 @@ fi
       exit 1
     fi
     echo "== deploy tree was $behind commit(s) behind main; fast-forwarded to $(git log --oneline -1)"
+  fi
+  # The copy, the assertion, then the commit - in that order, always. A commit before the assertion
+  # gives a wrong file a commit that looks legitimate and leaves the check reporting on history rather
+  # than gating a write. The commit is conditional because the copy runs every publish and the file
+  # changes rarely: a bare commit would fail with "nothing to commit" on the next publish and take the
+  # whole run down with it.
+  for p in $CARRIED_SCRIPTS; do
+    # Two different failures, named separately. On 17 December a directory that could not be written
+    # made `git show > tmp` fail and this reported it as "not on origin/source", which would have sent
+    # the next person to look at the source branch for a path that was there all along.
+    if ! git -C "$SRC_TREE" cat-file -e "origin/source:$p" 2>/dev/null; then
+      echo "STOPPED: $p is not on origin/source, so the carry has nothing to bring. Nothing committed, nothing pushed." >&2
+      exit 1
+    fi
+    if ! git -C "$SRC_TREE" show "origin/source:$p" > "$p.carried.$$"; then
+      echo "STOPPED: could not write the copy of $p out of origin/source - check the deploy tree's permissions and free space. Nothing committed, nothing pushed." >&2
+      rm -f "$p.carried.$$"
+      exit 1
+    fi
+    if ! cp "$p.carried.$$" "$p"; then
+      echo "STOPPED: could not place $p in the deploy tree - check its permissions. Nothing committed, nothing pushed." >&2
+      rm -f "$p.carried.$$"
+      exit 1
+    fi
+    rm -f "$p.carried.$$"
+    # This runs on EVERY publish, not only when the file changed: the publish where nobody touched it
+    # is exactly the one where main has drifted. Two branches compared directly, no ledger in between.
+    # WHAT THIS GUARDS: the two guards above it. If a later edit merges them or removes one, a copy
+    # that fails silently lands here and this refuses - someone tidying this block in three months will
+    # not know why the three were separated, and this is what turns that tidy-up into a red publish
+    # instead of a silent one. No construction makes it fire while both guards are present, which is
+    # the point. It also asserts the property the carry exists to establish: the tree's copy equals
+    # origin/source's at this instant.
+    want=$(git -C "$SRC_TREE" rev-parse "origin/source:$p" 2>/dev/null)
+    got=$(git hash-object "$p")
+    if [ "$want" != "$got" ]; then
+      echo "STOPPED: $p in the deploy tree is $got but origin/source has $want; the carry did not land." >&2
+      echo "         Nothing committed, nothing pushed." >&2
+      exit 1
+    fi
+    echo "== carried $p from origin/source ($got)"
+  done
+  git add $CARRIED_SCRIPTS
+  if ! git diff --cached --quiet; then
+    if ! git -c user.name="Instinct" -c user.email="instinct@localhost" commit -q -m "scripts: carry $(echo $CARRIED_SCRIPTS | tr ' ' ',') from the source tree"; then
+      echo "STOPPED: could not commit the carried scripts in the deploy tree. Nothing pushed." >&2
+      exit 1
+    fi
+    echo "== committed the carried scripts: $(git log --oneline -1)"
+  else
+    echo "== carried scripts already match origin/source; nothing to commit"
   fi
   # The liveness gate, before anything is built or pushed. It reads the stamps the scheduled jobs
   # write on main, which is why it runs after the fast-forward above: a stale clone judges an old
@@ -429,6 +552,13 @@ nodir=0
 considered=0
 taken_names=""; identical_names=""; compared_names=""
 for p in $BOT_PATHS; do
+  # THIS BRANCH WARNS AND PROCEEDS. When a path's bytes differ from main's it prints one line saying
+  # the pair wants a look and then takes main's copy anyway - so a DIRECTION MISTAKE ON AN OWNERSHIP
+  # ROW shows up here as a single warning in the middle of a publish where every other gate is green,
+  # and the publish still succeeds. That is exactly how forms/build.py's carried bytes were reverted
+  # on 17 December: the row said `source carry,protect`, `protect` put it in this list, and this list
+  # restores from main. Anyone editing deploy/ownership.txt should read that line as "your change may
+  # already have been undone", not as a note about a stale file.
   # The one list is read by both publishers, so a line may carry a marker: ! is main-only (always
   # taken, never compared) and ? is optional. A trailing / is a directory rule: the rsync excludes it
   # through deploy-excludes.txt, and there is nothing to compare file by file here.
@@ -739,9 +869,22 @@ python3 scripts/write-deploy-ledger.py --path guardian/deploy-ledger.jsonl \
 PUB_TS="${PUB_TS:-$(date -Is)}"
 printf '# Dispatch signal for feeds-refresh.yml. The publish rewrites the line below on every deploy;\n# the workflow reads none of it and only watches this path.\ndispatched %s by publish %s\n' \
   "$PUB_TS" "$(git -C /downloads/pub rev-parse --short HEAD)" > feeds-refresh.trigger
-if git add feeds-refresh.trigger guardian/deploy-ledger.jsonl \
-   && git commit -q -m "$MSG (dispatch)" \
+# 17 December: this was one && chain, `git add feeds-refresh.trigger guardian/deploy-ledger.jsonl`.
+# The ledger file is absent from the deploy tree on most publishes, so git add exited non-zero, the
+# chain stopped before the commit and the push, and the dispatch never went out - while the publish
+# reported success with a WARNING and then stamped publish.publish with the dispatch instant that had
+# not occurred. A file that is sometimes absent must not be able to take the dispatch with it.
+dispatch_ok=0
+if ! git add feeds-refresh.trigger; then
+  echo "WARNING: could not stage feeds-refresh.trigger; the dispatch will not go out" >&2
+elif [ -f guardian/deploy-ledger.jsonl ] && ! git add guardian/deploy-ledger.jsonl; then
+  echo "WARNING: could not stage guardian/deploy-ledger.jsonl; the dispatch goes out without it" >&2
+fi
+if git diff --cached --quiet; then
+  echo "WARNING: nothing was staged for the dispatch, so no commit was made and nothing was pushed" >&2
+elif git commit -q -m "$MSG (dispatch)" \
    && { git push "$URL" HEAD:main || { git fetch -q "$URL" main && git rebase FETCH_HEAD && git push "$URL" HEAD:main; }; }; then
+  dispatch_ok=1
   echo "== dispatched feeds-refresh.yml from $(git rev-parse --short HEAD)"
 else
   echo "WARNING: the site is published and both hosts agree, but the refresh dispatch did not push. The five-hourly cron still runs it." >&2
@@ -755,7 +898,12 @@ fi
 # the site is already published and agreeing - but the daily checker will report it MISSING, which is
 # the message the next person needs.
 PUB_UTC="$(date -u -d "$PUB_TS" +%Y-%m-%dT%H:%M:%SZ)"
-if python3 scripts/liveness_stamp.py --job publish.publish --timestamp "$PUB_UTC" --push-url "$URL" --commit; then
+# 17 December: the stamp records whether the dispatch above actually reached main. Before this field
+# the record carried the dispatch instant either way, so a failed push read exactly like a successful
+# one and the only trace was a WARNING in a log nobody reads twice.
+if [ "${dispatch_ok:-0}" = "1" ]; then dispatch_state=pushed; else dispatch_state=failed; fi
+if python3 scripts/liveness_stamp.py --job publish.publish --timestamp "$PUB_UTC" --push-url "$URL" \
+   --dispatch "$dispatch_state" --commit; then
   echo "== stamped publish.publish at $PUB_UTC"
 else
   echo "WARNING: the site is published and both hosts agree, but the publish's liveness stamp did not land." >&2
