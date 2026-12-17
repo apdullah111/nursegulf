@@ -103,6 +103,10 @@ def main():
     ap.add_argument('--run-id', default=os.environ.get('GITHUB_RUN_ID', ''))
     ap.add_argument('--head-sha', default=os.environ.get('GITHUB_SHA', ''))
     ap.add_argument('--root', default=DEFAULT_ROOT)
+    ap.add_argument('--dispatch', choices=['pushed', 'failed'],
+                    help="for publish.publish only: whether this publish's refresh dispatch "
+                         "reached main. Additive field, added 17 December 2026, because the "
+                         "stamp used to carry a dispatch instant even when the push failed.")
     ap.add_argument('--commit', action='store_true',
                     help='commit and push the stamp; the step fails if it does not land')
     ap.add_argument('--dry-run', action='store_true', help='print the stamp, write and commit nothing')
@@ -160,6 +164,8 @@ def main():
         state=witness,
         written_at=iso(now),
     )
+    if args.dispatch:
+        stamp['dispatch'] = args.dispatch
     if witness is not None:
         stamp['state']['previous_as_of'] = ((previous or {}).get('state') or {}).get('as_of')
 
