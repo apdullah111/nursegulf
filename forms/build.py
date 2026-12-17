@@ -617,6 +617,17 @@ def stage_emit():
         first = r.get('first')
         status = s.get('status', 'pending')
 
+        # A note explains the LAST probe. When the latest probe came back with a definitive answer
+        # from the publisher, the note is describing something that is no longer true and has to go.
+        # It was only ever written, never cleared: on 17 Dec 2026 that left 20 of the 47 /forms/ rows
+        # reading status ok beside a note saying the last probe was refused, and four of those notes
+        # carried text ("content-type text/html, body does not begin with %PDF") that this collector
+        # no longer produces at all, so nothing could ever have removed them. Cleared here, at the one
+        # point every path passes through, so a branch added later cannot leave a stale note behind.
+        if first in ('ok', 'dead'):
+            s.pop('last_probe_note', None)
+            s.pop('blocked_at', None)
+
         if first == 'ok' and r.get('sha256'):
             new = r['sha256']
             old = s.get('sha256')
