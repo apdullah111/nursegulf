@@ -554,7 +554,7 @@ if [ "${SKIP_TELL_GATE:-0}" = "1" ]; then
   echo "== tell gate: skipped by SKIP_TELL_GATE (diagnostic run only; the stamp will not claim it)"
   TELL_GATE_REF=""
 else
-  TELL_GATE_OUT=$(python3 "$SRC_TREE/scripts/bank_tell_gate.py" --changed-from "$MAIN_SHA" --head origin/source --bank-ref origin/source --repo "$SRC_TREE" 2>&1)
+  TELL_GATE_OUT=$(python3 "$SRC_TREE/scripts/bank_tell_gate.py" --changed-from "$MAIN_SHA" --head HEAD --bank-ref HEAD --repo "$SRC_TREE" 2>&1)
   tell_rc=$?
   printf '%s\n' "$TELL_GATE_OUT" | sed 's/^/  tell gate: /'
   if [ "$tell_rc" = "1" ]; then
@@ -567,7 +567,7 @@ else
     exit 1
   fi
   TELL_GATE_REF="$MAIN_SHA"
-  echo "== tell gate: passed over $MAIN_SHA..origin/source"
+  echo "== tell gate: passed over $MAIN_SHA..$(git -C "$SRC_TREE" rev-parse --short HEAD) (the source tree's own HEAD, not a remote ref that could be stale)"
 fi
 # No 2>>"$LOG" here: this script has no LOG variable (the caller redirects its output), and under
 # set -u the expansion failed, so every publish on 13 December printed "could not refresh cf-root"
