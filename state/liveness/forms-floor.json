@@ -1,7 +1,7 @@
 {
- "checked_at": "2026-12-17T00:19:48Z",
- "decision": "inside-cadence",
- "age_minutes": 261,
+ "checked_at": "2026-12-17T01:04:07Z",
+ "decision": "stale-unattempted",
+ "age_minutes": 306,
  "cadence_minutes": 300,
  "retry_minutes": 30,
  "last_success": "2026-12-16T19:57:51Z",
@@ -15,8 +15,8 @@
   "age_minutes": 0,
   "url": ""
  },
- "dispatched": false,
- "started_by": "none",
- "run_id": "",
- "run_url": ""
+ "dispatched": true,
+ "started_by": "workflow_dispatch",
+ "run_id": "49947154226",
+ "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/49947154226"
 }
