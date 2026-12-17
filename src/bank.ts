@@ -1152,8 +1152,14 @@ export function itemsForSection(bank: Bank, track: TrackId, section: string) {
 
 export function sectionCounts(bank: Bank, track: TrackId) {
   const map = new Map<string, number>();
+  /* The manifest's own count is the answer whenever it is there: it is the size of the track, and it
+     does not move as batches arrive. Counting loaded items instead made every screen that reads this
+     show the size of the first-pass shard - 15 per section on a cold load, against the 600 / 508 /
+     338 / 161 the same bank object already held from the manifest - and it did not correct itself
+     until the last batch was parsed, so the wrong numbers lasted the whole load. The fallback stays
+     for a manifest that carries no counts at all, which is the case the old test was written for. */
   const pre = bank.counts?.[track];
-  if (pre && !bank.items.length) {
+  if (pre) {
     Object.entries(pre).forEach(([k, v]) => map.set(sectionMeta(track, k).id, v));
     return map;
   }
