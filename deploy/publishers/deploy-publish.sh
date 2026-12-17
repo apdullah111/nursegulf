@@ -563,7 +563,21 @@ if [ "${SKIP_TELL_GATE:-0}" = "1" ]; then
   echo "== tell gate: skipped by SKIP_TELL_GATE (diagnostic run only; the stamp will not claim it)"
   TELL_GATE_REF=""
 else
-  TELL_GATE_OUT=$(python3 "$SRC_TREE/scripts/bank_tell_gate.py" --changed-from "$MAIN_SHA" --head HEAD --bank-ref HEAD --repo "$SRC_TREE" 2>&1)
+  # THE BASE REF HAS TO EXIST IN THE TREE THAT GRADES. MAIN_SHA is main's tip as this deploy tree
+  # fetched it; the source tree is a separate clone and may never have seen that commit, so the gate
+  # read "cannot diff 9702e2a3..HEAD" on 17 December and the publish stopped with the right verdict and
+  # no batch graded. Fetch main into the source tree here and require the two notions of main to agree:
+  # a mismatch means this check would grade a different base than the one being published over.
+  if ! git -C "$SRC_TREE" fetch -q "$URL" main; then
+    echo "STOPPED: could not fetch main into the source tree to grade this batch. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+  GATE_BASE=$(git -C "$SRC_TREE" rev-parse FETCH_HEAD)
+  if [ "$GATE_BASE" != "$MAIN_SHA" ]; then
+    echo "STOPPED: the source tree fetched main $GATE_BASE but this publish grades over $MAIN_SHA; two notions of main is how a check grades the wrong batch. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+  TELL_GATE_OUT=$(python3 "$SRC_TREE/scripts/bank_tell_gate.py" --changed-from "$GATE_BASE" --head HEAD --bank-ref HEAD --repo "$SRC_TREE" 2>&1)
   tell_rc=$?
   printf '%s\n' "$TELL_GATE_OUT" | sed 's/^/  tell gate: /'
   # REFUSED only when the gate itself says so. Exit 1 with no verdict is the gate failing to answer -
@@ -580,8 +594,8 @@ else
     echo "STOPPED: the option-length tell gate could not run (exit $tell_rc). An unanswered gate is not a pass. Nothing committed, nothing pushed." >&2
     exit 1
   fi
-  TELL_GATE_REF="$MAIN_SHA"
-  echo "== tell gate: passed over $MAIN_SHA..$(git -C "$SRC_TREE" rev-parse --short HEAD) (the source tree's own HEAD, not a remote ref that could be stale)"
+  TELL_GATE_REF="$GATE_BASE"
+  echo "== tell gate: passed over $GATE_BASE..$(git -C "$SRC_TREE" rev-parse --short HEAD) (the source tree's own HEAD, not a remote ref that could be stale)"
 fi
 # No 2>>"$LOG" here: this script has no LOG variable (the caller redirects its output), and under
 # set -u the expansion failed, so every publish on 13 December printed "could not refresh cf-root"
