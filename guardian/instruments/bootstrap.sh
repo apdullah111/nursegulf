@@ -13,8 +13,33 @@ if [ ! -d "$CLONE/.git" ]; then
   rm -rf "$CLONE"
   git clone -q -b guardian --depth 1 https://github.com/apdullah111/nursegulf.git "$CLONE"
 else
-  ( cd "$CLONE" && git fetch -q origin guardian && git reset -q --hard origin/guardian )
+  ( cd "$CLONE" && git fetch -q origin guardian ) || { echo "bootstrap: fetch failed"; exit 1; }
+  # THE LIVE LEDGER OUTRANKS THE BRANCH HERE. Uncommitted rows are the only copy until they are
+  # patched out to main, and a reset would delete them without a word. Keep the longer copy and say so.
+  LEDGER="$CLONE/guardian/deploy-ledger.jsonl"
+  KEEP=""
+  if [ -f "$LEDGER" ]; then
+    local_n=$(wc -l < "$LEDGER")
+    branch_n=$( cd "$CLONE" && git show origin/guardian:guardian/deploy-ledger.jsonl 2>/dev/null | wc -l )
+    if [ "$local_n" -gt "$branch_n" ]; then
+      KEEP=$(mktemp); cp "$LEDGER" "$KEEP"
+      echo "bootstrap: the live ledger has $local_n rows against $branch_n on the branch - keeping it and restoring it after the reset. PATCH THOSE ROWS OUT."
+    fi
+  fi
+  # THE '--' IS LOAD-BEARING (18 Dec 2026). Without it, any path in the clone that looks like
+  # origin/guardian makes the ref ambiguous and the whole recovery dies with exit 128 - which is what
+  # happened when a worktree was accidentally created at origin/guardian inside this clone: the reset
+  # aborted, /tmp/ng/inst was never rebuilt, and nothing noticed because the caller piped to tail.
+  ( cd "$CLONE" && git reset -q --hard origin/guardian -- ) || { echo "bootstrap: reset failed"; exit 1; }
+  if [ -n "$KEEP" ]; then cp "$KEEP" "$LEDGER"; rm -f "$KEEP"; fi
 fi
+# SAY WHAT THE CLONE IS, AND REFUSE TO CARRY ON IF IT IS NOT THE TIP: a stale clone is the failure
+# this script exists to prevent, so it must not be able to finish quietly on one.
+head_sha=$( cd "$CLONE" && git rev-parse --short HEAD )
+tip_sha=$( cd "$CLONE" && git rev-parse --short origin/guardian )
+[ "$head_sha" = "$tip_sha" ] || { echo "bootstrap: clone at $head_sha is not the branch tip $tip_sha"; exit 1; }
+echo "bootstrap: clone at $head_sha, which is origin/guardian"
+
 # the built tree and the writer tips live on main and cf-root; deployclock and treeband need them
 ( cd "$CLONE" && git fetch -q --depth=1 origin '+refs/heads/*:refs/remotes/origin/*' 2>/dev/null || true )
 INST="$CLONE/guardian/instruments"
