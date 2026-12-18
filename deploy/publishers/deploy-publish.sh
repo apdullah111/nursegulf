@@ -663,6 +663,23 @@ if ! node "$SRC_TREE/scripts/check-sitemap-dist.mjs" --dir "$TREE"; then
   exit 7
 fi
 
+# ---- THE HOME PAGE'S CARDS: every one navigates, or is gated on purpose and says so -------------------
+# The account gate is a capture-phase click listener over the whole document that decides with two selector lists, so a
+# NEW card inherits the registration wall by default and nothing tells anyone - which is how two public, crawlable,
+# sitemap-listed pages came to open "Create your account" when a student tapped their cards. The check reads the home
+# page in the tree being pushed and requires every card to be either marked [data-browse] or named in a short list of
+# cards that are meant to ask. It runs HERE, on the same reconciled tree, for the same reason the sitemap check does:
+# a test that exists but is not wired protects nothing, and a card added next month is only caught if the gate that
+# ships it looks at it.
+if [ ! -f "$SRC_TREE/scripts/check-home-cards.mjs" ]; then
+  echo "STOPPED: scripts/check-home-cards.mjs is not in $SRC_TREE, so the home page's cards cannot be checked." >&2
+  exit 8
+fi
+if ! node "$SRC_TREE/scripts/check-home-cards.mjs" --dir "$TREE"; then
+  echo "STOPPED: a home-page card is neither navigation nor gated on purpose. Nothing committed, nothing pushed." >&2
+  exit 8
+fi
+
 cd "$TREE" || exit 1
 
 # The phases below are an ordering, not a set of steps that can be run in any order: the page may
