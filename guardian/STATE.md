@@ -296,3 +296,11 @@ Instrument: perf.py / perf2.py / perf3.py / splash.py over local CDP Chrome. Pro
   rule in the week it produced four pin failures. **It resolves with the domain move**: when the site moves to a host
   it is allowed to use, the served root stops being a repository and both copies go with it. If you are reading this
   because the URL answered 200, that is why, and it is not an item to reopen.
+
+## 18 Dec: the sitemap gate, and what a retirement has to take with it
+
+- INSTRUMENT: guardian/instruments/sitemap_gate.py, added to the daily pass at main's instruction (18 Dec 12:05 Cairo). It reads the served sitemap.xml, fetches every URL WITHOUT following redirects, and prints the count, the ids of every non-200 and every redirecting URL with its location. Ids, not just a count: a number that says "2" without saying which two sends the next reader looking.
+- WHY REDIRECTS COUNT: a URL that answers 200 by redirecting somewhere else passes a status check while announcing a page it no longer serves, so the final URL matters as much as the code. Following redirects would turn that case into a silent 200, which is why the gate refuses to follow them.
+- IT RUNS ITS OWN FAILURE EVERY DAY: --selftest appends one URL that cannot exist and requires the gate to report exactly one non-200 and to name it. On 18 Dec it printed "SELFTEST PASS: the injected URL was the only non-200, so this gate can fail and says so".
+- THE BASELINE, 18 Dec 12:05Z: 248 URLs, 0 non-200, 0 redirecting, on both pages.dev and github.io.
+- WHAT IT SETTLED: the edge drift from 39 served to 37 served across the day is cleanup, not a defect. dusseldorf-university-hospital and royal-victoria-hospital answer 404 on pages.dev, neither appears in the sitemap (0 matches), the served /interview/ index links neither, and the entry bundle carries each once as a title-map record rather than a route. The page and its announcement retired together, which is the property that matters to a crawler: "the page is retired" and "the page is gone from everywhere it was announced" are two different things, and the second one is what Google reports against the property.
