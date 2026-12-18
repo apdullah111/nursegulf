@@ -78,6 +78,16 @@ a wrong pick is labelled, and that the rationale is present. It is not a perform
      back on its next write, and the row then looks wrong for a reason that is not a site fault. When
      four answers appear after a reset, read the tab's store before concluding anything about the account.
 
+6. **The screenshot is the witness for how a page looks, and no DOM measurement substitutes for it.**
+   On 18 Dec 2026 at 15:48Z the pages.dev build rendered its header with the nav items run together -
+   "HomeStudyPracticeMock examICU simulatorDocumentsBooks" - and every item underlined, where the same
+   header had normal spacing and no underlines before that publish. Every check this project owns
+   passed that build: the links were present, they routed, nothing was painted over, the sitemap was
+   clean and both hosts agreed. The only thing that caught it was the walk's own screenshot, taken for
+   another reason. So take one on every walk even when nothing is in question, read it rather than
+   filing it, and treat a visual difference from the previous walk as a finding with the same standing
+   as a wrong label: name the route, the build, the minute and what changed on screen.
+
 ## Signing in from the vault
 
 - Acquire a lease on a config that saves cookies, so the session survives the lease:
