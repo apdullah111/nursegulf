@@ -126,23 +126,12 @@ fi
 # never updated the public copy. A url that answers 200 with a different program on each host is the
 # served-divergence shape this repository keeps paying for, so it is carried explicitly like the pair
 # above. The row in deploy/ownership.txt says mirror,carry-script for the same reason.
-# public/documents/build.py IS NO LONGER CARRIED - IT IS WITHDRAWN. It was a third copy of the documents
-# program whose only job was to be served: vite copies public/ into dist and the publish laid dist over the
-# deploy tree, so the program that collects the site's documents was downloadable at /documents/build.py.
-# Nothing executes it - documents-recheck.yml runs `python3 documents/build.py all` from the repo root -
-# so the executable copy above is untouched and this one is simply removed. Removing it from the source
-# tree is not enough: neither publisher's rsync uses --delete and reconcile-orphans only judges pages, so
-# a file that stops being built survives on the deploy tree unless it is named. Hence the removal below.
-for f in documents/build.py public/scholarships/refresh.py; do
+for f in documents/build.py public/documents/build.py public/scholarships/refresh.py; do
   [ -f "$PUB/$f" ] || { echo "STOPPED: source has no $f, so this publish cannot carry the documents classifier" >&2; exit 1; }
   cp "$PUB/$f" "$RT/$f" >> "$LOG" 2>&1 || { echo "STOPPED: could not carry $f into the root tree" >&2; exit 1; }
   cmp -s "$PUB/$f" "$RT/$f" || { echo "STOPPED: $f does not match source after the carry - the root tree would build a different program than source" >&2; exit 1; }
   echo "$f carried from source: sha256 $(sha256sum "$RT/$f" | cut -c1-16)" >> "$LOG"
 done
-# Named, in the log: a withdrawal made visible rather than a silent deletion. Idempotent - rm -f on a
-# path that is already gone succeeds and says so, so this can run on every publish forever.
-rm -f "$RT/public/documents/build.py"
-echo "withdrawn: public/documents/build.py removed from the root tree if it was there (served copy of a build program; documents/build.py is the executable copy and is carried above)" >> "$LOG"
 # build-id.json IS NOT CARRIED AND NOT A BUILD STEP - IT IS WRITTEN BACK FROM WHAT THE HOST SERVES.
 #
 # History, because both earlier shapes looked right and failed differently. Until 17 December this block
@@ -370,15 +359,6 @@ if [ ! -f /downloads/.build-ok-root ]; then
 fi
 
 
-
-# THE WITHDRAWAL RUNS AGAIN HERE, AND THIS IS THE ONE THAT MATTERS. The removal after the carry block
-# runs BEFORE the root build, and the build copies the tree's own public/documents/build.py into its dist
-# and lays it back - so the file came straight back. On 18 December the publish logged "withdrawn" and
-# pages.dev kept serving the program at 42,578 bytes, which is the "looks done, serves the old thing"
-# shape this repository keeps paying for. Removing it here, after the build and before anything is
-# staged, is what makes the commit carry its absence. Idempotent: rm -f on a path that is gone succeeds.
-rm -f "$RT/public/documents/build.py"
-echo "withdrawn: public/documents/build.py removed from the root tree after the build (the build recreates it from the tree's own copy, so the removal has to come after)" >> "$LOG"
 
 # The excludes list is the single declaration of who owns what on cf-root, and this is the rule
 # enforced rather than remembered: after the sync and before anything is staged, no path the publish

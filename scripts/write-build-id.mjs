@@ -20,7 +20,7 @@
 //   source_sha  - the publish this tree was built for, from public/deploy-source.json when a publish
 //                 put one there, otherwise this tree's own HEAD. On a carry build it is the last
 //                 publish's source, not the commit that changed the carried file.
-//   build_commit - CF_PAGES_COMMIT_SHA: the commit Cloudflare actually built. Empty on a local build,
+//   build_commit - CF_PAGES_COMMIT_SHA: the commit Cloudflare actually built. OMITTED on a build that
 //                 and kept empty rather than filled with the local HEAD, because a local build has no
 //                 build commit and a plausible-looking value would be a different fact.
 //
@@ -80,10 +80,15 @@ const build_commit = (process.env.CF_PAGES_COMMIT_SHA || '').trim();
 
 const stamp = {
   source_sha,
-  build_commit,
   built_at: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
   entry_name: entry,
   entry_sha256,
 };
+// THE KEY IS OMITTED WHEN THERE IS NO BUILD COMMIT, NOT SET TO AN EMPTY STRING. An empty string is a
+// VALUE: every reader that compares it - the publisher's verification, the guardian's fifth comparison -
+// compares it against something and gets a mismatch it then has to special-case, and the guardian read
+// github.io's blank as a claim on 18 December. An absent key is a fact: this build did not claim one.
+// github.io's build runs in Actions, where CF_PAGES_COMMIT_SHA does not exist, so this is its normal case.
+if (build_commit) stamp.build_commit = build_commit;
 writeFileSync(resolve(dist, 'build-id.json'), JSON.stringify(stamp) + '\n');
 console.log(`write-build-id: ${entry} ${entry_sha256.slice(0, 12)} source ${source_sha.slice(0, 9)} build ${build_commit ? build_commit.slice(0, 9) : '(local)'}`);
