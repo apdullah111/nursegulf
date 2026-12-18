@@ -371,6 +371,15 @@ fi
 
 
 
+# THE WITHDRAWAL RUNS AGAIN HERE, AND THIS IS THE ONE THAT MATTERS. The removal after the carry block
+# runs BEFORE the root build, and the build copies the tree's own public/documents/build.py into its dist
+# and lays it back - so the file came straight back. On 18 December the publish logged "withdrawn" and
+# pages.dev kept serving the program at 42,578 bytes, which is the "looks done, serves the old thing"
+# shape this repository keeps paying for. Removing it here, after the build and before anything is
+# staged, is what makes the commit carry its absence. Idempotent: rm -f on a path that is gone succeeds.
+rm -f "$RT/public/documents/build.py"
+echo "withdrawn: public/documents/build.py removed from the root tree after the build (the build recreates it from the tree's own copy, so the removal has to come after)" >> "$LOG"
+
 # The excludes list is the single declaration of who owns what on cf-root, and this is the rule
 # enforced rather than remembered: after the sync and before anything is staged, no path the publish
 # is about to push may sit under a collector-owned prefix. A conflict found during a rebase is a race
