@@ -93,9 +93,31 @@ def throttle(host):
         time.sleep(wait)
 
 
+def pdf_is_whole(data):
+    """A PDF a reader can OPEN, which is not the same as a file that STARTS like one.
+
+    THE WITNESS HAS TO BE AS SPECIFIC AS THE PROPERTY. Until 18 December this module called a file a PDF
+    when its first four bytes were %PDF, and that is true of a file that was cut in half: truncation
+    removes the tail and leaves the header. Zagazig's guide was stored at 801,934 bytes against the
+    publisher's 1,106,843 - no cross-reference table, no trailer - served as application/pdf, and recorded
+    status ok. A reader who clicked it got a viewer that could not open the file, behind a row that said
+    verified.
+
+    So: a whole PDF carries %%EOF and a startxref in its last 4 KB. A file that fails this is a FAILED
+    FETCH, not a document, and the row must not say ok. Swept on 18 December: 64 stored PDFs, 63 whole,
+    exactly one - this one - truncated, so the stricter test condemns nothing else in the library.
+    """
+    if data[:4] != b'%PDF':
+        return False
+    tail = data[-4096:]
+    return b'%%EOF' in tail and b'startxref' in tail
+
+
 def sniff(data):
     if data[:4] == b'%PDF':
-        return 'pdf'
+        # A header-only file is its own kind, not a pdf: every caller that asks "is this a pdf" then gets
+        # the truthful answer, and the row is marked unverified rather than ok.
+        return 'pdf' if pdf_is_whole(data) else 'pdf_truncated'
     low = data[:4096].lower()
     if b'<!doctype html' in low or b'<html' in low:
         return 'html'
