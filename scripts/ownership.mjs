@@ -85,6 +85,40 @@ const main = () => {
     console.log(row.direction);
     return;
   }
+  // --check: rows that name a mechanism which cannot reach the path.
+  //
+  // A `dir` row becomes rsync's `--exclude=<dir>/`, and rsync matches a directory NAME at any depth.
+  // So `documents protect,dir` also excludes public/documents/, and a `mirror` row for a file under
+  // it names the sync step as its carrier while the sync step is excluding it. On 18 December that was
+  // true of documents/build.py and public/documents/build.py for three days, and of
+  // public/scholarships/refresh.py, whose declared winner is a path that does not exist on main at
+  // all - and nothing noticed, because the only reader asked for roles and never for whether the role
+  // could act. `carry-script` is the answer for a path the publisher carries in an explicit block.
+  //
+  // A diagnostic, not a gate: it reports, and exits non-zero only when asked to with --strict.
+  if (argv.includes('--check')) {
+    const rows = read();
+    const dirs = rows.filter((r) => r.dir).map((r) => r.path);
+    const shadowed = [];
+    for (const row of rows) {
+      if (row.dir) continue;
+      const hit = dirs.find((d) => row.path.split('/').includes(d));
+      if (!hit) continue;
+      // Only a row whose carrier is the SYNC step is shadowed by a sync exclude. A row with a carry
+      // role is carried by the carry step, which copies paths by name and never consults the excludes,
+      // so `documents/manifest.json main carry?,protect` is true even though the dir rule excludes the
+      // directory. Narrowing this to mirror-without-carry is what makes the check report the defect
+      // instead of ten rows that are fine.
+      const carried = row.roles.some((r) => r === 'carry' || r === 'carry!' || r === 'carry?');
+      const claims = row.roles.filter((r) => r === 'mirror');
+      if (!claims.length || carried) continue;
+      if (row.roles.includes('carry-script')) continue;
+      shadowed.push(`${row.path}: claims ${claims.join(',')} but the dir rule "${hit}" excludes it at any depth - mark it carry-script if the publisher carries it in an explicit block`);
+    }
+    for (const line of shadowed) console.log('ownership: shadowed ' + line);
+    console.log(`ownership: ${shadowed.length} shadowed row(s) of ${rows.length}`);
+    process.exit(argv.includes('--strict') && shadowed.length ? 1 : 0);
+  }
   const h = argv.indexOf('--has');
   if (h >= 0) {
     const [want, role] = argv.slice(h + 1);
