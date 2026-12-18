@@ -17,6 +17,11 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const args = process.argv.slice(2);
+/* REPORT-ONLY MODE, because a gate that can take the site down has to prove itself first. Run with --report-only
+   against a tree you know is good: it prints exactly what it would have refused on and exits 0, so the gate can be
+   watched before it is given the power to stop a publish. A gate that has never been seen passing is as dangerous as
+   one that has never been seen failing. */
+const reportOnly = process.argv.includes('--report-only');
 const dirIdx = args.indexOf('--dir');
 const dir = dirIdx >= 0 && args[dirIdx + 1] ? args[dirIdx + 1] : 'dist';
 const file = join(dir, 'index.html');
@@ -92,7 +97,7 @@ console.log(`check-home-cards: ${cards.length} cards - ${cards.filter((c) => c.b
 for (const c of cards) console.log(`  ${c.browse ? 'NAVIGATES' : 'GATED    '}  ${c.label}`);
 if (problems.length) {
   for (const p of problems) console.error(`  FAIL ${p}`);
-  console.error(`check-home-cards: ${problems.length} problem(s)`);
-  process.exit(1);
+  console.error(`check-home-cards: ${problems.length} problem(s)${reportOnly ? ' (report-only, not refusing)' : ''}`);
+  process.exit(reportOnly ? 0 : 1);
 }
 console.log('check-home-cards: every card navigates or is gated on purpose');
