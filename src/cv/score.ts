@@ -87,8 +87,15 @@ export const CANNOT_KNOW = [
   'Anything the CV does not say. A missing line counts as missing, never as likely.',
 ];
 
-export function evaluate(parsed: ParsedCV, destCode: string, profile: CvProfile | null): Evaluation {
-  const dest = DESTINATIONS.find((d) => d.code === destCode) || DESTINATIONS[0];
+export function evaluate(parsed: ParsedCV, destCode: string, profile: CvProfile | null, destName?: string): Evaluation {
+  // A country the static list does not name is still a country a reader picked, and until 18 December
+  // this line fell back to DESTINATIONS[0]: Saudi Arabia. Selecting Italy therefore scored the CV
+  // against SCFHS requirements and cited SCFHS rules under an Italy chip - a confident wrong answer
+  // about a different country, which is the worst thing this page can produce. A country with no
+  // verified inputs gets a destination that carries no requirements and no notes, so the panel says
+  // the honest narrower thing and the general CV feedback above stays independent of the pick.
+  const dest = DESTINATIONS.find((d) => d.code === destCode)
+    ?? { code: destCode, name: destName || destCode, route: '', documented: false, note: '' };
   const checks: CheckResult[] = [];
   const before: BeforeApplying[] = [];
   const findings: Finding[] = [];
