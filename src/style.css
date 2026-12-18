@@ -74,6 +74,8 @@ header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,
 /* ---------- More sheet (mobile) ---------- */
 .more-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .more-scrim{position:absolute;inset:0;border:0;padding:0;margin:0;background:rgba(3,7,8,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;animation:moreFade .18s ease-out}
+.more-wrap.more-closed{display:none}
+
 .more-sheet{position:relative;width:100%;max-width:560px;max-height:calc(100dvh - 20px);overflow:auto;-webkit-overflow-scrolling:touch;
   background:#0b1416;border:1px solid var(--line-strong);border-bottom:0;border-radius:var(--r-5) var(--r-5) 0 0;
   padding:14px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -30px 70px -28px rgba(0,0,0,.95);animation:moreUp .22s cubic-bezier(.2,.8,.25,1)}

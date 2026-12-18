@@ -1322,8 +1322,14 @@ export function App() {
           </button>
         </nav>
 
-        {moreOpen && (
-          <div className="more-wrap" role="dialog" aria-modal="true" aria-label="More sections">
+        {/* RENDERED ALWAYS, HIDDEN WITH A CLASS. The panel is the only route a crawler has to /drugs/
+            and to the sections behind it, and /drugs/ is already an anchor in it - so while the panel
+            was conditionally rendered, the served HTML carried a button called More and nothing behind
+            it, and the ICU drug library's 139 pages had no inbound link from this site at all.
+            display:none keeps the panel out of the accessibility tree and out of the tab order exactly
+            as unmounting did (the focus trap returns early when it is closed and filters on
+            offsetParent), while leaving the markup in the HTML a crawler reads. */}
+        <div className={'more-wrap' + (moreOpen ? '' : ' more-closed')} role="dialog" aria-modal={moreOpen ? true : undefined} aria-label="More sections">
             <button className="more-scrim" onClick={() => setMoreOpen(false)} aria-label="Close menu" tabIndex={-1} />
             <div className="more-sheet">
               <div className="more-head">
@@ -1409,8 +1415,7 @@ export function App() {
               <AccountEntry onDone={() => setMoreOpen(false)} />
               <SignInEntry where="sheet" onDone={() => setMoreOpen(false)} />
             </div>
-          </div>
-        )}
+        </div>
       </div>
     </>
   );
