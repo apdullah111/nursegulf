@@ -340,7 +340,9 @@
     forgetPending();
     await loadProfile();
     await loadAccess();
-    await afterSignIn();
+    /* Both have just been read here, and afterSignIn used to read both again -
+       two more round trips for two answers already in hand on every sign-in. */
+    await afterSignIn({ profileLoaded: true, accessLoaded: true });
   }
 
   function touchLastSeen() {
@@ -1098,8 +1100,9 @@
 
   /* -------------------------------------------------------------- session */
 
-  async function afterSignIn() {
-    await loadProfile();
+  async function afterSignIn(opts) {
+    var done = opts || {};
+    if (!done.profileLoaded) await loadProfile();
     touchLastSeen();
     renderChip();
     state.view = 'done';
@@ -1110,7 +1113,7 @@
        screen re-read it: a write to localStorage alone is invisible to them. */
     pullProgress().then(function (changed) { if (changed) announceStore(); });
     loadEntitlement();
-    loadAccess();
+    if (!done.accessLoaded) loadAccess();
   }
 
   function finishDialog() {

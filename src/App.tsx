@@ -898,6 +898,11 @@ export function App() {
       setStore(onDisk);
       return;
     }
+    /* A store that is already on disk is not written again. The answer handler writes
+       the store itself and then sets state, so this effect used to write the same bytes
+       a second time a few milliseconds later - and every write to this key is a save the
+       account layer sends up, so that second write was a second identical save. */
+    if (JSON.stringify(onDisk) === JSON.stringify(store)) return;
     writeStore(store);
   }, [store]);
   /* The account layer reads the account's copy at boot and at sign-in, merges it with this
