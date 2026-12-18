@@ -150,11 +150,12 @@ export function renderRoute(id: string, summary?: any): string | null {
 }
 
 function routeBody(id: string, summary?: any): string | null {
-  /* The landing page carried NO static nav at all - its prerendered HTML was the hero and nothing
-     else, which is why a crawler could follow 21 hrefs from the front page and reach 15 pages. The
-     same nav the pathway pages use is prepended here, so the sections (and the drug library behind
-     one of them) are one hop from the front door. */
-  if (id === 'home') return staticNav('home') + home(summary);
+  /* The landing page carried NO static nav, which is why a crawler could follow 21 hrefs from the front
+     page and reach 15 pages. The sections now live in the FOOTER (src/SiteFooter.tsx), which every
+     prerendered page carries: a footer nav is an ordinary, visible pattern, a crawler does not care
+     where the links are, and the top of the page never changes shape between the static markup and
+     the app - which the top-of-page version did, by 40px on a 390px screen. */
+  if (id === 'home') return home(summary);
   /* The catalogue's three tabs render from feeds. Their rows are seeded by setCatalogueFeeds, so
      this is the same component with the same data the client gets on its first render. */
   if (id === 'courses' || id === 'events') {

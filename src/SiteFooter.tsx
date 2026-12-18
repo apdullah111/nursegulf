@@ -38,6 +38,23 @@ export function SiteFooter() {
         {/* The mailbox the site answers from. The address is the link's own text, so a reader can
             read it and copy it, not only tap it, and the line says what it is for. */}
         <p className="foot-line">Questions about the site go to <a href="mailto:nursegulf.eg@gmail.com">nursegulf.eg@gmail.com</a>.</p>
+        {/* THE SECTIONS, IN THE FOOTER AND NOT AT THE TOP. They were in a top-of-page static nav that
+            the home page did not style, so on the home page the links were present in the markup and
+            dark-on-dark - present for a crawler and invisible to a reader, which is exactly the pattern
+            search engines treat as hidden text. A footer nav is an ordinary pattern, it is visible, and
+            it keeps the top of the page identical between the static markup and the app. /drugs/ is the
+            one that matters: 139 pages whose only inbound link was inside a JavaScript-rendered panel. */}
+        <nav className="foot-nav" aria-label="Sections">
+          <a href={`${BASE}documents/`}>Documents</a>
+          <a href={`${BASE}books/`}>Books</a>
+          <a href={`${BASE}interview/`}>Interview bank</a>
+          <a href={`${BASE}jobs/`}>Jobs</a>
+          <a href={`${BASE}scholarships/`}>Scholarships</a>
+          <a href={`${BASE}cv/`}>CV check</a>
+          <a href={`${BASE}sim/`}>ICU simulator</a>
+          <a href={`${BASE}drugs/`}>ICU drug library</a>
+          <a href={`${BASE}credits/`}>Credits</a>
+        </nav>
         <nav className="foot-links" aria-label="Site">
           <a href={`${BASE}about/`}>About</a>
           <a href={`${BASE}privacy`}>Privacy</a>
