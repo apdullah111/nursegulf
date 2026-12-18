@@ -146,6 +146,22 @@ for base in HOSTS:
              rec.get('items'), rec.get('cases')))
     print('  stamp: %s' % rec['stamp_line'])
     print('  tree : %s' % rec['tree_line'])
+    # A WITHHELD STAMP IS A VALUE, NOT A NULL (main, 18 Dec 11:31 Cairo). The ledger's key is
+    # host + source + written_at + entry, so a row whose source and written_at are both null can never
+    # be matched, deduplicated or corroborated - and refusing to write it would leave the case with no
+    # durable record at all, a line in one cycle's output that the next cycle overwrites. So the
+    # absence is named instead: source becomes the string "withheld" and written_at becomes the
+    # observation minute, which makes the key unique and the row dedupable. The claims the host made
+    # are already kept in source_claim and written_at_claim, so nothing is lost; stamp_withheld marks
+    # the row for counting. Six rows written between 17 Dec 11:25 and 18 Dec 09:30 were relabelled this
+    # way on 18 Dec, so "N of M rows carry a withheld stamp" is now a number that can be watched.
+    if not (rec.get('source') and rec.get('written_at')):
+        rec['source'] = 'withheld'
+        rec['written_at'] = rec.get('at')
+        rec['stamp_withheld'] = True
+        print('  WITHHELD STAMP: the host served %s without a readable stamp (claimed source %r, claimed written %r); '
+              'recording the row as withheld at %s so it can be matched and counted.'
+              % (rec.get('entry'), rec.get('source_claim'), rec.get('written_at_claim'), rec.get('at')))
     if dupe:
         print('  already in the ledger (%d line(s)); nothing written' % len(existing))
         continue
