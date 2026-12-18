@@ -105,7 +105,32 @@ FILES = [
     ('/documents/manifest.json', 'documents/manifest.json', 'public/documents/manifest.json', 'json'),
     ('/bank/index.json',         'bank/index.json',         'public/bank/index.json',         'json'),
 ]
+# What a reader would otherwise have to guess, printed on the line itself. A name that reads like
+# another file is how a difference gets accepted for hours: "bank" in this list is the INTERVIEW bank,
+# and the note says what its difference is.
+NOTES = {
+    '/interview/bank.json': 'the INTERVIEW bank, 245 items - main strips the answer key, cf-root carries '
+                            '`correct` on every item, and both hosts serve the stripped one',
+    '/bank/index.json': 'the PRACTICE bank index - every count printed on /practice/ and the home page '
+                        'comes from this one file, so a difference here changes what readers are told',
+    '/courses/index.json': 'the courses feed - build_at is the build clock and differs per host by design, '
+                           'generated_at is the collector clock and is compared',
+    '/documents/manifest.json': 'the documents manifest - its counts are what /documents/ claims',
+    '/auth/ng-auth.js': 'the sign-in script - the file that was stale on 18 Dec when a publish died in '
+                        'its cf-root phase',
+    '/auth/ng-auth.css': 'the sign-in stylesheet, a control that has agreed every run so far',
+}
 CLOCK_KEYS = ('build_at', 'built_at')
+MAX_SWEEP = 400
+# Files that are a HOST'S OWN RECORD and are supposed to differ. Naming them here is not a mute: each
+# one says why, and the sweep prints it, so a reader can argue with the reason instead of guessing at a
+# silent exclusion.
+BY_HOST = {
+    'build-id.json': 'the host build record - its own commit, entry and source sha, by definition',
+    'deploy-source.json': 'the host deploy stamp - its own host, source and written_at, by definition',
+    'documents/cache/probe.json': 'the collector probe cache - each host probes at its own minute',
+    'documents/state.json': 'the collector state - per-document last_verified moves when that host sweeps',
+}
 PROMOTE_MINUTES = {'DIVERGED': 10, 'HOST-LAGS-TREE': 60, 'SERVED-DIFFERS-TREE-UNKNOWN': 60}
 
 
@@ -175,6 +200,48 @@ def verdict(served_same, tm, tc):
     return 'SERVED-DIFFERS-TREE-UNKNOWN'
 
 
+def differing_leaves(a, b, prefix=''):
+    """Every leaf where two parsed JSON documents disagree, as dotted paths. Bounded, because a bank
+    that lost its order would otherwise produce thousands of lines nobody reads."""
+    out = []
+    if type(a) is not type(b) and not (isinstance(a, (int, float)) and isinstance(b, (int, float))):
+        return [prefix or '.']
+    if isinstance(a, dict):
+        for k in sorted(set(a) | set(b)):
+            if k not in a or k not in b:
+                out.append((prefix + '.' if prefix else '') + str(k))
+            else:
+                out.extend(differing_leaves(a[k], b[k], (prefix + '.' if prefix else '') + str(k)))
+            if len(out) > 40:
+                return out
+        return out
+    if isinstance(a, list):
+        if len(a) != len(b):
+            return [(prefix + '.length') if prefix else '.length']
+        for i, (x, y) in enumerate(zip(a, b)):
+            out.extend(differing_leaves(x, y, '%s[%d]' % (prefix, i)))
+            if len(out) > 40:
+                return out
+        return out
+    return [] if a == b else [prefix or '.']
+
+
+def classify(a_body, b_body):
+    """STAMP-ONLY when the only leaves that differ are the build clock, which is per host by design.
+    Anything else is a real difference and gets named. Unparseable JSON is compared as bytes."""
+    try:
+        a = json.loads(a_body)
+        b = json.loads(b_body)
+    except Exception:
+        return 'DIVERGED', ['.unparseable']
+    leaves = differing_leaves(a, b)
+    if not leaves:
+        return 'SAME', []
+    if all(l.rsplit('.', 1)[-1] in CLOCK_KEYS for l in leaves):
+        return 'STAMP-ONLY', leaves
+    return 'DIVERGED', leaves
+
+
 def promotes(kind, age_minutes):
     return age_minutes >= PROMOTE_MINUTES.get(kind, 60)
 
@@ -197,6 +264,22 @@ def self_test():
         ok = ok and good
         print('  %-5s %-5s %-5s -> %-27s %s' % (served_same, tm or '-', tc or '-', got,
                                                 'ok' if good else 'WRONG, wanted ' + want))
+    print('classify (json field diff):')
+    cases = [
+        (b'{"a":1,"build_at":"x"}', b'{"a":1,"build_at":"y"}', 'STAMP-ONLY'),
+        (b'{"a":1,"build_at":"x"}', b'{"a":2,"build_at":"y"}', 'DIVERGED'),
+        (b'{"a":1}', b'{"a":1}', 'SAME'),
+        (b'{"standalone":{"gulf":1587}}', b'{"standalone":{"gulf":1513}}', 'DIVERGED'),
+        (b'not json', b'{"a":1}', 'DIVERGED'),
+        (b'{"a":1,"built_at":"p","generated_at":"q"}', b'{"a":1,"built_at":"r","generated_at":"q"}', 'STAMP-ONLY'),
+        (b'{"a":1,"built_at":"p","generated_at":"q"}', b'{"a":1,"built_at":"r","generated_at":"s"}', 'DIVERGED'),
+    ]
+    for a, b, want in cases:
+        got, leaves = classify(a, b)
+        good = got == want
+        ok = ok and good
+        print('  %-34s -> %-11s %s' % ((a[:32].decode('utf8', 'replace') + ' vs ' + b[:32].decode('utf8', 'replace'))[:34],
+                                       got, 'ok' if good else 'WRONG, wanted ' + want))
     print('clocks:')
     for kind, ages in (('DIVERGED', (0, 9.9, 10.1)), ('HOST-LAGS-TREE', (30, 59.9, 60.1)),
                        ('SERVED-DIFFERS-TREE-UNKNOWN', (30, 60.1))):
@@ -211,6 +294,65 @@ def self_test():
     return 0 if ok else 1
 
 
+def sweep(tips):
+    """Every .json either branch carries, fetched from BOTH hosts and hashed. A list of files is the same
+    weakness as a list of rows: the one that bites is the one nobody put on the list. Hashes first, and
+    only a file whose hashes differ is parsed and field-diffed, so the output stays readable.
+
+    Cost: one request per host per path. That is why it belongs on the daily pass and not on the
+    half-hourly one - 267 paths is 534 requests, which is a census and not a heartbeat.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    def paths(ref, prefix):
+        out = git('ls-tree', '-r', '--name-only', ref).stdout.decode().split()
+        return {p[len(prefix):] if prefix and p.startswith(prefix) else p
+                for p in out if p.endswith('.json') and (not prefix or p.startswith(prefix))}
+
+    served = sorted(paths('origin/main', '') | paths('origin/cf-root', 'public/'))
+    if len(served) > MAX_SWEEP:
+        print('  sweep: %d json paths, capped at %d - the rest were NOT compared' % (len(served), MAX_SWEEP))
+        served = served[:MAX_SWEEP]
+    stamp = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    print('json sweep, %d paths, %s' % (len(served), stamp))
+
+    def one(path):
+        got = {}
+        for host, base in HOSTS:
+            code, body = fetch(base + '/' + path.lstrip('/'))
+            got[host] = (code, body)
+        return path, got
+
+    results = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for path, got in pool.map(one, served):
+            results.append((path, got))
+
+    same = stamp_only = diverged = not_served = 0
+    for path, got in sorted(results):
+        codes = [got[h][0] for h, _ in HOSTS]
+        if codes[0] != 200 or codes[1] != 200:
+            not_served += 1
+            continue
+        a, b = got['pages.dev'][1], got['github.io'][1]
+        if hashlib.sha256(a).hexdigest() == hashlib.sha256(b).hexdigest():
+            same += 1
+            continue
+        if path in BY_HOST:
+            print('  %-44s PER-HOST     %s' % (path, BY_HOST[path]))
+            continue
+        kind_, leaves = classify(a, b)
+        if kind_ == 'STAMP-ONLY':
+            stamp_only += 1
+            print('  %-44s STAMP-ONLY  %s' % (path, ', '.join(sorted({l.rsplit('.', 1)[-1] for l in leaves}))))
+        else:
+            diverged += 1
+            print('  %-44s DIVERGED    %s' % (path, ', '.join(leaves[:6]) or 'bytes differ, not JSON'))
+    print('  sweep: %d served on both, %d same, %d stamp-only, %d diverged, %d not served on both'
+          % (same + stamp_only + diverged, same, stamp_only, diverged, not_served))
+    return 1 if diverged else 0
+
+
 def main():
     now = datetime.now(timezone.utc)
     stamp = now.strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -220,6 +362,9 @@ def main():
             state = json.load(open(STATE))
         except Exception:
             state = {}
+
+    if '--sweep' in sys.argv:
+        return sweep(current_tips())
 
     tips = current_tips()
     if tips:
@@ -254,6 +399,8 @@ def main():
         kind_ = verdict(served_same, tm, tc)
         print('  %-26s %-26s pages.dev %s github.io %s  (tree main %s cf-root %s)' % (
             path, kind_, ph[:10], gh[:10], tm[:10] if tm else '-', tc[:10] if tc else '-'))
+        if path in NOTES:
+            print('      %s' % NOTES[path])
         if kind_ in ('SAME', 'TREE-ONLY-DIFFERS'):
             state.pop(path, None)
             continue
