@@ -638,6 +638,27 @@ if [ "$prune_status" -ne 0 ]; then
   exit "$prune_status"
 fi
 
+# ---- THE SITEMAP'S PROMISE, checked against the tree that is about to be pushed --------------------
+# A withdrawn page does not stop answering: it is replaced by a TOMBSTONE that carries a noindex robots
+# meta and a sentence saying the page was removed, and that file answers 200. So a status probe says an
+# announced URL is fine while the page behind it tells every crawler to ignore it - the same failure as
+# a 404 for a URL we asked to be indexed, and invisible to anything that reads only the code.
+#
+# It runs HERE, after deploy-rsync has laid the build over the tree and after reconcile-orphans has
+# deleted the pages this build no longer produces, because those two steps decide what will actually be
+# served; reading the dist instead would miss the reconcile entirely, and reading the tree before it
+# would report a page that is about to be deleted as present. A refusal here is before the commit and
+# before the push, so nothing ships.
+#
+# It refuses on a missing file or a tombstone and on nothing else: a page that exists but is not in this
+# build is not a failure, because the sitemap is a promise about what is announced, not an inventory.
+# The script comes from $SRC_TREE, the commit being deployed, so the rule cannot drift from the code
+# that ships with it.
+if ! node "$SRC_TREE/scripts/check-sitemap-dist.mjs" --dir "$TREE"; then
+  echo "STOPPED: the sitemap announces a URL this tree does not serve as a page. Nothing committed, nothing pushed." >&2
+  exit 7
+fi
+
 cd "$TREE" || exit 1
 
 # The phases below are an ordering, not a set of steps that can be run in any order: the page may
