@@ -594,6 +594,36 @@ fi
 # bundle's own value is the one to publish, and no publish-side override belongs here.
 # Verified 15 December: with the override in place github.io printed 06:39 and pages.dev 06:38.
 
+# ---- PREFLIGHT: the live machinery must be the machinery this commit has -----------------------------
+# /downloads was rolled back by a sandbox restore on 18 December. A publish then ran
+# /downloads/publish-cfroot.sh at its 07:26 state while the repo copy carried a carry added at 09:55, and
+# the publish reported success: the scholarships script was in the repo, was NOT in the process that
+# executed, and pages.dev kept serving the older one. A warning would have scrolled past in a log that
+# already said PUBLISHED. So this refuses BEFORE any work, naming the file and both hashes.
+#
+# The rule it enforces: the live copy of a publisher is a cache, not the source. A file that lives only
+# in /downloads is reported with its hash so a change to it is at least visible in the log; a file the
+# repo also has must MATCH, and if it does not, nothing is built and nothing is pushed.
+for pair in "deploy/publishers/publish-cfroot.sh:/downloads/publish-cfroot.sh" \
+            "deploy/publishers/deploy-publish.sh:/downloads/nightly/deploy-publish.sh"; do
+  repo_rel=${pair%%:*}
+  live=${pair##*:}
+  want=$(git -C "${SRC_TREE:-/downloads/pub}" show "HEAD:$repo_rel" 2>/dev/null | sha256sum | cut -d' ' -f1)
+  got=$(sha256sum "$live" 2>/dev/null | cut -d' ' -f1)
+  if [ -z "$want" ] || [ "$want" != "$got" ]; then
+    echo "STOPPED: live machinery does not match this commit: $live" >&2
+    echo "  repo $repo_rel  ${want:-UNREADABLE}" >&2
+    echo "  live $live  ${got:-MISSING}" >&2
+    echo "  install it from the repo before publishing: the live copy is a cache, not the source" >&2
+    exit 1
+  fi
+done
+for f in /downloads/nightly/check-hosts-agree.sh /downloads/nightly/deploy-rsync.sh /downloads/nightly/prune-assets.sh /downloads/nightly/deploy-excludes.txt; do
+  if [ -f "$f" ]; then
+    echo "preflight: live-only machinery $f sha256 $(sha256sum "$f" | cut -c1-16) (no repo copy; recorded so a change is visible)"
+  fi
+done
+
 bash /downloads/nightly/deploy-rsync.sh "$DIST" "$TREE"
 status=$?
 if [ "$status" -ne 0 ]; then
