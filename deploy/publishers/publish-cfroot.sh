@@ -486,6 +486,15 @@ echo "   this is why a publish from now on always has something to carry: the ma
 for f in public/cv/sets.json public/cv/profile.json public/sitemap.xml; do
   git -C "$RT" checkout -- "$f" >> "$LOG" 2>&1 || true
 done
+# THE REMOVAL HAS TO BE THE LAST THING BEFORE STAGING. Removing it after the build was still too early:
+# the build writes a dist and the tree is laid out from that dist LATER in this script, so the file came
+# back with a fresh mtime and the commit carried no deletion - the publish logged "withdrawn" at line 773
+# of its log, the tree had the file again at 11:39, and origin/cf-root's diff showed only two files.
+# So it is removed from the tree AND from the dist immediately before staging, which is the only point
+# at which nothing later can put it back.
+rm -f "$RT/public/documents/build.py" "$RT/dist/documents/build.py"
+echo "withdrawn: public/documents/build.py removed from the tree and dist immediately before staging" >> "$LOG"
+
 git add -A >> "$LOG" 2>&1
 # The page a reader gets is the one the COMMIT carries, not the one our build produced: pages.dev is
 # built by Cloudflare from the commit, and the staging step above can put a different file in it than
