@@ -116,7 +116,17 @@ fi
 # what makes the rows true for this branch. The rows are still shadowed by line 54 for any OTHER
 # documents path, which is a separate fix (todo opened 17 December), not this one.
 # cmp after each copy: a carry that copies without verifying is how the two classifiers drifted.
-for f in documents/build.py public/documents/build.py; do
+# public/scholarships/refresh.py is here for a different reason than the two documents files, and the
+# same mechanism answers it. Both hosts serve /scholarships/refresh.py: github.io serves main's repo
+# root, where the file lives at scholarships/refresh.py and the bot runs it; pages.dev serves public/,
+# so the SAME url only exists there because a copy sits at public/scholarships/refresh.py. That copy is
+# deliberate - it is what makes the url exist on the second host - and on 18 December the two hosts
+# served different bytes from it: github.io f2099660eb796093 (23707), pages.dev f148f81538901bee
+# (16623), because `scholarships protect,dir` excludes that directory name at any depth and the sync
+# never updated the public copy. A url that answers 200 with a different program on each host is the
+# served-divergence shape this repository keeps paying for, so it is carried explicitly like the pair
+# above. The row in deploy/ownership.txt says mirror,carry-script for the same reason.
+for f in documents/build.py public/documents/build.py public/scholarships/refresh.py; do
   [ -f "$PUB/$f" ] || { echo "STOPPED: source has no $f, so this publish cannot carry the documents classifier" >&2; exit 1; }
   cp "$PUB/$f" "$RT/$f" >> "$LOG" 2>&1 || { echo "STOPPED: could not carry $f into the root tree" >&2; exit 1; }
   cmp -s "$PUB/$f" "$RT/$f" || { echo "STOPPED: $f does not match source after the carry - the root tree would build a different program than source" >&2; exit 1; }

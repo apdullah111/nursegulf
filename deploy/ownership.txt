@@ -75,7 +75,13 @@ documents/build.py                     source  mirror,carry-script
 public/documents/build.py              source  mirror,carry-script
 cv                                     main    protect,dir
 diplomas                               main    protect,dir
-public/scholarships/refresh.py         main    mirror
+# The same url on both hosts: github.io serves main's root, where the bot's own scholarships/refresh.py
+# is the copy it runs; pages.dev serves public/, so this copy is what makes /scholarships/refresh.py
+# exist there at all. It is NOT the copy anything executes - the bot runs the top-level one - so source
+# owns it, and the publish carries it in the same explicit block as the documents pair. Until 18
+# December the row named main, a side that does not have the path, and the two hosts served different
+# bytes (f2099660eb796093 vs f148f81538901bee).
+public/scholarships/refresh.py         source  mirror,carry-script
 .github/workflows/smoke.yml            source  mirror
 package.json                           source  mirror
 package-lock.json                      source  mirror
