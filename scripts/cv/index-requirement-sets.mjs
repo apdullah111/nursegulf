@@ -29,7 +29,19 @@ for (const f of fs.readdirSync(DIR).filter((x) => /^req-[A-Z]{2}\.json$/.test(x)
     code,
     file: f,
     full_text: doc.full_text === true,
-    records_with_items: Number(doc.records_with_items || 0),
+    /* The field the requirement files actually carry is postings_with_items. This read
+       records_with_items, which no file has ever written, so every country reported 0 and the
+       page could not say how much of a set was rankable. Fall back to counting the postings when
+       the header is absent, and refuse a file that carries neither rather than reporting 0: a zero
+       that means "we did not look" is worse than no number at all. */
+    records_with_items: (() => {
+      const header = doc.postings_with_items ?? doc.records_with_items;
+      if (typeof header === 'number') return header;
+      if (Array.isArray(doc.postings)) {
+        return doc.postings.filter((x) => Array.isArray(x.items) && x.items.length).length;
+      }
+      throw new Error(`${f} carries neither postings_with_items nor postings; refusing to report 0`);
+    })(),
   });
 }
 

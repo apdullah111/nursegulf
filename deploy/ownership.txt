@@ -48,6 +48,20 @@ forms/build.py                         source  carry
 scripts/liveness_stamp.py              source  carry
 scholarships/refresh.py                main    carry!,mirror,protect
 cv/req-*.json                          main    carry,protect
+# A DIRECTORY ROW PROTECTS THE SERVED COPY, AND ONLY THAT. `jobs main protect,dir` means the collector
+# owns the copy a reader receives - the directory of that name as it is served - and on cf-root that is
+# the copy under public/, because public/ is that branch's site root. The row does NOT mean "any
+# directory called jobs anywhere": it is about a place a reader can reach, not about a name.
+# Two consequences the publisher now implements rather than leaves to accident:
+#   1. the served copies stay out of the rsync (an exclude whose pattern names the directory), and
+#   2. SOURCE CODE THAT HAPPENS TO SHARE THE NAME COMES THROUGH. src/cv and scripts/cv are not the
+#      served cv directory. Until 18 December the exclude could not tell them apart, and
+#      scripts/cv/index-requirement-sets.mjs sat thirteen insertions behind source on cf-root while
+#      running in build:site - so pages.dev served records_with_items 0 for twelve of thirteen
+#      countries where github.io served the real counts.
+# A row that says SOURCE owns a file INSIDE a protected directory is honoured by an rsync include
+# placed before the exclude (publish-cfroot.sh, excludes_for), not by a directory row and no longer by
+# carrying the file by hand.
 jobs                                   main    protect,dir
 courses                                main    protect,dir
 scholarships                           main    protect,dir
@@ -69,6 +83,7 @@ documents/build.py                     source  mirror
 # the served copy of the same program: vite copies public/ into dist, and the publish rsyncs dist
 # over the deploy tree, so this copy is what actually reached main. Same owner, same bytes.
 public/documents/build.py              source  mirror
+# the served copy under public/, as above; src/cv and scripts/cv are source code and are synced
 cv                                     main    protect,dir
 diplomas                               main    protect,dir
 # The same url on both hosts: github.io serves main's root, where the bot's own scholarships/refresh.py
