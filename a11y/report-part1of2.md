@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-18T13:46:05.909Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-18T13:58:39.913Z
 
 Pages audited: **124** (failed to load: 0)
 
@@ -10,26 +10,27 @@ Pages audited: **124** (failed to load: 0)
 |---|---|---|---|
 | critical | 0 | 0 | 0 |
 | serious | 0 | 0 | 0 |
-| moderate | 0 | 0 | 0 |
+| moderate | 12 | 12 | 12 |
 | minor | 0 | 0 | 0 |
 
 ## 2. Violations by rule
 
 | Rule | Impact | Pages | Instances | What it is |
 |---|---|---|---|---|
+| landmark-unique | moderate | 12 | 12 | Landmarks should have a unique role or role/label/title (i.e. accessible name) combination |
 
 ## 3. Worst pages
 
-- **https://nursegulf.pages.dev/pathways/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/al-seef-hospital/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/kuwait-hospital/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/magdi-yacoub/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/cleopatra/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/saudi-german/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/kfshrc/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/royal-hospital/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/licensing/** — score 0 — 
+- **https://nursegulf.pages.dev/learn/adult/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/learn/maternal_child/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/learn/fundamentals/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/learn/management/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/learn/management_of_care/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/learn/pharmacology/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/learn/physiological_adaptation/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/learn/safety_infection/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/learn/reduction_risk/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/learn/basic_care/** — score 2 — landmark-unique(1)
 
 ## Page facts (language, title, headings)
 
