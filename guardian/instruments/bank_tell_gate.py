@@ -38,12 +38,24 @@ import argparse
 import collections
 import json
 import os
+import re
+import statistics
 import subprocess
 import sys
 
 SPREAD_FLAG = 20
 MIN_BATCH = 8
 MAX_RANK_SHARE = 0.40
+
+# THE RATIO BAND (main, 18 Dec 2026 10:06 Cairo): the key's length against the mean of its
+# distractors, per item, whatever rank the key sits in. 1.00 +/- 0.15 is chosen for the reason the
+# tell exists, not for the number it produces: inside 0.15 the key's length carries no information
+# about which option it is, so ranking by length cannot beat guessing; outside it the rank is
+# predictable in some direction and the tell is exploitable. The bank measured 1.08-1.13 in all
+# thirteen sections on 18 Dec, which is why 1,121 of 2,670 items fail this band. A band widened
+# until the bank passes would be a description of the bank, not a standard. Do not widen it.
+RATIO_TARGET = 1.00
+RATIO_BAND = 0.15
 
 
 def git(*args, cwd):
@@ -87,14 +99,25 @@ def shape(item):
     L = [len(o) for o in opts]
     key = L[ci]
     others = [L[k] for k in range(4) if k != ci]
+    mean_others = sum(others) / 3.0
+    # NUMERIC OPTIONS ARE OUT OF SCOPE: a calculation item answers with "2.4" and "1.5", so a
+    # character ratio measures digits, not prose (nclex-0264 reads 0.43 because "3" is shorter than
+    # "2.4"). Counted and named separately in every report so the totals reconcile.
+    numeric = sum(1 for o in opts if re.match(r'^[\d.,/:\s-]+$', o.strip())) >= 3
     return dict(ci=ci, key=key, lengths=L, rank=1 + sum(1 for x in others if x < key),
                 distinct=len(set(L)) == 4, spread=max(L) - min(L),
+                ratio=(key / mean_others if mean_others else 0.0), numeric=numeric,
                 strictly_second_longest=(sum(1 for x in others if x > key) == 1
                                          and sum(1 for x in others if x < key) == 2))
 
 
 def report_bank(ref, repo):
-    rows = [s for s in (shape(i) for i in items_at(ref, repo).values()) if s]
+    rows = []
+    for iid, it in items_at(ref, repo).items():
+        s = shape(it)
+        if s:
+            s['id'] = iid
+            rows.append(s)
     n = len(rows)
     if not n:
         print('  MEASUREMENT: bank unreadable at %s' % ref)
@@ -112,6 +135,21 @@ def report_bank(ref, repo):
                                        for r in (1, 2, 3, 4))))
     print('    strictly second-longest among the distinct-length items: %d (%.2f%%)'
           % (s2, 100 * s2 / len(distinct) if distinct else 0))
+    prose = [r for r in rows if not r.get('numeric')]
+    numeric = [r for r in rows if r.get('numeric')]
+    lo, hi = RATIO_TARGET - RATIO_BAND, RATIO_TARGET + RATIO_BAND
+    inside = [r for r in prose if lo <= r['ratio'] <= hi]
+    print('    RATIO BAND %.2f to %.2f, the acceptance test: %d of %d prose items inside (%.1f%%), '
+          '%d failing; median ratio %.2f'
+          % (lo, hi, len(inside), len(prose), 100 * len(inside) / len(prose) if prose else 0,
+             len(prose) - len(inside), statistics.median([r['ratio'] for r in prose]) if prose else 0))
+    print('    numeric items out of scope (a character ratio measures digits): %d%s'
+          % (len(numeric), '' if not numeric else ' - ' + ', '.join(r['id'] for r in numeric[:8])))
+    # THE NUMBER A STUDENT EXPLOITS, and the one to quote: pick one rank and score it.
+    best_rank, best_n = ranks.most_common(1)[0]
+    print('    EXPLOITABLE: always picking the rank-%d option (1=shortest) scores %.2f%% of the bank '
+          'against 25%% chance; the repair is done when every rank sits near 25%%.'
+          % (best_rank, 100 * best_n / n))
 
 
 def main():
@@ -149,27 +187,32 @@ def main():
     print('  This gate never checks the bank. Green means this batch does not repeat the shape, NOT'
           '\n  that the bank is clean; red means this batch is refused, NOT that the site is broken.')
 
-    shapes, skipped, tied = [], 0, []
+    shapes, skipped, tied, numeric = [], 0, [], []
     for it in carried:
         s = shape(it)
         if not s:
             skipped += 1
             continue
         s['id'] = it.get('id')
-        if s['distinct']:
+        if s.get('numeric'):
+            numeric.append(s)
+        elif s['distinct']:
             shapes.append(s)
         else:
             tied.append(s)
 
-    for s in shapes + tied:
-        print('  item %-14s rank %d  lengths %s  key %d%s'
-              % (s['id'], s['rank'], s['lengths'], s['key'], '' if s['distinct'] else '  (tied lengths, not counted)'))
+    for s in shapes + tied + numeric:
+        print('  item %-14s rank %d  lengths %s  key %d  ratio %.2f%s'
+              % (s['id'], s['rank'], s['lengths'], s['key'], s['ratio'],
+                 '  NUMERIC, ratio out of scope' if s.get('numeric')
+                 else ('' if s['distinct'] else '  (tied lengths, not counted)')))
         if s['spread'] > SPREAD_FLAG:
             print('       FLAG spread %d characters between longest and shortest option (reported, not refused)'
                   % s['spread'])
 
     print('  checked %d four-option MCQ with distinct lengths, %d with tied lengths (reported, not counted), '
-          '%d item(s) not a four-option MCQ' % (len(shapes), len(tied), skipped))
+          '%d numeric (ratio out of scope, named above), %d item(s) not a four-option MCQ'
+          % (len(shapes), len(tied), len(numeric), skipped))
 
     refused = False
     if len(shapes) >= MIN_BATCH:
@@ -187,6 +230,17 @@ def main():
         ranks = collections.Counter(s['rank'] for s in shapes)
         print('  balance: %s | %d item(s), under the %d-item floor, so reported and not refused'
               % (' '.join('%d:%d' % (r, ranks[r]) for r in (1, 2, 3, 4)), len(shapes), MIN_BATCH))
+
+    lo, hi = RATIO_TARGET - RATIO_BAND, RATIO_TARGET + RATIO_BAND
+    outside = [s for s in shapes + tied if not (lo <= s['ratio'] <= hi)]
+    if outside:
+        refused = True
+        print('  REFUSE: %d carried item(s) sit outside the ratio band %.2f to %.2f, whatever rank the key holds:'
+              % (len(outside), lo, hi))
+        for s in sorted(outside, key=lambda x: -abs(x['ratio'] - RATIO_TARGET)):
+            print('    %-14s ratio %.2f  lengths %s  key %d' % (s['id'], s['ratio'], s['lengths'], s['key']))
+    else:
+        print('  ratio band %.2f to %.2f: every carried prose item inside it' % (lo, hi))
 
     if not args.quiet_measurement:
         report_bank(args.bank_ref, args.repo)
