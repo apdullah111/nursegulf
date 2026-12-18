@@ -208,33 +208,62 @@
     return state.email || (state.session && state.session.user && state.session.user.email) || '';
   }
 
-  async function loadProfile() {
-    if (!state.session) { state.profile = null; return null; }
+  /* One profile read at a time. Two startup paths both ask on every load - the
+     initial auth event near the bottom of this file, and the explicit getSession
+     that follows it - and each used to send its own query for the same row. A
+     caller that arrives while a read is in flight now joins it. The read is
+     keyed to the account it was started for, and the profile is only written
+     when that account is still the signed-in one, so a sign-in or a sign-out
+     during a read never hands one account another account's profile. */
+  var profileRead = null;
+
+  function loadProfile() {
+    if (!state.session) { state.profile = null; return Promise.resolve(null); }
     var user = state.session.user;
-    var res = await client
-      .from('profiles')
-      .select('full_name, phone, email, created_at, verified_at')
-      .eq('id', user.id)
-      .maybeSingle();
-    if (res.error) { if (window.console) console.warn('[NurseGulf] profile read failed', res.error.message); return null; }
-    if (!res.data) {
-      /* The trigger did not run (rare, e.g. an account created before the
-         schema was installed). Repair from the auth record so the app never
-         ends up signed in without a profile row. */
-      var meta = user.user_metadata || {};
-      var repair = await client.from('profiles').upsert({
-        id: user.id,
-        full_name: meta.full_name || '',
-        phone: meta.phone || '',
-        email: user.email || ''
-      }, { onConflict: 'id' }).select('full_name, phone, email, created_at').maybeSingle();
-      if (!repair.error) state.profile = repair.data;
+    if (profileRead && profileRead.id === user.id) return profileRead.promise;
+    var entry = { id: user.id, promise: null };
+    /* Published before the read starts: a read that throws before its first
+       await clears the entry inside its own finally, and that clear has to
+       find it here rather than after. */
+    profileRead = entry;
+    entry.promise = readProfile(user, entry);
+    return entry.promise;
+  }
+
+  function sameUser(uid) {
+    return !!(state.session && state.session.user && state.session.user.id === uid);
+  }
+
+  async function readProfile(user, entry) {
+    try {
+      var res = await client
+        .from('profiles')
+        .select('full_name, phone, email, created_at, verified_at')
+        .eq('id', user.id)
+        .maybeSingle();
+      if (res.error) { if (window.console) console.warn('[NurseGulf] profile read failed', res.error.message); return null; }
+      if (!res.data) {
+        /* The trigger did not run (rare, e.g. an account created before the
+           schema was installed). Repair from the auth record so the app never
+           ends up signed in without a profile row. */
+        var meta = user.user_metadata || {};
+        var repair = await client.from('profiles').upsert({
+          id: user.id,
+          full_name: meta.full_name || '',
+          phone: meta.phone || '',
+          email: user.email || ''
+        }, { onConflict: 'id' }).select('full_name, phone, email, created_at').maybeSingle();
+        if (!repair.error && sameUser(user.id)) state.profile = repair.data;
+        syncVerified();
+        return state.profile;
+      }
+      if (sameUser(user.id)) state.profile = res.data;
       syncVerified();
       return state.profile;
+    } finally {
+      /* Cleared whatever happened, so the next load reads the row again. */
+      if (profileRead === entry) profileRead = null;
     }
-    state.profile = res.data;
-    syncVerified();
-    return state.profile;
   }
 
   /* A code no longer verifies an account. The owner removed the code step on
@@ -1327,6 +1356,16 @@
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(value)); } catch (e) { /* storage blocked */ }
   }
 
+  /* A store write the code makes for itself is not a change to save. pullProgress
+     writes the merged copy and then saves it once; without this the watcher armed
+     a second save of the same row 800 ms later, which is the pair of upserts a
+     plain page load used to send. */
+  var selfWrite = 0;
+  function writeStoreQuietly(value) {
+    selfWrite++;
+    try { writeLocalStore(value); } finally { selfWrite--; }
+  }
+
   function storeIsEmpty(s) {
     if (!s) return true;
     return !Object.keys(s.answers || {}).length && !(s.mocks || []).length && !Object.keys(s.mistakes || {}).length;
@@ -1484,7 +1523,7 @@
     var merged = mergeStore(local, cloud);
     var before = JSON.stringify(local || null);
     var after = JSON.stringify(merged);
-    writeLocalStore(merged);
+    writeStoreQuietly(merged);
     writeOwner(uid);
     await pushProgress();
     setProgressState('ready');
@@ -1524,7 +1563,7 @@
       var real = localStorage.setItem.bind(localStorage);
       localStorage.setItem = function (key, value) {
         real(key, value);
-        if (key === PROGRESS_KEY && state.session && state.verified) queuePush();
+        if (key === PROGRESS_KEY && state.session && state.verified && !selfWrite) queuePush();
       };
     } catch (e) { /* storage blocked */ }
   })();
