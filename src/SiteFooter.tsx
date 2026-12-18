@@ -44,7 +44,24 @@ export function SiteFooter() {
             search engines treat as hidden text. A footer nav is an ordinary pattern, it is visible, and
             it keeps the top of the page identical between the static markup and the app. /drugs/ is the
             one that matters: 139 pages whose only inbound link was inside a JavaScript-rendered panel. */}
-        <nav className="foot-nav" aria-label="Sections">
+        {/* THE CLICK IS ROUTED IN THE APP, THE HREF IS THERE FOR EVERYONE ELSE. These are real anchors, so a
+            crawler follows them, a no-scripts reader follows them, and a middle-click or a cmd-click opens a new
+            tab - the browser does that itself and we do not touch it. But a plain left click in the app must not
+            reload the document: the app is client-rendered, and a full load throws away the bundle, the open
+            question and the reader's place. So the plain click is intercepted, the address is pushed with the
+            history API, and a popstate tells the app's own listener to re-read the route - the same path the back
+            button takes. Modified clicks fall through untouched. */}
+        <nav className="foot-nav" aria-label="Sections" onClick={(e) => {
+          const a = (e.target as HTMLElement).closest('a');
+          if (!a) return;
+          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
+          const href = a.getAttribute('href');
+          if (!href || !href.startsWith('/')) return;
+          e.preventDefault();
+          if (location.pathname !== href) history.pushState({}, '', href);
+          window.dispatchEvent(new PopStateEvent('popstate'));
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        }}>
           {/* Pathways and the forms mirror were reachable from the home page only through the top nav, so
               moving that nav to the footer dropped them off the front door's crawl graph - measured: the
               served home page went from 35 distinct internal hrefs to 29, and these two were among the
