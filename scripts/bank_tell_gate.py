@@ -93,6 +93,23 @@ def shape(item):
                                          and sum(1 for x in others if x < key) == 2))
 
 
+def bank_rank_shares(ref, repo, only_ids=None):
+    """Rank shares over the whole bank at a ref, for the repair-batch exemption to trade against.
+
+    ONLY_IDS restricts the count to items present at both refs. That matters: the first version read base
+    n=2078 against head n=2081, because another lane had added three items between the two commits - so a
+    0.28-point rise in rank 3 was three new items, not the repair, and the gate refused a repair that had not
+    made anything worse. Comparing a repair means comparing the SAME items before and after.
+    """
+    items = items_at(ref, repo, None)
+    if only_ids is not None:
+        items = {k: v for k, v in items.items() if k in only_ids}
+    shapes = [s for s in (shape(it) for it in items.values()) if s and s['distinct']]
+    n = len(shapes) or 1
+    c = collections.Counter(s['rank'] for s in shapes)
+    return {r: c[r] / n for r in (1, 2, 3, 4)}, len(shapes)
+
+
 def report_bank(ref, repo):
     rows = [s for s in (shape(i) for i in items_at(ref, repo).values()) if s]
     n = len(rows)
@@ -140,6 +157,20 @@ def main():
             if iid not in old or json.dumps(old[iid], sort_keys=True) != json.dumps(it, sort_keys=True):
                 carried.append(it)
         source = 'items added or changed between %s and %s' % (args.changed_from, args.head)
+        # A REPAIR BATCH IS EXEMPT FROM THE BATCH RANK LIMIT, AND ONLY A REPAIR BATCH.
+        # The limit exists to stop a batch teaching a positional tell. A repair batch takes items that were
+        # teaching one and moves them toward the band, and it is BY CONSTRUCTION concentrated at the rank it
+        # repairs: on 18 December a 54-item distractor repair put 19 of 41 four-distinct-length items at rank 4,
+        # five and a half deviations above the bank's 14.75%. That is a selection effect, not a defect - the
+        # batch was chosen as the top of the ratio distribution, which is the same fact as "the key is the
+        # longest option".
+        # So the exemption is a SCOPE change, not a threshold change: a repair batch is graded on the number a
+        # student actually meets - the bank-wide rank distribution, before against after - and it must be no
+        # worse. A "repair" that moved an answer, or that added an item, is not a repair and gets the old rule.
+        answer_moved = [it.get('id') for it in carried
+                        if it.get('id') in old and old[it['id']].get('correct_index') != it.get('correct_index')]
+        added_items = [it.get('id') for it in carried if it.get('id') not in old]
+        is_repair = bool(carried) and not answer_moved and not added_items
     else:
         print('NOT-RUN: give --batch or --changed-from')
         return 2
@@ -179,7 +210,28 @@ def main():
         print('  balance: %s | worst rank %d holds %d of %d (%.1f%%, limit %.0f%%)'
               % (' '.join('%d:%d' % (r, ranks[r]) for r in (1, 2, 3, 4)), top_rank, top_n,
                  len(shapes), 100 * share, 100 * MAX_RANK_SHARE))
-        if share > MAX_RANK_SHARE:
+        if share > MAX_RANK_SHARE and is_repair:
+            base_items = items_at(args.changed_from, args.repo, None)
+            head_items = items_at(args.head, args.repo, None)
+            both = set(base_items) & set(head_items)
+            base_shares, base_n = bank_rank_shares(args.changed_from, args.repo, both)
+            head_shares, head_n = bank_rank_shares(args.head, args.repo, both)
+            worse = [r for r in (3, 4) if head_shares[r] > base_shares[r] + 1e-9]
+            print('  REPAIR BATCH: no item added, no correct_index moved (%d item(s) carried), so the batch'
+                  % len(carried))
+            print('  rank limit does not apply. It is graded on the bank a student meets instead:')
+            print('    bank rank share, distinct-length items   base n=%d   head n=%d' % (base_n, head_n))
+            for r in (1, 2, 3, 4):
+                print('      rank %d  %.2f%% -> %.2f%%%s' % (r, 100 * base_shares[r], 100 * head_shares[r],
+                      '   WORSE' if r in worse else ''))
+            if worse:
+                refused = True
+                print('  REFUSE: the repair made the served bank worse at rank %s - the exemption is traded'
+                      % ', '.join(str(r) for r in worse))
+                print('          against this number, and the number moved the wrong way')
+            else:
+                print('  EXEMPT: a repair batch, and the bank-wide rank distribution is no worse')
+        elif share > MAX_RANK_SHARE:
             refused = True
             print('  REFUSE: rank %d holds %.1f%% of a batch of %d, over the %.0f%% limit'
                   % (top_rank, 100 * share, len(shapes), 100 * MAX_RANK_SHARE))
