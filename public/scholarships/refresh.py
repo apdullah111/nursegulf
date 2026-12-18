@@ -13,7 +13,12 @@ States it can leave an entry in (field `check_status`):
                 last_checked moves.
   blocked       the site refused an automated request (401/403/406/429/451/503). This is not
                 evidence the deadline changed: state is kept, last_checked does not move.
-  unreachable   timeout or network error. Same treatment as blocked.
+  unreachable   timeout, network error, or a page that answered 404/410. Same treatment as
+                blocked for the date, but a 404/410 is a page that has gone rather than one that
+                will not talk to us, so the entry also carries link_state 'dead' with the url and
+                the date it was found dead. That field is what stops the card offering a link to
+                a page that no longer exists: the date stays, the link goes. A page that answers
+                200 again sets link_state 'live' and clears it. A refusal never does either way.
   unparsed      the page answered but is not readable as text (a PDF). Liveness only.
   date_mismatch the page is up and the sentence is there, but the date the entry displays is no
                 longer written on it. Flagged for a human; nothing is rewritten.
@@ -40,6 +45,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FEED = os.path.join(HERE, 'index.json')
+# Rows that fund nothing are held out of the served feed and kept here, word for word, so the
+# decision is reversible. The sweep reports their count so a rise is visible rather than silent.
+HELD_OUT = os.path.join(HERE, 'held-out.json')
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
       'Chrome/124.0 Safari/537.36')
 HEADERS = {'User-Agent': UA,
@@ -49,6 +57,9 @@ TIMEOUT = 30
 MAX_BYTES = 4_000_000
 PARALLEL = 6
 BLOCKED_CODES = (401, 403, 406, 429, 451, 503)
+# 404 and 410 are not refusals: the page is gone. The card keeps the date it last stated
+# and stops offering the link, because a reader sent to a dead page learns nothing.
+DEAD_CODES = (404, 410)
 CONFIRM_MISSES = 2          # consecutive misses before a date is withdrawn
 
 socket.setdefaulttimeout(TIMEOUT)
@@ -78,17 +89,32 @@ def ordinal(n):
     return {1: 'st', 2: 'nd', 3: 'rd'}.get(n if n < 20 else n % 10, 'th')
 
 
+# Arabic-Indic digits, for a page that writes its dates in them. A date stated in Arabic
+# numerals is stated; the parser reads it rather than calling the page silent.
+ARABIC_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
 def date_forms(iso):
     """The ways a page might write this date, most specific first."""
     d = datetime.date.fromisoformat(iso)
     mon, mon3 = d.strftime('%B'), d.strftime('%b')
-    return [
+    base = [
         f'{d.day} {mon} {d.year}', f'{d.day} {mon3} {d.year}',
         f'{d.day}{ordinal(d.day)} {mon} {d.year}', f'{d.day}{ordinal(d.day)} {mon3} {d.year}',
         f'{mon} {d.day}, {d.year}', f'{mon3} {d.day}, {d.year}',
-        f'{d.day:02d}/{d.month:02d}/{d.year}', f'{d.day}.{d.month:02d}.{d.year}',
+        f'{d.day:02d}/{d.month:02d}/{d.year}', f'{d.day}/{d.month}/{d.year}',
+        f'{d.day}.{d.month:02d}.{d.year}', f'{d.day:02d}-{d.month:02d}-{d.year}',
+        f'{d.day}-{d.month}-{d.year}',
         f'{d.year}-{d.month:02d}-{d.day:02d}',
     ]
+    # A page that prints its dates day-first with single digits (21-5-2026) or in Arabic-Indic
+    # numerals is stating the date, not omitting it. Both used to read as a mismatch, which is a
+    # flag that fires on a page that has not moved: worse than no flag, because it teaches
+    # everyone to skim past the ones that are real.
+    forms = list(base)
+    for f in base:
+        forms.append(f.translate(ARABIC_DIGITS))
+    return forms
 
 
 # -------------------------------------------------------------------- fetch
@@ -114,6 +140,15 @@ def fetch(url):
 
 
 # -------------------------------------------------------------------- check
+def held_out_count():
+    """How many rows are held out of the feed for funding nothing."""
+    try:
+        with open(HELD_OUT, encoding='utf-8') as fh:
+            return len(json.load(fh).get('entries') or [])
+    except (OSError, ValueError):
+        return 0
+
+
 def age_days(iso, today):
     """How many days ago the page was read, or None when the entry carries no date."""
     try:
@@ -140,9 +175,15 @@ def check(entry, today):
     if code in BLOCKED_CODES:
         out.update(check_status='blocked', check_note='HTTP %s to an automated request' % code)
         return out
+    if code in DEAD_CODES:
+        out.update(check_status='unreachable', check_note='HTTP %s: the page is gone' % code,
+                   link_state='dead', link_dead_url=url, link_checked=today)
+        return out
     if code != 200:
         out.update(check_status='unreachable', check_note='HTTP %s' % code)
         return out
+    # the page answered, so whatever it said, the link is alive again
+    out.update(link_state='live', link_checked=today, link_dead_url=None)
     if note == 'pdf':
         out.update(check_status='unparsed', check_note='PDF, not read as text',
                    last_checked=today)
@@ -189,6 +230,13 @@ def check(entry, today):
 MONTHS = ('january|february|march|april|may|june|july|august|september|october|november|december'
           '|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec')
 STAGES = ('final_year_bachelor', 'bachelor', 'master', 'registration', 'experience', 'phd_admission')
+# what a row's bar is, as the page words it. `unread` is a value and not an absence, so a filter
+# cannot treat a page nobody has read as a page with no bar.
+BAR_KINDS = ('grade', 'ranking', 'portfolio', 'none_stated', 'unread')
+# whether an application is being accepted, from the funder's own words. open needs an opening
+# statement or a passed opening date plus a closing date in the future; a future closing date alone
+# is not evidence that a window has opened.
+WINDOW_STATES = ('open', 'not_yet_open', 'closed', 'no_window_published', 'dates_not_verified')
 
 # A funding deadline that moves can move inside a week, so a read older than this stops counting
 # as current: the card says how old the check is, the deadline reads as unconfirmed, and the entry
@@ -239,6 +287,58 @@ def lint(feed):
     for e in feed['entries']:
         if not e.get('last_checked'):
             bad.append((e['id'], 'has no date its page was read', ''))
+    # a bar is required on every row, and "we have not read this page" is one of its values rather
+    # than an absence: a filter that treats a missing bar as clean is how the page came to claim
+    # four bachelor rows were open to a certificate that could not apply to them.
+    for e in feed['entries']:
+        kind = e.get('bar_kind')
+        if kind not in BAR_KINDS:
+            bad.append((e['id'], 'has no bar_kind, or one this file does not know', str(kind)))
+        elif kind == 'grade':
+            if not e.get('min_grade'):
+                bad.append((e['id'], 'is a grade bar with no grade', ''))
+            elif not e.get('min_grade_quote'):
+                bad.append((e['id'], 'has a grade with no quoted sentence', e['min_grade'][:50]))
+            elif not (e.get('min_grade_source') or e.get('url')):
+                bad.append((e['id'], 'has a grade quote but no page it came from', ''))
+        elif kind in ('ranking', 'portfolio'):
+            if not e.get('bar_quote'):
+                bad.append((e['id'], 'carries a bar with no quoted sentence', kind))
+            elif not (e.get('bar_source') or e.get('url')):
+                bad.append((e['id'], 'bar quote with no page it came from', kind))
+        elif kind == 'none_stated' and (e.get('min_grade') or e.get('bar_quote')):
+            bad.append((e['id'], 'claims no bar but carries one', kind))
+    # a window state is a claim about whether an application is being accepted, and each one needs
+    # the sentence it came from. "dates not verified" is the state for a row nobody has read, so a
+    # filter can exclude it rather than treating silence as open.
+    for e in feed['entries']:
+        w = e.get('window_state')
+        if w not in WINDOW_STATES:
+            bad.append((e['id'], 'has no window_state, or one this file does not know', str(w)))
+        elif w in ('open', 'not_yet_open', 'closed', 'no_window_published'):
+            if not e.get('window_quote'):
+                bad.append((e['id'], 'claims a window with no quoted sentence', w))
+            elif not e.get('window_source'):
+                bad.append((e['id'], 'window quote with no page it came from', w))
+            elif w == 'open' and not e.get('deadline_date'):
+                bad.append((e['id'], 'reads open with no closing date', ''))
+            elif w == 'not_yet_open' and not (e.get('window_opens_text') or e.get('window_opens_md')):
+                bad.append((e['id'], 'reads not yet open with no opening day', ''))
+            elif w == 'no_window_published' and not e.get('window_checked'):
+                # claiming a funder publishes no window is a statement about them, and it may only be
+                # made after looking: the row must carry the date its page was read for this.
+                bad.append((e['id'], 'claims the funder publishes no window with no date it was read', ''))
+        # an opening quote does not outlive the closing date it was written for: once the stated
+        # deadline has passed, the round it opened is over, and a newer round needs its own sentence
+        if w == 'open' and (e.get('deadline_date') or '')[:10] and (e.get('deadline_date') or '')[:10] < datetime.date.today().isoformat():
+            bad.append((e['id'], 'reads open past its own closing date', e['deadline_date']))
+    # the flag and the evidence must agree: a card that says closed while the row counts as open is
+    # the most damaging contradiction this file can carry.
+    now = datetime.date.today().isoformat()
+    for e in feed['entries']:
+        if bool(e.get('closed')) != is_closed(e, now):
+            bad.append((e['id'], 'closed flag disagrees with its own evidence',
+                        str(e.get('closed'))))
     return bad
 
 
@@ -297,6 +397,12 @@ def main():
         if r.get('check_status') in ('verified', 'no_date', 'unparsed'):
             e['source_checked'] = today
 
+    # The closed flag is derived, never stored by hand. A funder's own sentence saying the round is
+    # closed, or a deadline that has passed, is the only evidence that counts - so a row that reads
+    # "Closed for 2027-28" can no longer arrive flagged open and be shown under live scholarships.
+    for e in entries:
+        e['closed'] = is_closed(e, today)
+
     counts = {}
     for e in entries:
         counts[e.get('check_status', 'unknown')] = counts.get(e.get('check_status', 'unknown'), 0) + 1
@@ -317,6 +423,7 @@ def main():
                          date_mismatch=counts.get('date_mismatch', 0),
                          quote_missing=counts.get('quote_missing', 0),
                          unverified=sum(counts.get(k, 0) for k in ('blocked', 'unreachable', 'unparsed')),
+                         held_out_unfunded=held_out_count(),
                          stale=len(stale),
                          by=(os.environ.get('GITHUB_WORKFLOW') or 'a run by an agent'),
                          oldest_read=min((x.get('last_checked') for x in entries if x.get('last_checked')), default=None),

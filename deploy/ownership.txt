@@ -66,9 +66,12 @@ documents                              main    protect,dir
 # the direction and check-mirror-copies compares the pair; `carry-script` says the mechanism, so the
 # row is not a claim about a step that excludes it.
 documents/build.py                     source  mirror
-# the served copy of the same program: vite copies public/ into dist, and the publish rsyncs dist
-# over the deploy tree, so this copy is what actually reached main. Same owner, same bytes.
-public/documents/build.py              source  mirror
+# THE SERVED COPY IS GONE, and this note is what is left of it. Until 18 December there was a third copy
+# at public/documents/build.py - vite copies public/ into dist and the publish laid dist over the deploy
+# tree, so the documents program was downloadable at /documents/build.py on both hosts. Nothing executed
+# it; the collector runs documents/build.py from the repo root. It is deleted from source, removed by name
+# in both publishers (neither rsync deletes by omission), and excluded in deploy-excludes.txt so a stale
+# dist copy cannot write it back. There is no row for it because there is no copy to own.
 cv                                     main    protect,dir
 diplomas                               main    protect,dir
 # The same url on both hosts: github.io serves main's root, where the bot's own scholarships/refresh.py
