@@ -29,11 +29,16 @@ a wrong pick is labelled, and that the rationale is present. It is not a perform
    address the site is shared as and github.io is the mirror, so a pass on github.io alone does not
    cover what a student sees.
 
-   - github.io: signed in as "NurseGulf canary account 2" (vault entry of that name, config-b or c).
+   - github.io: signed in as "NurseGulf canary account 2" (vault entry of that name, config-b or c),
+     ngcanary2288c3@euploading.com, owner id 4c3c5022. Its row held 219 answers on 18 Dec 2026 - weeks
+     of testing rather than a known set - and was reset to three at 15:15Z: nclex-0196, nclex-0195 and
+     nclex-0081, the three most recent on that account's own track. Three and not zero, because the
+     census needs answers present on the device to exercise its "a load with answers" path.
    - pages.dev: signed in as "NurseGulf Canary" (vault entry "NurseGulf canary pages.dev 2026-12-18",
      username nursegulf.eg+canary@gmail.com), created 18 Dec 2026 through the site's own signup flow at
      14:17:40Z and confirmed at 14:20:58Z. Its password is a vault-generated 20-character value; the
-     entry's copy_url is the only way to read it.
+     entry's copy_url is the only way to read it. Known set after the 18 Dec walks: gulf-0014 (wrong,
+     pick 0), gulf-0005 (wrong, pick 3), gulf-0003 (wrong, pick 1), gulf-0002 (wrong, pick 2).
    - The two hosts are different origins. A session that persists on one and not the other is a finding
      about that host, not an inconvenience: on 18 Dec github.io and pages.dev each kept
      `nursegulf-auth` across a reload, github.io at 2,576 characters and pages.dev at 2,566.
@@ -46,6 +51,17 @@ a wrong pick is labelled, and that the rationale is present. It is not a perform
    unanswered to walk with, and it stops being a canary. Do not write the store row directly. On 18 Dec
    after the first pages.dev walk the account held exactly two answers: gulf-0014 (wrong, pick 0) and
    the DKA fluid-resuscitation item (wrong, pick 3).
+
+   **How a reset is actually done, because the app has no reset button.** The app wraps
+   `localStorage.setItem`; a write to `ng.store.v2` while signed in and verified queues `pushProgress`,
+   which upserts the WHOLE store to the account's `progress` row 800 ms later. So a reset is: write the
+   smaller store the way the app writes it, then reload and let `pullProgress` merge the account's copy
+   back down. Three answers surviving that reload is the proof - `mergeStore` is a union that never
+   removes, so if the row still held the old set, the reload would put it back. Three consequences. The
+   upsert REPLACES the row, so the write must be the whole store and not a patch. A blank store is never
+   sent up, by design, because nothing on the site clears progress - so a reset lands on at least one
+   answer. And the old store is worth keeping first under `ng.store.held.<owner>.prereset.<epoch>`, the
+   key the app itself uses for a store it has set aside.
 
 5. **One account per lane, and one writer at a time.** The canary's state is only known if exactly one
    writer holds it. On 18 Dec the latency lane signed into this account on config-b for its census while
