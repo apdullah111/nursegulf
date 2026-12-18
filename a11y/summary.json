@@ -14,9 +14,9 @@
    "pages": 0
   },
   "moderate": {
-   "violations": 12,
-   "nodes": 12,
-   "pages": 12
+   "violations": 14,
+   "nodes": 14,
+   "pages": 13
   },
   "minor": {
    "violations": 0,
@@ -68,9 +68,64 @@
      ]
     }
    ]
+  },
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "help": "Document should have one main landmark",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+   "tags": [
+    "cat.semantics",
+    "best-practice"
+   ],
+   "pages": 1,
+   "nodes": 1,
+   "sampleTargets": [
+    {
+     "url": "https://nursegulf.pages.dev/events/",
+     "target": [
+      "html"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "page-has-heading-one",
+   "impact": "moderate",
+   "help": "Page should contain a level-one heading",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI",
+   "tags": [
+    "cat.semantics",
+    "best-practice"
+   ],
+   "pages": 1,
+   "nodes": 1,
+   "sampleTargets": [
+    {
+     "url": "https://nursegulf.pages.dev/events/",
+     "target": [
+      "html"
+     ]
+    }
+   ]
   }
  ],
  "worstPages": [
+  {
+   "url": "https://nursegulf.pages.dev/events/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "landmark-one-main(1)",
+    "page-has-heading-one(1)"
+   ],
+   "title": "Nursing events and exam sittings · NurseGulf",
+   "lang": "en",
+   "h1Count": 0,
+   "status": 200
+  },
   {
    "url": "https://nursegulf.pages.dev/learn/adult/",
    "score": 2,
@@ -358,19 +413,24 @@
    "lang": "en",
    "h1Count": 1,
    "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/drugs/adenosine",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Adenosine in SVT: the rapid push, the flush and the pause · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
   }
  ],
  "pages": [
+  {
+   "url": "https://nursegulf.pages.dev/events/",
+   "score": 4,
+   "counts": {
+    "moderate": 2
+   },
+   "rules": [
+    "landmark-one-main(1)",
+    "page-has-heading-one(1)"
+   ],
+   "title": "Nursing events and exam sittings · NurseGulf",
+   "lang": "en",
+   "h1Count": 0,
+   "status": 200
+  },
   {
    "url": "https://nursegulf.pages.dev/learn/adult/",
    "score": 2,
@@ -2010,16 +2070,6 @@
    "status": 200
   },
   {
-   "url": "https://nursegulf.pages.dev/events/",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Nursing events and exam sittings · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
    "url": "https://nursegulf.pages.dev/forms/",
    "score": 0,
    "counts": {},
@@ -2904,8 +2954,12 @@
   "missingTitle": [],
   "missingLang": [],
   "badLang": [],
-  "noH1": [],
+  "noH1": [
+   "https://nursegulf.pages.dev/events/"
+  ],
   "multiH1": [],
-  "noMain": []
+  "noMain": [
+   "https://nursegulf.pages.dev/events/"
+  ]
  }
 }
