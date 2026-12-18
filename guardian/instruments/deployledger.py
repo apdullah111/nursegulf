@@ -231,16 +231,20 @@ for base in HOSTS:
     #   first withheld reading      -> provisional row, printed PROVISIONAL
     #   next cycle withheld again   -> both rows marked stuck, printed STUCK PUBLISH
     #   next cycle corroborates     -> the provisional row annotated resolved: transient
+    # The row to compare against is the last UNRESOLVED withheld row for this host, not simply the last
+    # row: once a host corroborates, its newest row is consistent and comparing against that would leave
+    # every older provisional row provisional for ever. Corrected 18 Dec after rows 51-52 stayed open
+    # through a cycle in which github.io matched its tree exactly.
     prev = None
     for e in reversed(existing):
-        if e.get('host') == rec.get('host'):
+        if e.get('host') == rec.get('host') and e.get('stamp_withheld') and not e.get('resolved'):
             prev = e
             break
     changed = False
     if rec.get('stamp_withheld'):
         rec['provisional'] = True
         rec['due_at'] = _plus_minutes(rec.get('at'), MIN_PROMOTE_MINUTES)
-        if prev is not None and prev.get('stamp_withheld') and not prev.get('resolved'):
+        if prev is not None:
             gap = _minutes_between(prev.get('at'), rec.get('at'))
             if gap is not None and gap < MIN_PROMOTE_MINUTES:
                 # TWO READINGS 80 SECONDS APART ARE ONE READING (main, 18 Dec 15:40 Cairo). A normal
@@ -264,7 +268,7 @@ for base in HOSTS:
                   'A second reading is due at %s; the same disagreement then makes it a STUCK PUBLISH, a consistent '
                   'page makes this row transient.'
                   % (rec.get('disagreement') or 'nothing yet', rec.get('due_at')))
-    elif prev is not None and prev.get('stamp_withheld') and not prev.get('resolved'):
+    elif prev is not None:
         prev['resolved'] = 'transient'
         prev['resolved_at'] = rec.get('at')
         changed = True
