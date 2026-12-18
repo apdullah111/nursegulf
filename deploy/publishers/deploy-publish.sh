@@ -20,6 +20,44 @@ DIST=${1:?dist dir}; TREE=${2:?tree dir}; MSG=${3:?commit message}
 # its own defect, and the discrimination at the gate now requires the gate's own verdict before it
 # calls a stop a refusal.
 SRC_TREE=$(cd "$(dirname "$DIST")" && pwd) || { echo "STOPPED: cannot resolve the source tree from $DIST. Nothing committed, nothing pushed." >&2; exit 1; }
+
+# ---- A PUBLISH THAT DID NOT FINISH SAYS SO, AND THE NEXT ONE REFUSES TO BUILD ON IT -------------------
+# On 18 December a publish completed its two main phases and died in the cf-root phase: the log ended at
+# "build launched at 16:36:33" with no push and no failure line. main moved, cf-root did not, the two hosts
+# served different content, and every gate that ran had passed. It was found by a person reading cf-root by
+# hand, which is not a detection method. So the phase is written down as it happens, and a run that starts
+# while that record exists refuses instead of discovering it three phases in.
+PUB_STATE=/downloads/.publish-state
+if [ -f "$PUB_STATE" ]; then
+  echo "STOPPED: a previous publish did not finish. $PUB_STATE says:" >&2
+  sed 's/^/  /' "$PUB_STATE" >&2 || true
+  echo "  Reconcile what it names and remove that file before publishing again." >&2
+  exit 1
+fi
+printf 'phase=started at=%s source=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" > "$PUB_STATE"
+
+# THE FILE ABOVE IS A CONVENIENCE; THE BRANCHES ARE THE RECORD. A marker in a working directory does not survive a
+# sandbox reset - this session has started twice from saved files with background processes gone - and the failure
+# that follows is the one this whole afternoon was about: the record disappears, the next publish finds nothing,
+# concludes the last one was clean, and builds on top of an unfinished one. So the durable question is asked of the
+# two branches themselves: what source commit does each one's build-id name? If they disagree, the last publish did
+# not finish, whatever the file says - or does not say.
+# The remote is resolved here rather than from $URL: this guard runs before the script defines that variable, and a
+# publish that dies on an unbound variable is a worse failure than the one it was guarding against - which is exactly
+# what happened on this guard's first run.
+PUB_URL=$(git -C "$TREE" remote get-url origin 2>/dev/null || true)
+git -C "$TREE" fetch -q "$PUB_URL" "+refs/heads/main:refs/remotes/pubcheck/main" "+refs/heads/cf-root:refs/remotes/pubcheck/cf-root" 2>/dev/null || true
+MAIN_SRC=$(git -C "$TREE" show refs/remotes/pubcheck/main:build-id.json 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin).get("source_sha","")[:10])' 2>/dev/null || true)
+CF_SRC=$(git -C "$TREE" show refs/remotes/pubcheck/cf-root:build-id.json 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin).get("source_sha","")[:10])' 2>/dev/null || true)
+if [ -n "$MAIN_SRC" ] && [ -n "$CF_SRC" ] && [ "$MAIN_SRC" != "$CF_SRC" ]; then
+  echo "STOPPED: main and cf-root disagree about the source they carry - main $MAIN_SRC, cf-root $CF_SRC." >&2
+  echo "  A previous publish reached one branch and not the other. Reconcile cf-root before publishing again:" >&2
+  echo "  reset /downloads/root-tree to origin/cf-root and re-run, or investigate why the last cf-root phase did not push." >&2
+  exit 1
+fi
+# The trap writes only while the record still exists: the completion block removes it, and a trap that
+# recreated it on the way out would block every publish after a successful one.
+trap '[ -f "$PUB_STATE" ] && printf "phase=aborted at=%s source=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" > "$PUB_STATE"' EXIT
 URL=git@github.com:apdullah111/nursegulf.git
 
 # One publish at a time. A second invocation exits with a clear line rather than racing the first:
@@ -663,6 +701,23 @@ if ! node "$SRC_TREE/scripts/check-sitemap-dist.mjs" --dir "$TREE"; then
   exit 7
 fi
 
+# ---- THE HOME PAGE'S CARDS: every one navigates, or is gated on purpose and says so -------------------
+# The account gate is a capture-phase click listener over the whole document that decides with two selector lists, so a
+# NEW card inherits the registration wall by default and nothing tells anyone - which is how two public, crawlable,
+# sitemap-listed pages came to open "Create your account" when a student tapped their cards. The check reads the home
+# page in the tree being pushed and requires every card to be either marked [data-browse] or named in a short list of
+# cards that are meant to ask. It runs HERE, on the same reconciled tree, for the same reason the sitemap check does:
+# a test that exists but is not wired protects nothing, and a card added next month is only caught if the gate that
+# ships it looks at it.
+if [ ! -f "$SRC_TREE/scripts/check-home-cards.mjs" ]; then
+  echo "STOPPED: scripts/check-home-cards.mjs is not in $SRC_TREE, so the home page's cards cannot be checked." >&2
+  exit 8
+fi
+if ! node "$SRC_TREE/scripts/check-home-cards.mjs" --dir "$TREE"; then
+  echo "STOPPED: a home-page card is neither navigation nor gated on purpose. Nothing committed, nothing pushed." >&2
+  exit 8
+fi
+
 cd "$TREE" || exit 1
 
 # The phases below are an ordering, not a set of steps that can be run in any order: the page may
@@ -980,6 +1035,7 @@ else
     exit "$commit_status"
   fi
   push_main assets || { echo "STOPPED: the assets push failed." >&2; exit 1; }
+  printf 'phase=assets at=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$PUB_STATE"
   echo "PUBLISHED (assets): $(git log --oneline -1)"
 fi
 
@@ -1059,6 +1115,7 @@ else
     exit "$commit_status"
   fi
   push_main pages || { echo "STOPPED: the pages push failed." >&2; exit 1; }
+  printf 'phase=pages at=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$PUB_STATE"
   echo "PUBLISHED (pages): $(git log --oneline -1)"
 fi
 
@@ -1096,6 +1153,7 @@ fi
 if [ "${SKIP_CFROOT:-0}" = "1" ]; then
   echo "== phase 3: skipped by SKIP_CFROOT"
 else
+  printf "phase=cfroot at=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$PUB_STATE"
   export CFROOT_LOG="${CFROOT_LOG:-/tmp/publish-cfroot.log}"
   # npm ci is the command Cloudflare runs, and it refuses a tree whose package.json and lock disagree.
   # On 15 December cf-root's lock was missing axe-core@4.14.1 and every pages.dev build from 19:13Z
@@ -1236,3 +1294,17 @@ if python3 scripts/liveness_stamp.py --job publish.publish --timestamp "$PUB_UTC
 else
   warn publish-stamp-not-landed "the site is published and both hosts agree, but the publish's liveness stamp did not land."
 fi
+
+# ---- THE PUBLISH SAYS WHICH TREES IT MOVED, AND ONLY THEN IS IT DONE ---------------------------------
+# The last line names both branches and the source commit, so a log that ends mid-sentence can never again
+# look like a publish that worked. Both tips are read from the remote: what matters is what was pushed, not
+# what this shell believes. The marker is removed only after that line prints, so an interruption anywhere
+# leaves the record the next run refuses on.
+MAIN_TIP=$(git -C "$TREE" ls-remote "$URL" refs/heads/main 2>/dev/null | cut -c1-9)
+CF_TIP=$(git -C /downloads/root-tree ls-remote "$URL" refs/heads/cf-root 2>/dev/null | cut -c1-9)
+echo "PUBLISH COMPLETE: source ${SRC:-unknown} - main ${MAIN_TIP:-UNKNOWN}, cf-root ${CF_TIP:-UNKNOWN}"
+if [ -z "$MAIN_TIP" ] || [ -z "$CF_TIP" ]; then
+  echo "STOPPED: a tree tip could not be read, so this publish cannot say what it moved." >&2
+  exit 1
+fi
+rm -f "$PUB_STATE"
