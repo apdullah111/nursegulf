@@ -99,6 +99,27 @@ if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
   echo "note a rebase was left in progress by an earlier run; aborting it before this one starts"
   git rebase --abort 2>/dev/null || true
 fi
+# START ON MAIN, NOT ON WHATEVER THE CHECKOUT HOLDS. This run commits state under state/liveness/, and
+# the collectors write the same files, so a run that starts on a stale tree makes its first commit on top
+# of state that has since moved, loses its push, and then loses the rebase after it - the conflict
+# push_main() exists to survive and the one that twice left this tree mid-rebase on 17 December. Sync
+# first, while nothing of ours is at stake. Behind: move to origin/main. Equal: nothing to do. DIVERGED
+# (commits of ours on a base main has since rewritten, which should never be true at the start of a run):
+# stop and say so rather than clobber them.
+if git fetch -q origin main 2>/dev/null; then
+  if git merge-base --is-ancestor HEAD origin/main; then
+    if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+      echo "note the checkout is behind origin/main; moving to it before this run decides anything"
+      git reset -q --hard origin/main || { echo "FAIL could not move the checkout to origin/main"; exit 1; }
+    fi
+  else
+    echo "FAIL HEAD has commits that are not on origin/main; refusing to move it"
+    exit 1
+  fi
+else
+  echo "FAIL could not fetch origin main"
+  exit 1
+fi
 MODE=${1:-check}
 
 push_main() {
