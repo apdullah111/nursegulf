@@ -24,6 +24,26 @@ REMOTE=${REMOTE:-git@github.com:apdullah111/nursegulf.git}
 export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nursegulf_pages -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
 cd "$REPO" || { echo "FAIL no repo at $REPO"; exit 1; }
 stamps() { for f in state/liveness/feeds-refresh.refresh-*.json; do jq -r .last_success "$f"; done | sort | tail -1; }
+# START ON MAIN, NOT ON WHATEVER THE CHECKOUT HOLDS. This floor commits state under state/liveness/, and
+# the collectors write the same files, so a run that starts on a stale tree makes its first commit on top
+# of state that has since moved, loses its push, and then loses the rebase after it. Sync first, while
+# nothing of ours is at stake. Behind: move to origin/main. Equal: nothing to do. DIVERGED (commits of
+# ours on a base main has since rewritten, which should never be true at the start of a run): stop and
+# say so rather than clobber them. Same block as the forms and documents floors (source e4045ca24).
+if git fetch -q origin main 2>/dev/null; then
+  if git merge-base --is-ancestor HEAD origin/main; then
+    if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+      echo "note the checkout is behind origin/main; moving to it before this run decides anything"
+      git reset -q --hard origin/main || { echo "FAIL could not move the checkout to origin/main"; exit 1; }
+    fi
+  else
+    echo "FAIL HEAD has commits that are not on origin/main; refusing to move it"
+    exit 1
+  fi
+else
+  echo "FAIL could not fetch origin main"
+  exit 1
+fi
 MODE=${1:-dispatch}
 
 if [ "$MODE" = "verify" ]; then
