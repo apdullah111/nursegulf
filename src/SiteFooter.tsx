@@ -12,6 +12,8 @@
    served with scripts off still reaches both links.
    ========================================================================== */
 
+import { ROUTE_NAMES } from './routes';
+
 const BASE = import.meta.env.BASE_URL; // '/nursegulf/', trailing slash
 
 /* The founder line and the address come from src/site-facts.json, which the build-time writers
@@ -57,6 +59,12 @@ export function SiteFooter() {
           if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
           const href = a.getAttribute('href');
           if (!href || !href.startsWith('/')) return;
+          /* ONLY A ROUTE THE APP KNOWS IS ROUTED CLIENT-SIDE. /drugs/ and /forms/ are static pages the app
+             has no route for: intercepting them pushed the address and rendered the app's not-found page
+             over a page that exists. Measured on the served build - the marker survived the click and the
+             title became "Page not found". Those links must be a real navigation. */
+          const seg = href.slice(BASE.length).replace(/\/+$/, '').split('/')[0];
+          if (!ROUTE_NAMES.has(seg)) return;
           e.preventDefault();
           if (location.pathname !== href) history.pushState({}, '', href);
           window.dispatchEvent(new PopStateEvent('popstate'));

@@ -1438,10 +1438,7 @@ function pathFor(name: string, arg?: string, mode?: string) {
 /* Every route the app renders. An address outside this list is not a page, and it used to fall
    through to the landing page: a typo in a link somebody pasted into a lecture slide looked exactly
    like the site working. */
-const ROUTE_NAMES = new Set([
-  'home', 'learn', 'practice', 'cases', 'mock', 'progress', 'mistakes', 'pathways', 'pathway', 'plan',
-  'jobs', 'cv', 'scholarships', 'documents', 'books', 'courses', 'events', 'diplomas', 'credits', 'sim', 'results', 'exam', 'interview', 'ready',
-]);
+import { ROUTE_NAMES } from './routes';
 
 function parsePath(): Route {
   const root = BASE.replace(/\/$/, '');
