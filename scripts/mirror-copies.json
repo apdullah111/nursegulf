@@ -79,7 +79,7 @@
    "paths": [
     ".github/workflows/a11y.yml"
    ],
-   "sha256": "d2deea97c242d1bfd0f938526c0663d7ab2dd4195a747c179df1a1641f284969",
+   "sha256": "3b2bf81368ed4d98e97d3eff3cdf95bbfff8a51d49080bcc9018cbb0d2263550",
    "authoritative": "source",
    "authoritative_why": "source is authoritative here, which is the reverse of feeds-refresh.yml and forms-recheck.yml: those are authored on main because their scheduled trigger reads the default branch, while this workflow's working trigger is a push on source and its cron backstop is dead in this repository - a main copy carrying only cron describes a run that never happens. Do not assume all workflow files go the same way."
   },
