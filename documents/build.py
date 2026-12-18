@@ -636,6 +636,21 @@ def stage_emit():
             s['fail_count'] = s.get('fail_count', 0) + 1
             if s.get('status') in (None, 'pending'):
                 s['status'] = 'unverified'
+            # A TRUNCATED STORED PDF IS NOT A TRANSIENT BLOCK, AND A ROW THAT SAID ok MUST STOP SAYING IT.
+            # This is the half that was still missing on 18 December: the check had learned to refuse a
+            # header-only file as a document, and the row still read ok, because a fetch that returns the
+            # SAME bytes takes the "matches the publisher again" branch - same sha, so "verified" - while
+            # the bytes are a file with no trailer and no startxref that no reader can open. The status is
+            # a claim about the file a reader gets, so it follows what the fetch said the file IS, not only
+            # whether it changed. Narrow on purpose: only pdf_truncated, which is a fact about the stored
+            # file rather than a guess about why a publisher blocked us.
+            if r.get('kind') == 'pdf_truncated':
+                if s.get('status') != 'unverified':
+                    log('unverified', d, 'the stored copy is a header-only PDF: no trailer, no startxref, so a reader cannot open it')
+                s['status'] = 'unverified'
+                s['unverified_since'] = s.get('unverified_since') or ts
+                s['unverified_reason'] = ('the stored copy is %s bytes with no trailer or startxref - a reader cannot open it, and the publisher still serves the same bytes'
+                                          % (r.get('size') or s.get('bytes') or '?'))
         elif first in ('neterr', 'serverr'):
             s['fail_count'] = s.get('fail_count', 0) + 1
             s['last_probe_note'] = first
