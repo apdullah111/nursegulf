@@ -100,6 +100,28 @@ if [ -f "$PUB/index.html" ]; then
   cp "$PUB/index.html" "$RT/index.html" >> "$LOG" 2>&1 || { echo "STOPPED: could not carry index.html into the root tree" >&2; exit 1; }
   echo "index.html carried from source: $(grep -c "BASE_URL" "$RT/index.html") BASE_URL placeholder(s)" >> "$LOG"
 fi
+# THE DOCUMENTS CLASSIFIER IS A BUILD PROGRAM, AND UNTIL 17 DECEMBER THIS PUBLISH NEVER CARRIED IT.
+# This is a CARRY-RULE CHANGE, and the reason is that the declared rule and the implemented behaviour
+# were different. deploy/ownership.txt declares both copies source-direction - line 59
+# `documents/build.py  source  mirror` and line 62 `public/documents/build.py  source  mirror` - but
+# the exclusion list this script builds comes from the protect rows, and line 54
+# `documents  main  protect,dir` becomes --exclude=documents/: an UNANCHORED rsync exclude, which
+# matches any directory named documents and so swallowed both documents/build.py and
+# public/documents/. cf-root therefore kept a 13-14 December copy of the classifier while source fixed
+# it on 17 December, and the two copies disagreed for as long as nobody ran the fixed one there.
+# On 17 December at 21:16 the 7-case probe test - which runs in cf-root's build:site, because its file
+# and fixtures travel in the scripts/ rsync - refused that stale program: eight FAIL lines reading
+# "documents says 'ok', expected 'blocked'", exit 1, and the publish stopped with main published and
+# pages.dev not. The guard was right; this publisher was missing a step. Carrying these two files is
+# what makes the rows true for this branch. The rows are still shadowed by line 54 for any OTHER
+# documents path, which is a separate fix (todo opened 17 December), not this one.
+# cmp after each copy: a carry that copies without verifying is how the two classifiers drifted.
+for f in documents/build.py public/documents/build.py; do
+  [ -f "$PUB/$f" ] || { echo "STOPPED: source has no $f, so this publish cannot carry the documents classifier" >&2; exit 1; }
+  cp "$PUB/$f" "$RT/$f" >> "$LOG" 2>&1 || { echo "STOPPED: could not carry $f into the root tree" >&2; exit 1; }
+  cmp -s "$PUB/$f" "$RT/$f" || { echo "STOPPED: $f does not match source after the carry - the root tree would build a different program than source" >&2; exit 1; }
+  echo "$f carried from source: sha256 $(sha256sum "$RT/$f" | cut -c1-16)" >> "$LOG"
+done
 # build-id.json IS NOT CARRIED AND NOT A BUILD STEP - IT IS WRITTEN BACK FROM WHAT THE HOST SERVES.
 #
 # History, because both earlier shapes looked right and failed differently. Until 17 December this block

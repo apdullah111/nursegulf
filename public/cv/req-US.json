@@ -1,13 +1,357 @@
 {
- "built_at": "2026-12-17T11:01:21.020418Z",
+ "built_at": "2026-12-18T01:39:29.318105Z",
  "country": "US",
  "source": "advert pages on the employers' own boards",
  "full_text": false,
- "note": "1485 postings recorded for this country. 1485 were read from their own advert text and 1479 of those carry requirement items. 6 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
- "postings_with_items": 1479,
+ "note": "1445 postings recorded for this country. 1445 were read from their own advert text and 1439 of those carry requirement items. 6 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
+ "postings_with_items": 1439,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
+  {
+   "key": "US|mayo clinic|clinical nurse specialist ambulatory cns|phoenix",
+   "posting_id": "us-mayo-clinic-6e79cb1163",
+   "id": "us-mayo-clinic-6e79cb1163",
+   "title": "Clinical Nurse Specialist - Ambulatory - CNS",
+   "employer": "Mayo Clinic",
+   "city": "Phoenix",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397478",
+   "posted": "2026-12-17",
+   "spec": "general",
+   "level": "specialist",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "edu_masters"
+   ],
+   "chars": 2493,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|clinical nurse specialist ambulatory cardiology cns|phoenix",
+   "posting_id": "us-mayo-clinic-a83a391c5b",
+   "id": "us-mayo-clinic-a83a391c5b",
+   "title": "Clinical Nurse Specialist - Ambulatory Cardiology - CNS",
+   "employer": "Mayo Clinic",
+   "city": "Phoenix",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397473",
+   "posted": "2026-12-17",
+   "spec": "periop_other",
+   "level": "specialist",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "edu_masters",
+    "cl_cardiac"
+   ],
+   "chars": 2454,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse emergency department rn nights|phoenix",
+   "posting_id": "us-mayo-clinic-72ede50444",
+   "id": "us-mayo-clinic-72ede50444",
+   "title": "Registered Nurse - Emergency Department - RN - Nights",
+   "employer": "Mayo Clinic",
+   "city": "Phoenix",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398056",
+   "posted": "2026-12-17",
+   "spec": "ed",
+   "level": "entry",
+   "years": 1,
+   "items": [
+    "cert_bls",
+    "edu_bsn",
+    "cl_ed",
+    "sk_emr"
+   ],
+   "chars": 5890,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse medical surgical rn|la crosse",
+   "posting_id": "us-mayo-clinic-58f718175d",
+   "id": "us-mayo-clinic-58f718175d",
+   "title": "Registered Nurse - Medical/Surgical - RN",
+   "employer": "Mayo Clinic",
+   "city": "La Crosse",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397879",
+   "posted": "2026-12-17",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 3026,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-mayo-clinic-6a31b20ae5",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397122",
+     "posted": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "key": "US|mayo clinic|registered nurse stress echo lab rn|rochester",
+   "posting_id": "us-mayo-clinic-13f1531009",
+   "id": "us-mayo-clinic-13f1531009",
+   "title": "Registered Nurse - Stress/Echo Lab - RN",
+   "employer": "Mayo Clinic",
+   "city": "Rochester",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398157",
+   "posted": "2026-12-17",
+   "spec": "general",
+   "level": "entry",
+   "years": 1,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 3685,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-mayo-clinic-3149ca0db7",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397770",
+     "posted": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "key": "US|mayo clinic|registered nurse emergency department rn|la crosse",
+   "posting_id": "us-mayo-clinic-b34538e7ad",
+   "id": "us-mayo-clinic-b34538e7ad",
+   "title": "Registered Nurse - Emergency Department - RN",
+   "employer": "Mayo Clinic",
+   "city": "La Crosse",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398182",
+   "posted": "2026-12-17",
+   "spec": "ed",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 3107,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse emergency department swing rn|jacksonville",
+   "posting_id": "us-mayo-clinic-98d592030d",
+   "id": "us-mayo-clinic-98d592030d",
+   "title": "Registered Nurse - Emergency Department, Swing - RN",
+   "employer": "Mayo Clinic",
+   "city": "Jacksonville",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398122",
+   "posted": "2026-12-17",
+   "spec": "ed",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "cert_acls",
+    "cert_pals",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 2772,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-mayo-clinic-5e029452aa",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397903",
+     "posted": "2026-12-15"
+    },
+    {
+     "id": "us-mayo-clinic-699415b586",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396431",
+     "posted": "2026-12-14"
+    },
+    {
+     "id": "us-mayo-clinic-5b44338ae4",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396581",
+     "posted": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "key": "US|mayo clinic|registered nurse family birth center rn|la crosse",
+   "posting_id": "us-mayo-clinic-2af286bac9",
+   "id": "us-mayo-clinic-2af286bac9",
+   "title": "Registered Nurse - Family Birth Center - RN",
+   "employer": "Mayo Clinic",
+   "city": "La Crosse",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397871",
+   "posted": "2026-12-17",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 3025,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse gonda 15 pre post rn|rochester",
+   "posting_id": "us-mayo-clinic-6101e39454",
+   "id": "us-mayo-clinic-6101e39454",
+   "title": "Registered Nurse – Gonda 15 Pre/Post - RN",
+   "employer": "Mayo Clinic",
+   "city": "Rochester",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398044",
+   "posted": "2026-12-17",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 4605,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse gi pulmonary endoscopy part time rn|jacksonville",
+   "posting_id": "us-mayo-clinic-afcda803a8",
+   "id": "us-mayo-clinic-afcda803a8",
+   "title": "Registered Nurse - GI/Pulmonary Endoscopy, Part-Time - RN",
+   "employer": "Mayo Clinic",
+   "city": "Jacksonville",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398077",
+   "posted": "2026-12-17",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "cert_acls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 2986,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse medical telemetry progressive care rn|eau claire",
+   "posting_id": "us-mayo-clinic-672e2bfddf",
+   "id": "us-mayo-clinic-672e2bfddf",
+   "title": "Registered Nurse – Medical Telemetry/Progressive Care - RN",
+   "employer": "Mayo Clinic",
+   "city": "Eau Claire",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398184",
+   "posted": "2026-12-17",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 2663,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-mayo-clinic-7b8ec64e50",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/394732",
+     "posted": "2026-11-24"
+    }
+   ]
+  },
+  {
+   "key": "US|mayo clinic|registered nurse short term rehabilitation center charter house senior living rn|rochester",
+   "posting_id": "us-mayo-clinic-3738aa88b9",
+   "id": "us-mayo-clinic-3738aa88b9",
+   "title": "Registered Nurse – Short-Term Rehabilitation Center, Charter House Senior Living - RN",
+   "employer": "Mayo Clinic",
+   "city": "Rochester",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398079",
+   "posted": "2026-12-17",
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "edu_bsn"
+   ],
+   "chars": 5672,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-mayo-clinic-154e2cfb28",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/393518",
+     "posted": "2026-10-14"
+    }
+   ]
+  },
+  {
+   "key": "US|mayo clinic|registered nurse house supervisor individualized health services charter house senior living rn|rochester",
+   "posting_id": "us-mayo-clinic-4aad68be66",
+   "id": "us-mayo-clinic-4aad68be66",
+   "title": "Registered Nurse – House Supervisor, Individualized Health Services, Charter House Senior Living – RN",
+   "employer": "Mayo Clinic",
+   "city": "Rochester",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398125",
+   "posted": "2026-12-17",
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "edu_bsn"
+   ],
+   "chars": 3674,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|administrative assistant nursing administration|phoenix",
+   "posting_id": "us-mayo-clinic-7151107215",
+   "id": "us-mayo-clinic-7151107215",
+   "title": "Administrative Assistant - Nursing Administration",
+   "employer": "Mayo Clinic",
+   "city": "Phoenix",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/395468",
+   "posted": "2026-12-17",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "lang_english"
+   ],
+   "chars": 1929,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
   {
    "key": "US|mayo clinic|licensed practical nurse ambulatory float staff lpn|rochester",
    "posting_id": "us-mayo-clinic-3fa6440dda",
@@ -294,28 +638,6 @@
      "posted": "2026-12-11"
     }
    ]
-  },
-  {
-   "key": "US|mayo clinic|registered nurse vascular access team rn|jacksonville",
-   "posting_id": "us-mayo-clinic-1e157f0ee6",
-   "id": "us-mayo-clinic-1e157f0ee6",
-   "title": "Registered Nurse - Vascular Access Team - RN",
-   "employer": "Mayo Clinic",
-   "city": "Jacksonville",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397951",
-   "posted": "2026-12-16",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 3037,
-   "text_source": "advert body",
-   "cv_indexable": true
   },
   {
    "key": "US|mayo clinic|registered nurse outpatient medical oncology gi float rn|rochester",
@@ -648,52 +970,70 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|lpn 2 south wow nights bb|dothan",
-   "posting_id": "us-chs-a9cf70557e",
-   "id": "us-chs-a9cf70557e",
-   "title": "LPN 2 south WOW nights BB",
-   "employer": "CHS",
-   "city": "Dothan",
-   "url": "https://jobs.chs.net/jobs/lpn-2-south-wow-nights-bb-dothan-al-173727-jobs--nursing--",
+   "key": "US|michigan medicine|nursing supervisor mott children s hospital operating room|ann arbor",
+   "posting_id": "us-michigan-med-54c5282d2d",
+   "id": "us-michigan-med-54c5282d2d",
+   "title": "NURSING SUPERVISOR (Mott Children's Hospital Operating Room)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/287014/nursing-supervisor-mott-childrens-hospital-operating-room",
    "posted": "2026-12-16",
-   "spec": "general",
-   "level": "entry",
-   "years": 1,
+   "spec": "theatre",
+   "level": "advanced",
+   "years": null,
    "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "sk_triage",
-    "sk_wound",
-    "sk_medication"
+    "edu_bsn",
+    "edu_diploma",
+    "edu_masters",
+    "cl_theatre",
+    "cl_paeds"
    ],
-   "chars": 10056,
+   "chars": 10358,
    "text_source": "advert body",
    "cv_indexable": true
   },
   {
-   "key": "US|chs|lpn new grad rn or sb|dothan",
-   "posting_id": "us-chs-98de0b96f9",
-   "id": "us-chs-98de0b96f9",
-   "title": "LPN/ New Grad RN OR- SB",
-   "employer": "CHS",
-   "city": "Dothan",
-   "url": "https://jobs.chs.net/jobs/lpn-new-grad-rn-or-sb-dothan-al-173748-jobs--nursing--",
+   "key": "US|michigan medicine|registered nurse university hospital micu medical intensive care unit|ann arbor",
+   "posting_id": "us-michigan-med-ce3e4d299d",
+   "id": "us-michigan-med-ce3e4d299d",
+   "title": "REGISTERED NURSE- University Hospital; MICU (Medical Intensive Care Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284565/registered-nurse-university-hospital-micu-medical-intensive-care-unit",
+   "posted": "2026-12-16",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nclex",
+    "cert_acls",
+    "edu_bsn",
+    "cl_icu",
+    "sk_ventilator",
+    "soft_shift"
+   ],
+   "chars": 6845,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse university hospital 7b acute medical telemetry unit|ann arbor",
+   "posting_id": "us-michigan-med-18e58ff218",
+   "id": "us-michigan-med-18e58ff218",
+   "title": "REGISTERED NURSE: University Hospital (7B Acute Medical Telemetry Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284568/registered-nurse-university-hospital-7b-acute-medical-telemetry-unit",
    "posted": "2026-12-16",
    "spec": "general",
    "level": "entry",
-   "years": 1,
+   "years": null,
    "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "sk_triage",
-    "sk_wound",
-    "sk_medication"
+    "reg_nclex",
+    "edu_bsn",
+    "soft_shift"
    ],
-   "chars": 10040,
+   "chars": 6119,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -794,6 +1134,11 @@
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
+    {
+     "id": "us-mayo-clinic-98d592030d",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398122",
+     "posted": "2026-12-17"
+    },
     {
      "id": "us-mayo-clinic-699415b586",
      "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396431",
@@ -1005,29 +1350,6 @@
     "sk_wound"
    ],
    "chars": 5043,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|licensed practical nurse lpn prn primary care clinic|statesboro",
-   "posting_id": "us-chs-6d5e0971e0",
-   "id": "us-chs-6d5e0971e0",
-   "title": "Licensed Practical Nurse (LPN) - PRN - Primary Care Clinic",
-   "employer": "CHS",
-   "city": "Statesboro",
-   "url": "https://jobs.chs.net/jobs/licensed-practical-nurse-lpn-prn-primary-care-clinic-statesboro-ga-173777-jobs--nursing--",
-   "posted": "2026-12-15",
-   "spec": "primary",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_infection",
-    "cl_primary",
-    "sk_emr",
-    "sk_medication"
-   ],
-   "chars": 6374,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2027,7 +2349,14 @@
    ],
    "chars": 3685,
    "text_source": "advert body",
-   "cv_indexable": true
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-mayo-clinic-13f1531009",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398157",
+     "posted": "2026-12-17"
+    }
+   ]
   },
   {
    "key": "US|mayo clinic|registered nurse operating room rn|eau claire",
@@ -2070,14 +2399,7 @@
    ],
    "chars": 2951,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-mayo-clinic-de00308fc2",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397468",
-     "posted": "2026-12-09"
-    }
-   ]
+   "cv_indexable": true
   },
   {
    "key": "US|mayo clinic|nursing supervisor general med surg|mankato",
@@ -2124,6 +2446,11 @@
    "cv_indexable": true,
    "also": [
     {
+     "id": "us-mayo-clinic-98d592030d",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398122",
+     "posted": "2026-12-17"
+    },
+    {
      "id": "us-mayo-clinic-5e029452aa",
      "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397903",
      "posted": "2026-12-15"
@@ -2159,6 +2486,11 @@
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
+    {
+     "id": "us-mayo-clinic-98d592030d",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398122",
+     "posted": "2026-12-17"
+    },
     {
      "id": "us-mayo-clinic-5e029452aa",
      "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397903",
@@ -2658,14 +2990,7 @@
    ],
    "chars": 8090,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-chs-208b960a90",
-     "url": "https://jobs.chs.net/jobs/rehab-rn-nights-enterprise-al-161592-jobs--nursing--",
-     "posted": "2026-08-12"
-    }
-   ]
+   "cv_indexable": true
   },
   {
    "key": "US|chs|rn acute care|dothan",
@@ -2992,31 +3317,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn med surg days increased pay rates|lufkin",
-   "posting_id": "us-chs-fe67cc0718",
-   "id": "us-chs-fe67cc0718",
-   "title": "RN Med Surg Days - Increased Pay Rates",
-   "employer": "CHS",
-   "city": "Lufkin",
-   "url": "https://jobs.chs.net/jobs/rn-med-surg-days-increased-pay-rates-lufkin-tx-173339-jobs--nursing--",
-   "posted": "2026-12-14",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 8690,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|medsurg rn prn nights|las cruces",
    "posting_id": "us-chs-0d06dbf7c4",
    "id": "us-chs-0d06dbf7c4",
@@ -3038,31 +3338,6 @@
     "sk_medication"
    ],
    "chars": 8258,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn cath lab prn|durant",
-   "posting_id": "us-chs-d497d5f78a",
-   "id": "us-chs-d497d5f78a",
-   "title": "RN Cath lab PRN",
-   "employer": "CHS",
-   "city": "Durant",
-   "url": "https://jobs.chs.net/jobs/rn-cvru-durant-ok-173206-jobs--nursing--",
-   "posted": "2026-12-14",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 8311,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3118,10 +3393,10 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn ed seasonal nights|tucson",
+   "key": "US|chs|rn ed seasonal days|tucson",
    "posting_id": "us-chs-57849735f0",
    "id": "us-chs-57849735f0",
-   "title": "RN ED Seasonal Nights",
+   "title": "RN ED Seasonal Days",
    "employer": "CHS",
    "city": "Tucson",
    "url": "https://jobs.chs.net/jobs/rn-ed-seasonal-nights-tucson-az-165852-jobs--nursing--",
@@ -3138,10 +3413,9 @@
     "sk_ventilator",
     "sk_triage",
     "sk_wound",
-    "sk_medication",
-    "soft_shift"
+    "sk_medication"
    ],
-   "chars": 8281,
+   "chars": 8269,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3226,33 +3500,6 @@
     "sk_medication"
    ],
    "chars": 8431,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|nicu rn prn nights|las cruces",
-   "posting_id": "us-chs-415e5b7e72",
-   "id": "us-chs-415e5b7e72",
-   "title": "NICU RN - PRN Nights",
-   "employer": "CHS",
-   "city": "Las Cruces",
-   "url": "https://jobs.chs.net/jobs/nicu-rn-prn-nights-las-cruces-nm-173317-jobs--nursing--",
-   "posted": "2026-12-14",
-   "spec": "paeds",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "cl_paeds",
-    "cl_nicu",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 8595,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3476,66 +3723,6 @@
    ]
   },
   {
-   "key": "US|michigan medicine|registered nurse taubman general surgery acute care surgery burn clinic|ann arbor",
-   "posting_id": "us-michigan-med-3423f658a1",
-   "id": "us-michigan-med-3423f658a1",
-   "title": "REGISTERED NURSE: Taubman General Surgery (Acute Care Surgery/ Burn Clinic)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286926/registered-nurse-taubman-general-surgery-acute-care-surgery-burn-clinic",
-   "posted": "2026-12-13",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "edu_bsn",
-    "sk_emr",
-    "sk_triage",
-    "sk_wound",
-    "soft_shift"
-   ],
-   "chars": 8250,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|neonatal nurse practitioner nnp neonatal intensive care unit nicu|ann arbor",
-   "posting_id": "us-michigan-med-db6f6acf1b",
-   "id": "us-michigan-med-db6f6acf1b",
-   "title": "Neonatal Nurse Practitioner (NNP) Neonatal Intensive Care Unit (NICU)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286928/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-   "posted": "2026-12-13",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "cert_iv",
-    "cl_icu",
-    "cl_paeds",
-    "cl_nicu",
-    "sk_medication"
-   ],
-   "chars": 9122,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-e5a6adf2ca",
-     "url": "https://careers.umich.edu/job_detail/284781/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-     "posted": "2026-12-13"
-    },
-    {
-     "id": "us-michigan-med-e818bfd32a",
-     "url": "https://careers.umich.edu/job_detail/284775/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-     "posted": "2026-12-13"
-    }
-   ]
-  },
-  {
    "key": "US|michigan medicine|registered nurse ambulatory care east ann arbor operating room|ann arbor",
    "posting_id": "us-michigan-med-1f6893cfaf",
    "id": "us-michigan-med-1f6893cfaf",
@@ -3597,6 +3784,66 @@
    "chars": 10363,
    "text_source": "advert body",
    "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse taubman general surgery acute care surgery burn clinic|ann arbor",
+   "posting_id": "us-michigan-med-3423f658a1",
+   "id": "us-michigan-med-3423f658a1",
+   "title": "REGISTERED NURSE: Taubman General Surgery (Acute Care Surgery/ Burn Clinic)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286926/registered-nurse-taubman-general-surgery-acute-care-surgery-burn-clinic",
+   "posted": "2026-12-13",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_acls",
+    "edu_bsn",
+    "sk_emr",
+    "sk_triage",
+    "sk_wound",
+    "soft_shift"
+   ],
+   "chars": 8250,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|neonatal nurse practitioner nnp neonatal intensive care unit nicu|ann arbor",
+   "posting_id": "us-michigan-med-db6f6acf1b",
+   "id": "us-michigan-med-db6f6acf1b",
+   "title": "Neonatal Nurse Practitioner (NNP) Neonatal Intensive Care Unit (NICU)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286928/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+   "posted": "2026-12-13",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "cert_iv",
+    "cl_icu",
+    "cl_paeds",
+    "cl_nicu",
+    "sk_medication"
+   ],
+   "chars": 9122,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-e818bfd32a",
+     "url": "https://careers.umich.edu/job_detail/284775/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+     "posted": "2026-12-13"
+    },
+    {
+     "id": "us-michigan-med-e5a6adf2ca",
+     "url": "https://careers.umich.edu/job_detail/284781/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+     "posted": "2026-12-13"
+    }
+   ]
   },
   {
    "key": "US|michigan medicine|nursing supervisor 7w 8e adult bone marrow transplant hematology|ann arbor",
@@ -3750,65 +3997,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|michigan medicine|neonatal nurse practitioner nnp neonatal intensive care unit nicu|ann arbor",
-   "posting_id": "us-michigan-med-e5a6adf2ca",
-   "id": "us-michigan-med-e5a6adf2ca",
-   "title": "Neonatal Nurse Practitioner (NNP) Neonatal Intensive Care Unit (NICU)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/284781/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-   "posted": "2026-12-13",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "cert_iv",
-    "cl_icu",
-    "cl_paeds",
-    "cl_nicu",
-    "sk_medication"
-   ],
-   "chars": 9122,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-db6f6acf1b",
-     "url": "https://careers.umich.edu/job_detail/286928/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-     "posted": "2026-12-13"
-    },
-    {
-     "id": "us-michigan-med-e818bfd32a",
-     "url": "https://careers.umich.edu/job_detail/284775/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
-     "posted": "2026-12-13"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|nurse anesthetist mott children s hospital|ann arbor",
-   "posting_id": "us-michigan-med-066d314ce8",
-   "id": "us-michigan-med-066d314ce8",
-   "title": "NURSE ANESTHETIST (Mott Children's Hospital)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/284727/nurse-anesthetist-mott-childrens-hospital",
-   "posted": "2026-12-13",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cl_theatre",
-    "cl_paeds"
-   ],
-   "chars": 7431,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|michigan medicine|registered nurse crna internship mott children s hospital|ann arbor",
    "posting_id": "us-michigan-med-934eb081e1",
    "id": "us-michigan-med-934eb081e1",
@@ -3886,6 +4074,65 @@
     "soft_shift"
    ],
    "chars": 8615,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|neonatal nurse practitioner nnp neonatal intensive care unit nicu|ann arbor",
+   "posting_id": "us-michigan-med-e5a6adf2ca",
+   "id": "us-michigan-med-e5a6adf2ca",
+   "title": "Neonatal Nurse Practitioner (NNP) Neonatal Intensive Care Unit (NICU)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284781/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+   "posted": "2026-12-13",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "cert_iv",
+    "cl_icu",
+    "cl_paeds",
+    "cl_nicu",
+    "sk_medication"
+   ],
+   "chars": 9122,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-db6f6acf1b",
+     "url": "https://careers.umich.edu/job_detail/286928/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+     "posted": "2026-12-13"
+    },
+    {
+     "id": "us-michigan-med-e818bfd32a",
+     "url": "https://careers.umich.edu/job_detail/284775/neonatal-nurse-practitioner-nnp-neonatal-intensive-care-unit-nicu",
+     "posted": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|nurse anesthetist mott children s hospital|ann arbor",
+   "posting_id": "us-michigan-med-066d314ce8",
+   "id": "us-michigan-med-066d314ce8",
+   "title": "NURSE ANESTHETIST (Mott Children's Hospital)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284727/nurse-anesthetist-mott-childrens-hospital",
+   "posted": "2026-12-13",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "cert_pals",
+    "cl_theatre",
+    "cl_paeds"
+   ],
+   "chars": 7431,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4253,29 +4500,6 @@
     "sk_emr"
    ],
    "chars": 4417,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|mayo clinic|registered nurse med onc bmt part time rn|jacksonville",
-   "posting_id": "us-mayo-clinic-ada65660db",
-   "id": "us-mayo-clinic-ada65660db",
-   "title": "Registered Nurse - Med/Onc/BMT, Part-Time - RN",
-   "employer": "Mayo Clinic",
-   "city": "Jacksonville",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397716",
-   "posted": "2026-12-11",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "cert_acls",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 2912,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4846,32 +5070,6 @@
    ]
   },
   {
-   "key": "US|chs|rn dialysis sign on bonus relocation|roswell",
-   "posting_id": "us-chs-e151fce4b8",
-   "id": "us-chs-e151fce4b8",
-   "title": "RN Dialysis | Sign-On Bonus + Relocation",
-   "employer": "CHS",
-   "city": "Roswell",
-   "url": "https://jobs.chs.net/jobs/rn-dialysis-sign-on-bonus-relocation-roswell-nm-173356-jobs--nursing--",
-   "posted": "2026-12-11",
-   "spec": "renal",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "cl_dialysis",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 8709,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|rn ft cath lab|longview",
    "posting_id": "us-chs-f06d6ca269",
    "id": "us-chs-f06d6ca269",
@@ -5263,6 +5461,25 @@
    "cv_indexable": true
   },
   {
+   "key": "US|mayo clinic|nursing station technician medical surgical emergency department nst|lake city",
+   "posting_id": "us-mayo-clinic-6c8e5c9424",
+   "id": "us-mayo-clinic-6c8e5c9424",
+   "title": "Nursing Station Technician - Medical Surgical/Emergency Department - NST",
+   "employer": "Mayo Clinic",
+   "city": "Lake City",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397217",
+   "posted": "2026-12-10",
+   "spec": "ed",
+   "level": "entry",
+   "years": 2,
+   "items": [
+    "cert_bls"
+   ],
+   "chars": 1383,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "US|mayo clinic|registered nurse pacu part time rmc|rochester",
    "posting_id": "us-mayo-clinic-81841e2005",
    "id": "us-mayo-clinic-81841e2005",
@@ -5327,25 +5544,6 @@
     "sk_emr"
    ],
    "chars": 2885,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|mayo clinic|nursing station technician medical surgical emergency department nst|lake city",
-   "posting_id": "us-mayo-clinic-6c8e5c9424",
-   "id": "us-mayo-clinic-6c8e5c9424",
-   "title": "Nursing Station Technician - Medical Surgical/Emergency Department - NST",
-   "employer": "Mayo Clinic",
-   "city": "Lake City",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397217",
-   "posted": "2026-12-10",
-   "spec": "ed",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls"
-   ],
-   "chars": 1383,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5553,11 +5751,6 @@
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
-    {
-     "id": "us-chs-c5e168183a",
-     "url": "https://jobs.chs.net/jobs/registered-nurse-med-surg-naples-fl-165236-jobs--nursing--",
-     "posted": "2026-12-09"
-    },
     {
      "id": "us-chs-bd89c67dc6",
      "url": "https://jobs.chs.net/jobs/registered-nurse-med-surg-naples-fl-169015-jobs--nursing--",
@@ -6044,54 +6237,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|lpn med surg|naples",
-   "posting_id": "us-chs-6da9f4b6fb",
-   "id": "us-chs-6da9f4b6fb",
-   "title": "LPN Med/Surg",
-   "employer": "CHS",
-   "city": "Naples",
-   "url": "https://jobs.chs.net/jobs/lpn-med-surg-naples-fl-173246-jobs--nursing--",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": 1,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 6928,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|lpn med surg nights|naples",
-   "posting_id": "us-chs-0774d0c374",
-   "id": "us-chs-0774d0c374",
-   "title": "LPN Med/Surg Nights",
-   "employer": "CHS",
-   "city": "Naples",
-   "url": "https://jobs.chs.net/jobs/lpn-med-surg-nights-naples-fl-173248-jobs--nursing--",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": 1,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 6944,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|surgical rn pt day|poplar bluff",
    "posting_id": "us-chs-1f0ef46a94",
    "id": "us-chs-1f0ef46a94",
@@ -6121,7 +6266,7 @@
    "key": "US|chs|rn med surg nights sign on bonus|madill",
    "posting_id": "us-chs-9a06ec81ba",
    "id": "us-chs-9a06ec81ba",
-   "title": "RN Med Surg Nights $ Sign On Bonus!",
+   "title": "RN Med Surg Nights | Sign-On Bonus",
    "employer": "CHS",
    "city": "Madill",
    "url": "https://jobs.chs.net/jobs/rn-med-surg-nights-sign-on-bonus-madill-ok-173210-jobs--nursing--",
@@ -6388,47 +6533,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|michigan medicine|temp nurse practitioner np university health center uhc gynecology sexual health|ann arbor campus",
-   "posting_id": "us-michigan-med-bbc04b50a9",
-   "id": "us-michigan-med-bbc04b50a9",
-   "title": "TEMP Nurse Practitioner (NP) - University Health Center (UHC)- Gynecology & Sexual Health",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor Campus",
-   "url": "https://careers.umich.edu/job_detail/286835/temp-nurse-practitioner-np-university-health-center-uhc-gynecology-sexual-health",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "sk_emr"
-   ],
-   "chars": 10042,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse university hospital 6c medicine pulmonary|ann arbor",
-   "posting_id": "us-michigan-med-c21d7e3b42",
-   "id": "us-michigan-med-c21d7e3b42",
-   "title": "REGISTERED NURSE (University Hospital-6C, Medicine Pulmonary)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286837/registered-nurse-university-hospital-6c-medicine-pulmonary",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nclex",
-    "edu_bsn",
-    "soft_shift"
-   ],
-   "chars": 9021,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|michigan medicine|staff nurse temp central staffing resources specialty cluster care management|ann arbor",
    "posting_id": "us-michigan-med-1a73446ff5",
    "id": "us-michigan-med-1a73446ff5",
@@ -6527,6 +6631,34 @@
    ]
   },
   {
+   "key": "US|michigan medicine|registered nurse mott childrens hospital womens health unit|ann arbor",
+   "posting_id": "us-michigan-med-777fa4d8e8",
+   "id": "us-michigan-med-777fa4d8e8",
+   "title": "REGISTERED NURSE (Mott Childrens Hospital- Womens Health Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286829/registered-nurse-mott-childrens-hospital-womens-health-unit",
+   "posted": "2026-12-10",
+   "spec": "paeds",
+   "level": "entry",
+   "years": 1,
+   "items": [
+    "edu_bsn",
+    "cl_paeds",
+    "soft_shift"
+   ],
+   "chars": 6117,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-6f28194443",
+     "url": "https://careers.umich.edu/job_detail/286833/registered-nurse-mott-childrens-hospital-womens-health-unit",
+     "posted": "2026-12-10"
+    }
+   ]
+  },
+  {
    "key": "US|michigan medicine|registered nurse ambulatory care resource pool procedure cluster|ann arbor",
    "posting_id": "us-michigan-med-0f0c38add2",
    "id": "us-michigan-med-0f0c38add2",
@@ -6579,57 +6711,6 @@
    ]
   },
   {
-   "key": "US|michigan medicine|registered nurse mott childrens hospital womens health unit|ann arbor",
-   "posting_id": "us-michigan-med-777fa4d8e8",
-   "id": "us-michigan-med-777fa4d8e8",
-   "title": "REGISTERED NURSE (Mott Childrens Hospital- Womens Health Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286829/registered-nurse-mott-childrens-hospital-womens-health-unit",
-   "posted": "2026-12-10",
-   "spec": "paeds",
-   "level": "entry",
-   "years": 1,
-   "items": [
-    "edu_bsn",
-    "cl_paeds",
-    "soft_shift"
-   ],
-   "chars": 6117,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-6f28194443",
-     "url": "https://careers.umich.edu/job_detail/286833/registered-nurse-mott-childrens-hospital-womens-health-unit",
-     "posted": "2026-12-10"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse d dan and betty kahn health care pavilion pav 12 adult cardiac telemetry stepdown unit|kahn health care pavilion",
-   "posting_id": "us-michigan-med-0aefaf06a0",
-   "id": "us-michigan-med-0aefaf06a0",
-   "title": "REGISTERED NURSE (D. Dan and Betty Kahn Health Care Pavilion: PAV 12 Adult Cardiac Telemetry/Stepdown unit)",
-   "employer": "Michigan Medicine",
-   "city": "Kahn Health Care Pavilion",
-   "url": "https://careers.umich.edu/job_detail/286801/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-pav-12-adult-cardiac",
-   "posted": "2026-12-10",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nclex",
-    "cert_acls",
-    "edu_bsn",
-    "cl_cardiac",
-    "soft_shift"
-   ],
-   "chars": 6619,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|michigan medicine|registered nurse post acute care services decentralized float patient monitoring at home and house calls|ann arbor",
    "posting_id": "us-michigan-med-62ce07792e",
    "id": "us-michigan-med-62ce07792e",
@@ -6670,6 +6751,52 @@
     "cl_oncology"
    ],
    "chars": 9507,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|advanced practice professional nurse practitioner d dan and betty kahn health care pavilion nocturnist cardiac surgery inpatient service|ann arbor",
+   "posting_id": "us-michigan-med-965e404e6a",
+   "id": "us-michigan-med-965e404e6a",
+   "title": "Advanced Practice Professional (Nurse Practitioner) D. Dan and Betty Kahn Health Care Pavilion: NOCTURNIST Cardiac Surgery Inpatient Service",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286824/advanced-practice-professional-nurse-practitioner-d-dan-and-betty-kahn-health",
+   "posted": "2026-12-10",
+   "spec": "periop_other",
+   "level": "entry",
+   "years": 1,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "cl_cardiac",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 11513,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse d dan and betty kahn health care pavilion pav 12 adult cardiac telemetry stepdown unit|kahn health care pavilion",
+   "posting_id": "us-michigan-med-0aefaf06a0",
+   "id": "us-michigan-med-0aefaf06a0",
+   "title": "REGISTERED NURSE (D. Dan and Betty Kahn Health Care Pavilion: PAV 12 Adult Cardiac Telemetry/Stepdown unit)",
+   "employer": "Michigan Medicine",
+   "city": "Kahn Health Care Pavilion",
+   "url": "https://careers.umich.edu/job_detail/286801/registered-nurse-d-dan-and-betty-kahn-health-care-pavilion-pav-12-adult-cardiac",
+   "posted": "2026-12-10",
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nclex",
+    "cert_acls",
+    "edu_bsn",
+    "cl_cardiac",
+    "soft_shift"
+   ],
+   "chars": 6619,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6794,30 +6921,6 @@
    ]
   },
   {
-   "key": "US|michigan medicine|registered nurse ambulatory care services dermatology adult and pediatric|ann arbor",
-   "posting_id": "us-michigan-med-477fd21bb5",
-   "id": "us-michigan-med-477fd21bb5",
-   "title": "REGISTERED NURSE: Ambulatory Care Services, Dermatology (Adult and Pediatric)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/285161/registered-nurse-ambulatory-care-services-dermatology-adult-and-pediatric",
-   "posted": "2026-12-10",
-   "spec": "paeds",
-   "level": "entry",
-   "years": 4,
-   "items": [
-    "edu_bsn",
-    "cl_paeds",
-    "sk_emr",
-    "sk_triage",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 9274,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|michigan medicine|advanced practice professional nurse practitioner d dan and betty kahn health care pavilion cardiac intensive critical care area|kahn health care pavilion",
    "posting_id": "us-michigan-med-08f7976db1",
    "id": "us-michigan-med-08f7976db1",
@@ -6838,6 +6941,30 @@
     "soft_shift"
    ],
    "chars": 11513,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse ambulatory care services dermatology adult and pediatric|ann arbor",
+   "posting_id": "us-michigan-med-477fd21bb5",
+   "id": "us-michigan-med-477fd21bb5",
+   "title": "REGISTERED NURSE: Ambulatory Care Services, Dermatology (Adult and Pediatric)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/285161/registered-nurse-ambulatory-care-services-dermatology-adult-and-pediatric",
+   "posted": "2026-12-10",
+   "spec": "paeds",
+   "level": "entry",
+   "years": 4,
+   "items": [
+    "edu_bsn",
+    "cl_paeds",
+    "sk_emr",
+    "sk_triage",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 9274,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6993,33 +7120,12 @@
    ],
    "chars": 3026,
    "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|mayo clinic|registered nurse emergency department rn|osseo",
-   "posting_id": "us-mayo-clinic-de00308fc2",
-   "id": "us-mayo-clinic-de00308fc2",
-   "title": "Registered Nurse - Emergency Department - RN",
-   "employer": "Mayo Clinic",
-   "city": "Osseo",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397468",
-   "posted": "2026-12-09",
-   "spec": "ed",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 2951,
-   "text_source": "advert body",
    "cv_indexable": true,
    "also": [
     {
-     "id": "us-mayo-clinic-4e50b38bb9",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397884",
-     "posted": "2026-12-14"
+     "id": "us-mayo-clinic-58f718175d",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397879",
+     "posted": "2026-12-17"
     }
    ]
   },
@@ -7142,46 +7248,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|registered nurse med surg|naples",
-   "posting_id": "us-chs-c5e168183a",
-   "id": "us-chs-c5e168183a",
-   "title": "Registered Nurse Med Surg",
-   "employer": "CHS",
-   "city": "Naples",
-   "url": "https://jobs.chs.net/jobs/registered-nurse-med-surg-naples-fl-165236-jobs--nursing--",
-   "posted": "2026-12-09",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_triage",
-    "sk_wound",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 14913,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-chs-9694475884",
-     "url": "https://jobs.chs.net/jobs/registered-nurse-med-surg-naples-fl-173350-jobs--nursing--",
-     "posted": "2026-12-10"
-    },
-    {
-     "id": "us-chs-bd89c67dc6",
-     "url": "https://jobs.chs.net/jobs/registered-nurse-med-surg-naples-fl-169015-jobs--nursing--",
-     "posted": "2026-10-23"
-    }
-   ]
-  },
-  {
    "key": "US|chs|registered nurse l d prn nights|statesboro",
    "posting_id": "us-chs-310bacfcb8",
    "id": "us-chs-310bacfcb8",
@@ -7210,40 +7276,6 @@
   },
   {
    "key": "US|chs|registered nurse grandview endoscopy surgery center|birmingham",
-   "posting_id": "us-chs-8280b4a319",
-   "id": "us-chs-8280b4a319",
-   "title": "Registered Nurse - Grandview Endoscopy Surgery Center",
-   "employer": "CHS",
-   "city": "Birmingham",
-   "url": "https://jobs.chs.net/jobs/registered-nurse-grandview-endoscopy-surgery-center-birmingham-al-172948-jobs--nursing--",
-   "posted": "2026-12-09",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_triage",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 14776,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-chs-313c862166",
-     "url": "https://jobs.chs.net/jobs/registered-nurse-grandview-endoscopy-surgery-center-birmingham-al-172984-jobs--nursing--",
-     "posted": "2026-12-09"
-    }
-   ]
-  },
-  {
-   "key": "US|chs|registered nurse grandview endoscopy surgery center|birmingham",
    "posting_id": "us-chs-313c862166",
    "id": "us-chs-313c862166",
    "title": "Registered Nurse - Grandview Endoscopy Surgery Center",
@@ -7267,14 +7299,7 @@
    ],
    "chars": 14776,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-chs-8280b4a319",
-     "url": "https://jobs.chs.net/jobs/registered-nurse-grandview-endoscopy-surgery-center-birmingham-al-172948-jobs--nursing--",
-     "posted": "2026-12-09"
-    }
-   ]
+   "cv_indexable": true
   },
   {
    "key": "US|chs|registered nurse med surg 3rd floor seasonal|naples",
@@ -7343,60 +7368,6 @@
      "posted": "2026-12-09"
     }
    ]
-  },
-  {
-   "key": "US|chs|registered nurse prn grandview endoscopy surgery center|birmingham",
-   "posting_id": "us-chs-6a755bb6d6",
-   "id": "us-chs-6a755bb6d6",
-   "title": "Registered Nurse - PRN - Grandview Endoscopy Surgery Center",
-   "employer": "CHS",
-   "city": "Birmingham",
-   "url": "https://jobs.chs.net/jobs/registered-nurse-prn-grandview-endoscopy-surgery-center-birmingham-al-172950-jobs--nursing--",
-   "posted": "2026-12-09",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_triage",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 14234,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|registered nurse part time grandview endoscopy surgery center|birmingham",
-   "posting_id": "us-chs-4e022105b2",
-   "id": "us-chs-4e022105b2",
-   "title": "Registered Nurse - Part - Time - Grandview Endoscopy Surgery Center",
-   "employer": "CHS",
-   "city": "Birmingham",
-   "url": "https://jobs.chs.net/jobs/registered-nurse-grandview-endoscopy-surgery-center-birmingham-al-172993-jobs--nursing--",
-   "posted": "2026-12-09",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_triage",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 14804,
-   "text_source": "advert body",
-   "cv_indexable": true
   },
   {
    "key": "US|chs|assistant chief nursing officer acno dothan al|dothan",
@@ -7949,56 +7920,6 @@
     "sk_medication"
    ],
    "chars": 8384,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn seasonal med surg day|tucson",
-   "posting_id": "us-chs-7ffb53197a",
-   "id": "us-chs-7ffb53197a",
-   "title": "RN Seasonal Med Surg Day",
-   "employer": "CHS",
-   "city": "Tucson",
-   "url": "https://jobs.chs.net/jobs/rn-seasonal-med-surg-day-tucson-az-173028-jobs--nursing--",
-   "posted": "2026-12-09",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 7869,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn seasonal med surg days|sahuarita",
-   "posting_id": "us-chs-60e38aea08",
-   "id": "us-chs-60e38aea08",
-   "title": "RN Seasonal Med/Surg Days",
-   "employer": "CHS",
-   "city": "Sahuarita",
-   "url": "https://jobs.chs.net/jobs/rn-seasonal-med-surg-days-sahuarita-az-173221-jobs--nursing--",
-   "posted": "2026-12-09",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 7759,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9274,28 +9195,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|licensed practical nurse tennova women s care jefferson|jefferson city",
-   "posting_id": "us-chs-70740c81c7",
-   "id": "us-chs-70740c81c7",
-   "title": "Licensed Practical Nurse - Tennova Women's Care - Jefferson",
-   "employer": "CHS",
-   "city": "Jefferson City",
-   "url": "https://jobs.chs.net/jobs/licensed-practical-nurse-tennova-women-s-care-jefferson-jefferson-city-tn-172906-jobs--nursing--",
-   "posted": "2026-12-07",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_infection",
-    "sk_emr",
-    "sk_medication"
-   ],
-   "chars": 6922,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|licensed practical nurse phone triage cardiology 5 000 sign on bonus|fort wayne",
    "posting_id": "us-chs-31db657f77",
    "id": "us-chs-31db657f77",
@@ -9957,14 +9856,7 @@
    ],
    "chars": 3025,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-mayo-clinic-62c8bc6d0c",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/384633",
-     "posted": "2026-06-11"
-    }
-   ]
+   "cv_indexable": true
   },
   {
    "key": "US|mayo clinic|registered nurse cardiac rehab comprehensive cardiology integrated rn|rochester",
@@ -10373,33 +10265,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn ed seasonal days|tucson",
-   "posting_id": "us-chs-6b00f66cab",
-   "id": "us-chs-6b00f66cab",
-   "title": "RN ED Seasonal Days",
-   "employer": "CHS",
-   "city": "Tucson",
-   "url": "https://jobs.chs.net/jobs/rn-ed-seasonal-days-tucson-az-172353-jobs--nursing--",
-   "posted": "2026-12-04",
-   "spec": "general",
-   "level": "entry",
-   "years": 1,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_triage",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 8269,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|rn er days|jackson",
    "posting_id": "us-chs-4fc5f14a69",
    "id": "us-chs-4fc5f14a69",
@@ -10423,28 +10288,6 @@
     "sk_medication"
    ],
    "chars": 8300,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|pcu charge rn|las cruces",
-   "posting_id": "us-chs-f9a36de1d4",
-   "id": "us-chs-f9a36de1d4",
-   "title": "PCU Charge RN",
-   "employer": "CHS",
-   "city": "Las Cruces",
-   "url": "https://jobs.chs.net/jobs/pcu-charge-rn-las-cruces-nm-172403-jobs--nursing--",
-   "posted": "2026-12-04",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_infection",
-    "sk_wound"
-   ],
-   "chars": 6984,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -10498,27 +10341,6 @@
     "sk_medication"
    ],
    "chars": 13619,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn clinical coordinator|durant",
-   "posting_id": "us-chs-55d1d3afc3",
-   "id": "us-chs-55d1d3afc3",
-   "title": "RN Clinical Coordinator",
-   "employer": "CHS",
-   "city": "Durant",
-   "url": "https://jobs.chs.net/jobs/rn-clinical-coordinator-durant-ok-172678-jobs--nursing--",
-   "posted": "2026-12-04",
-   "spec": "general",
-   "level": "entry",
-   "years": 3,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "sk_wound"
-   ],
-   "chars": 6497,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -10663,25 +10485,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|mayo clinic|nursing station technician med surg nst|cannon falls",
-   "posting_id": "us-mayo-clinic-02448fb45e",
-   "id": "us-mayo-clinic-02448fb45e",
-   "title": "Nursing Station Technician - Med/Surg - NST",
-   "employer": "Mayo Clinic",
-   "city": "Cannon Falls",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/393833",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls"
-   ],
-   "chars": 1383,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|mayo clinic|registered nurse ambulatory float pool rn|scottsdale",
    "posting_id": "us-mayo-clinic-34e17d6e22",
    "id": "us-mayo-clinic-34e17d6e22",
@@ -10705,35 +10508,6 @@
   },
   {
    "key": "US|mayo clinic|registered nurse med surg rn|cannon falls",
-   "posting_id": "us-mayo-clinic-f61ac72287",
-   "id": "us-mayo-clinic-f61ac72287",
-   "title": "Registered Nurse - Med/Surg - RN",
-   "employer": "Mayo Clinic",
-   "city": "Cannon Falls",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396869",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 2737,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-mayo-clinic-9be58f405b",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396870",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "US|mayo clinic|registered nurse med surg rn|cannon falls",
    "posting_id": "us-mayo-clinic-9be58f405b",
    "id": "us-mayo-clinic-9be58f405b",
    "title": "Registered Nurse - Med/Surg - RN",
@@ -10752,12 +10526,35 @@
    ],
    "chars": 2737,
    "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|mayo clinic|registered nurse inpatient surgical nights rn|jacksonville",
+   "posting_id": "us-mayo-clinic-cbb769c39e",
+   "id": "us-mayo-clinic-cbb769c39e",
+   "title": "Registered Nurse - Inpatient Surgical, Nights - RN",
+   "employer": "Mayo Clinic",
+   "city": "Jacksonville",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396827",
+   "posted": "2026-12-03",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "cert_acls",
+    "edu_bsn",
+    "sk_emr"
+   ],
+   "chars": 2914,
+   "text_source": "advert body",
    "cv_indexable": true,
    "also": [
     {
-     "id": "us-mayo-clinic-f61ac72287",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396869",
-     "posted": "2026-12-03"
+     "id": "us-mayo-clinic-777520fd0e",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/395492",
+     "posted": "2026-11-18"
     }
    ]
   },
@@ -10791,36 +10588,6 @@
    ]
   },
   {
-   "key": "US|mayo clinic|registered nurse inpatient surgical nights rn|jacksonville",
-   "posting_id": "us-mayo-clinic-cbb769c39e",
-   "id": "us-mayo-clinic-cbb769c39e",
-   "title": "Registered Nurse - Inpatient Surgical, Nights - RN",
-   "employer": "Mayo Clinic",
-   "city": "Jacksonville",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396827",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "cert_acls",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 2914,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-mayo-clinic-777520fd0e",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/395492",
-     "posted": "2026-11-18"
-    }
-   ]
-  },
-  {
    "key": "US|mayo clinic|registered nurse ei 35 neonatal icu rn|rochester",
    "posting_id": "us-mayo-clinic-0145df7ad9",
    "id": "us-mayo-clinic-0145df7ad9",
@@ -10845,35 +10612,6 @@
    "chars": 5751,
    "text_source": "advert body",
    "cv_indexable": true
-  },
-  {
-   "key": "US|mayo clinic|team lead registered nurse med surg rn|new prague",
-   "posting_id": "us-mayo-clinic-4dc58c18ca",
-   "id": "us-mayo-clinic-4dc58c18ca",
-   "title": "Team Lead Registered Nurse - Med/Surg - RN",
-   "employer": "Mayo Clinic",
-   "city": "New Prague",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396853",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 3224,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-mayo-clinic-c1c7dc009b",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/395979",
-     "posted": "2026-11-19"
-    }
-   ]
   },
   {
    "key": "US|mayo clinic|nurse practitioner or physician assistant trauma critical care general surgery|rochester",
@@ -11320,32 +11058,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn temporary in house contracts orthopedics|hattiesburg",
-   "posting_id": "us-chs-7f2eb5f847",
-   "id": "us-chs-7f2eb5f847",
-   "title": "RN Temporary In-house contracts Orthopedics",
-   "employer": "CHS",
-   "city": "Hattiesburg",
-   "url": "https://jobs.chs.net/jobs/rn-temporary-in-house-contracts-orthopedics-hattiesburg-ms-167899-jobs--nursing--",
-   "posted": "2026-12-03",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "cl_ortho",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 8102,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|l d prn rn|fort wayne",
    "posting_id": "us-chs-4c45d52224",
    "id": "us-chs-4c45d52224",
@@ -11554,27 +11266,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|care manager rn|oro valley",
-   "posting_id": "us-chs-b2e45c4d02",
-   "id": "us-chs-b2e45c4d02",
-   "title": "Care Manager RN",
-   "employer": "CHS",
-   "city": "Oro Valley",
-   "url": "https://jobs.chs.net/jobs/care-manager-rn-oro-valley-az-172200-jobs--allied-health--",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "advanced",
-   "years": 4,
-   "items": [
-    "cert_bls",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 8018,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|appeals specialist ii rn pt ot slp litigation team|united states",
    "posting_id": "us-chs-1322253afa",
    "id": "us-chs-1322253afa",
@@ -11592,6 +11283,88 @@
    "chars": 7313,
    "text_source": "advert body",
    "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse mott childrens hospital 10w pediatric cardio thoracic intensive care unit|ann arbor",
+   "posting_id": "us-michigan-med-875073601a",
+   "id": "us-michigan-med-875073601a",
+   "title": "REGISTERED NURSE(Mott Childrens Hospital-10W, Pediatric Cardio Thoracic Intensive Care Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286511/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+   "posted": "2026-12-03",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_acls",
+    "cert_pals",
+    "edu_bsn",
+    "cl_icu",
+    "cl_paeds",
+    "soft_shift"
+   ],
+   "chars": 8659,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-e9779cf3c2",
+     "url": "https://careers.umich.edu/job_detail/286504/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-03"
+    },
+    {
+     "id": "us-michigan-med-9231b39f3f",
+     "url": "https://careers.umich.edu/job_detail/286508/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-03"
+    },
+    {
+     "id": "us-michigan-med-1305023a31",
+     "url": "https://careers.umich.edu/job_detail/286499/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "key": "US|michigan medicine|registered nurse mott childrens hospital 10w pediatric cardio thoracic intensive care unit|ann arbor",
+   "posting_id": "us-michigan-med-e9779cf3c2",
+   "id": "us-michigan-med-e9779cf3c2",
+   "title": "REGISTERED NURSE(Mott Childrens Hospital-10W, Pediatric Cardio Thoracic Intensive Care Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/286504/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+   "posted": "2026-12-03",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_acls",
+    "cert_pals",
+    "edu_bsn",
+    "cl_icu",
+    "cl_paeds",
+    "soft_shift"
+   ],
+   "chars": 8659,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-michigan-med-875073601a",
+     "url": "https://careers.umich.edu/job_detail/286511/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-03"
+    },
+    {
+     "id": "us-michigan-med-9231b39f3f",
+     "url": "https://careers.umich.edu/job_detail/286508/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-03"
+    },
+    {
+     "id": "us-michigan-med-1305023a31",
+     "url": "https://careers.umich.edu/job_detail/286499/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-03"
+    }
+   ]
   },
   {
    "key": "US|michigan medicine|registered nurse mott childrens hospital 10w pediatric cardio thoracic intensive care unit|ann arbor",
@@ -11623,54 +11396,13 @@
      "posted": "2026-12-03"
     },
     {
-     "id": "us-michigan-med-1305023a31",
-     "url": "https://careers.umich.edu/job_detail/286499/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    },
-    {
      "id": "us-michigan-med-e9779cf3c2",
      "url": "https://careers.umich.edu/job_detail/286504/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mott childrens hospital 10w pediatric cardio thoracic intensive care unit|ann arbor",
-   "posting_id": "us-michigan-med-875073601a",
-   "id": "us-michigan-med-875073601a",
-   "title": "REGISTERED NURSE(Mott Childrens Hospital-10W, Pediatric Cardio Thoracic Intensive Care Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286511/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-   "posted": "2026-12-03",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "cert_pals",
-    "edu_bsn",
-    "cl_icu",
-    "cl_paeds",
-    "soft_shift"
-   ],
-   "chars": 8659,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-9231b39f3f",
-     "url": "https://careers.umich.edu/job_detail/286508/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
      "posted": "2026-12-03"
     },
     {
      "id": "us-michigan-med-1305023a31",
      "url": "https://careers.umich.edu/job_detail/286499/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-e9779cf3c2",
-     "url": "https://careers.umich.edu/job_detail/286504/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
      "posted": "2026-12-03"
     }
    ]
@@ -11700,11 +11432,6 @@
    "cv_indexable": true,
    "also": [
     {
-     "id": "us-michigan-med-9231b39f3f",
-     "url": "https://careers.umich.edu/job_detail/286508/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    },
-    {
      "id": "us-michigan-med-875073601a",
      "url": "https://careers.umich.edu/job_detail/286511/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
      "posted": "2026-12-03"
@@ -11712,6 +11439,11 @@
     {
      "id": "us-michigan-med-e9779cf3c2",
      "url": "https://careers.umich.edu/job_detail/286504/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
+     "posted": "2026-12-03"
+    },
+    {
+     "id": "us-michigan-med-9231b39f3f",
+     "url": "https://careers.umich.edu/job_detail/286508/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
      "posted": "2026-12-03"
     }
    ]
@@ -11737,47 +11469,6 @@
    "chars": 12135,
    "text_source": "advert body",
    "cv_indexable": true
-  },
-  {
-   "key": "US|michigan medicine|registered nurse mott childrens hospital 10w pediatric cardio thoracic intensive care unit|ann arbor",
-   "posting_id": "us-michigan-med-e9779cf3c2",
-   "id": "us-michigan-med-e9779cf3c2",
-   "title": "REGISTERED NURSE(Mott Childrens Hospital-10W, Pediatric Cardio Thoracic Intensive Care Unit)",
-   "employer": "Michigan Medicine",
-   "city": "Ann Arbor",
-   "url": "https://careers.umich.edu/job_detail/286504/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-   "posted": "2026-12-03",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls",
-    "cert_pals",
-    "edu_bsn",
-    "cl_icu",
-    "cl_paeds",
-    "soft_shift"
-   ],
-   "chars": 8659,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-michigan-med-9231b39f3f",
-     "url": "https://careers.umich.edu/job_detail/286508/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-875073601a",
-     "url": "https://careers.umich.edu/job_detail/286511/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    },
-    {
-     "id": "us-michigan-med-1305023a31",
-     "url": "https://careers.umich.edu/job_detail/286499/registered-nursemott-childrens-hospital-10w-pediatric-cardio-thoracic-intensive",
-     "posted": "2026-12-03"
-    }
-   ]
   },
   {
    "key": "US|michigan medicine|registered nurse mott children s hospital central staffing resources pediatric acute care cluster|ann arbor",
@@ -12141,31 +11832,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn behavioral health nights 10 000 sign on bonus|key west",
-   "posting_id": "us-chs-2e3fce9a7a",
-   "id": "us-chs-2e3fce9a7a",
-   "title": "RN Behavioral Health Nights - $10,000 Sign-On Bonus!",
-   "employer": "CHS",
-   "city": "Key West",
-   "url": "https://jobs.chs.net/jobs/rn-behavioral-health-nights-10-000-sign-on-bonus-key-west-fl-170717-jobs--nursing--",
-   "posted": "2026-12-02",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 6985,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|prn rn circulator|foley",
    "posting_id": "us-chs-1732a1c2ef",
    "id": "us-chs-1732a1c2ef",
@@ -12448,10 +12114,10 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|picc rn part time days|fort wayne",
+   "key": "US|chs|picc rn part time weekends days|fort wayne",
    "posting_id": "us-chs-28fab0ca8f",
    "id": "us-chs-28fab0ca8f",
-   "title": "PICC RN Part-time Days",
+   "title": "PICC RN Part-time Weekends Days",
    "employer": "CHS",
    "city": "Fort Wayne",
    "url": "https://jobs.chs.net/jobs/picc-rn-part-time-days-fort-wayne-in-172574-jobs--nursing--",
@@ -12468,7 +12134,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6554,
+   "chars": 6622,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -13171,10 +12837,10 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn cath lab|carlsbad",
+   "key": "US|chs|rn cath lab sign on bonus relocation|carlsbad",
    "posting_id": "us-chs-6441d640ce",
    "id": "us-chs-6441d640ce",
-   "title": "RN Cath Lab",
+   "title": "RN Cath Lab | Sign-On Bonus + Relocation",
    "employer": "CHS",
    "city": "Carlsbad",
    "url": "https://jobs.chs.net/jobs/rn-cath-lab-carlsbad-nm-160784-jobs--nursing--",
@@ -13191,7 +12857,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9231,
+   "chars": 9306,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -13846,32 +13512,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|er rn days|las cruces",
-   "posting_id": "us-chs-21825038dc",
-   "id": "us-chs-21825038dc",
-   "title": "ER RN Days",
-   "employer": "CHS",
-   "city": "Las Cruces",
-   "url": "https://jobs.chs.net/jobs/er-rn-days-las-cruces-nm-172077-jobs--nursing--",
-   "posted": "2026-11-30",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_triage",
-    "sk_medication"
-   ],
-   "chars": 8596,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|pcu rn nights|las cruces",
    "posting_id": "us-chs-dc6030adf4",
    "id": "us-chs-dc6030adf4",
@@ -14431,33 +14071,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|merit health float pool rn prn|flowood",
-   "posting_id": "us-chs-77b94712e8",
-   "id": "us-chs-77b94712e8",
-   "title": "Merit Health Float Pool RN, PRN",
-   "employer": "CHS",
-   "city": "Flowood",
-   "url": "https://jobs.chs.net/jobs/merit-health-float-pool-rn-prn-flowood-ms-170358-jobs--nursing--",
-   "posted": "2026-11-25",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_triage",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 13184,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|house supervisor rn per diem days|oro valley",
    "posting_id": "us-chs-ff97c95c47",
    "id": "us-chs-ff97c95c47",
@@ -14572,7 +14185,14 @@
    ],
    "chars": 2663,
    "text_source": "advert body",
-   "cv_indexable": true
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-mayo-clinic-672e2bfddf",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398184",
+     "posted": "2026-12-17"
+    }
+   ]
   },
   {
    "key": "US|mayo clinic|registered nurse ambulatory neurology multiple sclerosis auto immune clinic rn|rochester",
@@ -14640,31 +14260,6 @@
     "sk_medication"
    ],
    "chars": 7632,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|graduate nurse med surg|natchez",
-   "posting_id": "us-chs-f74b8f357d",
-   "id": "us-chs-f74b8f357d",
-   "title": "Graduate Nurse Med/Surg",
-   "employer": "CHS",
-   "city": "Natchez",
-   "url": "https://jobs.chs.net/jobs/graduate-nurse-med-surg-natchez-ms-171697-jobs--nursing--",
-   "posted": "2026-11-24",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "sk_emr",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 7345,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -15489,31 +15084,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn ambulatory surgery center pt days|fort wayne",
-   "posting_id": "us-chs-f243e6ef12",
-   "id": "us-chs-f243e6ef12",
-   "title": "RN Ambulatory Surgery Center PT Days",
-   "employer": "CHS",
-   "city": "Fort Wayne",
-   "url": "https://jobs.chs.net/jobs/rn-ambulatory-surgery-center-pt-days-fort-wayne-in-171537-jobs--nursing--",
-   "posted": "2026-11-23",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 8468,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|rn pacu|dothan",
    "posting_id": "us-chs-4a6c669969",
    "id": "us-chs-4a6c669969",
@@ -16156,14 +15726,7 @@
    ],
    "chars": 3224,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-mayo-clinic-4dc58c18ca",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/396853",
-     "posted": "2026-12-03"
-    }
-   ]
+   "cv_indexable": true
   },
   {
    "key": "US|chs|graduate nurse med surg night|natchez",
@@ -16187,34 +15750,6 @@
     "sk_medication"
    ],
    "chars": 7359,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn emergency department nights|powell",
-   "posting_id": "us-chs-aabdc9d28b",
-   "id": "us-chs-aabdc9d28b",
-   "title": "RN Emergency Department Nights",
-   "employer": "CHS",
-   "city": "Powell",
-   "url": "https://jobs.chs.net/jobs/rn-emergency-department-powell-tn-156290-jobs--nursing--",
-   "posted": "2026-11-19",
-   "spec": "ed",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "cl_ed",
-    "sk_ventilator",
-    "sk_triage",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 13577,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -16278,30 +15813,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn cv stepdown weekends|birmingham",
-   "posting_id": "us-chs-d00dfeed3d",
-   "id": "us-chs-d00dfeed3d",
-   "title": "RN CV Stepdown Weekends",
-   "employer": "CHS",
-   "city": "Birmingham",
-   "url": "https://jobs.chs.net/jobs/rn-cv-stepdown-weekends-birmingham-al-166101-jobs--nursing-461bb",
-   "posted": "2026-11-19",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 6319,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|rn cv stepdown|birmingham",
    "posting_id": "us-chs-a04f85d2fe",
    "id": "us-chs-a04f85d2fe",
@@ -16322,6 +15833,30 @@
     "sk_medication"
    ],
    "chars": 6301,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|chs|rn cv stepdown weekends|birmingham",
+   "posting_id": "us-chs-d00dfeed3d",
+   "id": "us-chs-d00dfeed3d",
+   "title": "RN CV Stepdown Weekends",
+   "employer": "CHS",
+   "city": "Birmingham",
+   "url": "https://jobs.chs.net/jobs/rn-cv-stepdown-weekends-birmingham-al-166101-jobs--nursing-461bb",
+   "posted": "2026-11-19",
+   "spec": "general",
+   "level": "entry",
+   "years": 2,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "cert_infection",
+    "cert_iv",
+    "sk_ventilator",
+    "sk_medication"
+   ],
+   "chars": 6319,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -16457,10 +15992,10 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn dialysis|roswell",
+   "key": "US|chs|rn dialysis sign on bonus relocation|roswell",
    "posting_id": "us-chs-20780137a6",
    "id": "us-chs-20780137a6",
-   "title": "RN Dialysis",
+   "title": "RN Dialysis | Sign-On Bonus + Relocation",
    "employer": "CHS",
    "city": "Roswell",
    "url": "https://jobs.chs.net/jobs/rn-dialysis-roswell-nm-171663-jobs--nursing--",
@@ -16478,7 +16013,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8781,
+   "chars": 8709,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -16534,32 +16069,6 @@
     "sk_medication"
    ],
    "chars": 7608,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn labor and delivery prn|birmingham",
-   "posting_id": "us-chs-e4bf32c0db",
-   "id": "us-chs-e4bf32c0db",
-   "title": "RN Labor and Delivery PRN",
-   "employer": "CHS",
-   "city": "Birmingham",
-   "url": "https://jobs.chs.net/jobs/rn-labor-and-delivery-prn-birmingham-al-170778-jobs--nursing--",
-   "posted": "2026-11-19",
-   "spec": "maternity",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "cl_midwifery",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 7630,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17230,32 +16739,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|pre post rn|la porte",
-   "posting_id": "us-chs-7b2bf6d70a",
-   "id": "us-chs-7b2bf6d70a",
-   "title": "Pre/Post RN",
-   "employer": "CHS",
-   "city": "La Porte",
-   "url": "https://jobs.chs.net/jobs/pre-post-rn-la-porte-in-170204-jobs--nursing--",
-   "posted": "2026-11-18",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 7605,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|rn new grad sign on bonus relocation|roswell",
    "posting_id": "us-chs-d6d3bdab92",
    "id": "us-chs-d6d3bdab92",
@@ -17538,28 +17021,6 @@
     "edu_bsn"
    ],
    "chars": 6066,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|manager of nursing services rn|sahuarita",
-   "posting_id": "us-chs-c46f3b9574",
-   "id": "us-chs-c46f3b9574",
-   "title": "Manager of Nursing Services - RN",
-   "employer": "CHS",
-   "city": "Sahuarita",
-   "url": "https://jobs.chs.net/jobs/manager-of-nursing-services-rn-sahuarita-az-171113-jobs--nursing--",
-   "posted": "2026-11-17",
-   "spec": "general",
-   "level": "advanced",
-   "years": 4,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "edu_bsn",
-    "sk_wound"
-   ],
-   "chars": 8436,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -17847,10 +17308,10 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn labor delivery nights|roswell",
+   "key": "US|chs|rn labor delivery nights sign on bonus relocation|roswell",
    "posting_id": "us-chs-3f5dbed229",
    "id": "us-chs-3f5dbed229",
-   "title": "RN Labor & Delivery Nights",
+   "title": "RN Labor & Delivery Nights | Sign-On Bonus + Relocation",
    "employer": "CHS",
    "city": "Roswell",
    "url": "https://jobs.chs.net/jobs/rn-labor-and-delivery-nights-roswell-nm-168598-jobs--nursing--",
@@ -17869,7 +17330,7 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 10409,
+   "chars": 10478,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -18400,32 +17861,6 @@
     "sk_medication"
    ],
    "chars": 7335,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|ortho rn weekends only|foley",
-   "posting_id": "us-chs-6f53fc1345",
-   "id": "us-chs-6f53fc1345",
-   "title": "Ortho RN Weekends Only",
-   "employer": "CHS",
-   "city": "Foley",
-   "url": "https://jobs.chs.net/jobs/ortho-rn-weekends-only-days-foley-al-171166-jobs--nursing--",
-   "posted": "2026-11-16",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 7126,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -19500,34 +18935,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn cardiac medsurg nights seasonal|crestview",
-   "posting_id": "us-chs-9e5da91bfc",
-   "id": "us-chs-9e5da91bfc",
-   "title": "RN Cardiac MedSurg Nights Seasonal",
-   "employer": "CHS",
-   "city": "Crestview",
-   "url": "https://jobs.chs.net/jobs/rn-cardiac-medsurg-nights-seasonal-crestview-fl-169687-jobs--nursing--",
-   "posted": "2026-11-12",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": 1,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "cl_cardiac",
-    "sk_ventilator",
-    "sk_wound",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 8440,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|rn float pool nights|birmingham",
    "posting_id": "us-chs-0c601a8ddc",
    "id": "us-chs-0c601a8ddc",
@@ -19861,10 +19268,10 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn pcu nights|durant",
+   "key": "US|chs|rn pcu nights sign on bonus|durant",
    "posting_id": "us-chs-aaec3d5c64",
    "id": "us-chs-aaec3d5c64",
-   "title": "RN PCU Nights",
+   "title": "RN PCU Nights | Sign-On Bonus",
    "employer": "CHS",
    "city": "Durant",
    "url": "https://jobs.chs.net/jobs/rn-pcu-nights-durant-ok-161986-jobs--nursing--",
@@ -19881,7 +19288,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 8209,
+   "chars": 8262,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -20091,14 +19498,7 @@
    ],
    "chars": 8264,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-chs-81450e05d7",
-     "url": "https://jobs.chs.net/jobs/icu-rn-nights-enterprise-al-168504-jobs--nursing--",
-     "posted": "2026-10-19"
-    }
-   ]
+   "cv_indexable": true
   },
   {
    "key": "US|chs|medsurg rn nights|enterprise",
@@ -20175,31 +19575,6 @@
      "posted": "2026-10-06"
     }
    ]
-  },
-  {
-   "key": "US|chs|rn interventional radiology|naples",
-   "posting_id": "us-chs-0e39b9ed0c",
-   "id": "us-chs-0e39b9ed0c",
-   "title": "RN Interventional Radiology",
-   "employer": "CHS",
-   "city": "Naples",
-   "url": "https://jobs.chs.net/jobs/rn-interventional-radiology-naples-fl-170363-jobs--nursing--",
-   "posted": "2026-11-10",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 6578,
-   "text_source": "advert body",
-   "cv_indexable": true
   },
   {
    "key": "US|chs|er rn nights|enterprise",
@@ -21250,27 +20625,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|mayo clinic|registered nurse medical surgical rn|lake city",
-   "posting_id": "us-mayo-clinic-60a9474048",
-   "id": "us-mayo-clinic-60a9474048",
-   "title": "Registered Nurse - Medical/Surgical - RN",
-   "employer": "Mayo Clinic",
-   "city": "Lake City",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/394694",
-   "posted": "2026-11-05",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "edu_bsn"
-   ],
-   "chars": 2411,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|chs|pacu registered nurse part time days|fort wayne",
    "posting_id": "us-chs-109641e51e",
    "id": "us-chs-109641e51e",
@@ -21719,31 +21073,6 @@
     "sk_medication"
    ],
    "chars": 7663,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn transition nights|birmingham",
-   "posting_id": "us-chs-d4db75f1d1",
-   "id": "us-chs-d4db75f1d1",
-   "title": "RN Transition Nights",
-   "employer": "CHS",
-   "city": "Birmingham",
-   "url": "https://jobs.chs.net/jobs/rn-transition-nights-birmingham-al-169289-jobs--nursing--",
-   "posted": "2026-11-05",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 7611,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -22961,32 +22290,10 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|manager of nursing behavioral health|poplar bluff",
-   "posting_id": "us-chs-f127214ed2",
-   "id": "us-chs-f127214ed2",
-   "title": "Manager of Nursing - Behavioral Health",
-   "employer": "CHS",
-   "city": "Poplar Bluff",
-   "url": "https://jobs.chs.net/jobs/manager-of-nursing-behavioral-health-poplar-bluff-mo-169787-jobs--nursing--",
-   "posted": "2026-11-02",
-   "spec": "general",
-   "level": "advanced",
-   "years": 4,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "edu_bsn",
-    "sk_wound"
-   ],
-   "chars": 8441,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|registered nurse emergency room sign on bonus|dothan",
+   "key": "US|chs|registered nurse emergency room|dothan",
    "posting_id": "us-chs-e4b3080315",
    "id": "us-chs-e4b3080315",
-   "title": "Registered Nurse Emergency Room Sign On Bonus",
+   "title": "Registered Nurse Emergency Room",
    "employer": "CHS",
    "city": "Dothan",
    "url": "https://jobs.chs.net/jobs/rn-er-er-holding-cdu-dothan-al-168965-jobs--nursing--",
@@ -23007,7 +22314,29 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8593,
+   "chars": 8584,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|chs|manager of nursing behavioral health|poplar bluff",
+   "posting_id": "us-chs-f127214ed2",
+   "id": "us-chs-f127214ed2",
+   "title": "Manager of Nursing - Behavioral Health",
+   "employer": "CHS",
+   "city": "Poplar Bluff",
+   "url": "https://jobs.chs.net/jobs/manager-of-nursing-behavioral-health-poplar-bluff-mo-169787-jobs--nursing--",
+   "posted": "2026-11-02",
+   "spec": "general",
+   "level": "advanced",
+   "years": 4,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "edu_bsn",
+    "sk_wound"
+   ],
+   "chars": 8441,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -23122,34 +22451,6 @@
      "posted": "2026-12-14"
     }
    ]
-  },
-  {
-   "key": "US|chs|rn emergency department|powell",
-   "posting_id": "us-chs-01b092581f",
-   "id": "us-chs-01b092581f",
-   "title": "RN Emergency Department",
-   "employer": "CHS",
-   "city": "Powell",
-   "url": "https://jobs.chs.net/jobs/rn-emergency-department-powell-tn-156384-jobs--nursing--",
-   "posted": "2026-11-02",
-   "spec": "ed",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "cl_ed",
-    "sk_ventilator",
-    "sk_triage",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 13550,
-   "text_source": "advert body",
-   "cv_indexable": true
   },
   {
    "key": "US|chs|registered nurse er afternoon weekend premium|fort wayne",
@@ -24961,11 +24262,6 @@
      "id": "us-chs-9694475884",
      "url": "https://jobs.chs.net/jobs/registered-nurse-med-surg-naples-fl-173350-jobs--nursing--",
      "posted": "2026-12-10"
-    },
-    {
-     "id": "us-chs-c5e168183a",
-     "url": "https://jobs.chs.net/jobs/registered-nurse-med-surg-naples-fl-165236-jobs--nursing--",
-     "posted": "2026-12-09"
     }
    ]
   },
@@ -25737,29 +25033,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|mayo clinic|registered nurse surgical pcu nights rn|phoenix",
-   "posting_id": "us-mayo-clinic-1f758f8d04",
-   "id": "us-mayo-clinic-1f758f8d04",
-   "title": "Registered Nurse - Surgical PCU, Nights - RN",
-   "employer": "Mayo Clinic",
-   "city": "Phoenix",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/391539",
-   "posted": "2026-10-20",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "edu_bsn",
-    "edu_masters",
-    "sk_emr"
-   ],
-   "chars": 3855,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|mayo clinic|registered nurse med surg solid organ transplant nights rn|phoenix",
    "posting_id": "us-mayo-clinic-fb215493f6",
    "id": "us-mayo-clinic-fb215493f6",
@@ -25815,32 +25088,10 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|licensed practical nurse neurology flowood|flowood",
-   "posting_id": "us-chs-72c4f65b46",
-   "id": "us-chs-72c4f65b46",
-   "title": "Licensed Practical Nurse - Neurology - Flowood",
-   "employer": "CHS",
-   "city": "Flowood",
-   "url": "https://jobs.chs.net/jobs/licensed-practical-nurse-neurology-flowood-flowood-ms-168304-jobs--nursing--",
-   "posted": "2026-10-20",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_infection",
-    "sk_emr",
-    "sk_medication"
-   ],
-   "chars": 6865,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn emergency ft nights|bullhead city",
+   "key": "US|chs|emergency room rn er nurse nights 10k sign on bonus|bullhead city",
    "posting_id": "us-chs-841dd115d2",
    "id": "us-chs-841dd115d2",
-   "title": "RN Emergency FT Nights",
+   "title": "Emergency Room RN (ER Nurse) - Nights | $10K Sign-On Bonus",
    "employer": "CHS",
    "city": "Bullhead City",
    "url": "https://jobs.chs.net/jobs/rn-emergency-ft-nights-bullhead-city-az-154091-jobs--nursing--",
@@ -25861,16 +25112,31 @@
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 9572,
+   "chars": 9643,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-chs-280b4fd898",
-     "url": "https://jobs.chs.net/jobs/rn-emergency-ft-nights-bullhead-city-az-154083-jobs--nursing--",
-     "posted": "2026-08-11"
-    }
-   ]
+   "cv_indexable": true
+  },
+  {
+   "key": "US|chs|licensed practical nurse neurology flowood|flowood",
+   "posting_id": "us-chs-72c4f65b46",
+   "id": "us-chs-72c4f65b46",
+   "title": "Licensed Practical Nurse - Neurology - Flowood",
+   "employer": "CHS",
+   "city": "Flowood",
+   "url": "https://jobs.chs.net/jobs/licensed-practical-nurse-neurology-flowood-flowood-ms-168304-jobs--nursing--",
+   "posted": "2026-10-20",
+   "spec": "periop_other",
+   "level": "entry",
+   "years": 2,
+   "items": [
+    "cert_bls",
+    "cert_infection",
+    "sk_emr",
+    "sk_medication"
+   ],
+   "chars": 6865,
+   "text_source": "advert body",
+   "cv_indexable": true
   },
   {
    "key": "US|chs|rn or circulator heart team|knoxville",
@@ -25900,10 +25166,10 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn cv stepdown nights 5000 sign on bonus|birmingham",
+   "key": "US|chs|rn cv stepdown nights 10 000 sign on bonus|birmingham",
    "posting_id": "us-chs-92bff72982",
    "id": "us-chs-92bff72982",
-   "title": "RN CV Stepdown Nights $5000 Sign-On Bonus",
+   "title": "RN CV Stepdown Nights $10,000 Sign-On Bonus",
    "employer": "CHS",
    "city": "Birmingham",
    "url": "https://jobs.chs.net/jobs/rn-cv-stepdown-nights-5000-sign-on-bonus-birmingham-al-167624-jobs--nursing--",
@@ -25917,9 +25183,11 @@
     "cert_infection",
     "cert_iv",
     "sk_ventilator",
-    "sk_medication"
+    "sk_wound",
+    "sk_medication",
+    "soft_shift"
    ],
-   "chars": 6710,
+   "chars": 8135,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26222,40 +25490,6 @@
    "chars": 5364,
    "text_source": "advert body",
    "cv_indexable": true
-  },
-  {
-   "key": "US|chs|icu rn nights|enterprise",
-   "posting_id": "us-chs-81450e05d7",
-   "id": "us-chs-81450e05d7",
-   "title": "ICU RN Nights",
-   "employer": "CHS",
-   "city": "Enterprise",
-   "url": "https://jobs.chs.net/jobs/icu-rn-nights-enterprise-al-168504-jobs--nursing--",
-   "posted": "2026-10-19",
-   "spec": "icu",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "cl_icu",
-    "sk_ventilator",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 8264,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-chs-80548ee05d",
-     "url": "https://jobs.chs.net/jobs/icu-rn-nights-enterprise-al-170427-jobs--nursing--",
-     "posted": "2026-11-10"
-    }
-   ]
   },
   {
    "key": "US|chs|rn float pool nights part time|valparaiso",
@@ -26580,26 +25814,6 @@
     "cl_theatre"
    ],
    "chars": 2465,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|mayo clinic|rn transplant care coordinator post kidney pancreas outpatient|rochester",
-   "posting_id": "us-mayo-clinic-66114c7761",
-   "id": "us-mayo-clinic-66114c7761",
-   "title": "RN Transplant Care Coordinator- Post-Kidney/Pancreas Outpatient",
-   "employer": "Mayo Clinic",
-   "city": "Rochester",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/393707",
-   "posted": "2026-10-16",
-   "spec": "general",
-   "level": "entry",
-   "years": 1,
-   "items": [
-    "reg_cgfns",
-    "cert_bls"
-   ],
-   "chars": 2559,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -26981,27 +26195,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|mayo clinic|nurse practitioner or physician assistant ii neurology|jacksonville",
-   "posting_id": "us-mayo-clinic-cb82a83ef8",
-   "id": "us-mayo-clinic-cb82a83ef8",
-   "title": "Nurse Practitioner or Physician Assistant II - Neurology",
-   "employer": "Mayo Clinic",
-   "city": "Jacksonville",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/393598",
-   "posted": "2026-10-14",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "edu_bsn",
-    "edu_masters"
-   ],
-   "chars": 4653,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|mayo clinic|registered nurse medical surgical rn|menomonie",
    "posting_id": "us-mayo-clinic-2f3017ebb0",
    "id": "us-mayo-clinic-2f3017ebb0",
@@ -27046,6 +26239,38 @@
     "edu_bsn"
    ],
    "chars": 5672,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "us-mayo-clinic-3738aa88b9",
+     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/398079",
+     "posted": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "key": "US|chs|registered nurse rn medical surgical telemetry part time nights|kirksville",
+   "posting_id": "us-chs-0d980f359f",
+   "id": "us-chs-0d980f359f",
+   "title": "Registered Nurse (RN) – Medical Surgical / Telemetry – Part Time Nights",
+   "employer": "CHS",
+   "city": "Kirksville",
+   "url": "https://jobs.chs.net/jobs/mixed-acuity-unit-rn-pt-nights-kirksville-mo-156024-jobs--nursing--",
+   "posted": "2026-10-14",
+   "spec": "general",
+   "level": "entry",
+   "years": 2,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "cert_pals",
+    "cert_infection",
+    "cert_iv",
+    "sk_ventilator",
+    "sk_medication"
+   ],
+   "chars": 6606,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -27092,31 +26317,6 @@
     "sk_medication"
    ],
    "chars": 7594,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|mixed acuity unit rn pt nights|kirksville",
-   "posting_id": "us-chs-0d980f359f",
-   "id": "us-chs-0d980f359f",
-   "title": "Mixed Acuity unit RN - PT Nights",
-   "employer": "CHS",
-   "city": "Kirksville",
-   "url": "https://jobs.chs.net/jobs/mixed-acuity-unit-rn-pt-nights-kirksville-mo-156024-jobs--nursing--",
-   "posted": "2026-10-14",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 6528,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -27329,33 +26529,6 @@
     "soft_shift"
    ],
    "chars": 8736,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn mother baby night|tucson",
-   "posting_id": "us-chs-b08c4c0281",
-   "id": "us-chs-b08c4c0281",
-   "title": "RN Mother-Baby Night",
-   "employer": "CHS",
-   "city": "Tucson",
-   "url": "https://jobs.chs.net/jobs/rn-mother-baby-night-tucson-az-166586-jobs--nursing--",
-   "posted": "2026-10-14",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "reg_nmc_uk",
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 9695,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -28443,35 +27616,10 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|registered nurse va clinic hattiesburg|hattiesburg",
-   "posting_id": "us-chs-50f046ec97",
-   "id": "us-chs-50f046ec97",
-   "title": "Registered Nurse - VA Clinic - Hattiesburg",
-   "employer": "CHS",
-   "city": "Hattiesburg",
-   "url": "https://jobs.chs.net/jobs/registered-nurse-va-clinic-hattiesburg-hattiesburg-ms-167317-jobs--nursing--",
-   "posted": "2026-10-08",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_infection",
-    "sk_emr",
-    "sk_triage",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 7067,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|med surg rn 10 000 sign on bonus|birmingham",
+   "key": "US|chs|med surg rn weekend|birmingham",
    "posting_id": "us-chs-38294720f6",
    "id": "us-chs-38294720f6",
-   "title": "Med Surg RN $10,000 Sign on Bonus",
+   "title": "Med Surg RN Weekend",
    "employer": "CHS",
    "city": "Birmingham",
    "url": "https://jobs.chs.net/jobs/med-surg-rn-birmingham-al-165849-jobs--nursing--",
@@ -28488,7 +27636,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 6957,
+   "chars": 7006,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -28589,32 +27737,6 @@
     "sk_emr"
    ],
    "chars": 3253,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|registered nurse icu pt nights|fort wayne",
-   "posting_id": "us-chs-fe111fe894",
-   "id": "us-chs-fe111fe894",
-   "title": "Registered Nurse ICU PT Nights",
-   "employer": "CHS",
-   "city": "Fort Wayne",
-   "url": "https://jobs.chs.net/jobs/registered-nurse-icu-pt-nights-fort-wayne-in-166384-jobs--nursing--",
-   "posted": "2026-10-07",
-   "spec": "icu",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "cl_icu",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 8494,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -29027,31 +28149,6 @@
     "sk_medication"
    ],
    "chars": 7200,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn micu nights|naples",
-   "posting_id": "us-chs-c24238bb35",
-   "id": "us-chs-c24238bb35",
-   "title": "RN MICU Nights",
-   "employer": "CHS",
-   "city": "Naples",
-   "url": "https://jobs.chs.net/jobs/rn-surgical-icu-naples-fl-166881-jobs--nursing--",
-   "posted": "2026-10-06",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 7191,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -30217,6 +29314,29 @@
    "cv_indexable": true
   },
   {
+   "key": "US|mayo clinic|registered nurse orthopedic operating room part time rn|jacksonville",
+   "posting_id": "us-mayo-clinic-06a383b62f",
+   "id": "us-mayo-clinic-06a383b62f",
+   "title": "Registered Nurse - Orthopedic Operating Room Part-Time - RN",
+   "employer": "Mayo Clinic",
+   "city": "Jacksonville",
+   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/392213",
+   "posted": "2026-09-28",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_cgfns",
+    "cert_bls",
+    "edu_bsn",
+    "cl_theatre",
+    "sk_emr"
+   ],
+   "chars": 4083,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "US|mayo clinic|registered nurse orthopedic operating room rn|jacksonville",
    "posting_id": "us-mayo-clinic-a5256a4c12",
    "id": "us-mayo-clinic-a5256a4c12",
@@ -30275,29 +29395,6 @@
      "posted": "2026-12-11"
     }
    ]
-  },
-  {
-   "key": "US|mayo clinic|registered nurse orthopedic operating room part time rn|jacksonville",
-   "posting_id": "us-mayo-clinic-06a383b62f",
-   "id": "us-mayo-clinic-06a383b62f",
-   "title": "Registered Nurse - Orthopedic Operating Room Part-Time - RN",
-   "employer": "Mayo Clinic",
-   "city": "Jacksonville",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/392213",
-   "posted": "2026-09-28",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "edu_bsn",
-    "cl_theatre",
-    "sk_emr"
-   ],
-   "chars": 4083,
-   "text_source": "advert body",
-   "cv_indexable": true
   },
   {
    "key": "US|mayo clinic|nurse practitioner or physician assistant emergency medicine nwwi|eau claire",
@@ -33200,62 +32297,10 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|pulmonary rn nights 10 000 sign on|birmingham",
-   "posting_id": "us-chs-a55398771f",
-   "id": "us-chs-a55398771f",
-   "title": "Pulmonary RN Nights $10,000 Sign On",
-   "employer": "CHS",
-   "city": "Birmingham",
-   "url": "https://jobs.chs.net/jobs/pulmonary-rn-nights-5-000-sign-on-birmingham-al-163910-jobs--nursing--",
-   "posted": "2026-09-08",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 7384,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn neuro med surg nights 10k sign on bonus|birmingham",
-   "posting_id": "us-chs-05b85e3740",
-   "id": "us-chs-05b85e3740",
-   "title": "RN Neuro Med Surg Nights $10K Sign on Bonus",
-   "employer": "CHS",
-   "city": "Birmingham",
-   "url": "https://jobs.chs.net/jobs/rn-neuro-med-surg-nights-5k-sign-on-bonus-birmingham-al-163647-jobs--nursing--",
-   "posted": "2026-09-08",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 7771,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn rehab days|carlsbad",
+   "key": "US|chs|rn rehab sign on bonus relocation|carlsbad",
    "posting_id": "us-chs-9b5db39296",
    "id": "us-chs-9b5db39296",
-   "title": "RN  Rehab Days",
+   "title": "RN  Rehab | Sign-On Bonus + Relocation",
    "employer": "CHS",
    "city": "Carlsbad",
    "url": "https://jobs.chs.net/jobs/rn-rehab-days-carlsbad-nm-163671-jobs--nursing--",
@@ -33273,7 +32318,7 @@
     "sk_wound",
     "sk_medication"
    ],
-   "chars": 8134,
+   "chars": 8190,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -34878,39 +33923,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rehab rn|enterprise",
-   "posting_id": "us-chs-208b960a90",
-   "id": "us-chs-208b960a90",
-   "title": "Rehab RN",
-   "employer": "CHS",
-   "city": "Enterprise",
-   "url": "https://jobs.chs.net/jobs/rehab-rn-nights-enterprise-al-161592-jobs--nursing--",
-   "posted": "2026-08-12",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 8090,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-chs-5a6fb41ac2",
-     "url": "https://jobs.chs.net/jobs/rehab-rn-enterprise-al-173485-jobs--nursing--",
-     "posted": "2026-12-14"
-    }
-   ]
-  },
-  {
    "key": "US|chs|rn ed ft nights|palmer",
    "posting_id": "us-chs-e0283a9ae6",
    "id": "us-chs-e0283a9ae6",
@@ -34964,14 +33976,7 @@
    ],
    "chars": 9572,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-chs-841dd115d2",
-     "url": "https://jobs.chs.net/jobs/rn-emergency-ft-nights-bullhead-city-az-154091-jobs--nursing--",
-     "posted": "2026-10-20"
-    }
-   ]
+   "cv_indexable": true
   },
   {
    "key": "US|mayo clinic|licensed practical nurse ambulatory urology lpn|rochester",
@@ -35019,15 +34024,15 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|rn emergency department days|carlsbad",
+   "key": "US|chs|rn er nights|carlsbad",
    "posting_id": "us-chs-79172abe7b",
    "id": "us-chs-79172abe7b",
-   "title": "RN Emergency Department Days",
+   "title": "RN ER Nights",
    "employer": "CHS",
    "city": "Carlsbad",
    "url": "https://jobs.chs.net/jobs/rn-emergency-department-days-carlsbad-nm-151235-jobs--nursing--",
    "posted": "2026-08-05",
-   "spec": "ed",
+   "spec": "general",
    "level": "entry",
    "years": 2,
    "items": [
@@ -35036,14 +34041,13 @@
     "cert_pals",
     "cert_infection",
     "cert_iv",
-    "cl_ed",
     "sk_ventilator",
     "sk_triage",
     "sk_wound",
     "sk_medication",
     "soft_shift"
    ],
-   "chars": 8689,
+   "chars": 8659,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -35958,31 +34962,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|medsurg rn up to 20 000 sign on bonus|las cruces",
-   "posting_id": "us-chs-5a1916d7aa",
-   "id": "us-chs-5a1916d7aa",
-   "title": "MedSurg RN - Up to $20,000 Sign On Bonus",
-   "employer": "CHS",
-   "city": "Las Cruces",
-   "url": "https://jobs.chs.net/jobs/medsurg-rn-up-to-20-000-sign-on-bonus-las-cruces-nm-157691-jobs--nursing--",
-   "posted": "2026-07-09",
-   "spec": "general",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_infection",
-    "cert_iv",
-    "sk_ventilator",
-    "sk_medication"
-   ],
-   "chars": 8258,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "US|mayo clinic|registered nurse neuro transplant icu part time rn|jacksonville",
    "posting_id": "us-mayo-clinic-983ef76679",
    "id": "us-mayo-clinic-983ef76679",
@@ -36542,35 +35521,6 @@
    "cv_indexable": true
   },
   {
-   "key": "US|mayo clinic|registered nurse inpatient resource team rn|la crosse",
-   "posting_id": "us-mayo-clinic-62c8bc6d0c",
-   "id": "us-mayo-clinic-62c8bc6d0c",
-   "title": "Registered Nurse - Inpatient Resource Team - RN",
-   "employer": "Mayo Clinic",
-   "city": "La Crosse",
-   "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/384633",
-   "posted": "2026-06-11",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_cgfns",
-    "cert_bls",
-    "edu_bsn",
-    "sk_emr"
-   ],
-   "chars": 3025,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "us-mayo-clinic-e5808d1e77",
-     "url": "https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/397027",
-     "posted": "2026-12-04"
-    }
-   ]
-  },
-  {
    "key": "US|chs|rn cardiac step down prn|victoria",
    "posting_id": "us-chs-e4bf1caa6c",
    "id": "us-chs-e4bf1caa6c",
@@ -36766,10 +35716,10 @@
    "cv_indexable": true
   },
   {
-   "key": "US|chs|seasonal rn icu nights|oro valley",
+   "key": "US|chs|icu travel rn 13 week seasonal assignment nights|oro valley",
    "posting_id": "us-chs-74be8488bb",
    "id": "us-chs-74be8488bb",
-   "title": "Seasonal RN ICU Nights",
+   "title": "ICU Travel RN – 13-Week Seasonal Assignment | Nights",
    "employer": "CHS",
    "city": "Oro Valley",
    "url": "https://jobs.chs.net/jobs/seasonal-rn-icu-nights-oro-valley-az-154089-jobs--nursing--",
@@ -36786,7 +35736,7 @@
     "sk_ventilator",
     "sk_medication"
    ],
-   "chars": 9118,
+   "chars": 9164,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -37103,28 +36053,6 @@
     "sk_medication"
    ],
    "chars": 2651,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "US|chs|rn first assist full time|victoria",
-   "posting_id": "us-chs-6b6af2bbc5",
-   "id": "us-chs-6b6af2bbc5",
-   "title": "RN First Assist Full-Time",
-   "employer": "CHS",
-   "city": "Victoria",
-   "url": "https://jobs.chs.net/jobs/rn-first-assist-full-time-victoria-tx-147644-jobs--nursing--",
-   "posted": "2026-03-26",
-   "spec": "general",
-   "level": "entry",
-   "years": 4,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_infection",
-    "sk_wound"
-   ],
-   "chars": 6602,
    "text_source": "advert body",
    "cv_indexable": true
   },
