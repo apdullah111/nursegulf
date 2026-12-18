@@ -7,12 +7,22 @@
 // cf-root's public/, but cf-root is a SOURCE tree that Cloudflare builds itself - its bundle comes
 // from cf-root's own vite run, not from ours - so pages.dev served a stamp naming an entry that did
 // not exist there: /assets/index-xwUiMQva.js answered 404 with the SPA index as the body while the
-// host actually served index-DkTWqH56.js. A consumer that trusted the stamp and did not check the
-// status code would hash the wrong bytes and be satisfied.
+// host actually served index-DkTWqH56.js.
 //
-// So the stamp is generated where the bundle is: after this tree's own build, from this tree's own
-// dist/index.html and the sha256 of the entry that file names. Source sha comes from Cloudflare's
-// CF_PAGES_COMMIT_SHA when the build is Cloudflare's, and from git otherwise.
+// WHY IT NOW RUNS INSIDE build:site. Until 18 December the publisher wrote this file back after the
+// deploy, which made the record a thing a process had to survive to produce. It did not: the record
+// is written here, by the same run that produces the bytes, so no process has to outlive the build
+// for the record to exist. The publisher's write-back is now a VERIFICATION - it reads what the host
+// serves and compares, instead of overwriting.
+//
+// THE TWO COMMIT FIELDS ANSWER TWO DIFFERENT QUESTIONS, and neither is "the commit that last changed
+// this content":
+//   source_sha  - the publish this tree was built for, from public/deploy-source.json when a publish
+//                 put one there, otherwise this tree's own HEAD. On a carry build it is the last
+//                 publish's source, not the commit that changed the carried file.
+//   build_commit - CF_PAGES_COMMIT_SHA: the commit Cloudflare actually built. Empty on a local build,
+//                 and kept empty rather than filled with the local HEAD, because a local build has no
+//                 build commit and a plausible-looking value would be a different fact.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -38,22 +48,37 @@ if (!existsSync(entryPath)) {
 }
 const entry_sha256 = createHash('sha256').update(readFileSync(entryPath)).digest('hex');
 
-let source_sha = process.env.CF_PAGES_COMMIT_SHA || '';
-if (!source_sha) {
-  try { source_sha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { source_sha = ''; }
+const git = (args) => {
+  try { return execFileSync('git', args, { encoding: 'utf8' }).trim(); } catch { return ''; }
+};
+
+// source_sha: the publish this tree was built for. deploy-source.json is written by the publisher
+// into public/, so it exists on cf-root and not on a plain source checkout.
+let source_sha = '';
+const dsPath = resolve(dist, 'deploy-source.json');
+const dsSrcPath = resolve('public', 'deploy-source.json');
+for (const p of [dsSrcPath, dsPath]) {
+  if (!source_sha && existsSync(p)) {
+    try {
+      const ds = JSON.parse(readFileSync(p, 'utf8'));
+      if (ds && typeof ds.source === 'string' && /^[0-9a-f]{40}$/.test(ds.source)) source_sha = ds.source;
+    } catch { /* not json, fall through to git */ }
+  }
 }
+if (!source_sha) source_sha = git(['rev-parse', 'HEAD']);
 if (!source_sha) {
-  console.error('write-build-id: no CF_PAGES_COMMIT_SHA and no readable git HEAD, so the stamp cannot name its source');
+  console.error('write-build-id: no deploy-source.json and no readable git HEAD, so the stamp cannot name its source');
   process.exit(1);
 }
 
-const built_on = process.env.CF_PAGES ? 'cloudflare-pages' : 'local';
+const build_commit = (process.env.CF_PAGES_COMMIT_SHA || '').trim();
+
 const stamp = {
   source_sha,
+  build_commit,
   built_at: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
   entry_name: entry,
   entry_sha256,
-  built_on,
 };
 writeFileSync(resolve(dist, 'build-id.json'), JSON.stringify(stamp) + '\n');
-console.log(`write-build-id: ${entry} ${entry_sha256.slice(0, 12)} from ${source_sha.slice(0, 9)} on ${built_on}`);
+console.log(`write-build-id: ${entry} ${entry_sha256.slice(0, 12)} source ${source_sha.slice(0, 9)} build ${build_commit ? build_commit.slice(0, 9) : '(local)'}`);

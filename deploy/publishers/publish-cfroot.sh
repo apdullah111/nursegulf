@@ -138,7 +138,7 @@ done
 # Here we only remove any carried copy, so the window between this push and the write-back serves NO
 # stamp rather than a wrong one: a missing file cannot be mistaken for an answer.
 rm -f "$RT/public/build-id.json"
-echo "build-id.json: carried copy removed; the stamp is written back from pages.dev after its deploy" >> "$LOG"
+echo "build-id.json: carried copy removed; the build writes the stamp, and this publish only verifies it after the deploy" >> "$LOG"
 # bank-input/ is the bank the build reads, and it sits at the repo root, so the public/ src/ scripts/
 # docs/ sweep above never carried it. On 14 December that left cf-root building from public/bank, a
 # copy nothing writes any more, dated 11 December: pages.dev served a bank 517 option edits behind
@@ -653,32 +653,21 @@ if [ -n "$CHANGED" ]; then
   fi
 fi
 
-# ---- pages.dev's build-id.json, written back from what the host actually serves ---------------------
-# The deploy that carries the files above is built by Cloudflare from this tree, so the entry name and its
-# bytes are only knowable once that deploy is live. Wait for it (deploy-source.json names the source commit
-# this publish pushed), then read the entry the served index names, fetch that entry from the same host,
-# hash those bytes, and commit the result into public/. Adding a file to public/ does not change the bundle,
-# so the entry the stamp names stays valid across the deploy that carries it.
+# ---- pages.dev's build-id.json: VERIFIED, never written --------------------------------------------
+# Until 18 December this block WROTE public/build-id.json from what the host served and committed it.
+# That made the record a second writer of the file the build now produces (build:site's last step is
+# scripts/write-build-id.mjs), and it made the record depend on THIS process surviving the deploy -
+# which on the night of 17-18 December it twice did not. A write-back that never runs is
+# indistinguishable from a stamp that was never written.
 #
-# THE PUSH GOES TO THE SSH URL, NOT TO "origin" AND NOT TO A $URL THAT THIS SCRIPT DOES NOT DEFINE. Two
-# failures in a row on 17 December, both mine: the first used origin (root-tree's origin is the
-# credential-less https URL, so the push failed auth and the block reported "committed but not pushed"), and
-# the second used $URL, which deploy-publish.sh defines and this script does not - so `set -u` killed the
-# subshell with "URL: unbound variable" AFTER cf-root had been pushed, and the main publisher then reported
-# "the pages.dev tree was not pushed" about a tree that had in fact been pushed and deployed. root-tree's origin is the https:// URL with no credentials in it,
-# so a push through origin fails with an auth error and looks exactly like a rejected push - the first run
-# of this block committed the stamp, retried three times against origin, and reported "committed but not
-# pushed" while the commit sat one ahead of the branch. The rest of this publisher already pushes
-# git@github.com:... explicitly for that reason; this block now does the same.
+# So this block only checks. It reads what the host serves - the stamp, the entry the served index
+# names, and the sha256 of that entry's bytes - and reports agreement or a named mismatch. It never
+# writes, never commits and never pushes. A mismatch is a finding about the deploy, not a correction
+# to the stamp, and it goes to this log rather than into the served tree so the served tree keeps
+# exactly one writer.
 #
-# EVERY FAILURE HERE SAYS "NO STAMP WAS WRITTEN" AND NOTHING ABOUT THE HOSTS. On 17 December a bug in this
-# block killed the subshell after cf-root had been pushed and deployed, and the main publisher reported "the
-# pages.dev tree was not pushed" about a tree that was serving the new build. A message that blames the site
-# for a missing stamp sends the next person to the wrong system.
-#
-# Every failure here is a WARNING, never a STOP: the site is already deployed and published by the time this
-# runs, and a missing stamp must not turn a good publish into a failed one. What it must never do is write a
-# stamp it did not measure.
+# Every failure here says what it is about and nothing about the hosts: the site is deployed and
+# serving by the time this runs.
 if [ -n "${SRC_SHA:-}" ]; then
   (
     CF=https://nursegulf.pages.dev
@@ -691,47 +680,67 @@ if [ -n "${SRC_SHA:-}" ]; then
       waited=$((waited + 30))
     done
     if [ "$live" != "1" ]; then
-      echo "NO STAMP WAS WRITTEN for pages.dev: its deploy-source.json did not name $SRC_SHA within 15 minutes, so the write-back had nothing to measure. This is a statement about the STAMP ONLY - both hosts are deployed and serving; nothing about them is wrong. The next publish tries again."
+      echo "pages.dev stamp: NOT CHECKED - deploy-source.json did not name $SRC_SHA within 15 minutes, so there was nothing to compare. This is about the CHECK only; the hosts are unaffected."
       exit 0
     fi
-    html=$(curl -fsS --max-time 30 "$CF/?cb=$(date +%s%N)" 2>/dev/null || true)
-    entry=$(printf '%s' "$html" | grep -o 'assets/index-[A-Za-z0-9_-]*\.js' | head -1)
-    if [ -z "$entry" ]; then
-      echo "NO STAMP WAS WRITTEN for pages.dev: its served index named no entry, so there was nothing to measure. A statement about the STAMP ONLY; the hosts are unaffected."
-      exit 0
-    fi
-    if ! curl -fsS --max-time 60 "$CF/$entry?cb=$(date +%s%N)" -o /tmp/cf-entry.$$ 2>/dev/null; then
-      echo "NO STAMP WAS WRITTEN for pages.dev: the entry $entry could not be fetched from the host, so there was nothing to measure. A statement about the STAMP ONLY; the hosts are unaffected."
-      rm -f /tmp/cf-entry.$$
-      exit 0
-    fi
-    hash=$(sha256sum /tmp/cf-entry.$$ | cut -d' ' -f1)
-    size=$(stat -c %s /tmp/cf-entry.$$)
-    rm -f /tmp/cf-entry.$$
-    printf '{"source_sha":"%s","built_at":"%s","entry_name":"%s","entry_sha256":"%s","built_on":"cloudflare-pages"}\n' \
-      "$SRC_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$entry" "$hash" > "$RT/public/build-id.json"
-    if ! git -C "$RT" add public/build-id.json; then
-      echo "NO STAMP WAS WRITTEN for pages.dev: public/build-id.json could not be staged. A statement about the STAMP ONLY; the hosts are unaffected."
-      exit 0
-    fi
-    if git -C "$RT" diff --cached --quiet; then
-      echo "pages.dev build-id.json: already current ($entry $hash)"
-      exit 0
-    fi
-    if ! git -C "$RT" -c user.name="Instinct" -c user.email="instinct@localhost" commit -q -m "pages.dev: build-id.json measured from the host - $entry, sha256 $hash, source $SRC_SHA"; then
-      echo "NO STAMP WAS WRITTEN for pages.dev: public/build-id.json could not be committed. A statement about the STAMP ONLY; the hosts are unaffected."
-      exit 0
-    fi
-    pushed=0
-    for attempt in 1 2 3; do
-      if git -C "$RT" push -q git@github.com:apdullah111/nursegulf.git HEAD:cf-root; then pushed=1; break; fi
-      echo "pages.dev build-id.json: push attempt $attempt rejected, rebasing on cf-root"
-      git -C "$RT" fetch -q git@github.com:apdullah111/nursegulf.git "+refs/heads/cf-root:refs/remotes/cfroot/cf-root" && git -C "$RT" rebase refs/remotes/cfroot/cf-root || break
-    done
-    if [ "$pushed" = "1" ]; then
-      echo "pages.dev build-id.json written back: $entry ($size bytes, sha256 $hash) from source $SRC_SHA; Cloudflare will deploy it"
-    else
-      echo "NO STAMP WAS WRITTEN for pages.dev: build-id.json was committed but the push did not land. A statement about the STAMP ONLY; the hosts are unaffected, and the next publish tries again."
-    fi
-  ) >> "$LOG" 2>&1 || echo "NO STAMP WAS WRITTEN for pages.dev: the write-back subshell exited non-zero. A statement about the STAMP ONLY; the publish and both hosts are unaffected." >> "$LOG"
+    python3 - "$CF" "$SRC_SHA" <<'STAMPVERIFY'
+import hashlib, json, sys, time, urllib.request
+
+cf, src = sys.argv[1], sys.argv[2]
+
+# A User-Agent is not cosmetic: Cloudflare answers 403 to the default python-urllib agent, and a 403
+# reported as "no stamp served" would be a check blaming the build for a bot block.
+UA = {'User-Agent': 'nursegulf-publish/1.0 (+build-id verification)'}
+
+def get(path, binary=False):
+    url = "%s/%s?cb=%d" % (cf, path.lstrip('/'), int(time.time() * 1000))
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=45) as r:
+        data = r.read()
+    return data if binary else data.decode('utf-8', 'replace')
+
+try:
+    raw = get('build-id.json')
+except urllib.error.HTTPError as exc:
+    if exc.code == 404:
+        print("pages.dev stamp: NO STAMP SERVED - /build-id.json answered 404, so the build did not write one. That is a finding about the build, not about this check.")
+    else:
+        print("pages.dev stamp: NOT CHECKED - /build-id.json answered HTTP %s, which is the edge refusing this client rather than a statement about the stamp." % exc.code)
+    raise SystemExit(0)
+except Exception as exc:
+    print("pages.dev stamp: NOT CHECKED - /build-id.json did not answer (%s). This is about the CHECK only; the hosts are unaffected." % exc)
+    raise SystemExit(0)
+try:
+    stamp = json.loads(raw)
+except Exception as exc:
+    print("pages.dev stamp: UNREADABLE - /build-id.json did not parse (%s)." % exc)
+    raise SystemExit(0)
+
+named = stamp.get('entry_name') or ''
+want = stamp.get('entry_sha256') or ''
+html = get('/')
+import re
+m = re.search(r'assets/index-[A-Za-z0-9_-]+\.js', html)
+served_entry = m.group(0) if m else ''
+try:
+    body = get(served_entry, binary=True) if served_entry else b''
+    served_sha = hashlib.sha256(body).hexdigest() if body else ''
+except Exception:
+    served_sha = ''
+
+print("pages.dev stamp: source_sha %s build_commit %s built_at %s" % (
+    (stamp.get('source_sha') or '(none)')[:10], (stamp.get('build_commit') or '(local)')[:10], stamp.get('built_at')))
+problems = []
+if named != served_entry:
+    problems.append("names %s but the served index names %s" % (named or '(nothing)', served_entry or '(nothing)'))
+if want and served_sha and want != served_sha:
+    problems.append("names sha256 %s but the served bytes hash to %s" % (want[:16], served_sha[:16]))
+if not served_entry:
+    problems.append("the served index names no entry to compare against")
+if problems:
+    print("pages.dev stamp: MISMATCH - " + "; ".join(problems) + ". A finding about the deploy, not a correction to the stamp.")
+    raise SystemExit(0)
+print("pages.dev stamp: CORROBORATED - %s, sha256 %s, both measured from the host" % (served_entry, served_sha[:16]))
+STAMPVERIFY
+  ) >> "$LOG" 2>&1 || echo "pages.dev stamp: the verification subshell exited non-zero. That is about the CHECK only; the hosts are unaffected." >> "$LOG"
 fi

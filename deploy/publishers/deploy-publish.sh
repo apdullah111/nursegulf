@@ -723,9 +723,17 @@ else
   # "(source <40-hex>)". That is the base - read from this deploy tree's own log, graded inside the
   # source tree where the commit exists. No record, no batch, no publish: an unanswered gate is not a
   # pass, and guessing a base is how a check grades something other than what is being shipped.
-  LAST_SRC=$(git log -40 --format=%B "$MAIN_SHA" 2>/dev/null | sed -n 's/.*(source \([0-9a-f]\{40\}\)).*/\1/p' | head -1)
+  # SELECT BY PROPERTY, NOT BY COUNT. Until 18 December this was `git log -40`, and on the night of
+  # 17-18 December a normal run of collector carries and liveness commits pushed the newest marker to
+  # position 51 of main's log, so a publish that should have gone out refused with "no published source
+  # commit is recorded in the last 40 commits". The 40 was an implementation window, not the rule: the
+  # rule is "the newest commit whose message carries the marker". A larger number would be the same bug
+  # with a longer fuse, and would fail on a busier day. --grep matches the message, -1 takes the newest
+  # such commit, and the property the gate protects is untouched: no marker anywhere in the history,
+  # no base, no publish - an unanswered gate is still not a pass.
+  LAST_SRC=$(git log --format=%B -E --grep='\(source [0-9a-f]{40}\)' -1 "$MAIN_SHA" 2>/dev/null | sed -n 's/.*(source \([0-9a-f]\{40\}\)).*/\1/p' | head -1)
   if [ -z "$LAST_SRC" ]; then
-    echo "STOPPED: no published source commit is recorded in the last 40 commits of main, so this publish has no base to grade its batch against. An unanswered gate is not a pass. Nothing committed, nothing pushed." >&2
+    echo "STOPPED: no commit in main's history carries a published-source marker (source <40-hex>), so this publish has no base to grade its batch against. An unanswered gate is not a pass. Nothing committed, nothing pushed." >&2
     exit 1
   fi
   if ! git -C "$SRC_TREE" cat-file -e "$LAST_SRC^{commit}" 2>/dev/null; then
