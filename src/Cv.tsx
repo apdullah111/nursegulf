@@ -6,7 +6,7 @@ import { Bar, Counter, Tilt, reducedMotion } from './motion';
 import { parseCV, type ParsedCV } from './cv/parse';
 import { CANNOT_KNOW, evaluate, rankPostings, type CvProfile, type Evaluation, type Ranking, type ReqFile } from './cv/score';
 import { readGeneral } from './cv/general';
-import { DESTINATIONS } from './cv/requirements';
+import { DESTINATIONS, type Destination } from './cv/requirements';
 import { loadJobs, loadManifest, type Job } from './jobs';
 import { englishOnly } from './english';
 import './cv.css';
@@ -117,8 +117,9 @@ export function Cv() {
   const [jobs, setJobs] = useState<Job[] | null>(null);
   const [feedState, setFeedState] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle');
   /** Which countries the picker offers is a fact about the served jobs feed, not a list written
-      into the page: a country appears only when the feed carries a posting for it today. */
-  const [offered, setOffered] = useState<Set<string> | null>(null);
+      into the page: a country appears only when the feed carries a posting for it today. It is a
+      Map because the picker needs the name the feed gives the country, not only its code. */
+  const [offered, setOffered] = useState<Map<string, string> | null>(null);
   /** Which countries have a requirement set, read from cv/sets.json - written at build time from the
       files that are in the tree. The page never learns this by asking for cv/req-<CC>.json and
       seeing what answers: a pruned file can still answer 200 from a CDN edge, and a page that
@@ -142,14 +143,14 @@ export function Cv() {
       .then((s) => {
         if (!live) return;
         if (s.kind === 'ok') {
-          setOffered(new Set(
+          setOffered(new Map(
             s.feed.countries
               .filter((c) => Number((c as { count?: number }).count ?? c.jobs.length) > 0)
-              .map((c) => c.code),
+              .map((c) => [c.code, c.name] as [string, string]),
           ));
-        } else { setOffered(new Set()); }
+        } else { setOffered(new Map()); }
       })
-      .catch(() => { if (live) setOffered(new Set()); });
+      .catch(() => { if (live) setOffered(new Map()); });
     return () => { live = false; };
   }, []);
 
@@ -166,7 +167,27 @@ export function Cv() {
     return () => { live = false; };
   }, []);
 
-  const destInfo = DESTINATIONS.find((d) => d.code === dest) || null;
+  /* The picker is the feed's country list, not a list kept by hand. Until 18 December it was
+     DESTINATIONS filtered by the feed, and DESTINATIONS is a hand-kept array: Switzerland, India and
+     Italy had postings a reader could browse and no entry, so the page could not be told about them
+     and nothing on it said why. That is the same defect as a hardcoded carry or a hardcoded
+     snapshot - a list that has to be kept in step with data by hand, with nothing comparing the two.
+     DESTINATIONS keeps its order, so the familiar countries stay where they are, and any country with
+     postings that is not in it is appended. A country with postings and no set already renders the
+     honest "no requirement set yet" panel, so an appended country can only produce a true statement. */
+  const destinations = useMemo<Destination[]>(() => {
+    if (offered === null) return [];
+    const known = DESTINATIONS.filter((d) => offered.has(d.code));
+    const inList = new Set(DESTINATIONS.map((d) => d.code));
+    const extra: Destination[] = [];
+    offered.forEach((name, code) => {
+      if (inList.has(code)) return;
+      extra.push({ code, name: name || code, route: '', documented: false, note: '' });
+    });
+    return [...known, ...extra];
+  }, [offered]);
+
+  const destInfo = destinations.find((d) => d.code === dest) || null;
 
   useEffect(() => {
     if (!parsed || !dest) { setReq(null); setReqState('idle'); return; }
@@ -354,7 +375,7 @@ export function Cv() {
         <div className="cv-dest" role="group" aria-label="Where you are applying">
           <span className="cv-dest-label">Applying to</span>
           {offered === null && <span className="cv-dest-note">Reading the country list…</span>}
-          {offered !== null && DESTINATIONS.filter((d) => offered.has(d.code)).map((d) => (
+          {offered !== null && destinations.map((d) => (
             <button
               key={d.code}
               className={'cv-chip' + (d.code === dest ? ' on' : '')}
@@ -385,7 +406,7 @@ export function Cv() {
                     cannot read as a contradiction at a glance. Below two country checks there is
                     no ring to agree with, so the line carries the whole case. */}
                 <h2>{countryHeading(evaluation)}</h2>
-                <p>{destInfo?.note}</p>
+                {destInfo?.note ? <p>{destInfo.note}</p> : null}
                 {req?.built_at ? (
                   <p className="cv-req-date">
                     The requirement text on this page was read from the {destInfo?.name} postings in the feed on{' '}
