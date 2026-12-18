@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Carry the collector's copies into the tree BEFORE the build.
+
+Why this exists as a file rather than a scratch script: the build derives served files from the tree,
+and the collector writes its copies to main. Whenever those two are allowed to disagree, a build
+derives from a copy that has already moved and the derived file contradicts the file it was derived
+from - on the host that serves both.
+
+That is not hypothetical. On 18 December github.io served /cv/req-AE.json with 106 postings and
+/cv/sets.json claiming 89 for the same country, because the build read the tree's public/cv/req-AE.json
+(89, four days old) while the served file came from main (106). pages.dev was consistent because the
+publication carries main's public/ copy into cf-root and the tree's copy never overwrote it.
+
+Two kinds of entry, because the two hosts have different site roots:
+  SAME   a path that is the same on both trees
+  MAPPED main's served path -> the tree's build input for the same content
+
+A carried file is verified by comparing bytes with main's after the write: a carry that copies without
+checking is how the documents classifier drifted for three days.
+"""
+import subprocess
+import sys
+
+TREE = '/downloads/pub'
+MAIN = 'refs/remotes/origin/main'
+
+SAME = [
+    'documents/manifest.json', 'documents/state.json', 'documents/log.jsonl',
+    'documents/catalog.json', 'forms/manifest.json', 'forms/state.json',
+    'forms/log.jsonl', 'courses/index.json', 'scholarships/index.json',
+    'public/documents/manifest.json',
+]
+
+# main serves from the repo root, so its requirement files live at cv/req-XX.json; the build reads
+# public/cv/req-XX.json. Same content, two paths - so the carry maps one to the other.
+MAPPED_PREFIX = ('cv/req-', 'public/cv/req-')
+
+
+def git(*args, binary=False):
+    out = subprocess.run(('git', '-C', TREE) + args, capture_output=True)
+    if out.returncode != 0:
+        return None
+    return out.stdout if binary else out.stdout.decode('utf-8', 'replace').strip()
+
+
+def carry(src, dst):
+    data = git('show', f'{MAIN}:{src}', binary=True)
+    if data is None:
+        return None
+    with open(f'{TREE}/{dst}', 'wb') as fh:
+        fh.write(data)
+    after = git('hash-object', f'{TREE}/{dst}')
+    want = git('rev-parse', f'{MAIN}:{src}')
+    return after == want
+
+
+def main():
+    carried, missing, failed = [], [], []
+    pairs = [(p, p) for p in SAME]
+    for path in (git('ls-tree', '-r', '--name-only', MAIN, 'cv/') or '').splitlines():
+        if path.startswith(MAPPED_PREFIX[0]) and path.endswith('.json'):
+            pairs.append((path, path.replace(MAPPED_PREFIX[0], MAPPED_PREFIX[1], 1)))
+
+    for src, dst in pairs:
+        ok = carry(src, dst)
+        if ok is None:
+            missing.append(src)
+        elif ok:
+            carried.append(dst)
+        else:
+            failed.append(dst)
+
+    print(f'carry-before-build: carried {len(carried)}, not on main {len(missing)}, FAILED {len(failed)}')
+    for f in failed:
+        print(f'  FAILED {f}: the tree copy does not match main after the write', file=sys.stderr)
+    if missing:
+        print('  not on main: ' + ', '.join(missing))
+    return 1 if failed else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
