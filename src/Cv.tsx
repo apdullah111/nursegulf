@@ -225,7 +225,7 @@ export function Cv() {
   }, [dest, !!parsed]);
 
   const general = useMemo(() => (parsed ? readGeneral(parsed) : null), [parsed]);
-  const evaluation = useMemo(() => (parsed && dest ? evaluate(parsed, dest, profile) : null), [parsed, dest, profile]);
+  const evaluation = useMemo(() => (parsed && dest ? evaluate(parsed, dest, profile, destInfo?.name) : null), [parsed, dest, profile, destInfo]);
   const ranking: Ranking | null = useMemo(
     () => (parsed && jobs && dest && reqState === 'ok' && req ? rankPostings(parsed, jobs, req, dest) : null),
     [parsed, jobs, req, dest, reqState],
