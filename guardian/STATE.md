@@ -284,3 +284,15 @@ Instrument: perf.py / perf2.py / perf3.py / splash.py over local CDP Chrome. Pro
 - WHAT MATTERS IN THAT LIST: bank-input/ answers 404, so the batch files that carry every item's correct_index live on source and are NOT served. That was the only path that would have mattered. Everything else answering 200 is already downloadable by anyone who clones a public repo, so it is published material being published, not a leak - and guardian/ answering 404 means the instruments and this file are not served either.
 - WHY IT IS WRITTEN DOWN RATHER THAN MONITORED (main, 18 Dec 11:33 Cairo): so that a future change to main which puts src/ or bank-input/ into the served tree shows up as a change in this list instead of being discovered later. One list, once - not a schedule, and no instrument.
 - THE TWO HALVES OF THE QUESTION: the cf-root half is a separate fix; the github.io half resolves with the domain move, and nobody changes his Pages setting for tidiness.
+
+- **/documents/build.py ANSWERS 200 AND THAT IS A DECISION, NOT A DEFECT (18 December).** The documents program is
+  downloadable on both hosts: github.io serves it from main's repository root at 42,578 bytes, pages.dev serves a copy
+  that vite took out of public/. The deploy lane tried to withdraw it and the COLLECTOR-OWNERSHIP GUARD REFUSED the
+  publish: `documents  main  protect,dir` matches public/documents/build.py, so the publisher restored the tree's copy
+  before staging and then refused to commit a collector-owned path. The refusal was escalated to Main rather than
+  worked around, and Main ruled: leave it served. The exposure is a Python script in a PUBLIC repository - anyone can
+  clone it - so removing it is tidiness, and the alternatives were an exemption in the guard (which weakens the one
+  thing that keeps a publish out of a collector's files) or teaching the ownership table an exception to a prefix
+  rule in the week it produced four pin failures. **It resolves with the domain move**: when the site moves to a host
+  it is allowed to use, the served root stops being a repository and both copies go with it. If you are reading this
+  because the URL answered 200, that is why, and it is not an item to reopen.
