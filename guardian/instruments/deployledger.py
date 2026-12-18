@@ -159,3 +159,25 @@ for base in HOSTS:
     print('  appended to %s (%d line(s) now)' % (LEDGER, len(existing)))
 for b in sorted(tips):
     print('deployledger: %s tip %s at %s' % (b, str(tips[b][0])[:8], tips[b][1]))
+
+# A LEDGER NOBODY DIFFS STOPS BEING THE RECORD. The bootstrap guard keeps live rows that a reset would
+# eat, which is what it was built for - but keeping them is not the same as making the divergence
+# visible. On 18 December rows 32-33 sat in the live file and not on the branch until someone happened
+# to look, and only because the guard made them look. So the count is part of the normal output rather
+# than something a reader has to think to ask for: live N rows, branch M, and one line when they differ.
+live_rows = len(existing)
+branch_rows = None
+try:
+    out = subprocess.run(['git', '-C', REPO, 'show', 'origin/guardian:' + LEDGER],
+                         capture_output=True, text=True, timeout=30)
+    if out.returncode == 0:
+        branch_rows = len([l for l in out.stdout.splitlines() if l.strip()])
+except Exception:
+    branch_rows = None
+if branch_rows is None:
+    print('deployledger: ledger rows live %d, branch UNREADABLE - a divergence cannot be ruled out' % live_rows)
+elif branch_rows != live_rows:
+    print('deployledger: LEDGER DIVERGES - live %d rows, branch %d; %d row(s) exist only here and a reset '
+          'would lose them unless they are patched out' % (live_rows, branch_rows, live_rows - branch_rows))
+else:
+    print('deployledger: ledger rows live %d, branch %d - no divergence' % (live_rows, branch_rows))
