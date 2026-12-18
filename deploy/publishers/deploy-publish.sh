@@ -601,6 +601,14 @@ if [ "$status" -ne 0 ]; then
   exit "$status"
 fi
 
+# WITHDRAW THE SERVED COPY OF THE DOCUMENTS PROGRAM, BY NAME. The rsync above has no --delete and
+# reconcile-orphans only judges pages, so a file that stops being built survives on the deploy tree
+# indefinitely - a change that looks done and serves the old thing. Named in the log because a silent
+# deletion is what the never-delete rule protects against, while a named one is a withdrawal.
+if [ -e "$TREE/public/documents/build.py" ]; then
+  rm -f "$TREE/public/documents/build.py" && echo "withdrawn: public/documents/build.py removed from the deploy tree"
+fi
+
 bash /downloads/nightly/prune-assets.sh "$TREE"
 prune_status=$?
 if [ "$prune_status" -ne 0 ]; then
