@@ -118,21 +118,20 @@ jobs:
               catch (e) { process.stdout.write("UNPARSABLE:" + process.argv[1]); }
             ' "$1"
           }
+          # THE DECISION IS THE NUMBERS, AND THE NUMBERS ARE THE JSON. The first version of this
+          # comparison still let the two markdown reports decide, and they list the same pages in the
+          # order the sweep happened to visit them - so the 07:09Z run committed 205 changed lines
+          # across six files while every number in every JSON was identical under the canonical
+          # comparison. A report is a rendering of the numbers; if the numbers did not move, the
+          # rendering did not move in any way a reader is being told about. So the JSON decides, and the
+          # markdown is regenerated as part of the same commit when it does.
           changed=0
-          for f in a11y/summary.json a11y/report.md a11y/summary-part0of2.json a11y/summary-part1of2.json a11y/report-part0of2.md a11y/report-part1of2.md a11y/findings.json; do
+          for f in a11y/summary.json a11y/summary-part0of2.json a11y/summary-part1of2.json a11y/findings.json; do
             [ -f "$f" ] || continue
-            case "$f" in
-              *.json)
-                if ! diff -q <(git show "HEAD:$f" 2>/dev/null | canon /dev/stdin) <(canon "$f") >/dev/null; then
-                  echo "a11y: $f changed (numbers, not order)"
-                  changed=1
-                fi ;;
-              *)
-                if ! diff -q <(git show "HEAD:$f" 2>/dev/null | norm) <(norm < "$f") >/dev/null; then
-                  echo "a11y: $f changed"
-                  changed=1
-                fi ;;
-            esac
+            if ! diff -q <(git show "HEAD:$f" 2>/dev/null | canon /dev/stdin) <(canon "$f") >/dev/null; then
+              echo "a11y: $f changed (numbers, not order)"
+              changed=1
+            fi
           done
           if [ "$changed" = 0 ]; then
             # Put the committed bytes back so the run leaves the tree exactly as it found it: a
