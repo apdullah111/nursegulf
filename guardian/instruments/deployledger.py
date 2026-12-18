@@ -45,8 +45,38 @@ not guaranteed to persist. That is the same lesson as the asset retention window
 
 Usage: python3 deployledger.py [--file PATH] [--dry]
 """
+import datetime
 import json, os, re, subprocess, sys, time, urllib.request
 import servedstamp
+
+# The bar for promoting a provisional row to a finding. Two readings closer together than this are one
+# reading, because a normal publish spends two or three minutes between its assets commit and its index
+# commit (main, 18 Dec 15:40 Cairo: "two readings 80 seconds apart are one reading").
+MIN_PROMOTE_MINUTES = 10
+
+
+def _parse(ts):
+    if not ts:
+        return None
+    try:
+        return datetime.datetime.fromisoformat(str(ts).replace('Z', '+00:00'))
+    except Exception:
+        return None
+
+
+def _minutes_between(a, b):
+    da, db = _parse(a), _parse(b)
+    if not da or not db:
+        return None
+    return (db - da).total_seconds() / 60.0
+
+
+def _plus_minutes(ts, minutes):
+    d = _parse(ts)
+    if not d:
+        return None
+    return (d + datetime.timedelta(minutes=minutes)).strftime('%Y-%m-%dT%H:%M:%SZ')
+
 
 HOSTS = ('https://nursegulf.pages.dev', 'https://apdullah111.github.io/nursegulf')
 REPO = next((c for c in ('/tmp/ngrepo', '/tmp/guardian') if os.path.isdir(os.path.join(c, '.git'))), '/tmp/ngrepo')
@@ -162,6 +192,55 @@ for base in HOSTS:
         print('  WITHHELD STAMP: the host served %s without a readable stamp (claimed source %r, claimed written %r); '
               'recording the row as withheld at %s so it can be matched and counted.'
               % (rec.get('entry'), rec.get('source_claim'), rec.get('written_at_claim'), rec.get('at')))
+    # A SINGLE READING IS NOT A FACT (main, 18 Dec 15:38 Cairo). A tree caught between two commits is not
+    # a tree that lies, it is a tree in the middle of being written - so a withheld stamp on its own is
+    # recorded as PROVISIONAL and only becomes a finding when the NEXT cycle sees the same disagreement.
+    # Two consecutive readings is the bar, exactly as it is for an HTTP 410 on a job.
+    #   first withheld reading      -> provisional row, printed PROVISIONAL
+    #   next cycle withheld again   -> both rows marked stuck, printed STUCK PUBLISH
+    #   next cycle corroborates     -> the provisional row annotated resolved: transient
+    prev = None
+    for e in reversed(existing):
+        if e.get('host') == rec.get('host'):
+            prev = e
+            break
+    changed = False
+    if rec.get('stamp_withheld'):
+        rec['provisional'] = True
+        rec['due_at'] = _plus_minutes(rec.get('at'), MIN_PROMOTE_MINUTES)
+        if prev is not None and prev.get('stamp_withheld') and not prev.get('resolved'):
+            gap = _minutes_between(prev.get('at'), rec.get('at'))
+            if gap is not None and gap < MIN_PROMOTE_MINUTES:
+                # TWO READINGS 80 SECONDS APART ARE ONE READING (main, 18 Dec 15:40 Cairo). A normal
+                # publish spends two or three minutes between its assets commit and its index commit,
+                # so a second reading inside MIN_PROMOTE_MINUTES cannot tell a mid-publish from a stuck
+                # one. A publish that takes three minutes cannot survive a ten-minute bar, and a real
+                # stuck publish will not resolve itself in ten minutes either.
+                print('  SECOND READING TOO SOON: %.0f minutes after the previous withheld row (%s), so the two are one '
+                      'reading. The second reading is due at %s; this row is provisional until then.'
+                      % (gap, prev.get('at'), rec.get('due_at')))
+            else:
+                rec['stuck'] = True
+                prev['stuck'] = True
+                changed = True
+                print('  STUCK PUBLISH: the previous withheld reading for this host was %s minutes earlier (%s, entry %s), '
+                      'past the %d-minute bar. That is a publish that has not completed rather than one in flight.'
+                      % (('%.0f' % gap) if gap is not None else 'unknown', prev.get('at'), prev.get('entry'),
+                         MIN_PROMOTE_MINUTES))
+        else:
+            print('  PROVISIONAL: one reading of a withheld stamp is not a finding. A second reading is due at %s; the '
+                  'same disagreement then makes it a STUCK PUBLISH, a consistent tree makes this row transient.'
+                  % rec.get('due_at'))
+    elif prev is not None and prev.get('stamp_withheld') and not prev.get('resolved'):
+        prev['resolved'] = 'transient'
+        prev['resolved_at'] = rec.get('at')
+        changed = True
+        print('  TRANSIENT: the previous cycle recorded a withheld stamp for this host at %s; this cycle corroborates '
+              'the tree, so that row was a publish mid-flight and is annotated resolved: transient.' % prev.get('at'))
+    if changed:
+        with open(LEDGER, 'w') as f:
+            for e in existing:
+                f.write(json.dumps(e, sort_keys=True) + '\n')
     if dupe:
         print('  already in the ledger (%d line(s)); nothing written' % len(existing))
         continue
