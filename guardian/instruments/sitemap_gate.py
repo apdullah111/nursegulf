@@ -48,7 +48,13 @@ def fetch(url, timeout=25):
     req = urllib.request.Request(url, headers={'User-Agent': 'nursegulf-guardian'})
     try:
         with OPENER.open(req, timeout=timeout) as r:
-            r.read(2048)
+            body = r.read(8192).decode('utf-8', 'replace').lower()
+            # A 200 IS NOT A PAGE. The site answers some withdrawn hospital paths with a 993-byte
+            # tombstone carrying <meta name="robots" content="noindex">. A status check passes it,
+            # which would let a sitemap entry point at a page the site tells crawlers to ignore - the
+            # same failure as a 404 for a URL the sitemap ANNOUNCES.
+            if 'noindex' in body or 'this hospital page has been removed' in body:
+                return url, r.status, 'NOINDEX-OR-TOMBSTONE'
             return url, r.status, None
     except urllib.error.HTTPError as e:
         loc = e.headers.get('Location') if e.headers else None
@@ -75,8 +81,12 @@ def main():
     with ThreadPoolExecutor(max_workers=16) as ex:
         res = list(ex.map(fetch, locs))
     bad = [(u, c) for (u, c, loc) in res if c != 200]
+    noindex = [(u, c) for (u, c, loc) in res if loc == 'NOINDEX-OR-TOMBSTONE']
     redirects = [(u, c, loc) for (u, c, loc) in res if c in (301, 302, 303, 307, 308)]
-    print('sitemap: %d URLs, %d non-200, %d redirecting (host %s)' % (len(locs), len(bad), len(redirects), BASE))
+    print('sitemap: %d URLs, %d non-200, %d redirecting, %d noindex-or-tombstone (host %s)' %
+          (len(locs), len(bad), len(redirects), len(noindex), BASE))
+    for u, c in noindex:
+        print('  NOINDEX/TOMBSTONE %s %s' % (c, u))
     for u, c in bad:
         print('  NON-200 %s %s' % (c, u))
     for u, c, loc in redirects:
@@ -87,7 +97,7 @@ def main():
             return
         print('  SELFTEST FAIL: expected exactly one non-200 and it to be the injected URL, got %d' % len(bad))
         sys.exit(1)
-    if bad or redirects:
+    if bad or redirects or noindex:
         sys.exit(1)
 
 
