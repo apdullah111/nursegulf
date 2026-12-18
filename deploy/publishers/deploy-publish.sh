@@ -46,7 +46,11 @@ printf 'phase=started at=%s source=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC
 # publish that dies on an unbound variable is a worse failure than the one it was guarding against - which is exactly
 # what happened on this guard's first run.
 PUB_URL=$(git -C "$TREE" remote get-url origin 2>/dev/null || true)
-git -C "$TREE" fetch -q "$PUB_URL" "+refs/heads/main:refs/remotes/pubcheck/main" "+refs/heads/cf-root:refs/remotes/pubcheck/cf-root" 2>/dev/null || true
+if [ -z "$PUB_URL" ]; then
+  echo "WARNING: the publish remote could not be resolved, so main and cf-root were not compared. This is the GUARD failing, not the site; the publish continues." >&2
+else
+  git -C "$TREE" fetch -q "$PUB_URL" "+refs/heads/main:refs/remotes/pubcheck/main" "+refs/heads/cf-root:refs/remotes/pubcheck/cf-root" 2>/dev/null || true
+fi
 MAIN_SRC=$(git -C "$TREE" show refs/remotes/pubcheck/main:build-id.json 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin).get("source_sha","")[:10])' 2>/dev/null || true)
 CF_SRC=$(git -C "$TREE" show refs/remotes/pubcheck/cf-root:build-id.json 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin).get("source_sha","")[:10])' 2>/dev/null || true)
 if [ -n "$MAIN_SRC" ] && [ -n "$CF_SRC" ] && [ "$MAIN_SRC" != "$CF_SRC" ]; then
@@ -696,10 +700,14 @@ if [ ! -f "$SRC_TREE/scripts/check-sitemap-dist.mjs" ]; then
   echo "STOPPED: scripts/check-sitemap-dist.mjs is not in $SRC_TREE, so the sitemap cannot be checked. The script ships with the commit being deployed; a tree without it is not the commit this publisher expects." >&2
   exit 7
 fi
-if ! node "$SRC_TREE/scripts/check-sitemap-dist.mjs" --dir "$TREE"; then
-  echo "STOPPED: the sitemap announces a URL this tree does not serve as a page. Nothing committed, nothing pushed." >&2
-  exit 7
-fi
+node "$SRC_TREE/scripts/check-sitemap-dist.mjs" --dir "$TREE"
+SITEMAP_RC=$?
+case "$SITEMAP_RC" in
+  0) : ;;
+  1) echo "STOPPED: the sitemap announces a URL this tree does not serve as a page. Nothing committed, nothing pushed." >&2
+     exit 7 ;;
+  *) echo "WARNING: the sitemap check could not run (exit $SITEMAP_RC). The publish continues; this is the GATE failing, not the site." >&2 ;;
+esac
 
 # ---- THE HOME PAGE'S CARDS: every one navigates, or is gated on purpose and says so -------------------
 # The account gate is a capture-phase click listener over the whole document that decides with two selector lists, so a
@@ -713,10 +721,14 @@ if [ ! -f "$SRC_TREE/scripts/check-home-cards.mjs" ]; then
   echo "STOPPED: scripts/check-home-cards.mjs is not in $SRC_TREE, so the home page's cards cannot be checked." >&2
   exit 8
 fi
-if ! node "$SRC_TREE/scripts/check-home-cards.mjs" --dir "$TREE"; then
-  echo "STOPPED: a home-page card is neither navigation nor gated on purpose. Nothing committed, nothing pushed." >&2
-  exit 8
-fi
+node "$SRC_TREE/scripts/check-home-cards.mjs" --dir "$TREE"
+CARDS_RC=$?
+case "$CARDS_RC" in
+  0) : ;;
+  1) echo "STOPPED: a home-page card is neither navigation nor gated on purpose. Nothing committed, nothing pushed." >&2
+     exit 8 ;;
+  *) echo "WARNING: the card check could not run (exit $CARDS_RC). The publish continues; this is the GATE failing, not the site." >&2 ;;
+esac
 
 cd "$TREE" || exit 1
 

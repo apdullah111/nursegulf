@@ -644,6 +644,15 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
+  /* ONE CLICK HANDLER FOR EVERY LINK THAT IS ALSO A ROUTE. A plain left click is intercepted and routed in the app; a
+     modified or middle click is left alone so the browser opens a new tab. The href is what a crawler follows. */
+  const navClick = useCallback((name: string, arg?: string, mode?: string) =>
+    (e: React.MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      go(name, arg, mode);
+    }, [go]);
+
   // leaving an exam keeps the saved attempt, so the persist effect must not erase it on the way out
   const keepSaved = useRef(false);
   const leaveExam = useCallback(() => {
@@ -1268,19 +1277,22 @@ export function App() {
             "Leave the bay" is the way out. */}
         <header className={'top' + (route.name === 'sim' ? ' is-off' : '')}>
           <div className="top-in">
-            <button className="logo" onClick={() => go('home')} aria-label="NurseGulf, home">
+            {/* A LINK, NOT A BUTTON. A plain left click is intercepted and routed in the app; a middle click or a
+                cmd-click is left to the browser, which opens a new tab - the one thing a button can never do. The
+                href is what a crawler and a reader with scripts off follow. */}
+            <a className="logo" href={pathFor('home')} onClick={navClick('home')} aria-label="NurseGulf, home">
               <span className="logo-mark"><IconHeartbeat size={19} /></span><span className="logo-word">NurseGulf</span>
-            </button>
+            </a>
             <nav className="nav-d" aria-label="Main">
               {([['home', 'Home'], ['learn', 'Study'], ['practice', 'Practice'], ['mock', 'Mock exam'], ['sim', 'ICU simulator'], ['documents', 'Documents'], ['books', 'Books']] as [string, string][]).map(([k, n]) => (
-                <button key={k} className={route.name === k ? 'on' : ''} onClick={() => go(k)}>{n}</button>
+                <a key={k} className={route.name === k ? 'on' : ''} href={pathFor(k)} onClick={navClick(k)}>{n}</a>
               ))}
               {/* The secondary items need about 1100 px to sit beside the track switch and Sign in.
                   Below that they fold into the More sheet, which the phone already has, instead of
                   pushing the last one past the edge: it was still painted there, under the clip, and
                   no longer clickable. */}
               {([['mistakes', 'Mistakes'], ['progress', 'Analytics'], ['jobs', 'Jobs'], ['plan', 'Plan'], ['cv', 'CV check'], ['scholarships', 'Scholarships'], ['pathways', 'Pathways'], ...(hasSection ? [['courses', 'Courses']] : [])] as [string, string][]).map(([k, n]) => (
-                <button key={k} className={'nav-2' + (route.name === k || (k === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? ' on' : '')} onClick={() => go(k)}>{n}</button>
+                <a key={k} className={'nav-2' + (route.name === k || (k === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? ' on' : '')} href={pathFor(k)} onClick={navClick(k)}>{n}</a>
               ))}
               <button className={'nav-more' + (SECONDARY.has(route.name) ? ' on' : '')} onClick={() => setMoreOpen(true)} aria-haspopup="dialog" aria-expanded={moreOpen}>More</button>
             </nav>

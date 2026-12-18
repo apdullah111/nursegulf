@@ -28,6 +28,11 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const args = process.argv.slice(2);
+/* REPORT-ONLY MODE, because a gate that can take the site down has to prove itself first. Run with --report-only
+   against a tree you know is good: it prints exactly what it would have refused on and exits 0, so the gate can be
+   watched before it is given the power to stop a publish. A gate that has never been seen passing is as dangerous as
+   one that has never been seen failing. */
+const reportOnly = process.argv.includes('--report-only');
 const opt = (name, dflt) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 && args[i + 1] ? args[i + 1] : dflt;
@@ -103,8 +108,8 @@ if (!quiet) {
 }
 if (missing.length || tombstoned.length) {
   console.error(
-    `REFUSED: the sitemap announces ${missing.length + tombstoned.length} URL(s) the tree being pushed does not serve as pages.`,
+    `${reportOnly ? 'WOULD REFUSE' : 'REFUSED'}: the sitemap announces ${missing.length + tombstoned.length} URL(s) the tree being pushed does not serve as pages.`,
   );
-  process.exit(1);
+  process.exit(reportOnly ? 0 : 1);
 }
 process.exit(0);
