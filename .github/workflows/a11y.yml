@@ -109,7 +109,12 @@ jobs:
                 if (Array.isArray(v)) return v.map(canon).sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
                 if (v && typeof v === "object") {
                   const o = {};
-                  for (const k of Object.keys(v).sort()) { if (k === "generated") continue; o[k] = canon(v[k]); }
+                  // "generated" is the run's timestamp. "worstPages" is a top-N RENDERING of the ranking,
+                  // and when every page scores 0 the tie-break is the order the sweep visited them: on
+                  // 18 December two consecutive runs differed only by one page in and one page out of that
+                  // list, both at score 0, and the commit that followed was noise. The facts behind it -
+                  // per-page score, counts, status, title - are in pageFacts and still decide.
+                  for (const k of Object.keys(v).sort()) { if (k === "generated" || k === "worstPages") continue; o[k] = canon(v[k]); }
                   return o;
                 }
                 return v;
