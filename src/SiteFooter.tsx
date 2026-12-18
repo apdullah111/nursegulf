@@ -20,6 +20,10 @@ const BASE = import.meta.env.BASE_URL; // '/nursegulf/', trailing slash
    "Founder & CEO, NurseGulf". One string, one source, so they cannot disagree again. */
 import siteFacts from './site-facts.json';
 
+/* The app's own routes among the footer's links. Anything not here - /drugs/, /forms/ - is a static page the
+   app has no route for, and a client-side push to it renders the not-found screen. */
+const APP_ROUTES = new Set(['pathways', 'documents', 'books', 'interview', 'jobs', 'scholarships', 'cv', 'sim', 'credits']);
+
 export function SiteFooter() {
   return (
     <footer className="foot">
@@ -57,6 +61,12 @@ export function SiteFooter() {
           if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
           const href = a.getAttribute('href');
           if (!href || !href.startsWith('/')) return;
+          /* ONLY A ROUTE THE APP KNOWS IS ROUTED CLIENT-SIDE. /drugs/ and /forms/ are static pages the app
+             has no route for: intercepting them pushed the address and rendered the app's not-found page
+             over a page that exists. Measured on the served build - the marker survived the click and the
+             title became "Page not found". Those links must be a real navigation. */
+          const seg = href.slice(BASE.length).replace(/\/+$/, '').split('/')[0];
+          if (!APP_ROUTES.has(seg)) return;
           e.preventDefault();
           if (location.pathname !== href) history.pushState({}, '', href);
           window.dispatchEvent(new PopStateEvent('popstate'));
