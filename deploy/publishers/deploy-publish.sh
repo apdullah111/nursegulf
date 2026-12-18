@@ -654,6 +654,10 @@ fi
 # build is not a failure, because the sitemap is a promise about what is announced, not an inventory.
 # The script comes from $SRC_TREE, the commit being deployed, so the rule cannot drift from the code
 # that ships with it.
+if [ ! -f "$SRC_TREE/scripts/check-sitemap-dist.mjs" ]; then
+  echo "STOPPED: scripts/check-sitemap-dist.mjs is not in $SRC_TREE, so the sitemap cannot be checked. The script ships with the commit being deployed; a tree without it is not the commit this publisher expects." >&2
+  exit 7
+fi
 if ! node "$SRC_TREE/scripts/check-sitemap-dist.mjs" --dir "$TREE"; then
   echo "STOPPED: the sitemap announces a URL this tree does not serve as a page. Nothing committed, nothing pushed." >&2
   exit 7
