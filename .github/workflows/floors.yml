@@ -37,7 +37,15 @@ on:
     paths-ignore:
       - 'state/liveness/**'
   schedule:
-    - cron: '*/10 * * * *'   # every ten minutes: the scheduler delivered 5 of 30 hourly fires on 17-18 Dec, so a ten-minute slot yields about one real fire an hour, and an inside-cadence decision does nothing
+    # RE-REGISTERED 18 Dec 10:32 Cairo, and the string is deliberately different from the one it
+    # replaces even though the cadence is identical. The */10 line delivered ZERO scheduled runs in its
+    # first 51 slots (and the hourly line before it delivered 5 of 30), while both collectors' schedules
+    # fired normally in the same window - so this is a property of this workflow's schedule, not of the
+    # scheduler. Changing the string is the one lever that distinguishes "the schedule was never
+    # registered" from "it is starved at any density": if it starts firing within the hour it was
+    # unregistered; if it does not, no cron here will work and mutual supervision is the only thing
+    # standing. Do not change it back without reading that sentence.
+    - cron: '5,15,25,35,45,55 * * * *'
   workflow_dispatch:
 
 permissions:

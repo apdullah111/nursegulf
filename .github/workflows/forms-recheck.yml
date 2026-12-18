@@ -170,3 +170,22 @@ jobs:
             --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             --run-id "${{ github.run_id }}" --head-sha "${{ github.sha }}" \
             --commit
+
+      - name: notice the sibling collector if it has gone quiet
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.workspace }}
+        run: |
+          # MUTUAL SUPERVISION. This workflow's schedule demonstrably fires - it is running now, on it -
+          # and floors.yml's does not: zero scheduled runs in 51 ten-minute slots on 18 December, while
+          # this one and its sibling both fired. So the collector that is alive checks the one that may
+          # not be. The script is idempotent: it reads the sibling's liveness stamp, decides
+          # inside-cadence or stale, and dispatches only when stale, so running it on every completion
+          # cannot cause a second dispatch.
+          #
+          # continue-on-error because this collector's own work succeeded and its stamp is written: a
+          # failure here is a fact about the sibling check, not about the sweep, and it says so in a
+          # warning rather than turning a green collector red.
+          bash scripts/dispatch-documents-floor.sh check || echo "::warning::the sibling check for documents did not complete - that collector may need a hand dispatch"
