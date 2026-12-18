@@ -168,7 +168,10 @@ for b in sorted(tips):
 live_rows = len(existing)
 branch_rows = None
 try:
-    out = subprocess.run(['git', '-C', REPO, 'show', 'origin/guardian:' + LEDGER],
+    # The ref path must be RELATIVE to the repo: LEDGER is absolute, so joining it onto the ref asked
+    # git for 'origin/guardian:/tmp/...' and got a non-zero exit - which this line would have reported as
+    # UNREADABLE on every run, a warning that always fires being the same as no warning at all.
+    out = subprocess.run(['git', '-C', REPO, 'show', 'origin/guardian:' + os.path.relpath(LEDGER, REPO)],
                          capture_output=True, text=True, timeout=30)
     if out.returncode == 0:
         branch_rows = len([l for l in out.stdout.splitlines() if l.strip()])
@@ -177,7 +180,11 @@ except Exception:
 if branch_rows is None:
     print('deployledger: ledger rows live %d, branch UNREADABLE - a divergence cannot be ruled out' % live_rows)
 elif branch_rows != live_rows:
-    print('deployledger: LEDGER DIVERGES - live %d rows, branch %d; %d row(s) exist only here and a reset '
-          'would lose them unless they are patched out' % (live_rows, branch_rows, live_rows - branch_rows))
+    if live_rows > branch_rows:
+        print('deployledger: LEDGER DIVERGES - live %d rows, branch %d; %d row(s) exist only here and a reset '
+              'would lose them unless they are patched out' % (live_rows, branch_rows, live_rows - branch_rows))
+    else:
+        print('deployledger: LEDGER DIVERGES - live %d rows, branch %d; the branch has %d row(s) this file '
+              'does not, so this copy is behind' % (live_rows, branch_rows, branch_rows - live_rows))
 else:
     print('deployledger: ledger rows live %d, branch %d - no divergence' % (live_rows, branch_rows))
