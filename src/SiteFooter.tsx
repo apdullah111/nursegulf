@@ -75,6 +75,14 @@ export function SiteFooter() {
               served home page went from 35 distinct internal hrefs to 29, and these two were among the
               six that went. The four pathway pages hang off /pathways/, one hop further, which is where
               a hub belongs. */}
+          {/* THE THREE SECTIONS THE SITE EXISTS FOR. Study, Practice and Mock exam were in no list a
+              reader sees: not this footer, not the home page. The only way a student reached Practice
+              was one hop through the drug library's header, past 139 pages of pharmacology. Measured
+              before the change: /practice/ had 152 inbound links and every one of them came from the
+              drug library or from Study, and none from the front door. */}
+          <a href={`${BASE}learn/`}>Study</a>
+          <a href={`${BASE}practice/`}>Practice</a>
+          <a href={`${BASE}mock/`}>Mock exam</a>
           <a href={`${BASE}pathways/`}>Pathways</a>
           <a href={`${BASE}forms/`}>Official forms</a>
           <a href={`${BASE}documents/`}>Documents</a>

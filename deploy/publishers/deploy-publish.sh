@@ -28,13 +28,31 @@ SRC_TREE=$(cd "$(dirname "$DIST")" && pwd) || { echo "STOPPED: cannot resolve th
 # hand, which is not a detection method. So the phase is written down as it happens, and a run that starts
 # while that record exists refuses instead of discovering it three phases in.
 PUB_STATE=/downloads/.publish-state
+# THE RECORD BELONGS TO A RUN, NOT TO THE FILE. On 18 December this guard refused a publish twice for a
+# record its own parent process had written. A rejected push makes the publisher rebase and restart
+# itself ("restarting so the gates re-run"), and the restarted process could not tell its own record
+# from a dead run's, so every rejected push after the assets phase ended in a stop that blamed "a
+# previous publish" when it was this one.
+# So the record carries a run id and a restart carries it through: a live run may resume itself, a dead
+# run still blocks. A record written before this change carries no run id, which is not this run's, so
+# it still blocks - absence is not agreement here either.
+PUB_RUN_ID=${PUBLISH_RUN_ID:-$(date -u +%s)-$$}
+export PUB_RUN_ID
 if [ -f "$PUB_STATE" ]; then
-  echo "STOPPED: a previous publish did not finish. $PUB_STATE says:" >&2
-  sed 's/^/  /' "$PUB_STATE" >&2 || true
-  echo "  Reconcile what it names and remove that file before publishing again." >&2
-  exit 1
+  REC_RUN=$(sed -n 's/.*run=\([A-Za-z0-9-]*\).*/\1/p' "$PUB_STATE" 2>/dev/null | head -1)
+  if [ -n "$REC_RUN" ] && [ "$REC_RUN" = "$PUB_RUN_ID" ]; then
+    echo "== resuming this publish (run $PUB_RUN_ID): the record on disk is this run's own, written before the restart"
+  else
+    echo "STOPPED: a previous publish did not finish. $PUB_STATE says:" >&2
+    sed 's/^/  /' "$PUB_STATE" >&2 || true
+    if [ -z "$REC_RUN" ]; then
+      echo "  (that record names no run id, so it belongs to a publisher older than this one and cannot be resumed)" >&2
+    fi
+    echo "  Reconcile what it names and remove that file before publishing again." >&2
+    exit 1
+  fi
 fi
-printf 'phase=started at=%s source=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" > "$PUB_STATE"
+printf 'phase=started at=%s source=%s run=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" "$PUB_RUN_ID" > "$PUB_STATE"
 
 # THE FILE ABOVE IS A CONVENIENCE; THE BRANCHES ARE THE RECORD. A marker in a working directory does not survive a
 # sandbox reset - this session has started twice from saved files with background processes gone - and the failure
@@ -45,23 +63,66 @@ printf 'phase=started at=%s source=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC
 # The remote is resolved here rather than from $URL: this guard runs before the script defines that variable, and a
 # publish that dies on an unbound variable is a worse failure than the one it was guarding against - which is exactly
 # what happened on this guard's first run.
+PUB_FETCH_OK=0
 PUB_URL=$(git -C "$TREE" remote get-url origin 2>/dev/null || true)
 if [ -z "$PUB_URL" ]; then
-  echo "WARNING: the publish remote could not be resolved, so main and cf-root were not compared. This is the GUARD failing, not the site; the publish continues." >&2
+  echo "WARNING (guard): the publish remote could not be resolved, so main and cf-root were not compared. This is the GUARD failing, not the site; the publish continues." >&2
+elif git -C "$TREE" fetch -q "$PUB_URL" "+refs/heads/main:refs/remotes/pubcheck/main" "+refs/heads/cf-root:refs/remotes/pubcheck/cf-root" 2>/dev/null; then
+  PUB_FETCH_OK=1
 else
-  git -C "$TREE" fetch -q "$PUB_URL" "+refs/heads/main:refs/remotes/pubcheck/main" "+refs/heads/cf-root:refs/remotes/pubcheck/cf-root" 2>/dev/null || true
+  echo "WARNING (guard): main and cf-root could not be FETCHED from $PUB_URL, so they were not compared. That is the guard unable to reach the remote - a network or key fault - and not a fact about the branches; the publish continues." >&2
 fi
-MAIN_SRC=$(git -C "$TREE" show refs/remotes/pubcheck/main:build-id.json 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin).get("source_sha","")[:10])' 2>/dev/null || true)
-CF_SRC=$(git -C "$TREE" show refs/remotes/pubcheck/cf-root:build-id.json 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin).get("source_sha","")[:10])' 2>/dev/null || true)
-if [ -n "$MAIN_SRC" ] && [ -n "$CF_SRC" ] && [ "$MAIN_SRC" != "$CF_SRC" ]; then
-  echo "STOPPED: main and cf-root disagree about the source they carry - main $MAIN_SRC, cf-root $CF_SRC." >&2
-  echo "  A previous publish reached one branch and not the other. Reconcile cf-root before publishing again:" >&2
-  echo "  reset /downloads/root-tree to origin/cf-root and re-run, or investigate why the last cf-root phase did not push." >&2
-  exit 1
+# WHAT THIS GUARD READS, AND WHY IT CHANGED ON 18 DECEMBER.
+# It used to read build-id.json on both branches. That file is written by scripts/write-build-id.mjs at
+# BUILD time, so it is generated on the host and never committed to cf-root: `git show
+# origin/cf-root:build-id.json` answered "path does not exist" on every run. The comparison was written
+# as "if both sides are non-empty and they differ, stop", so an unreadable cf-root side did not refuse -
+# it skipped, silently, and the guard had never once compared the two branches in the hours it sat in
+# the publish path making the publish look protected.
+# deploy-source.json IS committed to both branches - the publisher carries it into cf-root on every
+# publish, and cf-root's own log line says so - so that is the witness, with build-id.json read first
+# where it exists because it is the more specific record.
+# THE RECORD IS NOT AT THE SAME PATH ON BOTH BRANCHES, and a guard that assumes one path refuses a good
+# branch. main carries build-id.json and deploy-source.json at the root; cf-root carries the record at
+# public/deploy-source.json, because cf-root's site root is public/. Found by reading the two trees
+# after the first version of this fix, before it was published: it would have refused every publish.
+read_branch_source() {
+  ref=$1
+  for path in build-id.json deploy-source.json public/deploy-source.json; do
+    v=$(git -C "$TREE" show "$ref:$path" 2>/dev/null | python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+print((d.get("source_sha") or d.get("source") or "")[:10])' 2>/dev/null || true)
+    if [ -n "$v" ]; then printf '%s' "$v"; return 0; fi
+  done
+  return 1
+}
+# HOW THE GUARD FAILED DECIDES WHAT IT DOES, not which side failed:
+#   could not fetch              -> the guard is blind: say so by name and continue, because a network
+#                                   blip must not stop a publish.
+#   fetched, and there is no record -> the branch genuinely carries none: REFUSE. That is a fact about
+#                                   the branch, and it is exactly the fact that hid this bug for hours.
+if [ "$PUB_FETCH_OK" = "1" ]; then
+  MAIN_SRC=$(read_branch_source refs/remotes/pubcheck/main || true)
+  CF_SRC=$(read_branch_source refs/remotes/pubcheck/cf-root || true)
+  if [ -z "$MAIN_SRC" ] || [ -z "$CF_SRC" ]; then
+    echo "STOPPED: a branch carries no record of the source it was built from, so main and cf-root cannot be compared." >&2
+    [ -z "$MAIN_SRC" ] && echo "  main:    none of build-id.json, deploy-source.json or public/deploy-source.json on refs/remotes/pubcheck/main names a source" >&2
+    [ -z "$CF_SRC" ] && echo "  cf-root: none of build-id.json, deploy-source.json or public/deploy-source.json on refs/remotes/pubcheck/cf-root names a source" >&2
+    echo "  Absence is not agreement: the branches were fetched and this is what they carry. Reconcile the branch that is missing its record, then publish." >&2
+    exit 1
+  elif [ "$MAIN_SRC" != "$CF_SRC" ]; then
+    echo "STOPPED: main and cf-root disagree about the source they carry - main $MAIN_SRC, cf-root $CF_SRC." >&2
+    echo "  A previous publish reached one branch and not the other. Reconcile cf-root before publishing again:" >&2
+    echo "  reset /downloads/root-tree to origin/cf-root and re-run, or investigate why the last cf-root phase did not push." >&2
+    exit 1
+  else
+    echo "== two-branch guard: main and cf-root both name source $MAIN_SRC"
+  fi
 fi
 # The trap writes only while the record still exists: the completion block removes it, and a trap that
 # recreated it on the way out would block every publish after a successful one.
-trap '[ -f "$PUB_STATE" ] && printf "phase=aborted at=%s source=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" > "$PUB_STATE"' EXIT
+trap '[ -f "$PUB_STATE" ] && printf "phase=aborted at=%s source=%s run=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" "$PUB_RUN_ID" > "$PUB_STATE"' EXIT
 URL=git@github.com:apdullah111/nursegulf.git
 
 # One publish at a time. A second invocation exits with a clear line rather than racing the first:
@@ -158,7 +219,9 @@ push_main() {
   git fetch -q "$URL" main || { echo "STOPPED: could not fetch main after a rejected $what push." >&2; return 1; }
   git rebase FETCH_HEAD || { echo "STOPPED: could not rebase the deploy tree onto main; nothing pushed." >&2; return 1; }
   exec 9>&-
-  PUBLISH_ATTEMPT=$((ATTEMPT + 1)) exec bash "$0" "$DIST" "$TREE" "$MSG"
+  # The run id is what lets the restarted process recognise its own record and resume instead of
+  # refusing itself. Without it this exec was a dead end for any publish whose push was rejected.
+  PUBLISH_RUN_ID=$PUB_RUN_ID PUBLISH_ATTEMPT=$((ATTEMPT + 1)) exec bash "$0" "$DIST" "$TREE" "$MSG"
   return 1
 }
 SITE=https://apdullah111.github.io/nursegulf
@@ -1047,7 +1110,7 @@ else
     exit "$commit_status"
   fi
   push_main assets || { echo "STOPPED: the assets push failed." >&2; exit 1; }
-  printf 'phase=assets at=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$PUB_STATE"
+  printf 'phase=assets at=%s run=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$PUB_RUN_ID" > "$PUB_STATE"
   echo "PUBLISHED (assets): $(git log --oneline -1)"
 fi
 
@@ -1127,7 +1190,7 @@ else
     exit "$commit_status"
   fi
   push_main pages || { echo "STOPPED: the pages push failed." >&2; exit 1; }
-  printf 'phase=pages at=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$PUB_STATE"
+  printf 'phase=pages at=%s run=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$PUB_RUN_ID" > "$PUB_STATE"
   echo "PUBLISHED (pages): $(git log --oneline -1)"
 fi
 
@@ -1165,7 +1228,7 @@ fi
 if [ "${SKIP_CFROOT:-0}" = "1" ]; then
   echo "== phase 3: skipped by SKIP_CFROOT"
 else
-  printf "phase=cfroot at=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$PUB_STATE"
+  printf "phase=cfroot at=%s run=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$PUB_RUN_ID" > "$PUB_STATE"
   export CFROOT_LOG="${CFROOT_LOG:-/tmp/publish-cfroot.log}"
   # npm ci is the command Cloudflare runs, and it refuses a tree whose package.json and lock disagree.
   # On 15 December cf-root's lock was missing axe-core@4.14.1 and every pages.dev build from 19:13Z

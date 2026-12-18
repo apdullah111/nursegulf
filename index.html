@@ -10,6 +10,12 @@
      unavailable the poster simply stays. Two files, ~6 KB each, same origin, preloaded by media. -->
 <link rel="preload" as="image" href="%BASE_URL%bg-poster-phone.webp" media="(max-width: 899px)" />
 <link rel="preload" as="image" href="%BASE_URL%bg-poster-wide.webp" media="(min-width: 900px)" />
+<!-- The answer-key read is a request to this origin, and until now the connection to it was
+     opened when a reader pressed Check - so the handshake was paid inside the wait it was meant to
+     serve. Opening it here pays it while the page paints instead. crossorigin is what lets a CORS
+     fetch reuse the connection. The address is the one public/auth/config.js sets as supabaseUrl;
+     if the project ever moves, both lines move. -->
+<link rel="preconnect" href="https://nqvloooqjaxdhyasmlvr.supabase.co" crossorigin />
 <style>
   #ng-poster{position:fixed;inset:0;z-index:0;pointer-events:none;
     background:#050d0e url('%BASE_URL%bg-poster-phone.webp') center/cover no-repeat;
