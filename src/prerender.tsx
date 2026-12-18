@@ -66,6 +66,13 @@ function staticNav(current: string) {
             nothing. These are the same destinations the app's More panel offers, written into the
             file at build time: a reader with scripts off gets onward links, and a crawler gets the
             library in one hop from every prerendered page. */}
+        {/* THE THREE SECTIONS THE SITE IS FOR, and until now none of them was in this list. A student
+            reached Practice through the drug library's header - one hop through 139 pages of
+            pharmacology - because the home page and this footer nav named everything except the
+            screens the bank exists for. That is a reader's problem before it is a crawler's. */}
+        {link(`${BASE}learn/`, 'Study', 'learn')}
+        {link(`${BASE}practice/`, 'Practice', 'practice')}
+        {link(`${BASE}mock/`, 'Mock exam', 'mock')}
         {link(`${BASE}documents/`, 'Documents', 'documents')}
         {link(`${BASE}books/`, 'Books', 'books')}
         {link(`${BASE}interview/`, 'Interview bank', 'interview')}
@@ -125,15 +132,15 @@ export function renderExplanations(rawItem: any): string {
 }
 
 export function appRouteBlock(id: string): string | null {
-  if (id === 'books') return renderToStaticMarkup(<Books />);
+  if (id === 'books') return staticNav('books') + renderToStaticMarkup(<Books />);
   /* The catalogue's three tabs render here for the same reason books does: their rows live in a
      feed, and a page whose HTML is a heading and nothing else is invisible to a crawler. The feed
      is seeded by setCatalogueFeeds below, so this render has the rows the client will have. */
-  if (id === 'courses') return renderToStaticMarkup(<Courses part="courses" onPart={() => {}} />);
-  if (id === 'events') return renderToStaticMarkup(<Courses part="events" onPart={() => {}} />);
+  if (id === 'courses') return staticNav('courses') + renderToStaticMarkup(<Courses part="courses" onPart={() => {}} />);
+  if (id === 'events') return staticNav('events') + renderToStaticMarkup(<Courses part="events" onPart={() => {}} />);
   /* /diplomas/ carries its own copy in the served HTML: the page is one honest paragraph, and a
      crawler that cannot run JavaScript is exactly who it is written for. */
-  if (id === 'diplomas') return renderToStaticMarkup(<Diplomas />);
+  if (id === 'diplomas') return staticNav('diplomas') + renderToStaticMarkup(<Diplomas />);
   return null;
 }
 
