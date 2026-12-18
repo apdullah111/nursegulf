@@ -1636,12 +1636,19 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
               because they are the same thing: a way into a section. The old version
               was a card with a button inside it, sat directly above cards that are
               themselves the button, which is two interaction models in one screen. */}
-          <button className="topic" onClick={() => go('jobs')}>
+          {/* [data-browse] is the account layer's own word for "this is navigation, not a door". The gate
+              is a capture-phase listener over the whole document that decides with two selector lists, so
+              without this attribute a public card inherits the registration wall - which is what happened:
+              Jobs and Scholarships opened "Create your account" while both pages were public, crawlable and
+              in the sitemap. The attribute is named at the card rather than by adding .topic to the exempt
+              list, because .topic is every card on the page including the practice ones, which are meant
+              to ask. */}
+          <button className="topic" data-browse="" onClick={() => go('jobs')}>
             <div className="top"><div className="ic"><IconBriefcase size={20} stroke={1.8} /></div><span className="tag">Jobs</span></div>
             <div><h3>Nursing vacancies by country</h3><p>Open postings from the boards the feed reads, grouped by the country they are in.</p></div>
             <span className="topic-go">Browse jobs <IconChevronRight size={16} /></span>
           </button>
-          <button className="topic" onClick={() => go('scholarships')}>
+          <button className="topic" data-browse="" onClick={() => go('scholarships')}>
             <div className="top"><div className="ic"><IconSchool size={20} stroke={1.8} /></div><span className="tag">Scholarships</span></div>
             <div><h3>Scholarships and master&rsquo;s programmes</h3><p>Funding for a master&rsquo;s or a PhD, with what each one actually covers.</p></div>
             <span className="topic-go">Browse funding <IconChevronRight size={16} /></span>
