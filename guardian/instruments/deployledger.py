@@ -244,6 +244,20 @@ for base in HOSTS:
     if rec.get('stamp_withheld'):
         rec['provisional'] = True
         rec['due_at'] = _plus_minutes(rec.get('at'), MIN_PROMOTE_MINUTES)
+        # THE SAME DISAGREEMENT, NOT THE SAME HOST. Two withheld readings about DIFFERENT entries are two
+        # mid-publish states, not one that has persisted: on 18 Dec 16:38 Cairo an unresolved row from
+        # 13:37 (entry index-Cz6E0R-R.js) was paired with a fresh reading on index-PHNFf5Id.js and called
+        # a STUCK PUBLISH, when the host had simply published again and lagged the tree again. Promotion
+        # now requires the entry to match; an older unresolved row on a different entry is marked
+        # superseded instead, because a later entry means that publish did complete.
+        if prev is not None and prev.get('entry') != rec.get('entry'):
+            prev['resolved'] = 'superseded'
+            prev['resolved_at'] = rec.get('at')
+            changed = True
+            print('  SUPERSEDED: the unresolved withheld row from %s was about entry %s, and this host now serves '
+                  '%s - a later entry means that publish completed, so the older row is marked superseded rather '
+                  'than paired with this one.' % (prev.get('at'), prev.get('entry'), rec.get('entry')))
+            prev = None
         if prev is not None:
             gap = _minutes_between(prev.get('at'), rec.get('at'))
             if gap is not None and gap < MIN_PROMOTE_MINUTES:
