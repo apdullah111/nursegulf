@@ -1,13 +1,13 @@
 {
- "checked_at": "2026-12-18T22:56:05Z",
- "decision": "stale-unattempted",
+ "checked_at": "2026-12-18T23:25:18Z",
+ "decision": "inside-cadence",
  "blind": false,
  "blind_reason": "",
- "age_minutes": 313,
+ "age_minutes": 29,
  "cadence_minutes": 300,
  "retry_minutes": 30,
  "basis": "documents/manifest.json probe_at (completed probe, not a run timestamp)",
- "last_probe_at": "2026-12-18T17:42:25Z",
+ "last_probe_at": "2026-12-18T22:56:08Z",
  "runs_in_flight": "0",
  "attempts_since_probe": 0,
  "last_attempt": {
@@ -18,8 +18,8 @@
   "age_minutes": 0,
   "url": ""
  },
- "dispatched": true,
- "started_by": "push",
+ "dispatched": false,
+ "started_by": "none",
  "run_id": "",
  "run_url": ""
 }
