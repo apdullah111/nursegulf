@@ -87,9 +87,38 @@ is_collector_owned() {
 # too. It was not synced on the first migration publish and the cf-root build failed with
 # "ownership: FAIL deploy/ownership.txt is missing" - the check doing its job on a tree that did
 # not have the file. The publisher scripts live there as copies; the live ones are what run.
+# WHAT A DIRECTORY ROW MEANS, AND WHAT IT DOES NOT.
+# The ownership rows name directories at the REPO ROOT - jobs, courses, scholarships, documents, cv.
+# This loop syncs public/, src/, scripts/, docs/ and deploy/, so an unanchored --exclude=cv/ matches
+# the SERVED copy at public/cv (which the row is about) AND the source code at src/cv and scripts/cv
+# (which it is not). The served copy has to stay out; the source code has to go in, and until this
+# change it did not: scripts/cv/index-requirement-sets.mjs sat thirteen insertions behind source on
+# cf-root while running in build:site, so pages.dev served records_with_items 0 for twelve of thirteen
+# countries where github.io served 89, 320, 5, 494, 4, 151, 19, 4, 2, 155, 12 and 1446.
+# And a row that says SOURCE owns a file INSIDE a collector-owned directory could never be true, which
+# is why the publisher carried those files by hand instead. rsync honours the FIRST rule that matches,
+# so an include before the exclude says it exactly:
+#   public  : the collector's documents/ and scholarships/ stay out, except the files source owns
+#   src,scripts: the source code under cv/ comes through, because the cv row is about the served copy
+#   the rest: unchanged
+excludes_for() {
+  case "$1" in
+    public)
+      printf '%s\n' \
+        "--include=/documents/" "--include=/documents/build.py" "--exclude=/documents/*" \
+        "--include=/scholarships/" "--include=/scholarships/refresh.py" "--exclude=/scholarships/*" \
+        "${COLLECTOR_EXCLUDES[@]}" ;;
+    src|scripts)
+      printf '%s\n' "--include=/cv/" "--include=/cv/***" "${COLLECTOR_EXCLUDES[@]}" ;;
+    *)
+      printf '%s\n' "${COLLECTOR_EXCLUDES[@]}" ;;
+  esac
+}
 for d in public src scripts docs deploy; do
   [ -d "$PUB/$d" ] || continue
-  rsync -a "${COLLECTOR_EXCLUDES[@]}" "$PUB/$d/" "$RT/$d/" >> "$LOG" 2>&1 || { echo "STOPPED: rsync $d failed" >&2; exit 1; }
+  _ex=()
+  while IFS= read -r _line; do [ -n "$_line" ] && _ex+=("$_line"); done < <(excludes_for "$d")
+  rsync -a "${_ex[@]}" "$PUB/$d/" "$RT/$d/" >> "$LOG" 2>&1 || { echo "STOPPED: rsync $d failed" >&2; exit 1; }
 done
 # The HTML entry is a template carrying %BASE_URL% placeholders AND the inline boot script that decides
 # whether the intro splash shows. Until 16 December this publish never copied it, so cf-root kept its own
