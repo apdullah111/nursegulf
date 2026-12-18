@@ -12,6 +12,8 @@
    served with scripts off still reaches both links.
    ========================================================================== */
 
+import { ROUTE_NAMES } from './routes';
+
 const BASE = import.meta.env.BASE_URL; // '/nursegulf/', trailing slash
 
 /* The founder line and the address come from src/site-facts.json, which the build-time writers
@@ -19,10 +21,6 @@ const BASE = import.meta.env.BASE_URL; // '/nursegulf/', trailing slash
    places and had drifted: the app said "Founder, NurseGulf" while every prerendered page said
    "Founder & CEO, NurseGulf". One string, one source, so they cannot disagree again. */
 import siteFacts from './site-facts.json';
-
-/* The app's own routes among the footer's links. Anything not here - /drugs/, /forms/ - is a static page the
-   app has no route for, and a client-side push to it renders the not-found screen. */
-const APP_ROUTES = new Set(['pathways', 'documents', 'books', 'interview', 'jobs', 'scholarships', 'cv', 'sim', 'credits']);
 
 export function SiteFooter() {
   return (
@@ -66,7 +64,7 @@ export function SiteFooter() {
              over a page that exists. Measured on the served build - the marker survived the click and the
              title became "Page not found". Those links must be a real navigation. */
           const seg = href.slice(BASE.length).replace(/\/+$/, '').split('/')[0];
-          if (!APP_ROUTES.has(seg)) return;
+          if (!ROUTE_NAMES.has(seg)) return;
           e.preventDefault();
           if (location.pathname !== href) history.pushState({}, '', href);
           window.dispatchEvent(new PopStateEvent('popstate'));
