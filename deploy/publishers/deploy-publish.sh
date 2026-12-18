@@ -42,7 +42,11 @@ printf 'phase=started at=%s source=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC
 # concludes the last one was clean, and builds on top of an unfinished one. So the durable question is asked of the
 # two branches themselves: what source commit does each one's build-id name? If they disagree, the last publish did
 # not finish, whatever the file says - or does not say.
-git -C "$TREE" fetch -q "$URL" "+refs/heads/main:refs/remotes/pubcheck/main" "+refs/heads/cf-root:refs/remotes/pubcheck/cf-root" 2>/dev/null || true
+# The remote is resolved here rather than from $URL: this guard runs before the script defines that variable, and a
+# publish that dies on an unbound variable is a worse failure than the one it was guarding against - which is exactly
+# what happened on this guard's first run.
+PUB_URL=$(git -C "$TREE" remote get-url origin 2>/dev/null || true)
+git -C "$TREE" fetch -q "$PUB_URL" "+refs/heads/main:refs/remotes/pubcheck/main" "+refs/heads/cf-root:refs/remotes/pubcheck/cf-root" 2>/dev/null || true
 MAIN_SRC=$(git -C "$TREE" show refs/remotes/pubcheck/main:build-id.json 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin).get("source_sha","")[:10])' 2>/dev/null || true)
 CF_SRC=$(git -C "$TREE" show refs/remotes/pubcheck/cf-root:build-id.json 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin).get("source_sha","")[:10])' 2>/dev/null || true)
 if [ -n "$MAIN_SRC" ] && [ -n "$CF_SRC" ] && [ "$MAIN_SRC" != "$CF_SRC" ]; then
