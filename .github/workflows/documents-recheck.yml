@@ -17,7 +17,11 @@ name: documents recheck
 
 on:
   schedule:
-    - cron: '17 */5 * * *'   # minute 17, not minute 0: GitHub delays or drops scheduled fires at the top of the hour
+    - cron: '17 */4 * * *'   # minute 17, not minute 0: GitHub delays or drops scheduled fires at the top of the hour.
+    # FOUR-hourly, not five: the bound this sweep is held to is 300 minutes, and a bound equal to its own cadence is the
+    # cadence restated - a single late slot crossed it with nothing due to replace it. Today's fires have been 75-77 minutes
+    # late, so */4 leaves an hour of slack and the 300-minute promise stays honest. Do not raise the bound instead: a
+    # six-hour-old sweep is worse for the reader than a slightly more frequent check.
   workflow_dispatch:
   # A dispatch path that needs no token, for the days the schedule does not arrive and the liveness
   # gate is waiting on this job's stamp. forms-recheck has had one since it was written; this job did
