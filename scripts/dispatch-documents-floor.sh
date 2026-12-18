@@ -158,18 +158,26 @@ if ! flock -w 900 9; then
 fi
 
 git fetch -q origin main || { echo "FAIL fetch origin main"; exit 1; }
-last=$(git show "origin/main:$PROBE" 2>/dev/null | jq -r .probe_at)
-if [ -z "$last" ] || [ "$last" = "null" ]; then
-  echo "FAIL cannot read probe_at from origin/main:$PROBE"
-  exit 1
-fi
-last_epoch=$(printf '%s' "$last" | jq -Rr 'fromdate' 2>/dev/null)
-[ -n "$last_epoch" ] || last_epoch=$(date -u -d "$last" +%s 2>/dev/null)
+# THE BOUND IS DEFINED AGAINST last_success, SO IT IS MEASURED AGAINST last_success. Until 18 December this
+# script read probe_at out of the job's own output file ($PROBE) and called that the age - a witness one field
+# away from its property, and one that drifts BOTH ways: probe_at lands after the success when the sweep writes
+# it late (so the age read young - 299 when the truth was 301, the morning this was found) and before the stamp
+# commits when it is written early (so the age reads old, and the floor dispatches a collector still inside its
+# cadence). Only one of those directions looks wrong, which is why it survived.
+stamp_last=$(git show "origin/main:state/liveness/documents-recheck.recheck.json" 2>/dev/null | jq -r .last_success)
+last_epoch=$(printf '%s' "$stamp_last" | jq -Rr 'fromdate' 2>/dev/null)
+[ -n "$last_epoch" ] || last_epoch=$(date -u -d "$stamp_last" +%s 2>/dev/null)
 if [ -z "$last_epoch" ]; then
-  echo "FAIL cannot parse probe_at $last"
+  echo "FAIL cannot read last_success from origin/main:state/liveness/documents-recheck.recheck.json - the bound is defined against it"
   exit 1
 fi
+last=$stamp_last
 age_min=$(( ( $(date -u +%s) - last_epoch ) / 60 ))
+probe=$(git show "origin/main:$PROBE" 2>/dev/null | jq -r .probe_at)
+probe_epoch=$(printf '%s' "$probe" | jq -Rr 'fromdate' 2>/dev/null)
+[ -n "$probe_epoch" ] || probe_epoch=$(date -u -d "$probe" +%s 2>/dev/null)
+probe_age_min=""
+[ -n "$probe_epoch" ] && probe_age_min=$(( ( $(date -u +%s) - probe_epoch ) / 60 ))
 
 auth_hdr=()
 [ -n "${GITHUB_TOKEN:-}" ] && auth_hdr=(-H "Authorization: Bearer $GITHUB_TOKEN")
@@ -254,6 +262,7 @@ fi
 
 echo "probe_at: $last"
 echo "age_minutes: $age_min (cadence $WINDOW_MIN)"
+[ -n "$probe_age_min" ] && echo "age_from_probe_at: $probe_age_min (what this script used to measure; the bound is on last_success)"
 echo "runs_in_flight: $inflight"
 echo "attempts_since_probe: $attempts"
 [ -n "$prev_id" ] && echo "last_attempt: $prev_id $prev_created status=$prev_status conclusion=$prev_conclusion (${prev_age}m old)"

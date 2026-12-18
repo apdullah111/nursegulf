@@ -93,9 +93,31 @@ def throttle(host):
         time.sleep(wait)
 
 
+def pdf_is_whole(data):
+    """A PDF a reader can OPEN, which is not the same as a file that STARTS like one.
+
+    THE WITNESS HAS TO BE AS SPECIFIC AS THE PROPERTY. Until 18 December this module called a file a PDF
+    when its first four bytes were %PDF, and that is true of a file that was cut in half: truncation
+    removes the tail and leaves the header. Zagazig's guide was stored at 801,934 bytes against the
+    publisher's 1,106,843 - no cross-reference table, no trailer - served as application/pdf, and recorded
+    status ok. A reader who clicked it got a viewer that could not open the file, behind a row that said
+    verified.
+
+    So: a whole PDF carries %%EOF and a startxref in its last 4 KB. A file that fails this is a FAILED
+    FETCH, not a document, and the row must not say ok. Swept on 18 December: 64 stored PDFs, 63 whole,
+    exactly one - this one - truncated, so the stricter test condemns nothing else in the library.
+    """
+    if data[:4] != b'%PDF':
+        return False
+    tail = data[-4096:]
+    return b'%%EOF' in tail and b'startxref' in tail
+
+
 def sniff(data):
     if data[:4] == b'%PDF':
-        return 'pdf'
+        # A header-only file is its own kind, not a pdf: every caller that asks "is this a pdf" then gets
+        # the truthful answer, and the row is marked unverified rather than ok.
+        return 'pdf' if pdf_is_whole(data) else 'pdf_truncated'
     low = data[:4096].lower()
     if b'<!doctype html' in low or b'<html' in low:
         return 'html'
@@ -614,6 +636,21 @@ def stage_emit():
             s['fail_count'] = s.get('fail_count', 0) + 1
             if s.get('status') in (None, 'pending'):
                 s['status'] = 'unverified'
+            # A TRUNCATED STORED PDF IS NOT A TRANSIENT BLOCK, AND A ROW THAT SAID ok MUST STOP SAYING IT.
+            # This is the half that was still missing on 18 December: the check had learned to refuse a
+            # header-only file as a document, and the row still read ok, because a fetch that returns the
+            # SAME bytes takes the "matches the publisher again" branch - same sha, so "verified" - while
+            # the bytes are a file with no trailer and no startxref that no reader can open. The status is
+            # a claim about the file a reader gets, so it follows what the fetch said the file IS, not only
+            # whether it changed. Narrow on purpose: only pdf_truncated, which is a fact about the stored
+            # file rather than a guess about why a publisher blocked us.
+            if r.get('kind') == 'pdf_truncated':
+                if s.get('status') != 'unverified':
+                    log('unverified', d, 'the stored copy is a header-only PDF: no trailer, no startxref, so a reader cannot open it')
+                s['status'] = 'unverified'
+                s['unverified_since'] = s.get('unverified_since') or ts
+                s['unverified_reason'] = ('the stored copy is %s bytes with no trailer or startxref - a reader cannot open it, and the publisher still serves the same bytes'
+                                          % (r.get('size') or s.get('bytes') or '?'))
         elif first in ('neterr', 'serverr'):
             s['fail_count'] = s.get('fail_count', 0) + 1
             s['last_probe_note'] = first
