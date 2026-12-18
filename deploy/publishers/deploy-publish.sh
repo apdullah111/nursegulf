@@ -112,10 +112,25 @@ if [ "$PUB_FETCH_OK" = "1" ]; then
     echo "  Absence is not agreement: the branches were fetched and this is what they carry. Reconcile the branch that is missing its record, then publish." >&2
     exit 1
   elif [ "$MAIN_SRC" != "$CF_SRC" ]; then
-    echo "STOPPED: main and cf-root disagree about the source they carry - main $MAIN_SRC, cf-root $CF_SRC." >&2
-    echo "  A previous publish reached one branch and not the other. Reconcile cf-root before publishing again:" >&2
-    echo "  reset /downloads/root-tree to origin/cf-root and re-run, or investigate why the last cf-root phase did not push." >&2
-    exit 1
+    # A GAP THIS RUN SUPERSEDES IS NOT SOMEBODY ELSE'S DEAD PUBLISH. The assets phase pushes to main
+    # before the cf-root phase runs, so any restart between them leaves main one source ahead. If the
+    # run now publishing carries a source that DESCENDS from the one main names, it will move both
+    # branches past the gap and close it - refusing it blocks the only run that can. What must still
+    # refuse is the other direction: main naming a source this run does not carry, because then this
+    # run would publish over work it never saw.
+    DIST_SRC=$(python3 -c 'import json,sys
+try:
+    print(json.load(open(sys.argv[1])).get("source_sha",""))
+except Exception:
+    print("")' "$DIST/build-id.json" 2>/dev/null || true)
+    if [ -n "$DIST_SRC" ] && git -C "$TREE" merge-base --is-ancestor "$MAIN_SRC" "$DIST_SRC" 2>/dev/null; then
+      echo "== two-branch guard: main names $MAIN_SRC and cf-root $CF_SRC; this run publishes $DIST_SRC, which descends from main's"
+      echo "   so this run supersedes the gap on both branches and closes it; continuing"
+    else
+      echo "STOPPED: main and cf-root disagree about the source they carry - main $MAIN_SRC, cf-root $CF_SRC, and this publish carries ${DIST_SRC:-an unnamed source}, which does not descend from main's." >&2
+      echo "  A previous publish reached one branch and not the other, and this run would publish over work it never saw." >&2
+      exit 1
+    fi
   else
     echo "== two-branch guard: main and cf-root both name source $MAIN_SRC"
   fi
