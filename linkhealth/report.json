@@ -1,33 +1,36 @@
 {
- "alive": 45,
- "budget": 95.0,
+ "alive": 101,
+ "budget": 100.0,
  "by_feed": {
   "jobs": {
-   "alive": 45,
-   "checked": 155,
-   "dead": 1,
+   "alive": 101,
+   "checked": 203,
+   "dead": 5,
    "flagged": 0,
    "removed": 0,
-   "unknown": 109
+   "unknown": 97
   }
  },
- "checked": 155,
- "dead": 1,
+ "checked": 203,
+ "confirmed_alive": 0,
+ "dead": 5,
  "dry_run": false,
- "due": 5509,
+ "due": 2409,
  "errors": 0,
  "feeds": [
   "jobs"
  ],
- "finished_at": "2026-12-08T09:49:21+00:00",
+ "finished_at": "2026-12-18T01:34:47+00:00",
  "flagged": 0,
  "flags": [],
- "records_in_feeds": 5510,
+ "records_in_feeds": 3028,
  "removals": [],
  "removed": 0,
- "seconds": 105.5,
- "started_at": "2026-12-08T09:47:36+00:00",
- "strikes": 1,
- "unchecked": 5354,
- "unknown": 109
+ "seconds": 102.8,
+ "started_at": "2026-12-18T01:33:04+00:00",
+ "strikes": 5,
+ "throttled": 0,
+ "throttled_hosts": [],
+ "unchecked": 2206,
+ "unknown": 97
 }
