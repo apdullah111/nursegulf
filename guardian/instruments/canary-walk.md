@@ -88,6 +88,24 @@ a wrong pick is labelled, and that the rationale is present. It is not a perform
    filing it, and treat a visual difference from the previous walk as a finding with the same standing
    as a wrong label: name the route, the build, the minute and what changed on screen.
 
+   Two limits of that witness, both measured on 18 Dec 2026 and both worth having in front of you before
+   you write a screenshot up as a defect.
+
+   - **A screenshot cannot tell a focused control from a styled one.** The account chip was photographed
+     at 16:52:04Z as "CTCanary" inside a rounded bordered box, and the measurement five minutes later
+     found border 0px, radius 99px, flex gap 8px and the initials element 26x26 with no border on BOTH
+     hosts - identical geometry, different strings. The box was the focus ring: focused, the chip draws
+     outline 3px solid plus a box-shadow ring of 3px. So when a shot suggests a styling difference,
+     measure the box model before writing it up, and say which element was focused at capture.
+   - **The thing that looks like spacing may not be spacing.** The nav has display flex, gap 0px between
+     its item boxes, and takes all its visual separation from each item's own padding - the same on both
+     hosts. What made it read as one run of jammed words at 15:47Z and 15:48Z was the UNDERLINE, not the
+     gap. The property to assert is text-decoration-line: none on the nav items, not a spacing check,
+     because the spacing has never been the difference.
+
+   And when you assert on the header, wait for the element: the chip took about 20 seconds to hydrate on
+   pages.dev after navigation on 18 Dec, and two reads found no chip at all before it appeared.
+
 ## Signing in from the vault
 
 - Acquire a lease on a config that saves cookies, so the session survives the lease:
