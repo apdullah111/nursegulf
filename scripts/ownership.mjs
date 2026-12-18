@@ -99,6 +99,20 @@ const main = () => {
   if (argv.includes('--check')) {
     const rows = read();
     const dirs = rows.filter((r) => r.dir).map((r) => r.path);
+    // Which paths the publisher carries in an EXPLICIT block. This is read from the publisher itself
+    // rather than from a role in this file, because a role is a claim and the block is the mechanism:
+    // on 18 December the first version of this check wanted a `carry-script` role, and the build's own
+    // check-ownership.mjs refused it for naming a role no publisher consumes - correctly, since the
+    // role would have been a comment wearing a field's clothes. A `for f in a b c; do` loop in
+    // publish-cfroot.sh is the thing that actually copies those files and stops on a mismatch.
+    let explicitCarry = [];
+    try {
+      const pub = fs.readFileSync('deploy/publishers/publish-cfroot.sh', 'utf8');
+      for (const m of pub.matchAll(/^for f in ([^;]+); do$/gm)) {
+        explicitCarry = explicitCarry.concat(m[1].trim().split(/\s+/));
+      }
+    } catch { /* the publisher is not in this tree; nothing to exempt */ }
+    const carriedByScript = (p) => explicitCarry.some((c) => c === p || (c.endsWith('*') && p.startsWith(c.slice(0, -1))));
     const shadowed = [];
     for (const row of rows) {
       if (row.dir) continue;
@@ -112,8 +126,8 @@ const main = () => {
       const carried = row.roles.some((r) => r === 'carry' || r === 'carry!' || r === 'carry?');
       const claims = row.roles.filter((r) => r === 'mirror');
       if (!claims.length || carried) continue;
-      if (row.roles.includes('carry-script')) continue;
-      shadowed.push(`${row.path}: claims ${claims.join(',')} but the dir rule "${hit}" excludes it at any depth - mark it carry-script if the publisher carries it in an explicit block`);
+      if (carriedByScript(row.path)) continue;
+      shadowed.push(`${row.path}: claims ${claims.join(',')} but the dir rule "${hit}" excludes it at any depth, and no explicit carry block in publish-cfroot.sh names it`);
     }
     for (const line of shadowed) console.log('ownership: shadowed ' + line);
     console.log(`ownership: ${shadowed.length} shadowed row(s) of ${rows.length}`);

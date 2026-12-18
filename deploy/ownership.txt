@@ -8,10 +8,6 @@
 # stopped because a comparison read identical bytes copied by a later commit as "newer".
 #
 # roles:
-#   carry-script  the publish carries this path in an EXPLICIT block in the publisher, not by the
-#            generic sync or carry step - because a dir rule above excludes its path. Required on a
-#            mirror row inside an excluded directory name; scripts/ownership.mjs --check enforces it,
-#            because a row that names a mechanism which cannot reach the path is worse than no row.
 #   mirror   the copies on both branches must be byte-identical, and direction names the winner.
 #            A BUILT PAGE CAN NEVER BE A MIRROR: pages.dev builds at base '/' and github.io at
 #            '/nursegulf/', so every line carrying an asset path differs between the two copies of
@@ -69,19 +65,20 @@ documents                              main    protect,dir
 # starts `for f in documents/build.py public/documents/build.py`). The mirror role stays because it is
 # the direction and check-mirror-copies compares the pair; `carry-script` says the mechanism, so the
 # row is not a claim about a step that excludes it.
-documents/build.py                     source  mirror,carry-script
+documents/build.py                     source  mirror
 # the served copy of the same program: vite copies public/ into dist, and the publish rsyncs dist
 # over the deploy tree, so this copy is what actually reached main. Same owner, same bytes.
-public/documents/build.py              source  mirror,carry-script
+public/documents/build.py              source  mirror
 cv                                     main    protect,dir
 diplomas                               main    protect,dir
 # The same url on both hosts: github.io serves main's root, where the bot's own scholarships/refresh.py
 # is the copy it runs; pages.dev serves public/, so this copy is what makes /scholarships/refresh.py
 # exist there at all. It is NOT the copy anything executes - the bot runs the top-level one - so source
-# owns it, and the publish carries it in the same explicit block as the documents pair. Until 18
+# owns it, and the publish carries it in the same explicit block as the documents pair (checked by
+# scripts/ownership.mjs --check, which reads that block). Until 18
 # December the row named main, a side that does not have the path, and the two hosts served different
 # bytes (f2099660eb796093 vs f148f81538901bee).
-public/scholarships/refresh.py         source  mirror,carry-script
+public/scholarships/refresh.py         source  mirror
 .github/workflows/smoke.yml            source  mirror
 package.json                           source  mirror
 package-lock.json                      source  mirror
