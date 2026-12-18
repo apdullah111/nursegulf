@@ -32,8 +32,13 @@ export const DESTINATIONS: Destination[] = [
   // three nursing items cite. If it moves, both break: the note here and those citations.
   { code: 'BH', name: 'Bahrain', route: 'NHRA licence', documented: false,
     note: 'This site has no guide to Bahrain registration yet, so what the NHRA requires is not scored here. Everything else is scored against what the Bahrain postings in the feed actually ask for.' },
+  // Oman has postings in the feed and no requirement set, so the page says two things under this
+  // note: that the postings cannot be ranked, and that no readable posting text is held. The note
+  // used to end "Everything else is scored against what the Oman postings in the feed actually ask
+  // for", which is false twice over in that state - nothing is scored against them - and it printed
+  // directly above those two lines. A note may only claim scoring the page is actually doing.
   { code: 'OM', name: 'Oman', route: 'Ministry of Health licence', documented: false,
-    note: 'This site has no guide to Oman registration yet, so what the Ministry of Health requires is not scored here. Everything else is scored against what the Oman postings in the feed actually ask for.' },
+    note: 'This site has no guide to Oman registration yet, so what the Ministry of Health requires is not scored here.' },
   { code: 'JO', name: 'Jordan', route: 'Jordanian Nursing Council registration', documented: false,
     note: 'This site has no guide to Jordan registration yet, so what the Jordanian Nursing Council requires is not scored here. Everything else is scored against what the Jordan postings in the feed actually ask for.' },
   { code: 'LB', name: 'Lebanon', route: 'Ministry of Public Health licence', documented: false,
@@ -52,7 +57,10 @@ export const DESTINATIONS: Destination[] = [
   { code: 'IE', name: 'Ireland', route: 'NMBI registration', documented: false,
     note: 'This site has no guide to Irish registration yet, so what the NMBI requires is not scored here. Everything else is scored against what the Irish postings in the feed actually ask for.' },
   { code: 'SG', name: 'Singapore', route: 'Singapore Nursing Board registration', documented: false,
-    note: 'This site has no guide to Singapore registration yet, so what the Singapore Nursing Board requires is not scored here. Everything else is scored against what the Singapore postings in the feed actually ask for.' },
+    // Singapore has neither a set nor postings, so the trailing scoring sentence would be dormant
+    // rather than wrong today - and it becomes wrong the moment Singapore gets a posting. A sentence
+    // that is only true while a country stays empty is not a true sentence.
+    note: 'This site has no guide to Singapore registration yet, so what the Singapore Nursing Board requires is not scored here.' },
   // Germany has the most postings of any country outside the Gulf, and it has no requirement set
   // because the data for one does not exist in our own feed. The German rows we hold are the
   // duties paragraph and nothing else (about 158 characters, Vivantes' "Ihre Aufgaben"), and
