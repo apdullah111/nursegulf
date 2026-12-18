@@ -1054,6 +1054,12 @@ body.exam-live .ng-auth-user{display:none !important}
    so a crawler and a reader without JavaScript have a route between the twelve section pages. It
    lives inside #root and React replaces it on mount, so it is styled for the second before the
    bundle lands and for the reader who never gets the bundle. Tokens only, no new scale. */
+/* The section links in the footer. Plain, visible text links with a real colour: they are the crawl
+   path to the sections and the drug library, and a link a reader cannot see is not a link. */
+.foot-nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 0}
+.foot-nav a{font:500 var(--fs-small)/1.2 var(--ff-body);color:var(--ink-2);text-decoration:none}
+.foot-nav a:hover{color:var(--ink);text-decoration:underline}
+
 .ng-snav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
 .ng-snav a{font:500 var(--fs-small)/1.2 var(--ff-body);color:var(--ink-2);text-decoration:none;
   border:1px solid var(--line);border-radius:var(--r-pill);padding:5px 11px;background:var(--surface-2)}
