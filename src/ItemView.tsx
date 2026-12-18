@@ -3,6 +3,10 @@ import { InHouseNote, PracticeCredit, practiceCreditOf } from './practiceCredit'
 import { Answer, Item, bowtieBuckets, bowtieColumns, hasSession, highlightAsked, isCorrect, keyAuthRefused, matrixColumns, matrixRows } from './bank';
 import { useItemKeys } from './keys';
 
+/* How long the key may be missing before the page says so. Long enough that a slow-but-working load
+   never shows it, short enough that a genuinely failed request is not silent. */
+const KEY_NOTICE_AFTER_MS = 4000;
+
 type Props = {
   item: Item;
   answer: Answer;
@@ -170,7 +174,26 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
   /* The notice exists for a session whose key genuinely did not arrive. Signed out there is no key
      to arrive and the page already says answering needs an account, so the same sentence there
      describes a lost parcel nobody posted. */
-  const keyNotice = keyMissing && !hideKeyNotice && hasSession() && !keyAuthRefused() ? (
+  /* THE APOLOGY IS NOT A LOADING STATE, SO IT MUST NOT APPEAR WHILE THE PAGE IS STILL LOADING. The key
+     is fetched per item from the account database, and until it lands keyMissing is true - which is the
+     same condition as a key that never arrives. On a fast link with everything cached the sentence was
+     present at first paint and gone by ~1s on three cold loads; on mobile data the bytes that must
+     arrive before the key request can even start are a quarter of a megabyte, so a student on a slow
+     connection reads "the answer key for this question did not arrive, so it is not graded" on every
+     question they open. That sentence is right and specific for the case it was written for, and wrong
+     for the case it was landing in.
+     So the paint order is unchanged and the sentence waits: four seconds after the key is found missing
+     it appears, and a normal load - where the key arrives in 189-731ms - never shows it at all. Not
+     "hold the question until the key resolves" (that trades a wrong message for a blank screen on
+     exactly the connections where the student gives up) and not "disable the options" (a student who
+     picks before the key lands has still picked, and grading happens when the key arrives). */
+  const [keyNoticeDue, setKeyNoticeDue] = useState(false);
+  useEffect(() => {
+    if (!keyMissing) { setKeyNoticeDue(false); return; }
+    const t = setTimeout(() => setKeyNoticeDue(true), KEY_NOTICE_AFTER_MS);
+    return () => clearTimeout(t);
+  }, [keyMissing]);
+  const keyNotice = keyMissing && keyNoticeDue && !hideKeyNotice && hasSession() && !keyAuthRefused() ? (
     <p className="iv-note iv-nokey">The answer key for this question did not arrive, so it is not graded. This is not your answer being marked wrong.</p>
   ) : null;
   // Any item whose answer is a set keeps its own list. This used to name only sata and bowtie, so a
