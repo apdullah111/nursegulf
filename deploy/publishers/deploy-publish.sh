@@ -28,13 +28,31 @@ SRC_TREE=$(cd "$(dirname "$DIST")" && pwd) || { echo "STOPPED: cannot resolve th
 # hand, which is not a detection method. So the phase is written down as it happens, and a run that starts
 # while that record exists refuses instead of discovering it three phases in.
 PUB_STATE=/downloads/.publish-state
+# THE RECORD BELONGS TO A RUN, NOT TO THE FILE. On 18 December this guard refused a publish twice for a
+# record its own parent process had written. A rejected push makes the publisher rebase and restart
+# itself ("restarting so the gates re-run"), and the restarted process could not tell its own record
+# from a dead run's, so every rejected push after the assets phase ended in a stop that blamed "a
+# previous publish" when it was this one.
+# So the record carries a run id and a restart carries it through: a live run may resume itself, a dead
+# run still blocks. A record written before this change carries no run id, which is not this run's, so
+# it still blocks - absence is not agreement here either.
+PUB_RUN_ID=${PUBLISH_RUN_ID:-$(date -u +%s)-$$}
+export PUB_RUN_ID
 if [ -f "$PUB_STATE" ]; then
-  echo "STOPPED: a previous publish did not finish. $PUB_STATE says:" >&2
-  sed 's/^/  /' "$PUB_STATE" >&2 || true
-  echo "  Reconcile what it names and remove that file before publishing again." >&2
-  exit 1
+  REC_RUN=$(sed -n 's/.*run=\([A-Za-z0-9-]*\).*/\1/p' "$PUB_STATE" 2>/dev/null | head -1)
+  if [ -n "$REC_RUN" ] && [ "$REC_RUN" = "$PUB_RUN_ID" ]; then
+    echo "== resuming this publish (run $PUB_RUN_ID): the record on disk is this run's own, written before the restart"
+  else
+    echo "STOPPED: a previous publish did not finish. $PUB_STATE says:" >&2
+    sed 's/^/  /' "$PUB_STATE" >&2 || true
+    if [ -z "$REC_RUN" ]; then
+      echo "  (that record names no run id, so it belongs to a publisher older than this one and cannot be resumed)" >&2
+    fi
+    echo "  Reconcile what it names and remove that file before publishing again." >&2
+    exit 1
+  fi
 fi
-printf 'phase=started at=%s source=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" > "$PUB_STATE"
+printf 'phase=started at=%s source=%s run=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" "$PUB_RUN_ID" > "$PUB_STATE"
 
 # THE FILE ABOVE IS A CONVENIENCE; THE BRANCHES ARE THE RECORD. A marker in a working directory does not survive a
 # sandbox reset - this session has started twice from saved files with background processes gone - and the failure
@@ -100,7 +118,7 @@ if [ "$PUB_FETCH_OK" = "1" ]; then
 fi
 # The trap writes only while the record still exists: the completion block removes it, and a trap that
 # recreated it on the way out would block every publish after a successful one.
-trap '[ -f "$PUB_STATE" ] && printf "phase=aborted at=%s source=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" > "$PUB_STATE"' EXIT
+trap '[ -f "$PUB_STATE" ] && printf "phase=aborted at=%s source=%s run=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" "$PUB_RUN_ID" > "$PUB_STATE"' EXIT
 URL=git@github.com:apdullah111/nursegulf.git
 
 # One publish at a time. A second invocation exits with a clear line rather than racing the first:
@@ -197,7 +215,9 @@ push_main() {
   git fetch -q "$URL" main || { echo "STOPPED: could not fetch main after a rejected $what push." >&2; return 1; }
   git rebase FETCH_HEAD || { echo "STOPPED: could not rebase the deploy tree onto main; nothing pushed." >&2; return 1; }
   exec 9>&-
-  PUBLISH_ATTEMPT=$((ATTEMPT + 1)) exec bash "$0" "$DIST" "$TREE" "$MSG"
+  # The run id is what lets the restarted process recognise its own record and resume instead of
+  # refusing itself. Without it this exec was a dead end for any publish whose push was rejected.
+  PUBLISH_RUN_ID=$PUB_RUN_ID PUBLISH_ATTEMPT=$((ATTEMPT + 1)) exec bash "$0" "$DIST" "$TREE" "$MSG"
   return 1
 }
 SITE=https://apdullah111.github.io/nursegulf
@@ -1086,7 +1106,7 @@ else
     exit "$commit_status"
   fi
   push_main assets || { echo "STOPPED: the assets push failed." >&2; exit 1; }
-  printf 'phase=assets at=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$PUB_STATE"
+  printf 'phase=assets at=%s run=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$PUB_RUN_ID" > "$PUB_STATE"
   echo "PUBLISHED (assets): $(git log --oneline -1)"
 fi
 
@@ -1166,7 +1186,7 @@ else
     exit "$commit_status"
   fi
   push_main pages || { echo "STOPPED: the pages push failed." >&2; exit 1; }
-  printf 'phase=pages at=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$PUB_STATE"
+  printf 'phase=pages at=%s run=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$PUB_RUN_ID" > "$PUB_STATE"
   echo "PUBLISHED (pages): $(git log --oneline -1)"
 fi
 
@@ -1204,7 +1224,7 @@ fi
 if [ "${SKIP_CFROOT:-0}" = "1" ]; then
   echo "== phase 3: skipped by SKIP_CFROOT"
 else
-  printf "phase=cfroot at=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$PUB_STATE"
+  printf "phase=cfroot at=%s run=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$PUB_RUN_ID" > "$PUB_STATE"
   export CFROOT_LOG="${CFROOT_LOG:-/tmp/publish-cfroot.log}"
   # npm ci is the command Cloudflare runs, and it refuses a tree whose package.json and lock disagree.
   # On 15 December cf-root's lock was missing axe-core@4.14.1 and every pages.dev build from 19:13Z
