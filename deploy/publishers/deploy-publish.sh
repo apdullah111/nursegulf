@@ -82,9 +82,13 @@ fi
 # deploy-source.json IS committed to both branches - the publisher carries it into cf-root on every
 # publish, and cf-root's own log line says so - so that is the witness, with build-id.json read first
 # where it exists because it is the more specific record.
+# THE RECORD IS NOT AT THE SAME PATH ON BOTH BRANCHES, and a guard that assumes one path refuses a good
+# branch. main carries build-id.json and deploy-source.json at the root; cf-root carries the record at
+# public/deploy-source.json, because cf-root's site root is public/. Found by reading the two trees
+# after the first version of this fix, before it was published: it would have refused every publish.
 read_branch_source() {
   ref=$1
-  for path in build-id.json deploy-source.json; do
+  for path in build-id.json deploy-source.json public/deploy-source.json; do
     v=$(git -C "$TREE" show "$ref:$path" 2>/dev/null | python3 -c '
 import json, sys
 d = json.load(sys.stdin)
@@ -103,8 +107,8 @@ if [ "$PUB_FETCH_OK" = "1" ]; then
   CF_SRC=$(read_branch_source refs/remotes/pubcheck/cf-root || true)
   if [ -z "$MAIN_SRC" ] || [ -z "$CF_SRC" ]; then
     echo "STOPPED: a branch carries no record of the source it was built from, so main and cf-root cannot be compared." >&2
-    [ -z "$MAIN_SRC" ] && echo "  main:    neither build-id.json nor deploy-source.json on refs/remotes/pubcheck/main names a source" >&2
-    [ -z "$CF_SRC" ] && echo "  cf-root: neither build-id.json nor deploy-source.json on refs/remotes/pubcheck/cf-root names a source" >&2
+    [ -z "$MAIN_SRC" ] && echo "  main:    none of build-id.json, deploy-source.json or public/deploy-source.json on refs/remotes/pubcheck/main names a source" >&2
+    [ -z "$CF_SRC" ] && echo "  cf-root: none of build-id.json, deploy-source.json or public/deploy-source.json on refs/remotes/pubcheck/cf-root names a source" >&2
     echo "  Absence is not agreement: the branches were fetched and this is what they carry. Reconcile the branch that is missing its record, then publish." >&2
     exit 1
   elif [ "$MAIN_SRC" != "$CF_SRC" ]; then
