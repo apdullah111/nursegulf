@@ -61,6 +61,20 @@ function staticNav(current: string) {
         {/* The official forms mirror is the thing a candidate needs next after a pathway page, so it
             sits with its siblings in this row rather than only in the footer. */}
         {link(`${BASE}forms/`, 'Official forms', 'forms')}
+        {/* THE SECTIONS, AND ONE OF THEM IS THE WHOLE POINT. /drugs/ is 139 pages whose only inbound
+            link on this site was an anchor inside a panel that JavaScript renders, so a crawler saw
+            nothing. These are the same destinations the app's More panel offers, written into the
+            file at build time: a reader with scripts off gets onward links, and a crawler gets the
+            library in one hop from every prerendered page. */}
+        {link(`${BASE}documents/`, 'Documents', 'documents')}
+        {link(`${BASE}books/`, 'Books', 'books')}
+        {link(`${BASE}interview/`, 'Interview bank', 'interview')}
+        {link(`${BASE}jobs/`, 'Jobs', 'jobs')}
+        {link(`${BASE}scholarships/`, 'Scholarships', 'scholarships')}
+        {link(`${BASE}cv/`, 'CV check', 'cv')}
+        {link(`${BASE}sim/`, 'ICU simulator', 'sim')}
+        {link(`${BASE}drugs/`, 'ICU drug library', 'drugs')}
+        {link(`${BASE}credits/`, 'Credits', 'credits')}
       </span>
     </nav>
   );
@@ -136,7 +150,11 @@ export function renderRoute(id: string, summary?: any): string | null {
 }
 
 function routeBody(id: string, summary?: any): string | null {
-  if (id === 'home') return home(summary);
+  /* The landing page carried NO static nav at all - its prerendered HTML was the hero and nothing
+     else, which is why a crawler could follow 21 hrefs from the front page and reach 15 pages. The
+     same nav the pathway pages use is prepended here, so the sections (and the drug library behind
+     one of them) are one hop from the front door. */
+  if (id === 'home') return staticNav('home') + home(summary);
   /* The catalogue's three tabs render from feeds. Their rows are seeded by setCatalogueFeeds, so
      this is the same component with the same data the client gets on its first render. */
   if (id === 'courses' || id === 'events') {
