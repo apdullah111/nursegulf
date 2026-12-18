@@ -23,6 +23,11 @@
 //   build_commit - CF_PAGES_COMMIT_SHA: the commit Cloudflare actually built. Empty on a local build,
 //                 and kept empty rather than filled with the local HEAD, because a local build has no
 //                 build commit and a plausible-looking value would be a different fact.
+//
+//                 A local build's stamp therefore cannot corroborate against any served host, and that
+//                 is correct: it was never served. Do not "fix" this later by putting a value here. A
+//                 local build that needs to name something needs a DIFFERENT FIELD, because this one
+//                 answers "which commit did Cloudflare build", and the answer for a local build is none.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
