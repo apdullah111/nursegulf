@@ -1,10 +1,10 @@
 {
- "built_at": "2026-12-18T01:36:33.795037Z",
+ "built_at": "2026-12-18T01:39:29.318105Z",
  "country": "US",
  "source": "advert pages on the employers' own boards",
  "full_text": false,
- "note": "1442 postings recorded for this country. 1442 were read from their own advert text and 1436 of those carry requirement items. 6 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
- "postings_with_items": 1436,
+ "note": "1445 postings recorded for this country. 1445 were read from their own advert text and 1439 of those carry requirement items. 6 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
+ "postings_with_items": 1439,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
@@ -966,6 +966,74 @@
     "sk_medication"
    ],
    "chars": 6908,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|nursing supervisor mott children s hospital operating room|ann arbor",
+   "posting_id": "us-michigan-med-54c5282d2d",
+   "id": "us-michigan-med-54c5282d2d",
+   "title": "NURSING SUPERVISOR (Mott Children's Hospital Operating Room)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/287014/nursing-supervisor-mott-childrens-hospital-operating-room",
+   "posted": "2026-12-16",
+   "spec": "theatre",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "edu_bsn",
+    "edu_diploma",
+    "edu_masters",
+    "cl_theatre",
+    "cl_paeds"
+   ],
+   "chars": 10358,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse university hospital micu medical intensive care unit|ann arbor",
+   "posting_id": "us-michigan-med-ce3e4d299d",
+   "id": "us-michigan-med-ce3e4d299d",
+   "title": "REGISTERED NURSE- University Hospital; MICU (Medical Intensive Care Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284565/registered-nurse-university-hospital-micu-medical-intensive-care-unit",
+   "posted": "2026-12-16",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nclex",
+    "cert_acls",
+    "edu_bsn",
+    "cl_icu",
+    "sk_ventilator",
+    "soft_shift"
+   ],
+   "chars": 6845,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "US|michigan medicine|registered nurse university hospital 7b acute medical telemetry unit|ann arbor",
+   "posting_id": "us-michigan-med-18e58ff218",
+   "id": "us-michigan-med-18e58ff218",
+   "title": "REGISTERED NURSE: University Hospital (7B Acute Medical Telemetry Unit)",
+   "employer": "Michigan Medicine",
+   "city": "Ann Arbor",
+   "url": "https://careers.umich.edu/job_detail/284568/registered-nurse-university-hospital-7b-acute-medical-telemetry-unit",
+   "posted": "2026-12-16",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nclex",
+    "edu_bsn",
+    "soft_shift"
+   ],
+   "chars": 6119,
    "text_source": "advert body",
    "cv_indexable": true
   },
