@@ -3,3 +3,9 @@
 # what the section chip says should land on the section, not on our 404.
 /learn/maternal-child/   /learn/maternal_child/   301
 /learn/maternal-child    /learn/maternal_child/   301
+
+# THE GOOGLE VERIFICATION FILE MUST ANSWER AT ITS LITERAL PATH. Pages redirects /x.html to /x when a
+# file exists behind it, so the verification file 308s and Search Console cannot read it - it answers
+# 200 only on github.io, which is why the property verified there. A 200 rewrite for this one path is
+# the single thing to try; if the automatic redirect wins, the fallback is the meta-tag method.
+/google85fec6de9fe1ed19.html   /google85fec6de9fe1ed19.html   200
