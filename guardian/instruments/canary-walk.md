@@ -47,6 +47,21 @@ a wrong pick is labelled, and that the rationale is present. It is not a perform
    after the first pages.dev walk the account held exactly two answers: gulf-0014 (wrong, pick 0) and
    the DKA fluid-resuscitation item (wrong, pick 3).
 
+5. **One account per lane, and one writer at a time.** The canary's state is only known if exactly one
+   writer holds it. On 18 Dec the latency lane signed into this account on config-b for its census while
+   a tab on config-c was still signed in, so the progress row moved at 15:06:11Z carrying an answer
+   (gulf-1670) that no walk of ours had put there. The reset removed it through the app's own save path
+   and left three answers - gulf-0003, gulf-0005, gulf-0014. Two consequences, and both are properties of
+   the thing being measured rather than of that day:
+
+   - **A row that has been through two writers is no longer a known state.** Read storage first and say
+     what it holds before trusting a walk's result. If the row moves without a walk of yours behind it,
+     that is a finding about who else is using the account, not about the site.
+   - **A tab left open with a stale store can overwrite the account it was only supposed to read.** After
+     a reset, reload before the next save or walk: a tab holding four answers in memory pushes the fourth
+     back on its next write, and the row then looks wrong for a reason that is not a site fault. When
+     four answers appear after a reset, read the tab's store before concluding anything about the account.
+
 ## Signing in from the vault
 
 - Acquire a lease on a config that saves cookies, so the session survives the lease:
