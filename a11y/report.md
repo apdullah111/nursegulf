@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-18T13:58:40.181Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-18T14:30:52.308Z
 
 Pages audited: **248** (failed to load: 0)
 
@@ -43,4 +43,5 @@ Pages audited: **248** (failed to load: 0)
 
 ## What the sweep could not reach
 
-every audited element was revealed before sampling
+10 element(s) on 1 page(s) were still unrevealed at sampling time and were excluded from the contrast count.
+- https://nursegulf.pages.dev/scholarships/
