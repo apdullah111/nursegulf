@@ -100,6 +100,32 @@ async function auditPage(browser, url) {
     row.sweep = passes;
     // freeze CSS animation/transition so axe samples final-state colours, not mid-fade
     await page.addStyleTag({ content: '*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important;}' });
+    /* WAIT FOR THE REVEAL TO FINISH, AND SAY HOW LONG IT TOOK. The scroll-reveal animates containers to
+       opacity 1 and this audit samples whatever opacity it finds: a card caught mid-fade is a WRONG
+       NUMBER rather than a missing one, and the record cannot tell a slow fade from a page that never
+       reveals. On 18 December two sweeps three minutes apart recorded 17 unrevealed containers and then
+       0 on unchanged content - and the 17 could not be reproduced afterwards on the current build, so
+       the number itself is the only thing that will ever explain the next swing. Poll the containers
+       until they are all opaque, record the wait, and record what is left when the wait runs out. The
+       timeout is EVIDENCE, not a pass: a container that never reveals is a real defect and is named. */
+    const revealStart = Date.now();
+    const REVEAL_TIMEOUT = 5000;
+    let dimNow = 0;
+    for (;;) {
+      dimNow = await page.evaluate(() => {
+        let n = 0;
+        for (const el of document.querySelectorAll('[data-rv]')) {
+          const o = parseFloat(getComputedStyle(el).opacity);
+          if (Number.isFinite(o) && o < 0.95) n++;
+        }
+        return n;
+      });
+      if (dimNow === 0 || Date.now() - revealStart >= REVEAL_TIMEOUT) break;
+      await new Promise(r => setTimeout(r, 100));
+    }
+    row.revealWaitMs = Date.now() - revealStart;
+    row.revealDimAtSample = dimNow;
+    console.log(`a11y: ${url} revealed after ${(row.revealWaitMs / 1000).toFixed(2)}s` + (dimNow ? ` - ${dimNow} container(s) STILL below 0.95 opacity at the ${(REVEAL_TIMEOUT / 1000).toFixed(1)}s timeout` : ''));
     await new Promise(r => setTimeout(r, SETTLE));
     await page.evaluate(AXE_SRC);
     const runOpts = { resultTypes: ['violations', 'incomplete'], reporter: 'v2' };

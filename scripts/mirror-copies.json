@@ -79,7 +79,7 @@
    "paths": [
     ".github/workflows/a11y.yml"
    ],
-   "sha256": "d2deea97c242d1bfd0f938526c0663d7ab2dd4195a747c179df1a1641f284969",
+   "sha256": "b6f917cfed1ac88e23531c7c963d8d04d7f515b1d5fcc3b588c845adb743ef73",
    "authoritative": "source",
    "authoritative_why": "source is authoritative here, which is the reverse of feeds-refresh.yml and forms-recheck.yml: those are authored on main because their scheduled trigger reads the default branch, while this workflow's working trigger is a push on source and its cron backstop is dead in this repository - a main copy carrying only cron describes a run that never happens. Do not assume all workflow files go the same way."
   },
@@ -98,7 +98,7 @@
    "paths": [
     "scripts/dispatch-documents-floor.sh"
    ],
-   "sha256": "d08edd8f290eec0cb9fa45f60c40b20c29cce59b044c5d645e73864cc36ee2db",
+   "sha256": "9cf58ee43009b69a91cdd3a144e4ceba0a5152516e237e496b0c22e412b05298",
    "authoritative": "main",
    "authoritative_why": "same shape as the forms floor: floors.yml runs main's copy, source carries a copy at the same path, and nothing compared them until 15 December."
   },
