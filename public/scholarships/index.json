@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T05:47:14+00:00",
+  "generated_at": "2026-12-18T09:13:29+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -1580,14 +1580,14 @@
       "last_checked": "2026-12-18",
       "deadline_source": "https://nmu.edu.eg/ar/students/scholarships",
       "deadline_quote": null,
-      "check_status": "unreachable",
+      "check_status": "no_date",
       "stage": "bachelor",
       "stage_quote": "منح الطلبة المقبولين بالجامعة خلال عامهم الدراسي الأول 2025 – 2026",
       "stage_source": "https://nmu.edu.eg/ar/students/scholarships",
       "stage_state": "stated",
       "stage_checked": "2026-12-09",
       "hand_note": "Read 2026-12-09. The page does not name which faculties the rules cover; its own wording is the phrase students accepted at the university. The university has a Faculty of Nursing, so a nursing student is inside the page's own scope. No date is attached to any scholarship on the page, so the card shows none.",
-      "check_note": "URLError",
+      "check_note": "",
       "link_state": "live",
       "link_checked": "2026-12-18",
       "link_dead_url": null,
@@ -2035,28 +2035,28 @@
     }
   ],
   "sweep": {
-    "at": "2026-12-18T05:47:14+00:00",
+    "at": "2026-12-18T09:13:29+00:00",
     "entries": 43,
     "verified": 19,
-    "no_date": 14,
+    "no_date": 15,
     "blocked": 6,
-    "unreachable": 3,
+    "unreachable": 2,
     "unparsed": 1,
     "date_mismatch": 0,
     "quote_missing": 0,
-    "unverified": 10,
+    "unverified": 9,
     "held_out_unfunded": 15,
     "stale": 8,
     "by": "feeds refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-18T04:12:48+00:00",
+      "at": "2026-12-18T05:47:14+00:00",
       "verified": 19,
-      "no_date": 15,
+      "no_date": 14,
       "blocked": 6,
-      "unreachable": 2,
+      "unreachable": 3,
       "unparsed": 1,
-      "unverified": 9
+      "unverified": 10
     }
   },
   "written_by": "feeds-refresh.yml (refresh-scholarships job)"
