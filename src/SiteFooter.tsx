@@ -45,6 +45,13 @@ export function SiteFooter() {
             it keeps the top of the page identical between the static markup and the app. /drugs/ is the
             one that matters: 139 pages whose only inbound link was inside a JavaScript-rendered panel. */}
         <nav className="foot-nav" aria-label="Sections">
+          {/* Pathways and the forms mirror were reachable from the home page only through the top nav, so
+              moving that nav to the footer dropped them off the front door's crawl graph - measured: the
+              served home page went from 35 distinct internal hrefs to 29, and these two were among the
+              six that went. The four pathway pages hang off /pathways/, one hop further, which is where
+              a hub belongs. */}
+          <a href={`${BASE}pathways/`}>Pathways</a>
+          <a href={`${BASE}forms/`}>Official forms</a>
           <a href={`${BASE}documents/`}>Documents</a>
           <a href={`${BASE}books/`}>Books</a>
           <a href={`${BASE}interview/`}>Interview bank</a>
