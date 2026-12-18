@@ -168,6 +168,38 @@ for base in HOSTS:
     tstate, tline = servedstamp.tree_verdict(t)
     rec = probe(base, tips.get(ref, (None, None)), srv, state, line)
     rec['tree_verdict'], rec['tree_line'] = tstate, tline
+    # THE WITNESS IS THE SERVED HTML, NOT THE STAMP (main, 18 Dec 15:50 Cairo). On github.io the stamp
+    # is written BEFORE the page follows it, so a build-id.json naming a commit is not evidence that the
+    # commit's HTML is being served. So every row now carries the page's own bytes: the sha256 of the
+    # served index.html, the same hash for the branch's committed index.html when there is one, and a
+    # verdict that says whether the two are the same page. The stamp is then only used to say which tree
+    # we were looking for.
+    page = {'page_sha256': srv.get('html_sha'), 'page_entry': srv.get('entry')}
+    try:
+        served_html = servedstamp.fetch(base + '/')
+        page['page_bytes'] = len(served_html)
+        page['page_hrefs'] = served_html.count(b'href="/')
+        page['page_has_pathways'] = b'Pathways' in served_html
+        page['page_has_forms'] = b'>Forms<' in served_html or b'Forms<' in served_html
+        page['page_has_auth'] = b'Analytics' in served_html
+    except Exception as e:
+        page['page_error'] = str(e)[:60]
+    tree_html = servedstamp.blob(REPO, ref, 'index.html') or servedstamp.blob(REPO, ref, 'public/index.html')
+    page['tree_html_sha256'] = servedstamp.sha(tree_html) if tree_html else None
+    if page.get('page_sha256') and page.get('tree_html_sha256'):
+        page['page_vs_tree'] = 'same' if page['page_sha256'] == page['tree_html_sha256'] else 'differs'
+    else:
+        page['page_vs_tree'] = 'uncomparable'
+    rec.update(page)
+    # name the state rather than leaving the next reader to derive it
+    if page['page_vs_tree'] == 'differs':
+        stamp_names_tree = bool(rec.get('source')) and rec.get('stamp_verdict') in ('CORROBORATED', 'BUILD-ID CORROBORATED')
+        rec['disagreement'] = 'stamp-leads-page' if stamp_names_tree else 'host-lags-tree'
+    elif rec.get('stamp_withheld'):
+        rec['disagreement'] = 'stamp-withheld-page-matches-tree'
+    print('  page : sha %s %s B | tree %s | %s%s' % (
+        str(page.get('page_sha256'))[:12], page.get('page_bytes'), str(page.get('tree_html_sha256'))[:12],
+        page.get('page_vs_tree'), (' -> ' + rec['disagreement']) if rec.get('disagreement') else ''))
     key = (rec.get('host'), rec.get('source'), rec.get('written_at'), rec.get('entry'))
     dupe = any((e.get('host'), e.get('source'), e.get('written_at'), e.get('entry')) == key for e in existing)
     print('deployledger: %-45s source %s written %s | entry %s %s | items %s | cases %s'
@@ -228,9 +260,10 @@ for base in HOSTS:
                       % (('%.0f' % gap) if gap is not None else 'unknown', prev.get('at'), prev.get('entry'),
                          MIN_PROMOTE_MINUTES))
         else:
-            print('  PROVISIONAL: one reading of a withheld stamp is not a finding. A second reading is due at %s; the '
-                  'same disagreement then makes it a STUCK PUBLISH, a consistent tree makes this row transient.'
-                  % rec.get('due_at'))
+            print('  PROVISIONAL: one reading of a withheld stamp is not a finding, and the page witness says %s. '
+                  'A second reading is due at %s; the same disagreement then makes it a STUCK PUBLISH, a consistent '
+                  'page makes this row transient.'
+                  % (rec.get('disagreement') or 'nothing yet', rec.get('due_at')))
     elif prev is not None and prev.get('stamp_withheld') and not prev.get('resolved'):
         prev['resolved'] = 'transient'
         prev['resolved_at'] = rec.get('at')
