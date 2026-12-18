@@ -37,7 +37,7 @@ on:
     paths-ignore:
       - 'state/liveness/**'
   schedule:
-    - cron: '43 * * * *'   # hourly, off the hour: GitHub delays or drops fires at the top of the hour
+    - cron: '*/10 * * * *'   # every ten minutes: the scheduler delivered 5 of 30 hourly fires on 17-18 Dec, so a ten-minute slot yields about one real fire an hour, and an inside-cadence decision does nothing
   workflow_dispatch:
 
 permissions:
