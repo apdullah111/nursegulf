@@ -150,6 +150,57 @@ jobs:
       # commit, on every successful run including one that changed nothing, because the heartbeat is
       # its own reason to commit. Its time is the provider's run timestamp, never the runner's clock;
       # if that cannot be read the step fails rather than stamping a lie. state/liveness/README.md.
+      # THE MIRROR NEVER SAW THIS SWEEP. documents-recheck.yml has carried its output to source and
+      # cf-root since the sweep existed; this workflow only ever committed to main, and the publisher
+      # is forbidden to touch forms/ (deploy/ownership.txt, forms/manifest.json and forms/state.json
+      # are `main carry!,protect`), so pages.dev kept whatever copy a publish last happened to leave
+      # there. On 19 December the primary page read "last sweep 18 Dec 2026, 23:46 UTC" and the mirror
+      # read 17:47, both of them honestly reporting the file each build was given. The fix is the
+      # carry, not the string: the same two locations documents writes, because the pages.dev build
+      # reads forms/ at the tree root while the source tree serves public/forms/.
+      - name: carry the sweep to source and cf-root
+        run: |
+          set -uo pipefail
+          carry() {  # carry <branch>
+            branch=$1
+            git fetch -q origin "$branch" || { echo "::error::could not fetch $branch"; return 1; }
+            rm -rf "/tmp/carry-$branch"
+            git worktree add --detach "/tmp/carry-$branch" "origin/$branch" >/dev/null 2>&1 || { echo "::error::could not make a worktree of $branch"; return 1; }
+            mkdir -p "/tmp/carry-$branch/forms"
+            # The sweep's output, never its code and never its working state. state.json and log.jsonl
+            # are the collector's own record - per-form etags and the change history - and build.py and
+            # ci.py belong to source, which is why the publisher's documents carry excludes them the
+            # same way. Carrying state.json here would put the collector's bookkeeping in a served tree
+            # and let a later run read it back as if it were its own.
+            rsync -a --exclude='*.py' --exclude='state.json' --exclude='log.jsonl' \
+                  --exclude='.gitignore' --exclude='RUNBOOK.md' forms/ "/tmp/carry-$branch/forms/"
+            # source serves public/forms/, so it needs both; cf-root's build reads forms/ at the root,
+            # and it has carried a root copy since before this step existed.
+            if [ "$branch" = "source" ]; then
+              mkdir -p "/tmp/carry-$branch/public/forms"
+              rsync -a --exclude='*.py' --exclude='state.json' --exclude='log.jsonl' \
+                    --exclude='.gitignore' --exclude='RUNBOOK.md' forms/ "/tmp/carry-$branch/public/forms/"
+            fi
+            local here; here=$(pwd)
+            cd "/tmp/carry-$branch" || return 1
+            git config user.name "nursegulf forms bot"
+            git config user.email "forms-bot@users.noreply.github.com"
+            git add -A
+            if git diff --cached --quiet; then echo "$branch: already carries this sweep"; cd "$here"; return 0; fi
+            git commit -q -m "forms: carry the sweep the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:$branch"; then echo "$branch carried: $(git rev-parse --short HEAD) (attempt $attempt)"; cd "$here"; return 0; fi
+              echo "$branch attempt $attempt rejected; re-fetching and rebasing"
+              git fetch -q origin "$branch" && git rebase "origin/$branch" || { echo "::error::rebase onto $branch failed"; cd "$here"; return 1; }
+              sleep $((attempt * 3))
+            done
+            echo "::error::push to $branch failed three times"
+            cd "$here"
+            return 1
+          }
+          carry source
+          carry cf-root
+
       - name: liveness stamp
         env:
           GH_TOKEN: ${{ github.token }}
