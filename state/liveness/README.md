@@ -82,3 +82,24 @@ therefore a refusal, not a silent pass.
 
 `jobs-carry.yml` and `smoke.yml` are push-triggered: they cannot stop being scheduled, and when they
 fail the red run is attached to the push that caused it. They have no cadence to judge.
+
+## What actually runs the collectors, as measured on 18 December 2026
+
+Four mechanisms exist that could keep `forms-recheck` and `documents-recheck` alive. One of them does.
+Written down because a reader who assumes the cron is doing it will misread every stamp below.
+
+| mechanism | state | evidence |
+| --- | --- | --- |
+| the collectors' own cron (`17 */4`, `23 */4` since this date) | **fires, but late** | their scheduled runs land 75-77 minutes after the slot, and slots are sometimes skipped entirely: `documents` 04:17Z slot produced a 05:34Z run, and the 08:17Z slot produced nothing |
+| `floors.yml` cron | **does not fire** | 7 schedule-triggered runs ever, newest 2026-12-17T23:52:52Z, none since a re-registration on 18 December. Every floors run that exists was started by a push from a collector |
+| the mutual supervision in each collector | **runs only when a collector runs** | forms checks documents and documents checks forms as their last step, so a collector that has stopped cannot notice its sibling. The sibling's slot may also fall just *before* the other's bound, which is how a five-hour blind spot appears |
+| an hourly task-agent check that runs the floor scripts | **this is the one that dispatches** | it reads both stamps, decides `inside-cadence` or stale by the floor's own rule, and dispatches a stale collector through the trigger push. On 18 December both collectors crossed a 300-minute bound within ten minutes of each other with every in-repo mechanism silent, and this check is what found them |
+
+**So the honest sentence is: the collectors are kept alive by an hourly check outside the repository, not
+by their cron, not by the floor, and not by the sibling check.** That is not a defect to be fixed with
+another workflow - it is the shape this host gives us, and the bound is sized for it: a crossed bound is
+noticed within an hour, which is what 300 minutes was for.
+
+If the hourly check ever stops, nothing in this repository will notice. The evidence for asking the owner
+for a token to drive dispatch from outside GitHub is real but it is not urgent: a second working mechanism
+would replace a working one, not rescue a broken one. Recorded so the decision is a decision.
