@@ -7,6 +7,17 @@ a wrong pick is labelled, and that the rationale is present. It is not a perform
 
 ## What has to be true before the walk means anything
 
+0. **New tab, then read the bundle name from the page, then click.** The bundle name in the page is the
+   only thing that settles which build a tab is running. A tab can hand you the PREVIOUS build even after
+   a fresh navigation with a cache-busting query string; a new tab in the same lease loaded the current
+   bundle immediately where the existing tab would not (deploy's finding, 18 Dec, and it applies here).
+   So: open a new tab for the walk, read the entry the page itself is running
+   (`execute-js` returning the `assets/index-*.js` the document references), and compare it with the
+   entry the served `index.html` names. If they differ, do not run the walk on that tab at all - a canary
+   pass reported from a tab on the previous build is a true statement about a page nobody is served.
+   This is the storage-first rule applied to a different layer: the witness is what the page is actually
+   running, not what the host would serve if asked again.
+
 1. **Storage first, then reload, then render.** The render is a proxy for the session and this page has
    already taught us what proxies are worth: a tab loaded before a sign-in shows "Sign in" while the key
    sits in storage. So read `localStorage.getItem('nursegulf-auth')`, reload, and only then believe the
