@@ -149,7 +149,7 @@ def committed(repo, ref):
     html = blob(repo, ref, root + 'index.html')
     stamp = _json(blob(repo, ref, root + 'deploy-source.json'))
     bid = _json(blob(repo, ref, root + 'build-id.json'))
-    base = {'ref': ref, 'tip': tip, 'root': root, 'stamp': stamp, 'build_id': bid}
+    base = {'ref': ref, 'tip': tip, 'root': root, 'repo': repo, 'stamp': stamp, 'build_id': bid}
     if not html or b'%BASE_URL%' in html:
         return dict(base, built=False, template=bool(html))
     entry = entry_of(html)
@@ -217,6 +217,36 @@ def build_id_verdict(srv, com, short=8):
     else:
         could_not.append('build-id source_sha against the branch deploy-source.json (%s carries no stamp)'
                          % where)
+    # 5. 18 Dec 2026, main's suggestion: the build record now carries build_commit, the commit the
+    # host built from. It separates a build made by a publish from a build made by a carry push -
+    # the case that produced the DISAGREES rows of 17 Dec - and it can fail two ways: the branch may
+    # not contain the commit at all, or the deploy-source committed AT that commit may name a
+    # different source than the build record does. A commit this shallow clone has not fetched is
+    # NOT a disagreement: fetch it first, and if it still cannot be read, say so as could-not-run.
+    bcommit = bid.get('build_commit')
+    repo = com.get('repo')
+    if bcommit and repo:
+        known = subprocess.run(['git', '-C', repo, 'cat-file', '-e', '%s^{commit}' % bcommit],
+                               capture_output=True)
+        if known.returncode != 0:
+            subprocess.run(['git', '-C', repo, 'fetch', '-q', '--depth=1', 'origin', bcommit],
+                           capture_output=True, timeout=120)
+            known = subprocess.run(['git', '-C', repo, 'cat-file', '-e', '%s^{commit}' % bcommit],
+                                   capture_output=True)
+        if known.returncode != 0:
+            could_not.append('build_commit %s against the branch (this clone does not have that'
+                             ' commit and could not fetch it)' % str(bcommit)[:12])
+        else:
+            cds = _json(blob(repo, bcommit, root + 'deploy-source.json')) or {}
+            if cds.get('source') and bsrc and cds['source'] != bsrc:
+                return 'DISAGREES', ('BUILD-ID MISMATCH: the build record names source %s but the'
+                                     ' commit it says it was built from (%s) carries deploy-source %s'
+                                     ' - the host built one source and stamped another'
+                                     % (str(bsrc)[:12], str(bcommit)[:12], str(cds['source'])[:12]))
+            ran.append('build_commit %s against the branch and the deploy-source committed at it'
+                       % str(bcommit)[:12])
+    else:
+        could_not.append('build_commit against the branch (the build record carries no build_commit)')
     if cbid.get('entry_sha256') and cs.get('source') and cbid.get('source_sha') == cs.get('source'):
         if not str(srv['entry_sha']).startswith(str(cbid['entry_sha256'])):
             return 'DISAGREES', ('BUILD-ID MISMATCH: the served chunk %s %s is not the entry the branch'
@@ -432,22 +462,49 @@ if __name__ == '__main__':
     real = blob
 
     def _forced(path, mutate):
+        # synthesize when the branch carries no such file at all: cf-root does not commit a
+        # public/build-id.json on every ref, and a control that silently does nothing because the
+        # real file is absent is a control that proves nothing (18 Dec).
         def b(r, ref, p):
             raw = real(r, ref, p)
-            if p == path and raw:
-                d = json.loads(raw)
-                mutate(d)
-                return json.dumps(d).encode()
-            return raw
+            if p != path:
+                return raw
+            d = json.loads(raw) if raw else {}
+            mutate(d)
+            return json.dumps(d).encode()
         return b
 
     forced = (
         ('branch-stamp-moved   ', root + 'deploy-source.json',
          lambda d: d.__setitem__('source', 'f' * 40), 'DISAGREES'),
+        # comparison 4 only runs when the branch's build record names the source the branch stamp
+        # names, so this control makes the record coherent first and then moves its bytes: a
+        # control that forces an input the live comparison would skip proves nothing (18 Dec).
         ('branch-bytes-moved   ', root + 'build-id.json',
-         lambda d: d.__setitem__('entry_sha256', 'deadbeef' * 8), 'DISAGREES'),
+         lambda d: (d.__setitem__('source_sha', (comp.get('stamp') or {}).get('source')),
+                    d.__setitem__('entry_sha256', 'deadbeef' * 8)), 'DISAGREES'),
         ('no-build-record      ', None, None, 'UNCORROBORATED'),
     )
+    # 18 Dec: the build_commit comparison must be seen failing too, so a build record that names a
+    # source the commit it was built from does not carry is shown as DISAGREES on the live bytes.
+    bc = (srvp.get('build_id') or {}).get('build_commit')
+
+    def _forced_commit(commit):
+        def b(r, ref, p):
+            raw = real(r, ref, p)
+            if ref == commit and p.endswith('deploy-source.json') and raw:
+                d = json.loads(raw)
+                d['source'] = 'f' * 40
+                return json.dumps(d).encode()
+            return raw
+        return b
+
+    if bc:
+        globals()['blob'] = _forced_commit(bc)
+        st, line = verdict(srvp, committed(repo, 'origin/cf-root'))
+        globals()['blob'] = real
+        print('  build-commit-moved    %s - %s' % (st, line[:150]))
+        bad += [] if st == 'DISAGREES' else ['build-commit-moved']
     for label, path, mutate, want in forced:
         if path:
             globals()['blob'] = _forced(path, mutate)
