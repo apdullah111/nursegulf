@@ -35,6 +35,22 @@ if [ -f "$PUB_STATE" ]; then
   exit 1
 fi
 printf 'phase=started at=%s source=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" > "$PUB_STATE"
+
+# THE FILE ABOVE IS A CONVENIENCE; THE BRANCHES ARE THE RECORD. A marker in a working directory does not survive a
+# sandbox reset - this session has started twice from saved files with background processes gone - and the failure
+# that follows is the one this whole afternoon was about: the record disappears, the next publish finds nothing,
+# concludes the last one was clean, and builds on top of an unfinished one. So the durable question is asked of the
+# two branches themselves: what source commit does each one's build-id name? If they disagree, the last publish did
+# not finish, whatever the file says - or does not say.
+git -C "$TREE" fetch -q "$URL" "+refs/heads/main:refs/remotes/pubcheck/main" "+refs/heads/cf-root:refs/remotes/pubcheck/cf-root" 2>/dev/null || true
+MAIN_SRC=$(git -C "$TREE" show refs/remotes/pubcheck/main:build-id.json 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin).get("source_sha","")[:10])' 2>/dev/null || true)
+CF_SRC=$(git -C "$TREE" show refs/remotes/pubcheck/cf-root:build-id.json 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin).get("source_sha","")[:10])' 2>/dev/null || true)
+if [ -n "$MAIN_SRC" ] && [ -n "$CF_SRC" ] && [ "$MAIN_SRC" != "$CF_SRC" ]; then
+  echo "STOPPED: main and cf-root disagree about the source they carry - main $MAIN_SRC, cf-root $CF_SRC." >&2
+  echo "  A previous publish reached one branch and not the other. Reconcile cf-root before publishing again:" >&2
+  echo "  reset /downloads/root-tree to origin/cf-root and re-run, or investigate why the last cf-root phase did not push." >&2
+  exit 1
+fi
 # The trap writes only while the record still exists: the completion block removes it, and a trap that
 # recreated it on the way out would block every publish after a successful one.
 trap '[ -f "$PUB_STATE" ] && printf "phase=aborted at=%s source=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" > "$PUB_STATE"' EXIT
