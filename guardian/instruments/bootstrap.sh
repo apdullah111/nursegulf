@@ -7,6 +7,18 @@
 # with them and says what each one does not cover.
 # Idempotent and the only way an instrument exists: whatever is committed here is what a fresh
 # box gets, and running it twice leaves the same state. Pull the branch first, always.
+#
+# ANYTHING THAT CAN FAIL HERE MUST EXIT NON-ZERO OR SAY "FAILED" IN WORDS (main, 18 Dec 2026 10:13
+# Cairo). A recovery path that reports success while doing nothing is worse than one that fails,
+# because the failure is what tells you to fix it. On 18 Dec this script died at its reset line with
+# exit 128 for hours while every caller piped its output to tail and saw a clean-looking log - the
+# same shape as the fetch piped through tail -1 that cost this project its liveness reading the same
+# morning. Callers: run this with its exit code captured, never through a pipe.
+#
+# IT REFUSES WHEN HEAD IS NOT origin/guardian, AND THAT REFUSAL IS SOMETIMES CORRECT: mid-patch, a
+# worktree or clone can legitimately sit on another commit. A refusal there is not a broken
+# bootstrap; it is the script telling you the tree it just looked at is not the branch tip, so check
+# what you are doing before you "fix" it.
 set -e
 CLONE=${CLONE:-/tmp/guardian}
 if [ ! -d "$CLONE/.git" ]; then
@@ -61,7 +73,8 @@ MANIFEST="deployclock.py edgeprobe.py treeband.py treeband-anchors.json hostdate
 perfbaseline.py anon401.py creditsread.py licence_scan.py asset_audit3.py documents_rights.py hostparity.py deployledger.py dmca.py ivcount.py
 tiles3s.py scholcheck.py probe.sh assetcheck.sh textcheck.js nojs.js measure.js cdp.js sweep.js
 simvitals4.js ivpop.sh feedsnap.sh ex.py hb.py tiles.py acadgroup.py plancheck.py perf.py feedage.py
-count9.py sections.py prometric_rows.py sweeps.py jobcheck.py COVERAGE.md edge-population.txt pageink.py"
+count9.py sections.py prometric_rows.py sweeps.py jobcheck.py COVERAGE.md edge-population.txt pageink.py
+bank_tell_gate.py keylength.py"
 missing=""
 for f in $MANIFEST; do
   # check the source, not just the destination: a leftover file from an earlier run would
