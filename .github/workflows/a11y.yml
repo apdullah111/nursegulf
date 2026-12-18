@@ -95,41 +95,16 @@ jobs:
           # if any of them differs. Nothing is written back when nothing changed, so the committed
           # record keeps the instant its numbers last moved - which is the only instant it is about.
           norm() { sed -E 's/("generated"[[:space:]]*:[[:space:]]*")[^"]*"/\1"/g; s/generated [0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z/generated -/g'; }
-          # CANONICAL, FOR THE JSON: the same numbers in a different order are the same numbers, and a
-          # byte diff cannot see that. On 18 December the 05:31:11 commit was described as ordering noise
-          # when its findings.json actually moved a real number (unrevealed 17 -> 0); the ordering noise
-          # was in the two summaries, and it is still there waiting to be mistaken for noise the next
-          # time it is the ONLY difference. So: parse, drop "generated", sort every array, compare. A
-          # number that moves still differs, a url that appears or disappears still differs, and the
-          # order a report happens to list pages in stops being a reason to commit.
-          canon() {
-            node -e '
-              const fs = require("fs");
-              const canon = (v) => {
-                if (Array.isArray(v)) return v.map(canon).sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
-                if (v && typeof v === "object") {
-                  const o = {};
-                  // "generated" is the run's timestamp. "worstPages" is a top-N RENDERING of the ranking,
-                  // and when every page scores 0 the tie-break is the order the sweep visited them: on
-                  // 18 December two consecutive runs differed only by one page in and one page out of that
-                  // list, both at score 0, and the commit that followed was noise. The facts behind it -
-                  // per-page score, counts, status, title - are in pageFacts and still decide.
-                  for (const k of Object.keys(v).sort()) { if (k === "generated" || k === "worstPages") continue; o[k] = canon(v[k]); }
-                  return o;
-                }
-                return v;
-              };
-              try { process.stdout.write(JSON.stringify(canon(JSON.parse(fs.readFileSync(process.argv[1], "utf8"))))); }
-              catch (e) { process.stdout.write("UNPARSABLE:" + process.argv[1]); }
-            ' "$1"
-          }
-          # THE DECISION IS THE NUMBERS, AND THE NUMBERS ARE THE JSON. The first version of this
-          # comparison still let the two markdown reports decide, and they list the same pages in the
-          # order the sweep happened to visit them - so the 07:09Z run committed 205 changed lines
-          # across six files while every number in every JSON was identical under the canonical
-          # comparison. A report is a rendering of the numbers; if the numbers did not move, the
-          # rendering did not move in any way a reader is being told about. So the JSON decides, and the
-          # markdown is regenerated as part of the same commit when it does.
+          # CANONICAL, AND THE CLASSIFICATION LIVES IN ONE FILE. scripts/a11y-canon.mjs names every field
+          # that is a RENDERING of the numbers rather than a number - the run's timestamp, the top-N
+          # worstPages list whose membership is a tie-break, the note that restates a count - and keeps
+          # everything else. That file is the enumeration; this step just asks it, so the next field is
+          # added to a list rather than discovered by a live run committing when nothing moved.
+          canon() { node scripts/a11y-canon.mjs "$1"; }
+          # THE CONTROL, EVERY RUN: a page appearing or disappearing must change the canon whatever the
+          # counts, and a rendering-only difference must not. If either stops holding, this refuses to
+          # decide rather than committing on something it does not measure.
+          node scripts/a11y-canon.mjs --self-test
           changed=0
           for f in a11y/summary.json a11y/summary-part0of2.json a11y/summary-part1of2.json a11y/findings.json; do
             [ -f "$f" ] || continue
