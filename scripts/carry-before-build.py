@@ -18,6 +18,7 @@ Two kinds of entry, because the two hosts have different site roots:
 A carried file is verified by comparing bytes with main's after the write: a carry that copies without
 checking is how the documents classifier drifted for three days.
 """
+import os
 import subprocess
 import sys
 
@@ -59,6 +60,10 @@ def carry(src, dst):
     data = git('show', f'{MAIN}:{src}', binary=True)
     if data is None:
         return None
+    # A carried directory can name a path the tree does not have yet: main's jobs/ carries
+    # country-requirements/, which the source tree never held. Make the parent, or the carry dies on
+    # a FileNotFoundError that says nothing about the file it was trying to carry.
+    os.makedirs(os.path.dirname(f'{TREE}/{dst}'), exist_ok=True)
     with open(f'{TREE}/{dst}', 'wb') as fh:
         fh.write(data)
     after = git('hash-object', f'{TREE}/{dst}')
