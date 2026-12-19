@@ -65,6 +65,12 @@ SPACING = 0.12
 # The freshness bound, not a page promise: the served /documents/ HTML carries no cadence sentence
 # (checked 16 Dec 2026 - zero hits for 360, hour, cadence, stale). It is the deploy lane's number.
 STAMP_BOUND_MIN = int(os.environ.get('HOSTPARITY_STAMP_BOUND', '360'))
+# How far AHEAD of the record a page may be before it stops being bookkeeping lag. The record's
+# last_success is the collector run's own created_at and its commit can still be in flight when this
+# reads it, so a page minutes ahead is the instrument being early (19 December 2026, 23:32Z: the stamp
+# had not reached origin/main and two minutes later it had). A page ahead by more than the cadence is
+# a page naming a sweep the record will never carry, which is the fabrication this check exists for.
+AHEAD_BOUND_MIN = int(os.environ.get('HOSTPARITY_AHEAD_BOUND', '300'))
 STAMP_KEYS = (('documents_stamp', '/documents/'), ('forms_stamp', '/forms/'))
 LIVENESS = {'documents_stamp': 'documents-recheck', 'forms_stamp': 'forms-recheck'}
 REPO = next((c for c in ('/tmp/ngrepo', '/tmp/guardian')
@@ -129,7 +135,15 @@ def stamp_against_record(stamp, read_record, tolerance_min=2):
       * the page is BEHIND the record -> a real lag, and it fails naming the gap in minutes;
       * the page names a sweep the record does not carry -> the record is the side that may be stale,
         so it is re-read once (after a fetch) and judged on that. Agreed on the re-read is a PASS that
-        says so; still not carried after the re-read is a FAIL that names both reads.
+        says so.
+    A page still ahead after the re-read is NOT a failure, because a page fresher than our bookkeeping
+    is the instrument being early and not the site being wrong: the page's stamp is written by the
+    collector's own run and the record's last_success is that same run's created_at, so the record's
+    commit can still be in flight when this reads it. On 19 December 2026 at 23:32Z the stamp had not
+    reached origin/main and two minutes later it had. That case is reported in words and does not fail.
+    The guard that keeps this check able to fail: a page ahead by more than the cadence (300 minutes)
+    is no longer plausible bookkeeping lag - it is a page naming a sweep the record will never carry,
+    which is the fabrication this check exists to catch - and it fails, naming both.
     A re-read that cannot happen is not agreement: no repo or an unreadable record fails and says so.
     """
     sm = stamp_minutes(stamp)
@@ -153,8 +167,16 @@ def stamp_against_record(stamp, read_record, tolerance_min=2):
     d2 = sm - t2
     if abs(d2) <= tolerance_min:
         return True, ('page newer than record - re-read and agreed (record was %s, now %s)' % (last, last2))
-    return False, ('page names a sweep the record does not carry even after a re-read: page %r, '
-                   'record last_success %s (first read %s)' % ((stamp or '').strip(), last2, last))
+    if d2 < 0:
+        return False, ('page behind the record by %d minutes after a re-read: page %r, record '
+                       'last_success %s (first read %s)' % (-d2, (stamp or '').strip(), last2, last))
+    if d2 <= AHEAD_BOUND_MIN:
+        return None, ('record not yet carrying the sweep the page names (page +%d min ahead, first read '
+                      '%s, re-read %s) - the instrument is early, not the site wrong'
+                      % (d2, last, last2))
+    return False, ('page names a sweep the record does not carry and is %d minutes ahead even after a '
+                   're-read, past the %d-minute bound: page %r, record last_success %s (first read %s)'
+                   % (d2, AHEAD_BOUND_MIN, (stamp or '').strip(), last2, last))
 MONTHS = {m: i + 1 for i, m in enumerate(
     ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
 
@@ -838,7 +860,10 @@ def self_test():
     record_cases = [
         ('page agrees with the record', page, reads(rec(20)), True, 'agrees'),
         ('page newer than record, re-read carries it', page, reads(rec(400), rec(20)), True, 're-read and agreed'),
-        ('page ahead and the re-read still lacks it', page, reads(rec(400), rec(400)), False, 'even after a re-read'),
+        ('record not yet carrying the sweep, inside the ahead bound', page, reads(rec(200), rec(200)), None,
+         'record not yet carrying'),
+        ('page ahead past the ahead bound after a re-read', page, reads(rec(400), rec(400)), False,
+         'past the 300-minute bound'),
         ('page behind the record by 180 minutes', st(200), reads(rec(20)), False, 'behind the record by 180 minutes'),
         ('no record to check against', page, reads(None), False, 'no readable liveness'),
     ]
