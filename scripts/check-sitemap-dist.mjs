@@ -24,8 +24,55 @@
  * Usage: node scripts/check-sitemap-dist.mjs --dir <tree> [--sitemap <file>] [--quiet]
  * Exit 0 clean, 1 refused, 2 the check could not run (missing sitemap or directory).
  */
-import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+/* THE CONTROL. A gate that has never been seen failing is not a gate, and this one has the power to
+   stop a publish - so it proves itself on a tree built here, with no fixtures checked into the repo:
+   one page that is fine, one that is a tombstone, and one URL the tree does not have at all. It must
+   refuse, and it must NAME both bad URLs. Then the same tree with only the good URL must pass, which
+   is the other half: a checker that refuses everything is as useless as one that refuses nothing. */
+const selfTest = () => {
+  const root = mkdtempSync(join(tmpdir(), 'sitemap-dist-selftest-'));
+  const tree = join(root, 'tree');
+  const failures = [];
+  try {
+    mkdirSync(join(tree, 'good'), { recursive: true });
+    writeFileSync(join(tree, 'good', 'index.html'), '<html><head><title>Good</title></head><body><h1>ok</h1></body></html>');
+    mkdirSync(join(tree, 'gone'), { recursive: true });
+    writeFileSync(join(tree, 'gone', 'index.html'),
+      '<html><head><meta name="robots" content="noindex"><title>Removed</title></head><body><p>This page has been removed.</p></body></html>');
+    const urlset = (locs) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locs.map((l) => `  <url><loc>${l}</loc></url>`).join('\n')}\n</urlset>\n`;
+    const mixed = join(root, 'mixed.xml');
+    writeFileSync(mixed, urlset(['https://example.test/good/', 'https://example.test/gone/', 'https://example.test/never-existed/']));
+    const clean = join(root, 'clean.xml');
+    writeFileSync(clean, urlset(['https://example.test/good/']));
+    const run = (sitemap) => {
+      try {
+        return { code: 0, out: execFileSync(process.execPath, [fileURLToPath(import.meta.url), '--dir', tree, '--sitemap', sitemap], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) };
+      } catch (e) {
+        return { code: e.status, out: `${e.stdout || ''}${e.stderr || ''}` };
+      }
+    };
+    const bad = run(mixed);
+    if (bad.code !== 1) failures.push(`a sitemap with two bad URLs did not refuse (exit ${bad.code})`);
+    if (!/never-existed/.test(bad.out)) failures.push('the gate did not NAME the URL the tree does not have');
+    if (!/TOMBSTONE[^\n]*\/gone\//.test(bad.out)) failures.push('the gate did not NAME the tombstoned page as a tombstone');
+    if (!/1 served/.test(bad.out)) failures.push('the gate did not count the good page as served');
+    const good = run(clean);
+    if (good.code !== 0) failures.push(`a clean sitemap was refused (exit ${good.code}): ${good.out.trim().slice(0, 200)}`);
+    for (const f of failures) console.error(`check-sitemap-dist: CONTROL FAILED - ${f}`);
+    console.log(failures.length ? 'SELFTEST FAIL' : 'SELFTEST PASS');
+    return failures.length ? 1 : 0;
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+};
+
+if (process.argv.includes('--self-test')) process.exit(selfTest());
 
 const args = process.argv.slice(2);
 /* REPORT-ONLY MODE, because a gate that can take the site down has to prove itself first. Run with --report-only
