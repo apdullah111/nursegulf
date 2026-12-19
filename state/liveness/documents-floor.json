@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-19T18:28:12Z",
- "decision": "inside-cadence",
+ "checked_at": "2026-12-19T19:28:09Z",
+ "decision": "stale-unattempted",
  "blind": false,
  "blind_reason": "",
- "age_minutes": 260,
+ "age_minutes": 320,
  "cadence_minutes": 300,
  "retry_minutes": 30,
  "basis": "documents/manifest.json probe_at (completed probe, not a run timestamp)",
@@ -18,8 +18,8 @@
   "age_minutes": 0,
   "url": ""
  },
- "dispatched": false,
- "started_by": "none",
+ "dispatched": true,
+ "started_by": "push",
  "run_id": "",
  "run_url": ""
 }
