@@ -101,7 +101,11 @@ const PUBLIC_SECTION_CARDS = new Set(['management_of_care', 'pharmacology', 'phy
 /** More-sheet rows whose destination is a public page, and the route each one opens. Analytics
  *  points at /ready/, the public readiness page, not at the analytics screen: that screen is about
  *  a history a reader who is not signed in does not have yet, and the tab bar keeps the real one. */
-const PUBLIC_MORE_ROUTES: Record<string, string> = { courses: 'courses', events: 'events', progress: 'ready' };
+const PUBLIC_MORE_ROUTES: Record<string, string> = {
+  documents: 'documents', books: 'books', interview: 'interview',
+  jobs: 'jobs', sim: 'sim', cv: 'cv', pathways: 'pathways', scholarships: 'scholarships', credits: 'credits',
+  courses: 'courses', events: 'events', progress: 'ready',
+};
 const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'cv', 'scholarships', 'pathways', 'pathway', 'credits', 'sim']);
 
 const dayKey = (ts: number) => {
@@ -1363,11 +1367,16 @@ export function App() {
                   <IconX size={18} stroke={2.2} />
                 </button>
               </div>
-              {/* A section asked for by name sits above the groups, not inside one we made up. */}
+              {/* A section asked for by name sits above the groups, not inside one we made up.
+                  These three rows are anchors for the same reason the mapped ones are: the page each
+                  one opens renders signed out, and a reader who asked for Documents got a
+                  registration wall. Mistakes and Sign in stay buttons - those two are the gate. */}
               <div className="more-group">
-                <button
+                <a
                   className={'more-item' + (route.name === 'documents' ? ' on' : '')}
-                  onClick={() => { setMoreOpen(false); go('documents'); }}
+                  href={pathFor('documents')}
+                  data-browse=""
+                  onClick={(e) => { setMoreOpen(false); navClick('documents')(e); }}
                 >
                   <span className="more-ic"><IconFileText size={18} stroke={1.8} /></span>
                   <span className="more-txt">
@@ -1375,10 +1384,12 @@ export function App() {
                     <em>Every official form a nurse has to print and sign</em>
                   </span>
                   <IconChevronRight size={16} stroke={2} />
-                </button>
-                <button
+                </a>
+                <a
                   className={'more-item' + (route.name === 'books' ? ' on' : '')}
-                  onClick={() => { setMoreOpen(false); go('books'); }}
+                  href={pathFor('books')}
+                  data-browse=""
+                  onClick={(e) => { setMoreOpen(false); navClick('books')(e); }}
                 >
                   <span className="more-ic"><IconBook size={18} stroke={1.8} /></span>
                   <span className="more-txt">
@@ -1386,10 +1397,12 @@ export function App() {
                     <em>Complete nursing textbooks, free to download, with the licence on every card</em>
                   </span>
                   <IconChevronRight size={16} stroke={2} />
-                </button>
-                <button
+                </a>
+                <a
                   className={'more-item' + (route.name === 'interview' ? ' on' : '')}
-                  onClick={() => { setMoreOpen(false); go('interview'); }}
+                  href={pathFor('interview')}
+                  data-browse=""
+                  onClick={(e) => { setMoreOpen(false); navClick('interview')(e); }}
                 >
                   <span className="more-ic"><IconUsers size={18} stroke={1.8} /></span>
                   <span className="more-txt">
@@ -1397,7 +1410,7 @@ export function App() {
                     <em>What each hospital asks at interview, with the answer explained</em>
                   </span>
                   <IconChevronRight size={16} stroke={2} />
-                </button>
+                </a>
                 {/* The drug library is a set of its own pages, not a route of this app, so this one
                     is an anchor and a full page load rather than a go(). It sat on the site with
                     nothing linking to it: 138 pages a visitor could only reach by knowing the
