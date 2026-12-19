@@ -784,6 +784,14 @@ if [ ! -f "$SRC_TREE/scripts/check-sitemap-dist.mjs" ]; then
   echo "STOPPED: scripts/check-sitemap-dist.mjs is not in $SRC_TREE, so the sitemap cannot be checked. The script ships with the commit being deployed; a tree without it is not the commit this publisher expects." >&2
   exit 7
 fi
+# THE CONTROL, EVERY PUBLISH. This gate can stop a publish, so it proves itself first: the script
+# builds a tree with one good page, one tombstone and one URL that is not there, and must refuse
+# while NAMING both bad URLs. A gate nobody has watched fail is not evidence, and the check is cheap.
+if ! node "$SRC_TREE/scripts/check-sitemap-dist.mjs" --self-test > /tmp/sitemap-selftest.log 2>&1; then
+  cat /tmp/sitemap-selftest.log >&2
+  echo "STOPPED: the sitemap gate failed its own control, so its verdict is not evidence. Nothing committed, nothing pushed." >&2
+  exit 7
+fi
 node "$SRC_TREE/scripts/check-sitemap-dist.mjs" --dir "$TREE"
 SITEMAP_RC=$?
 case "$SITEMAP_RC" in

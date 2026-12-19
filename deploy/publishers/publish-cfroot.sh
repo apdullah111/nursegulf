@@ -285,8 +285,17 @@ if [ "$_rt_head" = "$_rt_tip" ]; then
 elif git -C "$RT" merge --ff-only refs/remotes/origin/cf-root >> "$LOG" 2>&1; then
   echo "root tree fast-forwarded ${_rt_head:0:10} -> $(git -C "$RT" rev-parse --short=10 HEAD)"
 else
-  echo "STOPPED: the root tree is at ${_rt_head:0:10} but cf-root is at ${_rt_tip:0:10} and it cannot be fast-forwarded - the tree carries local changes. Nothing was built; reconcile the tree and publish again." >&2
-  git -C "$RT" status --porcelain | head -5 >&2
+  # NAME THEM. On 19 December this stop said only "the tree carries local changes" and the five lines
+  # it printed were not enough to tell a collector-owned file from a hand edit; the tree was reconciled
+  # by hand and nothing was added to stop the same stop happening again. The list below is the whole
+  # answer to "which files", split into the two classes that need different handling: a tracked file
+  # the build owns, and anything untracked, which no build will ever overwrite.
+  _rt_mod=$(git -C "$RT" status --porcelain | grep -c '^ M\|^M ' || true)
+  _rt_unt=$(git -C "$RT" status --porcelain | grep -c '^??' || true)
+  _rt_all=$(git -C "$RT" status --porcelain | wc -l | tr -d ' ')
+  echo "STOPPED: the root tree is at ${_rt_head:0:10} but cf-root is at ${_rt_tip:0:10} and it cannot be fast-forwarded - ${_rt_all} local change(s): ${_rt_mod} modified, ${_rt_unt} untracked. Nothing was built; reconcile the tree and publish again." >&2
+  echo "  every path, so the reconcile does not start with a guess:" >&2
+  git -C "$RT" status --porcelain | sed 's/^/    /' >&2
   exit 1
 fi
 
