@@ -396,9 +396,19 @@ def lint(feed):
     # the most damaging contradiction this file can carry.
     now = datetime.date.today().isoformat()
     for e in feed['entries']:
-        if bool(e.get('closed')) != is_closed(e, now):
-            bad.append((e['id'], 'closed flag disagrees with its own evidence',
-                        str(e.get('closed'))))
+        stored, derived = bool(e.get('closed')), is_closed(e, now)
+        if stored == derived:
+            continue
+        # A deadline that passed since the last write is the sweep's own reconciliation, not a
+        # contradiction: this gate runs before the sweep in the same job, so refusing it would stop
+        # the run that would have fixed it, and the feed would stall on the first deadline that
+        # passes. Only a disagreement about what the page says is refused.
+        d = (e.get('deadline_date') or '')[:10]
+        passed = bool(d) and d < now and not CLOSED.search(e.get('deadline_text') or '')
+        if not stored and derived and passed:
+            continue
+        bad.append((e['id'], 'closed flag disagrees with its own evidence',
+                    str(e.get('closed'))))
     return bad
 
 

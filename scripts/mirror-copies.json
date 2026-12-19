@@ -17,7 +17,7 @@
         "scholarships/refresh.py",
         "public/scholarships/refresh.py"
       ],
-      "sha256": "a92f9c54bd71aec9d3ae52fe63cbaec375026835df2ab266dbb5c5a5f7433497",
+      "sha256": "5baf68e40c517af365f688cb9d91a7ce47ddc00c63bc5232c6f884f46f062d0a",
       "authoritative": "main",
       "authoritative_why": "main is the copy that EXECUTES: .github/workflows/feeds-refresh.yml checks out ref: main and runs python3 scholarships/refresh.py from that checkout, and the workflow carries feeds to source and cf-root but never carries scripts back. Until 17 December 2026 the newer copy was source's - it derives the closed flag from the evidence on every sweep and refuses a row whose flag disagrees with it - so a funder's page saying the round is closed could sit in the feed flagged open and be listed under live scholarships while the fix sat inert on the branch that does not run. main now carries source's bytes and this file names the side that runs."
     },
