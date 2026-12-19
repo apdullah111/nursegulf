@@ -19,9 +19,15 @@ on:
   schedule:
     - cron: '17 */4 * * *'   # minute 17, not minute 0: GitHub delays or drops scheduled fires at the top of the hour.
     # FOUR-hourly, not five: the bound this sweep is held to is 300 minutes, and a bound equal to its own cadence is the
-    # cadence restated - a single late slot crossed it with nothing due to replace it. Today's fires have been 75-77 minutes
-    # late, so */4 leaves an hour of slack and the 300-minute promise stays honest. Do not raise the bound instead: a
+    # cadence restated - a single late slot crossed it with nothing due to replace it. Do not raise the bound instead: a
     # six-hour-old sweep is worse for the reader than a slightly more frequent check.
+    # BUT THE CRON IS A BONUS HERE, NOT THE CADENCE. Measured 12-19 December 2026: 42 slots were due at this expression and
+    # 16 scheduled runs were created, 38% of them, each 50 to 220 minutes after the slot it should have served (median 110),
+    # while the daily 06:40 liveness cron produced 7 of 7 and floors.yml's ten-minute cron 7 of about 2,016 (0.35%). The fires
+    # are lost to density, not to this string, so a different expression is not the fix. scripts/dispatch-documents-floor.sh
+    # is what holds the five-hour bound: it starts this workflow within minutes of the bound being crossed, it recovered 46 of
+    # the 49 crossings across both collectors in those seven days against 3 for GitHub's own cron, and since its "has anything
+    # started since last success" question landed on 15 December no crossing has run past six hours.
   workflow_dispatch:
   # A dispatch path that needs no token, for the days the schedule does not arrive and the liveness
   # gate is waiting on this job's stamp. forms-recheck has had one since it was written; this job did

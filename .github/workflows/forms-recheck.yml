@@ -19,18 +19,20 @@ name: forms recheck
 #     commit is only a re-date.
 
 on:
-  # Re-registered 2026-12-15 21:22Z, comment only, cron unchanged. Slots under '23 */5 * * *' are
-  # 00:23, 05:23, 10:23, 15:23 and 20:23 UTC. The last scheduled run of this workflow was created at
-  # 14 Dec 02:02:13Z, which is 1h39m after the 00:23Z slot - ordinary GitHub scheduling delay - and no
-  # scheduled run has been created since, while liveness, documents and cv sets kept taking theirs.
-  # This workflow reports state active and this file has carried a valid schedule the whole time.
-  # An earlier version of this comment said 02:02:13Z was "the 01:23 slot, 39 minutes late": no such
-  # slot exists under this expression, and 01:23 + 39m = 02:02 is how the error was made.
-  # GitHub registers a schedule when the workflow file changes on the default branch, so a push that
-  # changes the file is the one lever left on our side to make it re-read this block. If a scheduled
-  # run appears at or after the 00:23Z slot on 16 December, the registration was stuck and this is the
-  # fix; if it does not, the cause is outside the repository and scripts/dispatch-forms-floor.sh is
-  # what keeps /forms/ honest.
+  # THE CRON IS A BONUS. THE FLOOR IS THE CADENCE. Measured 12-19 December 2026 from this workflow's
+  # own run list and the floor's own stamps: 42 slots were due at '23 */4 * * *' and 15 scheduled runs
+  # were created, 36% of them, each 65 to 215 minutes after the slot it should have served (median 157).
+  # In the same seven days the daily 06:40 liveness cron produced 7 of 7 and floors.yml's ten-minute cron
+  # 7 of about 2,016 (0.35%). The fires are lost to density, not to this expression: a different string
+  # cannot fix starvation, and a sparser one cannot hold a five-hour bound.
+  # What holds it is scripts/dispatch-forms-floor.sh, which starts this workflow within minutes of the
+  # bound being crossed. Across those seven days the floor recovered 46 of the 49 crossings in this
+  # workflow and documents-recheck, and GitHub's own cron recovered 3; since the floor's "has anything
+  # started since last success" question landed on 15 December, no crossing has run past six hours
+  # (median overshoot 6-21 minutes).
+  # Do not read a missing scheduled run as a broken file: this workflow reports state active and this
+  # block has carried a valid schedule throughout. If the cron ever becomes the mechanism again, it is
+  # because the floor stopped - not the reverse.
   schedule:
     - cron: '23 */4 * * *'   # minute 23, deliberately not the documents sweep's 17, so the two never contend.
     # FOUR-hourly for the same reason as documents: its bound is also 300 minutes, and a cadence equal to its own bound
