@@ -31,6 +31,18 @@ SAME = [
     'public/documents/manifest.json',
 ]
 
+# A DIRECTORY THE COLLECTOR WRITES, CARRIED WHOLE. jobs/ is main's: the collector writes the index
+# and every country file there, and the publish is forbidden to take the tree's copies
+# (deploy/ownership.txt, `jobs main protect,dir`). On 19 December the Practice assets commit staged
+# the tree's older country files over a newer index - the index named 20 files stamped 01:44:09Z
+# while the files beside it were all 01:39:52Z - and check-jobs-freshness refused the next build for
+# it. The protect row was not enough because the tree's copies were already stale when the build
+# started. Carrying main's directory here means the build and the publish both see the same crawl,
+# and there is no older snapshot in the tree to restage.
+DIRS = [
+    ('jobs', 'public/jobs'),
+]
+
 # main serves from the repo root, so its requirement files live at cv/req-XX.json; the build reads
 # public/cv/req-XX.json. Same content, two paths - so the carry maps one to the other.
 MAPPED_PREFIX = ('cv/req-', 'public/cv/req-')
@@ -57,6 +69,9 @@ def carry(src, dst):
 def main():
     carried, missing, failed = [], [], []
     pairs = [(p, p) for p in SAME]
+    for src_dir, dst_dir in DIRS:
+        for path in (git('ls-tree', '-r', '--name-only', MAIN, src_dir + '/') or '').splitlines():
+            pairs.append((path, path.replace(src_dir + '/', dst_dir + '/', 1)))
     for path in (git('ls-tree', '-r', '--name-only', MAIN, 'cv/') or '').splitlines():
         if path.startswith(MAPPED_PREFIX[0]) and path.endswith('.json'):
             pairs.append((path, path.replace(MAPPED_PREFIX[0], MAPPED_PREFIX[1], 1)))
