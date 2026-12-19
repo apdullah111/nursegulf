@@ -30,6 +30,7 @@ SAME = [
     'documents/catalog.json', 'forms/manifest.json', 'forms/state.json',
     'forms/log.jsonl', 'courses/index.json', 'scholarships/index.json',
     'public/documents/manifest.json',
+    'jobs/index.json',
 ]
 
 # A DIRECTORY THE COLLECTOR WRITES, CARRIED WHOLE. jobs/ is main's: the collector writes the index
@@ -40,8 +41,13 @@ SAME = [
 # it. The protect row was not enough because the tree's copies were already stale when the build
 # started. Carrying main's directory here means the build and the publish both see the same crawl,
 # and there is no older snapshot in the tree to restage.
+# ONLY THE FILES THE BUILD READS, never the whole directory. Carrying all of jobs/ was the first
+# attempt and the deploy rsync refused it: main holds jobs/desc/, the dist does not reproduce it, and
+# the dry run wanted to touch that bot-owned directory, which a publish is forbidden to write. The
+# freshness check compares jobs/index.json with the country files it lists, so those are the paths
+# that have to come from one crawl - nothing else under jobs/ needs carrying.
 DIRS = [
-    ('jobs', 'public/jobs'),
+    ('jobs/countries', 'public/jobs/countries'),
 ]
 
 # main serves from the repo root, so its requirement files live at cv/req-XX.json; the build reads
