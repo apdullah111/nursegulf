@@ -1,13 +1,493 @@
 {
- "built_at": "2026-12-14T01:34:02.233687Z",
+ "built_at": "2026-12-19T02:56:37.562376Z",
  "country": "DE",
  "source": "advert pages on the employers' own boards",
  "full_text": false,
- "note": "497 postings recorded for this country. 497 were read from their own advert text and 494 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
- "postings_with_items": 494,
+ "note": "492 postings recorded for this country. 492 were read from their own advert text and 489 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
+ "postings_with_items": 489,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
+  {
+   "key": "DE|vivantes netzwerk fuer gesundheit|case manager in pflegefachkraft geriatrie|berlin",
+   "posting_id": "de-vivantes-ber-512dd0bddc",
+   "id": "de-vivantes-ber-512dd0bddc",
+   "title": "Case Manager*in - Pflegefachkraft - Geriatrie",
+   "employer": "Vivantes - Netzwerk fuer Gesundheit",
+   "city": "Berlin",
+   "url": "https://karriere.vivantes.de/stellenangebote/detail/case-managerin-pflegefachkraft-geriatrie-huk1326/",
+   "posted": "2026-12-18",
+   "spec": "aged",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "edu_masters",
+    "cl_aged",
+    "soft_shift"
+   ],
+   "chars": 12284,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|drk kliniken berlin|operationstechnische r assistent in ota pflegefachkraft fur unseren beleg op im kunstkrankenhaus|berlin",
+   "posting_id": "de-drk-kliniken-a365537824",
+   "id": "de-drk-kliniken-a365537824",
+   "title": "Operationstechnische*r Assistent*in / OTA / Pflegefachkraft für unseren Beleg OP im Kunstkrankenhaus",
+   "employer": "DRK Kliniken Berlin",
+   "city": "Berlin",
+   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Pflegefachkraft-Operationstechnischer-Assistent-OTA-Beleg-OP--5649189",
+   "posted": "2026-12-17",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_infection",
+    "edu_diploma",
+    "soft_shift"
+   ],
+   "chars": 4020,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios stadtklinik bad wildungen|pflegefachkraft w m d intensivstation|bad wildungen",
+   "posting_id": "de-asklepios-1ae54d3d3a",
+   "id": "de-asklepios-1ae54d3d3a",
+   "title": "Pflegefachkraft (w/m/d) Intensivstation",
+   "employer": "Asklepios Stadtklinik Bad Wildungen",
+   "city": "Bad Wildungen",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-intensivstation-de-j25288.html",
+   "posted": "2026-12-17",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "cl_icu",
+    "soft_shift",
+    "lang_german"
+   ],
+   "chars": 4718,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios stadtklinik bad wildungen|fachkrankenpfleger w m d op|bad wildungen",
+   "posting_id": "de-asklepios-6ddfd53898",
+   "id": "de-asklepios-6ddfd53898",
+   "title": "Fachkrankenpfleger (w/m/d) OP",
+   "employer": "Asklepios Stadtklinik Bad Wildungen",
+   "city": "Bad Wildungen",
+   "url": "https://karriere.asklepios.com/fachkrankenpfleger-wmd-op-de-j25474.html",
+   "posted": "2026-12-17",
+   "spec": "general",
+   "level": "specialist",
+   "years": null,
+   "items": [
+    "cert_infection",
+    "edu_postbasic",
+    "soft_shift"
+   ],
+   "chars": 4402,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios stadtklinik bad wildungen|fachkrankenpfleger w m d anasthesie|bad wildungen",
+   "posting_id": "de-asklepios-6862ef3b02",
+   "id": "de-asklepios-6862ef3b02",
+   "title": "Fachkrankenpfleger (w/m/d) Anästhesie",
+   "employer": "Asklepios Stadtklinik Bad Wildungen",
+   "city": "Bad Wildungen",
+   "url": "https://karriere.asklepios.com/fachkrankenpfleger-wmd-anaesthesie-de-j25528.html",
+   "posted": "2026-12-17",
+   "spec": "theatre",
+   "level": "specialist",
+   "years": null,
+   "items": [
+    "cert_infection",
+    "edu_diploma",
+    "edu_postbasic",
+    "cl_theatre",
+    "soft_shift"
+   ],
+   "chars": 4460,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios schwalm eder kliniken klinikum schwalmstadt|pflegefachkraft w m d hybrid op|schwalmstadt",
+   "posting_id": "de-asklepios-aa44771de0",
+   "id": "de-asklepios-aa44771de0",
+   "title": "Pflegefachkraft (w/m/d) Hybrid-OP",
+   "employer": "Asklepios Schwalm-Eder-Kliniken, Klinikum Schwalmstadt",
+   "city": "Schwalmstadt",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-hybrid-op-de-j28806.html",
+   "posted": "2026-12-17",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic"
+   ],
+   "chars": 4637,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios stadtklinik bad wildungen|pflegefachkraft w m d endoskopie|bad wildungen",
+   "posting_id": "de-asklepios-d0307981c1",
+   "id": "de-asklepios-d0307981c1",
+   "title": "Pflegefachkraft (w/m/d) Endoskopie",
+   "employer": "Asklepios Stadtklinik Bad Wildungen",
+   "city": "Bad Wildungen",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-endoskopie-de-j28826.html",
+   "posted": "2026-12-17",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic"
+   ],
+   "chars": 4437,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|vivantes netzwerk fuer gesundheit|pflegefachkraft funktionsdienst endoskopie|berlin",
+   "posting_id": "de-vivantes-ber-1a22e2bec0",
+   "id": "de-vivantes-ber-1a22e2bec0",
+   "title": "Pflegefachkraft - Funktionsdienst - Endoskopie",
+   "employer": "Vivantes - Netzwerk fuer Gesundheit",
+   "city": "Berlin",
+   "url": "https://karriere.vivantes.de/stellenangebote/detail/pflegefachkraft-funktionsdienst-endoskopie-knk0816/",
+   "posted": "2026-12-16",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_infection",
+    "edu_diploma",
+    "edu_postbasic",
+    "edu_masters",
+    "soft_shift"
+   ],
+   "chars": 12438,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "de-vivantes-ber-7fec42559b",
+     "url": "https://karriere.vivantes.de/stellenangebote/detail/pflegefachkraft-funktionsdienst-endoskopie-kfh2446/",
+     "posted": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "key": "DE|drk kliniken berlin|akademische pflegefachperson als advanced practice nurse apn fur delir und demenz in der gastroenterologie|berlin",
+   "posting_id": "de-drk-kliniken-9f3517d548",
+   "id": "de-drk-kliniken-9f3517d548",
+   "title": "Akademische Pflegefachperson als Advanced Practice Nurse / APN für Delir und Demenz in der Gastroenterologie",
+   "employer": "DRK Kliniken Berlin",
+   "city": "Berlin",
+   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Akademische-Pflegefachperson-Advanced-Practice-Nurse-Delir-Demenz-Gastroenterologie-14050-Berlin-DRK-Kliniken-Berlin--589881295",
+   "posted": "2026-12-16",
+   "spec": "primary",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_postbasic",
+    "edu_masters",
+    "soft_shift"
+   ],
+   "chars": 4231,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|drk kliniken berlin|akademische pflegefachperson als advanced practice nurse apn mit schwerpunkt gefa medizin im multi kulti krankenhaus|berlin",
+   "posting_id": "de-drk-kliniken-4af06fc6fb",
+   "id": "de-drk-kliniken-4af06fc6fb",
+   "title": "Akademische Pflegefachperson als Advanced Practice Nurse / APN mit Schwerpunkt Gefäßmedizin im Multi Kulti Krankenhaus",
+   "employer": "DRK Kliniken Berlin",
+   "city": "Berlin",
+   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Akademische-Pflegefachperson-Advanced-Practice-Nurse-APN-Gefaessmedizin-DRK-Kliniken-Berlin-Mitte--472250066",
+   "posted": "2026-12-16",
+   "spec": "primary",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_masters",
+    "soft_shift"
+   ],
+   "chars": 4328,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|drk kliniken berlin|pflegefachperson operationstechnische r assistent in ota mfa als case manager in fur das gefa zentrum im multi kulti kiez|berlin",
+   "posting_id": "de-drk-kliniken-97e8585fe7",
+   "id": "de-drk-kliniken-97e8585fe7",
+   "title": "Pflegefachperson / Operationstechnische*r Assistent*in / OTA / MFA als Case Manager*in für das Gefäßzentrum im Multi Kulti Kiez",
+   "employer": "DRK Kliniken Berlin",
+   "city": "Berlin",
+   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Case-Manager-Case-Managerin-Pflegefachperson-OTA-MFA-Gefaesszentrum-13359-DRK-Kliniken-Berlin--392801675",
+   "posted": "2026-12-16",
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "sk_wound"
+   ],
+   "chars": 4845,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|drk kliniken berlin|pflegefachperson mit weiterbildung geriatrie fur die unfallchirurgie im kunstkrankenhaus|berlin",
+   "posting_id": "de-drk-kliniken-02d752a556",
+   "id": "de-drk-kliniken-02d752a556",
+   "title": "Pflegefachperson mit Weiterbildung Geriatrie für die Unfallchirurgie im Kunstkrankenhaus",
+   "employer": "DRK Kliniken Berlin",
+   "city": "Berlin",
+   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Pflegefachperson-Weiterbildung-Geriatrie-Unfallchirurgie-14050-Westend-DRK-Kliniken-Berlin--259969601",
+   "posted": "2026-12-16",
+   "spec": "aged",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "cl_aged",
+    "cl_ortho"
+   ],
+   "chars": 4240,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|drk kliniken berlin|akademische pflegefachperson als advanced practice nurse apn mit schwerpunkt ernahrung im kunstkrankenhaus|berlin",
+   "posting_id": "de-drk-kliniken-1dbdd6f648",
+   "id": "de-drk-kliniken-1dbdd6f648",
+   "title": "Akademische Pflegefachperson als Advanced Practice Nurse / APN mit Schwerpunkt Ernährung im Kunstkrankenhaus",
+   "employer": "DRK Kliniken Berlin",
+   "city": "Berlin",
+   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Akademische-Pflegefachperson-Advanced-Practice-Nurse-APN-Ernaehrung-14050-Berlin-DRK-Kliniken-Berlin--137831311",
+   "posted": "2026-12-16",
+   "spec": "primary",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_masters",
+    "soft_shift"
+   ],
+   "chars": 4627,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|drk kliniken berlin|arbeite als pflegefachperson mfa ota im schonsten herzkatheterlabor berlins|berlin",
+   "posting_id": "de-drk-kliniken-c449afd6c8",
+   "id": "de-drk-kliniken-c449afd6c8",
+   "title": "Arbeite als Pflegefachperson / MFA / OTA im schönsten Herzkatheterlabor Berlins",
+   "employer": "DRK Kliniken Berlin",
+   "city": "Berlin",
+   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Herzkatheterlabor-Pflegefachperson-Koepenick-Medizinische-Fachangestellte-MFA-OTA-12559-DRK-Kliniken-Berlin-Koepenick--6700758",
+   "posted": "2026-12-16",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "sk_medication"
+   ],
+   "chars": 3803,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|drk kliniken berlin|akademische pflegefachperson als advanced practice nurse apn fur delir und demenz in der unfall und neurochirurgie|berlin",
+   "posting_id": "de-drk-kliniken-04aa6e0818",
+   "id": "de-drk-kliniken-04aa6e0818",
+   "title": "Akademische Pflegefachperson als Advanced Practice Nurse / APN für Delir und Demenz in der Unfall- und Neurochirurgie",
+   "employer": "DRK Kliniken Berlin",
+   "city": "Berlin",
+   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Akademische-Pflegefachperson-Advanced-Practice-Nurse-APN-Delir-Demenz-Unfall-und-Neurochirurgie-14050-Berlin-DRK-Kliniken-Berlin--3882562",
+   "posted": "2026-12-16",
+   "spec": "primary",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_postbasic",
+    "edu_masters",
+    "soft_shift"
+   ],
+   "chars": 4231,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|drk kliniken berlin|preisgekrontes suchtprogramm pflegefachperson auf der station fur abhangigkeitserkrankungen im multi kulti kiez|berlin",
+   "posting_id": "de-drk-kliniken-9c40707ce2",
+   "id": "de-drk-kliniken-9c40707ce2",
+   "title": "Preisgekröntes Suchtprogramm: Pflegefachperson auf der Station für Abhängigkeitserkrankungen im Multi-Kulti-Kiez",
+   "employer": "DRK Kliniken Berlin",
+   "city": "Berlin",
+   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Pflegefachperson-Pflegefachfrau-Abhaengigkeitserkrankungen-Sucht-DRK-Kliniken-Berlin-Mitte--2447922",
+   "posted": "2026-12-16",
+   "spec": "mental",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "cl_mental"
+   ],
+   "chars": 4400,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|drk kliniken berlin|du bedeutest uns was arbeite als pflegefachkraft pflegefachfrau mann in den drk kliniken berlin kopenick|berlin",
+   "posting_id": "de-drk-kliniken-0646e4f187",
+   "id": "de-drk-kliniken-0646e4f187",
+   "title": "Du bedeutest uns was: Arbeite als Pflegefachkraft / Pflegefachfrau*mann in den DRK Kliniken Berlin Köpenick",
+   "employer": "DRK Kliniken Berlin",
+   "city": "Berlin",
+   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Pflegefachkraft-Altenpflegerin-DRK-Kliniken-Berlin-Koepenick--1187541",
+   "posted": "2026-12-16",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "edu_masters"
+   ],
+   "chars": 4586,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|drk kliniken berlin|pflegefachperson intensivfachpfleger in fur die intensivstation im krankenhaus im grunen|berlin",
+   "posting_id": "de-drk-kliniken-e2b525f5dc",
+   "id": "de-drk-kliniken-e2b525f5dc",
+   "title": "Pflegefachperson / Intensivfachpfleger*in für die Intensivstation im Krankenhaus im Grünen",
+   "employer": "DRK Kliniken Berlin",
+   "city": "Berlin",
+   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Pflegefachperson-Intensivfachpfleger-Intensivstation-ITS-Koepenick-DRK-Kliniken-Berlin--4678013",
+   "posted": "2026-12-15",
+   "spec": "icu",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "cl_icu",
+    "sk_ventilator"
+   ],
+   "chars": 4027,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios klinik nord|pflegefachkraft w m d augenheilkunde unfallchirurgie viszeralchirurgie|hamburg",
+   "posting_id": "de-asklepios-16118ba328",
+   "id": "de-asklepios-16118ba328",
+   "title": "Pflegefachkraft (w/m/d) Augenheilkunde/ Unfallchirurgie/ Viszeralchirurgie",
+   "employer": "Asklepios Klinik Nord",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-augenheilkunde-unfallchirurgie-viszera-de-j27744.html",
+   "posted": "2026-12-15",
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "cl_ortho",
+    "soft_shift"
+   ],
+   "chars": 4876,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|vivantes netzwerk fuer gesundheit|pflegefachkraft intensiv und imc bereich mitarbeitendenpool|berlin",
+   "posting_id": "de-vivantes-ber-275dae5300",
+   "id": "de-vivantes-ber-275dae5300",
+   "title": "Pflegefachkraft - Intensiv- und IMC-Bereich - Mitarbeitendenpool",
+   "employer": "Vivantes - Netzwerk fuer Gesundheit",
+   "city": "Berlin",
+   "url": "https://karriere.vivantes.de/stellenangebote/detail/pflegefachkraft-intensiv-und-imc-bereich-mitarbeitendenpool-knk0606p/",
+   "posted": "2026-12-14",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "edu_masters",
+    "cl_icu"
+   ],
+   "chars": 12401,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "de-vivantes-ber-5818466af8",
+     "url": "https://karriere.vivantes.de/stellenangebote/detail/pflegefachkraft-intensiv-und-imc-bereich-mitarbeitendenpool-kfh2016p/",
+     "posted": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "key": "DE|drk kliniken berlin|pflegefachperson fur die interventionelle neurologie neuroradiologie im kunstkrankenhaus|berlin",
+   "posting_id": "de-drk-kliniken-f75f7cd673",
+   "id": "de-drk-kliniken-f75f7cd673",
+   "title": "Pflegefachperson für die interventionelle Neurologie / Neuroradiologie im Kunstkrankenhaus",
+   "employer": "DRK Kliniken Berlin",
+   "city": "Berlin",
+   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Pflegefachperson-interventionelle-Neurologie-Neuroradiologie-14050-Berlin-Westend-DRK-Kliniken-Berlin--112786403",
+   "posted": "2026-12-14",
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic"
+   ],
+   "chars": 3980,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios asb klinik radeberg|pflegefachexperte w m d onkologie|radeberg",
+   "posting_id": "de-asklepios-de77491a57",
+   "id": "de-asklepios-de77491a57",
+   "title": "Pflegefachexperte (w/m/d) Onkologie",
+   "employer": "Asklepios - ASB Klinik Radeberg",
+   "city": "Radeberg",
+   "url": "https://karriere.asklepios.com/pflegefachexperte-wmd-onkologie-de-j28787.html",
+   "posted": "2026-12-14",
+   "spec": "oncology",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "cl_oncology"
+   ],
+   "chars": 5332,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
   {
    "key": "DE|drk kliniken berlin|pflegefachperson pflegefachfrau mann fur die kardiologie gastroenterologie im kunstkrankenhaus|berlin",
    "posting_id": "de-drk-kliniken-19ec99b349",
@@ -561,27 +1041,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|drk kliniken berlin|operationstechnische r assistent in ota pflegefachkraft fur unseren beleg op im kunstkrankenhaus|berlin",
-   "posting_id": "de-drk-kliniken-a365537824",
-   "id": "de-drk-kliniken-a365537824",
-   "title": "Operationstechnische*r Assistent*in / OTA / Pflegefachkraft für unseren Beleg OP im Kunstkrankenhaus",
-   "employer": "DRK Kliniken Berlin",
-   "city": "Berlin",
-   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Pflegefachkraft-Operationstechnischer-Assistent-OTA-Beleg-OP--5649189",
-   "posted": "2026-12-13",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_infection",
-    "edu_diploma",
-    "soft_shift"
-   ],
-   "chars": 4020,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|drk kliniken berlin|top job als pflegefachperson intensivfachpfleger in fur die intensivstation im kunstkrankenhaus|berlin",
    "posting_id": "de-drk-kliniken-d0800e7a0f",
    "id": "de-drk-kliniken-d0800e7a0f",
@@ -1081,212 +1540,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|drk kliniken berlin|du bedeutest uns was arbeite als pflegefachkraft pflegefachfrau mann in den drk kliniken berlin kopenick|berlin",
-   "posting_id": "de-drk-kliniken-0646e4f187",
-   "id": "de-drk-kliniken-0646e4f187",
-   "title": "Du bedeutest uns was: Arbeite als Pflegefachkraft / Pflegefachfrau*mann in den DRK Kliniken Berlin Köpenick",
-   "employer": "DRK Kliniken Berlin",
-   "city": "Berlin",
-   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Pflegefachkraft-Altenpflegerin-DRK-Kliniken-Berlin-Koepenick--1187541",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "edu_masters"
-   ],
-   "chars": 4586,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|drk kliniken berlin|preisgekrontes suchtprogramm pflegefachperson auf der station fur abhangigkeitserkrankungen im multi kulti kiez|berlin",
-   "posting_id": "de-drk-kliniken-9c40707ce2",
-   "id": "de-drk-kliniken-9c40707ce2",
-   "title": "Preisgekröntes Suchtprogramm: Pflegefachperson auf der Station für Abhängigkeitserkrankungen im Multi-Kulti-Kiez",
-   "employer": "DRK Kliniken Berlin",
-   "city": "Berlin",
-   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Pflegefachperson-Pflegefachfrau-Abhaengigkeitserkrankungen-Sucht-DRK-Kliniken-Berlin-Mitte--2447922",
-   "posted": "2026-12-10",
-   "spec": "mental",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_mental"
-   ],
-   "chars": 4400,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|drk kliniken berlin|akademische pflegefachperson als advanced practice nurse apn fur delir und demenz in der gastroenterologie|berlin",
-   "posting_id": "de-drk-kliniken-9f3517d548",
-   "id": "de-drk-kliniken-9f3517d548",
-   "title": "Akademische Pflegefachperson als Advanced Practice Nurse / APN für Delir und Demenz in der Gastroenterologie",
-   "employer": "DRK Kliniken Berlin",
-   "city": "Berlin",
-   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Akademische-Pflegefachperson-Advanced-Practice-Nurse-Delir-Demenz-Gastroenterologie-14050-Berlin-DRK-Kliniken-Berlin--589881295",
-   "posted": "2026-12-10",
-   "spec": "primary",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_postbasic",
-    "edu_masters",
-    "soft_shift"
-   ],
-   "chars": 4231,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|drk kliniken berlin|akademische pflegefachperson als advanced practice nurse apn mit schwerpunkt gefa medizin im multi kulti krankenhaus|berlin",
-   "posting_id": "de-drk-kliniken-4af06fc6fb",
-   "id": "de-drk-kliniken-4af06fc6fb",
-   "title": "Akademische Pflegefachperson als Advanced Practice Nurse / APN mit Schwerpunkt Gefäßmedizin im Multi Kulti Krankenhaus",
-   "employer": "DRK Kliniken Berlin",
-   "city": "Berlin",
-   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Akademische-Pflegefachperson-Advanced-Practice-Nurse-APN-Gefaessmedizin-DRK-Kliniken-Berlin-Mitte--472250066",
-   "posted": "2026-12-10",
-   "spec": "primary",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_masters",
-    "soft_shift"
-   ],
-   "chars": 4328,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|drk kliniken berlin|pflegefachperson operationstechnische r assistent in ota mfa als case manager in fur das gefa zentrum im multi kulti kiez|berlin",
-   "posting_id": "de-drk-kliniken-97e8585fe7",
-   "id": "de-drk-kliniken-97e8585fe7",
-   "title": "Pflegefachperson / Operationstechnische*r Assistent*in / OTA / MFA als Case Manager*in für das Gefäßzentrum im Multi Kulti Kiez",
-   "employer": "DRK Kliniken Berlin",
-   "city": "Berlin",
-   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Case-Manager-Case-Managerin-Pflegefachperson-OTA-MFA-Gefaesszentrum-13359-DRK-Kliniken-Berlin--392801675",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "sk_wound"
-   ],
-   "chars": 4845,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|drk kliniken berlin|pflegefachperson mit weiterbildung geriatrie fur die unfallchirurgie im kunstkrankenhaus|berlin",
-   "posting_id": "de-drk-kliniken-02d752a556",
-   "id": "de-drk-kliniken-02d752a556",
-   "title": "Pflegefachperson mit Weiterbildung Geriatrie für die Unfallchirurgie im Kunstkrankenhaus",
-   "employer": "DRK Kliniken Berlin",
-   "city": "Berlin",
-   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Pflegefachperson-Weiterbildung-Geriatrie-Unfallchirurgie-14050-Westend-DRK-Kliniken-Berlin--259969601",
-   "posted": "2026-12-10",
-   "spec": "aged",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_aged",
-    "cl_ortho"
-   ],
-   "chars": 4240,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|drk kliniken berlin|akademische pflegefachperson als advanced practice nurse apn mit schwerpunkt ernahrung im kunstkrankenhaus|berlin",
-   "posting_id": "de-drk-kliniken-1dbdd6f648",
-   "id": "de-drk-kliniken-1dbdd6f648",
-   "title": "Akademische Pflegefachperson als Advanced Practice Nurse / APN mit Schwerpunkt Ernährung im Kunstkrankenhaus",
-   "employer": "DRK Kliniken Berlin",
-   "city": "Berlin",
-   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Akademische-Pflegefachperson-Advanced-Practice-Nurse-APN-Ernaehrung-14050-Berlin-DRK-Kliniken-Berlin--137831311",
-   "posted": "2026-12-10",
-   "spec": "primary",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_masters",
-    "soft_shift"
-   ],
-   "chars": 4627,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|drk kliniken berlin|arbeite als pflegefachperson mfa ota im schonsten herzkatheterlabor berlins|berlin",
-   "posting_id": "de-drk-kliniken-c449afd6c8",
-   "id": "de-drk-kliniken-c449afd6c8",
-   "title": "Arbeite als Pflegefachperson / MFA / OTA im schönsten Herzkatheterlabor Berlins",
-   "employer": "DRK Kliniken Berlin",
-   "city": "Berlin",
-   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Herzkatheterlabor-Pflegefachperson-Koepenick-Medizinische-Fachangestellte-MFA-OTA-12559-DRK-Kliniken-Berlin-Koepenick--6700758",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "sk_medication"
-   ],
-   "chars": 3803,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|drk kliniken berlin|akademische pflegefachperson als advanced practice nurse apn fur delir und demenz in der unfall und neurochirurgie|berlin",
-   "posting_id": "de-drk-kliniken-04aa6e0818",
-   "id": "de-drk-kliniken-04aa6e0818",
-   "title": "Akademische Pflegefachperson als Advanced Practice Nurse / APN für Delir und Demenz in der Unfall- und Neurochirurgie",
-   "employer": "DRK Kliniken Berlin",
-   "city": "Berlin",
-   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Akademische-Pflegefachperson-Advanced-Practice-Nurse-APN-Delir-Demenz-Unfall-und-Neurochirurgie-14050-Berlin-DRK-Kliniken-Berlin--3882562",
-   "posted": "2026-12-10",
-   "spec": "primary",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_postbasic",
-    "edu_masters",
-    "soft_shift"
-   ],
-   "chars": 4231,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinik nord|pflegefachkraft w m d privatstation|hamburg",
-   "posting_id": "de-asklepios-dbbf9c4cef",
-   "id": "de-asklepios-dbbf9c4cef",
-   "title": "Pflegefachkraft (w/m/d) Privatstation",
-   "employer": "Asklepios Klinik Nord",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-privatstation-de-j25050.html",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic"
-   ],
-   "chars": 5002,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|asklepios klinik nord|pflegefachkraft heilerziehungspfleger w m d personlichkeits und traumafolgestorungen tagesklinik nord|hamburg",
    "posting_id": "de-asklepios-1ff0769404",
    "id": "de-asklepios-1ff0769404",
@@ -1427,28 +1680,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|drk kliniken berlin|pflegefachperson intensivfachpfleger in fur die intensivstation im krankenhaus im grunen|berlin",
-   "posting_id": "de-drk-kliniken-e2b525f5dc",
-   "id": "de-drk-kliniken-e2b525f5dc",
-   "title": "Pflegefachperson / Intensivfachpfleger*in für die Intensivstation im Krankenhaus im Grünen",
-   "employer": "DRK Kliniken Berlin",
-   "city": "Berlin",
-   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Pflegefachperson-Intensivfachpfleger-Intensivstation-ITS-Koepenick-DRK-Kliniken-Berlin--4678013",
-   "posted": "2026-12-09",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_icu",
-    "sk_ventilator"
-   ],
-   "chars": 4027,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|asklepios klinik nord|pflegefachkraft w m d affektive erkrankungen chronische depressionen|hamburg",
    "posting_id": "de-asklepios-423d83d99e",
    "id": "de-asklepios-423d83d99e",
@@ -1574,26 +1805,6 @@
     "cl_ed"
    ],
    "chars": 12838,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|drk kliniken berlin|pflegefachperson fur die interventionelle neurologie neuroradiologie im kunstkrankenhaus|berlin",
-   "posting_id": "de-drk-kliniken-f75f7cd673",
-   "id": "de-drk-kliniken-f75f7cd673",
-   "title": "Pflegefachperson für die interventionelle Neurologie / Neuroradiologie im Kunstkrankenhaus",
-   "employer": "DRK Kliniken Berlin",
-   "city": "Berlin",
-   "url": "https://jobs.drk-kliniken-berlin.de/stellenangebote/Pflegefachperson-interventionelle-Neurologie-Neuroradiologie-14050-Berlin-Westend-DRK-Kliniken-Berlin--112786403",
-   "posted": "2026-12-08",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic"
-   ],
-   "chars": 3980,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1911,7 +2122,14 @@
    ],
    "chars": 12438,
    "text_source": "advert body",
-   "cv_indexable": true
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "de-vivantes-ber-1a22e2bec0",
+     "url": "https://karriere.vivantes.de/stellenangebote/detail/pflegefachkraft-funktionsdienst-endoskopie-knk0816/",
+     "posted": "2026-12-16"
+    }
+   ]
   },
   {
    "key": "DE|vivantes netzwerk fuer gesundheit|pflegefachkraft intensiv und imc bereich mitarbeitendenpool|berlin",
@@ -1933,7 +2151,14 @@
    ],
    "chars": 12401,
    "text_source": "advert body",
-   "cv_indexable": true
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "de-vivantes-ber-275dae5300",
+     "url": "https://karriere.vivantes.de/stellenangebote/detail/pflegefachkraft-intensiv-und-imc-bereich-mitarbeitendenpool-knk0606p/",
+     "posted": "2026-12-14"
+    }
+   ]
   },
   {
    "key": "DE|vivantes netzwerk fuer gesundheit|pflegefachkraft infektiologie|berlin",
@@ -2373,27 +2598,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios bildungszentrum fur gesundheitsfachberufe rhein main|fachweitergebildete pflegekraft fur endoskopiepflege als lehrkraft w m d|langen",
-   "posting_id": "de-asklepios-4a36d66db0",
-   "id": "de-asklepios-4a36d66db0",
-   "title": "Fachweitergebildete Pflegekraft für Endoskopiepflege als Lehrkraft (w/m/d)",
-   "employer": "Asklepios Bildungszentrum für Gesundheitsfachberufe Rhein-Main",
-   "city": "Langen",
-   "url": "https://karriere.asklepios.com/fachweitergebildete-pflegekraft-fuer-endoskopiepflege-als--de-j28667.html",
-   "posted": "2026-11-30",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "edu_masters"
-   ],
-   "chars": 5573,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|asklepios klinik nord|pflegefachkraft w m d tagesklinik zsg horn psychiatrie wandsbek|hamburg",
    "posting_id": "de-asklepios-d5baf38157",
    "id": "de-asklepios-d5baf38157",
@@ -2438,6 +2642,27 @@
    "cv_indexable": true
   },
   {
+   "key": "DE|asklepios bildungszentrum fur gesundheitsfachberufe rhein main|fachweitergebildete pflegekraft fur endoskopiepflege als lehrkraft w m d|langen",
+   "posting_id": "de-asklepios-4a36d66db0",
+   "id": "de-asklepios-4a36d66db0",
+   "title": "Fachweitergebildete Pflegekraft für Endoskopiepflege als Lehrkraft (w/m/d)",
+   "employer": "Asklepios Bildungszentrum für Gesundheitsfachberufe Rhein-Main",
+   "city": "Langen",
+   "url": "https://karriere.asklepios.com/fachweitergebildete-pflegekraft-fuer-endoskopiepflege-als--de-j28667.html",
+   "posted": "2026-11-30",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "edu_masters"
+   ],
+   "chars": 5573,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "DE|charite universitaetsmedizin berlin|pflegefachkraft mfa d w m stem cell facility|berlin",
    "posting_id": "de-charite-berl-6703eb7bee",
    "id": "de-charite-berl-6703eb7bee",
@@ -2457,14 +2682,7 @@
    ],
    "chars": 7865,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "de-charite-berl-17f41b11c1",
-     "url": "https://karriere.charite.de/stellenangebote/detail/8126",
-     "posted": "2026-09-07"
-    }
-   ]
+   "cv_indexable": true
   },
   {
    "key": "DE|vivantes netzwerk fuer gesundheit|pflegefachkraft nephrologie|berlin",
@@ -2718,26 +2936,6 @@
     "cl_icu"
    ],
    "chars": 5166,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinik altona|pflegefachkraft w m d allgemeininternistische station|hamburg",
-   "posting_id": "de-asklepios-781a56c141",
-   "id": "de-asklepios-781a56c141",
-   "title": "Pflegefachkraft (w/m/d) allgemeininternistische Station",
-   "employer": "Asklepios Klinik Altona",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-allgemeininternistische-station-de-j24924.html",
-   "posted": "2026-11-25",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic"
-   ],
-   "chars": 4541,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3085,27 +3283,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios klinik altona|mfa pflegefachkraft w m d koordination herzkatheter elektrophysiologie|hamburg",
-   "posting_id": "de-asklepios-0ea50573b1",
-   "id": "de-asklepios-0ea50573b1",
-   "title": "MFA / Pflegefachkraft (w/m/d) Koordination Herzkatheter / Elektrophysiologie",
-   "employer": "Asklepios Klinik Altona",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/mfa-pflegefachkraft-wmd-koordination-herzkatheter-elektrop-de-j28606.html",
-   "posted": "2026-11-20",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "sk_emr"
-   ],
-   "chars": 6569,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|asklepios schwalm eder kliniken klinikum schwalmstadt|pflegefachkraft w m d op pflege|schwalmstadt",
    "posting_id": "de-asklepios-dcc98e2a3d",
    "id": "de-asklepios-dcc98e2a3d",
@@ -3263,6 +3440,26 @@
    "cv_indexable": true
   },
   {
+   "key": "DE|asklepios klinik birkenwerder|pflegefachkraft fur die tatigkeit als qualitatsbeauftragte r w m d|birkenwerder",
+   "posting_id": "de-asklepios-0cc7a6c9eb",
+   "id": "de-asklepios-0cc7a6c9eb",
+   "title": "Pflegefachkraft für die Tätigkeit als Qualitätsbeauftragte:r (w/m/d)",
+   "employer": "Asklepios Klinik Birkenwerder",
+   "city": "Birkenwerder",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-fuer-die-taetigkeit-als-qualitaetsbeauftra-de-j15826.html",
+   "posted": "2026-11-18",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic"
+   ],
+   "chars": 5336,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "DE|asklepios sachsische schweiz klinik sebnitz|pflegefachkraft w m d chirurgie|sebnitz",
    "posting_id": "de-asklepios-4a6eafbc98",
    "id": "de-asklepios-4a6eafbc98",
@@ -3300,26 +3497,6 @@
     "edu_masters"
    ],
    "chars": 5086,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinik birkenwerder|pflegefachkraft fur die tatigkeit als qualitatsbeauftragte r w m d|birkenwerder",
-   "posting_id": "de-asklepios-0cc7a6c9eb",
-   "id": "de-asklepios-0cc7a6c9eb",
-   "title": "Pflegefachkraft für die Tätigkeit als Qualitätsbeauftragte:r (w/m/d)",
-   "employer": "Asklepios Klinik Birkenwerder",
-   "city": "Birkenwerder",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-fuer-die-taetigkeit-als-qualitaetsbeauftra-de-j15826.html",
-   "posted": "2026-11-18",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic"
-   ],
-   "chars": 5336,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3605,30 +3782,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|vivantes netzwerk fuer gesundheit|pflegefachkraft funktionsdienst psychiatrische institutsambulanz|berlin",
-   "posting_id": "de-vivantes-ber-0f55496f8c",
-   "id": "de-vivantes-ber-0f55496f8c",
-   "title": "Pflegefachkraft - Funktionsdienst – Psychiatrische Institutsambulanz",
-   "employer": "Vivantes - Netzwerk fuer Gesundheit",
-   "city": "Berlin",
-   "url": "https://karriere.vivantes.de/stellenangebote/detail/pflegefachkraft-funktionsdienst-psychiatrische-institutsambulanz-kau1186/",
-   "posted": "2026-11-13",
-   "spec": "mental",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_iv",
-    "edu_diploma",
-    "edu_postbasic",
-    "edu_masters",
-    "cl_mental",
-    "soft_shift"
-   ],
-   "chars": 12209,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|vivantes netzwerk fuer gesundheit|dauernachtwache pflegefachkraft gerontopsychiatrie|berlin",
    "posting_id": "de-vivantes-ber-e8c03f53b5",
    "id": "de-vivantes-ber-e8c03f53b5",
@@ -3691,26 +3844,6 @@
     "cl_ed"
    ],
    "chars": 12531,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios westklinikum hamburg|pflegefachkraft ota mfa w m d op|hamburg",
-   "posting_id": "de-asklepios-1e577d06da",
-   "id": "de-asklepios-1e577d06da",
-   "title": "Pflegefachkraft / OTA / MFA (w/m/d) OP",
-   "employer": "Asklepios Westklinikum Hamburg",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-ota-mfa-wmd-op-de-j28513.html",
-   "posted": "2026-11-10",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic"
-   ],
-   "chars": 4547,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3825,28 +3958,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios klinikum harburg|pflegefachkraft erzieher w m d kinder und jugendpsychiatrie|hamburg",
-   "posting_id": "de-asklepios-18df7ea517",
-   "id": "de-asklepios-18df7ea517",
-   "title": "Pflegefachkraft / Erzieher (w/m/d) Kinder- und Jugendpsychiatrie",
-   "employer": "Asklepios Klinikum Harburg",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-erzieher-wmd-kinder-und-jugendpsychiatrie-de-j28493.html",
-   "posted": "2026-11-06",
-   "spec": "mental",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_mental",
-    "soft_shift"
-   ],
-   "chars": 5760,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|asklepios klinik wei enfels|pflegeexperte stoma und wundmanagement m w d|wei enfels",
    "posting_id": "de-asklepios-0e33818d41",
    "id": "de-asklepios-0e33818d41",
@@ -3868,23 +3979,24 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios fachklinikum teupitz|examinierte pflegefachkrafte w m d fur die tagesklinik ludwigsfelde|ludwigsfelde",
-   "posting_id": "de-asklepios-18274f0c4c",
-   "id": "de-asklepios-18274f0c4c",
-   "title": "Examinierte Pflegefachkräfte (w/m/d) für die Tagesklinik Ludwigsfelde",
-   "employer": "Asklepios Fachklinikum Teupitz",
-   "city": "Ludwigsfelde",
-   "url": "https://karriere.asklepios.com/examinierte-pflegefachkraefte-wmd-fuer-die-tagesklinik-lud-de-j28492.html",
+   "key": "DE|asklepios klinikum harburg|pflegefachkraft erzieher w m d kinder und jugendpsychiatrie|hamburg",
+   "posting_id": "de-asklepios-18df7ea517",
+   "id": "de-asklepios-18df7ea517",
+   "title": "Pflegefachkraft / Erzieher (w/m/d) Kinder- und Jugendpsychiatrie",
+   "employer": "Asklepios Klinikum Harburg",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-erzieher-wmd-kinder-und-jugendpsychiatrie-de-j28493.html",
    "posted": "2026-11-06",
-   "spec": "general",
+   "spec": "mental",
    "level": "entry",
    "years": null,
    "items": [
     "edu_diploma",
     "edu_postbasic",
-    "sk_emr"
+    "cl_mental",
+    "soft_shift"
    ],
-   "chars": 4510,
+   "chars": 5760,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4016,27 +4128,6 @@
     "soft_shift"
    ],
    "chars": 5570,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinik im stadtedreieck|pflegefachkrafte w m d fur die chirurgische allgemeinstation|burglengenfeld",
-   "posting_id": "de-asklepios-b33bbea37f",
-   "id": "de-asklepios-b33bbea37f",
-   "title": "Pflegefachkräfte (w/m/d) für die chirurgische Allgemeinstation",
-   "employer": "Asklepios Klinik im Städtedreieck",
-   "city": "Burglengenfeld",
-   "url": "https://karriere.asklepios.com/pflegefachkraefte-wmd-fuer-die-chirurgische-allgemeinstati-de-j28476.html",
-   "posted": "2026-11-04",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "reg_de_recognition"
-   ],
-   "chars": 3862,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4330,27 +4421,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios klinik altona|pflegefachkraft operationstechnische assistenz w m d zentral op|hamburg",
-   "posting_id": "de-asklepios-aad356e897",
-   "id": "de-asklepios-aad356e897",
-   "title": "Pflegefachkraft / Operationstechnische Assistenz (w/m/d) Zentral-OP",
-   "employer": "Asklepios Klinik Altona",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-operationstechnische-assistenz-wmd-zentral-de-j24491.html",
-   "posted": "2026-10-23",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "soft_shift"
-   ],
-   "chars": 5401,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|asklepios klinik altona|pflegefachkraft m w d neurologische fruhreha|hamburg",
    "posting_id": "de-asklepios-f0b31b9efc",
    "id": "de-asklepios-f0b31b9efc",
@@ -4472,6 +4542,27 @@
     "cl_ed"
    ],
    "chars": 5099,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios klinik altona|pflegefachkraft ota w m d zentral op|hamburg",
+   "posting_id": "de-asklepios-0b648cf00c",
+   "id": "de-asklepios-0b648cf00c",
+   "title": "Pflegefachkraft / OTA (w/m/d) Zentral-OP",
+   "employer": "Asklepios Klinik Altona",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-ota-wmd-zentral-op-de-j24491.html",
+   "posted": "2026-10-23",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "soft_shift"
+   ],
+   "chars": 5347,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4609,26 +4700,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios klinik wei enfels|pflegefachkraft mtra mtfa w m d invasive elektrophysiologie|wei enfels",
-   "posting_id": "de-asklepios-0044c23838",
-   "id": "de-asklepios-0044c23838",
-   "title": "Pflegefachkraft / MTRA / MTFA (w/m/d) Invasive Elektrophysiologie",
-   "employer": "Asklepios Klinik Weißenfels",
-   "city": "Weißenfels",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-mtra-mtfa-wmd-invasive-elektrophysiologie-de-j28294.html",
-   "posted": "2026-10-15",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic"
-   ],
-   "chars": 5259,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|asklepios klinik oberviechtach|pflegefachkraft fur anasthesie und intensivpflege ata w m d|oberviechtach",
    "posting_id": "de-asklepios-a18de0dbdf",
    "id": "de-asklepios-a18de0dbdf",
@@ -4672,6 +4743,26 @@
    "cv_indexable": true
   },
   {
+   "key": "DE|asklepios klinik wei enfels|pflegefachkraft mtra mtfa w m d invasive elektrophysiologie|wei enfels",
+   "posting_id": "de-asklepios-0044c23838",
+   "id": "de-asklepios-0044c23838",
+   "title": "Pflegefachkraft / MTRA / MTFA (w/m/d) Invasive Elektrophysiologie",
+   "employer": "Asklepios Klinik Weißenfels",
+   "city": "Weißenfels",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-mtra-mtfa-wmd-invasive-elektrophysiologie-de-j28294.html",
+   "posted": "2026-10-15",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic"
+   ],
+   "chars": 5259,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "DE|asklepios fachklinikum lubben|examinierte pflegefachkrafte w m d fur unsere stroke unit|lubben spreewald",
    "posting_id": "de-asklepios-711fc4a193",
    "id": "de-asklepios-711fc4a193",
@@ -4708,6 +4799,30 @@
     "edu_postbasic"
    ],
    "chars": 5171,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|charite universitaetsmedizin berlin|pflegefachkraft d w m zentrale notaufnahme|berlin",
+   "posting_id": "de-charite-berl-1bc24c4e93",
+   "id": "de-charite-berl-1bc24c4e93",
+   "title": "Pflegefachkraft (d/w/m) Zentrale Notaufnahme",
+   "employer": "Charite - Universitaetsmedizin Berlin",
+   "city": "Berlin",
+   "url": "https://karriere.charite.de/stellenangebote/detail/8072",
+   "posted": "2026-10-13",
+   "spec": "ed",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "edu_masters",
+    "cl_ed",
+    "sk_emr",
+    "sk_triage"
+   ],
+   "chars": 7910,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4895,69 +5010,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios kliniken hamburg gmbh asklepios hamburg pflegepool|pflegefachkraft ota w m d minijob im op|hamburg",
-   "posting_id": "de-asklepios-54c4c939dd",
-   "id": "de-asklepios-54c4c939dd",
-   "title": "Pflegefachkraft / OTA (w/m/d) Minijob im OP",
-   "employer": "Asklepios Kliniken Hamburg GmbH - Asklepios Hamburg Pflegepool",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-ota-wmd-minijob-im-op-de-j13808.html",
-   "posted": "2026-10-08",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic"
-   ],
-   "chars": 4517,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios kliniken hamburg gmbh asklepios hamburg pflegepool|fachkrankenpfleger w m d op wunschdienstplan|hamburg",
-   "posting_id": "de-asklepios-ddb967be82",
-   "id": "de-asklepios-ddb967be82",
-   "title": "Fachkrankenpfleger (w/m/d) OP - Wunschdienstplan",
-   "employer": "Asklepios Kliniken Hamburg GmbH - Asklepios Hamburg Pflegepool",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/fachkrankenpfleger-wmd-op-wunschdienstplan-de-j13589.html",
-   "posted": "2026-10-08",
-   "spec": "general",
-   "level": "specialist",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "soft_shift"
-   ],
-   "chars": 5245,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios kliniken hamburg gmbh asklepios hamburg pflegepool|pflegefachkraft w m d forensische psychiatrie wunschdienstplan|hamburg",
-   "posting_id": "de-asklepios-9752d6fc77",
-   "id": "de-asklepios-9752d6fc77",
-   "title": "Pflegefachkraft (w/m/d) Forensische Psychiatrie - Wunschdienstplan",
-   "employer": "Asklepios Kliniken Hamburg GmbH - Asklepios Hamburg Pflegepool",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-forensische-psychiatrie-wunschdienstpl-de-j13797.html",
-   "posted": "2026-10-08",
-   "spec": "mental",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_mental",
-    "soft_shift"
-   ],
-   "chars": 4817,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|asklepios klinik langen|gesundheits und krankenpfleger w m d pflegefachkraft w m d ota w m d op abteilung|langen",
    "posting_id": "de-asklepios-f9fd805f60",
    "id": "de-asklepios-f9fd805f60",
@@ -4996,6 +5048,69 @@
     "soft_shift"
    ],
    "chars": 6333,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios kliniken hamburg gmbh asklepios hamburg pflegepool|pflegefachkraft ota w m d minijob im op|hamburg",
+   "posting_id": "de-asklepios-54c4c939dd",
+   "id": "de-asklepios-54c4c939dd",
+   "title": "Pflegefachkraft / OTA (w/m/d) Minijob im OP",
+   "employer": "Asklepios Kliniken Hamburg GmbH - Asklepios Hamburg Pflegepool",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-ota-wmd-minijob-im-op-de-j13808.html",
+   "posted": "2026-10-08",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic"
+   ],
+   "chars": 4517,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios kliniken hamburg gmbh asklepios hamburg pflegepool|pflegefachkraft w m d forensische psychiatrie wunschdienstplan|hamburg",
+   "posting_id": "de-asklepios-9752d6fc77",
+   "id": "de-asklepios-9752d6fc77",
+   "title": "Pflegefachkraft (w/m/d) Forensische Psychiatrie - Wunschdienstplan",
+   "employer": "Asklepios Kliniken Hamburg GmbH - Asklepios Hamburg Pflegepool",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-forensische-psychiatrie-wunschdienstpl-de-j13797.html",
+   "posted": "2026-10-08",
+   "spec": "mental",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "cl_mental",
+    "soft_shift"
+   ],
+   "chars": 4817,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios kliniken hamburg gmbh asklepios hamburg pflegepool|fachkrankenpfleger w m d op wunschdienstplan|hamburg",
+   "posting_id": "de-asklepios-ddb967be82",
+   "id": "de-asklepios-ddb967be82",
+   "title": "Fachkrankenpfleger (w/m/d) OP - Wunschdienstplan",
+   "employer": "Asklepios Kliniken Hamburg GmbH - Asklepios Hamburg Pflegepool",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/fachkrankenpfleger-wmd-op-wunschdienstplan-de-j13589.html",
+   "posted": "2026-10-08",
+   "spec": "general",
+   "level": "specialist",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "soft_shift"
+   ],
+   "chars": 5245,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5107,48 +5222,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios klinikum harburg|pflegefachkraft w m d kardiologie|hamburg",
-   "posting_id": "de-asklepios-b9d1ccfa2c",
-   "id": "de-asklepios-b9d1ccfa2c",
-   "title": "Pflegefachkraft (w/m/d) Kardiologie",
-   "employer": "Asklepios Klinikum Harburg",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-kardiologie-de-j16877.html",
-   "posted": "2026-10-02",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "cl_cardiac"
-   ],
-   "chars": 4083,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinikum harburg|pflegefachkraft w m d zentrale notaufnahme|hamburg",
-   "posting_id": "de-asklepios-0ee57b2e61",
-   "id": "de-asklepios-0ee57b2e61",
-   "title": "Pflegefachkraft (w/m/d) Zentrale Notaufnahme",
-   "employer": "Asklepios Klinikum Harburg",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-zentrale-notaufnahme-de-j19778.html",
-   "posted": "2026-10-02",
-   "spec": "ed",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_ed",
-    "sk_emr"
-   ],
-   "chars": 4071,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|asklepios klinikum harburg|pflegefachkraft w m d neurologie|hamburg",
    "posting_id": "de-asklepios-f3fee36a21",
    "id": "de-asklepios-f3fee36a21",
@@ -5165,28 +5238,6 @@
     "edu_postbasic"
    ],
    "chars": 4719,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinikum harburg|pflegefachkraft w m d intensivpflege und imc|hamburg",
-   "posting_id": "de-asklepios-971f61cb76",
-   "id": "de-asklepios-971f61cb76",
-   "title": "Pflegefachkraft (w/m/d) Intensivpflege und IMC",
-   "employer": "Asklepios Klinikum Harburg",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-intensivpflege-und-imc-de-j20268.html",
-   "posted": "2026-10-02",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_icu",
-    "sk_ventilator"
-   ],
-   "chars": 4356,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5229,46 +5280,6 @@
     "sk_ventilator"
    ],
    "chars": 5963,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinikum harburg|pflegefachkraft w m d|hamburg",
-   "posting_id": "de-asklepios-76ccb7ab22",
-   "id": "de-asklepios-76ccb7ab22",
-   "title": "Pflegefachkraft (w/m/d)",
-   "employer": "Asklepios Klinikum Harburg",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-de-j21380.html",
-   "posted": "2026-10-02",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_infection",
-    "edu_diploma"
-   ],
-   "chars": 4532,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinikum harburg|pflegefachkraft w m d palliativstation|hamburg",
-   "posting_id": "de-asklepios-ddf6551d9b",
-   "id": "de-asklepios-ddf6551d9b",
-   "title": "Pflegefachkraft (w/m/d) Palliativstation",
-   "employer": "Asklepios Klinikum Harburg",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-palliativstation-de-j21741.html",
-   "posted": "2026-10-02",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic"
-   ],
-   "chars": 4264,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5336,6 +5347,131 @@
    "cv_indexable": true
   },
   {
+   "key": "DE|asklepios klinikum harburg|pflegefachkraft w m d kardiologie|hamburg",
+   "posting_id": "de-asklepios-b9d1ccfa2c",
+   "id": "de-asklepios-b9d1ccfa2c",
+   "title": "Pflegefachkraft (w/m/d) Kardiologie",
+   "employer": "Asklepios Klinikum Harburg",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-kardiologie-de-j16877.html",
+   "posted": "2026-10-02",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "cl_cardiac"
+   ],
+   "chars": 4083,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios klinikum harburg|pflegefachkraft w m d zentrale notaufnahme|hamburg",
+   "posting_id": "de-asklepios-0ee57b2e61",
+   "id": "de-asklepios-0ee57b2e61",
+   "title": "Pflegefachkraft (w/m/d) Zentrale Notaufnahme",
+   "employer": "Asklepios Klinikum Harburg",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-zentrale-notaufnahme-de-j19778.html",
+   "posted": "2026-10-02",
+   "spec": "ed",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "cl_ed",
+    "sk_emr"
+   ],
+   "chars": 4071,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios klinikum harburg|pflegefachkraft w m d intensivpflege und imc|hamburg",
+   "posting_id": "de-asklepios-971f61cb76",
+   "id": "de-asklepios-971f61cb76",
+   "title": "Pflegefachkraft (w/m/d) Intensivpflege und IMC",
+   "employer": "Asklepios Klinikum Harburg",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-intensivpflege-und-imc-de-j20268.html",
+   "posted": "2026-10-02",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "cl_icu",
+    "sk_ventilator"
+   ],
+   "chars": 4356,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios klinikum harburg|pflegefachkraft ota w m d herzchirurgie|hamburg",
+   "posting_id": "de-asklepios-b08399ab3c",
+   "id": "de-asklepios-b08399ab3c",
+   "title": "Pflegefachkraft / OTA (w/m/d) Herzchirurgie",
+   "employer": "Asklepios Klinikum Harburg",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-ota-wmd-herzchirurgie-de-j20392.html",
+   "posted": "2026-10-02",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic"
+   ],
+   "chars": 4693,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios klinikum harburg|pflegefachkraft w m d somatik|hamburg",
+   "posting_id": "de-asklepios-c152104a2c",
+   "id": "de-asklepios-c152104a2c",
+   "title": "Pflegefachkraft (w/m/d) Somatik",
+   "employer": "Asklepios Klinikum Harburg",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-somatik-de-j21380.html",
+   "posted": "2026-10-02",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_infection",
+    "edu_diploma",
+    "edu_postbasic"
+   ],
+   "chars": 4841,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios klinikum harburg|pflegefachkraft w m d palliativstation|hamburg",
+   "posting_id": "de-asklepios-ddf6551d9b",
+   "id": "de-asklepios-ddf6551d9b",
+   "title": "Pflegefachkraft (w/m/d) Palliativstation",
+   "employer": "Asklepios Klinikum Harburg",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-palliativstation-de-j21741.html",
+   "posted": "2026-10-02",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic"
+   ],
+   "chars": 4264,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "DE|asklepios klinikum harburg|pflegefachkraft w m d gefa chirurgie|hamburg",
    "posting_id": "de-asklepios-e52003ce5d",
    "id": "de-asklepios-e52003ce5d",
@@ -5353,26 +5489,6 @@
     "sk_wound"
    ],
    "chars": 5792,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinikum harburg|pflegefachkraft w m d herzkatheterlabor|hamburg",
-   "posting_id": "de-asklepios-1d90ab5219",
-   "id": "de-asklepios-1d90ab5219",
-   "title": "Pflegefachkraft (w/m/d) Herzkatheterlabor",
-   "employer": "Asklepios Klinikum Harburg",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-herzkatheterlabor-de-j27043.html",
-   "posted": "2026-10-02",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic"
-   ],
-   "chars": 4328,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5435,6 +5551,46 @@
     "edu_postbasic"
    ],
    "chars": 4703,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios klinikum harburg|pflegefachkraft ota mfa w m d herzkatheterlabor|hamburg",
+   "posting_id": "de-asklepios-623d42c48d",
+   "id": "de-asklepios-623d42c48d",
+   "title": "Pflegefachkraft / OTA / MFA (w/m/d) Herzkatheterlabor",
+   "employer": "Asklepios Klinikum Harburg",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-ota-mfa-wmd-herzkatheterlabor-de-j27043.html",
+   "posted": "2026-10-02",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic"
+   ],
+   "chars": 4739,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios klinikum harburg|pflegefachkraft ata w m d zentral op|hamburg",
+   "posting_id": "de-asklepios-17b1fb1fa2",
+   "id": "de-asklepios-17b1fb1fa2",
+   "title": "Pflegefachkraft / ATA (w/m/d) Zentral OP",
+   "employer": "Asklepios Klinikum Harburg",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-ata-wmd-zentral-op-de-j20398.html",
+   "posted": "2026-10-02",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic"
+   ],
+   "chars": 4570,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -5603,26 +5759,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios klinik altona|pflegefachkraft w m d palliativ wahlleistungsstation|hamburg",
-   "posting_id": "de-asklepios-903ea1a0ce",
-   "id": "de-asklepios-903ea1a0ce",
-   "title": "Pflegefachkraft (w/m/d) Palliativ / Wahlleistungsstation",
-   "employer": "Asklepios Klinik Altona",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-palliativ-wahlleistungsstation-de-j24943.html",
-   "posted": "2026-09-30",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic"
-   ],
-   "chars": 4603,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|asklepios klinik altona|mfa pflegefachkraft w m d kardiologischer funktionsdienst|hamburg",
    "posting_id": "de-asklepios-cb6ff0f2b7",
    "id": "de-asklepios-cb6ff0f2b7",
@@ -5741,68 +5877,6 @@
     "cl_midwifery"
    ],
    "chars": 4464,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinik barmbek|pflegefachkraft w m d kardiologie|hamburg",
-   "posting_id": "de-asklepios-7906e36fe0",
-   "id": "de-asklepios-7906e36fe0",
-   "title": "Pflegefachkraft (w/m/d) Kardiologie",
-   "employer": "Asklepios Klinik Barmbek",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-kardiologie-de-j27072.html",
-   "posted": "2026-09-29",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_cardiac"
-   ],
-   "chars": 4883,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinik barmbek|pflegefachkraft w m d intermediate care imc|hamburg",
-   "posting_id": "de-asklepios-9bac3e1552",
-   "id": "de-asklepios-9bac3e1552",
-   "title": "Pflegefachkraft (w/m/d) Intermediate-Care (IMC)",
-   "employer": "Asklepios Klinik Barmbek",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-intermediate-care-imc-de-j27428.html",
-   "posted": "2026-09-29",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic"
-   ],
-   "chars": 5119,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinik barmbek|pflegefachkraft w m d intensiv sat 2 0 programm|hamburg",
-   "posting_id": "de-asklepios-505f8bda2a",
-   "id": "de-asklepios-505f8bda2a",
-   "title": "Pflegefachkraft (w/m/d) Intensiv SAT 2.0 Programm",
-   "employer": "Asklepios Klinik Barmbek",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-intensiv-sat-20-programm-de-j27442.html",
-   "posted": "2026-09-29",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_icu"
-   ],
-   "chars": 5602,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -6252,6 +6326,68 @@
    "cv_indexable": true
   },
   {
+   "key": "DE|asklepios klinik barmbek|pflegefachkraft w m d kardiologie|hamburg",
+   "posting_id": "de-asklepios-7906e36fe0",
+   "id": "de-asklepios-7906e36fe0",
+   "title": "Pflegefachkraft (w/m/d) Kardiologie",
+   "employer": "Asklepios Klinik Barmbek",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-kardiologie-de-j27072.html",
+   "posted": "2026-09-29",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "cl_cardiac"
+   ],
+   "chars": 4883,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios klinik barmbek|pflegefachkraft w m d intermediate care imc|hamburg",
+   "posting_id": "de-asklepios-9bac3e1552",
+   "id": "de-asklepios-9bac3e1552",
+   "title": "Pflegefachkraft (w/m/d) Intermediate-Care (IMC)",
+   "employer": "Asklepios Klinik Barmbek",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-intermediate-care-imc-de-j27428.html",
+   "posted": "2026-09-29",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic"
+   ],
+   "chars": 5119,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios klinik barmbek|pflegefachkraft w m d intensiv sat 2 0 programm|hamburg",
+   "posting_id": "de-asklepios-505f8bda2a",
+   "id": "de-asklepios-505f8bda2a",
+   "title": "Pflegefachkraft (w/m/d) Intensiv SAT 2.0 Programm",
+   "employer": "Asklepios Klinik Barmbek",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-intensiv-sat-20-programm-de-j27442.html",
+   "posted": "2026-09-29",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "cl_icu"
+   ],
+   "chars": 5602,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "DE|vivantes netzwerk fuer gesundheit|gesundheits und krankenpflegehelfer in bzw pflegefachassistent in|berlin",
    "posting_id": "de-vivantes-ber-4d69f8ccb4",
    "id": "de-vivantes-ber-4d69f8ccb4",
@@ -6438,28 +6574,6 @@
     "edu_postbasic"
    ],
    "chars": 5867,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|vivantes netzwerk fuer gesundheit|fachkrankenpfleger in pflegefachkraft psychiatrie funktionsdienst stab|berlin",
-   "posting_id": "de-vivantes-ber-83dbea926d",
-   "id": "de-vivantes-ber-83dbea926d",
-   "title": "Fachkrankenpfleger*in / Pflegefachkraft - Psychiatrie - Funktionsdienst StäB",
-   "employer": "Vivantes - Netzwerk fuer Gesundheit",
-   "city": "Berlin",
-   "url": "https://karriere.vivantes.de/stellenangebote/detail/fachkrankenpflegerin-pflegefachkraft-psychiatrie-funktionsdienst-staeb-knk1696/",
-   "posted": "2026-09-18",
-   "spec": "mental",
-   "level": "specialist",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "edu_masters",
-    "cl_mental"
-   ],
-   "chars": 12503,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -7085,27 +7199,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios klinik nord|pflegefachkraft w m d augenheilkunde unfallchirurgie viszeralchirurgie|hamburg",
-   "posting_id": "de-asklepios-16118ba328",
-   "id": "de-asklepios-16118ba328",
-   "title": "Pflegefachkraft (w/m/d) Augenheilkunde/ Unfallchirurgie/ Viszeralchirurgie",
-   "employer": "Asklepios Klinik Nord",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-augenheilkunde-unfallchirurgie-viszera-de-j27744.html",
-   "posted": "2026-09-18",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "cl_ortho",
-    "soft_shift"
-   ],
-   "chars": 4876,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|asklepios klinik nord|pflegefachkraft w m d virtual ward|hamburg",
    "posting_id": "de-asklepios-840c622000",
    "id": "de-asklepios-840c622000",
@@ -7366,27 +7459,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios fachklinikum brandenburg|examinierte pflegefachkrafte w m d fur die klinik fur forensische psychiatrie|brandenburg an der havel",
-   "posting_id": "de-asklepios-6792460579",
-   "id": "de-asklepios-6792460579",
-   "title": "Examinierte Pflegefachkräfte (w/m/d) für die Klinik für Forensische Psychiatrie",
-   "employer": "Asklepios Fachklinikum Brandenburg",
-   "city": "Brandenburg an der Havel",
-   "url": "https://karriere.asklepios.com/examinierte-pflegefachkraefte-wmd-fuer-die-klinik-fuer-for-de-j27940.html",
-   "posted": "2026-09-14",
-   "spec": "mental",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_mental"
-   ],
-   "chars": 5410,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|vivantes netzwerk fuer gesundheit|pflegekraft|berlin",
    "posting_id": "de-vivantes-ber-7e3cecdbbe",
    "id": "de-vivantes-ber-7e3cecdbbe",
@@ -7423,70 +7495,6 @@
     "edu_diploma"
    ],
    "chars": 3547,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios westklinikum hamburg|pflegefachkraft w m d zentrale notaufnahme|hamburg",
-   "posting_id": "de-asklepios-1a541f8ed2",
-   "id": "de-asklepios-1a541f8ed2",
-   "title": "Pflegefachkraft (w/m/d) Zentrale Notaufnahme",
-   "employer": "Asklepios Westklinikum Hamburg",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-zentrale-notaufnahme-de-j21441.html",
-   "posted": "2026-09-10",
-   "spec": "ed",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_ed",
-    "sk_triage"
-   ],
-   "chars": 4482,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios westklinikum hamburg|pflegefachkraft altenpfleger w m d psychosomatik|hamburg",
-   "posting_id": "de-asklepios-46c65d1795",
-   "id": "de-asklepios-46c65d1795",
-   "title": "Pflegefachkraft / Altenpfleger (w/m/d) Psychosomatik",
-   "employer": "Asklepios Westklinikum Hamburg",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-altenpfleger-wmd-psychosomatik-de-j16465.html",
-   "posted": "2026-09-10",
-   "spec": "aged",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_aged"
-   ],
-   "chars": 4476,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios westklinikum hamburg|pflegefachkraft w m d intensivstation|hamburg",
-   "posting_id": "de-asklepios-f197396921",
-   "id": "de-asklepios-f197396921",
-   "title": "Pflegefachkraft (w/m/d) Intensivstation",
-   "employer": "Asklepios Westklinikum Hamburg",
-   "city": "Hamburg",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-intensivstation-de-j21439.html",
-   "posted": "2026-09-10",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_icu"
-   ],
-   "chars": 4551,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -8026,35 +8034,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|charite universitaetsmedizin berlin|pflegefachkraft mfa d w m stem cell facility|berlin",
-   "posting_id": "de-charite-berl-17f41b11c1",
-   "id": "de-charite-berl-17f41b11c1",
-   "title": "Pflegefachkraft / MFA (d/w/m) Stem Cell Facility",
-   "employer": "Charite - Universitaetsmedizin Berlin",
-   "city": "Berlin",
-   "url": "https://karriere.charite.de/stellenangebote/detail/8126",
-   "posted": "2026-09-07",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_iv",
-    "edu_diploma",
-    "sk_emr",
-    "sk_medication"
-   ],
-   "chars": 7865,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "de-charite-berl-6703eb7bee",
-     "url": "https://karriere.charite.de/stellenangebote/detail/8653",
-     "posted": "2026-11-27"
-    }
-   ]
-  },
-  {
    "key": "DE|asklepios orthopadische klinik hohwald|pflegefachkraft gesundheits und krankenpfleger m w d|neustadt in sachsen",
    "posting_id": "de-asklepios-d66bd89eae",
    "id": "de-asklepios-d66bd89eae",
@@ -8559,6 +8538,27 @@
    "cv_indexable": true
   },
   {
+   "key": "DE|asklepios klinik wandsbek|atmungstherapeut w m d pflegefachkraft w m d mit weiterbildungsinteresse|hamburg",
+   "posting_id": "de-asklepios-003442999c",
+   "id": "de-asklepios-003442999c",
+   "title": "Atmungstherapeut (w/m/d) / Pflegefachkraft (w/m/d) mit Weiterbildungsinteresse",
+   "employer": "Asklepios Klinik Wandsbek",
+   "city": "Hamburg",
+   "url": "https://karriere.asklepios.com/atmungstherapeut-wmd-pflegefachkraft-wmd-mit-weiterbildung-de-j26495.html",
+   "posted": "2026-09-04",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "sk_ventilator"
+   ],
+   "chars": 5142,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "DE|vivantes netzwerk fuer gesundheit|pflegekraft altenpflege berlin wittenau|berlin",
    "posting_id": "de-vivantes-ber-2671647bc9",
    "id": "de-vivantes-ber-2671647bc9",
@@ -8634,28 +8634,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios klinik langen|pflegefachkraft w m d fur die gastroenterologische station|langen",
-   "posting_id": "de-asklepios-1bd017754b",
-   "id": "de-asklepios-1bd017754b",
-   "title": "Pflegefachkraft (w/m/d) für die Gastroenterologische Station",
-   "employer": "Asklepios Klinik Langen",
-   "city": "Langen",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-fuer-die-gastroenterologische-station-de-j27925.html",
-   "posted": "2026-09-01",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "sk_wound",
-    "soft_shift"
-   ],
-   "chars": 4475,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|asklepios klinikum bad abbach|pflegefachkraft asv rheuma w m d|bad abbach",
    "posting_id": "de-asklepios-9b53a52c20",
    "id": "de-asklepios-9b53a52c20",
@@ -8673,29 +8651,6 @@
     "edu_postbasic"
    ],
    "chars": 4834,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios fachklinikum brandenburg|examinierte pflegefachkrafte w m d fur unser stab team der klinik fur psychiatrie psychosomatik und psychotherapie|brandenburg an der havel",
-   "posting_id": "de-asklepios-8e47599dc4",
-   "id": "de-asklepios-8e47599dc4",
-   "title": "Examinierte Pflegefachkräfte (w/m/d) für unser StäB-Team der Klinik für Psychiatrie, Psychosomatik und Psychotherapie",
-   "employer": "Asklepios Fachklinikum Brandenburg",
-   "city": "Brandenburg an der Havel",
-   "url": "https://karriere.asklepios.com/examinierte-pflegefachkraefte-wmd-fuer-unser-staeb-team-de-de-j27853.html",
-   "posted": "2026-08-24",
-   "spec": "mental",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_mental",
-    "soft_shift",
-    "reg_de_recognition"
-   ],
-   "chars": 5950,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -8819,28 +8774,6 @@
     "sk_emr"
    ],
    "chars": 3936,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios lungenklinik gauting|gesundheits und krankenpfleger altenpfleger w m d pflegefachmann frau bronchoskopie|gauting",
-   "posting_id": "de-asklepios-ec5e8c3313",
-   "id": "de-asklepios-ec5e8c3313",
-   "title": "Gesundheits- und Krankenpfleger / Altenpfleger (w/m/d)/ Pflegefachmann/-frau Bronchoskopie",
-   "employer": "Asklepios Lungenklinik Gauting",
-   "city": "Gauting",
-   "url": "https://karriere.asklepios.com/gesundheits-und-krankenpfleger-altenpfleger-wmd-pflegefach-de-j21397.html",
-   "posted": "2026-08-11",
-   "spec": "aged",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_infection",
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_aged"
-   ],
-   "chars": 4435,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9059,26 +8992,6 @@
     "sk_emr"
    ],
    "chars": 3928,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios paulinen klinik wiesbaden|gesundheits und krankenpfleger w m d oder mfa w m d endoskopie|wiesbaden",
-   "posting_id": "de-asklepios-8a698f2a4e",
-   "id": "de-asklepios-8a698f2a4e",
-   "title": "Gesundheits - und Krankenpfleger (w/m/d) oder MFA (w/m/d) Endoskopie",
-   "employer": "Asklepios Paulinen Klinik Wiesbaden",
-   "city": "Wiesbaden",
-   "url": "https://karriere.asklepios.com/gesundheits-und-krankenpfleger-wmd-oder-mfa-wmd-endoskopie-de-j3966.html",
-   "posted": "2026-07-22",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_postbasic",
-    "soft_shift"
-   ],
-   "chars": 4299,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -9685,28 +9598,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios klinik langen|pflegefachkraft w m d fur die zentrale notaufnahme|langen",
-   "posting_id": "de-asklepios-9bf9bd4413",
-   "id": "de-asklepios-9bf9bd4413",
-   "title": "Pflegefachkraft (w/m/d) für die Zentrale Notaufnahme",
-   "employer": "Asklepios Klinik Langen",
-   "city": "Langen",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-fuer-die-zentrale-notaufnahme-de-j27009.html",
-   "posted": "2026-05-21",
-   "spec": "ed",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "cl_ed",
-    "sk_triage",
-    "soft_shift"
-   ],
-   "chars": 4695,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|asklepios klinik langen|pflegefachkraft w m d altenpfleger w m d mit interesse an der weiterbildung zur hygienefachkraft w m d|langen",
    "posting_id": "de-asklepios-daa96f52ee",
    "id": "de-asklepios-daa96f52ee",
@@ -9756,26 +9647,6 @@
      "posted": "2026-04-13"
     }
    ]
-  },
-  {
-   "key": "DE|asklepios stadtklinik bad wildungen|pflegefachkraft w m d endoskopie|bad wildungen",
-   "posting_id": "de-asklepios-892e3cf76c",
-   "id": "de-asklepios-892e3cf76c",
-   "title": "Pflegefachkraft (w/m/d) Endoskopie",
-   "employer": "Asklepios Stadtklinik Bad Wildungen",
-   "city": "Bad Wildungen",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-endoskopie-de-j26925.html",
-   "posted": "2026-05-18",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic"
-   ],
-   "chars": 4437,
-   "text_source": "advert body",
-   "cv_indexable": true
   },
   {
    "key": "DE|charite universitaetsmedizin berlin|medizinische fachangestellte medizinischer fachangestellter pflegefachkraft d w m arbeitsmedizinisches zentrum|berlin",
@@ -10110,6 +9981,27 @@
    "cv_indexable": true
   },
   {
+   "key": "DE|asklepios klinik langen|krankenpflegehelfer altenpflegehelfer pflegeassistent w m d|langen",
+   "posting_id": "de-asklepios-afcb20fb15",
+   "id": "de-asklepios-afcb20fb15",
+   "title": "Krankenpflegehelfer / Altenpflegehelfer / Pflegeassistent (w/m/d)",
+   "employer": "Asklepios Klinik Langen",
+   "city": "Langen",
+   "url": "https://karriere.asklepios.com/krankenpflegehelfer-altenpflegehelfer-pflegeassistent-wmd-de-j26732.html",
+   "posted": "2026-04-16",
+   "spec": "aged",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_infection",
+    "edu_postbasic",
+    "cl_aged"
+   ],
+   "chars": 4512,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "DE|vivantes netzwerk fuer gesundheit|stellv pflegedienstleitung kurzzeitpflege|berlin",
    "posting_id": "de-vivantes-ber-f5b5aa49ef",
    "id": "de-vivantes-ber-f5b5aa49ef",
@@ -10308,6 +10200,48 @@
    "cv_indexable": true
   },
   {
+   "key": "DE|asklepios fachklinikum brandenburg|examinierte pflegefachkrafte w m d gerontopsychiatrie|brandenburg an der havel",
+   "posting_id": "de-asklepios-60faa73ae6",
+   "id": "de-asklepios-60faa73ae6",
+   "title": "Examinierte Pflegefachkräfte (w/m/d) Gerontopsychiatrie",
+   "employer": "Asklepios Fachklinikum Brandenburg",
+   "city": "Brandenburg an der Havel",
+   "url": "https://karriere.asklepios.com/examinierte-pflegefachkraefte-wmd-gerontopsychiatrie-de-j26664.html",
+   "posted": "2026-04-09",
+   "spec": "mental",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "cl_mental",
+    "sk_emr"
+   ],
+   "chars": 5321,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios stadtklinik bad wildungen|pflegefachkraft w m d chirurgie urologie|bad wildungen",
+   "posting_id": "de-asklepios-6f7f4c9e22",
+   "id": "de-asklepios-6f7f4c9e22",
+   "title": "Pflegefachkraft (w/m/d) Chirurgie / Urologie",
+   "employer": "Asklepios Stadtklinik Bad Wildungen",
+   "city": "Bad Wildungen",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-chirurgie-urologie-de-j26619.html",
+   "posted": "2026-04-07",
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic"
+   ],
+   "chars": 4292,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "DE|charite universitaetsmedizin berlin|pflegefachkraft d w m op funktionsdienst herzmedizin|berlin",
    "posting_id": "de-charite-berl-af9a9f5ab3",
    "id": "de-charite-berl-af9a9f5ab3",
@@ -10371,6 +10305,174 @@
     "sk_emr"
    ],
    "chars": 8643,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios klinik lich|pflegefachkraft m w d fur den op|lich",
+   "posting_id": "de-asklepios-4da3a26656",
+   "id": "de-asklepios-4da3a26656",
+   "title": "Pflegefachkraft (m/w/d) für den OP",
+   "employer": "Asklepios Klinik Lich",
+   "city": "Lich",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-mwd-fuer-den-op-de-j26596.html",
+   "posted": "2026-04-01",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_infection",
+    "edu_diploma",
+    "edu_postbasic",
+    "soft_shift",
+    "lang_german"
+   ],
+   "chars": 4876,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios lungenklinik gauting|gesundheits und krankenpfleger altenpfleger w m d fur pneumologie weaning intensiv|gauting",
+   "posting_id": "de-asklepios-37bb37079b",
+   "id": "de-asklepios-37bb37079b",
+   "title": "Gesundheits- und Krankenpfleger / Altenpfleger (w/m/d) für Pneumologie / Weaning / Intensiv",
+   "employer": "Asklepios Lungenklinik Gauting",
+   "city": "Gauting",
+   "url": "https://karriere.asklepios.com/gesundheits-und-krankenpfleger-altenpfleger-wmd-fuer-pneum-de-j3701.html",
+   "posted": "2026-04-01",
+   "spec": "aged",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_infection",
+    "edu_diploma",
+    "edu_postbasic",
+    "cl_icu",
+    "cl_aged"
+   ],
+   "chars": 4424,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios fachklinikum stadtroda|erzieher heilerziehungspfleger gesundheits und krankenpfleger examinierte pflegefachkraft w m d|stadtroda",
+   "posting_id": "de-asklepios-6cdf5b7693",
+   "id": "de-asklepios-6cdf5b7693",
+   "title": "Erzieher, Heilerziehungspfleger, Gesundheits- und Krankenpfleger, examinierte Pflegefachkraft (w/m/d)",
+   "employer": "Asklepios Fachklinikum Stadtroda",
+   "city": "Stadtroda",
+   "url": "https://karriere.asklepios.com/erzieher-heilerziehungspfleger-gesundheits-und-krankenpfle-de-j26600.html",
+   "posted": "2026-04-01",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_infection",
+    "edu_diploma"
+   ],
+   "chars": 3578,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios fachklinikum stadtroda|examinierte pflegefachkraft w m d stab kjp|gera",
+   "posting_id": "de-asklepios-da17ab9ee0",
+   "id": "de-asklepios-da17ab9ee0",
+   "title": "Examinierte Pflegefachkraft (w/m/d) StäB KJP",
+   "employer": "Asklepios Fachklinikum Stadtroda",
+   "city": "Gera",
+   "url": "https://karriere.asklepios.com/examinierte-pflegefachkraft-wmd-staeb-kjp-de-j26599.html",
+   "posted": "2026-04-01",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_infection",
+    "edu_diploma"
+   ],
+   "chars": 4003,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios lungenklinik gauting|gesundheits und krankenpfleger altenpfleger w m d fur unseren springerpool|gauting",
+   "posting_id": "de-asklepios-730ca708bb",
+   "id": "de-asklepios-730ca708bb",
+   "title": "Gesundheits- und Krankenpfleger / Altenpfleger (w/m/d) für unseren Springerpool",
+   "employer": "Asklepios Lungenklinik Gauting",
+   "city": "Gauting",
+   "url": "https://karriere.asklepios.com/gesundheits-und-krankenpfleger-altenpfleger-wmd-fuer-unser-de-j21394.html",
+   "posted": "2026-04-01",
+   "spec": "aged",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_infection",
+    "edu_diploma",
+    "edu_postbasic",
+    "cl_aged"
+   ],
+   "chars": 4271,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios paulinen klinik wiesbaden|ota w m d oder pflegefachperson w m d fur den op|wiesbaden",
+   "posting_id": "de-asklepios-ab254e96c8",
+   "id": "de-asklepios-ab254e96c8",
+   "title": "OTA (w/m/d) oder Pflegefachperson (w/m/d) für den OP",
+   "employer": "Asklepios Paulinen Klinik Wiesbaden",
+   "city": "Wiesbaden",
+   "url": "https://karriere.asklepios.com/ota-wmd-oder-pflegefachperson-wmd-fuer-den-op-de-j17318.html",
+   "posted": "2026-03-31",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_postbasic"
+   ],
+   "chars": 3580,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios fachklinik furstenhof bad wildungen|pflegefachkraft w m d neurologie|bad wildungen",
+   "posting_id": "de-asklepios-0a1b48fdda",
+   "id": "de-asklepios-0a1b48fdda",
+   "title": "Pflegefachkraft (w/m/d) Neurologie",
+   "employer": "Asklepios Fachklinik Fürstenhof Bad Wildungen",
+   "city": "Bad Wildungen",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-neurologie-de-j26445.html",
+   "posted": "2026-03-26",
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "edu_postbasic",
+    "soft_shift"
+   ],
+   "chars": 3904,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "DE|asklepios fachklinikum wiesen|pflegefachkraft w m d fur stab|wildenfels",
+   "posting_id": "de-asklepios-b66a09c67e",
+   "id": "de-asklepios-b66a09c67e",
+   "title": "Pflegefachkraft (w/m/d) für StäB",
+   "employer": "Asklepios Fachklinikum Wiesen",
+   "city": "Wildenfels",
+   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-fuer-staeb-de-j17595.html",
+   "posted": "2026-03-25",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_diploma",
+    "soft_shift"
+   ],
+   "chars": 3879,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -10507,27 +10609,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios klinik wei enfels|pflegefachkraft ata w m d perioperative behandlungseinheit|wei enfels",
-   "posting_id": "de-asklepios-821e02abbe",
-   "id": "de-asklepios-821e02abbe",
-   "title": "Pflegefachkraft / ATA (w/m/d) Perioperative Behandlungseinheit",
-   "employer": "Asklepios Klinik Weißenfels",
-   "city": "Weißenfels",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-ata-wmd-perioperative-behandlungseinheit-de-j26073.html",
-   "posted": "2026-02-16",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_theatre"
-   ],
-   "chars": 4421,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|charite universitaetsmedizin berlin|pflegefachperson d w m poolmanagement herzmedizin|berlin",
    "posting_id": "de-charite-berl-defef18abe",
    "id": "de-charite-berl-defef18abe",
@@ -10594,48 +10675,6 @@
    "cv_indexable": true
   },
   {
-   "key": "DE|asklepios lungenklinik gauting|atmungstherapeuten dgp w m d oder gesundheits und krankenpfleger w m d|gauting",
-   "posting_id": "de-asklepios-ae763a12ec",
-   "id": "de-asklepios-ae763a12ec",
-   "title": "Atmungstherapeuten (DGP) (w/m/d) oder Gesundheits- und Krankenpfleger (w/m/d)",
-   "employer": "Asklepios Lungenklinik Gauting",
-   "city": "Gauting",
-   "url": "https://karriere.asklepios.com/atmungstherapeuten-dgp-wmd-oder-gesundheits-und-krankenpfl-de-j18847.html",
-   "posted": "2026-02-05",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "sk_ventilator"
-   ],
-   "chars": 3941,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios fachklinikum stadtroda|pflegefachmann frau w m d oder erzieher heilerziehungspfleger w m d|stadtroda",
-   "posting_id": "de-asklepios-8b2028df3a",
-   "id": "de-asklepios-8b2028df3a",
-   "title": "Pflegefachmann/ frau (w/m/d) oder Erzieher / Heilerziehungspfleger (w/m/d)",
-   "employer": "Asklepios Fachklinikum Stadtroda",
-   "city": "Stadtroda",
-   "url": "https://karriere.asklepios.com/pflegefachmann-frau-wmd-oder-erzieher-heilerziehungspflege-de-j25980.html",
-   "posted": "2026-02-05",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_infection",
-    "edu_diploma",
-    "edu_postbasic"
-   ],
-   "chars": 3393,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|vivantes netzwerk fuer gesundheit|pflegefachkraft altenpflege diverse standorte|berlin",
    "posting_id": "de-vivantes-ber-2abb6a0ed8",
    "id": "de-vivantes-ber-2abb6a0ed8",
@@ -10686,46 +10725,6 @@
    ]
   },
   {
-   "key": "DE|asklepios fachklinikum gottingen|pflegefachperson w m d|seesen",
-   "posting_id": "de-asklepios-4da4d8e954",
-   "id": "de-asklepios-4da4d8e954",
-   "title": "Pflegefachperson (w/m/d)",
-   "employer": "Asklepios Fachklinikum Göttingen",
-   "city": "Seesen",
-   "url": "https://karriere.asklepios.com/pflegefachperson-wmd-de-j25796.html",
-   "posted": "2026-01-22",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma"
-   ],
-   "chars": 4164,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinik wei enfels|pflegefachkraft mfa w m d tagesklinik onkologie|wei enfels",
-   "posting_id": "de-asklepios-bece1d3aff",
-   "id": "de-asklepios-bece1d3aff",
-   "title": "Pflegefachkraft / MFA (w/m/d) Tagesklinik Onkologie",
-   "employer": "Asklepios Klinik Weißenfels",
-   "city": "Weißenfels",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-mfa-wmd-tagesklinik-onkologie-de-j25716.html",
-   "posted": "2026-01-09",
-   "spec": "oncology",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_oncology"
-   ],
-   "chars": 4535,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "DE|vivantes netzwerk fuer gesundheit|pflegefachkraft intensivpflege|berlin",
    "posting_id": "de-vivantes-ber-37a7fd9ac1",
    "id": "de-vivantes-ber-37a7fd9ac1",
@@ -10744,91 +10743,6 @@
     "cl_icu"
    ],
    "chars": 12875,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinikum uckermark|gesundheits und krankenpfleger w m d|schwedt oder",
-   "posting_id": "de-asklepios-0bb38c88a9",
-   "id": "de-asklepios-0bb38c88a9",
-   "title": "Gesundheits- und Krankenpfleger (w/m/d)",
-   "employer": "Asklepios Klinikum Uckermark",
-   "city": "Schwedt/Oder",
-   "url": "https://karriere.asklepios.com/gesundheits-und-krankenpfleger-wmd-de-j25676.html",
-   "posted": "2026-01-06",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_infection",
-    "edu_diploma",
-    "edu_postbasic",
-    "soft_shift"
-   ],
-   "chars": 4316,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios fachklinikum teupitz|examinierte pflegefachkrafte w m d fur die wahlleistungsstation privita|teupitz",
-   "posting_id": "de-asklepios-ee39a74ed4",
-   "id": "de-asklepios-ee39a74ed4",
-   "title": "Examinierte Pflegefachkräfte (w/m/d) für die Wahlleistungsstation privita",
-   "employer": "Asklepios Fachklinikum Teupitz",
-   "city": "Teupitz",
-   "url": "https://karriere.asklepios.com/examinierte-pflegefachkraefte-wmd-fuer-die-wahlleistungsst-de-j25638.html",
-   "posted": "2025-12-29",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "sk_emr"
-   ],
-   "chars": 4321,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinik wei enfels|pflegefachkraft w m d diagnostik|wei enfels",
-   "posting_id": "de-asklepios-6a7d481063",
-   "id": "de-asklepios-6a7d481063",
-   "title": "Pflegefachkraft (w/m/d) Diagnostik",
-   "employer": "Asklepios Klinik Weißenfels",
-   "city": "Weißenfels",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-diagnostik-de-j25631.html",
-   "posted": "2025-12-29",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma"
-   ],
-   "chars": 3621,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "DE|asklepios klinikum bad abbach|pflegefachkraft w m d fur anasthesie und intensivmedizin|bad abbach",
-   "posting_id": "de-asklepios-365490ba48",
-   "id": "de-asklepios-365490ba48",
-   "title": "Pflegefachkraft (w/m/d) für Anästhesie und Intensivmedizin",
-   "employer": "Asklepios Klinikum Bad Abbach",
-   "city": "Bad Abbach",
-   "url": "https://karriere.asklepios.com/pflegefachkraft-wmd-fuer-anaesthesie-und-intensivmedizin-de-j25622.html",
-   "posted": "2025-12-23",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic",
-    "cl_icu",
-    "cl_theatre",
-    "soft_shift"
-   ],
-   "chars": 5478,
    "text_source": "advert body",
    "cv_indexable": true
   },
