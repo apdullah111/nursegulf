@@ -49,6 +49,16 @@
 # under an hour old and the decision is unchanged, so an idle floor leaves an hourly checked_at
 # rather than turning main into a metronome. A dispatching decision always commits, because it acts.
 #
+# THE STAMP IS A SAMPLE. THE RUN LIST IS THE RECORD. A sweep can start without leaving a dispatch in
+# this stamp: floors.yml holds GITHUB_TOKEN, so its own run starts the collector itself instead of
+# pushing the trigger, and a stamp commit can be lost in a race with a collector's own push. Measured
+# over 12-19 December 2026: of the 14 crossings since this stamping began on 16 December, 11 carry a
+# dispatch in the window and 3 do not - one from before the first stamp existed, and two where a
+# floors.yml run started the sweep and no stamp landed (16 Dec 19:57Z and 18 Dec 05:38Z). So a stamp
+# reading "inside-cadence" at a moment a sweep was started is a sample that missed the dispatch, not a
+# claim that nothing happened. When the two disagree, the Actions run list for this workflow is the
+# record, because the provider writes it.
+#
 # Why it lives here and not in a scheduler of its own: it is run from a task agent's wake and from
 # floors.yml. The durable version is a Cloudflare Worker on a cron trigger calling the dispatch
 # endpoint with a token scoped to actions:write; it is not built because the token is the user's to

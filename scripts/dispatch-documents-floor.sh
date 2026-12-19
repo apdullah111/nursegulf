@@ -31,6 +31,15 @@
 # no work is separable from a floor that never ran. It does not commit on in-flight or api-unreadable,
 # and it skips the commit when the previous stamp is under an hour old with an unchanged decision.
 #
+# THE STAMP IS A SAMPLE. THE RUN LIST IS THE RECORD. A sweep can start without leaving a dispatch in
+# this stamp: floors.yml holds GITHUB_TOKEN, so its own run starts the collector itself instead of
+# pushing the trigger, and a stamp commit can be lost in a race with a collector's own push. Measured
+# over 12-19 December 2026: of the 13 crossings since this stamping began on 16 December, 12 carry a
+# dispatch in the window and 1 does not - it starts before the first stamp existed. So a stamp reading
+# "inside-cadence" at a moment a sweep was started is a sample that missed the dispatch, not a claim
+# that nothing happened. When the two disagree, the Actions run list for this workflow is the record,
+# because the provider writes it.
+#
 # Modes:
 #   check                       decide, stamp, and push the trigger only when stale and nothing is in
 #                               flight. Prints the probe_at it saw, for verify.
