@@ -17,6 +17,11 @@ const FEED_PUBLISHED: Record<Part, boolean> = { courses: true, diplomas: false, 
 
 const ON = 'Online';
 
+/** A row can offer two ways in at once. The chip says so instead of picking one, because a hybrid
+    congress a reader is told is "In person" hides the virtual route it also sells. */
+const modeLabel = (mode: string) =>
+  mode === 'online' ? ON : mode === 'hybrid' ? 'Online + in person' : 'In person';
+
 /** a fact the file did not carry shows a quiet dash */
 function Fact({ label, value, wide }: { label: string; value: string; wide?: boolean }) {
   const v = stated(value);
@@ -178,7 +183,7 @@ function EventCard({ event, onOpen }: { event: EventItem; onOpen: () => void }) 
     <button className="sch-card" data-browse onClick={onOpen}>
       <div className="sch-card-top">
         <h2>{event.title}</h2>
-        <span className="tag level">{event.mode === 'online' ? ON : 'In person'}</span>
+        <span className="tag level">{modeLabel(event.mode)}</span>
       </div>
       <div className="sch-card-line">
         <span className="sch-where">{event.organiser}</span>
@@ -292,7 +297,7 @@ function EventDetail({ event, onBack }: { event: EventItem; onBack: () => void }
     <section className="sch-detail" data-browse>
       <button className="jobs-back" data-browse onClick={onBack}><IconArrowLeft size={16} stroke={2} />All events</button>
       <div className="sch-badges">
-        <span className="tag level">{event.mode === 'online' ? ON : 'In person'}</span>
+        <span className="tag level">{modeLabel(event.mode)}</span>
         <span className="tag level">{event.city ? `${event.country} · ${event.city}` : event.country || ON}</span>
       </div>
       <h1>{event.title}</h1>
@@ -300,7 +305,7 @@ function EventDetail({ event, onBack }: { event: EventItem; onBack: () => void }
 
       <div className="sch-facts">
         <Fact label="Dates" value={dateRange(event.starts, event.ends) || event.dateText} />
-        <Fact label="Format" value={event.mode === 'online' ? ON : 'In person'} />
+        <Fact label="Format" value={modeLabel(event.mode)} />
         <Fact label="Country" value={event.country} />
         <Fact label="City" value={event.city} />
         <Fact label="Language" value={event.language} />
