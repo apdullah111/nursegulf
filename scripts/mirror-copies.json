@@ -61,7 +61,7 @@
       "paths": [
         ".github/workflows/feeds-refresh.yml"
       ],
-      "sha256": "86e0132a466bc4659547a34c103cf8f20d34776786cc1d3b36633f5383184237",
+      "sha256": "f100474ace8df1c8480acbee4d4e91fe15022f72db3febde9afa7b7806caa77c",
       "authoritative": "main",
       "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line."
     },
