@@ -107,9 +107,9 @@ def main():
     pruned = []
     main_cv = set()
     for path in (git('ls-tree', '-r', '--name-only', MAIN, 'cv/') or '').splitlines():
-        if path.startswith(MAPPED_PREFIX[0]) and path.endswith('.json'):
-            main_cv.add(path.replace(MAPPED_PREFIX[0], '', 1))
-    tree_cv = f'{TREE}/{MAPPED_PREFIX[1]}'
+        if path.startswith('cv/req-') and path.endswith('.json'):
+            main_cv.add(path[len('cv/'):])
+    tree_cv = os.path.join(TREE, 'public', 'cv')
     if os.path.isdir(tree_cv):
         for name in sorted(os.listdir(tree_cv)):
             if name.startswith('req-') and name.endswith('.json') and name not in main_cv:
