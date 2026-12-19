@@ -33,6 +33,49 @@ fi
 
 step() { printf '%s\n' "== $*" >> "$LOG"; }
 
+# THE FAST-FORWARD COMES FIRST, BEFORE ANYTHING WRITES TO THE TREE.
+# Until 19 December this ran after the sync step, and the sync writes source's files into the tree -
+# so the tree was dirty by construction and the fast-forward failed whenever a synced file differed
+# between the tree's HEAD and cf-root's tip. The refusal said "the tree carries local changes" and
+# the changes were the publisher's own: on 19 December src/ItemView.tsx in the root tree was
+# byte-identical to origin/source. Ordering it this way makes that stop impossible rather than
+# merely clearer, and a real local edit still refuses with every path named.
+cd "$RT" || { echo "STOPPED: cannot enter the root tree at $RT. Nothing was touched." >&2; exit 1; }
+# The tree must be ON the cf-root tip before it builds. Until 16 December this script built whatever
+# state /downloads/root-tree happened to be in, so a publish that followed a jobs-lane push to cf-root
+# carried the new index into a tree whose twenty country files were still a generation behind, and the
+# root build refused it. That was all three partial publishes on 16 December: github.io moved,
+# pages.dev did not, and each time a person fast-forwarded the tree by hand and re-ran. Bring the tree
+# to origin/cf-root first, and stop rather than build a tree that cannot be brought there - a stale
+# build tree is not a build to publish.
+echo "== bringing the root tree to the cf-root tip"
+export GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-ssh -i $HOME/.ssh/nursegulf_pages -o IdentitiesOnly=yes -o StrictHostKeyChecking=no}"
+if ! git -C "$RT" fetch -q git@github.com:apdullah111/nursegulf.git +refs/heads/cf-root:refs/remotes/origin/cf-root >> "$LOG" 2>&1; then
+  echo "STOPPED: the root tree could not fetch cf-root, so it cannot be shown to be on the tip" >&2
+  exit 1
+fi
+_rt_head=$(git -C "$RT" rev-parse HEAD)
+_rt_tip=$(git -C "$RT" rev-parse refs/remotes/origin/cf-root)
+if [ "$_rt_head" = "$_rt_tip" ]; then
+  echo "root tree already at cf-root ${_rt_head:0:10}"
+elif git -C "$RT" merge --ff-only refs/remotes/origin/cf-root >> "$LOG" 2>&1; then
+  echo "root tree fast-forwarded ${_rt_head:0:10} -> $(git -C "$RT" rev-parse --short=10 HEAD)"
+else
+  # NAME THEM. On 19 December this stop said only "the tree carries local changes" and the five lines
+  # it printed were not enough to tell a collector-owned file from a hand edit; the tree was reconciled
+  # by hand and nothing was added to stop the same stop happening again. The list below is the whole
+  # answer to "which files", split into the two classes that need different handling: a tracked file
+  # the build owns, and anything untracked, which no build will ever overwrite.
+  _rt_mod=$(git -C "$RT" status --porcelain | grep -c '^ M\|^M ' || true)
+  _rt_unt=$(git -C "$RT" status --porcelain | grep -c '^??' || true)
+  _rt_all=$(git -C "$RT" status --porcelain | wc -l | tr -d ' ')
+  echo "STOPPED: the root tree is at ${_rt_head:0:10} but cf-root is at ${_rt_tip:0:10} and it cannot be fast-forwarded - ${_rt_all} local change(s): ${_rt_mod} modified, ${_rt_unt} untracked. Nothing was built; reconcile the tree and publish again." >&2
+  echo "  every path, so the reconcile does not start with a guess:" >&2
+  git -C "$RT" status --porcelain | sed 's/^/    /' >&2
+  exit 1
+fi
+
+
 step "sync source into the root tree"
 # Collector-owned paths are not synced: the jobs lane pushes them to cf-root itself, and source's copy
 # is a stale mirror. cv/ joined that list on 14 December: push_cv writes public/cv to source AND cf-root
@@ -263,39 +306,6 @@ cd "$RT" || exit 1
 # with it because there was nothing left to disagree with.
 if ! git fetch -q origin cf-root 2>>"$LOG"; then
   echo "STOPPED: could not fetch cf-root, so this cannot tell whether the tree is already carried. Nothing was touched." >&2
-  exit 1
-fi
-# The tree must be ON the cf-root tip before it builds. Until 16 December this script built whatever
-# state /downloads/root-tree happened to be in, so a publish that followed a jobs-lane push to cf-root
-# carried the new index into a tree whose twenty country files were still a generation behind, and the
-# root build refused it. That was all three partial publishes on 16 December: github.io moved,
-# pages.dev did not, and each time a person fast-forwarded the tree by hand and re-ran. Bring the tree
-# to origin/cf-root first, and stop rather than build a tree that cannot be brought there - a stale
-# build tree is not a build to publish.
-echo "== bringing the root tree to the cf-root tip"
-export GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-ssh -i $HOME/.ssh/nursegulf_pages -o IdentitiesOnly=yes -o StrictHostKeyChecking=no}"
-if ! git -C "$RT" fetch -q git@github.com:apdullah111/nursegulf.git +refs/heads/cf-root:refs/remotes/origin/cf-root >> "$LOG" 2>&1; then
-  echo "STOPPED: the root tree could not fetch cf-root, so it cannot be shown to be on the tip" >&2
-  exit 1
-fi
-_rt_head=$(git -C "$RT" rev-parse HEAD)
-_rt_tip=$(git -C "$RT" rev-parse refs/remotes/origin/cf-root)
-if [ "$_rt_head" = "$_rt_tip" ]; then
-  echo "root tree already at cf-root ${_rt_head:0:10}"
-elif git -C "$RT" merge --ff-only refs/remotes/origin/cf-root >> "$LOG" 2>&1; then
-  echo "root tree fast-forwarded ${_rt_head:0:10} -> $(git -C "$RT" rev-parse --short=10 HEAD)"
-else
-  # NAME THEM. On 19 December this stop said only "the tree carries local changes" and the five lines
-  # it printed were not enough to tell a collector-owned file from a hand edit; the tree was reconciled
-  # by hand and nothing was added to stop the same stop happening again. The list below is the whole
-  # answer to "which files", split into the two classes that need different handling: a tracked file
-  # the build owns, and anything untracked, which no build will ever overwrite.
-  _rt_mod=$(git -C "$RT" status --porcelain | grep -c '^ M\|^M ' || true)
-  _rt_unt=$(git -C "$RT" status --porcelain | grep -c '^??' || true)
-  _rt_all=$(git -C "$RT" status --porcelain | wc -l | tr -d ' ')
-  echo "STOPPED: the root tree is at ${_rt_head:0:10} but cf-root is at ${_rt_tip:0:10} and it cannot be fast-forwarded - ${_rt_all} local change(s): ${_rt_mod} modified, ${_rt_unt} untracked. Nothing was built; reconcile the tree and publish again." >&2
-  echo "  every path, so the reconcile does not start with a guess:" >&2
-  git -C "$RT" status --porcelain | sed 's/^/    /' >&2
   exit 1
 fi
 
