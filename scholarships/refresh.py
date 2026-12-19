@@ -19,7 +19,10 @@ States it can leave an entry in (field `check_status`):
                 the date it was found dead. That field is what stops the card offering a link to
                 a page that no longer exists: the date stays, the link goes. A page that answers
                 200 again sets link_state 'live' and clears it. A refusal never does either way.
-  unparsed      the page answered but is not readable as text (a PDF). Liveness only.
+  unparsed      the page answered but is not readable as text (a PDF), or it answered with a gate
+                page, a cookie wall or a script shell instead of the programme. Liveness only, and
+                nothing is counted against the quote: a sentence "missing" from a page we never
+                read was never looked for.
   date_mismatch the page is up and the sentence is there, but the date the entry displays is no
                 longer written on it. Flagged for a human; nothing is rewritten.
   quote_missing the page is up and the quoted sentence is gone. On the second consecutive miss
@@ -83,6 +86,33 @@ def norm(s):
         s = s.replace(a, b)
     s = re.sub(r'[:;,\.\|\u00b7\u2022\-\u2013\u2014]+', '', s)
     return re.sub(r'\s+', '', s).lower()
+
+
+# A page that answers 200 with a challenge, a cookie wall or an empty script shell is not a page
+# we read, and a sentence "missing" from it was never looked for. One of these answers arriving
+# once is enough to withdraw a date the funder still states, so it is classified before the quote
+# is judged. The floor sits well under the thinnest real programme page we read (1,339 characters)
+# and well over a challenge page's few hundred.
+MIN_PROGRAMME_CHARS = 600
+# A challenge answer is short. A real programme page that mentions a captcha, or a page whose
+# access rules say access denied, is a programme page, so a marker only condemns a page under this
+# length. Without that bound a help line about captchas would make a readable page unverified.
+GATE_MAX_CHARS = 2500
+INTERSTITIAL = ('just a moment', 'checking your browser', 'attention required',
+                'access denied', 'verify you are human', 'enable javascript and cookies',
+                'cf-chl', 'captcha', 'ddos protection', 'request unsuccessful')
+
+
+def readable_programme(text):
+    """Whether a 200 answer carried the programme page rather than a gate or a shell."""
+    t = (text or '').strip()
+    if len(t) < MIN_PROGRAMME_CHARS:
+        return False
+    if len(t) < GATE_MAX_CHARS:
+        low = t.lower()
+        if any(m in low for m in INTERSTITIAL):
+            return False
+    return True
 
 
 def ordinal(n):
@@ -190,11 +220,40 @@ def check(entry, today):
         return out
 
     body = norm(text)
-    if not body:
-        out.update(check_status='unparsed', check_note='page has no readable text')
+    # One bounded second read, taken only when the first one did not carry the programme page or
+    # did not carry the sentence. A challenge page can answer once and then let the request
+    # through; a page that is genuinely changed answers the same way twice.
+    reread = False
+
+    def second_read():
+        """One confirmation read. True when it brought the programme page back."""
+        nonlocal reread, text, body
+        if reread:
+            return False
+        reread = True
+        code2, text2, note2 = fetch(url)
+        if code2 == 200 and note2 != 'pdf' and readable_programme(text2):
+            text, body = text2, norm(text2)
+            return True
+        return False
+
+    if not readable_programme(text):
+        second_read()
+    if not readable_programme(text):
+        out.update(check_status='unparsed',
+                   check_note='the answer carried no programme text (gate page or script shell), '
+                              'so nothing was counted against the quote')
         return out
 
-    if quote:
+    if quote and norm(quote) not in body:
+        # Not on the page we just read. A read that already was the confirmation read has
+        # answered; otherwise confirm once before believing the sentence is gone, and count a
+        # miss only when the confirming read actually carried the programme page.
+        if not reread and not second_read():
+            out.update(check_status='unparsed',
+                       check_note='the confirmation read carried no programme text, so the missing '
+                                  'quote was not counted')
+            return out
         if norm(quote) not in body:
             misses = int(entry.get('quote_misses') or 0) + 1
             out['quote_misses'] = misses
@@ -212,6 +271,7 @@ def check(entry, today):
                 out.update(check_status='quote_missing',
                            check_note='quoted sentence not found; confirming next sweep')
             return out
+    if quote:
         out['quote_misses'] = 0
 
     if iso:
@@ -336,9 +396,19 @@ def lint(feed):
     # the most damaging contradiction this file can carry.
     now = datetime.date.today().isoformat()
     for e in feed['entries']:
-        if bool(e.get('closed')) != is_closed(e, now):
-            bad.append((e['id'], 'closed flag disagrees with its own evidence',
-                        str(e.get('closed'))))
+        stored, derived = bool(e.get('closed')), is_closed(e, now)
+        if stored == derived:
+            continue
+        # A deadline that passed since the last write is the sweep's own reconciliation, not a
+        # contradiction: this gate runs before the sweep in the same job, so refusing it would stop
+        # the run that would have fixed it, and the feed would stall on the first deadline that
+        # passes. Only a disagreement about what the page says is refused.
+        d = (e.get('deadline_date') or '')[:10]
+        passed = bool(d) and d < now and not CLOSED.search(e.get('deadline_text') or '')
+        if not stored and derived and passed:
+            continue
+        bad.append((e['id'], 'closed flag disagrees with its own evidence',
+                    str(e.get('closed'))))
     return bad
 
 

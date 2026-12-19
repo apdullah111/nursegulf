@@ -4,7 +4,7 @@ import { PhotoWall } from './photos';
 import { PHOTO_WALL } from './generated/photo-wall';
 import {
   IconActivity, IconAlertTriangle, IconArrowLeft, IconArrowRight, IconBabyCarriage, IconBook, IconBrain,
-  IconBriefcase, IconChartBar, IconFileCheck, IconFileText, IconSchool, IconCheck, IconChevronRight, IconUser, IconClock, IconDroplet, IconFlag, IconHeart, IconHeartbeat,
+  IconBriefcase, IconCalendarEvent, IconChartBar, IconFileCheck, IconFileText, IconSchool, IconCheck, IconChevronRight, IconUser, IconClock, IconDroplet, IconFlag, IconHeart, IconHeartbeat,
   IconLayersLinked, IconLeaf, IconListCheck, IconNotes, IconPill, IconPlayerPause, IconPlayerPlay, IconRotate,
   IconShieldCheck, IconStethoscope, IconTarget, IconUsers, IconX, IconDots, IconInfoCircle,
 } from '@tabler/icons-react';
@@ -91,6 +91,17 @@ const trackTotal = (bank: Bank, track: TrackId) =>
 // the bank when you open it, which is what keeps the landing page down to one small manifest.
 
 const SECONDARY = new Set(['mistakes', 'progress', 'jobs', 'cv', 'scholarships', 'pathways', 'plan', 'documents', 'courses', 'events', 'diplomas', 'credits', 'sim', 'interview']);
+
+/** The six NCLEX section cards that lead to pages a signed-out reader can read. Listed by id on
+ *  purpose: the same map() draws the SNLE track's four cards, and those keep the button and the
+ *  account gate they have today. A change scoped by track would have moved them too; a change
+ *  scoped by id moves only what was approved. */
+const PUBLIC_SECTION_CARDS = new Set(['management_of_care', 'pharmacology', 'physiological_adaptation', 'safety_infection', 'reduction_risk', 'basic_care']);
+
+/** More-sheet rows whose destination is a public page, and the route each one opens. Analytics
+ *  points at /ready/, the public readiness page, not at the analytics screen: that screen is about
+ *  a history a reader who is not signed in does not have yet, and the tab bar keeps the real one. */
+const PUBLIC_MORE_ROUTES: Record<string, string> = { courses: 'courses', events: 'events', progress: 'ready' };
 const COUNT_ONLY = new Set(['home', 'learn', 'courses', 'events', 'diplomas', 'jobs', 'cv', 'scholarships', 'pathways', 'pathway', 'credits', 'sim']);
 
 const dayKey = (ts: number) => {
@@ -274,6 +285,7 @@ const moreGroups = (hasSection: boolean): { title: string; items: { key: string;
       { key: 'pathways', label: 'Pathways', desc: 'The licence route to Saudi Arabia and the US, step by step', Icon: IconTarget },
       { key: 'scholarships', label: 'Scholarships', desc: "Master's and PhD funding, checked for Egypt", Icon: IconSchool },
       ...(hasSection ? [{ key: 'courses', label: 'Courses & events', desc: 'Free courses, certificates, conferences and events', Icon: IconBook }] : []),
+      ...(hasSection ? [{ key: 'events', label: 'Events', desc: 'Conferences, congresses and webinars, with the dates and the registration link', Icon: IconCalendarEvent }] : []),
     ],
   },
   {
@@ -1407,20 +1419,35 @@ export function App() {
               {moreGroups(hasSection).map((g) => (
                 <div className="more-group" key={g.title}>
                   <h4>{g.title}</h4>
-                  {g.items.map((it) => (
-                    <button
-                      key={it.key}
-                      className={'more-item' + (route.name === it.key || (it.key === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? ' on' : '')}
-                      onClick={() => { setMoreOpen(false); go(it.key); }}
-                    >
-                      <span className="more-ic"><it.Icon size={18} stroke={1.8} /></span>
-                      <span className="more-txt">
-                        <b>{it.label}</b>
-                        <em>{it.desc}</em>
-                      </span>
-                      <IconChevronRight size={16} stroke={2} />
-                    </button>
-                  ))}
+                  {g.items.map((it) => {
+                    /* Three rows in this sheet lead to pages that are public and in the sitemap, and
+                       they opened the account dialog instead: a reader who asked for the courses list
+                       got a registration wall. Those are anchors now, same appearance and same place
+                       in the sheet; every other row keeps its button, and so do Mistakes and Sign in. */
+                    const publicRoute = PUBLIC_MORE_ROUTES[it.key];
+                    const cls = 'more-item' + (route.name === it.key || (it.key === 'courses' && (route.name === 'events' || route.name === 'diplomas')) ? ' on' : '');
+                    const inner = (
+                      <>
+                        <span className="more-ic"><it.Icon size={18} stroke={1.8} /></span>
+                        <span className="more-txt">
+                          <b>{it.label}</b>
+                          <em>{it.desc}</em>
+                        </span>
+                        <IconChevronRight size={16} stroke={2} />
+                      </>
+                    );
+                    return publicRoute ? (
+                      <a
+                        key={it.key}
+                        className={cls}
+                        href={pathFor(publicRoute)}
+                        data-browse=""
+                        onClick={(e) => { setMoreOpen(false); navClick(publicRoute)(e); }}
+                      >{inner}</a>
+                    ) : (
+                      <button key={it.key} className={cls} onClick={() => { setMoreOpen(false); go(it.key); }}>{inner}</button>
+                    );
+                  })}
                 </div>
               ))}
               <AccountEntry onDone={() => setMoreOpen(false)} />
@@ -1531,6 +1558,14 @@ function clipWords(text: string, budget: number): string {
 // ------------------------------------------------------------------ home
 
 export function Home({ bank, track, setTrack, go, counts, store }: any) {
+  /* A link that behaves like a link. Home does not receive navClick - it lives in App, where the
+     router is - so the same three lines are stated here: a plain click is routed in the app, and a
+     middle or modified click is left to the browser to open in a new tab. */
+  const linkTo = (name: string, arg?: string) => (e: React.MouseEvent) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    go(name, arg);
+  };
   const spec = SPECS[track as TrackId];
   const sections = trackSections(track);
   const total = trackTotal(bank, track);
@@ -1669,14 +1704,26 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
       </section>
 
       <section className="sec">
-        <div className="sec-head"><h2>Sections</h2><button className="btn g" onClick={() => go('learn')}>Study sheets <IconChevronRight size={16} /></button></div>
+        <div className="sec-head"><h2>Sections</h2><a className="btn g" href={pathFor('learn')} data-browse="" onClick={linkTo('learn')}>Study sheets <IconChevronRight size={16} /></a></div>
         <div className="grid-t">
-          {sections.slice(0, 6).map((s) => (
-            <button key={s.id} className="topic" onClick={() => go('practice', s.id)}>
-              <div className="top"><div className="ic"><Icon name={s.icon} /></div><span className="tag">{counts.get(s.id) || 0} items</span></div>
-              <div><h3>{s.name}</h3><p>{s.blurb}</p></div>
-            </button>
-          ))}
+          {sections.slice(0, 6).map((s) => {
+            /* One card, two kinds of door. The six NCLEX section cards lead to pages that render
+               signed out, so each is an anchor with a real href: a plain click is routed in the app,
+               and a middle or modified click is left to the browser, which a button can never do.
+               The SNLE track draws these same cards from its own four ids and keeps the button and
+               the gate it has today - hence the id list above rather than a track test. */
+            const card = (
+              <>
+                <div className="top"><div className="ic"><Icon name={s.icon} /></div><span className="tag">{counts.get(s.id) || 0} items</span></div>
+                <div><h3>{s.name}</h3><p>{s.blurb}</p></div>
+              </>
+            );
+            return PUBLIC_SECTION_CARDS.has(s.id) ? (
+              <a key={s.id} className="topic" href={pathFor('practice', s.id)} data-browse="" onClick={linkTo('practice', s.id)}>{card}</a>
+            ) : (
+              <button key={s.id} className="topic" onClick={() => go('practice', s.id)}>{card}</button>
+            );
+          })}
         </div>
       </section>
     </>
