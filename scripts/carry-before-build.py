@@ -18,6 +18,7 @@ Two kinds of entry, because the two hosts have different site roots:
 A carried file is verified by comparing bytes with main's after the write: a carry that copies without
 checking is how the documents classifier drifted for three days.
 """
+import os
 import subprocess
 import sys
 
@@ -29,6 +30,24 @@ SAME = [
     'documents/catalog.json', 'forms/manifest.json', 'forms/state.json',
     'forms/log.jsonl', 'courses/index.json', 'scholarships/index.json',
     'public/documents/manifest.json',
+    'jobs/index.json',
+]
+
+# A DIRECTORY THE COLLECTOR WRITES, CARRIED WHOLE. jobs/ is main's: the collector writes the index
+# and every country file there, and the publish is forbidden to take the tree's copies
+# (deploy/ownership.txt, `jobs main protect,dir`). On 19 December the Practice assets commit staged
+# the tree's older country files over a newer index - the index named 20 files stamped 01:44:09Z
+# while the files beside it were all 01:39:52Z - and check-jobs-freshness refused the next build for
+# it. The protect row was not enough because the tree's copies were already stale when the build
+# started. Carrying main's directory here means the build and the publish both see the same crawl,
+# and there is no older snapshot in the tree to restage.
+# ONLY THE FILES THE BUILD READS, never the whole directory. Carrying all of jobs/ was the first
+# attempt and the deploy rsync refused it: main holds jobs/desc/, the dist does not reproduce it, and
+# the dry run wanted to touch that bot-owned directory, which a publish is forbidden to write. The
+# freshness check compares jobs/index.json with the country files it lists, so those are the paths
+# that have to come from one crawl - nothing else under jobs/ needs carrying.
+DIRS = [
+    ('jobs/countries', 'public/jobs/countries'),
 ]
 
 # main serves from the repo root, so its requirement files live at cv/req-XX.json; the build reads
@@ -47,6 +66,10 @@ def carry(src, dst):
     data = git('show', f'{MAIN}:{src}', binary=True)
     if data is None:
         return None
+    # A carried directory can name a path the tree does not have yet: main's jobs/ carries
+    # country-requirements/, which the source tree never held. Make the parent, or the carry dies on
+    # a FileNotFoundError that says nothing about the file it was trying to carry.
+    os.makedirs(os.path.dirname(f'{TREE}/{dst}'), exist_ok=True)
     with open(f'{TREE}/{dst}', 'wb') as fh:
         fh.write(data)
     after = git('hash-object', f'{TREE}/{dst}')
@@ -57,6 +80,9 @@ def carry(src, dst):
 def main():
     carried, missing, failed = [], [], []
     pairs = [(p, p) for p in SAME]
+    for src_dir, dst_dir in DIRS:
+        for path in (git('ls-tree', '-r', '--name-only', MAIN, src_dir + '/') or '').splitlines():
+            pairs.append((path, path.replace(src_dir + '/', dst_dir + '/', 1)))
     for path in (git('ls-tree', '-r', '--name-only', MAIN, 'cv/') or '').splitlines():
         if path.startswith(MAPPED_PREFIX[0]) and path.endswith('.json'):
             pairs.append((path, path.replace(MAPPED_PREFIX[0], MAPPED_PREFIX[1], 1)))
