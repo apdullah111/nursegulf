@@ -246,6 +246,20 @@ def promotes(kind, age_minutes):
     return age_minutes >= PROMOTE_MINUTES.get(kind, 60)
 
 
+KNOWN_FLAGS = ('--self-test', '--sweep')
+
+
+def unknown_flags(argv):
+    """Options this build does not implement. Pure, so --self-test can assert it.
+
+    WHY THIS EXISTS. On 19 Dec 2026 this instrument was asked for --sweep on a build that had no sweep
+    mode. The flag was ignored, the ordinary six-file comparison ran, and it exited 0 - a clean-looking
+    result for a census that was never taken. An option that is not implemented must refuse, not fall
+    through to whatever the script happens to do by default.
+    """
+    return [a for a in argv if a.startswith('-') and a not in KNOWN_FLAGS]
+
+
 def self_test():
     table = [
         (True,  'aa', 'aa', 'SAME'),
@@ -290,6 +304,14 @@ def self_test():
             ok = ok and good
             print('  %-27s at %5.1f min -> %-9s %s' % (kind, age, 'CONFIRMED' if got else 'reading',
                                                        'ok' if good else 'WRONG'))
+    print('mode dispatch (an unimplemented option must refuse, never fall through):')
+    for argv, want in ((['--sweep'], []), (['--self-test'], []), (['--swep'], ['--swep']),
+                       (['--sweep', '--bogus'], ['--bogus']), ([], [])):
+        got = unknown_flags(argv)
+        good = got == want
+        ok = ok and good
+        print('  %-22s -> refused %-12s %s' % (' '.join(argv) or '(no option)', got or '-',
+                                               'ok' if good else 'WRONG, wanted ' + str(want)))
     print('SELFTEST %s' % ('PASS' if ok else 'FAIL'))
     return 0 if ok else 1
 
@@ -439,4 +461,10 @@ def main():
 
 
 if __name__ == '__main__':
+    _bad = unknown_flags(sys.argv[1:])
+    if _bad:
+        print('servedparity: unknown option %s - this build does not implement it, so NOTHING was '
+              'compared and this is not a pass. Implemented: %s' % (
+                  ' '.join(_bad), ' '.join(KNOWN_FLAGS)))
+        sys.exit(2)
     sys.exit(self_test() if '--self-test' in sys.argv else main())
