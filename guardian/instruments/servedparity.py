@@ -33,6 +33,9 @@ host's own response, never from a branch and never from a note:
                             `generated_at`, the collector's clock, is NOT masked, so a feed one host
                             failed to carry still shows.
   /documents/manifest.json  same JSON rule.
+  /bank/index.json          same JSON rule. Every count printed on /practice/ and the home page comes
+                            from this one file, so a host that half-published it tells a reader a
+                            different total - the exact shape of the 18 Dec auth failure.
 
 Every JSON comparison masks exactly two keys, `build_at` and `built_at`, named here so the mask can be
 argued with. Nothing else in a JSON file is normalised.
@@ -100,6 +103,7 @@ FILES = [
     ('/interview/bank.json',     'interview/bank.json',     'public/interview/bank.json',     'raw'),
     ('/courses/index.json',      'courses/index.json',      'public/courses/index.json',      'json'),
     ('/documents/manifest.json', 'documents/manifest.json', 'public/documents/manifest.json', 'json'),
+    ('/bank/index.json',         'bank/index.json',         'public/bank/index.json',         'json'),
 ]
 CLOCK_KEYS = ('build_at', 'built_at')
 PROMOTE_MINUTES = {'DIVERGED': 10, 'HOST-LAGS-TREE': 60, 'SERVED-DIFFERS-TREE-UNKNOWN': 60}
