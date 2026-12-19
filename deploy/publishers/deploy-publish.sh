@@ -844,6 +844,37 @@ case "$CV_RC" in
   *) echo "WARNING: the CV index check could not run (exit $CV_RC). The publish continues; this is the GATE failing, not the site." >&2 ;;
 esac
 
+# ---- THE CV PROFILE'S OWN ARITHMETIC: one generation per country, or it does not ship ---------------
+# cv/profile.json carried two halves written on two clocks: a header (total, described, items) from a
+# crawler nobody ran, last 10 December, and a breakdown (years, specialties) rewritten by every build
+# from cv/req-*.json. On 19 December it stated AE 88 adverts read over a breakdown that added to 106
+# records, GB 163 over 165, SA 28 over 17 - inside one file, on one host, with every existing check
+# passing, because check-profile-fields.mjs asks only that the fields exist. The build now derives both
+# halves from the records (scripts/cv/derive-profile-counts.mjs), and this is the check that the file in
+# the tree being pushed is that one generation and that its numbers are the ones its records produce.
+#
+# It runs HERE, after the rsync and the prune, on the tree about to be pushed and before any commit or
+# push, so a refusal leaves the site exactly as it was. The control runs first, every publish, and it
+# injects a country whose header is one generation and whose breakdown is another: if the gate cannot
+# name that country and both generations, its verdict is not evidence and nothing ships.
+if [ ! -f "$SRC_TREE/scripts/cv/check-profile-generations.mjs" ]; then
+  echo "STOPPED: scripts/cv/check-profile-generations.mjs is not in $SRC_TREE, so the CV profile cannot be checked." >&2
+  exit 10
+fi
+if ! node "$SRC_TREE/scripts/cv/check-profile-generations.mjs" --self-test > /tmp/profile-selftest.log 2>&1; then
+  cat /tmp/profile-selftest.log >&2
+  echo "STOPPED: the CV profile gate failed its own control, so its verdict is not evidence. Nothing committed, nothing pushed." >&2
+  exit 10
+fi
+node "$SRC_TREE/scripts/cv/check-profile-generations.mjs" --dir "$TREE/cv" --feed "$TREE/jobs/index.json"
+PROFILE_RC=$?
+case "$PROFILE_RC" in
+  0) : ;;
+  1) echo "STOPPED: cv/profile.json in this tree is not one generation, or its numbers are not the ones its records produce. Nothing committed, nothing pushed." >&2
+     exit 10 ;;
+  *) echo "WARNING: the CV profile check could not run (exit $PROFILE_RC). The publish continues; this is the GATE failing, not the site." >&2 ;;
+esac
+
 cd "$TREE" || exit 1
 
 # The phases below are an ordering, not a set of steps that can be run in any order: the page may
