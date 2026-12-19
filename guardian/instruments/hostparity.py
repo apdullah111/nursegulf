@@ -71,6 +71,26 @@ REPO = next((c for c in ('/tmp/ngrepo', '/tmp/guardian')
              if os.path.isdir(os.path.join(c, '.git'))), None)
 
 
+def refresh_main():
+    """Fetch origin/main before the record is read a SECOND time.
+
+    The record this check reads is a ref in a local clone, and a local ref is a copy of the truth that
+    moves without telling anyone: on 19 December 2026 the instrument exited 1 at 19:58:08Z because the
+    pages named a 19:54 sweep while the record it held was the 19:28 one, and a read 25 seconds later
+    showed the 19:53:30 sweep already on main. The pages were right and the clone was behind. So the
+    second read is preceded by a fetch, and a fetch that fails is reported rather than re-reading the
+    same stale ref and calling the result a second opinion.
+    """
+    if not REPO:
+        return 'no repo to fetch'
+    import subprocess
+    r = subprocess.run(['git', '-C', REPO, 'fetch', '-q', 'origin', 'main'],
+                       capture_output=True, text=True, timeout=60)
+    if r.returncode == 0:
+        return ''
+    return (r.stderr or 'fetch failed').strip().splitlines()[-1] if (r.stderr or '').strip() else 'fetch failed'
+
+
 def liveness(job):
     """(last_success, written_at) from main's own liveness record for that collector."""
     if not REPO:
@@ -88,25 +108,53 @@ def liveness(job):
     return d.get('last_success'), d.get('written_at')
 
 
-def stamp_vs_liveness(stamp, last_success, tolerance_min=2):
-    """(ok, line). The served stamp is to the minute; the liveness record is to the second."""
+def _record_minutes(last_success):
+    try:
+        return calendar.timegm(time.strptime(last_success[:19], '%Y-%m-%dT%H:%M:%S')) // 60
+    except Exception:
+        return None
+
+
+def stamp_against_record(stamp, read_record, tolerance_min=2):
+    """(ok, line). Judge a served sweep stamp against main's liveness record, re-reading once.
+
+    THE RACE THIS EXISTS FOR. The page's stamp and the record are read at different moments, and the
+    record comes out of a local clone whose origin/main can be behind main. On 19 December 2026 this
+    check failed at 19:58:08Z on both hosts because the pages named the 19:54 sweep and the record it
+    held was the 19:28 one; the 19:53:30 run was already on main and a read 25 seconds later carried
+    it. The pages were right and the check was wrong. Twice that day.
+
+    So the rule is not "one read, then judge":
+      * the page agrees with the record -> ok;
+      * the page is BEHIND the record -> a real lag, and it fails naming the gap in minutes;
+      * the page names a sweep the record does not carry -> the record is the side that may be stale,
+        so it is re-read once (after a fetch) and judged on that. Agreed on the re-read is a PASS that
+        says so; still not carried after the re-read is a FAIL that names both reads.
+    A re-read that cannot happen is not agreement: no repo or an unreadable record fails and says so.
+    """
     sm = stamp_minutes(stamp)
     if sm is None:
-        # An absent stamp is a different finding from a false one: the page prints no sweep to check.
-        # The parity row above already covers absence, and it covers it the same on both hosts, so
-        # this check says so and does not fail - a check that is red every cycle for a known state is
-        # a check nobody reads.
         return None, 'no sweep stamp on the page to check against the record'
-    if not last_success:
-        return False, 'no liveness last_success to check it against'
-    try:
-        t = calendar.timegm(time.strptime(last_success[:19], '%Y-%m-%dT%H:%M:%S')) // 60
-    except Exception:
-        return False, 'unparseable liveness last_success %r' % last_success
+    last, written = read_record()
+    t = _record_minutes(last) if last else None
+    if t is None:
+        return False, 'no readable liveness last_success to check it against (%s)' % (written or 'absent')
     d = sm - t
     if abs(d) <= tolerance_min:
-        return True, 'agrees with the liveness record (%s)' % last_success
-    return False, 'names a sweep the liveness record does not: %+d min from last_success %s' % (d, last_success)
+        return True, 'agrees with the liveness record (%s)' % last
+    if d < 0:
+        return False, ('page behind the record by %d minutes: page %r, record last_success %s'
+                       % (-d, (stamp or '').strip(), last))
+    last2, written2 = read_record(refetch=True)
+    t2 = _record_minutes(last2) if last2 else None
+    if t2 is None:
+        return False, ('page names a sweep the record does not carry and the re-read failed (%s); '
+                       'first read %s, page %r' % (written2 or 'absent', last, (stamp or '').strip()))
+    d2 = sm - t2
+    if abs(d2) <= tolerance_min:
+        return True, ('page newer than record - re-read and agreed (record was %s, now %s)' % (last, last2))
+    return False, ('page names a sweep the record does not carry even after a re-read: page %r, '
+                   'record last_success %s (first read %s)' % ((stamp or '').strip(), last2, last))
 MONTHS = {m: i + 1 for i, m in enumerate(
     ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
 
@@ -761,6 +809,51 @@ def self_test():
             bad += 1
         print('  %-4s %-52s want exit %d, got %d' % ('PASS' if code == want else 'FAIL', name, want, code))
     # The aged run proves the FAIL path names the host and its own age, not just that it exits 1.
+    # ---- THE STAMP-VERSUS-RECORD RULE. The race that produced two false FAILs on 19 December, the
+    # real lag it must still catch, and the unanswered re-read that must not pass. Every case runs
+    # through the rule that was in place before the change as well, so the control proves the change
+    # was needed instead of asserting it.
+    def rec(age):
+        y, mo, d, hh, mm = time.gmtime((base - age) * 60)[:5]
+        return '%d-%02d-%02dT%02d:%02d:00Z' % (y, mo, d, hh, mm)
+
+    def old_rule(stamp, last):
+        """The rule before 19 December: one read of the record, judged on it."""
+        sm = stamp_minutes(stamp)
+        t = _record_minutes(last) if last else None
+        if sm is None or t is None:
+            return False
+        return abs(sm - t) <= 2
+
+    def reads(*seq):
+        calls = {'n': 0}
+
+        def read(refetch=False):
+            i = min(calls['n'], len(seq) - 1)
+            calls['n'] += 1
+            return seq[i], 'fixture'
+        return read
+
+    page = st(20)
+    record_cases = [
+        ('page agrees with the record', page, reads(rec(20)), True, 'agrees'),
+        ('page newer than record, re-read carries it', page, reads(rec(400), rec(20)), True, 're-read and agreed'),
+        ('page ahead and the re-read still lacks it', page, reads(rec(400), rec(400)), False, 'even after a re-read'),
+        ('page behind the record by 180 minutes', st(200), reads(rec(20)), False, 'behind the record by 180 minutes'),
+        ('no record to check against', page, reads(None), False, 'no readable liveness'),
+    ]
+    for name, pg, read, want_ok, want_text in record_cases:
+        ok, line = stamp_against_record(pg, read)
+        good = (ok is want_ok) and (want_text in line)
+        if not good:
+            bad += 1
+        print('  %-4s %-52s ok=%s %s' % ('PASS' if good else 'FAIL', name, ok, line[:100]))
+    old_ok = old_rule(page, rec(400))
+    if old_ok is not False:
+        bad += 1
+    print('  %-4s %-52s old rule on the race inputs: %s'
+          % ('PASS' if old_ok is False else 'FAIL', 'the old rule fails the race case',
+             'FAIL (the change was needed)' if old_ok is False else 'pass - the change was not needed'))
     print('self-test: %s' % ('PASS' if not bad else 'FAIL'))
     return 1 if bad else 0
 
@@ -782,9 +875,15 @@ if __name__ == '__main__':
     lv_bad = []
     print('  each stamp against the liveness record, the only independent record that a collector ran:')
     for key, label in STAMP_KEYS:
-        last, written = liveness(LIVENESS[key])
+        def read_record(job=LIVENESS[key]):
+            def read(refetch=False):
+                note = refresh_main() if refetch else ''
+                last, written = liveness(job)
+                return last, (written if not note else '%s (fetch: %s)' % (written, note))
+            return read
+        reader = read_record()
         for (host, _), rec in zip(HOSTS, res):
-            ok, line = stamp_vs_liveness(rec.get(key), last)
+            ok, line = stamp_against_record(rec.get(key), reader)
             tag = 'ok  ' if ok else ('n/a ' if ok is None else 'FAIL')
             print('    %-10s %-12s %s %s' % (host, label, tag, line))
             if ok is False:
