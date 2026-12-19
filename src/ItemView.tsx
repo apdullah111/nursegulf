@@ -5,7 +5,18 @@ import { useItemKeys } from './keys';
 
 /* How long the key may be missing before the page says so. Long enough that a slow-but-working load
    never shows it, short enough that a genuinely failed request is not silent. */
-const KEY_NOTICE_AFTER_MS = 4000;
+export const KEY_NOTICE_AFTER_MS = 4000;
+
+/* The sentence has one condition, kept here so a fixture can ask the screen's own question instead
+   of a copy of it. `due` is the delay's own state: it starts false, the timer sets it, and the effect
+   clears it the moment the key stops being missing - which is why a key that arrives late takes the
+   apology away rather than leaving one about a key that has since turned up. */
+export function keyNoticeVisible(p: {
+  reveal: boolean | undefined; keyCount: number; due: boolean;
+  hideKeyNotice?: boolean; session: boolean; refused: boolean;
+}): boolean {
+  return p.reveal === true && p.keyCount === 0 && p.due && !p.hideKeyNotice && p.session && !p.refused;
+}
 
 type Props = {
   item: Item;
@@ -193,7 +204,10 @@ export function ItemView({ item, answer, onChange, mode, reveal, disabled, locke
     const t = setTimeout(() => setKeyNoticeDue(true), KEY_NOTICE_AFTER_MS);
     return () => clearTimeout(t);
   }, [keyMissing]);
-  const keyNotice = keyMissing && keyNoticeDue && !hideKeyNotice && hasSession() && !keyAuthRefused() ? (
+  const keyNotice = keyNoticeVisible({
+    reveal, keyCount: item.correctIndices.length, due: keyNoticeDue, hideKeyNotice,
+    session: hasSession(), refused: keyAuthRefused(),
+  }) ? (
     <p className="iv-note iv-nokey">The answer key for this question did not arrive, so it is not graded. This is not your answer being marked wrong.</p>
   ) : null;
   // Any item whose answer is a set keeps its own list. This used to name only sata and bowtie, so a
