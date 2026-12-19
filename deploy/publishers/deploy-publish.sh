@@ -814,6 +814,28 @@ case "$CARDS_RC" in
   *) echo "WARNING: the card check could not run (exit $CARDS_RC). The publish continues; this is the GATE failing, not the site." >&2 ;;
 esac
 
+# ---- THE CV INDEX: it must agree with the requirement files served beside it --------------------------
+# cv/sets.json is DERIVED at build time from the cv/req-*.json in the BUILD tree, while the files a host
+# serves are the collector's, carried from main. A build that reads a copy which has already moved writes
+# an index that contradicts the file beside it, on the same host, and the page then mis-states the size of
+# a set it offers. That is what happened on 18 December and again on 19 December, the second time because
+# a build ran without the carry step (scripts/carry-before-build.py maps main's cv/req-*.json into the
+# tree). The carry is a promise that somebody ran it; this is the check that the promise was kept, and it
+# reads the tree that is about to be pushed, so it catches a skipped carry, a collector push that landed
+# mid-build, and a file pruned after the index was written - the same rule as the two checks above.
+if [ ! -f "$SRC_TREE/scripts/check-cv-index-agrees.mjs" ]; then
+  echo "STOPPED: scripts/check-cv-index-agrees.mjs is not in $SRC_TREE, so the CV index cannot be checked." >&2
+  exit 9
+fi
+node "$SRC_TREE/scripts/check-cv-index-agrees.mjs" --dir "$TREE"
+CV_RC=$?
+case "$CV_RC" in
+  0) : ;;
+  1) echo "STOPPED: the CV index disagrees with the requirement files this tree serves. Nothing committed, nothing pushed." >&2
+     exit 9 ;;
+  *) echo "WARNING: the CV index check could not run (exit $CV_RC). The publish continues; this is the GATE failing, not the site." >&2 ;;
+esac
+
 cd "$TREE" || exit 1
 
 # The phases below are an ordering, not a set of steps that can be run in any order: the page may
