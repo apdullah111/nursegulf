@@ -96,11 +96,33 @@ def main():
         else:
             failed.append(dst)
 
-    print(f'carry-before-build: carried {len(carried)}, not on main {len(missing)}, FAILED {len(failed)}')
+    # AND THE OTHER DIRECTION, for the requirement files only. The build derives cv/sets.json from the
+    # directory it can see, so a file the tree still holds but main has pruned is a country the index
+    # will list and the host will not serve. That is not hypothetical either: on 19 December the tree
+    # held public/cv/req-LB.json while main had pruned cv/req-LB.json, so the derived index named
+    # Lebanon and the mirror answered its picker with nothing - the row was there, the set was not.
+    # Carrying main's files in without taking main's prunings out leaves the index describing a
+    # directory that no longer exists on the host. Only cv/req-*.json is pruned: everything else in
+    # the tree is either ours or carried above.
+    pruned = []
+    main_cv = set()
+    for path in (git('ls-tree', '-r', '--name-only', MAIN, 'cv/') or '').splitlines():
+        if path.startswith(MAPPED_PREFIX[0]) and path.endswith('.json'):
+            main_cv.add(path.replace(MAPPED_PREFIX[0], '', 1))
+    tree_cv = f'{TREE}/{MAPPED_PREFIX[1]}'
+    if os.path.isdir(tree_cv):
+        for name in sorted(os.listdir(tree_cv)):
+            if name.startswith('req-') and name.endswith('.json') and name not in main_cv:
+                os.remove(os.path.join(tree_cv, name))
+                pruned.append(name)
+
+    print(f'carry-before-build: carried {len(carried)}, not on main {len(missing)}, FAILED {len(failed)}, pruned {len(pruned)}')
     for f in failed:
         print(f'  FAILED {f}: the tree copy does not match main after the write', file=sys.stderr)
     if missing:
         print('  not on main: ' + ', '.join(missing))
+    if pruned:
+        print('  pruned (main does not have them): ' + ', '.join(pruned))
     return 1 if failed else 0
 
 
