@@ -123,7 +123,13 @@ try:
     print(json.load(open(sys.argv[1])).get("source_sha",""))
 except Exception:
     print("")' "$DIST/build-id.json" 2>/dev/null || true)
-    if [ -n "$DIST_SRC" ] && git -C "$TREE" merge-base --is-ancestor "$MAIN_SRC" "$DIST_SRC" 2>/dev/null; then
+    # The ancestry question is about SOURCE commits, and neither main nor the deploy tree contains
+    # source's history: main carries built-tree commits that NAME a source sha in deploy-source.json.
+    # Asking the deploy tree made every one of these comparisons fail, which read as "does not
+    # descend" for a run carrying exactly the source main named (03:48, main be488cd385 against
+    # itself). Ask the tree that holds source's history.
+    if [ -n "$DIST_SRC" ] && { git -C "$SRC_TREE" merge-base --is-ancestor "$MAIN_SRC" "$DIST_SRC" 2>/dev/null \
+         || { git -C "$SRC_TREE" fetch -q origin source >/dev/null 2>&1; git -C "$SRC_TREE" merge-base --is-ancestor "$MAIN_SRC" "$DIST_SRC" 2>/dev/null; }; }; then
       echo "== two-branch guard: main names $MAIN_SRC and cf-root $CF_SRC; this run publishes $DIST_SRC, which descends from main's"
       echo "   so this run supersedes the gap on both branches and closes it; continuing"
     else
