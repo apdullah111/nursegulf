@@ -137,6 +137,12 @@ jobs:
           run_one page-claims-documents node scripts/check-page-claims.mjs --stamp-is-render-time dist/documents/index.html
           run_one workflow-mirror node scripts/check-workflow-mirror.mjs
           run_one typecheck npm run typecheck
+          # The Practice item while its answer key is late: the one state no canary reaches. It
+          # bundles the real component with esbuild (already here through vite) and asserts from
+          # rendered markup and from bank.ts's own grading functions, so it adds no dependency and
+          # touches no production build step. It does NOT run React effects: the 4-second timer
+          # itself is untested here, and the fixture says so at the top of the file.
+          run_one item-key node scripts/item-key-test.mjs
           run_one smoke-routes node scripts/smoke.mjs dist
           run_one live-links node scripts/check-links.mjs --live --crawl-only
           run_one bank-explanations node scripts/check-bank-explanations.mjs
