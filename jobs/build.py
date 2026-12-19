@@ -3004,6 +3004,15 @@ def _empty_streak(name, empty):
     except Exception: pass
     return n
 
+# Germany is five boards behind one stage, and the stage does not fit in one command window: it was
+# killed at 104s on 2026-12-18 and again on 2026-12-19 after two of the five, so DE was carried from a
+# cache that then aged past its own 6-hour window. Each board already writes its own de_<name>.json and
+# germany() merges whatever is fresh, so the smallest safe change is to let each board be its own stage
+# - the same shape orc1/orc2/orc3 already use - and run germany() last to merge. Nothing about the
+# parsing, the guards or the merge changes: a sub-stage that fails leaves its old cache, and germany()
+# still raises rather than publish a partial Germany.
+DE_SUBS={'de_charite':charite_de,'de_vivantes':vivantes_de,'de_onlyfy':onlyfy_de,'de_drk':drk_de,'de_asklepios':asklepios_de}
+
 def run_stage(name):
     t0=time.time()
     if name=='probe':
@@ -3030,6 +3039,13 @@ def run_stage(name):
         json.dump(data,open(_p,'w'))
         if not data:
             print(f'source_empty {name} fetched_rows=0 kept=0 previous={len(prev) if prev else 0} - a source that returns rows and keeps none must not read as an empty market',file=sys.stderr)
+        print(name,len(data),f'{time.time()-t0:.1f}s',file=sys.stderr)
+    elif name in DE_SUBS:
+        p=os.path.join(CACHE,'de_'+name[3:]+'.json')
+        if os.path.exists(p) and not os.environ.get('FORCE') and time.time()-os.path.getmtime(p)<21600:
+            print(name,'fresh, skipped',file=sys.stderr); return
+        data=DE_SUBS[name]()
+        json.dump(data,open(p,'w'))
         print(name,len(data),f'{time.time()-t0:.1f}s',file=sys.stderr)
     elif name in STAGE_SOURCES:
         p=os.path.join(CACHE,name+'.json')
@@ -3068,7 +3084,7 @@ def run_stage(name):
         raise SystemExit(f'unknown stage {name}')
     print('stage',name,'ok',f'{time.time()-t0:.1f}s',file=sys.stderr)
 
-STAGES=STAGE_SOURCES+list(NHS_CHUNKS)+['probe','liveness','emit']
+STAGES=list(DE_SUBS)+STAGE_SOURCES+list(NHS_CHUNKS)+['probe','liveness','emit']
 
 def main():
     os.makedirs(CACHE,exist_ok=True)
