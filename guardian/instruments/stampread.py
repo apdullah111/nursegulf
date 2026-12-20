@@ -25,8 +25,12 @@ from datetime import datetime, timezone
 REPO = sys.argv[1] if len(sys.argv) > 1 else '/tmp/guardian'
 BRANCH = 'main'
 FILES = ('forms-recheck.recheck.json', 'documents-recheck.recheck.json')
-CADENCE = 300
-PROMISE = 360
+REGISTRY = 'state/liveness/registry.json'
+# The cadence and the staleness bound are the site's own numbers, declared in state/liveness/
+# registry.json. They used to be constants here (300 and 360), and on 20 Dec 2026 they disagreed with
+# the registry this file was describing - 300 where the registry says stale_after 720 - so a report
+# from this instrument carried a bound no other part of the system used. A copy of a rule is a rule
+# that falls behind; read it instead.
 
 
 def run(args):
@@ -73,6 +77,18 @@ def main():
         return 3
     print('stampread: origin/%s %s verified against ls-remote (fetch exit %d)'
           % (BRANCH, remote[:8], f.returncode))
+    reg = run(['git', '-C', REPO, 'show', 'origin/%s:%s' % (BRANCH, REGISTRY)])
+    bounds = {}
+    if reg.returncode == 0:
+        try:
+            for job in json.loads(reg.stdout).get('jobs', []):
+                bounds[job['job']] = (job.get('cadence_minutes'), job.get('stale_after_minutes'))
+        except Exception:
+            bounds = {}
+    if not bounds:
+        print('stampread: REFUSING - %s unreadable, so the cadence and stale bound would have to be '
+              'invented; this instrument does not hold its own copy of them' % REGISTRY)
+        return 3
     now = datetime.now(timezone.utc)
     for name in FILES:
         r = run(['git', '-C', REPO, 'show', 'origin/%s:state/liveness/%s' % (BRANCH, name)])
@@ -87,11 +103,15 @@ def main():
               % (name, ls, age if age is not None else -1, now.strftime('%Y-%m-%dT%H:%M:%SZ'),
                  prev, d.get('written_at'), d.get('run_id')))
         if t:
-            cad = datetime.fromtimestamp(t.timestamp() + CADENCE * 60, timezone.utc)
-            pro = datetime.fromtimestamp(t.timestamp() + PROMISE * 60, timezone.utc)
-            print('  %-34s cadence +%d = %s | promise +%d = %s'
-                  % ('', CADENCE, cad.strftime('%Y-%m-%dT%H:%M:%SZ'),
-                     PROMISE, pro.strftime('%Y-%m-%dT%H:%M:%SZ')))
+            cadence, stale = bounds.get(name[:-5], (None, None))
+            if cadence is None:
+                print('  %-34s NOT IN THE REGISTRY - no cadence to hold it to' % '')
+                continue
+            cad = datetime.fromtimestamp(t.timestamp() + cadence * 60, timezone.utc)
+            stale_at = (datetime.fromtimestamp(t.timestamp() + stale * 60, timezone.utc)
+                        .strftime('%Y-%m-%dT%H:%M:%SZ') if stale else '-')
+            print('  %-34s cadence +%d = %s | stale_after +%s = %s (both from %s)'
+                  % ('', cadence, cad.strftime('%Y-%m-%dT%H:%M:%SZ'), stale, stale_at, REGISTRY))
     return 0
 
 
