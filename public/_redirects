@@ -10,26 +10,14 @@
 # the single thing to try; if the automatic redirect wins, the fallback is the meta-tag method.
 /google85fec6de9fe1ed19.html   /google85fec6de9fe1ed19.html   200
 
-# THE OLD COLLECTION SPELLING REDIRECTS TO THE NEW ONE. Collections moved from /practice/c:<id>/ to
-# /practice/collection/<id>/ when github.io's Jekyll build proved it drops any path with a colon. The
-# build no longer emits the colon directories, so on this host every one of them was a 404 while the
-# mirror still answers 200 from the directories an earlier publish left in main - measured 20
-# December: eight of eight 404 here, eight of eight 200 there. Cloudflare reads this file from the
-# build output; GitHub Pages ignores it and serves the directories it already has, so a reader gets
-# the collection on both hosts and an old shared link keeps working.
-/practice/c:case_studies/   /practice/collection/case_studies/   301
-/practice/c:case_studies    /practice/collection/case_studies/   301
-/practice/c:case_studies_gulf/   /practice/collection/case_studies_gulf/   301
-/practice/c:case_studies_gulf    /practice/collection/case_studies_gulf/   301
-/practice/c:community_health/   /practice/collection/community_health/   301
-/practice/c:community_health    /practice/collection/community_health/   301
-/practice/c:critical_care/   /practice/collection/critical_care/   301
-/practice/c:critical_care    /practice/collection/critical_care/   301
-/practice/c:fluids/   /practice/collection/fluids/   301
-/practice/c:fluids    /practice/collection/fluids/   301
-/practice/c:maternal_focus/   /practice/collection/maternal_focus/   301
-/practice/c:maternal_focus    /practice/collection/maternal_focus/   301
-/practice/c:pharm_focus/   /practice/collection/pharm_focus/   301
-/practice/c:pharm_focus    /practice/collection/pharm_focus/   301
-/practice/c:prioritisation/   /practice/collection/prioritisation/   301
-/practice/c:prioritisation    /practice/collection/prioritisation/   301
+# THE OLD COLLECTION SPELLING REDIRECTS TO THE NEW ONE, WITH A SPLAT AND NOT EIGHT RULES. Collections
+# moved from /practice/c:<id>/ to /practice/collection/<id>/ when github.io's Jekyll build proved it
+# drops any path with a colon. The build emits only the collection spelling, so on Cloudflare every
+# colon path was a 404 while the mirror answered from leftover directories.
+#
+# Written as sixteen literal rules first, and that was wrong: Cloudflare reads ":name" in a FROM path
+# as a placeholder, so "/practice/c:case_studies/" matched every colon path and sent all eight to
+# case_studies - measured 20 December, /practice/c:community_health/ 301'd to
+# /practice/collection/case_studies/. A colon cannot be written literally there. The splat below
+# keeps the id intact and is the only rule that can match.
+/practice/c:*   /practice/collection/:splat   301
