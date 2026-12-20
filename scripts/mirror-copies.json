@@ -26,7 +26,7 @@
       "paths": [
         ".github/workflows/smoke.yml"
       ],
-      "sha256": "b3d28ceb09961c5d6fa8e840ac64773df4834c50b961918811247d36ae7640bd",
+      "sha256": "691ad7ccaa13c671b9580308385687e3415d5ea7f4766f1f6dfe278e300b0dee",
       "why": "A push event runs the PUSHED ref's workflow file and a schedule event runs the default branch's, so this file exists twice and the two copies are two different programs. On 15 December two guards were added to main's copy and neither ever ran, because source's copy is the one CI executes on a push. scripts/check-workflow-mirror.mjs compares the branches; this entry pins the content so an edit to one copy cannot pass the build without the manifest moving with it."
     },
     {
@@ -61,7 +61,7 @@
       "paths": [
         ".github/workflows/feeds-refresh.yml"
       ],
-      "sha256": "3c6126622d1a81bd93c31d9b2fe15a16ce7224010c8c2e61a609d97c858b0e5f",
+      "sha256": "379910134f4d31c2a9f6a5884a3c821691aa88e8597179384b09aa0a2b6bfea6",
       "authoritative": "main",
       "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line. Re-pinned 20 December 2026 to the bytes both copies carry after the events and scholarships carry retry landed (main 58af99069, source b64b60ea2): the pin was not updated in that change, so build-and-smoke went red at 04:48:55Z on a byte comparison of two identical files and no publish since could find a green build."
     },
@@ -70,7 +70,7 @@
       "paths": [
         ".github/workflows/forms-recheck.yml"
       ],
-      "sha256": "5355f2fc603e709198ebe5ed16bcc11413112ac359c08e2d467e09014da6a6f9",
+      "sha256": "072f3def4726873c93d776a459171801817f772d5577d22f2f048cc9bfc947e7",
       "authoritative": "main",
       "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it."
     },
@@ -79,7 +79,7 @@
       "paths": [
         ".github/workflows/a11y.yml"
       ],
-      "sha256": "b6f917cfed1ac88e23531c7c963d8d04d7f515b1d5fcc3b588c845adb743ef73",
+      "sha256": "b4b476c1b570b83212fe476a710eb3c6db6d4f2bc489745aa35a316d8ce0f9b4",
       "authoritative": "source",
       "authoritative_why": "source is authoritative here, which is the reverse of feeds-refresh.yml and forms-recheck.yml: those are authored on main because their scheduled trigger reads the default branch, while this workflow's working trigger is a push on source and its cron backstop is dead in this repository - a main copy carrying only cron describes a run that never happens. Do not assume all workflow files go the same way."
     },
@@ -98,7 +98,7 @@
       "paths": [
         "scripts/dispatch-documents-floor.sh"
       ],
-      "sha256": "c60dbd2852344b567a1493ba54d0af0e205369ccfc3863189d196492cfde399c",
+      "sha256": "00f839454dbc4c4e70d2d69db4a6912e3d9dcf03b22da32fd1804b6dbb5db5bf",
       "authoritative": "main",
       "authoritative_why": "same shape as the forms floor: floors.yml runs main's copy, source carries a copy at the same path, and nothing compared them until 15 December."
     },
