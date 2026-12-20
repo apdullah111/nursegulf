@@ -43,6 +43,33 @@ PUB_STATE=/downloads/.publish-state
 # and check whether the process named by the id is still alive. Reconcile what it names - write what
 # you found, with the evidence, to /downloads/.publish-state-reconcile.txt - and only then remove the
 # file. Both reconciliations that night are in that file and name their run ids.
+#
+# THE TEST A PERSON APPLIES BEFORE CLEARING A RECORD. Not "it looks old" and not "the site is fine":
+#   1. Read the record. It names the phase it reached (phase=started|assets|pages), the time, the source
+#      sha it was publishing, and the run id.
+#   2. Find that run's log - the publisher is always started with one, and the record does not carry its
+#      path, so the log's own first line plus the run id is what identifies it.
+#   3. Is the process for that run id still alive (pgrep on the run id)? If it is, stop: the record is
+#      true and the publish is working.
+#   4. Does the log carry a final "PUBLISHED (<phase>)" line for the phase the record names, and a commit
+#      on main for it? If it does NOT, that phase did nothing: no commit, no push, nothing to undo, and
+#      the record is safe to clear once you have written down why.
+#   5. If it DOES, the work is on main. Clearing the record now would hide a half-published site: check
+#      the cf-root half ("PUBLISHED (pages.dev)", "PUBLISH COMPLETE", the hosts-agree gate) and finish or
+#      record the divergence before anything is removed. A record whose phase published but whose cf-root
+#      half did not is the 18 December case, and the answer there was to run the missing half, not to clear.
+#   6. Write what you found - the record's contents, the log path, the deciding lines - to
+#      /downloads/.publish-state-reconcile.txt, then remove the record and publish again.
+# Two worked examples from 20 December, both in that file:
+#   * a publish started at 07:32 refused at its own machinery check - the live copy of this script did not
+#     match the source commit being published, because publisher commits had landed after that build -
+#     and left "phase=started ... run=1797744730-52951" behind. Its log (/tmp/pub-0732.log) ends
+#     "STOPPED: live machinery does not match this commit" with EXIT=1 and has no PUBLISHED line: step 4
+#     says clear it, which is what was done, and the next publish then ran.
+#   * the record is not the fault and not the fix: the same file also holds a record from a publish that
+#     finished, hung in cleanup for eleven minutes and never exited, which the next two publishes refused
+#     on. Step 3 could not see a live process and step 4 could see the PUBLISHED line - both readings were
+#     needed to tell "dead before doing anything" from "dead after doing everything".
 PUB_RUN_ID=${PUBLISH_RUN_ID:-$(date -u +%s)-$$}
 export PUB_RUN_ID
 if [ -f "$PUB_STATE" ]; then
@@ -1082,14 +1109,17 @@ for p in $BOT_PATHS; do
   case "$p" in '!'*) only=1; p=${p#!} ;; '?'*) p=${p#?} ;; esac
   case "$p" in
     *"/*")
-      # THE PATTERN IS THE PRINTED FORM. scripts/ownership.mjs prints a directory rule without its
-      # trailing slash and with `/*` appended, so the row arrives as `state/liveness/*` - which is why
-      # the old `*/)` branch never matched a row that exists and every directory rule fell through to
-      # the file branch, printed "neither main nor the build carries it", and did nothing. Measured in
-      # the 20 December rehearsal of this very change: the restore never ran and the guard was the only
-      # thing between a stale record and a revert - a refusal where the fix was meant to be a repair.
-      # git matches `state/liveness/*` recursively, so the glob is also the pathspec.
-      # A DIRECTORY RULE IS NOT A NOTE, AND UNTIL 20 DECEMBER THIS BRANCH TREATED IT AS ONE. The row said
+      # HOW A DIRECTORY ROW ACTUALLY ARRIVES, measured on the 20 December publish rather than reasoned
+      # about: `for p in $BOT_PATHS` glob-expands the row in the tree, so `state/liveness/*` arrives as
+      # the thirteen stamp files and the FILE branch above compares each one and takes main's copy when
+      # they differ. That is what kept every collector record through that publish - "34 considered, 11
+      # taken from main, 1 of those with no stamp direction" - and it is why the rule worked even while
+      # this branch was unreachable, which it was: it matched `*/` and ownership.mjs prints `dir/*`.
+      # THIS BRANCH IS THE GAP THE GLOB CANNOT SEE. A row whose glob matches nothing in the tree arrives
+      # literally, and that is the one case the loop above cannot handle: a file main has that the tree
+      # does not, which a publish would otherwise leave deleted. It restores main's files for that row.
+      # A file the build produced is skipped in both paths - cv/index.html is a page, not a record.
+      # THE PATTERN IS THE PRINTED FORM, and it is quoted so the star is literal.      # A DIRECTORY RULE IS NOT A NOTE, AND UNTIL 20 DECEMBER THIS BRANCH TREATED IT AS ONE. The row said
       # the rsync excluded the directory, so the tree could not carry a stale copy - but an rsync exclude
       # stops the BUILD from writing the path and leaves whatever the tree already holds. The tree is not
       # only what this run put there: when a push is rejected, push_main rebases and `exec`s this script
@@ -1144,6 +1174,34 @@ for p in $BOT_PATHS; do
   fi
   git show "$MAIN_SHA:$p" > /tmp/main-copy.$$ 2>/dev/null || { echo "     $p: could not read main's copy - leaving the build's in place"; rm -f /tmp/main-copy.$$; continue; }
   if [ ! -f "$p" ]; then
+    if [ -d "$p" ]; then
+      # >>> collector-dir-checkout
+      # A DIRECTORY ROW REACHES THIS BRANCH AS A DIRECTORY, and `git checkout main -- documents/` restores
+      # THE WHOLE DIRECTORY from main - including the pages the build has just written into it. That is
+      # what left github.io's /diplomas/, /documents/ and /jobs/ baking the previous build's entry after
+      # the 20 December publish: prerenderpin read 3 of 11 STALE there while pages.dev pinned all 11,
+      # because Cloudflare builds every page and github.io is published from this tree. The rsync had
+      # written the new pages; this line put main's older ones back, and the pages commit then had nothing
+      # to stage for them. A collector directory belongs to main for the files the build does NOT produce;
+      # a file it does produce is this publish's own output. So the restore below skips those, by the same
+      # rule the directory branch above uses, and names what it left alone.
+      d=${p%/}
+      restored=0
+      kept_built=0
+      while IFS= read -r f; do
+        [ -n "$f" ] || continue
+        if [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ]; then kept_built=$((kept_built + 1)); continue; fi
+        if [ ! -f "$f" ] || ! cmp -s <(git show "$MAIN_SHA:$f" 2>/dev/null) "$f"; then
+          git checkout -q "$MAIN_SHA" -- "$f" 2>/dev/null || { echo "STOPPED: could not take $f from main. Nothing committed, nothing pushed." >&2; exit 1; }
+          restored=$((restored + 1))
+        fi
+      done <<< "$(git ls-tree -r --name-only "$MAIN_SHA" -- "$d")"
+      echo "     $p: collector directory - $restored file(s) taken from main, $kept_built left as the build produced them"
+      # <<< collector-dir-checkout
+      subs=$((subs + 1))
+      rm -f /tmp/main-copy.$$
+      continue
+    fi
     echo "     $p: main has it and the build does not - taking main's (a publish does not delete a collector file)"
     git checkout -q "$MAIN_SHA" -- "$p" || { echo "STOPPED: could not take $p from main. Nothing committed, nothing pushed." >&2; exit 1; }
     subs=$((subs + 1))
@@ -1269,6 +1327,40 @@ refuse_collector_revert() {
   fi
 }
 # <<< refuse-collector-revert
+
+# ---- EVERY PAGE IN THE TREE BAKES THE ENTRY THIS BUILD MADE, BEFORE ANYTHING IS PUSHED --------------
+# The property is about this publish's own output, so it needs no instrument and no other checkout: the
+# dist names one entry chunk, and a prerendered page that bakes a different one is a page that will run
+# an older build. On 20 December three of them did - github.io's /diplomas/, /documents/ and /jobs/ baked
+# the previous entry while index.html named the new one - because a collector-directory restore put main's
+# older pages back over the build's. That was invisible until a person walked the chunks. This refuses it
+# at staging, where nothing has gone out and a refusal costs nothing.
+# A page that bakes NO entry is counted and not refused: the head-asset checker owns that allowlist.
+# >>> prerender-pin-preflight
+prerender_pin_preflight() {
+  pin_entry=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' "$DIST/index.html" 2>/dev/null | head -1)
+  if [ -z "$pin_entry" ]; then
+    echo "STOPPED: the dist's index.html names no entry chunk, so this publish cannot say which build its pages must bake. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+  pin_checked=0
+  pin_bare=0
+  pin_stale=""
+  while IFS= read -r page; do
+    [ -n "$page" ] || continue
+    baked=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' "$page" 2>/dev/null | head -1)
+    if [ -z "$baked" ]; then pin_bare=$((pin_bare + 1)); continue; fi
+    pin_checked=$((pin_checked + 1))
+    [ "$baked" = "$pin_entry" ] || pin_stale="$pin_stale ${page#./}($baked)"
+  done <<< "$(find . -name '*.html' -not -path './.git/*' | sort)"
+  if [ -n "$pin_stale" ]; then
+    echo "STOPPED: page(s) in the tree bake an entry this build did not make. The dist made $pin_entry; these bake another:$pin_stale. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+  echo "     prerender pin: $pin_checked page(s) bake $pin_entry, $pin_bare bake none (allowlisted), 0 stale"
+}
+# <<< prerender-pin-preflight
+prerender_pin_preflight
 
 git add -A
 
@@ -1576,6 +1668,63 @@ fi
 # look like a publish that worked. Both tips are read from the remote: what matters is what was pushed, not
 # what this shell believes. The marker is removed only after that line prints, so an interruption anywhere
 # leaves the record the next run refuses on.
+# ---- WHAT EACH HOST SAYS IT IS RUNNING ---------------------------------------------------------------
+# Nothing in the system measured this before 20 December, and that is why a split went unseen: htmlparity
+# normalises hashed asset names by design, hostparity compares sizes within a tolerance, and prerenderpin
+# passes a host that is internally consistent on an older build. On that night github.io served source
+# e52b215d7 while pages.dev still served 7853112505, and every instrument was green; it was caught by a
+# person walking the chunks. So the publish reads each host's OWN build marker - deploy-source.json on the
+# mirror, build-id.json on pages.dev - and prints one line per host: the sha it names, the sha this publish
+# made, and a verdict. A REPORT, not a refusal, until there is a week of it; a host that cannot be read says
+# so rather than passing, because "no reading" and "same build" must not look the same.
+# >>> report-host-builds
+report_host_builds() {
+  for pair in "github.io|https://apdullah111.github.io/nursegulf/deploy-source.json|source" "pages.dev|https://nursegulf.pages.dev/build-id.json|source_sha"; do
+    rh_host=${pair%%|*}; rh_rest=${pair#*|}; rh_url=${rh_rest%%|*}; rh_field=${rh_rest##*|}
+    rh_got=$(curl -fsS --max-time 20 "$rh_url" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get(sys.argv[1]) or "")' "$rh_field" 2>/dev/null)
+    if [ -z "$rh_got" ]; then
+      echo "     host build: $rh_host - CANNOT READ its build marker ($rh_url), so this publish cannot say what that host serves"
+    elif [ "$rh_got" = "${SRC:-}" ]; then
+      echo "     host build: $rh_host - $rh_got, the source this publish made: up to date"
+    else
+      echo "     host build: $rh_host - $rh_got, this publish made ${SRC:-unknown}: BEHIND (the mirror builds its own commit, so a few minutes is normal and a long gap is not)"
+    fi
+  done
+}
+# <<< report-host-builds
+report_host_builds
+# AND PER ROUTE: the entry each served page bakes against the entry that host's own build made. The
+# staging check above catches a bad tree before it is pushed; this catches the case where the staging was
+# right and something downstream was not - a host serving an older build, a page restored after the push,
+# a deploy that half-applied. The entry that host's build made comes from its own build-id.json, so the
+# comparison is host-against-itself and needs no assumption that the two hosts hash alike (they do not).
+# A route that cannot be read is named as unreadable, never counted as a pass.
+# >>> report-route-pins
+report_route_pins() {
+  rp_routes="/ /learn/ /documents/ /jobs/ /diplomas/ /courses/ /scholarships/ /events/ /credits/ /interview/ /cv/"
+  for pair in "github.io|https://apdullah111.github.io/nursegulf" "pages.dev|https://nursegulf.pages.dev"; do
+    rp_host=${pair%%|*}; rp_base=${pair#*|}
+    rp_entry=$(curl -fsS --max-time 20 "$rp_base/build-id.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("entry_name") or "")' 2>/dev/null)
+    if [ -z "$rp_entry" ]; then
+      echo "     route pins: $rp_host - CANNOT READ its build-id.json, so this publish cannot say which entry its routes should bake"
+      continue
+    fi
+    rp_ok=0; rp_bad=""; rp_unread=""
+    for r in $rp_routes; do
+      body=$(curl -fsS --max-time 20 "$rp_base$r" 2>/dev/null) || { rp_unread="$rp_unread $r"; continue; }
+      baked=$(printf '%s' "$body" | grep -o 'assets/index-[A-Za-z0-9_-]*\.js' | head -1)
+      if [ -z "$baked" ]; then rp_unread="$rp_unread $r(no entry)"; continue; fi
+      if [ "$baked" = "$rp_entry" ]; then rp_ok=$((rp_ok + 1)); else rp_bad="$rp_bad $r($baked)"; fi
+    done
+    if [ -n "$rp_bad" ]; then
+      echo "     route pins: $rp_host - RED, $rp_ok route(s) bake $rp_entry (its own build), these bake an older one:$rp_bad"
+    else
+      echo "     route pins: $rp_host - $rp_ok route(s) bake $rp_entry, the entry its own build made${rp_unread:+ (unreadable:$rp_unread)}"
+    fi
+  done
+}
+# <<< report-route-pins
+report_route_pins
 MAIN_TIP=$(git -C "$TREE" ls-remote "$URL" refs/heads/main 2>/dev/null | cut -c1-9)
 CF_TIP=$(git -C /downloads/root-tree ls-remote "$URL" refs/heads/cf-root 2>/dev/null | cut -c1-9)
 echo "PUBLISH COMPLETE: source ${SRC:-unknown} - main ${MAIN_TIP:-UNKNOWN}, cf-root ${CF_TIP:-UNKNOWN}"
