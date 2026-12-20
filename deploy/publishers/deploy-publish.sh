@@ -1671,7 +1671,29 @@ PUB_UTC="$(date -u -d "$PUB_TS" +%Y-%m-%dT%H:%M:%SZ)"
 if [ "${dispatch_ok:-0}" = "1" ]; then dispatch_state=pushed; else dispatch_state=failed; fi
 if python3 scripts/liveness_stamp.py --job publish.publish --timestamp "$PUB_UTC" --push-url "$URL" ${TELL_GATE_REF:+--gate "bank_tell_gate@$TELL_GATE_REF"} \
    --dispatch "$dispatch_state" --commit; then
-  echo "== stamped publish.publish at $PUB_UTC"
+  # THE BOUND IS THE REGISTRY'S, AND THE LOG SAYS SO. main's instruction, 20 December 2026. The
+  # number is not written here: liveness_stamp.py reads cadence_minutes and stale_after_minutes from
+  # state/liveness/registry.json and records both in the stamp, so a reader of the log and a reader
+  # of the stamp are looking at the same value, and changing the tolerance is an edit to the registry
+  # and not to this file. A registry that cannot be read here says so rather than quoting a number
+  # from somewhere else, because "no reading" and "the usual tolerance" must not look the same.
+  _pp_line=$(python3 - <<'PYP' 2>/dev/null || true
+import json
+try:
+    reg = json.load(open('state/liveness/registry.json'))
+except Exception:
+    print('the registry could not be read here, so no tolerance is quoted')
+    raise SystemExit(0)
+for e in reg.get('jobs', []):
+    if e.get('job') == 'publish.publish':
+        print('tolerance %sm, cadence %sm, both read from state/liveness/registry.json'
+              % (e.get('stale_after_minutes'), e.get('cadence_minutes')))
+        raise SystemExit(0)
+print('publish.publish is not in the registry, so no tolerance is quoted')
+PYP
+)
+  [ -n "$_pp_line" ] || _pp_line='the registry could not be read here, so no tolerance is quoted'
+  echo "== stamped publish.publish at $PUB_UTC - $_pp_line"
 else
   warn publish-stamp-not-landed "the site is published and both hosts agree, but the publish's liveness stamp did not land."
 fi
