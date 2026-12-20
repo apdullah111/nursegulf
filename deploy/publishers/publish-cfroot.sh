@@ -9,6 +9,15 @@
 #
 # usage: publish-cfroot.sh "<commit message ending (source <sha>)>"
 #
+# The liveness gate does not run here, and that is deliberate rather than an oversight. In a normal
+# publish the gate runs once, first, inside deploy-publish.sh, and a refusal there stops everything -
+# nothing built, nothing pushed - so this half is never reached with a generation the gate would have
+# refused. What makes it deliberate is the exception: this script can also be run on its own, and
+# that path does not run the gate at all. Running it standalone therefore publishes pages.dev for
+# whatever the tree holds, judged by nothing. It is used for one thing, writing back the pages.dev
+# record when a publish was interrupted before this half, and in that use the github.io half has
+# already passed the gate for the same generation. Anything else wants a full publish instead.
+#
 # Never exercise this against cf-root to see what it does. A check that a run would be a no-op, or
 # that a change builds, runs on a scratch branch or on a copy of the tree; only a real carry touches
 # the branch Cloudflare builds.
