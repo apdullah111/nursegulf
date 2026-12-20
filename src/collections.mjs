@@ -52,6 +52,11 @@ export const COLLECTION_SPECS = [
   /* The Gulf sets are practice, not simulation: the SNLE paper carries no case sets, so they are
      reached from Study rather than offered on the Mock page. */
   {
+    id: 'community_health', track: 'gulf', name: 'Community and public health', icon: 'users',
+    blurb: "Health disparities, equity and the nurse's public-health role. Not an SNLE blueprint area: a focused set drawn from the community and public health items.",
+    section: 'community_health',
+  },
+  {
     id: 'case_studies_gulf', track: 'gulf', name: 'Case study practice', icon: 'layers', cases: true,
     blurb: 'Linked screens that walk a clinical-judgment sequence. Practice only: the SNLE paper is four-option single-best-answer items.',
     itemType: 'case_study',

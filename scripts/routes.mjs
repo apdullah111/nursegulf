@@ -96,6 +96,11 @@ export const APP_ROUTES_WITH_BLOCKS = [
  *   - it has nothing to state yet because its feed was never published (diplomas)
  *   - it must not be indexed at all (the state pages) or is not a page (static files)
  */
+/* The collection ids the app links to from Study. Kept here as ids rather than imported from
+   src/collections.mjs because this file is plain data read by the sitemap and the content gate; the
+   prerender guard is what catches the two lists disagreeing. */
+const COLLECTION_IDS = ['critical_care', 'pharm_focus', 'prioritisation', 'fluids', 'maternal_focus', 'case_studies', 'community_health', 'case_studies_gulf'];
+
 export const EXCLUDED_FROM_SITEMAP = {
   'practice/all': 'Alias of /practice/: all is the default section id, so it is the same screen and canonicalises to /practice/. Served so a direct GET answers with the app instead of the host 404.',
   study: 'Alias of /learn/. The router pushes learn and /study/ canonicalises to it, so there is no separate content and no separate entry.',
@@ -118,6 +123,12 @@ export const EXCLUDED_FROM_SITEMAP = {
   pay: 'The free page: what used to be the transfer page now says nothing is sold and an account opens everything. Noindex on purpose - it is reached from a saved link or the account, not from a search result.',
   diplomas: 'Its feed has never been published, so the page states one fact - there are none yet - and measures 112 characters of its own text, under the sitemap content floor. Served for the footer and for a direct link, unlisted until the feed publishes.',
   results: 'Noindex state page: the score and review for the attempt this visitor just finished, rendered from the record in their own browser. Served so a direct GET answers with the app instead of the host 404 - it used to be the only route reached by finishing an exam and the only one with no page - and unlisted because there is nothing here for anyone but the person who sat it.',
+  ...Object.fromEntries(
+    COLLECTION_IDS.map((id) => [
+      `practice/c:${id}`,
+      'A focused practice set, not a blueprint area: the page renders its items when the app runs, so the served HTML is a shell. It has a page because the Study cards link to it and a link the site emits must not answer 404; it earns a sitemap entry when it carries a block of its own.',
+    ]),
+  ),
   privacy: 'The trailing-slash form of the static privacy note: the same page as privacy.html, served so a reader who types /privacy/ lands on the note instead of the 404 the mirror would answer. The canonical points at /privacy, which stays the linked form.',
 };
 
