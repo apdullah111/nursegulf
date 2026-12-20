@@ -1081,7 +1081,14 @@ for p in $BOT_PATHS; do
   only=0
   case "$p" in '!'*) only=1; p=${p#!} ;; '?'*) p=${p#?} ;; esac
   case "$p" in
-    */)
+    *'/\*')
+      # THE PATTERN IS THE PRINTED FORM. scripts/ownership.mjs prints a directory rule without its
+      # trailing slash and with `/*` appended, so the row arrives as `state/liveness/*` - which is why
+      # the old `*/)` branch never matched a row that exists and every directory rule fell through to
+      # the file branch, printed "neither main nor the build carries it", and did nothing. Measured in
+      # the 20 December rehearsal of this very change: the restore never ran and the guard was the only
+      # thing between a stale record and a revert - a refusal where the fix was meant to be a repair.
+      # git matches `state/liveness/*` recursively, so the glob is also the pathspec.
       # A DIRECTORY RULE IS NOT A NOTE, AND UNTIL 20 DECEMBER THIS BRANCH TREATED IT AS ONE. The row said
       # the rsync excluded the directory, so the tree could not carry a stale copy - but an rsync exclude
       # stops the BUILD from writing the path and leaves whatever the tree already holds. The tree is not
@@ -1096,7 +1103,7 @@ for p in $BOT_PATHS; do
       # So: every file under the directory that the BUILD DID NOT PRODUCE is taken from main. A file the
       # build did produce is left alone - that is the publish's own output, and cv/index.html is a page.
       # >>> collector-dir-restore
-      d=${p%/}
+      d=${p%'/\*'}
       restored=0
       in_main=0
       built=0
