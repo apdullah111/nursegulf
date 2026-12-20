@@ -1,3 +1,10 @@
+# NOTHING SECRET GOES IN THIS FILE, IN _headers OR IN .gitignore. All three are served on github.io:
+# with .nojekyll the host copies the tree instead of rebuilding it, so what looks like build
+# configuration is reachable at /_redirects, /_headers and /.gitignore - measured 20 December, all
+# three 200. A header that needs a token belongs in Cloudflare's dashboard, not here. This file is
+# also the one Cloudflare reads for redirects, so a rule removed from it stops working on pages.dev
+# while github.io keeps serving whatever directories it already has.
+
 # Cloudflare Pages takes these; GitHub Pages ignores the file, which is why the alias is also a real
 # page (dist/learn/maternal-child/index.html) with a canonical and a meta refresh. A reader who types
 # what the section chip says should land on the section, not on our 404.

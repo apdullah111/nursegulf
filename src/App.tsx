@@ -836,18 +836,7 @@ export function App() {
      kept the previous track's pool and every picker for the new track read an empty set, which the
      screen can only report as a batch that did not arrive. */
   const loadKey = `${store.track}|${want}`;
-  /* ?ngload=1 or sessionStorage.ngload=1. The query string is not enough: go() pushes a path with
-     no search, so the flag vanished exactly on the route under investigation. The storage flag
-     survives the route change. */
-  const ngDebug = typeof window !== 'undefined' && (() => {
-    try { if (window.sessionStorage.getItem('ngload') === '1') return true; } catch { /* private mode */ }
-    return /(^|[?&])ngload(=|&|$)/.test(location.search);
-  })();
   useEffect(() => {
-    if (ngDebug) {
-      const w = window as any;
-      w.__ngLoad = (w.__ngLoad || []).concat([{ route: route.name, arg: route.arg || null, needsItems, hasBank: !!bank, items: bank ? bank.items.length : -1, loadedFor, loadKey, want, wantsWholeBank, bankWhole, itemsLoading }]);
-    }
     if (!needsItems || !bank || itemsLoading) return;
     /* A pool loaded for 'all' is not the whole bank: the first pass is a shard. A collection needs
        every group, so a shard that arrived for 'all' must not satisfy this route. Without bankWhole
@@ -2004,12 +1993,6 @@ function Practice({ bank, track, sectionId, itemId, loading, expectedCount, onRe
   }, [bank, track, sectionId, askedItems, collection]);
 
   const [set, setSet] = useState<Item[]>(() => (askedItems ? askedItems.slice(0, 10) : pickMixed(pool, 10)));
-  if (typeof window !== 'undefined' && (() => {
-    try { if (window.sessionStorage.getItem('ngload') === '1') return true; } catch { /* private mode */ }
-    return /(^|[?&])ngload(=|&|$)/.test(location.search);
-  })()) {
-    (window as any).__ngPool = { sectionId, collection: collection ? collection.id : null, track, pool: pool.length, set: set.length, bankItems: bank.items.length };
-  }
   const [i, setI] = useState(0);
   /** answer and checked state per item, so Previous brings the item back as it was left */
   const [given, setGiven] = useState<Record<number, { pick: Answer; checked: boolean }>>({});
