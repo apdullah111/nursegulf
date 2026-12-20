@@ -70,6 +70,19 @@ PUB_STATE=/downloads/.publish-state
 #     finished, hung in cleanup for eleven minutes and never exited, which the next two publishes refused
 #     on. Step 3 could not see a live process and step 4 could see the PUBLISHED line - both readings were
 #     needed to tell "dead before doing anything" from "dead after doing everything".
+#
+# A FILE THIS PUBLISH REMOVES KEEPS ANSWERING AT THE EDGE, for up to seven days. The deployment drops it
+# at once and the edge can go on serving it for the rest of the shared TTL: on 20 December /cv/req-LB.json
+# was 404 on pages.dev's own deployment and still a HIT at the edge, age 258s, cache-control
+# public, s-maxage=604800, after the commit that removed it. That week is not a policy anyone chose here.
+# It is Cloudflare's default shared TTL for static assets, inherited rather than decided, and what it
+# buys - a week of edge caching for everything not overridden - is the reason nobody has turned it off.
+# public/_headers overrides it only where it would hurt: /assets/* for a year, and /, /index.html and
+# /interview/* must-revalidate, the last after 39 withdrawn pages kept answering 200 from the edge on
+# 13 December. So a removal that has to be true immediately - a withdrawn page, a wrong file, something a
+# reader must not see - needs a _headers rule for its path in the same commit: a *.pages.dev host is not
+# a zone in the account, so nothing in the dashboard can purge it, and no step in this file can make a
+# deletion instant.
 PUB_RUN_ID=${PUBLISH_RUN_ID:-$(date -u +%s)-$$}
 export PUB_RUN_ID
 if [ -f "$PUB_STATE" ]; then

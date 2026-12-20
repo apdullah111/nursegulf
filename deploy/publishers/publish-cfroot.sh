@@ -586,6 +586,32 @@ if [ -n "$_offenders" ]; then
   exit 1
 fi
 echo "collector-owned paths: none in the staged set"
+
+# ---- THE CV INDEX, ON THIS HOST TOO -------------------------------------------------------------
+# The main half runs scripts/check-cv-index-agrees.mjs over the tree it is about to push, and until 20
+# December that was the only half that ran it. cf-root's public/cv/sets.json sat at 14 December's
+# counts beside requirement files the daily refresh had rewritten that morning - twelve countries
+# declared at the wrong size, AE among them reading 0 over a file holding 106 - and no gate on this
+# side could see it, because nothing here compared the index with the files served next to it. A check
+# that covers one of the two hosts it exists to keep honest is the shape of the instruments that went
+# blind in December: the coverage, not the check, was the defect.
+# It reads $RT/public, the directory this host serves, AFTER the restore above has put the branch's own
+# index back and after the rsync, so it grades the bytes the commit will carry rather than the ones the
+# build produced. Same contract as the main half: 0 agrees, 1 refuses, anything else is the GATE unable
+# to run and says so without stopping a publish over its own fault.
+if [ ! -f "$PUB/scripts/check-cv-index-agrees.mjs" ]; then
+  echo "STOPPED: $PUB/scripts/check-cv-index-agrees.mjs is missing, so this host's CV index cannot be checked. Nothing committed, nothing pushed." >&2
+  exit 1
+fi
+node "$PUB/scripts/check-cv-index-agrees.mjs" --dir "$RT/public" >> "$LOG" 2>&1
+CV_RC=$?
+case "$CV_RC" in
+  0) grep -E "cv-index-agrees:" "$LOG" | tail -2 ;;
+  1) echo "STOPPED: this host's cv/sets.json disagrees with the requirement files served beside it. Nothing committed, nothing pushed." >&2
+     grep -E "cv-index-agrees:|^  [A-Z]{2}:|served but not listed" "$LOG" | tail -8 >&2
+     exit 1 ;;
+  *) echo "WARNING: the CV index check could not run on this host (exit $CV_RC). The publish continues; this is the GATE failing, not the site." >&2 ;;
+esac
 # An empty commit is not a failure. On 13 December a publish whose only cf-root change was a collector
 # feed already carried there stopped with "commit failed" and reported the two hosts on different
 # generations, when cf-root was simply already correct. Nothing to carry is the outcome the publish

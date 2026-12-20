@@ -45,6 +45,28 @@ const has = (name) => args.includes('--' + name);
 
 const BAND = 0.15;
 const BASELINE = path.join(path.dirname(new URL(import.meta.url).pathname), 'key-ratio-baseline.json');
+const RANK_BASELINE = path.join(path.dirname(new URL(import.meta.url).pathname), 'key-rank-baseline.json');
+
+/* THE RANK RULE, on new items only.
+ *
+ * The ratio band is a proxy. The property is the rank: where the key's length sits among the four.
+ * Measured 20 December 2026 on the served bank, 70.00% of the 2,100 four-distinct-length items put
+ * the key at rank 3, counting rank 1 as the SHORTEST option - the key is the second-longest line on
+ * the page. An item inside the band can still sit at rank 3, and the repairs so far have shown that
+ * band work is not rank work.
+ *
+ * So the gate refuses a rank-3 or rank-4 key on items that first shipped at or after the batch named
+ * in key-rank-baseline.json. The existing bank is exempt by batch age, not by section: 70% of it is
+ * rank 3 and refusing it would block every build, but no section gets its own pass. Items already
+ * published with the tell are carried in `pending_repair` as named debt with a count that may only
+ * fall; an id that is not on that list is refused, and so is a list that has grown.
+ */
+const rankBase = JSON.parse(fs.readFileSync(RANK_BASELINE, 'utf8'));
+const FIRST_GATED_BATCH = rankBase.first_gated_batch;
+const PENDING = new Set(rankBase.pending_repair.ids);
+const batchNumberOf = (file) => Number((String(file).match(/batch-(\d+)/) || [])[1] || 0);
+/* Rank 1 is the shortest option: how many options are shorter than the key, plus one. */
+const ascRank = (lengths, key) => 1 + lengths.filter((x) => x < key).length;
 
 /* Items whose options are numbers. Named here so the exclusion is auditable. */
 export const NUMERIC_ANSWER = new Set([
@@ -87,6 +109,16 @@ for (const file of files) {
   }
 }
 
+/* Rank analysis over the items that shipped at or after the first gated batch. Every gated item
+   whose key is not at rank 1-2 is refused; the `pending_repair` list only labels which refusals are
+   known debt from before this gate existed, and its count is a ratchet that may only fall. */
+for (const r of rows) r.rank = ascRank(r.lengths, r.key);
+const gated = rows.filter((r) => batchNumberOf(r.file) >= FIRST_GATED_BATCH);
+const refused = gated.filter((r) => r.rank > 2);
+const gatedOk = gated.filter((r) => r.rank <= 2);
+const knownDebt = refused.filter((r) => PENDING.has(r.id));
+const newViolations = refused.filter((r) => !PENDING.has(r.id));
+
 const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b);
   const m = Math.floor(s.length / 2);
@@ -124,11 +156,20 @@ if (json) {
     median: Number(med.toFixed(4)), sections: sectionTable,
     over: overFlag || null, worklist: worklist.map((r) => ({ id: r.id, ratio: r.ratio, key: r.key, dmean: r.dmean, lengths: r.lengths, distractorLongest: r.distractorLongest })),
     ratchet,
+    rankGate: {
+      convention: 'rank 1 = shortest option',
+      firstGatedBatch: FIRST_GATED_BATCH,
+      gated: gated.length, atRank12: gatedOk.length,
+      refused: refused.map((r) => ({ id: r.id, rank: r.rank, knownDebt: PENDING.has(r.id), lengths: r.lengths.join('/') })),
+      pendingRatchet: rankBase.pending_repair.count,
+    },
   }, null, 2));
 } else {
   console.log(`key-ratio: ${rows.length} prose four-option item(s) from ${files.length} batch(es), band 1.00 +/- ${BAND}`);
   console.log(`  in band ${rows.length - out.length} (${((100 * (rows.length - out.length)) / rows.length).toFixed(1)}%), out ${out.length}, median ratio ${med.toFixed(3)}`);
   console.log(`  excluded as numeric-answer (out of scope): ${numeric.map((n) => `${n.id} ${n.ratio.toFixed(2)}`).join(', ') || 'none'}`);
+  console.log(`  rank gate (rank 1 = shortest, batches ${FIRST_GATED_BATCH}+): ${gated.length} item(s) checked, ${gatedOk.length} at rank 1-2, ${refused.length} refused (${knownDebt.length} known debt, ${newViolations.length} new)`);
+  if (refused.length) console.log(`  refused: ${refused.map((r) => `${r.id} rank ${r.rank}`).join(', ')}`);
   if (sectionTable.length > 1) {
     console.log('\n  by section, worst median first:');
     for (const s of sectionTable) console.log(`    ${s.section.padEnd(34)} n=${String(s.items).padStart(4)} median ${s.median.toFixed(3)} out ${s.outOfBand}`);
@@ -151,3 +192,35 @@ if (!flag('batches', null) && ratchet && out.length > ratchet.outOfBand) {
   process.exit(1);
 }
 if (!flag('batches', null)) console.log(`\nOK: out-of-band count ${out.length} is at or below the ratchet ${ratchet ? ratchet.outOfBand : '(none stored)'}.`);
+
+/* The rank rule. Self-tested first, so a check that has stopped looking at the data fails instead
+   of reporting a clean run. */
+const rankSelfTest = () => {
+  const probe = (lengths, key) => ascRank(lengths, key);
+  const cases = [
+    { lengths: [80, 90, 85, 70], key: 85, want: 3 },
+    { lengths: [80, 90, 85, 70], key: 80, want: 2 },
+    { lengths: [80, 90, 85, 70], key: 70, want: 1 },
+    { lengths: [80, 90, 85, 70], key: 90, want: 4 },
+  ];
+  for (const c of cases) {
+    const got = probe(c.lengths, c.key);
+    if (got !== c.want) {
+      console.error(`FAIL: rank self-test: lengths ${c.lengths.join('/')} key ${c.key} read rank ${got}, expected ${c.want}`);
+      process.exit(1);
+    }
+  }
+  return true;
+};
+rankSelfTest();
+
+if (knownDebt.length > rankBase.pending_repair.count) {
+  console.error(`\nFAIL: known rank debt ${knownDebt.length} is above the ratchet ${rankBase.pending_repair.count}. Lower the ratchet when a repair lands; never raise it to pass.`);
+  process.exit(1);
+}
+if (refused.length) {
+  console.error(`\nFAIL: ${refused.length} item(s) from batch ${FIRST_GATED_BATCH} or later put the key at rank 3 or 4 (rank 1 = shortest), where length announces the answer:`);
+  for (const r of refused) console.error(`  ${r.file} ${r.id} rank ${r.rank}${PENDING.has(r.id) ? ' [known debt, on the repair list]' : ' [NEW - not on the repair list]'} lengths=${r.lengths.join('/')} ratio=${r.ratio.toFixed(3)}`);
+  process.exit(1);
+}
+if (gated.length) console.log(`rank gate: ${gated.length} item(s) from batch ${FIRST_GATED_BATCH} or later, all at rank 1-2, 0 refused.`);
