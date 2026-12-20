@@ -1775,9 +1775,15 @@ function Learn({ bank, track, go, counts }: any) {
         <h1>Study</h1>
         <p className="sub">One screen per section.</p>
       </div>
+      {/* [data-browse] is the account layer's own word for "this is navigation, not a door", and
+         the word the home page's six section cards and the jobs and scholarships cards already
+         carry. Without it the capture-phase gate in auth/ng-auth.js holds the click on a signed-out
+         visit, so tapping "Adult nursing" opens nothing at all - measured 20 December on both
+         hosts, with the gate's own stack on the swallowed click. These cards move a person between
+         pages, which is browsing; the questions behind them stay gated, which is the door. */}
       <div className="grid-t">
         {sections.map((s: SectionMeta) => (
-          <button key={s.id} className="topic" onClick={() => go('learn', s.id)}>
+          <button key={s.id} className="topic" data-browse="" onClick={() => go('learn', s.id)}>
             <div className="top"><div className="ic"><Icon name={s.icon} /></div><span className="tag">{counts.get(s.id) || 0} items</span></div>
             <div><h2>{s.name}</h2><p>{s.blurb}</p></div>
           </button>
@@ -1797,7 +1803,7 @@ function Learn({ bank, track, go, counts }: any) {
                 ? (caseSets || cases.length)
                 : (bank.collections?.[track]?.[c.id] ?? bank.items.filter((i: Item) => i.track === track && !i.caseId && c.match(i)).length);
               return (
-                <button key={c.id} className="topic" onClick={() => (c.cases ? go('cases') : go('practice', 'collection/' + c.id))}>
+                <button key={c.id} className="topic" data-browse="" onClick={() => (c.cases ? go('cases') : go('practice', 'collection/' + c.id))}>
                   <div className="top"><div className="ic"><Icon name={c.icon} /></div><span className="tag">{n} {c.cases ? 'cases' : 'items'}</span></div>
                   <div><h3>{c.name}</h3><p>{c.blurb}</p></div>
                 </button>
