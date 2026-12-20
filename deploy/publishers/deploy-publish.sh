@@ -1268,7 +1268,30 @@ git add -A
 # Phase one: everything that is not HTML. The pages still name the previous build's chunks, which
 # are still in the tree, so nothing a reader can load is broken by this commit.
 git reset -q -- '*.html' 2>/dev/null || true
+# ---- report: what this publish writes that the build did not produce ------------------------------
+# A REPORT, NOT A REFUSAL - main's decision, 20 December 2026. The declared collector set is the part
+# that is tested, and a refusal rule covering every other path would be a guess, and a wrong guess there
+# stops the site updating. So a publish names what it is about to write outside its own dist whose bytes
+# do not match main, one line per path plus a count, and carries on. A week of quiet counts is the
+# evidence a rule would need; a named path is the case to write it from rather than invent one.
+# >>> report-unbuilt-writes
+report_unbuilt_writes() {
+  n=0
+  for f in $(git diff --cached --name-only); do
+    if [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ]; then continue; fi
+    main_blob=$(git rev-parse -q --verify "$MAIN_SHA:$f" 2>/dev/null || true)
+    staged_blob=$(git rev-parse -q --verify ":$f" 2>/dev/null || true)
+    if [ "$main_blob" != "$staged_blob" ]; then
+      echo "     unbuilt write: $f (main ${main_blob:0:12} -> this ${staged_blob:0:12})"
+      n=$((n + 1))
+    fi
+  done
+  echo "     unbuilt writes: $n path(s) staged that the dist does not produce and that differ from main"
+}
+# <<< report-unbuilt-writes
+
 refuse_collector_revert
+report_unbuilt_writes
 if git diff --cached --quiet; then
   echo "== phase 1: no non-HTML change to publish"
 else
@@ -1343,6 +1366,7 @@ rm -f "$HEAD_PAGES"
 # Phase two: the pages.
 git add -A
 refuse_collector_revert
+report_unbuilt_writes
 if git diff --cached --quiet; then
   # Nothing to stage while the pages still differ from main's means the page change went out somewhere
   # else - the assets commit, or an earlier attempt. That is the out-of-order state, and it must be
