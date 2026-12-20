@@ -22,8 +22,11 @@ about itself is a claim about the old build. This instrument measures that equal
 never on a tree: the trees agreed on all of these pages while the hosts served a stale one.
 
 WHAT IS CHECKED. In the default mode, index.html plus every collection page the tree carries under
-practice/c:<id>/ (they are prerendered and are not in the sitemap, which is how this one hid), plus a
-small set of representative prerendered routes. With --sweep, every URL the host's sitemap announces,
+practice/collection/<id>/ - the spelling the Study cards link to and the one the build emits - plus a
+small set of representative prerendered routes. The older practice/c:<id>/ spelling is still in the
+tree on 20 Dec 2026 and is reported separately as DEPRECATED, informational only: a page the build no
+longer emits can be missing or stale without the site's code being wrong, and failing the run on it
+would have called seven leftover directories a reader-facing defect. With --sweep, every URL the host's sitemap announces,
 plus the collection pages. A page that references no entry chunk at all (a static page, a redirect
 stub) is COUNTED and SKIPPED, not passed: "no baked entry" is a fact worth seeing, not a success.
 
@@ -122,20 +125,43 @@ def verdict(rows):
     return (1 if stale else 0), stale, skipped
 
 
+def spelling_of(tree_path):
+    """Pure: which spelling a tree path belongs to. 'active', 'deprecated', or None.
+
+    Kept pure so the self-test can assert that the colon spelling cannot be counted as a page the
+    build emits - the mistake that made seven leftover directories read as seven missing pages."""
+    m = re.match(r'^practice/collection/([^/]+)/index\.html$', tree_path)
+    if m:
+        return 'active', '/practice/collection/%s/' % m.group(1)
+    m = re.match(r'^practice/c:([^/]+)/index\.html$', tree_path)
+    if m:
+        return 'deprecated', '/practice/c:%s/' % m.group(1)
+    return None, None
+
+
 def collection_pages(repo='/tmp/guardian'):
-    """The collection pages the tree carries. Enumeration only - nothing here is compared."""
+    """The collection pages the tree carries, in the two spellings they appear in.
+
+    Returns (active, deprecated). ACTIVE is practice/collection/<id>/, which is what the Study cards
+    link to and what the build emits - the pages that must pin the entry. DEPRECATED is
+    practice/c:<id>/, the colon spelling the build no longer emits: on 20 Dec 2026 it was still in the
+    tree and the mirror still served it, while pages.dev answered 404 for it. A page in the deprecated
+    spelling that is missing or stale is worth SEEING but is not the site's code being wrong, so it is
+    reported and never fails the run. Enumeration only - nothing here is compared."""
     import subprocess
     try:
         out = subprocess.run(['git', '-C', repo, 'ls-tree', '-r', '--name-only', 'origin/main'],
                              capture_output=True, text=True, timeout=60).stdout
     except Exception:
-        return None
-    pages = []
+        return None, None
+    active, deprecated = [], []
     for line in out.splitlines():
-        m = re.match(r'^practice/(c:[^/]+)/index\.html$', line)
-        if m:
-            pages.append('/practice/%s/' % m.group(1))
-    return sorted(set(pages))
+        kind, page = spelling_of(line)
+        if kind == 'active':
+            active.append(page)
+        elif kind == 'deprecated':
+            deprecated.append(page)
+    return sorted(set(active)), sorted(set(deprecated))
 
 
 def sitemap_pages(base):
@@ -170,9 +196,10 @@ def self_test():
     # 2. THE PLANTED OLDER ENTRY: the case this instrument exists for, and the one tonight's real
     #    reading produced. A page baked with the previous build must fail and must be nameable.
     rows = [('h', '/', ['index-A.js'], 'index-A.js'),
-            ('h', '/practice/c:community_health/', ['index-OLD.js'], 'index-A.js')]
+            ('h', '/practice/collection/community_health/', ['index-OLD.js'], 'index-A.js')]
     code, stale, skipped = verdict(rows)
-    check('planted older entry fails', (code, [s[1] for s in stale]), (1, ['/practice/c:community_health/']))
+    check('planted older entry fails', (code, [s[1] for s in stale]),
+          (1, ['/practice/collection/community_health/']))
     check('the planted row names both builds',
           (stale[0][2], stale[0][3]) if stale else None, (['index-OLD.js'], 'index-A.js'))
 
@@ -197,6 +224,21 @@ def self_test():
     check('the old rule passes the planted page', old_rule(['index-OLD.js'], 'index-A.js'), True)
     check('the new rule does not', verdict([('h', '/p/', ['index-OLD.js'], 'index-A.js')])[0], 1)
 
+    # 5b. the two spellings, and the rule that the deprecated one is not a page the build emits.
+    #     On 20 Dec 2026 the colon directories were still in the tree, pages.dev answered 404 for
+    #     them, and the first build of this instrument called that seven missing pages.
+    check('the emitted spelling is active',
+          spelling_of('practice/collection/community_health/index.html'),
+          ('active', '/practice/collection/community_health/'))
+    check('the colon spelling is deprecated, not active',
+          spelling_of('practice/c:community_health/index.html'),
+          ('deprecated', '/practice/c:community_health/'))
+    check('a page outside both spellings is neither',
+          spelling_of('practice/community_health/index.html'), (None, None))
+    active_only = [p for k, p in (spelling_of(x) for x in (
+        'practice/collection/x/index.html', 'practice/c:x/index.html')) if k == 'active']
+    check('the deprecated path never reaches the failing set', active_only, ['/practice/collection/x/'])
+
     # 6. entry extraction: absolute and relative, and a page with no entry
     check('entry extraction, absolute',
           entries_in('<script type="module" src="/nursegulf/assets/index-CGZuQ6rp.js"></script>'),
@@ -216,16 +258,16 @@ def main(argv):
     if unknown:
         print('prerenderpin: refusing an option this build does not implement: %s' % ' '.join(unknown))
         return 3
-    colls = collection_pages()
+    colls, deprecated = collection_pages()
     if colls is None:
         print('prerenderpin: could not read the tree for collection pages; checking the default set only')
-        colls = []
+        colls, deprecated = [], []
     base_pages = list(DEFAULT_PAGES)
     for p in colls:
         if p not in base_pages:
             base_pages.append(p)
 
-    rows, not_run, counts = [], [], {}
+    rows, not_run, counts, deprecated_rows = [], [], {}, []
     for host, base, _prefix in HOSTS:
         pages = list(base_pages)
         if sweep:
@@ -263,6 +305,11 @@ def main(argv):
             checked += 1
             rows.append((host, p, entries_in(html), entry))
         counts[host] = checked
+        dep_rows = []
+        for p in (deprecated or []):
+            status, html = fetch_page(base + p)
+            dep_rows.append((host, p, status, entries_in(html) if status == 200 else []))
+        deprecated_rows.extend(dep_rows)
 
     if not rows:
         print('prerenderpin: NOT-RUN - nothing was read (%s)' % '; '.join(not_run) if not_run else 'no pages')
@@ -287,6 +334,18 @@ def main(argv):
         n_missing = len([1 for h, _p, b, _e in stale if h == host and b == ['MISSING']])
         print('  %-10s checked %d page(s): %d pin the entry, %d stale, %d missing, %d with no baked entry'
               % (host, counts[host], counts[host] - n_stale - n_skip, n_stale - n_missing, n_missing, n_skip))
+    if deprecated_rows:
+        print('  deprecated spelling practice/c:<id>/ (the build no longer emits it; informational only):')
+        for host, page, status, baked in deprecated_rows:
+            if status == 404:
+                state = '404 on this host'
+            elif status != 200:
+                state = 'HTTP %s' % status
+            elif baked and len(baked) == 1:
+                state = 'serves, bakes %s' % baked[0]
+            else:
+                state = 'serves, no baked entry'
+            print('    %-10s %-34s %s' % (host, page, state))
     for n in not_run:
         print('  not run: %s' % n)
     if code:
