@@ -1081,7 +1081,7 @@ for p in $BOT_PATHS; do
   only=0
   case "$p" in '!'*) only=1; p=${p#!} ;; '?'*) p=${p#?} ;; esac
   case "$p" in
-    *'/\*')
+    *"/*")
       # THE PATTERN IS THE PRINTED FORM. scripts/ownership.mjs prints a directory rule without its
       # trailing slash and with `/*` appended, so the row arrives as `state/liveness/*` - which is why
       # the old `*/)` branch never matched a row that exists and every directory rule fell through to
@@ -1103,7 +1103,7 @@ for p in $BOT_PATHS; do
       # So: every file under the directory that the BUILD DID NOT PRODUCE is taken from main. A file the
       # build did produce is left alone - that is the publish's own output, and cv/index.html is a page.
       # >>> collector-dir-restore
-      d=${p%'/\*'}
+      d=${p%"/*"}
       restored=0
       in_main=0
       built=0
