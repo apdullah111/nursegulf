@@ -43,6 +43,33 @@ PUB_STATE=/downloads/.publish-state
 # and check whether the process named by the id is still alive. Reconcile what it names - write what
 # you found, with the evidence, to /downloads/.publish-state-reconcile.txt - and only then remove the
 # file. Both reconciliations that night are in that file and name their run ids.
+#
+# THE TEST A PERSON APPLIES BEFORE CLEARING A RECORD. Not "it looks old" and not "the site is fine":
+#   1. Read the record. It names the phase it reached (phase=started|assets|pages), the time, the source
+#      sha it was publishing, and the run id.
+#   2. Find that run's log - the publisher is always started with one, and the record does not carry its
+#      path, so the log's own first line plus the run id is what identifies it.
+#   3. Is the process for that run id still alive (pgrep on the run id)? If it is, stop: the record is
+#      true and the publish is working.
+#   4. Does the log carry a final "PUBLISHED (<phase>)" line for the phase the record names, and a commit
+#      on main for it? If it does NOT, that phase did nothing: no commit, no push, nothing to undo, and
+#      the record is safe to clear once you have written down why.
+#   5. If it DOES, the work is on main. Clearing the record now would hide a half-published site: check
+#      the cf-root half ("PUBLISHED (pages.dev)", "PUBLISH COMPLETE", the hosts-agree gate) and finish or
+#      record the divergence before anything is removed. A record whose phase published but whose cf-root
+#      half did not is the 18 December case, and the answer there was to run the missing half, not to clear.
+#   6. Write what you found - the record's contents, the log path, the deciding lines - to
+#      /downloads/.publish-state-reconcile.txt, then remove the record and publish again.
+# Two worked examples from 20 December, both in that file:
+#   * a publish started at 07:32 refused at its own machinery check - the live copy of this script did not
+#     match the source commit being published, because publisher commits had landed after that build -
+#     and left "phase=started ... run=1797744730-52951" behind. Its log (/tmp/pub-0732.log) ends
+#     "STOPPED: live machinery does not match this commit" with EXIT=1 and has no PUBLISHED line: step 4
+#     says clear it, which is what was done, and the next publish then ran.
+#   * the record is not the fault and not the fix: the same file also holds a record from a publish that
+#     finished, hung in cleanup for eleven minutes and never exited, which the next two publishes refused
+#     on. Step 3 could not see a live process and step 4 could see the PUBLISHED line - both readings were
+#     needed to tell "dead before doing anything" from "dead after doing everything".
 PUB_RUN_ID=${PUBLISH_RUN_ID:-$(date -u +%s)-$$}
 export PUB_RUN_ID
 if [ -f "$PUB_STATE" ]; then

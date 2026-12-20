@@ -33,6 +33,7 @@ import path from 'node:path';
 
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 const MANIFEST = 'scripts/mirror-copies.json';
+const PIN_FILE = MANIFEST;
 
 /** origin/main's bytes for one path: {buf}, or {absent:true}, or {error}. Never a guess. */
 function gitMainReader(p) {
@@ -137,6 +138,12 @@ export function run({ manifest = MANIFEST, root = '.', mainReader = gitMainReade
         say(`  ${mark.padEnd(8)} ${r.path.padEnd(38)} sha256 ${r.sha}`);
       }
       say(`  recorded ${''.padEnd(38)} sha256 ${pair.sha256}   (the hash every copy last agreed on)`);
+      // NAME THE FILE TO EDIT. On 20 December this gate went red for forty minutes on a pair of identical
+      // files because the pin had not been updated with the change, and the message named the hash to
+      // write but not where to write it. The pin is a hand-kept record on purpose - a check that takes its
+      // expectation from the thing it checks verifies nothing - so the message owes the next person the
+      // path and the line.
+      say(`  fix ${PIN_FILE} (entry "${name}"): set its sha256 to the copy that should win, then re-run`);
     }
     if (mainWrong.length) {
       say(`mirror-copies: FAIL ${name}: main's copy is not the bytes the pin records, and main is the side that runs`);
@@ -144,6 +151,12 @@ export function run({ manifest = MANIFEST, root = '.', mainReader = gitMainReade
         say(`  DIFFERS  main:${r.path.padEnd(33)} sha256 ${r.sha}`);
       }
       say(`  recorded ${''.padEnd(38)} sha256 ${pair.sha256}   (the hash every copy last agreed on)`);
+      // NAME THE FILE TO EDIT. On 20 December this gate went red for forty minutes on a pair of identical
+      // files because the pin had not been updated with the change, and the message named the hash to
+      // write but not where to write it. The pin is a hand-kept record on purpose - a check that takes its
+      // expectation from the thing it checks verifies nothing - so the message owes the next person the
+      // path and the line.
+      say(`  fix ${PIN_FILE} (entry "${name}"): set its sha256 to the copy that should win, then re-run`);
     }
     /* DIRECTION. From 15 December an entry says which side wins, because the repository now has both
        directions in it: smoke.yml and forms/build.py are authored on source and main respectively, and
