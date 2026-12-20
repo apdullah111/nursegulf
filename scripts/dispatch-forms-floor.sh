@@ -292,6 +292,45 @@ echo "attempts_since_success: $attempts"
 echo "decision: $decision"
 [ -n "${api_note:-}" ] && echo "note: $api_note"
 
+# THE FLOOR'S OWN RECORD, STAMPED BEFORE IT ACTS. main's ruling, 20 December 2026: this run's record
+# goes down before the dispatch and not after it, so a floor killed mid-dispatch leaves the evidence
+# that it started. Written only when nothing is in flight - a push to main while a collector is
+# running is the race that makes the collector's own push be rejected, and a liveness record must
+# never be able to break the thing it measures. What it leaves is the seconds between the API read
+# above and this push. last_success is null on purpose: the gate keys this file by its job name, and
+# a run that started and never settled must read as MISSING rather than as a fresh success. The
+# collector's own value moves to collector_last_success so the two are never confused.
+if [ "$decision" != "in-flight" ]; then
+  started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  eval_json=$(cat <<EOF
+{
+ "job": "forms-floor",
+ "phase": "evaluating",
+ "started_at": "$started_at",
+ "checked_at": "$started_at",
+ "decision": "$decision",
+ "age_minutes": $age_min,
+ "cadence_minutes": $CADENCE_MIN,
+ "last_success": null,
+ "collector_last_success": "$last"
+}
+EOF
+)
+  if [ "$DRY_RUN" = "1" ]; then
+    echo "DRY_RUN: would write and push $STAMP with phase evaluating before it acts"
+    printf '%s\n' "$eval_json"
+  else
+    printf '%s\n' "$eval_json" > "$STAMP"
+    git add "$STAMP"
+    git -c user.name="Instinct" -c user.email="instinct@localhost" commit -q -m "forms-floor: the floor is evaluating ($decision)" || true
+    if push_main; then
+      echo "recorded: $STAMP phase evaluating, before acting"
+    else
+      echo "warn the evaluating record did not land; the decision below still stands and its own stamp carries the record"
+    fi
+  fi
+fi
+
 # in-flight leaves main alone on purpose: a stamp commit during a collector run can
 # make that run's own push be rejected, and a rejected push is exactly the failure this evening was
 # made of. The absence of a commit here is a decision, not a failure.
@@ -358,14 +397,17 @@ fi
 
 stamp_json=$(cat <<EOF
 {
+ "job": "forms-floor",
+ "phase": "decided",
  "checked_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+ "last_success": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+ "collector_last_success": "$last",
  "decision": "$decision",
  "blind": ${blind:-false},
  "blind_reason": "${blind_reason:-}",
  "age_minutes": $age_min,
  "cadence_minutes": $CADENCE_MIN,
  "retry_minutes": $RETRY_MIN,
- "last_success": "$last",
  "runs_in_flight": "$inflight",
  "attempts_since_success": ${attempts:-0},
  "last_attempt": {
