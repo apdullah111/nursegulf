@@ -1634,6 +1634,31 @@ fi
 # look like a publish that worked. Both tips are read from the remote: what matters is what was pushed, not
 # what this shell believes. The marker is removed only after that line prints, so an interruption anywhere
 # leaves the record the next run refuses on.
+# ---- WHAT EACH HOST SAYS IT IS RUNNING ---------------------------------------------------------------
+# Nothing in the system measured this before 20 December, and that is why a split went unseen: htmlparity
+# normalises hashed asset names by design, hostparity compares sizes within a tolerance, and prerenderpin
+# passes a host that is internally consistent on an older build. On that night github.io served source
+# e52b215d7 while pages.dev still served 7853112505, and every instrument was green; it was caught by a
+# person walking the chunks. So the publish reads each host's OWN build marker - deploy-source.json on the
+# mirror, build-id.json on pages.dev - and prints one line per host: the sha it names, the sha this publish
+# made, and a verdict. A REPORT, not a refusal, until there is a week of it; a host that cannot be read says
+# so rather than passing, because "no reading" and "same build" must not look the same.
+# >>> report-host-builds
+report_host_builds() {
+  for pair in "github.io|https://apdullah111.github.io/nursegulf/deploy-source.json|source" "pages.dev|https://nursegulf.pages.dev/build-id.json|source_sha"; do
+    rh_host=${pair%%|*}; rh_rest=${pair#*|}; rh_url=${rh_rest%%|*}; rh_field=${rh_rest##*|}
+    rh_got=$(curl -fsS --max-time 20 "$rh_url" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get(sys.argv[1]) or "")' "$rh_field" 2>/dev/null)
+    if [ -z "$rh_got" ]; then
+      echo "     host build: $rh_host - CANNOT READ its build marker ($rh_url), so this publish cannot say what that host serves"
+    elif [ "$rh_got" = "${SRC:-}" ]; then
+      echo "     host build: $rh_host - $rh_got, the source this publish made: up to date"
+    else
+      echo "     host build: $rh_host - $rh_got, this publish made ${SRC:-unknown}: BEHIND (the mirror builds its own commit, so a few minutes is normal and a long gap is not)"
+    fi
+  done
+}
+# <<< report-host-builds
+report_host_builds
 MAIN_TIP=$(git -C "$TREE" ls-remote "$URL" refs/heads/main 2>/dev/null | cut -c1-9)
 CF_TIP=$(git -C /downloads/root-tree ls-remote "$URL" refs/heads/cf-root 2>/dev/null | cut -c1-9)
 echo "PUBLISH COMPLETE: source ${SRC:-unknown} - main ${MAIN_TIP:-UNKNOWN}, cf-root ${CF_TIP:-UNKNOWN}"
