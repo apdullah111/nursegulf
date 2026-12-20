@@ -36,6 +36,13 @@ PUB_STATE=/downloads/.publish-state
 # So the record carries a run id and a restart carries it through: a live run may resume itself, a dead
 # run still blocks. A record written before this change carries no run id, which is not this run's, so
 # it still blocks - absence is not agreement here either.
+# A RECORD CAN OUTLIVE THE WORK IT NAMES. On 20 December a publish finished - its log ends with the
+# final "PUBLISHED (pages.dev)" line - and then hung in cleanup for eleven minutes without exiting,
+# leaving this record behind; the next two publishes refused on it. So a record on disk is not proof
+# that a publish is running: before believing it, read the run id's own log for a final PUBLISHED line
+# and check whether the process named by the id is still alive. Reconcile what it names - write what
+# you found, with the evidence, to /downloads/.publish-state-reconcile.txt - and only then remove the
+# file. Both reconciliations that night are in that file and name their run ids.
 PUB_RUN_ID=${PUBLISH_RUN_ID:-$(date -u +%s)-$$}
 export PUB_RUN_ID
 if [ -f "$PUB_STATE" ]; then
@@ -48,7 +55,10 @@ if [ -f "$PUB_STATE" ]; then
     if [ -z "$REC_RUN" ]; then
       echo "  (that record names no run id, so it belongs to a publisher older than this one and cannot be resumed)" >&2
     fi
-    echo "  Reconcile what it names and remove that file before publishing again." >&2
+    echo "  A record on disk is not proof that a publish is running: a finished publish that hung in" >&2
+    echo "  cleanup leaves one behind. Look for this run's final PUBLISHED line in its log and check" >&2
+    echo "  whether the process is still alive, write what you found to" >&2
+    echo "  /downloads/.publish-state-reconcile.txt, then remove the record and publish again." >&2
     exit 1
   fi
 fi
