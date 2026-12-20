@@ -273,14 +273,24 @@ const CHUNK_RETRY_MS = 1000;
    back as a resolved module with no default export, which is how a group disappears in silence and
    why a retry that only catches rejections never fires. So a load is retried once when it throws OR
    when it arrives empty, and after that second attempt it fails exactly as it does today. */
-function loadChunk<T>(load: () => Promise<T>): Promise<T> {
+/* A chunk that has failed twice will not succeed on a third try in the same session, and asking
+   again costs a reader on a weak connection real data: measured at 23 requests a second, sustained,
+   while the failure card was already on screen. So a failed chunk is remembered here and not asked
+   for again until the reader acts - Try again clears this set (clearFailedChunks, called from the
+   one place that button lives), and a new page load starts clean. No timer and no backoff ladder:
+   the reader's action is the retry trigger, which is what the card says it is. */
+const failedChunks = new Set<string>();
+export function clearFailedChunks() { failedChunks.clear(); }
+
+function loadChunk<T>(key: string, load: () => Promise<T>): Promise<T> {
+  if (failedChunks.has(key)) return Promise.reject(new Error('this question group did not load; try again'));
   const arrived = (m: any) => !!m && m.default !== undefined && m.default !== null;
   const again = (left: number): Promise<T> => load().then(
     (m) => (arrived(m) ? m : retry(left, 'a question group arrived empty')),
     (e) => retry(left, e),
   );
   const retry = (left: number, why: any): Promise<T> => {
-    if (left <= 0) return Promise.reject(why);
+    if (left <= 0) { failedChunks.add(key); return Promise.reject(why); }
     return new Promise<void>((r) => setTimeout(r, CHUNK_RETRY_MS)).then(() => again(left - 1));
   };
   return again(1);
@@ -289,7 +299,7 @@ function loadChunk<T>(load: () => Promise<T>): Promise<T> {
 export function preloadBank() {
   if (!bundled) {
     const keys = Object.keys(bankModules).sort();
-    bundled = Promise.all(keys.map((k) => loadChunk(() => bankModules[k]())))
+    bundled = Promise.all(keys.map((k) => loadChunk(k, () => bankModules[k]())))
       .then((mods) => mods.flatMap((m) => m.default))
       /* A memoised rejection is worse than the failure that caused it: every later Start in this
          tab would be refused by it, long after the edge recovered. Only a success stays cached. */
@@ -723,7 +733,7 @@ export function preloadSection(track: TrackId, section: string) {
   if (!p) {
     const keys = Object.keys(bankModules).sort();
     const wanted = sectionGroupNumbers(track, section).map((n) => keys[n - 1]).filter(Boolean) as string[];
-    p = Promise.all(wanted.map((k) => loadChunk(() => bankModules[k]())))
+    p = Promise.all(wanted.map((k) => loadChunk(k, () => bankModules[k]())))
       /* A group that did not arrive resolves to nothing: the preload helper swallows the failure
          once the handler has claimed it, so a missing module is an undefined entry here rather
          than a rejection. Name it instead of letting a TypeError escape. */
@@ -790,7 +800,7 @@ export async function loadBankFirstPass(track: TrackId): Promise<Bank> {
   try {
   const results: { f: string; data?: any; error?: string }[] = [];
   const shardKey = './generated/bank/shard-' + track + '.ts';
-  const shard = shardModules[shardKey] ? await shardModules[shardKey]().catch(() => null) : null;
+  const shard = shardModules[shardKey] ? await loadChunk(shardKey, () => shardModules[shardKey]()).catch(() => null) : null;
   if (shard && (shard as any).default) {
     results.push({ f: 'shard', data: { items: (shard as any).default, cases: [] } });
   } else {
@@ -799,7 +809,7 @@ export async function loadBankFirstPass(track: TrackId): Promise<Bank> {
     /* This is the path that loses a group in silence: a chunk that 404s resolves to null here and
        the section simply has fewer questions. One retry first, so a transient edge failure does
        not become a missing group; the null fallback stays for a chunk that is genuinely gone. */
-    const mods = await Promise.all(wanted.map((k) => loadChunk(() => bankModules[k]()).catch(() => null)));
+    const mods = await Promise.all(wanted.map((k) => loadChunk(k, () => bankModules[k]()).catch(() => null)));
     mods.forEach((m, i) => {
       if (m && (m as any).default) results.push(...((m as any).default as any[]));
       else results.push({ f: wanted[i], error: 'Could not read this section\'s questions.' });
