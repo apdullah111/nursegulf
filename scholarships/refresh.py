@@ -49,6 +49,8 @@ Usage:
   python3 refresh.py --only ID       one entry, for debugging
   python3 refresh.py --offline       no network; recompute sweep counts only
   python3 refresh.py --lint          refuse a date that arrives without its sentence
+  python3 refresh.py --force         sweep even when the feed is inside the minimum gap
+  python3 refresh.py --min-gap N     change the gap, in minutes (default 20)
 """
 import argparse, datetime, html, json, os, re, socket, sys, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -197,6 +199,17 @@ def age_days(iso, today):
     return (datetime.date.fromisoformat(today) - d).days
 
 
+def feed_age_minutes(stamp):
+    """How long ago the feed was generated, in minutes, or None when it carries no usable stamp."""
+    try:
+        born = datetime.datetime.fromisoformat(stamp or '')
+    except (TypeError, ValueError):
+        return None
+    if born.tzinfo is None:
+        born = born.replace(tzinfo=datetime.timezone.utc)
+    return (datetime.datetime.now(datetime.timezone.utc) - born).total_seconds() / 60.0
+
+
 def unread_pass(entry, out, status, note):
     """The fields for a pass that could not read the page.
 
@@ -330,6 +343,13 @@ WINDOW_STATES = ('open', 'not_yet_open', 'closed', 'no_window_published', 'dates
 # on the page looking wrong.
 STALE_DAYS = 7
 
+# A sweep per publish means bursts: on 20 December two publishes seven minutes apart produced two
+# full sweeps and the second overwrote the first's counts on the page. Nothing is gained by
+# re-reading all 43 pages inside this window, so a feed younger than it is left standing. A manual
+# run passes --force, and a failed sweep cannot create a skip trap: the age is read from the feed
+# on disk, not from when the last run happened.
+MIN_GAP_MINUTES = 20
+
 DATEISH = re.compile(r'\b(20\d\d|19\d\d)\b|\b(' + MONTHS + r')\b', re.I)
 
 # an entry whose round is over is the one most likely to reopen, so it is read first: a
@@ -462,6 +482,10 @@ def main():
     ap.add_argument('--offline', action='store_true', help='no network')
     ap.add_argument('--only')
     ap.add_argument('--lint', action='store_true', help='refuse a date without its sentence')
+    ap.add_argument('--force', action='store_true',
+                    help='sweep even when the feed was regenerated inside the minimum gap')
+    ap.add_argument('--min-gap', type=int, default=MIN_GAP_MINUTES,
+                    help='minutes a feed must stand before another sweep may overwrite it')
     a = ap.parse_args()
 
     feed = json.load(open(FEED, encoding='utf-8'))
@@ -471,6 +495,12 @@ def main():
             print('LINT %-34s %-40s %s' % (i, why, text))
         print('%d entries, %d with a date and no sentence' % (len(feed['entries']), len(bad)))
         return 1 if bad else 0
+    if not (a.report or a.only or a.offline or a.force) and a.min_gap > 0:
+        age = feed_age_minutes(feed.get('generated_at'))
+        if age is not None and age < a.min_gap:
+            print('the feed was regenerated %.0f minutes ago, inside the %d-minute minimum gap: '
+                  'nothing read, nothing written' % (age, a.min_gap))
+            return 0
     today = datetime.date.today().isoformat()
     entries = feed['entries']
     todo = [e for e in entries if not a.only or e['id'] == a.only]
