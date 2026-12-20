@@ -28,7 +28,9 @@
 # missed sweep is a page that says honestly when it was last swept.
 #
 # What it commits: state/liveness/documents-floor.json on every settled decision, so a floor finding
-# no work is separable from a floor that never ran. It does not commit on in-flight or api-unreadable,
+# no work is separable from a floor that never ran. It does not commit on in-flight - the one state
+# where a stamp can make the collector's own push be rejected - but an unreadable API no longer
+# leaves main untouched: the record decides and the stamp carries the note (main's ruling, 20 Dec).
 # and it skips the commit when the previous stamp is under an hour old with an unchanged decision.
 #
 # THE STAMP IS A SAMPLE. THE RUN LIST IS THE RECORD. A sweep can start without leaving a dispatch in
@@ -241,19 +243,25 @@ blind_dispatch_allowed() {
 dispatch=false
 blind=false
 if [ "$inflight" = "unreadable" ]; then
-  decision=api-unreadable
-  # main's ruling, 17 December 2026: WHEN THE API IS UNREADABLE, PREFER A BLIND DISPATCH OVER A
-  # STALE COLLECTOR. A duplicate run is cheap and idempotent - the collector re-emits state.json and
-  # nothing downstream counts runs - while a collector that has not run for hours is a silent failure
-  # with a label on the page and nothing announcing it. Between a duplicate and a silent failure, take
-  # the duplicate.
-  #
-  # Bounded so it cannot become a run storm: only once the age has passed cadence plus BLIND_MIN, and
-  # at most once per BLIND_MIN, so the worst case is one extra run an hour while the API is dark.
-  if [ "$age_min" -ge $(( WINDOW_MIN + BLIND_MIN )) ] && blind_dispatch_allowed; then
+  # THE RECORD DECIDES; THE API ONLY ADVISES. main's ruling, 20 December 2026: whether a collector is
+  # overdue is answered by state/liveness alone, and the API only adds "is a run already in flight". A
+  # duplicate dispatch is cheap and idempotent - the collector re-emits state and nothing downstream
+  # counts runs - while a collector that has not run for hours is a silent failure. So an unreadable
+  # API no longer has a decision word of its own: the record picks inside-cadence or a dispatch, and
+  # the note says the API could not be read. Still bounded to one blind dispatch per BLIND_MIN, so a
+  # dark API cannot become a run storm.
+  if [ "$age_min" -gt "$WINDOW_MIN" ] && blind_dispatch_allowed; then
     decision=stale-blind
     dispatch=true
     blind=true
+    api_note="api unreadable; overdue by $(( age_min - WINDOW_MIN ))m, dispatched without confirming no run was in flight"
+    blind_reason="$api_note"
+  elif [ "$age_min" -gt "$WINDOW_MIN" ]; then
+    decision=stale-unattempted
+    api_note="api unreadable; overdue, but a blind dispatch inside the last ${BLIND_MIN}m was withheld"
+  else
+    decision=inside-cadence
+    api_note="api unreadable; the record is ${age_min}m old, inside the ${WINDOW_MIN}m cadence"
   fi
 elif [ "$inflight" -gt 0 ]; then
   decision=in-flight
@@ -276,8 +284,9 @@ echo "runs_in_flight: $inflight"
 echo "attempts_since_probe: $attempts"
 [ -n "$prev_id" ] && echo "last_attempt: $prev_id $prev_created status=$prev_status conclusion=$prev_conclusion (${prev_age}m old)"
 echo "decision: $decision"
+[ -n "${api_note:-}" ] && echo "note: $api_note"
 
-if [ "$decision" = "in-flight" ] || [ "$decision" = "api-unreadable" ]; then
+if [ "$decision" = "in-flight" ]; then
   echo "main left alone: $decision is a state where a collector may be running, so no stamp is committed"
   exit 0
 fi
@@ -299,7 +308,7 @@ if [ "$dispatch" = true ]; then
   line="dispatched $(date -Iseconds) by documents floor, last completed probe $last, ${age_min}m old"
   if [ "$blind" = "true" ]; then
     line="BLIND dispatch $(date -Iseconds) by documents floor: the API was unreadable, so this floor did not know whether a run was already in flight; last completed probe $last, ${age_min}m old, past cadence ${WINDOW_MIN}m plus ${BLIND_MIN}m"
-    blind_reason="api unreadable; age ${age_min}m past cadence ${WINDOW_MIN}m plus ${BLIND_MIN}m"
+    blind_reason="api unreadable; age ${age_min}m past cadence ${WINDOW_MIN}m, dispatched without confirming no run was in flight"
   fi
   if [ "$DRY_RUN" = "1" ]; then
     echo "DRY_RUN: would write $TRIGGER: $line"
