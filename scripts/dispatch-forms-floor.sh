@@ -348,10 +348,16 @@ fi
 prev=$(git show "origin/main:$STAMP" 2>/dev/null)
 prev_decision=$(printf '%s' "$prev" | jq -r '.decision // ""' 2>/dev/null)
 prev_checked=$(printf '%s' "$prev" | jq -r '.checked_at // ""' 2>/dev/null)
+prev_phase=$(printf '%s' "$prev" | jq -r '.phase // ""' 2>/dev/null)
 prev_stamp_epoch=$(printf '%s' "$prev_checked" | jq -Rr 'fromdate? // empty' 2>/dev/null)
 if [ -n "$prev_stamp_epoch" ]; then
   stamp_age=$(( ( $(date -u +%s) - prev_stamp_epoch ) / 60 ))
-  if [ "$stamp_age" -lt 60 ] && [ "$prev_decision" = "$decision" ] && [ "$dispatch" != "true" ]; then
+  # AN UNSETTLED RECORD IS ALWAYS SETTLED BY THE NEXT RUN. A crash during a dispatch attempt leaves
+  # phase evaluating with last_success null, which the gate must read as MISSING; leaving it there for
+  # up to an hour because the decision has not changed would make the record say a run is still going
+  # when it is not.
+  if [ "$stamp_age" -lt 60 ] && [ "$prev_decision" = "$decision" ] && [ "$dispatch" != true ] \
+     && [ "$prev_phase" != "evaluating" ]; then
     echo "stamp is ${stamp_age}m old and the decision is unchanged ($decision); not committing"
     exit 0
   fi
