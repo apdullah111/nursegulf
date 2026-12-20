@@ -86,6 +86,15 @@ public/documents/build.py              source  mirror
 # the served copy under public/, as above; src/cv and scripts/cv are source code and are synced
 cv                                     main    protect,dir
 diplomas                               main    protect,dir
+# THE JOB RECORDS. state/liveness/<job>.json is written by the job that just ran and committed and pushed
+# by scripts/liveness_stamp.py; the gate, hostparity and the floor all read it. Nothing serves it and no
+# publish ever meant to write it - but the publisher carries it in its tree, and a resumed publish put
+# the tree's copy back over a stamp a collector had written in the meantime. Measured on 20 December: the
+# forms sweep's stamp landed at 04:23:03Z (93dbf2620, last_success 2026-12-20T04:21:47Z) and the publish's
+# assets commit d453a37dd restored the 19 December 23:12:29Z copy five seconds later, while the sweep was
+# green and its data current. main owns every stamp; the publisher's own publish.publish.json is written
+# at the end of a publish, after the restore below, and commits itself.
+state/liveness                         main    protect,dir
 # The same url on both hosts: github.io serves main's root, where the bot's own scholarships/refresh.py
 # is the copy it runs; pages.dev serves public/, so this copy is what makes /scholarships/refresh.py
 # exist there at all. It is NOT the copy anything executes - the bot runs the top-level one - so source
