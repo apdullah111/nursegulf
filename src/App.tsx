@@ -656,7 +656,14 @@ export function App() {
   const go = useCallback((name: string, arg?: string, mode?: string) => {
     const url = pathFor(name, arg, mode);
     if (location.pathname !== url) history.pushState({}, '', url);
-    setRoute({ name, arg, mode });
+    /* THE ROUTE COMES BACK FROM THE URL, NOT FROM THE CALL. A click used to set {name, arg} straight
+       from its own arguments, so a collection card passing 'collection/community_health' produced a
+       route arg of 'collection/community_health' - a section id that exists nowhere - while a full
+       load of the same URL ran it through parsePath and got 'c:community_health'. The page then had
+       no pool and no collection match, and reported "the question batch did not arrive" for a batch
+       it never asked for. Two representations of one route is the whole defect; reading the address
+       back makes the click and the cold load the same route by construction. */
+    setRoute(parsePath());
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
