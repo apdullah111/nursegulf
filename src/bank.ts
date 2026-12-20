@@ -263,10 +263,37 @@ type ReviewGroup = { e: string; w: Record<string, string>; k: string; n?: string
 const reviewModules = import.meta.glob('./generated/bank/review-group-*.ts') as Record<string, () => Promise<{ default: [string, ReviewGroup][] }>>;
 let bundled: Promise<{ file: string; data: any }[]> | null = null;
 
+/* A chunk that fails to load is usually transient, not missing: the mirror's edge serves a cached
+   404 for about ninety seconds after a hiccup, so a reader who asks inside that window gets one
+   failed import and then a good file. One retry after a second turns that into a beat instead of a
+   group of questions that never arrives. A chunk that is genuinely gone still fails, after two
+   attempts rather than one, and nothing here loops. */
+const CHUNK_RETRY_MS = 1000;
+/* A failed chunk import does not always reject: through the build's preload wrapper a 404 can come
+   back as a resolved module with no default export, which is how a group disappears in silence and
+   why a retry that only catches rejections never fires. So a load is retried once when it throws OR
+   when it arrives empty, and after that second attempt it fails exactly as it does today. */
+function loadChunk<T>(load: () => Promise<T>): Promise<T> {
+  const arrived = (m: any) => !!m && m.default !== undefined && m.default !== null;
+  const again = (left: number): Promise<T> => load().then(
+    (m) => (arrived(m) ? m : retry(left, 'a question group arrived empty')),
+    (e) => retry(left, e),
+  );
+  const retry = (left: number, why: any): Promise<T> => {
+    if (left <= 0) return Promise.reject(why);
+    return new Promise<void>((r) => setTimeout(r, CHUNK_RETRY_MS)).then(() => again(left - 1));
+  };
+  return again(1);
+}
+
 export function preloadBank() {
   if (!bundled) {
     const keys = Object.keys(bankModules).sort();
-    bundled = Promise.all(keys.map((k) => bankModules[k]())).then((mods) => mods.flatMap((m) => m.default));
+    bundled = Promise.all(keys.map((k) => loadChunk(() => bankModules[k]())))
+      .then((mods) => mods.flatMap((m) => m.default))
+      /* A memoised rejection is worse than the failure that caused it: every later Start in this
+         tab would be refused by it, long after the edge recovered. Only a success stays cached. */
+      .catch((e) => { bundled = null; throw e; });
   }
   return bundled;
 }
@@ -696,7 +723,7 @@ export function preloadSection(track: TrackId, section: string) {
   if (!p) {
     const keys = Object.keys(bankModules).sort();
     const wanted = sectionGroupNumbers(track, section).map((n) => keys[n - 1]).filter(Boolean) as string[];
-    p = Promise.all(wanted.map((k) => bankModules[k]()))
+    p = Promise.all(wanted.map((k) => loadChunk(() => bankModules[k]())))
       /* A group that did not arrive resolves to nothing: the preload helper swallows the failure
          once the handler has claimed it, so a missing module is an undefined entry here rather
          than a rejection. Name it instead of letting a TypeError escape. */
@@ -769,7 +796,10 @@ export async function loadBankFirstPass(track: TrackId): Promise<Bank> {
   } else {
     const keys = Object.keys(bankModules).sort();
     const wanted = firstPassGroups(track).map((n) => keys[n - 1]).filter(Boolean) as string[];
-    const mods = await Promise.all(wanted.map((k) => bankModules[k]().catch(() => null)));
+    /* This is the path that loses a group in silence: a chunk that 404s resolves to null here and
+       the section simply has fewer questions. One retry first, so a transient edge failure does
+       not become a missing group; the null fallback stays for a chunk that is genuinely gone. */
+    const mods = await Promise.all(wanted.map((k) => loadChunk(() => bankModules[k]()).catch(() => null)));
     mods.forEach((m, i) => {
       if (m && (m as any).default) results.push(...((m as any).default as any[]));
       else results.push({ f: wanted[i], error: 'Could not read this section\'s questions.' });
