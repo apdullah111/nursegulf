@@ -21,9 +21,17 @@ does not, that page runs code from a build the site has left behind, and every c
 about itself is a claim about the old build. This instrument measures that equality on served bytes,
 never on a tree: the trees agreed on all of these pages while the hosts served a stale one.
 
-WHAT IS CHECKED. In the default mode, index.html plus every collection page the tree carries under
-practice/collection/<id>/ - the spelling the Study cards link to and the one the build emits - plus a
-small set of representative prerendered routes. The older practice/c:<id>/ spelling is still in the
+WHAT IS CHECKED, AND WHERE THE LIST COMES FROM. The list is the site's own: every route the served
+sitemap announces, plus every collection page the tree carries under practice/collection/<id>/ - the
+spelling the Study cards link to and the one the build emits - plus a small core floor kept so that a
+route the sitemap has stopped announcing is still read rather than silently dropped.
+
+WHY THE LIST IS NOT HELD BY HAND. On 20 Dec 2026 the publisher's own pin check found six stale routes
+on github.io - /documents/, /jobs/, /diplomas/, /courses/, /scholarships/ and /cv/ - while this
+instrument's hand-kept eleven reported three, because /courses/ and /scholarships/ were not in the
+list. A route set written by hand is a list that falls behind the site, which is the same shape as
+the defects it is meant to catch. The full set costs one request per route per host; --core runs the
+floor alone for a cheap half-hourly read, and it says in its output that it did. The older practice/c:<id>/ spelling is still in the
 tree on 20 Dec 2026 and is reported separately as DEPRECATED, informational only: a page the build no
 longer emits can be missing or stale without the site's code being wrong, and failing the run on it
 would have called seven leftover directories a reader-facing defect. With --sweep, every URL the host's sitemap announces,
@@ -57,9 +65,10 @@ HOSTS = (
     ('github.io', 'https://apdullah111.github.io/nursegulf', '/nursegulf'),
 )
 
-# Representative prerendered routes. Every one of these is baked HTML that names an entry chunk; the
-# collection pages are added from the tree because they are the route that hid.
-DEFAULT_PAGES = (
+# The core floor: routes worth reading even when the sitemap stops announcing them. This is NOT the
+# default set - the default is the served sitemap - and it exists so a route that drops out of the
+# sitemap is still checked instead of quietly disappearing from the run. --core reads only these.
+CORE_PAGES = (
     '/',
     '/practice/',
     '/learn/',
@@ -179,6 +188,20 @@ def sitemap_pages(base):
     return pages
 
 
+def route_set(core, colls, sitemap):
+    """Pure: the pages this run reads, in order, without duplicates.
+
+    Order matters only for readability: the core floor first, then the collection pages the tree
+    carries, then whatever the sitemap adds. A route in the sitemap that is in neither of the other
+    two is included - that is the whole point of taking the list from the site."""
+    pages = []
+    for group in (core or (), colls or (), sitemap or ()):
+        for p in group:
+            if p not in pages:
+                pages.append(p)
+    return pages
+
+
 def self_test():
     ok = True
 
@@ -239,6 +262,16 @@ def self_test():
         'practice/collection/x/index.html', 'practice/c:x/index.html')) if k == 'active']
     check('the deprecated path never reaches the failing set', active_only, ['/practice/collection/x/'])
 
+    # 5c. the route set comes from the site, not from the instrument. On 20 Dec 2026 the hand list
+    #     missed /courses/ and /scholarships/, which the publisher's check found stale; a sitemap
+    #     route must therefore reach the run, and a core route must survive the sitemap dropping it.
+    got = route_set(['/'], ['/practice/collection/x/'], ['/', '/courses/', '/scholarships/'])
+    check('a sitemap route the hand list never named is read',
+          [p in got for p in ('/courses/', '/scholarships/')], [True, True])
+    check('the core floor survives a sitemap that drops it',
+          route_set(['/jobs/'], [], ['/']), ['/jobs/', '/'])
+    check('no route is read twice', got.count('/'), 1)
+
     # 6. entry extraction: absolute and relative, and a page with no entry
     check('entry extraction, absolute',
           entries_in('<script type="module" src="/nursegulf/assets/index-CGZuQ6rp.js"></script>'),
@@ -253,8 +286,11 @@ def self_test():
 
 
 def main(argv):
-    sweep = '--sweep' in argv
-    unknown = [a for a in argv[1:] if a not in ('--sweep', '--self-test')]
+    # The full set is the default. --sweep is kept as an accepted alias so an existing schedule that
+    # passes it keeps working; --core asks for the floor alone and says so in its output.
+    sweep = True
+    core_only = '--core' in argv
+    unknown = [a for a in argv[1:] if a not in ('--sweep', '--self-test', '--core')]
     if unknown:
         print('prerenderpin: refusing an option this build does not implement: %s' % ' '.join(unknown))
         return 3
@@ -262,22 +298,20 @@ def main(argv):
     if colls is None:
         print('prerenderpin: could not read the tree for collection pages; checking the default set only')
         colls, deprecated = [], []
-    base_pages = list(DEFAULT_PAGES)
-    for p in colls:
-        if p not in base_pages:
-            base_pages.append(p)
+    base_pages = route_set(CORE_PAGES, colls, ())
 
     rows, not_run, counts, deprecated_rows = [], [], {}, []
     for host, base, _prefix in HOSTS:
-        pages = list(base_pages)
-        if sweep:
+        sm = None
+        if not core_only:
             sm = sitemap_pages(base)
             if sm is None:
                 not_run.append('%s: sitemap unreadable' % host)
                 continue
-            for p in sm:
-                if p not in pages:
-                    pages.append(p)
+        pages = route_set(base_pages, (), sm or ())
+        print('prerenderpin: %-10s reading %d route(s) - %d core floor, %d collection, %d from the sitemap'
+              % (host, len(pages), len(CORE_PAGES), len(colls),
+                 len(pages) - len(base_pages) if sm else 0))
         try:
             index_html = fetch(base + '/')
         except Exception as e:
