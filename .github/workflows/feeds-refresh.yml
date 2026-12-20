@@ -187,7 +187,7 @@ jobs:
     - name: no date without the sentence it came from
       run: python3 scholarships/refresh.py --lint
     - name: re-check every entry against the page it cites
-      run: python3 scholarships/refresh.py | tee /tmp/sweep.txt
+      run: python3 scholarships/refresh.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} | tee /tmp/sweep.txt
     - name: refuse a sweep that reached almost nothing
       run: "python3 - <<'EOF'\nimport json, sys\ns = json.load(open('scholarships/index.json'))['sweep']\nprint(s)\nread = s['verified'] + s['no_date']\nif read < 12:\n    sys.exit('%d of %d entries could\
         \ be read on this sweep; nothing committed.' % (read, s['entries']))\nEOF\n"
