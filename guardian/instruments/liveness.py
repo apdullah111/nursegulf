@@ -319,12 +319,17 @@ def evaluate(jobs, records, crons, now, state, self_max=SELF_MAX_MINUTES,
     # The floor's own silence, which is the thing that actually keeps the collectors alive. Until
     # deploy's fallback record exists there is nothing to read, and this says so and refuses rather
     # than passing on the strength of a stamp that is rate-limited by design.
-    if not any(evidence(records.get(n), BEAT_FIELDS)[0] is not None for n in FLOOR_BEAT_NAMES):
-        lines.append('%-34s %-14s none of %s in %s, so nothing yet measures the floor at its 15-minute'
-                     ' interval - deploy is adding that record; a stamp that skips unchanged decisions'
-                     ' is not a substitute' % ('floor-heartbeat/fallback', 'ABSENT',
-                                               '/'.join(n + '.json' for n in FLOOR_BEAT_NAMES),
-                                               RECORD_DIR))
+    # A registered floor IS the heartbeat: deploy's entry at a 15-minute cadence, read as any other
+    # job. The name search below is only for the case where the record lands before the registry
+    # entry does; without this test the line kept saying ABSENT on a floor that was beating.
+    floor_registered = any(j.get('job') in set(UNREGISTERED_WORKFLOW) for j in jobs)
+    if not floor_registered and not any(evidence(records.get(n), BEAT_FIELDS)[0] is not None
+                                        for n in FLOOR_BEAT_NAMES):
+        lines.append('%-34s %-14s no floor is in the registry and none of %s is in %s, so nothing'
+                     ' measures the floor at its 15-minute interval - a stamp that skips unchanged'
+                     ' decisions is not a substitute' % ('floor-heartbeat/fallback', 'ABSENT',
+                                                         '/'.join(n + '.json' for n in FLOOR_BEAT_NAMES),
+                                                         RECORD_DIR))
         # A MISSING watch, not an unreadable one: the file simply does not exist yet, so this fails
         # the run rather than reporting NOT-RUN. Exit 3 would say "could not read", which is a
         # different and lesser fact than "nothing is watching the floor at all".
@@ -404,6 +409,18 @@ def self_test():
     check('an absent floor heartbeat fails the run',
           ([l for l in lines if 'floor-heartbeat/fallback' in l and 'ABSENT' in l] != [], code),
           (True, 1))
+    # 6a2. A floor that IS in the registry satisfies the heartbeat: no ABSENT line, no refusal. The
+    #      control is the same records with the registry entry removed, which must print it again.
+    floor_job = {'job': 'documents-floor', 'workflow': None, 'cadence_minutes': 15,
+                 'stale_after_minutes': 180}
+    lines, code = evaluate(jobs + [floor_job], records,
+                           dict(crons, **{'floors.yml': 10}), now, state)
+    check('a registered floor satisfies the heartbeat',
+          (code, [l for l in lines if 'ABSENT' in l]), (0, []))
+    no_beat = {k: v for k, v in records.items() if k not in FLOOR_BEAT_NAMES}
+    lines, _ = evaluate(jobs, no_beat, dict(crons, **{'floors.yml': 10}), now, state)
+    check('and removing it brings the line back',
+          [l for l in lines if 'floor-heartbeat/fallback' in l and 'ABSENT' in l] != [], True)
     # 6b. A fabricated failed run fails the run. The newest completed run is not a success.
     beat = {'documents-floor': {'checked_at': '2026-12-20T08:31:25Z', 'cadence_minutes': 300},
             'floor-fallback': {'beat_at': '2026-12-20T10:20:00Z'}}
