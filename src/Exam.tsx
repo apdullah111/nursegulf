@@ -122,7 +122,11 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
   // A case set is one short linked run, not a two-part simulation: it never shows a part counter.
   const multiPart = spec.parts.length > 1 && !item?.caseId;
   const part = Math.min(state.part ?? 0, spec.parts.length - 1);
-  const left = state.deadline - now;
+  /* Clamped at zero: a candidate who leaves on a break longer than the whole next section comes back
+     to a clock that reads 00:00 and stops there, never a negative number, however long they were
+     away. Every use of this value is a comparison, a ceil-to-minutes or the display, and all three
+     want the clamped figure. */
+  const left = Math.max(0, state.deadline - now);
   const breakLeft = state.breakEndsAt ? state.breakEndsAt - now : spec.breakMinutes * 60000;
 
   const update = (patch: Partial<ExamState>) => setState((prev) => ({ ...prev, ...patch }));
@@ -162,13 +166,17 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
     });
   };
 
+  /* The break screen's own Next is the one deliberate early exit, so it is also the one place that
+     records the break as used. The flag is what tells a deliberate skip apart from a resume, and a
+     break that ended without setting it leaves that record lying - inert today only because the
+     break boundary cannot be crossed twice. */
   const endBreak = () => {
     if (multiPart) {
       const nextPart = Math.min(part + 1, spec.parts.length - 1);
       const mins = spec.parts[nextPart]?.minutes ?? spec.timeLimitMinutes;
-      update({ phase: 'exam', part: nextPart, deadline: Date.now() + mins * 60000, limitMs: mins * 60000, breakEndsAt: undefined });
+      update({ phase: 'exam', part: nextPart, deadline: Date.now() + mins * 60000, limitMs: mins * 60000, breakEndsAt: undefined, breakUsed: true });
     } else {
-      update({ phase: 'exam', breakEndsAt: undefined });
+      update({ phase: 'exam', breakEndsAt: undefined, breakUsed: true });
     }
   };
 
