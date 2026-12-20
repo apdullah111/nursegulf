@@ -1081,7 +1081,45 @@ for p in $BOT_PATHS; do
   only=0
   case "$p" in '!'*) only=1; p=${p#!} ;; '?'*) p=${p#?} ;; esac
   case "$p" in
-    */) echo "     $p: directory rule - excluded from the rsync, nothing to compare file by file"; continue ;;
+    */)
+      # A DIRECTORY RULE IS NOT A NOTE, AND UNTIL 20 DECEMBER THIS BRANCH TREATED IT AS ONE. The row said
+      # the rsync excluded the directory, so the tree could not carry a stale copy - but an rsync exclude
+      # stops the BUILD from writing the path and leaves whatever the tree already holds. The tree is not
+      # only what this run put there: when a push is rejected, push_main rebases and `exec`s this script
+      # again, and the resume starts with `git reset --soft FETCH_HEAD` (line 910), which moves HEAD to
+      # the new main and leaves the whole previous attempt's tree in the index and the worktree. Every
+      # path main changed in between is then carried back at the old attempt's content by the next
+      # `git add -A`. That is exactly how state/liveness/forms-recheck.recheck.json was reverted at
+      # 04:23:08Z on 20 December (reflog: reset --soft at 06:23:06, commit d453a37dd at 06:23:08), five
+      # seconds after the sweep's own stamp landed. The served pages survive it because the rsync lays
+      # the build over them again; a collector record the build never produces does not.
+      # So: every file under the directory that the BUILD DID NOT PRODUCE is taken from main. A file the
+      # build did produce is left alone - that is the publish's own output, and cv/index.html is a page.
+      # >>> collector-dir-restore
+      d=${p%/}
+      restored=0
+      in_main=0
+      built=0
+      while IFS= read -r f; do
+        [ -n "$f" ] || continue
+        in_main=$((in_main + 1))
+        if [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ]; then
+          built=$((built + 1))
+          continue
+        fi
+        if [ ! -f "$f" ] || ! cmp -s <(git show "$MAIN_SHA:$f" 2>/dev/null) "$f"; then
+          git checkout -q "$MAIN_SHA" -- "$f" 2>/dev/null || { echo "STOPPED: could not take $f from main. Nothing committed, nothing pushed." >&2; exit 1; }
+          echo "     $f: the tree's copy was not main's and the build does not produce it - restored from main"
+          restored=$((restored + 1))
+        fi
+      done <<< "$(git ls-tree -r --name-only "$MAIN_SHA" -- "$d")"
+      # A file the tree carries and main does not is a collector record main has never seen. It is named
+      # and left alone: deleting one here would destroy a record to tidy a tree.
+      only_tree=$(git ls-files -- "$d" | while read -r f; do git cat-file -e "$MAIN_SHA:$f" 2>/dev/null || echo "$f"; done)
+      [ -n "$only_tree" ] && echo "     $p: the tree carries $(echo $only_tree | wc -w) file(s) main has not: $(echo $only_tree)"
+      echo "     $p: directory rule - $in_main file(s) on main, $built produced by the build, $restored restored from main"
+      # <<< collector-dir-restore
+      continue ;;
   esac
   considered=$((considered + 1))
   compared_names="$compared_names $p"
@@ -1187,11 +1225,50 @@ json.dump({
 MARKER
 echo "== deploy-source.json names source ${SRC:0:10} for github.io"
 
+# ---- a publish may not write a collector file it does not produce --------------------------------
+# The restore above makes the tree's copy of a collector directory match main, except where the build
+# produced the file. This is the backstop: it reads what is actually staged, so a directory row somebody
+# adds without a restore, a path the restore missed, or a build that writes into a collector's directory
+# stops the publish with the file named instead of landing as a revert. A guard that cannot see the
+# ownership list stops too - "no rows" and "no reverts" must not read the same, and an unanswered gate
+# is not a pass.
+# >>> refuse-collector-revert
+refuse_collector_revert() {
+  own_file=${OWNERSHIP_FILE:-/downloads/pub/deploy/ownership.txt}
+  own_root=$(cd "$(dirname "$own_file")/.." 2>/dev/null && pwd)
+  protect_dirs=$( ( cd "$own_root" && node scripts/ownership.mjs --paths dir ) 2>/dev/null )
+  if [ -z "$protect_dirs" ]; then
+    echo "STOPPED: the ownership rule answered no directory rows, so this publish cannot tell a collector path from its own. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+  bad=""
+  for f in $(git diff --cached --name-only); do
+    for d in $protect_dirs; do
+      case "$f" in
+        $d)
+          [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ] && continue   # the build produced it; the publish may write it
+          main_blob=$(git rev-parse -q --verify "$MAIN_SHA:$f" 2>/dev/null || true)
+          staged_blob=$(git rev-parse -q --verify ":$f" 2>/dev/null || true)
+          if [ -n "$main_blob" ] && [ -n "$staged_blob" ] && [ "$main_blob" != "$staged_blob" ]; then
+            bad="$bad $f"
+          fi
+          ;;
+      esac
+    done
+  done
+  if [ -n "$bad" ]; then
+    echo "STOPPED: the commit would write collector-owned path(s) that this build does not produce and whose bytes are not main's:$bad. A publish does not revert a collector; nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+}
+# <<< refuse-collector-revert
+
 git add -A
 
 # Phase one: everything that is not HTML. The pages still name the previous build's chunks, which
 # are still in the tree, so nothing a reader can load is broken by this commit.
 git reset -q -- '*.html' 2>/dev/null || true
+refuse_collector_revert
 if git diff --cached --quiet; then
   echo "== phase 1: no non-HTML change to publish"
 else
@@ -1265,6 +1342,7 @@ rm -f "$HEAD_PAGES"
 
 # Phase two: the pages.
 git add -A
+refuse_collector_revert
 if git diff --cached --quiet; then
   # Nothing to stage while the pages still differ from main's means the page change went out somewhere
   # else - the assets commit, or an earlier attempt. That is the out-of-order state, and it must be
