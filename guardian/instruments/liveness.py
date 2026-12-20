@@ -33,6 +33,24 @@ EXIT CODES. 0 every job PASS or LATE and the monitor ran inside its own interval
 MISSING, or the monitor itself silent. 3 the ref could not be verified, or a workflow's cron could
 not be read - NOT-RUN, never a verdict invented from a partial read.
 
+  the Actions API                     what GitHub actually started, by workflow: event, created_at,
+                                      conclusion. The cron file says what GitHub was asked to run;
+                                      only the API says what it ran. Printed as a count of scheduled
+                                      runs against the slots the cron names, because on 20 Dec
+                                      floors.yml delivered 6 runs in 127 ten-minute slots - 4.7
+                                      percent - with the last one seven hours before the read. The
+                                      cron is a fact this reports, never a cadence it promises.
+
+THE FLOOR LINE WAS WITHDRAWN THE DAY IT WAS WRITTEN, and the reason is worth keeping. It judged the
+floor by the age of state/liveness/<floor>.json checked_at against floors.yml's ten-minute cron. But
+scripts/dispatch-documents-floor.sh skips the stamp commit when the previous stamp is under an hour
+old with an unchanged decision, so a floor running perfectly writes nothing for up to an hour: runs
+50615144220 and 50615244627 completed success at 10:46:14Z and 10:47:19Z on 20 Dec and wrote no
+stamp at all. That is the same error as reading a page stamp for liveness - the record of an action
+judged in place of the action. The floor's heartbeat is the lane's fallback record, written every
+15 minutes and stamped before the decision; until that record exists this prints ABSENT and refuses
+(exit 3) rather than inventing a verdict from a rate-limited stamp.
+
 IT REPORTS AND NOTHING ELSE. No dispatch, no write to the repository. The floor dispatches; an
 instrument that both measures and acts cannot be used to check the thing it acts on.
 
@@ -42,6 +60,8 @@ import json
 import re
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from datetime import datetime, timedelta, timezone
 
 REPO = '/tmp/guardian'
@@ -58,6 +78,18 @@ UNREGISTERED_WORKFLOW = {
     'documents-floor': 'floors.yml',
 }
 EVIDENCE_FIELDS = ('last_success', 'last_probe_at', 'checked_at', 'generated_at')
+# The floor's real heartbeat, once deploy lands it: written every 15 minutes and stamped before the
+# decision, so its age is the floor's silence. Any of these names is accepted, because the record is
+# deploy's to name and this must not be the thing that decides the name.
+FLOOR_BEAT_NAMES = ('floor-fallback', 'floors-fallback', 'floor-beat', 'floors-beat')
+# The field deploy's record carries its stamp in, whichever of these it chooses: the point is to read
+# the record, not to make its author match a name invented here.
+BEAT_FIELDS = ('beat_at', 'checked_at', 'stamped_at', 'last_run', 'written_at') + EVIDENCE_FIELDS
+# How far past its own cadence a workflow's newest run may sit before the run is called stale. The
+# hour is the stamp skip the floors are allowed, not a tolerance invented here.
+RUN_BOUND_EXTRA_MIN = 60
+DELIVERY_WINDOW_MIN = 1440
+API_RUNS = 'https://api.github.com/repos/%s/actions/workflows/%s/runs?per_page=%d'
 
 
 def run(args):
@@ -145,10 +177,45 @@ def evidence(record, fields=EVIDENCE_FIELDS):
     return None, None
 
 
-def evaluate(jobs, records, crons, now, state, self_max=SELF_MAX_MINUTES):
+def repo_slug(repo):
+    """owner/name from the clone's origin URL, so the API path is read and not restated."""
+    url = run(['git', '-C', repo, 'remote', 'get-url', 'origin']).stdout.strip()
+    m = re.search(r'github\.com[:/]+([^/]+)/([^/]+?)(?:\.git)?$', url)
+    return '%s/%s' % (m.group(1), m.group(2)) if m else None
+
+
+def fetch_runs(slug, workflow, limit=100, timeout=25):
+    """The workflow's recent runs from the public Actions API, or an exception. Never a partial
+    guess: a caller that cannot read this prints NOT-RUN rather than a verdict."""
+    req = urllib.request.Request(API_RUNS % (slug, workflow, limit),
+                                 headers={'User-Agent': 'nursegulf-guardian',
+                                          'Accept': 'application/vnd.github+json'})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        data = json.loads(r.read().decode('utf-8'))
+    return [{'created_at': r_.get('created_at'), 'event': r_.get('event'),
+             'status': r_.get('status'), 'conclusion': r_.get('conclusion')}
+            for r_ in data.get('workflow_runs', [])]
+
+
+def delivery(runs, now, interval):
+    """Pure. (scheduled_in_window, slots, newest_run). The count is a fact about GitHub's scheduler;
+    the newest run is the only thing here that can carry a verdict."""
+    epoch = datetime(1970, 1, 1, tzinfo=timezone.utc)
+    if not runs:
+        return 0, (int(DELIVERY_WINDOW_MIN // interval) if interval else None), None
+    newest = max(runs, key=lambda r: when(r.get('created_at')) or epoch)
+    cutoff = now - timedelta(minutes=DELIVERY_WINDOW_MIN)
+    sched = [r for r in runs
+             if r.get('event') == 'schedule' and (when(r.get('created_at')) or epoch) >= cutoff]
+    return len(sched), (int(DELIVERY_WINDOW_MIN // interval) if interval else None), newest
+
+
+def evaluate(jobs, records, crons, now, state, self_max=SELF_MAX_MINUTES,
+             runs=None, run_bounds=None):
     """Pure: rows in, (lines, exit_code) out. jobs is a list of dicts from the registry; records maps
     job name to its parsed record (or None); crons maps workflow to its interval in minutes (or None
-    when unreadable). Nothing here reads the disk, so the self-test drives it directly."""
+    when unreadable); runs maps workflow to its API run list (or None when the API could not be
+    read). Nothing here reads the disk or the network, so the self-test drives it directly."""
     lines, exit_code = [], 0
     silent = []
     for job in jobs:
@@ -195,21 +262,73 @@ def evaluate(jobs, records, crons, now, state, self_max=SELF_MAX_MINUTES):
         wf = UNREGISTERED_WORKFLOW.get(name)
         # A floor's record is a decision, so the time it decided is its sign of life; its last_success
         # is the collector's, not the floor's, and reading that would hide the floor's own silence.
-        t, field = evidence(records[name], ('checked_at',) + EVIDENCE_FIELDS)
+        t, field = evidence(records[name], BEAT_FIELDS if name in FLOOR_BEAT_NAMES
+                            else ('checked_at',) + EVIDENCE_FIELDS)
         if t is None:
             lines.append('%-34s UNREGISTERED  no evidence field in its record' % name)
             continue
         age = (now - t).total_seconds() / 60.0
         interval = crons.get(wf) if wf else None
-        state_word = 'UNREGISTERED'
-        if interval is not None and age > interval * 2:
-            state_word = 'UNREGISTERED-LATE'
-            silent.append(name)
-            exit_code = 1
+        # Reported, never judged. dispatch-documents-floor.sh skips the stamp commit when the
+        # previous stamp is under an hour old with an unchanged decision, so this age cannot be a
+        # heartbeat and is not treated as one: the floor's silence is measured on its fallback record
+        # and on the Actions API line below. Judging this against a ten-minute cron is the error that
+        # kept it red on a healthy floor.
         lines.append('%-34s %-17s age %6.1f min = now %s - last %s (%s), %s cron %s'
-                     % (name, state_word, age, now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                     '  (a decision stamp, not a heartbeat: unchanged decisions are not re-stamped'
+                     ' for an hour)'
+                     % (name, 'UNREGISTERED', age, now.strftime('%Y-%m-%dT%H:%M:%SZ'),
                         t.strftime('%Y-%m-%dT%H:%M:%SZ'), field, wf or 'no',
                         '%d min' % interval if interval else 'unreadable'))
+    # GitHub's scheduled delivery, as a fact beside a verdict that only the newest run can carry.
+    # "The cron is unreliable" and "the workflow is dead" are different faults and must not share a
+    # word: the count says the first, DELIVERY-STALE says the second.
+    for wf in sorted(runs or {}):
+        rs = runs[wf]
+        interval = crons.get(wf)
+        run_bound = (run_bounds or {}).get(wf)
+        if rs is None:
+            lines.append('%-34s %-14s Actions API unreadable for %s, so what GitHub ran is unknown'
+                         % (wf + '/delivery', 'NOT-RUN', wf))
+            exit_code = 3
+            continue
+        sched, slots, newest = delivery(rs, now, interval)
+        t = when(newest.get('created_at')) if newest else None
+        if t is None:
+            lines.append('%-34s %-14s the API returned no run at all for %s'
+                         % (wf + '/delivery', 'NO-RUNS', wf))
+            continue
+        age = (now - t).total_seconds() / 60.0
+        verdict = 'RUN'
+        if newest.get('status') == 'completed' and newest.get('conclusion') not in (None, 'success'):
+            verdict = 'FAILED'
+            exit_code = 1
+        elif run_bound is not None and age > run_bound:
+            verdict = 'DELIVERY-STALE'
+            exit_code = 1
+        lines.append('%-34s %-14s newest %s %s %s, age %6.1f min = now %s - created %s, bound %s'
+                     % (wf + '/delivery', verdict, t.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                        newest.get('event') or '?', newest.get('conclusion') or '-', age,
+                        now.strftime('%Y-%m-%dT%H:%M:%SZ'), t.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                        '%d min' % run_bound if run_bound else 'none'))
+        lines.append('%-34s %-14s %d of %s slots in the %d min to %s%s'
+                     % (wf + '/scheduled', 'SCHEDULE', sched,
+                        slots if slots else '?', DELIVERY_WINDOW_MIN,
+                        now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                        '  (%.1f percent)' % (100.0 * sched / slots) if slots else ''))
+    # The floor's own silence, which is the thing that actually keeps the collectors alive. Until
+    # deploy's fallback record exists there is nothing to read, and this says so and refuses rather
+    # than passing on the strength of a stamp that is rate-limited by design.
+    if not any(evidence(records.get(n), BEAT_FIELDS)[0] is not None for n in FLOOR_BEAT_NAMES):
+        lines.append('%-34s %-14s none of %s in %s, so nothing yet measures the floor at its 15-minute'
+                     ' interval - deploy is adding that record; a stamp that skips unchanged decisions'
+                     ' is not a substitute' % ('floor-heartbeat/fallback', 'ABSENT',
+                                               '/'.join(n + '.json' for n in FLOOR_BEAT_NAMES),
+                                               RECORD_DIR))
+        # A MISSING watch, not an unreadable one: the file simply does not exist yet, so this fails
+        # the run rather than reporting NOT-RUN. Exit 3 would say "could not read", which is a
+        # different and lesser fact than "nothing is watching the floor at all".
+        exit_code = 1
     # The monitor watching itself. A gap longer than its own interval means it was silent, and a
     # silent monitor reports a fresh-looking table the moment it returns.
     prev = when((state or {}).get('last_run'))
@@ -243,9 +362,10 @@ def self_test():
     jobs = [{'job': 'documents-recheck.recheck', 'workflow': 'documents-recheck.yml',
              'cadence_minutes': 300, 'stale_after_minutes': 720}]
     crons = {'documents-recheck.yml': 240}
-    fresh = {'documents-recheck.recheck': {'last_probe_at': '2026-12-20T09:30:00Z'}}
-    late = {'documents-recheck.recheck': {'last_probe_at': '2026-12-20T05:20:51Z'}}
-    stale = {'documents-recheck.recheck': {'last_probe_at': '2026-12-19T20:00:00Z'}}
+    beatrec = {'floor-fallback': {'beat_at': '2026-12-20T10:20:00Z'}}
+    fresh = dict(beatrec, **{'documents-recheck.recheck': {'last_probe_at': '2026-12-20T09:30:00Z'}})
+    late = dict(beatrec, **{'documents-recheck.recheck': {'last_probe_at': '2026-12-20T05:20:51Z'}})
+    stale = dict(beatrec, **{'documents-recheck.recheck': {'last_probe_at': '2026-12-19T20:00:00Z'}})
     state = {'last_run': '2026-12-20T10:00:00Z'}
 
     check('a fresh record passes', evaluate(jobs, fresh, crons, now, state)[1], 0)
@@ -267,13 +387,61 @@ def self_test():
     lines, code = evaluate(jobs, fresh, crons, now, {'last_run': '2026-12-20T08:00:00Z'})
     check('a silent monitor fails itself',
           (code, [l for l in lines if 'SELF-SILENT' in l][:1] != []), (1, True))
-    # 6. A record the registry does not name is reported, and fails when it is well past its cron -
-    #    this is the floor on 20 Dec, whose silence nothing else measured.
+    # 6. A record the registry does not name is still reported, but its stamp is NOT a heartbeat:
+    #    the floor skips the commit for an hour when its decision is unchanged, so this row must not
+    #    fail on age alone. It carries the reason it cannot be judged.
     records = dict(fresh)
-    records['documents-floor'] = {'checked_at': '2026-12-20T08:31:25Z'}
+    records['documents-floor'] = {'checked_at': '2026-12-20T08:31:25Z', 'cadence_minutes': 300}
     lines, code = evaluate(jobs, records, dict(crons, **{'floors.yml': 10}), now, state)
-    check('an unregistered record is named', [l for l in lines if 'UNREGISTERED-LATE' in l] != [], True)
-    check('and its silence fails the run', code, 1)
+    check('an unregistered record is named', [l for l in lines if 'UNREGISTERED' in l] != [], True)
+    check('a rate-limited stamp does not fail on age', code, 0)
+    check('and the row says why it cannot be judged',
+          [l for l in lines if 'not a heartbeat' in l] != [], True)
+    # 6a. The absent fallback fails the run: nothing yet measures the floor at 15 minutes.
+    lines, code = evaluate(jobs, {'documents-recheck.recheck': fresh['documents-recheck.recheck'],
+                                  'documents-floor': records['documents-floor']},
+                           dict(crons, **{'floors.yml': 10}), now, state)
+    check('an absent floor heartbeat fails the run',
+          ([l for l in lines if 'floor-heartbeat/fallback' in l and 'ABSENT' in l] != [], code),
+          (True, 1))
+    # 6b. A fabricated failed run fails the run. The newest completed run is not a success.
+    beat = {'documents-floor': {'checked_at': '2026-12-20T08:31:25Z', 'cadence_minutes': 300},
+            'floor-fallback': {'beat_at': '2026-12-20T10:20:00Z'}}
+    failed = [{'created_at': '2026-12-20T09:00:00Z', 'event': 'push', 'status': 'completed',
+               'conclusion': 'failure'}]
+    lines, code = evaluate(jobs, beat, dict(crons, **{'floors.yml': 10}), now, state,
+                           runs={'floors.yml': failed}, run_bounds={'floors.yml': 360})
+    check('a fabricated failed run fails the run',
+          (code, [l for l in lines if 'FAILED' in l] != []), (1, True))
+    # 6c. A fabricated stale run: the newest run is inside a day but past the bound.
+    old_run = [{'created_at': '2026-12-20T03:00:00Z', 'event': 'schedule', 'status': 'completed',
+                'conclusion': 'success'}]
+    lines, code = evaluate(jobs, beat, dict(crons, **{'floors.yml': 10}), now, state,
+                           runs={'floors.yml': old_run}, run_bounds={'floors.yml': 360})
+    check('a fabricated stale run is DELIVERY-STALE and fails',
+          (code, [l for l in lines if 'DELIVERY-STALE' in l] != []), (1, True))
+    # 6d. An unreadable API is NOT-RUN, exit 3, and never a pass.
+    lines, code = evaluate(jobs, beat, dict(crons, **{'floors.yml': 10}), now, state,
+                           runs={'floors.yml': None}, run_bounds={'floors.yml': 360})
+    check('an unreadable API exits 3 with no verdict',
+          (code, [l.split()[1] for l in lines if '/delivery' in l]), (3, ['NOT-RUN']))
+    # 6e. The delivery count is a count, and it moves with the list it is given: 3 scheduled in the
+    #     window prints 3, and a full list prints 144. A count that cannot go wrong proves nothing.
+    mixed = [{'created_at': '2026-12-20T%02d:00:00Z' % h, 'event': 'schedule', 'status': 'completed',
+              'conclusion': 'success'} for h in (8, 9, 10)]
+    mixed += [{'created_at': '2026-12-20T07:00:00Z', 'event': 'push', 'status': 'completed',
+               'conclusion': 'success'}]
+    lines, _ = evaluate(jobs, beat, dict(crons, **{'floors.yml': 10}), now, state,
+                        runs={'floors.yml': mixed}, run_bounds={'floors.yml': 360})
+    check('three scheduled runs print as three',
+          [re.search(r'(\d+) of', l).group(1) for l in lines if '/scheduled' in l], ['3'])
+    full = [{'created_at': '2026-12-20T%02d:%02d:00Z' % (h, m), 'event': 'schedule',
+             'status': 'completed', 'conclusion': 'success'}
+            for h in range(24) for m in range(0, 60, 10)]
+    lines, _ = evaluate(jobs, beat, dict(crons, **{'floors.yml': 10}), now, state,
+                        runs={'floors.yml': full}, run_bounds={'floors.yml': 360})
+    check('a full day of slots prints 144 of 144',
+          [l for l in lines if '/scheduled' in l and '144 of 144' in l] != [], True)
     # 7. It never dispatches: the module has no dispatch path at all, asserted on the source.
     # It reports and never acts: every command this module shells out to must be git. Asserted by
     # parsing its own run() call sites, because a check that greps for a word finds itself.
@@ -325,6 +493,40 @@ def main(argv):
             text = read_text(REPO, 'origin/%s' % BRANCH, '.github/workflows/%s' % name)
             found = workflow_cron(text)
             crons[name] = cron_minutes(found[0]) if found else None
+    # What GitHub actually started, for every workflow this table depends on. One request per
+    # workflow; an unauthenticated read is 60 an hour and a half-hourly cycle spends 12.
+    watched = sorted({j.get('workflow') for j in jobs if (j.get('workflow') or '').endswith('.yml')}
+                     | set(UNREGISTERED_WORKFLOW.values()))
+    slug = repo_slug(REPO)
+    runs = {}
+    for wf in watched:
+        if not slug:
+            runs[wf] = None
+            continue
+        try:
+            runs[wf] = fetch_runs(slug, wf)
+        except Exception as exc:
+            print('liveness: note - Actions API unreadable for %s (%s)' % (wf, exc))
+            runs[wf] = None
+    # The bound a workflow's newest run is judged against is its own cadence, plus the hour a floor's
+    # stamp skip allows. Per workflow, because one number for all of them made the daily liveness.yml
+    # read DELIVERY-STALE at 1331 minutes against a 1440-minute cadence - a red produced by the
+    # instrument's own arithmetic rather than by anything on the site.
+    wf_cadence = {}
+    for job in jobs:
+        wf = job.get('workflow') or ''
+        if wf.endswith('.yml') and isinstance(job.get('cadence_minutes'), int):
+            wf_cadence[wf] = max(wf_cadence.get(wf, 0), job['cadence_minutes'])
+    # The floor is not in the registry; its own record says the cadence it enforces.
+    floor_cadence = None
+    for name in set(UNREGISTERED_WORKFLOW):
+        c = (records.get(name) or {}).get('cadence_minutes')
+        if isinstance(c, int):
+            floor_cadence = max(floor_cadence or 0, c)
+    for wf in set(UNREGISTERED_WORKFLOW.values()):
+        if floor_cadence and wf not in wf_cadence:
+            wf_cadence[wf] = floor_cadence
+    run_bounds = {wf: (c + RUN_BOUND_EXTRA_MIN) for wf, c in wf_cadence.items()}
     now = datetime.now(timezone.utc)
     try:
         state = json.load(open(STATE))
@@ -332,7 +534,7 @@ def main(argv):
         state = {}
     print('liveness: origin/%s %s verified against ls-remote, read %s'
           % (BRANCH, ref[:8], now.strftime('%Y-%m-%dT%H:%M:%SZ')))
-    lines, code = evaluate(jobs, records, crons, now, state)
+    lines, code = evaluate(jobs, records, crons, now, state, runs=runs, run_bounds=run_bounds)
     for line in lines:
         print('  ' + line)
     json.dump({'last_run': now.strftime('%Y-%m-%dT%H:%M:%SZ')}, open(STATE, 'w'))
