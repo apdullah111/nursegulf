@@ -1328,6 +1328,40 @@ refuse_collector_revert() {
 }
 # <<< refuse-collector-revert
 
+# ---- EVERY PAGE IN THE TREE BAKES THE ENTRY THIS BUILD MADE, BEFORE ANYTHING IS PUSHED --------------
+# The property is about this publish's own output, so it needs no instrument and no other checkout: the
+# dist names one entry chunk, and a prerendered page that bakes a different one is a page that will run
+# an older build. On 20 December three of them did - github.io's /diplomas/, /documents/ and /jobs/ baked
+# the previous entry while index.html named the new one - because a collector-directory restore put main's
+# older pages back over the build's. That was invisible until a person walked the chunks. This refuses it
+# at staging, where nothing has gone out and a refusal costs nothing.
+# A page that bakes NO entry is counted and not refused: the head-asset checker owns that allowlist.
+# >>> prerender-pin-preflight
+prerender_pin_preflight() {
+  pin_entry=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' "$DIST/index.html" 2>/dev/null | head -1)
+  if [ -z "$pin_entry" ]; then
+    echo "STOPPED: the dist's index.html names no entry chunk, so this publish cannot say which build its pages must bake. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+  pin_checked=0
+  pin_bare=0
+  pin_stale=""
+  while IFS= read -r page; do
+    [ -n "$page" ] || continue
+    baked=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' "$page" 2>/dev/null | head -1)
+    if [ -z "$baked" ]; then pin_bare=$((pin_bare + 1)); continue; fi
+    pin_checked=$((pin_checked + 1))
+    [ "$baked" = "$pin_entry" ] || pin_stale="$pin_stale ${page#./}($baked)"
+  done <<< "$(find . -name '*.html' -not -path './.git/*' | sort)"
+  if [ -n "$pin_stale" ]; then
+    echo "STOPPED: page(s) in the tree bake an entry this build did not make. The dist made $pin_entry; these bake another:$pin_stale. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+  echo "     prerender pin: $pin_checked page(s) bake $pin_entry, $pin_bare bake none (allowlisted), 0 stale"
+}
+# <<< prerender-pin-preflight
+prerender_pin_preflight
+
 git add -A
 
 # Phase one: everything that is not HTML. The pages still name the previous build's chunks, which
@@ -1659,6 +1693,38 @@ report_host_builds() {
 }
 # <<< report-host-builds
 report_host_builds
+# AND PER ROUTE: the entry each served page bakes against the entry that host's own build made. The
+# staging check above catches a bad tree before it is pushed; this catches the case where the staging was
+# right and something downstream was not - a host serving an older build, a page restored after the push,
+# a deploy that half-applied. The entry that host's build made comes from its own build-id.json, so the
+# comparison is host-against-itself and needs no assumption that the two hosts hash alike (they do not).
+# A route that cannot be read is named as unreadable, never counted as a pass.
+# >>> report-route-pins
+report_route_pins() {
+  rp_routes="/ /learn/ /documents/ /jobs/ /diplomas/ /courses/ /scholarships/ /events/ /credits/ /interview/ /cv/"
+  for pair in "github.io|https://apdullah111.github.io/nursegulf" "pages.dev|https://nursegulf.pages.dev"; do
+    rp_host=${pair%%|*}; rp_base=${pair#*|}
+    rp_entry=$(curl -fsS --max-time 20 "$rp_base/build-id.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("entry_name") or "")' 2>/dev/null)
+    if [ -z "$rp_entry" ]; then
+      echo "     route pins: $rp_host - CANNOT READ its build-id.json, so this publish cannot say which entry its routes should bake"
+      continue
+    fi
+    rp_ok=0; rp_bad=""; rp_unread=""
+    for r in $rp_routes; do
+      body=$(curl -fsS --max-time 20 "$rp_base$r" 2>/dev/null) || { rp_unread="$rp_unread $r"; continue; }
+      baked=$(printf '%s' "$body" | grep -o 'assets/index-[A-Za-z0-9_-]*\.js' | head -1)
+      if [ -z "$baked" ]; then rp_unread="$rp_unread $r(no entry)"; continue; fi
+      if [ "$baked" = "$rp_entry" ]; then rp_ok=$((rp_ok + 1)); else rp_bad="$rp_bad $r($baked)"; fi
+    done
+    if [ -n "$rp_bad" ]; then
+      echo "     route pins: $rp_host - RED, $rp_ok route(s) bake $rp_entry (its own build), these bake an older one:$rp_bad"
+    else
+      echo "     route pins: $rp_host - $rp_ok route(s) bake $rp_entry, the entry its own build made${rp_unread:+ (unreadable:$rp_unread)}"
+    fi
+  done
+}
+# <<< report-route-pins
+report_route_pins
 MAIN_TIP=$(git -C "$TREE" ls-remote "$URL" refs/heads/main 2>/dev/null | cut -c1-9)
 CF_TIP=$(git -C /downloads/root-tree ls-remote "$URL" refs/heads/cf-root 2>/dev/null | cut -c1-9)
 echo "PUBLISH COMPLETE: source ${SRC:-unknown} - main ${MAIN_TIP:-UNKNOWN}, cf-root ${CF_TIP:-UNKNOWN}"
