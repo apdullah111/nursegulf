@@ -10,6 +10,7 @@ import {
 } from '@tabler/icons-react';
 import { ensureKey, hasSession, keyAuthRefused } from './bank';
 import { checkAttemptSession, SessionVerdict } from './session';
+import { breakEndsAtOnResume } from './resume';
 import { StartGateCard } from './StartGate';
 import { openAccountCard } from './accountCard';
 import { useItemKeys } from './keys';
@@ -710,12 +711,20 @@ export function App() {
     // The confirm promises they resume where they stopped, so the clock is rebuilt from the time
     // they had left. An attempt paused past its old deadline still resumes with the time it had.
     const remaining = saved.remainingMs ?? Math.max(0, saved.deadline - now);
+    /* A break interrupted by a reload is resumed AS A BREAK, not skipped. The stored attempt carries
+       an absolute breakEndsAt but no breakRemainingMs when the page was reloaded rather than left
+       through the mock screen, so the old arithmetic (now + 0) made the break look expired and the
+       candidate landed in the next section with a full clock and the break unspent. Keeping the
+       stored deadline lets the break screen render with its real remaining time; a deadline that has
+       genuinely passed still expires on mount, which is the behaviour that was already correct.
+       breakUsed is left exactly as stored: the break screen's own Next stays the only early exit. */
+    const breakEndsAt = breakEndsAtOnResume(saved, now);
     setExam({
       ...saved,
       paused: false,
       live: true,
       deadline: now + remaining,
-      breakEndsAt: saved.phase === 'break' ? now + (saved.breakRemainingMs ?? 0) : saved.breakEndsAt,
+      breakEndsAt,
       remainingMs: undefined,
       breakRemainingMs: undefined,
     });

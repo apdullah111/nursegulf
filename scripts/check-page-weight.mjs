@@ -61,11 +61,23 @@ const problems = [];
 if (entryKb > CAP_KB) problems.push(`entry wire ${entryKb} KB is above the ${CAP_KB} KB cap`);
 if (entryKb > was * DRIFT) problems.push(`entry wire ${entryKb} KB is more than ${Math.round((DRIFT - 1) * 100)}% above the ${was} KB baseline`);
 
-console.log(`page-weight: entry ${entryKb} KB gzip across ${files.length} file(s), baseline ${was} KB (${baseline.measured_at})`);
+console.log(`page-weight: entry ${entryKb} KB gzip across ${files.length} file(s), baseline ${was} KB (${baseline.measured_at}); allowed ${(was * DRIFT).toFixed(1)} KB by the ${Math.round((DRIFT - 1) * 100)}% drift allowance, cap ${CAP_KB} KB`);
 for (const f of files) console.log(`  ${String(f.kb).padStart(7)} KB  ${f.file}`);
+/* The entry is the file that actually grows, and the total is what the assertion is written on, so a
+   total inside the allowance can hide an entry that is past it on its own. That is reported, never
+   gated: the check still passes or fails on exactly what it did before. */
+const wasEntry = (baseline.files || []).find((f) => /^index-.*\.js$/.test(f.file || ''));
+const nowEntry = files.find((f) => /^index-.*\.js$/.test(f.file || ''));
+if (wasEntry && nowEntry) {
+  const deltaKb = +(nowEntry.kb - wasEntry.kb).toFixed(1);
+  const deltaPct = +(((nowEntry.kb / wasEntry.kb) - 1) * 100).toFixed(1);
+  const over = nowEntry.kb > wasEntry.kb * DRIFT;
+  console.log(`  entry alone: ${nowEntry.kb} KB against ${wasEntry.kb} KB in the baseline, ${deltaKb >= 0 ? '+' : ''}${deltaKb} KB, ${deltaPct >= 0 ? '+' : ''}${deltaPct}%`
+    + (over ? ` - PAST the ${Math.round((DRIFT - 1) * 100)}% drift allowance on its own, though the total above is what the check asserts` : ' - inside the drift allowance on its own'));
+}
 if (problems.length) {
   console.error('REFUSED: the first visit got heavier');
   for (const p of problems) console.error('  ' + p);
   process.exit(1);
 }
-console.log('page-weight: inside the cap and the baseline');
+console.log(`page-weight: inside the ${CAP_KB} KB cap and inside the ${(was * DRIFT).toFixed(1)} KB the ${Math.round((DRIFT - 1) * 100)}% drift allowance permits above the ${was} KB baseline`);
