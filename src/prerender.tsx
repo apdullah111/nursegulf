@@ -294,7 +294,7 @@ export const APP_PATHS: string[] = [
      /practice/c:<id>/, so a link the site itself emits was answering the host's 404 on a direct GET.
      An item URL is different - nothing links to /practice/item/<id>/ and there are 3,362 of them, so
      that one gets a redirect on the host that has redirects and nothing more. */
-  ...COLLECTION_SPECS.map((c: any) => `practice/c:${c.id}`),
+  ...COLLECTION_SPECS.map((c: any) => `practice/collection/${c.id}`),
 ];
 
 /** Every route that gets its own HTML file, as a path relative to the site root. */

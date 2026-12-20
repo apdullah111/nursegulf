@@ -816,6 +816,10 @@ export function App() {
   /* store.track, not the `track` const: that one is declared further down the component, so reading
      it here is a temporal-dead-zone throw that takes the whole route down. */
   const want = practiceItem ? 'all' : practiceSection && practiceSection !== 'all' ? `${store.track}|${practiceSection}` : 'all';
+  /* A focused collection is drawn from items across sections, so the loader must ask for the whole
+     bank: loadBankSection('c:<id>') asked for a section that does not exist, fetched nothing, and the
+     screen said the batch did not arrive - a card on Study leading to a dead page. */
+  const loadSectionId = practiceSection && String(practiceSection).startsWith('c:') ? 'all' : (practiceSection as string);
   /* What the loaded pool is loaded FOR: the track is part of the key. Without it, switching track
      kept the previous track's pool and every picker for the new track read an empty set, which the
      screen can only report as a batch that did not arrive. */
@@ -859,7 +863,7 @@ export function App() {
         })
       /* A section loads only its own groups. Items already in memory are kept: opening a second
          section should not throw the first one away, and All sections still asks for everything. */
-      : loadBankSection(store.track, practiceSection as string).then((part) => {
+      : loadBankSection(store.track, loadSectionId).then((part) => {
           setBank((prev: any) => {
             const byId = new Map(prev.items.map((i: any) => [i.id, i]));
             part.items.forEach((i) => byId.set(i.id, i));
@@ -1525,6 +1529,11 @@ function parsePath(): Route {
     const id = asked.get('item') || asked.get('itemId') || asked.get('id');
     if (id && id.trim()) route.item = id.trim();
     else if (arg === 'item' && third) { route.item = third; route.arg = undefined; }
+    /* A focused collection: /practice/collection/<id>/. Colon-free on purpose - a directory named
+       c:<id> cannot be served from github.io, because Pages runs a Jekyll build over the tree and
+       Jekyll drops a path whose name contains a colon. The old /practice/c:<id>/ spelling is still
+       read here so a link already out there resolves. */
+    else if (arg === 'collection' && third) { route.arg = 'c:' + third; }
   }
   return route;
 }
@@ -1783,7 +1792,7 @@ function Learn({ bank, track, go, counts }: any) {
                 ? (caseSets || cases.length)
                 : (bank.collections?.[track]?.[c.id] ?? bank.items.filter((i: Item) => i.track === track && !i.caseId && c.match(i)).length);
               return (
-                <button key={c.id} className="topic" onClick={() => (c.cases ? go('cases') : go('practice', 'c:' + c.id))}>
+                <button key={c.id} className="topic" onClick={() => (c.cases ? go('cases') : go('practice', 'collection/' + c.id))}>
                   <div className="top"><div className="ic"><Icon name={c.icon} /></div><span className="tag">{n} {c.cases ? 'cases' : 'items'}</span></div>
                   <div><h3>{c.name}</h3><p>{c.blurb}</p></div>
                 </button>

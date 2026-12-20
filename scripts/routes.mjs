@@ -125,7 +125,7 @@ export const EXCLUDED_FROM_SITEMAP = {
   results: 'Noindex state page: the score and review for the attempt this visitor just finished, rendered from the record in their own browser. Served so a direct GET answers with the app instead of the host 404 - it used to be the only route reached by finishing an exam and the only one with no page - and unlisted because there is nothing here for anyone but the person who sat it.',
   ...Object.fromEntries(
     COLLECTION_IDS.map((id) => [
-      `practice/c:${id}`,
+      `practice/collection/${id}`,
       'A focused practice set, not a blueprint area: the page renders its items when the app runs, so the served HTML is a shell. It has a page because the Study cards link to it and a link the site emits must not answer 404; it earns a sitemap entry when it carries a block of its own.',
     ]),
   ),
