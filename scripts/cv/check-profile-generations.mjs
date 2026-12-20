@@ -20,6 +20,15 @@
  * The arithmetic is NOT re-implemented here: it imports the writer's own derive(), so the check and
  * the build cannot drift into two opinions about the same file.
  *
+ * WHAT THIS DOES NOT PROVE, and where that shows up instead. On github.io the served cv/profile.json
+ * is the file a publish commits to main, and this gate reads that file in the tree being pushed. On
+ * cf-root it is a BUILD OUTPUT: Cloudflare builds that branch at deploy time, so the committed copy
+ * under public/cv can be older than what pages.dev actually serves (on 19 December it was the 10
+ * December file while pages.dev served that morning's). A cf-root build that stopped deriving would
+ * therefore NOT be refused here. It surfaces as the hosts-disagree comparison failing after the
+ * publish, because that check compares the bytes the two hosts actually serve. That is the honest
+ * boundary of this gate, and it is why both checks are needed rather than this one alone.
+ *
  * usage: check-profile-generations.mjs [--dir cv] [--feed jobs/index.json] [--self-test]
  * exit 0 clean, 1 a refusal, 2 the control itself failed (so its verdict is not evidence)
  */
