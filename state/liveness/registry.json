@@ -14,6 +14,15 @@
       }
     },
     {
+      "job": "forms-floor",
+      "workflow": null,
+      "cadence_minutes": 15,
+      "stale_after_minutes": 180,
+      "gates": false,
+      "state": null,
+      "note": "Added 20 December 2026 by the deploy lane on main's instruction. THIS FLOOR IS THE COLLECTOR'S CADENCE: GitHub's scheduler has never delivered forms-recheck's own cron at the rate it asks - measured 17 December, eight scheduled runs in the workflow's whole history, 5h30m to 36h58m apart, about 1.5 a day against 4.8 asked for - so the five-hourly sweep is kept by this floor's dispatch and the cron is the backstop, not the cadence. The collector's last_success is read from state/liveness/forms-recheck.recheck.json and not from here: cadence_minutes on this entry is the floor's own wake, fifteen minutes. It does not gate, because a floor that refused a publish could never let the next dispatch through, so a silent floor prints WATCH instead. 180 rather than 15 because an idle floor only rewrites its settled stamp when the decision changes or the stamp is over an hour old. Its pre-decision record carries last_success null on purpose, so a floor killed during a dispatch attempt reads as MISSING rather than as fresh."
+    },
+    {
       "job": "documents-recheck.recheck",
       "workflow": "documents-recheck.yml",
       "cadence_minutes": 300,
@@ -25,6 +34,15 @@
         "stale_after_minutes": 720
       },
       "note": "Five-hourly on purpose, decided 13 December 2026. These are official forms - immigration, licensing, examination - and a reader acting on a superseded one is worse off than a reader finding a dead link, so the window that keeps a changed document from sitting there as truth is the point of the cadence, not the page's freshness: the page only ever claims a sweep date to the day, and daily would satisfy that. The cost is about five requests a day per publisher across 67 documents, which no publisher notices. The counter-argument - that five-hourly is 350 requests a day against sites that do not need them - was weighed and rejected on that ground: it is the staleness, not the traffic, that decides."
+    },
+    {
+      "job": "documents-floor",
+      "workflow": null,
+      "cadence_minutes": 15,
+      "stale_after_minutes": 180,
+      "gates": false,
+      "state": null,
+      "note": "Added 20 December 2026 by the deploy lane on main's instruction. THIS FLOOR IS THE COLLECTOR'S CADENCE: GitHub's scheduler has never delivered documents-recheck's own cron at the rate it asks - measured 17 December, eight scheduled runs in the workflow's whole history, 5h30m to 36h58m apart, about 1.5 a day against 4.8 asked for - so the five-hourly sweep is kept by this floor's dispatch and the cron is the backstop, not the cadence. The collector's probe_at is read from state/liveness/documents-recheck.recheck.json and not from here: cadence_minutes on this entry is the floor's own wake, fifteen minutes. It does not gate, because a floor that refused a publish could never let the next dispatch through, so a silent floor prints WATCH instead. 180 rather than 15 because an idle floor only rewrites its settled stamp when the decision changes or the stamp is over an hour old. Its pre-decision record carries last_success null on purpose, so a floor killed during a dispatch attempt reads as MISSING rather than as fresh."
     },
     {
       "job": "feeds-refresh.refresh-courses",
