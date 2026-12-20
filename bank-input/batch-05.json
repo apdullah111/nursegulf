@@ -678,7 +678,7 @@
     "A patient with a new tracheostomy who is desaturating right now today",
     "A patient awaiting discharge after an uncomplicated hernia repair",
     "A patient admitted with new-onset seizures today",
-    "A patient with an active upper gastrointestinal bleed now"
+    "A patient with an active upper gastrointestinal bleed who is unstable now"
    ],
    "explanation_correct": "A nurse who is new to the unit needs stable patients with predictable needs while building familiarity with the environment.",
    "explanations_wrong": {
@@ -834,7 +834,7 @@
     "Airborne precautions with an N95 respirator and a negative-pressure room",
     "No precautions beyond the standard ones for him",
     "Droplet precautions with a surgical mask and a private room",
-    "Contact precautions only, with gloves and a gown"
+    "Contact precautions only, with gloves and a gown for the visit"
    ],
    "explanation_correct": "Influenza spreads by respiratory droplets, so a surgical mask, a private room and droplet precautions are used, with standard precautions throughout.",
    "explanations_wrong": {
@@ -858,7 +858,7 @@
    "stem": "A nurse must pour sterile solution into a basin on a sterile field. Which action is correct?",
    "options": [
     "Hold the bottle outside the field and pour a little to cleanse the lip",
-    "Reuse the same bottle after touching the rim with a gloved hand",
+    "Reuse the same bottle after touching the rim with a gloved hand once only",
     "Rest the bottle cap on the sterile drape while pouring",
     "Hold the bottle over the sterile field and pour it quickly from a height there"
    ],
@@ -935,7 +935,7 @@
    "item_type": "mcq",
    "stem": "A patient with Graves disease has a temperature of 39.6 C, heart rate 148/min, agitation and vomiting. What should the nurse do first?",
    "options": [
-    "Apply warm blankets for the chills and the shivering",
+    "Apply warm blankets for the chills and the shivering that he has",
     "Rest him and reassess him in an hour before you report anything",
     "Give a prescribed sedative and dim the lights",
     "Report immediately and prepare for cooling and beta blockade"
@@ -1145,7 +1145,7 @@
    "options": [
     "Incentive spirometry with early ambulation and adequate analgesia",
     "Deep breathing only when the patient feels short of breath at rest",
-    "Withholding analgesia so that the patient stays alert",
+    "Withholding analgesia so that the patient stays alert during the round",
     "Strict bed rest for the first 48 hours"
    ],
    "explanation_correct": "Lung expansion through spirometry, movement and pain control prevents alveolar collapse after abdominal surgery.",
@@ -1430,7 +1430,7 @@
    "stem": "Which home modification best reduces an older adult's risk of falling?",
    "options": [
     "Remove loose rugs and install grab rails in the bathroom",
-    "Keep the lights dim at night to reduce glare",
+    "Keep the lights dim at night to reduce glare from the window",
     "Wear loose slippers around the house",
     "Keep frequently used items on high shelves in the kitchen"
    ],

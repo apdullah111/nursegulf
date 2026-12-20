@@ -132,6 +132,26 @@ else
   echo "FAIL could not fetch origin main"
   exit 1
 fi
+# RUN THE BODY MAIN SAYS. This script moves its own tree to origin/main in the sync just above, and a
+# shell reads a script as it goes: a run that resets the tree mid-script keeps executing the copy it
+# had already loaded. So the first run after any change to this file would run the OLD body while the
+# log and the record said the new one was running - a record saying something the world does not.
+# Measured on 20 December 2026: the first run after this file changed printed the old body's skip
+# message against a record the new body would have settled. So the body is read out of origin/main,
+# after the fetch above has made that ref current, and exec'd. The guard stops a loop, and a body that
+# cannot be read falls through to the copy on disk with a line saying so rather than running silently.
+if [ -z "${NURSEGULF_FLOOR_BODY:-}" ]; then
+  _body=$(git show "origin/main:scripts/dispatch-forms-floor.sh" 2>/dev/null)
+  if [ -n "$_body" ]; then
+    _btmp="${TMPDIR:-/tmp}/nursegulf-floor-body-forms.sh"
+    printf '%s\n' "$_body" > "$_btmp" || _btmp=""
+    if [ -n "$_btmp" ]; then
+      NURSEGULF_FLOOR_BODY="origin/main:scripts/dispatch-forms-floor.sh" exec bash "$_btmp" "$@"
+    fi
+  fi
+  echo "note origin/main:scripts/dispatch-forms-floor.sh could not be read here, so this run uses the copy on disk"
+fi
+
 MODE=${1:-check}
 
 push_main() {
@@ -292,6 +312,49 @@ echo "attempts_since_success: $attempts"
 echo "decision: $decision"
 [ -n "${api_note:-}" ] && echo "note: $api_note"
 
+# THE FLOOR'S OWN RECORD, STAMPED BEFORE IT ACTS. main's rulings, 20 December 2026. Two conditions
+# decide whether this record is written, and both are about not breaking what it measures:
+#   * nothing in flight - a push to main while a collector is running is the race that makes the
+#     collector's own push be rejected, and a liveness record must never break the thing it measures.
+#     What is left is the seconds between the API read above and this push.
+#   * only when this run is going to act - the evidence only has to exist where a dispatch was
+#     attempted, and an idle run that dies has nothing to explain. The settled stamp below already
+#     gives hourly liveness for an idle floor, so a record on every run would buy nothing and cost
+#     about seventy-two commits a day on main.
+# last_success is null on purpose: the gate keys this file by its job name, and a run that started
+# and never settled must read as MISSING rather than as a fresh success. The collector's own value
+# moves to collector_last_success so the two are never confused.
+if [ "$decision" != "in-flight" ] && [ "$dispatch" = "true" ]; then
+  started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  eval_json=$(cat <<EOF
+{
+ "job": "forms-floor",
+ "phase": "evaluating",
+ "started_at": "$started_at",
+ "checked_at": "$started_at",
+ "decision": "$decision",
+ "age_minutes": $age_min,
+ "cadence_minutes": $CADENCE_MIN,
+ "last_success": null,
+ "collector_last_success": "$last"
+}
+EOF
+)
+  if [ "$DRY_RUN" = "1" ]; then
+    echo "DRY_RUN: would write and push $STAMP with phase evaluating before it acts"
+    printf '%s\n' "$eval_json"
+  else
+    printf '%s\n' "$eval_json" > "$STAMP"
+    git add "$STAMP"
+    git -c user.name="Instinct" -c user.email="instinct@localhost" commit -q -m "forms-floor: the floor is evaluating ($decision)" || true
+    if push_main; then
+      echo "recorded: $STAMP phase evaluating, before acting"
+    else
+      echo "warn the evaluating record did not land; the decision below still stands and its own stamp carries the record"
+    fi
+  fi
+fi
+
 # in-flight leaves main alone on purpose: a stamp commit during a collector run can
 # make that run's own push be rejected, and a rejected push is exactly the failure this evening was
 # made of. The absence of a commit here is a decision, not a failure.
@@ -305,10 +368,16 @@ fi
 prev=$(git show "origin/main:$STAMP" 2>/dev/null)
 prev_decision=$(printf '%s' "$prev" | jq -r '.decision // ""' 2>/dev/null)
 prev_checked=$(printf '%s' "$prev" | jq -r '.checked_at // ""' 2>/dev/null)
+prev_phase=$(printf '%s' "$prev" | jq -r '.phase // ""' 2>/dev/null)
 prev_stamp_epoch=$(printf '%s' "$prev_checked" | jq -Rr 'fromdate? // empty' 2>/dev/null)
 if [ -n "$prev_stamp_epoch" ]; then
   stamp_age=$(( ( $(date -u +%s) - prev_stamp_epoch ) / 60 ))
-  if [ "$stamp_age" -lt 60 ] && [ "$prev_decision" = "$decision" ] && [ "$dispatch" != "true" ]; then
+  # AN UNSETTLED RECORD IS ALWAYS SETTLED BY THE NEXT RUN. A crash during a dispatch attempt leaves
+  # phase evaluating with last_success null, which the gate must read as MISSING; leaving it there for
+  # up to an hour because the decision has not changed would make the record say a run is still going
+  # when it is not.
+  if [ "$stamp_age" -lt 60 ] && [ "$prev_decision" = "$decision" ] && [ "$dispatch" != true ] \
+     && [ "$prev_phase" != "evaluating" ]; then
     echo "stamp is ${stamp_age}m old and the decision is unchanged ($decision); not committing"
     exit 0
   fi
@@ -358,14 +427,17 @@ fi
 
 stamp_json=$(cat <<EOF
 {
+ "job": "forms-floor",
+ "phase": "decided",
  "checked_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+ "last_success": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+ "collector_last_success": "$last",
  "decision": "$decision",
  "blind": ${blind:-false},
  "blind_reason": "${blind_reason:-}",
  "age_minutes": $age_min,
  "cadence_minutes": $CADENCE_MIN,
  "retry_minutes": $RETRY_MIN,
- "last_success": "$last",
  "runs_in_flight": "$inflight",
  "attempts_since_success": ${attempts:-0},
  "last_attempt": {
