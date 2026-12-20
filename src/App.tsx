@@ -815,7 +815,12 @@ export function App() {
   const practiceItem = route.name === 'practice' && route.item ? route.item : null;
   /* store.track, not the `track` const: that one is declared further down the component, so reading
      it here is a temporal-dead-zone throw that takes the whole route down. */
-  const want = practiceItem ? 'all' : practiceSection && practiceSection !== 'all' ? `${store.track}|${practiceSection}` : 'all';
+  const want = practiceItem ? 'all' : practiceSection && practiceSection !== 'all' && !String(practiceSection).startsWith('c:') ? `${store.track}|${practiceSection}` : 'all';
+  /* A collection is drawn from items in every section, so it needs the whole bank for the same
+     reason an item id does: the section loader fetches one section's groups, and a collection is
+     not a section. Loading 'all' through loadBankSection still only fetched the first pass, which
+     is why the screen kept saying the batch did not arrive. */
+  const wantsWholeBank = !!practiceItem || route.name === 'cases' || String(practiceSection || '').startsWith('c:');
   /* A focused collection is drawn from items across sections, so the loader must ask for the whole
      bank: loadBankSection('c:<id>') asked for a section that does not exist, fetched nothing, and the
      screen said the batch did not arrive - a card on Study leading to a dead page. */
@@ -839,10 +844,10 @@ export function App() {
          first pass (the shard) holds none, so the screen used to draw its "no case studies" card
          for the seconds before the whole bank landed, which reads as a site with no cases. Ask
          for the whole bank here and skip the second pass it would otherwise need. */
-      ? ((practiceItem || route.name === 'cases') ? loadBank() : loadBankFirstPass(store.track)).then((full) => {
+      ? ((wantsWholeBank) ? loadBank() : loadBankFirstPass(store.track)).then((full) => {
           setBank({ ...full, counts: bank.counts, topics: bank.topics, types: bank.types, totals: bank.totals, collections: bank.collections, summary: bank.summary });
           setLoadedFor(loadKey);
-          if (practiceItem || route.name === 'cases') setBankWhole(true);
+          if (wantsWholeBank) setBankWhole(true);
           if (route.name === 'cases') return;
           /* the rest of the bank arrives after the first question is readable, not before it:
              a mixed session only needs a pool, and nobody should wait on twelve groups to see
