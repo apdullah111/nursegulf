@@ -17,6 +17,12 @@
 // cannot read origin/main FAILS and says so rather than falling back to this tree and passing. The
 // pin records the side that runs, and the gate reads that side.
 //
+//
+// THE PROCEDURE, because the friction is the edit forgetting the pin, not the pin being wrong: a
+// change to a watched file carries its pin update in the same commit. And when a run goes red on a
+// pin, the first question is "did I edit a watched file", not "is the pin stale" - twice on 20
+// December the answer was yes and the copies were identical precisely because the edit had been
+// applied everywhere, which is the one shape a pairwise comparison cannot see.
 // It used to refuse to read the other branch, on the grounds that a remote-tracking ref can be hours
 // stale and a comparison against a stale blob is worse than none. That is still true, so the read is
 // refreshed first (a shallow fetch of main) and a fetch that fails is a failure, not a silent pass.
