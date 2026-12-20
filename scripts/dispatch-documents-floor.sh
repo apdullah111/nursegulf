@@ -286,15 +286,19 @@ echo "attempts_since_probe: $attempts"
 echo "decision: $decision"
 [ -n "${api_note:-}" ] && echo "note: $api_note"
 
-# THE FLOOR'S OWN RECORD, STAMPED BEFORE IT ACTS. main's ruling, 20 December 2026: this run's record
-# goes down before the dispatch and not after it, so a floor killed mid-dispatch leaves the evidence
-# that it started. Written only when nothing is in flight - a push to main while a collector is
-# running is the race that makes the collector's own push be rejected, and a liveness record must
-# never be able to break the thing it measures. What it leaves is the seconds between the API read
-# above and this push. last_success is null on purpose: the gate keys this file by its job name, and
-# a run that started and never settled must read as MISSING rather than as a fresh success. The
-# collector's own value moves to collector_last_success so the two are never confused.
-if [ "$decision" != "in-flight" ]; then
+# THE FLOOR'S OWN RECORD, STAMPED BEFORE IT ACTS. main's rulings, 20 December 2026. Two conditions
+# decide whether this record is written, and both are about not breaking what it measures:
+#   * nothing in flight - a push to main while a collector is running is the race that makes the
+#     collector's own push be rejected, and a liveness record must never break the thing it measures.
+#     What is left is the seconds between the API read above and this push.
+#   * only when this run is going to act - the evidence only has to exist where a dispatch was
+#     attempted, and an idle run that dies has nothing to explain. The settled stamp below already
+#     gives hourly liveness for an idle floor, so a record on every run would buy nothing and cost
+#     about seventy-two commits a day on main.
+# last_success is null on purpose: the gate keys this file by its job name, and a run that started
+# and never settled must read as MISSING rather than as a fresh success. The collector's own value
+# moves to collector_last_success so the two are never confused.
+if [ "$decision" != "in-flight" ] && [ "$dispatch" = "true" ]; then
   started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
   eval_json=$(cat <<EOF
 {
