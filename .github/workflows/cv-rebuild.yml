@@ -58,17 +58,17 @@ jobs:
     # miss needs close to an hour; a warm run refreshes a slice and finishes in minutes.
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: the advert text cache, kept between runs
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cvtext
           key: cvtext-${{ github.run_id }}
