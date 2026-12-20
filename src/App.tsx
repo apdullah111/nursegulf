@@ -1525,6 +1525,11 @@ function parsePath(): Route {
     const id = asked.get('item') || asked.get('itemId') || asked.get('id');
     if (id && id.trim()) route.item = id.trim();
     else if (arg === 'item' && third) { route.item = third; route.arg = undefined; }
+    /* A focused collection: /practice/collection/<id>/. Colon-free on purpose - a directory named
+       c:<id> cannot be served from github.io, because Pages runs a Jekyll build over the tree and
+       Jekyll drops a path whose name contains a colon. The old /practice/c:<id>/ spelling is still
+       read here so a link already out there resolves. */
+    else if (arg === 'collection' && third) { route.arg = 'c:' + third; }
   }
   return route;
 }
@@ -1783,7 +1788,7 @@ function Learn({ bank, track, go, counts }: any) {
                 ? (caseSets || cases.length)
                 : (bank.collections?.[track]?.[c.id] ?? bank.items.filter((i: Item) => i.track === track && !i.caseId && c.match(i)).length);
               return (
-                <button key={c.id} className="topic" onClick={() => (c.cases ? go('cases') : go('practice', 'c:' + c.id))}>
+                <button key={c.id} className="topic" onClick={() => (c.cases ? go('cases') : go('practice', 'collection/' + c.id))}>
                   <div className="top"><div className="ic"><Icon name={c.icon} /></div><span className="tag">{n} {c.cases ? 'cases' : 'items'}</span></div>
                   <div><h3>{c.name}</h3><p>{c.blurb}</p></div>
                 </button>

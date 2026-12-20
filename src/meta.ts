@@ -209,8 +209,9 @@ export function appPathMeta(path: string): Meta | null {
     /* A focused collection is not a section: /practice/c:<id>/ is the link the Study cards push, so
        it needs a title of its own rather than the practice shell's. Its description says what the set
        is, and does not borrow the blueprint's language, because it is not a blueprint area. */
-    if (head === 'practice' && arg.startsWith('c:')) {
-      const c = (COLLECTION_SPECS as any[]).find((x) => x.id === arg.slice(2));
+    const collId = arg.startsWith('c:') ? arg.slice(2) : arg.startsWith('collection/') ? arg.slice(11) : '';
+    if (head === 'practice' && collId) {
+      const c = (COLLECTION_SPECS as any[]).find((x) => x.id === collId);
       if (!c) return null;
       return {
         title: `${c.name} · NurseGulf`,
