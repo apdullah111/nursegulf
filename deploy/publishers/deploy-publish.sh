@@ -703,7 +703,7 @@ fi
   # write on main, which is why it runs after the fast-forward above: a stale clone judges an old
   # state. There is no --force and no warn-only mode on purpose - a gate that can be muted gets muted.
   if ! python3 scripts/liveness_gate.py --root "$PWD"; then
-    echo "STOPPED: the liveness gate refused this publish; the jobs it named have not proved they are alive. Nothing built, nothing pushed." >&2
+    echo "STOPPED: the liveness gate refused this publish; the jobs it named have not proved they are alive. Nothing built, nothing pushed. This is the only place the gate runs, and a refusal here stops both hosts - pages.dev cannot carry a generation github.io refused." >&2
     exit 1
   fi
 ) || exit 1
