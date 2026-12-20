@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T17:02:03+00:00",
+  "generated_at": "2026-12-20T20:02:48+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -30,13 +30,13 @@
       "last_checked": "2026-12-08",
       "deadline_source": "https://www.chevening.org/scholarship/egypt/",
       "deadline_quote": "Applications for 2027-2028 Chevening Scholarships are now closed.",
-      "check_status": "unreachable",
+      "check_status": "blocked",
       "stage": "experience",
       "stage_quote": "Hold an undergraduate degree that qualifies you for a UK master's programme. You must have finished your undergraduate studies at least two years before our application deadline, even if you have not yet received your certificate.",
       "stage_source": "https://www.chevening.org/scholarships/eligibility/",
       "stage_state": "stated",
       "stage_checked": "2026-12-08",
-      "check_note": "TimeoutError",
+      "check_note": "HTTP 403 to an automated request",
       "closed": true,
       "closed_on": "",
       "bar_kind": "unread",
@@ -44,7 +44,7 @@
       "window_quote": "Applications for 2027-2028 Chevening Scholarships are now closed.",
       "window_source": "https://www.chevening.org/scholarship/egypt/",
       "window_checked": "2026-12-15",
-      "unread_misses": 9
+      "unread_misses": 10
     },
     {
       "id": "commonwealth-masters-gb",
@@ -178,7 +178,7 @@
       "stage_state": "stated",
       "stage_checked": "2026-12-08",
       "quote_misses": 0,
-      "check_note": "",
+      "check_note": "the answer carried no programme text (gate page or script shell), so nothing was counted against the quote on this pass; the row keeps the state it was read in (1 of 2)",
       "link_state": "live",
       "link_checked": "2026-12-20",
       "link_dead_url": null,
@@ -192,7 +192,7 @@
       },
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 0
+      "unread_misses": 1
     },
     {
       "id": "mext-jp",
@@ -278,7 +278,7 @@
       "stage_state": "stated",
       "stage_checked": "2026-12-08",
       "quote_misses": 0,
-      "check_note": "",
+      "check_note": "URLError on this pass; the row keeps the state it was read in (1 of 2)",
       "link_state": "live",
       "link_checked": "2026-12-20",
       "link_dead_url": null,
@@ -293,7 +293,7 @@
       "min_grade_source": "https://www.studyinkorea.go.kr/graduate/plan/scholarship.do",
       "bar_checked": "2026-12-15",
       "window_state": "dates_not_verified",
-      "unread_misses": 0
+      "unread_misses": 1
     },
     {
       "id": "si-sweden",
@@ -630,7 +630,7 @@
       "window_quote": "Semester One 2027 8 December 2026",
       "window_source": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-nursing-mnurs.html",
       "window_checked": "2026-12-15",
-      "unread_misses": 9
+      "unread_misses": 10
     },
     {
       "id": "jhu-msn-us",
@@ -673,7 +673,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 9
+      "unread_misses": 10
     },
     {
       "id": "yale-msn-us",
@@ -841,18 +841,18 @@
       "info_url": "https://www.education.gov.au/research-block-grants/research-training-program",
       "deadline_source": "https://www.education.gov.au/research-block-grants/research-training-program",
       "deadline_quote": "RTP scholarships are administered by individual HEPs who each have their own application and selection processes.",
-      "check_status": "unreachable",
+      "check_status": "blocked",
       "stage": null,
       "stage_quote": null,
       "stage_source": null,
       "stage_state": "none_stated",
       "stage_checked": "2026-12-08",
-      "check_note": "TimeoutError",
+      "check_note": "HTTP 403 to an automated request",
       "closed": false,
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 9
+      "unread_misses": 10
     },
     {
       "id": "melbourne-grs-au",
@@ -896,7 +896,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 9
+      "unread_misses": 10
     },
     {
       "id": "sydney-rtp-au",
@@ -986,7 +986,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 9
+      "unread_misses": 10
     },
     {
       "id": "auckland-doc-nz",
@@ -1031,7 +1031,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 9
+      "unread_misses": 10
     },
     {
       "id": "toronto-phd-ca",
@@ -1205,7 +1205,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 9
+      "unread_misses": 10
     },
     {
       "id": "penn-phd-us",
@@ -1249,7 +1249,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 9
+      "unread_misses": 10
     },
     {
       "id": "hkpfs-hk",
@@ -1343,7 +1343,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 9
+      "unread_misses": 10
     },
     {
       "id": "kaust-sa",
@@ -1729,7 +1729,7 @@
       "stage_state": "stated",
       "stage_checked": "2026-12-09",
       "hand_note": "Read 2026-12-09. Every award on the page is a percentage reduction on the university's own tuition, not an outside funder; the top-ten award is the only one tied to a national ranking. No date is attached to any award.",
-      "check_note": "",
+      "check_note": "URLError on this pass; the row keeps the state it was read in (1 of 2)",
       "link_state": "live",
       "link_checked": "2026-12-20",
       "link_dead_url": null,
@@ -1745,7 +1745,7 @@
       "window_quote": "المنح الدراسية",
       "window_source": "https://sue.edu.eg/ar/scholarships/",
       "window_checked": "2026-12-16",
-      "unread_misses": 0
+      "unread_misses": 1
     },
     {
       "id": "bdgs-bn",
@@ -2078,12 +2078,12 @@
     }
   ],
   "sweep": {
-    "at": "2026-12-20T17:02:03+00:00",
+    "at": "2026-12-20T20:02:48+00:00",
     "entries": 43,
     "verified": 19,
     "no_date": 14,
-    "blocked": 7,
-    "unreachable": 2,
+    "blocked": 9,
+    "unreachable": 0,
     "unparsed": 1,
     "date_mismatch": 0,
     "quote_missing": 0,
@@ -2093,7 +2093,7 @@
     "by": "feeds refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-20T16:33:31+00:00",
+      "at": "2026-12-20T17:02:03+00:00",
       "verified": 19,
       "no_date": 14,
       "blocked": 7,
