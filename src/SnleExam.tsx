@@ -323,8 +323,11 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
   };
 
   function resumeBlockTwo() {
-    // leaving early forfeits the rest of the pool; nothing rolls into block 2
-    update({ phase: 'exam', part: 1, index: half, deadline: Date.now() + (state.blockMinutes ?? spec.parts[1].minutes) * 60000, limitMs: (state.blockMinutes ?? spec.parts[1].minutes) * 60000 });
+    /* Leaving early forfeits the rest of the pool; nothing rolls into block 2. This is also the one
+       deliberate early exit from the break, so it is the one place that records the break as used -
+       the same rule the other exam shell follows, applied here because this shell keeps its own
+       attempt state and has no break callback from the page around it. */
+    update({ phase: 'exam', part: 1, index: half, deadline: Date.now() + (state.blockMinutes ?? spec.parts[1].minutes) * 60000, limitMs: (state.blockMinutes ?? spec.parts[1].minutes) * 60000, breakUsed: true });
   }
 
   function startBreak() {
@@ -343,6 +346,10 @@ export function SnleExam({ bank, initial, onPersist, onFinish, onExit }: Props) 
       reason,
       deadline: state.deadline,
       limitMs: state.limitMs ?? (state.blockMinutes ?? spec.parts[state.part].minutes) * 60000,
+      /* which block ran out, and how many there are: the result screen cannot say "the paper's limit
+         was 12 minutes" about a two-block paper whose limit is the sum of both. */
+      part: state.part ?? 0,
+      blocks: spec.parts.length,
     };
     setEnded(result);
     onPersist(state);

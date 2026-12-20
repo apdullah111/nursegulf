@@ -50,6 +50,10 @@ export type ExamResult = {
   deadline?: number;
   /** the time the clock was given, for a run that ended by timeout */
   limitMs?: number;
+  /** which block ran out and how many the paper has, so a multi-block timeout is not described as
+      the whole paper's limit */
+  part?: number;
+  blocks?: number;
   /** Why at least one question came back without a key, when one did. A session that ended is a
       different thing from a key that was asked for and did not arrive: the reader can act on the
       first and not on the second, and the result screen says which it was. Recorded at submit, so
@@ -163,6 +167,8 @@ export function Exam({ bank, initial, onPersist, onFinish, onExit, onLeave }: Pr
       reason,
       deadline: state.deadline,
       limitMs: state.limitMs,
+      part: state.part ?? 0,
+      blocks: spec.parts.length,
     });
   };
 

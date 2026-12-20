@@ -10,7 +10,7 @@ import {
 } from '@tabler/icons-react';
 import { ensureKey, hasSession, keyAuthRefused } from './bank';
 import { checkAttemptSession, SessionVerdict } from './session';
-import { breakEndsAtOnResume } from './resume';
+import { breakEndsAtOnResume, timeoutSentence } from './resume';
 import { StartGateCard } from './StartGate';
 import { openAccountCard } from './accountCard';
 import { useItemKeys } from './keys';
@@ -2840,11 +2840,7 @@ function Results({ bank, result, go, loading, failed, onRetry }: any) {
             expired is given as a date and time instead. A run the candidate finished themselves
             keeps its real elapsed time, which is a fact about them. */}
         {result.reason === 'timeout' ? (
-          <>
-            Time ran out.
-            {typeof result.limitMs === 'number' && result.limitMs > 0 && <> The paper's time limit was {limitWords(result.limitMs)}.</>}
-            {typeof result.deadline === 'number' && <> It expired on {moment(result.deadline)}.</>}
-          </>
+          timeoutSentence(result)
         ) : (
           secs < 60 ? `Finished in ${secs} seconds.` : `Finished in ${Math.floor(secs / 60)} min ${secs % 60} s.`
         )}

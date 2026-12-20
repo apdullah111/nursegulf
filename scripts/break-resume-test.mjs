@@ -2,7 +2,7 @@
 // red case against the same function as it was before the fix, so the test can fail.
 //
 //   node --experimental-strip-types scripts/break-resume-test.mjs
-import { breakEndsAtOnResume } from '../src/resume.ts';
+import { breakEndsAtOnResume, timeoutSentence } from '../src/resume.ts';
 
 const MIN = 60000;
 let pass = 0, fail = 0;
@@ -61,6 +61,18 @@ const now = 1_800_000_000_000;
   const saved = { phase: 'break', breakEndsAt: now + 29.5 * MIN };
   const left = before(saved, now) - now;
   check('the old arithmetic skips the break (red case, expected to hold)', left === 0, { leftMin: left / MIN });
+}
+
+/* 7. What a timeout says about itself. A two-block paper must not describe one block's clock as the
+      paper's limit, and must not print an expiry moment it cannot vouch for. */
+{
+  const multi = timeoutSentence({ limitMs: 12 * MIN, deadline: now, part: 1, blocks: 2 });
+  check('a two-block timeout names the block, not the paper', multi === 'Time ran out. Block 2 of 2 ran out of its 12 minutes.', { multi });
+  check('a two-block timeout prints no expiry moment', !/expired/i.test(multi), { multi });
+  const single = timeoutSentence({ limitMs: 48 * MIN, deadline: now, part: 0, blocks: 1 });
+  check('a single-block timeout keeps the paper limit and the moment', /The paper's time limit was 48 minutes\./.test(single) && /It expired on/.test(single), { single });
+  const old = 'Time ran out. The paper\'s time limit was 12 minutes.';
+  check('the old wording would fail the multi-block rule (red case)', /The paper's time limit was 12 minutes/.test(old) && !/The paper's time limit/.test(multi), { old });
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
