@@ -25,3 +25,35 @@ export function breakEndsAtOnResume(saved: StoredBreak, now: number): number | u
   if (saved.breakRemainingMs != null) return now + saved.breakRemainingMs;
   return saved.breakEndsAt;
 }
+
+/* What the result screen says about a paper that ended on its clock.
+
+   The numbers it used to print were the current block's, described as the paper's: a two-block quick
+   mock told a candidate "The paper's time limit was 12 minutes" about a paper of two twelve-minute
+   blocks, and gave an expiry moment that was the block's clock rather than the paper's. So on a
+   multi-block paper the sentence names the block that ran out and stops there - that length is a
+   fact, the paper's total is not the number the clock was given - and the expiry moment is given
+   only where the deadline in the result really is the paper's own. */
+const limitWords = (ms: number) => {
+  const m = ms / 60000;
+  const shown = Number.isInteger(m) ? String(m) : m.toFixed(1);
+  return `${shown} ${shown === '1' ? 'minute' : 'minutes'}`;
+};
+
+const moment = (ms: number) =>
+  new Date(ms).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+export type TimeoutResult = { limitMs?: number; deadline?: number; part?: number; blocks?: number };
+
+export function timeoutSentence(result: TimeoutResult): string {
+  const blocks = result.blocks ?? 1;
+  const hasLimit = typeof result.limitMs === 'number' && result.limitMs > 0;
+  if (blocks > 1) {
+    const block = (result.part ?? 0) + 1;
+    return 'Time ran out.' + (hasLimit ? ` Block ${block} of ${blocks} ran out of its ${limitWords(result.limitMs as number)}.` : '');
+  }
+  let out = 'Time ran out.';
+  if (hasLimit) out += ` The paper's time limit was ${limitWords(result.limitMs as number)}.`;
+  if (typeof result.deadline === 'number') out += ` It expired on ${moment(result.deadline)}.`;
+  return out;
+}
