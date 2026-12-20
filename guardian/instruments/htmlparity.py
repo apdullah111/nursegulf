@@ -48,6 +48,11 @@ UA = {'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Appl
 HASH = re.compile(rb'([A-Za-z0-9_./-]*?)-[A-Za-z0-9_-]{8}\.(js|css)\b')
 INLINE = re.compile(rb'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', re.S)
 STAMPB = re.compile(rb'last sweep \d+ \w+ \d+, \d\d:\d\d UTC')
+# The feed clock. /courses/ and /events/ embed their feed's own generated_at in the inline JSON, and the
+# two hosts carry the feed at different times - on 20 Dec 2026 pages.dev's copy was stamped 08:20:13
+# Cairo and the mirror's 07:49:44 with every course row identical. Masked for the same reason as the
+# sweep stamp: a clock is not the page, and an instrument that goes red on one is one people skip.
+FEEDSTAMP = re.compile(rb'"(generated_at|build_at|built_at|verified_at|at)":"\d{4}-\d\d-\d\dT[0-9:.+Z-]+"')
 STAMP = re.compile(r'last sweep (\d+ \w+ \d+, \d\d:\d\d) UTC')
 MONTHS = {m: i + 1 for i, m in enumerate(
     ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
@@ -76,9 +81,9 @@ def fetch(base, path):
 
 
 def normalise(body):
-    """Base path and hashed asset names only. Anything else left in is a real difference."""
+    """Base path, hashed asset names and feed clocks. Anything else left in is a real difference."""
     b = body.replace(b'/nursegulf/', b'/')
-    return HASH.sub(rb'\1.\2', b)
+    return HASH.sub(rb'\1.\2', FEEDSTAMP.sub(rb'"\1":"<clock>"', b))
 
 
 def inline_hash(norm):
@@ -323,6 +328,16 @@ def self_test():
     check('bundle: the two entries are carried', (r['entry_a'], r['entry_b']),
           ('index-11111111.js', 'index-22222222.js'))
     check('bundle: every chunk is reachable from the entry', r['common'], 4)
+
+    # The feed clock: two hosts carrying the same feed at different minutes must read as the same page,
+    # and a row that actually changed must still read as different. Both asserted, because masking a
+    # field is exactly how an instrument stops being able to see the thing it was meant to see.
+    feed_a = b'<div id="f">{"generated_at":"2026-12-20T08:20:13+02:00","rows":125}</div>'
+    feed_b = b'<div id="f">{"generated_at":"2026-12-20T07:49:44+02:00","rows":125}</div>'
+    feed_c = b'<div id="f">{"generated_at":"2026-12-20T08:20:13+02:00","rows":124}</div>'
+    check('a feed clock alone is not a difference', normalise(feed_a) == normalise(feed_b), True)
+    check('the unmasked comparison calls it different', feed_a == feed_b, False)
+    check('a changed row still differs', normalise(feed_a) == normalise(feed_c), False)
 
     print('self-test: %s' % ('PASS' if ok else 'FAIL'))
     return 0 if ok else 1
