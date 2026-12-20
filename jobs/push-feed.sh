@@ -103,16 +103,14 @@ push_cv() {
       continue
     fi
     mkdir -p "$wt/public/cv"
-    cp "$REPO"/cv/req-*.json "$wt/public/cv/"
-    # sets.json travels with the files it describes (owner, 2026-12-11): the page reads it to decide
-    # which countries have a set, so a mirror carrying records without it describes a moved directory.
-    [ -f "$REPO/cv/sets.json" ] && cp "$REPO/cv/sets.json" "$wt/public/cv/"
-    # The feed's cv/ directory is the truth about which countries have records.
-    for f in "$wt"/public/cv/req-*.json; do
-      [ -e "$f" ] || continue
-      b=$(basename "$f")
-      [ -e "$REPO/cv/$b" ] || { git -C "$wt" rm -q "public/cv/$b"; echo "cv: removed $b from $target (no records behind it)"; }
-    done
+    # Copy, prune what main no longer carries, and regenerate sets.json from this tree (owner,
+    # 2026-12-20). The carry used to copy main's sets.json and never compare the two trees, so a
+    # mirror could hold one file set beside another generation's index and a req file pruned on main
+    # survived on cf-root until someone deleted it by hand. The rule now lives in one script so it can
+    # be exercised on a tree without publishing it: jobs/cv-carry-sync.sh <tree> <label> [--dry].
+    if ! REPO="$REPO" bash "$REPO/jobs/cv-carry-sync.sh" "$wt" "$target"; then
+      echo "FAIL cv: $target is not coherent, not pushed"; rc=1; continue
+    fi
     if [ -z "$(git -C "$wt" status --porcelain)" ]; then echo "cv: $target nothing to push"; continue; fi
     git -C "$wt" add public/cv >/dev/null
     git -C "$wt" commit -q -m "cv: requirement records rebuilt, vocabulary $CV_MD5" || { echo "FAIL commit $target"; rc=1; continue; }
