@@ -87,9 +87,14 @@ push_cv() {
   # that pages.dev builds from source. It does not: pages.dev serves cf-root, so a carry that stopped
   # at source left the /cv/ page printing yesterday's date - twice, on 13 and 14 December, both times
   # fixed by hand at 04:35. The routing comment at the top of this file said the same wrong thing.
+  # The generation being carried is main's cv/, not this checkout's (owner, 2026-12-20). The checkout
+  # lagged six days behind main, so "never older over newer" compared against a stale number and
+  # skipped every target: on 20 December it held 2026-12-14 files while main and cf-root both held
+  # 2026-12-20, and a cv-enabled run would have carried nothing at all.
+  git -C "$REPO" fetch -q origin main || { echo "FAIL cv: could not fetch origin/main"; return 1; }
   local incoming
-  incoming=$(python3 -c "import glob,json,sys;bs=[(json.load(open(f)).get('built_at') or '') for f in glob.glob(sys.argv[1]+'/cv/req-*.json')];print(max(bs) if bs else '')" "$REPO")
-  [ -n "$incoming" ] || { echo "FAIL cv: no built_at in $REPO/cv/req-*.json"; return 1; }
+  incoming=$(for f in $(git -C "$REPO" ls-tree --name-only origin/main:cv/ | grep -E '^req-[A-Z]{2}\.json$'); do git -C "$REPO" show "origin/main:cv/$f" | python3 -c "import json,sys;print(json.load(sys.stdin).get('built_at') or '')"; done | sort | tail -1)
+  [ -n "$incoming" ] || { echo "FAIL cv: no built_at on origin/main:cv/req-*.json"; return 1; }
   local target rc=0 wt theirs
   for target in source cf-root; do
     git -C "$SRC" fetch -q origin "$target" || { echo "FAIL fetch $target"; rc=1; continue; }
