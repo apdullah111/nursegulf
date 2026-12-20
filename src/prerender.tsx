@@ -17,6 +17,7 @@ import { Documents } from './Documents';
 import { Ready } from './Ready';
 import { Interview } from './Interview';
 import { heroMode } from './interview';
+import { COLLECTION_SPECS } from './collections.mjs';
 /* The bank is data, not code: the build reads the same file the app fetches, so the served HTML for
    /interview/ carries every hospital and every question without a second copy existing. */
 import INTERVIEW_BANK from '../public/interview/bank.json';
@@ -289,6 +290,11 @@ export const APP_PATHS: string[] = [
   'mock', 'learn', 'study', 'mistakes', 'progress', 'exam', 'diplomas', 'cases', 'cv', 'credits', 'sim', 'books',
   ...SECTIONS.map((s) => `practice/${s.id}`),
   ...SECTIONS.map((s) => `learn/${s.id}`),
+  /* One page per focused collection, because the app LINKS to them: the Study cards push
+     /practice/c:<id>/, so a link the site itself emits was answering the host's 404 on a direct GET.
+     An item URL is different - nothing links to /practice/item/<id>/ and there are 3,362 of them, so
+     that one gets a redirect on the host that has redirects and nothing more. */
+  ...COLLECTION_SPECS.map((c: any) => `practice/c:${c.id}`),
 ];
 
 /** Every route that gets its own HTML file, as a path relative to the site root. */
@@ -315,4 +321,5 @@ export const PRERENDER_ROUTES: { id: string; path: string }[] = [
   ...PATHWAY_PAGES.map((p) => ({ id: p.id, path: `pathway/${p.id}` })),
   { id: 'plan', path: 'plan' },
   { id: 'ready', path: 'ready' },
+  ...COLLECTION_SPECS.map((c: any) => ({ id: `practice/c:${c.id}`, path: `practice/c:${c.id}` })),
 ];
