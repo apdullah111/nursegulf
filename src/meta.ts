@@ -195,7 +195,7 @@ export function setInterviewDescription(id: string, questions: number, answers: 
 export function appPathMeta(path: string): Meta | null {
   const clean = path.replace(/^\/+|\/+$/g, '');
   if (!clean) return null;
-  const [head, arg] = clean.split('/');
+  const [head, arg, ...rest] = clean.split('/');
   if (head === 'practice' || head === 'learn') {
     if (!arg) return APP[head] || null;
     /* 'all' is not a section, it is the default section id: /practice/ and /practice/all/ are the
@@ -209,7 +209,9 @@ export function appPathMeta(path: string): Meta | null {
     /* A focused collection is not a section: /practice/c:<id>/ is the link the Study cards push, so
        it needs a title of its own rather than the practice shell's. Its description says what the set
        is, and does not borrow the blueprint's language, because it is not a blueprint area. */
-    const collId = arg.startsWith('c:') ? arg.slice(2) : arg.startsWith('collection/') ? arg.slice(11) : '';
+    const collId = arg && arg.startsWith('c:') ? arg.slice(2)
+      : arg === 'collection' && rest.length ? rest.join('/')
+      : arg && arg.startsWith('collection/') ? arg.slice(11) : '';
     if (head === 'practice' && collId) {
       const c = (COLLECTION_SPECS as any[]).find((x) => x.id === collId);
       if (!c) return null;
