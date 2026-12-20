@@ -29,6 +29,7 @@ which is the right run for a daily pass rather than a half-hourly one: 248 route
 Usage: python3 htmlparity.py [--all] [--json]
 Exit: 0 same HTML everywhere at one generation, 1 a route differs, 3 NOT-RUN.
 """
+import difflib
 import hashlib
 import json
 import os
@@ -51,6 +52,20 @@ STAMP = re.compile(r'last sweep (\d+ \w+ \d+, \d\d:\d\d) UTC')
 MONTHS = {m: i + 1 for i, m in enumerate(
     ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
 PUBLISH_WINDOW_MIN = 60   # a stamp skew younger than this is a publish in flight, not a divergence
+
+# Bundle parity. On 20 Dec 2026 the two hosts were a publish apart - github.io served the new build,
+# pages.dev the one before it - and this instrument printed "same" on all nine routes, because the
+# change in that publish was client-side and every route's HTML matched. The line below answers a
+# different question from the route table: are the two hosts running the same code? It is
+# INFORMATIONAL and never fails the run, because the two hosts build separately and their chunk names
+# and minifier names differ by construction; a line that went red on a minifier name is a line people
+# learn to skip.
+ENTRY_JS = re.compile(rb'assets/(index-[A-Za-z0-9_-]+\.js)')
+ASSET_REF = re.compile(rb'[\w./-]*-[A-Za-z0-9_-]{8}\.(?:js|css)\b')
+STRING = re.compile(rb'"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'')
+IDENT = re.compile(rb'[A-Za-z_$][A-Za-z0-9_$]*')
+MAX_DIFF_BYTES = 200 * 1024   # above this, a name-only verdict comes from the mask alone
+
 
 
 def fetch(base, path):
@@ -81,6 +96,165 @@ def inline_hash(norm):
     return hashlib.sha256(b'\n'.join(blocks)).hexdigest()[:16], len(blocks)
 
 
+
+def entry_of(body):
+    """The entry chunk this HTML tells the browser to run, or None."""
+    m = ENTRY_JS.search(body or b'')
+    return m.group(1).decode() if m else None
+
+
+def asset_refs(js):
+    """Every asset this chunk references, as {name-without-hash: name-with-hash}."""
+    refs = {}
+    for m in ASSET_REF.finditer(js or b''):
+        name = m.group(0).decode().split('/')[-1]
+        stem = HASH.sub(rb'\1.\2', m.group(0)).decode().split('/')[-1]
+        refs.setdefault(stem, name)
+    return refs
+
+
+def mask(js):
+    """The chunk with every identifier in CODE masked, and string and template literals left alone.
+
+    Two builds of the same source differ in minifier variable names - on 20 Dec 2026 Documents.js and
+    jobs.js differed only as h against u and w against g - so identifiers are masked before the
+    comparison. String contents, numbers, operators and structure stay, which is what a source change
+    moves. A quote-matching regex is not enough here: minified template literals carry ${...} code with
+    quotes inside it, and a regex that spans them hides the identifiers it should mask. This walks the
+    bytes and tracks the quote state instead."""
+    out = bytearray()
+    i, n = 0, len(js or b'')
+    stack = []          # one entry per open template literal: brace depth inside ${...}
+    while i < n:
+        c = js[i:i + 1]
+        in_template_expr = bool(stack)
+        if in_template_expr and c == b'}' and stack[-1] == 0:
+            stack.pop()
+            out += c
+            i += 1
+            continue
+        if c in (b"'", b'"'):
+            quote = c
+            out += c
+            i += 1
+            while i < n:
+                d = js[i:i + 1]
+                out += d
+                i += 1
+                if d == b'\\' and i < n:
+                    out += js[i:i + 1]
+                    i += 1
+                elif d == quote:
+                    break
+            continue
+        if c == b'`':
+            out += c
+            i += 1
+            while i < n:
+                d = js[i:i + 1]
+                if d == b'\\' and i + 1 < n:
+                    out += js[i:i + 2]
+                    i += 2
+                    continue
+                if d == b'`':
+                    out += d
+                    i += 1
+                    break
+                if d == b'$' and js[i + 1:i + 2] == b'{':
+                    out += b'${'
+                    i += 2
+                    stack.append(0)
+                    break
+                out += d
+                i += 1
+            continue
+        if stack and c == b'{':
+            stack[-1] += 1
+            out += c
+            i += 1
+            continue
+        if c.isalpha() or c in (b'_', b'$'):
+            j = i
+            while j < n and (js[j:j + 1].isalnum() or js[j:j + 1] in (b'_', b'$')):
+                j += 1
+            out += b'_'
+            i = j
+            continue
+        out += c
+        i += 1
+    return bytes(out)
+
+
+def classify_pair(a, b):
+    """'identical', 'renamed' (same code, different minifier names) or 'differs' (a content change).
+
+    Identifier masking alone is not enough to call a pair renamed: a regex literal in minified code can
+    swallow a stretch of code as if it were a string, and then renamed identifiers survive the mask.
+    So the pair is called renamed when every region where the two masked bodies disagree is a run of
+    identifier characters and nothing else - which is the property being asserted, name-only
+    difference, checked directly rather than through a tokeniser's idea of what a string is. Above
+    MAX_DIFF_BYTES the region walk is skipped for the cheap equality test, because a two-megabyte
+    sequence comparison is not worth a half-hourly instrument's time."""
+    if a == b:
+        return 'identical'
+    ma, mb = mask(a), mask(b)
+    if ma == mb:
+        return 'renamed'
+    if max(len(ma), len(mb)) > MAX_DIFF_BYTES:
+        return 'differs'
+    # An identifier, or nothing: a digit run is a changed number, not a renamed variable.
+    name_only = re.compile(rb'^(?:[A-Za-z_$][A-Za-z0-9_$]*)?$')
+    sm = difflib.SequenceMatcher(None, ma, mb, autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == 'equal':
+            continue
+        if not (name_only.match(ma[i1:i2]) and name_only.match(mb[j1:j2])):
+            return 'differs'
+    return 'renamed'
+
+
+def walk_bundle(fetch_asset, entry, limit=250):
+    """{stem: bytes} for every chunk reachable from an entry chunk; None for one that would not load."""
+    seen, queue, out = set(), [entry], {}
+    while queue and len(out) < limit:
+        name = queue.pop()
+        if name in seen:
+            continue
+        seen.add(name)
+        try:
+            js = fetch_asset(name)
+        except Exception:
+            js = None
+        out[HASH.sub(rb'\1.\2', name.encode()).decode()] = js
+        for ref in (asset_refs(js) if js else {}).values():
+            if ref not in seen:
+                queue.append(ref)
+    return out
+
+
+def bundle_parity(fetch_asset_a, entry_a, fetch_asset_b, entry_b):
+    """Compare the two hosts' bundles by name stem. Informational: this never fails a run."""
+    a = walk_bundle(fetch_asset_a, entry_a)
+    b = walk_bundle(fetch_asset_b, entry_b)
+    same, renamed, differs, unread = [], [], [], []
+    for stem in sorted(set(a) & set(b)):
+        if a[stem] is None or b[stem] is None:
+            unread.append(stem)
+            continue
+        # Normalise the deployment's own artefacts before comparing: the base path and the hashed
+        # asset names differ on every host and every build, and an import specifier carries the name.
+        verdict = classify_pair(normalise(a[stem]), normalise(b[stem]))
+        if verdict == 'identical':
+            same.append(stem)
+        elif verdict == 'renamed':
+            renamed.append(stem)
+        else:
+            differs.append(stem)
+    return {'entry_a': entry_a, 'entry_b': entry_b, 'common': len(set(a) & set(b)),
+            'identical': same, 'renamed': renamed, 'differs': differs, 'unread': unread,
+            'only_a': sorted(set(a) - set(b)), 'only_b': sorted(set(b) - set(a))}
+
+
 def stamp_of(body):
     m = STAMP.search(body.decode('utf-8', 'replace'))
     return m.group(1) if m else None
@@ -96,6 +270,64 @@ def stamp_age_minutes(stamp, now_min):
     return (now_min - t).total_seconds() / 60.0
 
 
+def self_test():
+    """The truth table for the bundle line, asserted. Exit 1 on FAIL."""
+    ok = True
+
+    def check(name, got, want):
+        nonlocal ok
+        good = got == want
+        ok = ok and good
+        print('  %s %-58s want %r, got %r' % ('PASS' if good else 'FAIL', name, want, got))
+
+    a = b'function f(){const h=1;return h+2}var x="documents/";'
+    renamed = b'function f(){const u=1;return u+2}var x="documents/";'
+    changed = b'function f(){const h=1;return h+2}var x="documents/files/";'
+    check('same code is identical', classify_pair(a, a), 'identical')
+    check('minifier names only is renamed', classify_pair(a, renamed), 'renamed')
+    check('a changed string is a content change', classify_pair(a, changed), 'differs')
+    check('a changed number is a content change',
+          classify_pair(b'return 460', b'return 461'), 'differs')
+
+    # The control that makes the line worth having, stated on the real shape of the blindness: the
+    # old comparison normalises hashed asset names away - correctly, because the two hosts hash
+    # independently - so two pages that name different builds read as "same" to it. That is exactly
+    # what happened at 07:43:19Z on 20 Dec 2026: nine routes "same" while the two hosts ran different
+    # bundles. entry_of() is the field that names it.
+    html_a = b'<script src="assets/index-AAA11111.js"></script><p>x</p>'
+    html_b = b'<script src="assets/index-BBB22222.js"></script><p>x</p>'
+
+    def old_rule(x, y):
+        return hashlib.sha256(normalise(x)).hexdigest() == hashlib.sha256(normalise(y)).hexdigest()
+
+    check('the old comparison calls two different builds same', old_rule(html_a, html_b), True)
+    check('entry_of names the two builds apart',
+          (entry_of(html_a), entry_of(html_b)), ('index-AAA11111.js', 'index-BBB22222.js'))
+
+    # An entry that imports three chunks, as the real one does; the two hosts name them differently.
+    ent_a = b'import"./One-aaaaaaaa.js";import"./Two-bbbbbbbb.js";import"./Three-cccccccc.js";'
+    ent_b = b'import"./One-dddddddd.js";import"./Two-eeeeeeee.js";import"./Three-ffffffff.js";'
+
+    def fetch_a(name):
+        return {'index-11111111.js': ent_a, 'One-aaaaaaaa.js': a,
+                'Two-bbbbbbbb.js': a, 'Three-cccccccc.js': a}[name]
+
+    def fetch_b(name):
+        return {'index-22222222.js': ent_b, 'One-dddddddd.js': a,
+                'Two-eeeeeeee.js': renamed, 'Three-ffffffff.js': changed}[name]
+
+    r = bundle_parity(fetch_a, 'index-11111111.js', fetch_b, 'index-22222222.js')
+    check('bundle: the two identical chunks are counted', len(r['identical']), 2)
+    check('bundle: the renamed chunk is named', r['renamed'], ['Two.js'])
+    check('bundle: the changed chunk is named', r['differs'], ['Three.js'])
+    check('bundle: the two entries are carried', (r['entry_a'], r['entry_b']),
+          ('index-11111111.js', 'index-22222222.js'))
+    check('bundle: every chunk is reachable from the entry', r['common'], 4)
+
+    print('self-test: %s' % ('PASS' if ok else 'FAIL'))
+    return 0 if ok else 1
+
+
 def main():
     routes = list(CORE)
     if '--all' in sys.argv:
@@ -106,6 +338,8 @@ def main():
         except Exception as e:
             print('htmlparity: sitemap unreadable (%s) - NOT-RUN' % str(e)[:60])
             return 3
+    if '--self-test' in sys.argv:
+        return self_test()
     now_min = datetime.datetime.now(datetime.timezone.utc)
     rows, gens, bad = [], {}, 0
     for path in routes:
@@ -189,6 +423,44 @@ def main():
     if '--json' in sys.argv:
         json.dump({'at': now, 'rows': rows, 'generations': gens, 'diffs': diffs},
                   open('/tmp/htmlparity.json', 'w'), indent=1)
+    if '--bundle' in sys.argv:
+        # Informational, printed after the route table so it never changes an exit code.
+        entries = {}
+        for name, base in HOSTS:
+            try:
+                entries[name] = entry_of(fetch(base, '/'))
+            except Exception:
+                entries[name] = None
+        if not all(entries.values()):
+            print('htmlparity: bundle parity - NOT-RUN, no entry chunk named on %s'
+                  % ', '.join(h for h, e in entries.items() if not e))
+        else:
+            def fetch_asset(base):
+                def _get(name):
+                    req = urllib.request.Request(base + '/assets/' + name, headers=UA)
+                    with urllib.request.urlopen(req, timeout=45) as x:
+                        return x.read()
+                return _get
+            try:
+                r = bundle_parity(fetch_asset(HOSTS[0][1]), entries[HOSTS[0][0]],
+                                  fetch_asset(HOSTS[1][1]), entries[HOSTS[1][0]])
+                print('htmlparity: bundle parity (informational, never fails this run)')
+                print('  %-10s %s' % (HOSTS[0][0], r['entry_a']))
+                print('  %-10s %s' % (HOSTS[1][0], r['entry_b']))
+                print('  %d chunk(s) reachable from both: %d identical, %d renamed only, %d differ in content'
+                      % (r['common'], len(r['identical']), len(r['renamed']), len(r['differs'])))
+                if r['renamed']:
+                    print('  renamed only (same code, different minifier names): %s'
+                          % ', '.join(r['renamed']))
+                if r['differs']:
+                    print('  content-different: %s' % ', '.join(r['differs']))
+                if r['only_a'] or r['only_b']:
+                    print('  reachable from one host only: %s'
+                          % ', '.join(r['only_a'] + r['only_b']))
+                if r['unread']:
+                    print('  could not be read: %s' % ', '.join(r['unread']))
+            except Exception as e:
+                print('htmlparity: bundle parity - NOT-RUN (%s)' % str(e)[:60])
     if bad:
         print('htmlparity: %d route(s) could not be read - NOT-RUN for those' % bad)
         return 3
