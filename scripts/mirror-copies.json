@@ -61,9 +61,9 @@
       "paths": [
         ".github/workflows/feeds-refresh.yml"
       ],
-      "sha256": "f100474ace8df1c8480acbee4d4e91fe15022f72db3febde9afa7b7806caa77c",
+      "sha256": "3c6126622d1a81bd93c31d9b2fe15a16ce7224010c8c2e61a609d97c858b0e5f",
       "authoritative": "main",
-      "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line."
+      "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line. Re-pinned 20 December 2026 to the bytes both copies carry after the events and scholarships carry retry landed (main 58af99069, source b64b60ea2): the pin was not updated in that change, so build-and-smoke went red at 04:48:55Z on a byte comparison of two identical files and no publish since could find a green build."
     },
     {
       "name": "the forms recheck workflow",
