@@ -175,7 +175,12 @@ def evaluate(jobs, records, crons, now, state, self_max=SELF_MAX_MINUTES):
             verdict = 'PASS'
         note = ''
         if interval is not None and cadence is not None and interval != cadence:
-            note = '  (cron %d min vs registry %d)' % (interval, cadence)
+            # NOT a disagreement. On 19 December 522ed940f set the rule on both collector workflows -
+            # "the cron is a bonus, the floor is the cadence" - so the registry's 300 is the promise and
+            # the workflow cron is the backstop that keeps a sweep moving when nothing else does. Said
+            # in those words here, because "cron 240 vs registry 300" reads as a conflict and the next
+            # person would go looking for the wrong one to fix.
+            note = '  (cron %d min backstop, registry %d min the cadence)' % (interval, cadence)
         lines.append('%-34s %-7s age %6.1f min = now %s - last %s (%s), cadence %s, stale %s%s'
                      % (name, verdict, age, now.strftime('%Y-%m-%dT%H:%M:%SZ'),
                         t.strftime('%Y-%m-%dT%H:%M:%SZ'), field, cadence, stale, note))
