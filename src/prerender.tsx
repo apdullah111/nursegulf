@@ -321,5 +321,4 @@ export const PRERENDER_ROUTES: { id: string; path: string }[] = [
   ...PATHWAY_PAGES.map((p) => ({ id: p.id, path: `pathway/${p.id}` })),
   { id: 'plan', path: 'plan' },
   { id: 'ready', path: 'ready' },
-  ...COLLECTION_SPECS.map((c: any) => ({ id: `practice/c:${c.id}`, path: `practice/c:${c.id}` })),
 ];
