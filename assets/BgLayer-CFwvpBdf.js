@@ -1,4 +1,4 @@
-import{r as P,j as ge}from"./react-vendor-BriE5KIz.js";import{aM as pe}from"./index-Bwfrxr78.js";const oe="ng-bg-style",ve=`
+import{r as P,j as ge}from"./react-vendor-BriE5KIz.js";import{aM as pe}from"./index-BkmNOxdd.js";const oe="ng-bg-style",ve=`
 [data-ng-bg]{
   position:fixed; inset:0; z-index:0; pointer-events:none;
   background:transparent; overflow:hidden; contain:strict;
