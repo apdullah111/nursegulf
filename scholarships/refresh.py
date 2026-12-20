@@ -30,6 +30,13 @@ States it can leave an entry in (field `check_status`):
                 page") and the old text is kept in `deadline_previous`, so a card can never go
                 on showing a date its source stopped stating.
 
+One unread pass is not evidence that a page changed. A row that was read keeps the state it earned
+- verified, no_date, date_mismatch or quote_missing - until the same failure happens twice running
+(`unread_misses`, reset by any successful read), and only then does it flip to blocked, unreachable
+or unparsed. Without that, one 503 in a later sweep turns a verified row into an unverified one and
+the number the page shows moves while the world stands still. A 404 or 410 is not tolerated: the
+page answering "gone" is an answer, and it flips on the first pass.
+
 Two rules the job keeps:
   * generated_at only moves forward on a sweep that verified at least one entry, so the page
     cannot read "as of today" after a sweep that reached nothing.
@@ -64,6 +71,8 @@ BLOCKED_CODES = (401, 403, 406, 429, 451, 503)
 # and stops offering the link, because a reader sent to a dead page learns nothing.
 DEAD_CODES = (404, 410)
 CONFIRM_MISSES = 2          # consecutive misses before a date is withdrawn
+UNREAD_CONFIRM = 2          # consecutive unread passes before a row loses the state it was read in
+READ_STATES = ('verified', 'no_date', 'date_mismatch', 'quote_missing')
 
 socket.setdefaulttimeout(TIMEOUT)
 
@@ -188,6 +197,26 @@ def age_days(iso, today):
     return (datetime.date.fromisoformat(today) - d).days
 
 
+def unread_pass(entry, out, status, note):
+    """The fields for a pass that could not read the page.
+
+    A row that was read keeps the state it earned until the same failure happens twice running.
+    `last_checked` does not move either: it is the date the page was last read, and a failed read
+    is not a read. The counter is what a later pass counts, so the served number means "we could
+    not read this twice" rather than "one pass got a 503".
+    """
+    misses = int(entry.get('unread_misses') or 0) + 1
+    out['unread_misses'] = misses
+    was = entry.get('check_status')
+    if was in READ_STATES and misses < UNREAD_CONFIRM:
+        out.update(check_status=was,
+                   check_note='%s on this pass; the row keeps the state it was read in (%d of %d)'
+                              % (note, misses, UNREAD_CONFIRM))
+        return out
+    out.update(check_status=status, check_note=note)
+    return out
+
+
 def check(entry, today):
     """Return the fields this entry should carry after the sweep."""
     url = entry.get('deadline_source') or entry.get('url')
@@ -200,24 +229,21 @@ def check(entry, today):
 
     code, text, note = fetch(url)
     if code is None:
-        out.update(check_status='unreachable', check_note=note)
-        return out
+        return unread_pass(entry, out, 'unreachable', note)
     if code in BLOCKED_CODES:
-        out.update(check_status='blocked', check_note='HTTP %s to an automated request' % code)
-        return out
+        return unread_pass(entry, out, 'blocked', 'HTTP %s to an automated request' % code)
     if code in DEAD_CODES:
+        # a page that answers "gone" is answering: this flips on the first pass, and it keeps the
+        # last date while it stops offering the link
         out.update(check_status='unreachable', check_note='HTTP %s: the page is gone' % code,
-                   link_state='dead', link_dead_url=url, link_checked=today)
+                   link_state='dead', link_dead_url=url, link_checked=today, unread_misses=0)
         return out
     if code != 200:
-        out.update(check_status='unreachable', check_note='HTTP %s' % code)
-        return out
+        return unread_pass(entry, out, 'unreachable', 'HTTP %s' % code)
     # the page answered, so whatever it said, the link is alive again
     out.update(link_state='live', link_checked=today, link_dead_url=None)
     if note == 'pdf':
-        out.update(check_status='unparsed', check_note='PDF, not read as text',
-                   last_checked=today)
-        return out
+        return unread_pass(entry, out, 'unparsed', 'the page answered as a PDF, not as text')
 
     body = norm(text)
     # One bounded second read, taken only when the first one did not carry the programme page or
@@ -240,21 +266,20 @@ def check(entry, today):
     if not readable_programme(text):
         second_read()
     if not readable_programme(text):
-        out.update(check_status='unparsed',
-                   check_note='the answer carried no programme text (gate page or script shell), '
-                              'so nothing was counted against the quote')
-        return out
+        return unread_pass(entry, out, 'unparsed',
+                      'the answer carried no programme text (gate page or script shell), so nothing '
+                      'was counted against the quote')
 
     if quote and norm(quote) not in body:
         # Not on the page we just read. A read that already was the confirmation read has
         # answered; otherwise confirm once before believing the sentence is gone, and count a
         # miss only when the confirming read actually carried the programme page.
         if not reread and not second_read():
-            out.update(check_status='unparsed',
-                       check_note='the confirmation read carried no programme text, so the missing '
-                                  'quote was not counted')
-            return out
+            return unread_pass(entry, out, 'unparsed',
+                          'the confirmation read carried no programme text, so the missing quote was '
+                          'not counted')
         if norm(quote) not in body:
+            out['unread_misses'] = 0          # the page was read; only the sentence is gone
             misses = int(entry.get('quote_misses') or 0) + 1
             out['quote_misses'] = misses
             if misses >= CONFIRM_MISSES:
@@ -277,12 +302,13 @@ def check(entry, today):
     if iso:
         forms = [norm(f) for f in date_forms(iso)]
         if not any(f in body for f in forms):
+            out['unread_misses'] = 0
             out.update(check_status='date_mismatch',
                        check_note='page no longer writes %s the same way' % iso)
             return out
 
     out.update(check_status='verified' if (quote or iso) else 'no_date',
-               last_checked=today, check_note='')
+               last_checked=today, check_note='', unread_misses=0)
     return out
 
 
