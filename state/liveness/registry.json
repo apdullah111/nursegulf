@@ -16,11 +16,11 @@
     {
       "job": "forms-floor",
       "workflow": null,
-      "cadence_minutes": 15,
+      "cadence_minutes": 60,
       "stale_after_minutes": 180,
       "gates": false,
       "state": null,
-      "note": "Added 20 December 2026 by the deploy lane on main's instruction. THIS FLOOR IS THE COLLECTOR'S CADENCE: GitHub's scheduler has never delivered forms-recheck's own cron at the rate it asks - measured 17 December, eight scheduled runs in the workflow's whole history, 5h30m to 36h58m apart, about 1.5 a day against 4.8 asked for - so the five-hourly sweep is kept by this floor's dispatch and the cron is the backstop, not the cadence. The collector's last_success is read from state/liveness/forms-recheck.recheck.json and not from here: cadence_minutes on this entry is the floor's own wake, fifteen minutes. It does not gate, because a floor that refused a publish could never let the next dispatch through, so a silent floor prints WATCH instead. 180 rather than 15 because an idle floor only rewrites its settled stamp when the decision changes or the stamp is over an hour old. Its pre-decision record carries last_success null on purpose, so a floor killed during a dispatch attempt reads as MISSING rather than as fresh."
+      "note": "Added 20 December 2026 by the deploy lane on main's instruction; cadence corrected to 60 the same day on main's ruling, after guardian raised it. WHAT THIS ENTRY MEASURES: the floor's own record, which is a DECISION record, not a heartbeat - it is rewritten when the decision changes or when the previous one is over an hour old, so a fifteen-minute cadence here would read LATE on almost every run and train the next reader to skip the column. At 60 it is a three-hour death watch, not a fifteen-minute one: a floor that stops entirely prints MISSING after three hours, which is the failure this entry exists to catch. THE BACKSTOP BEHIND IT: the collector's own cron. Guardian measured forms-recheck's cron at eight scheduled runs in the workflow's whole history, 5h30m to 36h58m apart - so the cron is not the cadence and cannot be relied on as one, it is only the last thing that would run if this floor died. What actually keeps the sweep five-hourly is the floor's dispatch, whose wake is fifteen minutes; that wake is not what this entry reads. The collector's last_success is read from state/liveness/forms-recheck.recheck.json and not from here. gates false, because a floor that refused a publish could never let the next dispatch through, so a silent floor prints WATCH instead. Its pre-decision record carries last_success null on purpose, so a floor killed during a dispatch attempt reads as MISSING rather than as fresh."
     },
     {
       "job": "documents-recheck.recheck",
@@ -38,11 +38,11 @@
     {
       "job": "documents-floor",
       "workflow": null,
-      "cadence_minutes": 15,
+      "cadence_minutes": 60,
       "stale_after_minutes": 180,
       "gates": false,
       "state": null,
-      "note": "Added 20 December 2026 by the deploy lane on main's instruction. THIS FLOOR IS THE COLLECTOR'S CADENCE: GitHub's scheduler has never delivered documents-recheck's own cron at the rate it asks - measured 17 December, eight scheduled runs in the workflow's whole history, 5h30m to 36h58m apart, about 1.5 a day against 4.8 asked for - so the five-hourly sweep is kept by this floor's dispatch and the cron is the backstop, not the cadence. The collector's probe_at is read from state/liveness/documents-recheck.recheck.json and not from here: cadence_minutes on this entry is the floor's own wake, fifteen minutes. It does not gate, because a floor that refused a publish could never let the next dispatch through, so a silent floor prints WATCH instead. 180 rather than 15 because an idle floor only rewrites its settled stamp when the decision changes or the stamp is over an hour old. Its pre-decision record carries last_success null on purpose, so a floor killed during a dispatch attempt reads as MISSING rather than as fresh."
+      "note": "Added 20 December 2026 by the deploy lane on main's instruction; cadence corrected to 60 the same day on main's ruling, after guardian raised it. WHAT THIS ENTRY MEASURES: the floor's own record, which is a DECISION record, not a heartbeat - it is rewritten when the decision changes or when the previous one is over an hour old, so a fifteen-minute cadence here would read LATE on almost every run and train the next reader to skip the column. At 60 it is a three-hour death watch, not a fifteen-minute one: a floor that stops entirely prints MISSING after three hours, which is the failure this entry exists to catch. THE BACKSTOP BEHIND IT: the collector's own cron. Guardian measured documents-recheck's cron at eight scheduled runs in the workflow's whole history, 5h30m to 36h58m apart - so the cron is not the cadence and cannot be relied on as one, it is only the last thing that would run if this floor died. What actually keeps the sweep five-hourly is the floor's dispatch, whose wake is fifteen minutes; that wake is not what this entry reads. The collector's probe_at is read from state/liveness/documents-recheck.recheck.json and not from here. gates false, because a floor that refused a publish could never let the next dispatch through, so a silent floor prints WATCH instead. Its pre-decision record carries last_success null on purpose, so a floor killed during a dispatch attempt reads as MISSING rather than as fresh."
     },
     {
       "job": "feeds-refresh.refresh-courses",
