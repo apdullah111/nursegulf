@@ -11,6 +11,7 @@
  * new route cannot ship as another page's title.
  */
 import { SECTIONS } from './taxonomy';
+import { COLLECTION_SPECS } from './collections.mjs';
 /* The prerenderer's own table, imported rather than copied: every route that has a title and a
    description there is a route the shell can name after hydration, and a route added to that file
    gets its title here without a second edit. */
@@ -204,6 +205,17 @@ export function appPathMeta(path: string): Meta | null {
     if (head === 'practice' && arg === 'all') {
       const base = APP.practice;
       return base ? { ...base, canonical: 'practice' } : null;
+    }
+    /* A focused collection is not a section: /practice/c:<id>/ is the link the Study cards push, so
+       it needs a title of its own rather than the practice shell's. Its description says what the set
+       is, and does not borrow the blueprint's language, because it is not a blueprint area. */
+    if (head === 'practice' && arg.startsWith('c:')) {
+      const c = (COLLECTION_SPECS as any[]).find((x) => x.id === arg.slice(2));
+      if (!c) return null;
+      return {
+        title: `${c.name} · NurseGulf`,
+        desc: `${c.blurb} A focused practice set drawn from the bank, with an explanation for every option.`,
+      };
     }
     const name = sectionName(arg);
     if (!name) return null;
