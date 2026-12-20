@@ -74,7 +74,7 @@ perfbaseline.py anon401.py creditsread.py licence_scan.py asset_audit3.py docume
 tiles3s.py scholcheck.py probe.sh assetcheck.sh textcheck.js nojs.js measure.js cdp.js sweep.js
 simvitals4.js ivpop.sh feedsnap.sh ex.py hb.py tiles.py acadgroup.py plancheck.py perf.py feedage.py
 count9.py sections.py prometric_rows.py sweeps.py jobcheck.py COVERAGE.md edge-population.txt pageink.py
-bank_tell_gate.py keylength.py"
+bank_tell_gate.py keylength.py prerenderpin.py"
 missing=""
 for f in $MANIFEST; do
   # check the source, not just the destination: a leftover file from an earlier run would
@@ -111,6 +111,7 @@ echo "  python3 /tmp/ng/inst/asset_audit3.py"
 echo "  python3 /tmp/ng/inst/documents_rights.py"
 echo "  python3 /tmp/ng/inst/hostparity.py"
 echo "  python3 /tmp/ng/inst/deployledger.py"
+echo "  python3 /tmp/ng/inst/prerenderpin.py"
 if [ -n "$missing" ]; then
   echo "NOT-RESTORED:$missing"
   echo "These are not on the guardian branch yet, so a fresh box does not get them. Nothing here is"
