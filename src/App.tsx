@@ -831,8 +831,12 @@ export function App() {
   const loadKey = `${store.track}|${want}`;
   useEffect(() => {
     if (!needsItems || !bank || itemsLoading) return;
-    if (loadedFor === loadKey && (bank.items.length || want !== 'all')) return;
-    if (want === 'all' && loadedFor === loadKey && bank.items.length) return;
+    /* A pool loaded for 'all' is not the whole bank: the first pass is a shard. A collection needs
+       every group, so a shard that arrived for 'all' must not satisfy this route. Without bankWhole
+       here, a visit to /practice/ earlier in the session marked 'all' as loaded, and a click from
+       Study into a collection found "already loaded" and issued nothing - the URL changed and the
+       screen said the batch did not arrive, while a full load of the same URL worked. */
+    if (loadedFor === loadKey && (bank.items.length || want !== 'all') && (!wantsWholeBank || bankWhole)) return;
     setItemsLoading(true);
     setItemsError(null);
     const job = want === 'all'
@@ -887,7 +891,7 @@ export function App() {
     job
       .catch((e) => setItemsError(String(e?.message || e)))
       .finally(() => setItemsLoading(false));
-  }, [needsItems, bank, itemsLoading, fixtures, want, loadKey, practiceSection, loadedFor, retryTick, route.name]);
+  }, [needsItems, bank, itemsLoading, fixtures, want, loadKey, practiceSection, loadedFor, retryTick, route.name, wantsWholeBank, bankWhole]);
 
   /* the rationale streams in after the questions, and the screen that shows it has to re-render
      when it lands rather than waiting for the next click */
