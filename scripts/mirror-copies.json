@@ -70,7 +70,7 @@
       "paths": [
         ".github/workflows/forms-recheck.yml"
       ],
-      "sha256": "980516b2869a3d832082057fa331ec1b4579ca041af46a61c6de06a4bba3964d",
+      "sha256": "5355f2fc603e709198ebe5ed16bcc11413112ac359c08e2d467e09014da6a6f9",
       "authoritative": "main",
       "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it."
     },
@@ -98,7 +98,7 @@
       "paths": [
         "scripts/dispatch-documents-floor.sh"
       ],
-      "sha256": "0a5d80ef7454879fb3a2fd41107b1e314a32c85eedb14f623146c830ab1ab04b",
+      "sha256": "c60dbd2852344b567a1493ba54d0af0e205369ccfc3863189d196492cfde399c",
       "authoritative": "main",
       "authoritative_why": "same shape as the forms floor: floors.yml runs main's copy, source carries a copy at the same path, and nothing compared them until 15 December."
     },
