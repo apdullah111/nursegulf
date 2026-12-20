@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>nav test</title></head><body>
+<div id="out">running</div>
+<iframe id="f" src="/nursegulf/" style="width:1200px;height:800px"></iframe>
+<script>
+const out = document.getElementById('out');
+const f = document.getElementById('f');
+const results = [];
+function log(s){ results.push(s); out.textContent = results.join(' | '); }
+f.onload = function(){
+  const w = f.contentWindow, d = f.contentDocument;
+  setTimeout(function(){
+    // (a) destinations present, counted against the list
+    const want = ['pathways','forms','documents','books','interview','jobs','scholarships','cv','sim','drugs','credits'];
+    const have = [...d.querySelectorAll('.foot-nav a')].map(a => a.getAttribute('href').replace('/nursegulf/','').replace(/\/$/,''));
+    const missing = want.filter(x => !have.includes(x));
+    log('A: ' + (missing.length ? 'FAIL missing ' + missing.join(',') : 'PASS ' + want.length + '/' + want.length));
+    // (b) a click on a NON-app route must navigate (not route client-side)
+    const drugs = [...d.querySelectorAll('.foot-nav a')].find(a => a.getAttribute('href').includes('/drugs/'));
+    w.__ngNoReload = 1;
+    drugs.click();
+    setTimeout(function(){
+      const after = f.contentWindow;
+      const marker = after.__ngNoReload;
+      const title = after.document.title.slice(0,40);
+      log('B1 drugs: marker=' + marker + ' title="' + title + '"');
+      log(marker === 1 && /not found/i.test(title) ? 'B1: FAIL routed a static page into not-found' : 'B1: PASS real navigation');
+    }, 2500);
+  }, 2500);
+};
+</script></body></html>
