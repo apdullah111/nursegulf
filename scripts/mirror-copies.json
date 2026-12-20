@@ -52,7 +52,7 @@
       "paths": [
         "scripts/events_recheck.py"
       ],
-      "sha256": "a182ec8af9d1e39d80630fcf70e3b0d9ec0fabd513dd3e0173ce35101c725016",
+      "sha256": "947ec821860f4b5c811402510dd3cd88a02c81ac41194faf4a74b4b63a474b00",
       "authoritative": "main",
       "authoritative_why": "main is the copy that EXECUTES, for the same reason as the scholarship parser: feeds-refresh.yml checks out ref: main and runs this file from that checkout, so a line added on source never reaches a sweep. The line is provenance - feed[\"written_by\"] names the job that wrote the feed - and it sat inert on source from 17 December until main carried it the same day. This entry previously named source authoritative, which was true about which copy was newer and wrong about which one runs."
     },
