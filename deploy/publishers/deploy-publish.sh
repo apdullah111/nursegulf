@@ -1174,6 +1174,34 @@ for p in $BOT_PATHS; do
   fi
   git show "$MAIN_SHA:$p" > /tmp/main-copy.$$ 2>/dev/null || { echo "     $p: could not read main's copy - leaving the build's in place"; rm -f /tmp/main-copy.$$; continue; }
   if [ ! -f "$p" ]; then
+    if [ -d "$p" ]; then
+      # >>> collector-dir-checkout
+      # A DIRECTORY ROW REACHES THIS BRANCH AS A DIRECTORY, and `git checkout main -- documents/` restores
+      # THE WHOLE DIRECTORY from main - including the pages the build has just written into it. That is
+      # what left github.io's /diplomas/, /documents/ and /jobs/ baking the previous build's entry after
+      # the 20 December publish: prerenderpin read 3 of 11 STALE there while pages.dev pinned all 11,
+      # because Cloudflare builds every page and github.io is published from this tree. The rsync had
+      # written the new pages; this line put main's older ones back, and the pages commit then had nothing
+      # to stage for them. A collector directory belongs to main for the files the build does NOT produce;
+      # a file it does produce is this publish's own output. So the restore below skips those, by the same
+      # rule the directory branch above uses, and names what it left alone.
+      d=${p%/}
+      restored=0
+      kept_built=0
+      while IFS= read -r f; do
+        [ -n "$f" ] || continue
+        if [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ]; then kept_built=$((kept_built + 1)); continue; fi
+        if [ ! -f "$f" ] || ! cmp -s <(git show "$MAIN_SHA:$f" 2>/dev/null) "$f"; then
+          git checkout -q "$MAIN_SHA" -- "$f" 2>/dev/null || { echo "STOPPED: could not take $f from main. Nothing committed, nothing pushed." >&2; exit 1; }
+          restored=$((restored + 1))
+        fi
+      done <<< "$(git ls-tree -r --name-only "$MAIN_SHA" -- "$d")"
+      echo "     $p: collector directory - $restored file(s) taken from main, $kept_built left as the build produced them"
+      # <<< collector-dir-checkout
+      subs=$((subs + 1))
+      rm -f /tmp/main-copy.$$
+      continue
+    fi
     echo "     $p: main has it and the build does not - taking main's (a publish does not delete a collector file)"
     git checkout -q "$MAIN_SHA" -- "$p" || { echo "STOPPED: could not take $p from main. Nothing committed, nothing pushed." >&2; exit 1; }
     subs=$((subs + 1))
