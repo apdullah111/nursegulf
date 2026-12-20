@@ -1109,14 +1109,17 @@ for p in $BOT_PATHS; do
   case "$p" in '!'*) only=1; p=${p#!} ;; '?'*) p=${p#?} ;; esac
   case "$p" in
     *"/*")
-      # THE PATTERN IS THE PRINTED FORM. scripts/ownership.mjs prints a directory rule without its
-      # trailing slash and with `/*` appended, so the row arrives as `state/liveness/*` - which is why
-      # the old `*/)` branch never matched a row that exists and every directory rule fell through to
-      # the file branch, printed "neither main nor the build carries it", and did nothing. Measured in
-      # the 20 December rehearsal of this very change: the restore never ran and the guard was the only
-      # thing between a stale record and a revert - a refusal where the fix was meant to be a repair.
-      # git matches `state/liveness/*` recursively, so the glob is also the pathspec.
-      # A DIRECTORY RULE IS NOT A NOTE, AND UNTIL 20 DECEMBER THIS BRANCH TREATED IT AS ONE. The row said
+      # HOW A DIRECTORY ROW ACTUALLY ARRIVES, measured on the 20 December publish rather than reasoned
+      # about: `for p in $BOT_PATHS` glob-expands the row in the tree, so `state/liveness/*` arrives as
+      # the thirteen stamp files and the FILE branch above compares each one and takes main's copy when
+      # they differ. That is what kept every collector record through that publish - "34 considered, 11
+      # taken from main, 1 of those with no stamp direction" - and it is why the rule worked even while
+      # this branch was unreachable, which it was: it matched `*/` and ownership.mjs prints `dir/*`.
+      # THIS BRANCH IS THE GAP THE GLOB CANNOT SEE. A row whose glob matches nothing in the tree arrives
+      # literally, and that is the one case the loop above cannot handle: a file main has that the tree
+      # does not, which a publish would otherwise leave deleted. It restores main's files for that row.
+      # A file the build produced is skipped in both paths - cv/index.html is a page, not a record.
+      # THE PATTERN IS THE PRINTED FORM, and it is quoted so the star is literal.      # A DIRECTORY RULE IS NOT A NOTE, AND UNTIL 20 DECEMBER THIS BRANCH TREATED IT AS ONE. The row said
       # the rsync excluded the directory, so the tree could not carry a stale copy - but an rsync exclude
       # stops the BUILD from writing the path and leaves whatever the tree already holds. The tree is not
       # only what this run put there: when a push is rejected, push_main rebases and `exec`s this script
