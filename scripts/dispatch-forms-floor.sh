@@ -132,6 +132,26 @@ else
   echo "FAIL could not fetch origin main"
   exit 1
 fi
+# RUN THE BODY MAIN SAYS. This script moves its own tree to origin/main in the sync just above, and a
+# shell reads a script as it goes: a run that resets the tree mid-script keeps executing the copy it
+# had already loaded. So the first run after any change to this file would run the OLD body while the
+# log and the record said the new one was running - a record saying something the world does not.
+# Measured on 20 December 2026: the first run after this file changed printed the old body's skip
+# message against a record the new body would have settled. So the body is read out of origin/main,
+# after the fetch above has made that ref current, and exec'd. The guard stops a loop, and a body that
+# cannot be read falls through to the copy on disk with a line saying so rather than running silently.
+if [ -z "${NURSEGULF_FLOOR_BODY:-}" ]; then
+  _body=$(git show "origin/main:scripts/dispatch-forms-floor.sh" 2>/dev/null)
+  if [ -n "$_body" ]; then
+    _btmp="${TMPDIR:-/tmp}/nursegulf-floor-body-forms.sh"
+    printf '%s\n' "$_body" > "$_btmp" || _btmp=""
+    if [ -n "$_btmp" ]; then
+      NURSEGULF_FLOOR_BODY="origin/main:scripts/dispatch-forms-floor.sh" exec bash "$_btmp" "$@"
+    fi
+  fi
+  echo "note origin/main:scripts/dispatch-forms-floor.sh could not be read here, so this run uses the copy on disk"
+fi
+
 MODE=${1:-check}
 
 push_main() {
