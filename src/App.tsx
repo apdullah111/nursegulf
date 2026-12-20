@@ -13,7 +13,7 @@ import { checkAttemptSession, SessionVerdict } from './session';
 import { StartGateCard } from './StartGate';
 import { openAccountCard } from './accountCard';
 import { useItemKeys } from './keys';
-import { Answer, Bank, answerIsBlank, emptyAnswer, getSataRule, highlightAsked, isCorrect, Item, keyIsPending, keyMissing, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
+import { Answer, Bank, answerIsBlank, clearFailedChunks, emptyAnswer, getSataRule, highlightAsked, isCorrect, Item, keyIsPending, keyMissing, itemsForSection, loadBank, loadBankFirstPass, loadBankSection, loadBankSummary, markSeen, onReviewReady, pickItems, pickMixed, preloadBank, preloadReview, readInlineSummary, readSeen, SataRule, scoreSata, sectionCounts, setSataRule } from './bank';
 import { pickExamSet } from './examSet';
 import { oneMemberPerFamily } from './families';
 import type { ExamResult, ExamState } from './Exam';
@@ -989,6 +989,9 @@ export function App() {
   }, []);
 
   const retryItems = () => {
+    /* The reader's own Try again is the retry trigger: a chunk that failed twice is not asked for
+       again until this runs, so the failure card is not quietly hammering the network behind itself. */
+    clearFailedChunks();
     setItemsError(null);
     setLoadedFor(null);
     setRetryTick((t) => t + 1);
