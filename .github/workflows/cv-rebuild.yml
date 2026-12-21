@@ -131,6 +131,23 @@ jobs:
           path: .cvtext
           key: cvtext-${{ github.run_id }}
 
+      - name: regenerate the page's profile counts from the files this run wrote
+        # profile.json has no writer in this job, so after every rebuild main carried a profile
+        # describing the previous generation's records - stamped 20 December beside req files from
+        # the 21st (owner, 2026-12-21). It is regenerated here by the SAME two scripts the site build
+        # runs, in the same order, unmodified and with no local copy: derive-profile-counts.mjs takes
+        # total, described, items, years and specialties from the feed and the req files, then
+        # fill-profile-derived.mjs fills the two derived keys. One shape, produced in two places; if
+        # the scripts and the build ever diverge, the file goes back to one writer.
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin cf-root
+          mkdir -p /tmp/cvgen
+          git show origin/cf-root:scripts/cv/derive-profile-counts.mjs > /tmp/cvgen/derive-profile-counts.mjs
+          git show origin/cf-root:scripts/cv/fill-profile-derived.mjs   > /tmp/cvgen/fill-profile-derived.mjs
+          node /tmp/cvgen/derive-profile-counts.mjs --dir cv --feed jobs/index.json
+          node /tmp/cvgen/fill-profile-derived.mjs --dir cv
+
       - name: refuse a commit whose index disagrees with its files
         # The index and the records must be one generation (owner, 2026-12-21). rebuild.py writes
         # cv/sets.json itself when NG_WRITE_SETS=1, so in this job they are written by the same run -
@@ -156,9 +173,34 @@ jobs:
               elif n != listed[code].get('records_with_items'):
                   problems.append('%s: index says %s, file has %s'
                                   % (code, listed[code].get('records_with_items'), n))
+          prof = json.load(open('cv/profile.json'))
+          feed = json.load(open('jobs/index.json'))
+          fcount = {c['code']: c.get('count') for c in feed.get('countries') or []}
+          for code, v in sorted((prof.get('countries') or {}).items()):
+              try:
+                  postings = json.load(open('cv/req-%s.json' % code)).get('postings') or []
+              except FileNotFoundError:
+                  if fcount.get(code):
+                      problems.append('%s: profile carries it and the feed has %s postings, but there '
+                                      'is no req file' % (code, fcount[code]))
+                  continue
+              described = v.get('described')
+              if described is not None and described != len(postings):
+                  problems.append('%s: profile described says %s, file has %s postings'
+                                  % (code, described, len(postings)))
+              years = v.get('years') or {}
+              if years and described is not None:
+                  total_years = sum(x for x in years.values() if isinstance(x, int))
+                  if total_years != described:
+                      problems.append('%s: profile years add to %s, described is %s'
+                                      % (code, total_years, described))
+              total = v.get('total')
+              if total is not None and fcount.get(code) is not None and total != fcount[code]:
+                  problems.append('%s: profile total says %s, the feed carries %s'
+                                  % (code, total, fcount[code]))
           if problems:
-              sys.exit('cv/sets.json and the req files are not one generation: ' + '; '.join(problems))
-          print('cv/sets.json agrees with all %d req files' % len(present))
+              sys.exit('cv/ is not one generation: ' + '; '.join(problems))
+          print('cv/sets.json, cv/profile.json and all %d req files are one generation' % len(present))
           EOF
 
       - name: commit main when the sets moved
@@ -167,7 +209,7 @@ jobs:
           set -euo pipefail
           git config user.name "nursegulf cv bot"
           git config user.email "cv-bot@users.noreply.github.com"
-          git add -- 'cv/req-*.json' cv/sets.json
+          git add -- 'cv/req-*.json' cv/sets.json cv/profile.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No requirement set changed; nothing committed."
