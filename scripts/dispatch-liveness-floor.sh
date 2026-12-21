@@ -188,7 +188,7 @@ read_runs() {
   if [ -n "${RUNS_JSON:-}" ]; then
     # One object, or a list of responses consumed in order. A one-element list is the first response,
     # not a malformed fixture: the "a run is in flight" case is exactly one response.
-    jq -c --argjson i "$1" 'if type=="array" then (if length == 1 then .[0] else .[i-1] end) else . end' "$RUNS_JSON" 2>/dev/null
+    jq -c --argjson i "$1" 'if type=="array" then (if length == 1 then .[0] else .[$i-1] end) else . end' "$RUNS_JSON" 2>/dev/null
     return
   fi
   curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/$WORKFLOW/runs?per_page=50" 2>/dev/null
