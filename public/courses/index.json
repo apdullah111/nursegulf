@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T10:06:00+02:00",
+ "generated_at": "2026-12-21T10:24:11+02:00",
  "courses": [
   {
    "id": "unmc-npqic-obstetric-hemorrhage-beyond-atony",
@@ -5224,14 +5224,14 @@
  ],
  "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit.",
  "verification": {
-  "at": "2026-12-21T09:23:59+02:00",
-  "rows": 125,
-  "ok": 106,
+  "at": "2026-12-21T10:24:11+02:00",
+  "rows": 128,
+  "ok": 109,
   "blocked": 19,
   "gone": 0,
   "unreachable": 0,
   "note": "ok means the source URL answered. It does not mean the contact hours or the certificate wording were re-read; a row's own last_checked carries that date."
  },
- "written_by": "hand-verified rows added by the deploy lane, 2026-12-21 (3 ANA courses, approved by main 10:02)",
+ "written_by": "feeds-refresh.yml (refresh-courses job)",
  "build_at": "2026-12-13T16:26:54+02:00"
 }
