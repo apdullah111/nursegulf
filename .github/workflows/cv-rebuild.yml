@@ -131,6 +131,36 @@ jobs:
           path: .cvtext
           key: cvtext-${{ github.run_id }}
 
+      - name: refuse a commit whose index disagrees with its files
+        # The index and the records must be one generation (owner, 2026-12-21). rebuild.py writes
+        # cv/sets.json itself when NG_WRITE_SETS=1, so in this job they are written by the same run -
+        # but a publish gate is not the place to find out that a rename, a prune or a hand edit has
+        # parted them, because a publish is where they meet in front of a reader. This refuses the
+        # commit instead, and says which country disagreed.
+        run: |
+          python3 - <<'EOF'
+          import glob, json, sys
+          sets = json.load(open('cv/sets.json'))
+          listed = {s['code']: s for s in sets.get('sets') or []}
+          present = sorted(f.rsplit('/', 1)[-1][4:6] for f in glob.glob('cv/req-*.json'))
+          problems = []
+          if sorted(listed) != present:
+              problems.append('index lists %s, files are %s' % (sorted(listed), present))
+          for code in sorted(set(listed) & set(present)):
+              doc = json.load(open('cv/req-%s.json' % code))
+              n = doc.get('postings_with_items')
+              if n is None and isinstance(doc.get('postings'), list):
+                  n = sum(1 for p in doc['postings'] if p.get('items'))
+              if n is None:
+                  problems.append('%s carries neither postings_with_items nor postings' % code)
+              elif n != listed[code].get('records_with_items'):
+                  problems.append('%s: index says %s, file has %s'
+                                  % (code, listed[code].get('records_with_items'), n))
+          if problems:
+              sys.exit('cv/sets.json and the req files are not one generation: ' + '; '.join(problems))
+          print('cv/sets.json agrees with all %d req files' % len(present))
+          EOF
+
       - name: commit main when the sets moved
         id: commit
         run: |
