@@ -306,7 +306,7 @@ echo "decision: $decision"
 # absent and the line stays in the log. The disagreement case, which is the one that says the probe is
 # unreliable, is still stamped on main.
 if [ -n "${probe_note:-}" ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
-  printf -- '- %s held: %s\n' "$(basename "$0")" "$probe_note" >> "$GITHUB_STEP_SUMMARY"
+  printf -- '- %s: %s\n' "$(basename "$0")" "$probe_note" >> "$GITHUB_STEP_SUMMARY"
 fi
 [ -n "${api_note:-}" ] && echo "note: $api_note"
 
