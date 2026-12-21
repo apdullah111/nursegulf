@@ -42,7 +42,12 @@ const Credits = React.lazy(() => import('./Credits').then((m) => ({ default: m.C
 import { NotFound } from './NotFound';
 export { NotFound };
 import { probeSection } from './courses';
-import { Plan } from './Plan';
+/* Plan reads the whole pathway record at import time - the three licence routes, their sources and
+   the document links - and none of it is on any screen a first visit opens. It rode in the entry as
+   vite's default sink, so every page paid 245 KB of rendered modules for one secondary route. Lazy
+   like the other secondary screens: the prerendered body shows while its chunk arrives, and the
+   pathways chunk it shares with /pathways/ is fetched once by whichever opens first. */
+const Plan = React.lazy(() => import('./Plan').then((m) => ({ default: m.Plan })));
 const ItemView = React.lazy(() => import('./ItemView').then((m) => ({ default: m.ItemView })));
 const Explanations = React.lazy(() => import('./ItemView').then((m) => ({ default: m.Explanations })));
 import { COLLECTIONS, SPECS, SectionMeta, SECTIONS, TrackId, sectionMeta, trackCollections, trackSections } from './taxonomy';
