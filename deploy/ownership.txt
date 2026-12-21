@@ -48,6 +48,15 @@ forms/build.py                         source  carry
 scripts/liveness_stamp.py              source  carry
 scholarships/refresh.py                main    carry!,mirror,protect
 cv/req-*.json                          main    carry,protect
+# THE INDEX AND THE PROFILE DESCRIBE THE REQ FILES, SO THEY TRAVEL WITH THEM (21 December).
+# Until tonight only the req files were carried to cf-root: a publish took main's newer requirement
+# files into the root tree, the build derived cv/sets.json and cv/profile.json from them, and the
+# restore step then put cf-root's committed copies of those two back before staging. The commit
+# therefore carried today's files beside yesterday's description of them, and cv-index-agrees
+# refused it - correctly, twice in one night, six countries at a time. main writes all three in one
+# commit (cv-rebuild), so cf-root must receive all three.
+cv/sets.json                           main    carry,protect
+cv/profile.json                        main    carry,protect
 # A DIRECTORY ROW PROTECTS THE SERVED COPY, AND ONLY THAT. `jobs main protect,dir` means the collector
 # owns the copy a reader receives - the directory of that name as it is served - and on cf-root that is
 # the copy under public/, because public/ is that branch's site root. The row does NOT mean "any

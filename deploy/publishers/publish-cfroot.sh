@@ -520,9 +520,34 @@ echo "   this is why a publish from now on always has something to carry: the ma
 # push_cv and the sitemap by the build on both hosts. Restoring cf-root's own committed copies before
 # staging is what keeps the publish from committing a path another writer owns - which the assertion
 # below then checks rather than assumes.
-for f in public/cv/sets.json public/cv/profile.json public/sitemap.xml; do
+# THE CARRY MUST REGENERATE WHAT SITS BESIDE WHAT IT CARRIES (21 December).
+#
+# cv/sets.json and cv/profile.json are descriptions of the req-*.json files next to them. This publish
+# carries main's newer req files into the root tree, and the build then derives both descriptions from
+# them. Restoring cf-root's committed copies after that put a description of yesterday's files beside
+# today's, and the cv-index-agrees gate below refused - correctly, six countries at once, twice in one
+# night. The restore exists so the publish does not commit a path another writer owns, and that reason
+# still holds when the carry moved nothing. When the carry DID move a requirement file, the description
+# has to move with it, or the commit ships a pair that disagrees with itself.
+cv_moved=$(git -C "$RT" status --porcelain -- 'public/cv/req-*.json' | wc -l | tr -d ' ')
+for f in public/sitemap.xml; do
   git -C "$RT" checkout -- "$f" >> "$LOG" 2>&1 || true
 done
+if [ "${cv_moved:-0}" -eq 0 ]; then
+  for f in public/cv/sets.json public/cv/profile.json; do
+    git -C "$RT" checkout -- "$f" >> "$LOG" 2>&1 || true
+  done
+else
+  echo "== cv: ${cv_moved} requirement file(s) moved in this publish, so the index and profile derived from them are kept rather than restored to cf-root's committed copies"
+  ( cd "$RT" && node scripts/cv/index-requirement-sets.mjs >> "$LOG" 2>&1 ) || {
+    echo "STOPPED: the requirement files moved but the CV index could not be regenerated in the root tree, so the commit would carry a description of files it does not have. Nothing committed, nothing pushed." >&2
+    exit 1
+  }
+  ( cd "$RT" && node scripts/cv/derive-profile-counts.mjs >> "$LOG" 2>&1 && node scripts/cv/fill-profile-derived.mjs >> "$LOG" 2>&1 ) || {
+    echo "STOPPED: the requirement files moved but the CV profile could not be regenerated in the root tree. Nothing committed, nothing pushed." >&2
+    exit 1
+  }
+fi
 git add -A >> "$LOG" 2>&1
 # The page a reader gets is the one the COMMIT carries, not the one our build produced: pages.dev is
 # built by Cloudflare from the commit, and the staging step above can put a different file in it than
