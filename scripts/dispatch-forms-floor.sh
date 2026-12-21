@@ -221,11 +221,19 @@ age_min=$(( ( $(date -u +%s) - last_epoch ) / 60 ))
 
 auth_hdr=()
 [ -n "${GITHUB_TOKEN:-}" ] && auth_hdr=(-H "Authorization: Bearer $GITHUB_TOKEN")
-if [ -n "${RUNS_JSON:-}" ]; then
-  runs=$(cat "$RUNS_JSON" 2>/dev/null)
-else
-  runs=$(curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/forms-recheck.yml/runs?per_page=50" 2>/dev/null)
-fi
+# A READ THAT CAN BE REPEATED. The confirming read below is the same question asked twice, and a test
+# has to be able to answer it differently the second time - RUNS_JSON may hold one response or a list of
+# them, consumed in order, which is how the lagging-probe case is reproduced rather than assumed.
+read_runs() {
+  if [ -n "${RUNS_JSON:-}" ]; then
+    # One object, or a list of responses consumed in order. A one-element list is the first response,
+    # not a malformed fixture: the "a run is in flight" case is exactly one response.
+    jq -c --argjson i "$1" 'if type=="array" then (if length == 1 then .[0] else .[$i-1] end) else . end' "$RUNS_JSON" 2>/dev/null
+    return
+  fi
+  curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/forms-recheck.yml/runs?per_page=50" 2>/dev/null
+}
+runs=$(read_runs 1)
 has_runs=$(printf '%s' "$runs" | jq -r 'if (.workflow_runs|type)=="array" then "yes" else "no" end' 2>/dev/null)
 inflight=unreadable
 attempts=0
@@ -283,12 +291,19 @@ if [ "$has_runs" != "yes" ]; then
     blind=true
     api_note="api unreadable; overdue by $(( age_min - CADENCE_MIN ))m, dispatched without confirming no run was in flight"
     blind_reason="$api_note"
-  elif [ "$age_min" -gt "$CADENCE_MIN" ]; then
-    decision=stale-unattempted
-    api_note="api unreadable; overdue, but a blind dispatch inside the last ${BLIND_MIN}m was withheld"
   else
-    decision=inside-cadence
-    api_note="api unreadable; the record is ${age_min}m old, inside the ${CADENCE_MIN}m cadence"
+    # A BLIND RUN MUST NOT LOOK LIKE A DECIDED ONE. main's ruling, 21 December 2026: an unreadable API
+    # used to decide inside-cadence or stale-unattempted - the same words this floor uses when it HAS
+    # read the run list and made a judgement - so from outside, a floor that could not see was
+    # indistinguishable from a floor that looked and found nothing to do. It names itself now, and the
+    # note says which of the two situations it was in. A green run must never be a blind run.
+    decision=probe-unreadable
+    if [ "$age_min" -gt "$CADENCE_MIN" ]; then
+      api_note="probe unreadable: overdue by $(( age_min - CADENCE_MIN ))m, and a blind dispatch inside the last ${BLIND_MIN}m was withheld - this floor could not see the run list, so it did not dispatch"
+    else
+      api_note="probe unreadable: the record is ${age_min}m old, inside the ${CADENCE_MIN}m cadence, but the run list could not be read - nothing was dispatched"
+    fi
+    probe_note="$api_note"
   fi
 elif [ "$inflight" -gt 0 ]; then
   decision=in-flight
@@ -304,12 +319,59 @@ else
   decision=attempt-not-landed
 fi
 
+# ---- A SECOND READ BEFORE IT ACTS ----------------------------------------------------------------
+# main's ruling, 21 December 2026, after a duplicate sweep. The forms floor read the run list at
+# 16:12:05Z, saw nothing in flight and no attempt since the last success, and dispatched - while a run
+# created at 16:11:08Z, fifty-seven seconds earlier, already existed. It concluded "nobody tried" from a
+# copy of the truth that had already moved, and a second sweep of the same collector queued behind the
+# first. So before it dispatches, it asks the same question again and holds unless the two answers
+# agree, and any run created inside RECENT_MIN minutes counts as in flight whatever the probe says.
+# A disagreement goes into the stamp in its own words: a probe that lags is a fact worth having on the
+# record, not something a floor should absorb silently and then look correct about.
+probe_note="${probe_note:-}"   # set above when the probe itself could not be read
+RECENT_MIN=${RECENT_MIN:-15}
+if [ "$dispatch" = "true" ] && [ "$blind" != "true" ]; then
+  runs2=$(read_runs 2)
+  has2=$(printf '%s' "$runs2" | jq -r 'if (.workflow_runs|type)=="array" then "yes" else "no" end' 2>/dev/null)
+  if [ "$has2" != "yes" ]; then
+    decision=recheck-unreadable
+    dispatch=false
+    probe_note="held: the first read said nothing was in flight, and the confirming read could not be made, so nothing was dispatched"
+  else
+    recent=$(printf '%s' "$runs2" | jq -r --argjson win "$RECENT_MIN" --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '
+      [ .workflow_runs[] | select((.created_at // "") != "") | select((($now|fromdate) - (.created_at|fromdate)) / 60 < $win) ] | length' 2>/dev/null)
+    ids1=$(printf '%s' "$runs"  | jq -r '[.workflow_runs[].id] | sort | join(",")' 2>/dev/null)
+    ids2=$(printf '%s' "$runs2" | jq -r '[.workflow_runs[].id] | sort | join(",")' 2>/dev/null)
+    if [ "${recent:-0}" -gt 0 ]; then
+      decision=in-flight
+      dispatch=false
+      probe_note="held: the confirming read shows a run created inside the last ${RECENT_MIN}m, so a sweep is already on its way"
+    elif [ "$ids1" != "$ids2" ]; then
+      decision=probe-disagreed
+      dispatch=false
+      probe_note="probe disagreed with itself, held: the two reads of the run list do not name the same runs, so this floor did not dispatch"
+    fi
+  fi
+fi
+
 echo "last_success: $last"
 echo "age_minutes: $age_min (cadence $CADENCE_MIN)"
 echo "runs_in_flight: $inflight"
 echo "attempts_since_success: $attempts"
 [ -n "$prev_id" ] && echo "last_attempt: $prev_id $prev_created status=$prev_status conclusion=$prev_conclusion (${prev_age}m old)"
 echo "decision: $decision"
+[ -n "${probe_note:-}" ] && echo "note: $probe_note"
+# WHERE AN IN-FLIGHT HOLD IS RECORDED, and why it is not on main. main's ruling, 21 December 2026: the
+# no-stamp-while-running rule exists because a push can reject a collector's own run, and that risk is
+# in the push, not in the content - so any stamp written while a collector might be running carries the
+# very race the rule exists to prevent. A visibility fix that can break the thing it describes is not a
+# fix. The hold goes to the workflow run's step summary instead: it shows on the Actions page beside the
+# run that held, it needs no commit, and it cannot reject anything. Outside Actions the variable is
+# absent and the line stays in the log. The disagreement case, which is the one that says the probe is
+# unreliable, is still stamped on main.
+if [ -n "${probe_note:-}" ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+  printf -- '- %s: %s\n' "$(basename "$0")" "$probe_note" >> "$GITHUB_STEP_SUMMARY"
+fi
 [ -n "${api_note:-}" ] && echo "note: $api_note"
 
 # THE FLOOR'S OWN RECORD, STAMPED BEFORE IT ACTS. main's rulings, 20 December 2026. Two conditions
@@ -333,6 +395,7 @@ if [ "$decision" != "in-flight" ] && [ "$dispatch" = "true" ]; then
  "started_at": "$started_at",
  "checked_at": "$started_at",
  "decision": "$decision",
+ "probe_note": "${probe_note:-}",
  "age_minutes": $age_min,
  "cadence_minutes": $CADENCE_MIN,
  "last_success": null,
@@ -433,6 +496,7 @@ stamp_json=$(cat <<EOF
  "last_success": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
  "collector_last_success": "$last",
  "decision": "$decision",
+ "probe_note": "${probe_note:-}",
  "blind": ${blind:-false},
  "blind_reason": "${blind_reason:-}",
  "age_minutes": $age_min,

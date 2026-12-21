@@ -80,3 +80,30 @@ longer points at the answer", and never mix them.
 - `forms/` and `documents/` are restored from `main` after the rsync, so a publish cannot undo a
   collector's quarantine.
 - Never exercise `publish-cfroot.sh` against `cf-root` to see what it does.
+
+## Testing a floor script
+
+The floor scripts (`scripts/dispatch-forms-floor.sh`, `dispatch-documents-floor.sh`,
+`dispatch-liveness-floor.sh`) sync their own checkout to `origin/main` before they decide anything, and
+a shell reads a script as it goes. So an uncommitted edit to one of these files is reverted under the
+running process, and the rest of that run executes the copy on `origin/main` - the body-from-origin/main
+guard at the top of each script exists for exactly this reason. Two test runs on 21 December 2026 were
+against the old body before this was noticed.
+
+The rule: **a floor script can only be tested after it is committed and pushed.** Test from a checkout
+of the branch the floor will read, or set `NURSEGULF_FLOOR_BODY=1` to run the copy on disk, and remember
+that a plain run will move the tree back to `origin/main`.
+
+Decisions can be exercised without touching `main` by pointing the probe at a fixture:
+
+    DRY_RUN=1 NURSEGULF_FLOOR_BODY=1 REPO=/downloads/ng-final RUNS_JSON=/tmp/fx.json \
+      bash scripts/dispatch-forms-floor.sh check
+
+`RUNS_JSON` holds either one run-list response or a list of them, consumed in order, which is how a
+lagging probe is reproduced: first read empty, second read a run created a minute earlier. Every case a
+floor decides should have one fixture whose expected answer the broken version could not have produced -
+a case that a broken implementation also passes proves nothing, which is how an unreadable-probe bug
+survived a "passing" test on 21 December. The decision words are the record: `probe-unreadable` means
+the floor could not see, `probe-disagreed` means its two reads disagreed, `in-flight` means something
+was running, and only `stale-unattempted` / `stale-retry` / `stale-blind` mean it acted or chose not to
+on evidence it actually read.

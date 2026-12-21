@@ -89,6 +89,31 @@ function selfTest() {
   } else {
     console.log('ok    a page naming a file the build did not produce is refused');
   }
+  /* The cases the broken version could not have produced: it measured 0 KB and passed on a document
+     that named nothing. These assert the refusal, not a number. */
+  const noAssets = documentRefusal({ status: 200, headers: { get: () => 'text/html; charset=utf-8' } },
+    '<!doctype html><html><head><title>NurseGulf</title></head><body>' + 'x'.repeat(400) + '</body></html>', 'assets/index-abc.js');
+  if (!noAssets || !/does not name|names no script/.test(noAssets)) {
+    console.log('FAIL: a document naming no assets was not refused: ' + noAssets);
+    bad++;
+  } else {
+    console.log('ok    a document naming no assets is refused: ' + noAssets.slice(0, 90));
+  }
+  const errPage = documentRefusal({ status: 503, headers: { get: () => 'text/html' } }, '<html><body>Service Unavailable</body></html>', 'assets/index-abc.js');
+  if (!errPage || !/HTTP 503/.test(errPage)) {
+    console.log('FAIL: a 503 was not refused as unmeasurable');
+    bad++;
+  } else {
+    console.log('ok    a 503 is refused as unmeasurable: ' + errPage);
+  }
+  const goodDoc = documentRefusal({ status: 200, headers: { get: () => 'text/html; charset=utf-8' } },
+    '<!doctype html><html><head><script type="module" crossorigin src="/nursegulf/assets/index-abc.js"></script></head><body>' + 'y'.repeat(400) + '</body></html>', 'assets/index-abc.js');
+  if (goodDoc !== null) {
+    console.log('FAIL: a good document was refused: ' + goodDoc);
+    bad++;
+  } else {
+    console.log('ok    control: a good document passes');
+  }
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log('page-weight self-test:', bad === 0 ? 'PASS' : `FAIL (${bad})`);
   return bad === 0 ? 0 : 1;
@@ -96,7 +121,36 @@ function selfTest() {
 
 if (process.argv.includes('--self-test')) process.exit(selfTest());
 
-const html = await (await fetch(`${BASE}/?v=${Date.now()}`)).text();
+/* A DOCUMENT THAT IS NOT THE SITE MUST NOT BE MEASURED AS IF IT WERE. main's ruling, 21 December 2026:
+   this check read the served page with no status and no body check, so an error page, a 503, a challenge
+   or a redirect elsewhere produced no script tags, measured 0 KB, and printed "inside the cap". A green
+   run that never saw the page is the same class as a size taken from a content-length header. The
+   document must answer 200 with an HTML content type AND name the entry asset build-id.json declares;
+   anything else exits 2 - could not measure - and never 0. */
+function documentRefusal(res, body, entryName) {
+  if (!res || res.status !== 200) return `the page answered HTTP ${res ? res.status : 'nothing'}`;
+  const ct = (res.headers && res.headers.get && res.headers.get('content-type')) || '';
+  if (!/text\/html/i.test(ct)) return `the page answered with content-type "${ct || 'none'}", which is not HTML`;
+  if (!body || body.length < 200) return `the page body was ${body ? body.length : 0} bytes, which is not the site`;
+  if (entryName && !body.includes(entryName)) return `the page does not name ${entryName}, the entry asset build-id.json declares - so this is not the page this build produced`;
+  if (!/<script[^>]+src=/.test(body)) return 'the page names no script at all, so there is nothing to weigh';
+  return null;
+}
+
+const docRes = await fetch(`${BASE}/?v=${Date.now()}`);
+const html = await docRes.text();
+let declaredEntry = '';
+try {
+  const idRes = await fetch(`${BASE}/build-id.json?v=${Date.now()}`);
+  if (idRes.ok) declaredEntry = (await idRes.json()).entry_name || '';
+} catch { /* the refusal below still fires when the page names no script */ }
+const docProblem = documentRefusal(docRes, html, declaredEntry);
+if (docProblem) {
+  console.error('page-weight: COULD NOT MEASURE - ' + docProblem);
+  console.error('  Exit 2, not a pass: a document that is not the site cannot be weighed, and a zero here');
+  console.error(`  would read as a perfect score. Re-run when the host answers, or read ${BASE}/ yourself.`);
+  process.exit(2);
+}
 const urls = new Set();
 for (const m of html.matchAll(/<script[^>]+src="([^"]+)"/g)) urls.add(m[1]);
 for (const m of html.matchAll(/<link[^>]+href="([^"]+)"/g)) {

@@ -98,9 +98,9 @@
       "paths": [
         "scripts/dispatch-documents-floor.sh"
       ],
-      "sha256": "4c26c4b2360c4b77bced997fdf28bea70f2821dbb729d81478494ece48ec15d5",
+      "sha256": "1da6ac2c6e1ed83c582245e3f9c07b3e59c2dd4a52e10f31cf60d992e9b468aa",
       "authoritative": "main",
-      "authoritative_why": "same shape as the forms floor: floors.yml runs main's copy, source carries a copy at the same path, and nothing compared them until 15 December."
+      "authoritative_why": "same shape as the forms floor: floors.yml runs main's copy, source carries a copy at the same path, and nothing compared them until 15 December. Re-pinned 21 December 2026: commit a42163c06 changed this script and left the pin on the old bytes, so the next build refused with the copies themselves in agreement - source and main both hold 1da6ac2c6e1e. The pin follows the bytes both copies carry; nothing was edited in the script to make this pass."
     },
     {
       "name": "the dependency lock",
