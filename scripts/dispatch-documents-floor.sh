@@ -212,11 +212,22 @@ probe_age_min=""
 
 auth_hdr=()
 [ -n "${GITHUB_TOKEN:-}" ] && auth_hdr=(-H "Authorization: Bearer $GITHUB_TOKEN")
-if [ -n "${RUNS_JSON:-}" ]; then
-  runs=$(cat "$RUNS_JSON" 2>/dev/null)
-else
-  runs=$(curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/documents-recheck.yml/runs?per_page=50" 2>/dev/null)
-fi
+# A READ THAT CAN BE REPEATED. The confirming read below is the same question asked twice, and a test
+# has to be able to answer it differently the second time - RUNS_JSON may hold one response or a list of
+# them, consumed in order, which is how the lagging-probe case is reproduced rather than assumed.
+read_runs() {
+  if [ -n "${RUNS_JSON:-}" ]; then
+    _n=$(jq -r 'if type=="array" then length else 1 end' "$RUNS_JSON" 2>/dev/null)
+    if [ -n "$_n" ] && [ "$_n" -gt 1 ]; then
+      jq -c ".[$(( $1 - 1 ))]" "$RUNS_JSON" 2>/dev/null
+      return
+    fi
+    cat "$RUNS_JSON" 2>/dev/null
+    return
+  fi
+  curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/documents-recheck.yml/runs?per_page=50" 2>/dev/null
+}
+runs=$(read_runs 1)
 has_runs=$(printf '%s' "$runs" | jq -r 'if (.workflow_runs|type)=="array" then "yes" else "no" end' 2>/dev/null)
 inflight=unreadable
 attempts=0
@@ -297,6 +308,41 @@ else
   decision=attempt-not-landed
 fi
 
+# ---- A SECOND READ BEFORE IT ACTS ----------------------------------------------------------------
+# main's ruling, 21 December 2026, after a duplicate sweep. The forms floor read the run list at
+# 16:12:05Z, saw nothing in flight and no attempt since the last success, and dispatched - while a run
+# created at 16:11:08Z, fifty-seven seconds earlier, already existed. It concluded "nobody tried" from a
+# copy of the truth that had already moved, and a second sweep of the same collector queued behind the
+# first. So before it dispatches, it asks the same question again and holds unless the two answers
+# agree, and any run created inside RECENT_MIN minutes counts as in flight whatever the probe says.
+# A disagreement goes into the stamp in its own words: a probe that lags is a fact worth having on the
+# record, not something a floor should absorb silently and then look correct about.
+probe_note=""
+RECENT_MIN=${RECENT_MIN:-15}
+if [ "$dispatch" = "true" ] && [ "$blind" != "true" ]; then
+  runs2=$(read_runs 2)
+  has2=$(printf '%s' "$runs2" | jq -r 'if (.workflow_runs|type)=="array" then "yes" else "no" end' 2>/dev/null)
+  if [ "$has2" != "yes" ]; then
+    decision=recheck-unreadable
+    dispatch=false
+    probe_note="held: the first read said nothing was in flight, and the confirming read could not be made, so nothing was dispatched"
+  else
+    recent=$(printf '%s' "$runs2" | jq -r --argjson win "$RECENT_MIN" --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '
+      [ .workflow_runs[] | select((.created_at // "") != "") | select((($now|fromdate) - (.created_at|fromdate)) / 60 < $win) ] | length' 2>/dev/null)
+    ids1=$(printf '%s' "$runs"  | jq -r '[.workflow_runs[].id] | sort | join(",")' 2>/dev/null)
+    ids2=$(printf '%s' "$runs2" | jq -r '[.workflow_runs[].id] | sort | join(",")' 2>/dev/null)
+    if [ "${recent:-0}" -gt 0 ]; then
+      decision=in-flight
+      dispatch=false
+      probe_note="held: the confirming read shows a run created inside the last ${RECENT_MIN}m, so a sweep is already on its way"
+    elif [ "$ids1" != "$ids2" ]; then
+      decision=probe-disagreed
+      dispatch=false
+      probe_note="probe disagreed with itself, held: the two reads of the run list do not name the same runs, so this floor did not dispatch"
+    fi
+  fi
+fi
+
 echo "probe_at: $last"
 echo "age_minutes: $age_min (cadence $WINDOW_MIN)"
 [ -n "$probe_age_min" ] && echo "age_from_probe_at: $probe_age_min (what this script used to measure; the bound is on last_success)"
@@ -304,6 +350,7 @@ echo "runs_in_flight: $inflight"
 echo "attempts_since_probe: $attempts"
 [ -n "$prev_id" ] && echo "last_attempt: $prev_id $prev_created status=$prev_status conclusion=$prev_conclusion (${prev_age}m old)"
 echo "decision: $decision"
+[ -n "${probe_note:-}" ] && echo "note: $probe_note"
 [ -n "${api_note:-}" ] && echo "note: $api_note"
 
 # THE FLOOR'S OWN RECORD, STAMPED BEFORE IT ACTS. main's rulings, 20 December 2026. Two conditions
@@ -327,6 +374,7 @@ if [ "$decision" != "in-flight" ] && [ "$dispatch" = "true" ]; then
  "started_at": "$started_at",
  "checked_at": "$started_at",
  "decision": "$decision",
+ "probe_note": "${probe_note:-}",
  "age_minutes": $age_min,
  "cadence_minutes": $WINDOW_MIN,
  "last_success": null,
@@ -421,6 +469,7 @@ stamp_json=$(cat <<EOF
  "checked_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
  "last_success": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
  "decision": "$decision",
+ "probe_note": "${probe_note:-}",
  "blind": ${blind:-false},
  "blind_reason": "${blind_reason:-}",
  "age_minutes": $age_min,
