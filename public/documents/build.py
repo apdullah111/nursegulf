@@ -113,31 +113,6 @@ def pdf_is_whole(data):
     return b'%%EOF' in tail and b'startxref' in tail
 
 
-def stored_copy_state(path):
-    """What the file WE SERVE actually is, read from the file itself.
-
-    A conditional 304 says the publisher's copy is unchanged; it says nothing about whether the
-    copy we hold can be opened. Zagazig's guide was fetched short on 8 December (801,934 bytes of
-    a 1,106,843-byte file), stored, and then held for two weeks by 304s: every sweep re-read the
-    same broken bytes, and the row went on printing a fresh "Checked" date because the probe had
-    reached the URL. The claim a reader acts on is about the file they download, so it is read
-    from that file, not from the response that said nothing had changed.
-    """
-    if not path or not os.path.exists(path):
-        return 'missing'
-    try:
-        size = os.path.getsize(path)
-        with open(path, 'rb') as f:
-            head = f.read(4)
-            f.seek(max(0, size - 4096))
-            tail = f.read()
-    except OSError:
-        return 'missing'
-    if head != b'%PDF':
-        return 'not-a-pdf'
-    return 'whole' if (b'%%EOF' in tail and b'startxref' in tail) else 'truncated'
-
-
 def sniff(data):
     if data[:4] == b'%PDF':
         # A header-only file is its own kind, not a pdf: every caller that asks "is this a pdf" then gets
@@ -289,17 +264,6 @@ def probe_document(doc, st):
         rec['not_modified'] = True
         rec['sha256'] = prev.get('sha256')
         rec['kind'] = prev.get('kind')
-        # UNLESS THE COPY WE HOLD CANNOT BE OPENED. A 304 is the one answer that never touches the
-        # body, so a copy that was fetched short is held forever: Zagazig's guide stayed at
-        # 801,934 of 1,106,843 bytes through every sweep and kept its "Checked" date. Reading the
-        # stored file is the only witness for the thing the row claims. When it is not whole, the
-        # kind says so, the emit refuses the date, and the etag goes so the next fetch is
-        # unconditional and can actually heal it.
-        stored = os.path.join(FILES, (prev.get('sha256') or '')[:16] + '.pdf') if prev.get('sha256') else None
-        if prev.get('kind') == 'pdf' and stored_copy_state(stored) == 'truncated':
-            rec['kind'] = 'pdf_truncated'
-            rec['etag'] = None
-            rec['last_modified'] = None
     else:
         rec['first'] = classify(rec)
         # A 200 IS NOT A DOCUMENT. classify() calls any status 200 'ok', and a publisher that serves
@@ -609,29 +573,7 @@ def stage_emit():
                 s.pop('changed_at', None)
                 s.pop('quarantined_file', None)
 
-        # A CHECK DATE IS AN INTEGRITY CLAIM, NOT A LIVENESS ONE. Read the file the reader gets
-        # before any branch is allowed to stamp last_verified: a stored copy with no trailer and no
-        # startxref is not a document, whatever the probe's status line says.
-        if first == 'ok':
-            _want = s.get('sha256')
-            _tgt = os.path.join(FILES, (_want or '')[:16] + '.pdf') if _want else None
-            if stored_copy_state(_tgt) == 'truncated':
-                first = 'truncated'
-
-        if first == 'truncated':
-            if s.get('status') != 'unverified':
-                log('unverified', d, 'the stored copy has no trailer and no startxref: a reader cannot open it')
-            s['status'] = 'unverified'
-            s['unverified_since'] = s.get('unverified_since') or ts
-            s['unverified_reason'] = ('the stored copy is %s bytes with no trailer and no startxref - a reader cannot open it'
-                                      % (s.get('bytes') or '?'))
-            s['copy_truncated'] = True
-            # drop BOTH validators: a conditional request with either one answers 304 and never
-            # touches the body, which is how a short read survived every sweep since 8 December
-            s.pop('etag', None)
-            s.pop('last_modified', None)
-        elif first == 'ok' and r.get('sha256'):
-            s.pop('copy_truncated', None)
+        if first == 'ok' and r.get('sha256'):
             new = r['sha256']
             old = s.get('sha256')
             if not old:
@@ -731,7 +673,7 @@ def stage_emit():
         if want and r.get('cached') and os.path.exists(r['cached']) and not os.path.exists(target):
             os.replace(r['cached'], target)
         s['file'] = os.path.basename(target) if (target and os.path.exists(target)) else None
-        if (s['status'] in ('changed', 'missing', 'retired') or s.get('copy_truncated')) and s['file']:
+        if s['status'] in ('changed', 'missing', 'retired') and s['file']:
             # remove it from the site: the download goes, a warning takes its place
             try:
                 os.replace(target, os.path.join(QUAR, os.path.basename(target)))
