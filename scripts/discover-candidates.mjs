@@ -212,6 +212,21 @@ async function main() {
     feed: FEED,
     what_this_is:
       'Candidates for review, never the feed. Each carries the page it was found on and the date it was seen. Nothing here reaches a page until a person approves it.',
+    // THE TWO LIMITS, WRITTEN WHERE THE OUTPUT IS READ RATHER THAN IN A MESSAGE SOMEWHERE.
+    // 1. A candidate is LINK-LEVEL. It is a link that exists on a page and is not in the feed; it has
+    //    not been checked for being free, accredited, current or open to nurses. That check is the
+    //    review, and until it has happened a candidate is a lead, not a listing.
+    // 2. A run that finds NOTHING still reports what it read - looked_at below is written on every
+    //    run, including one with zero candidates, so "nothing new" and "nobody looked" never look
+    //    alike.
+    limits: {
+      link_level_until_verified:
+        'a candidate is a link on a page that the feed does not hold; it has not been checked for being free, accredited, current or open to nurses',
+      verified_by:
+        'a person or lane reading the candidate page for those four things before anything is added to a feed',
+      a_quiet_run_still_reports:
+        'looked_at is written on every run, including one with zero candidates, so a quiet day is not a silence',
+    },
     looked_at: {
       rows: rows.length,
       pages_read: pagesRead.length,
