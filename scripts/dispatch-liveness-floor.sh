@@ -181,11 +181,22 @@ fi
 
 auth_hdr=()
 [ -n "${GITHUB_TOKEN:-}" ] && auth_hdr=(-H "Authorization: Bearer $GITHUB_TOKEN")
-if [ -n "${RUNS_JSON:-}" ]; then
-  runs=$(cat "$RUNS_JSON" 2>/dev/null)
-else
-  runs=$(curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/$WORKFLOW/runs?per_page=50" 2>/dev/null)
-fi
+# A READ THAT CAN BE REPEATED, for the same reason the collector floors gained one on 21 December:
+# a probe that lags is a dispatch on a copy of the truth that has already moved. RUNS_JSON may hold one
+# response or a list of them, consumed in order, so the lagging case is tested rather than assumed.
+read_runs() {
+  if [ -n "${RUNS_JSON:-}" ]; then
+    _n=$(jq -r 'if type=="array" then length else 1 end' "$RUNS_JSON" 2>/dev/null)
+    if [ -n "$_n" ] && [ "$_n" -gt 1 ]; then
+      jq -c ".[$(( $1 - 1 ))]" "$RUNS_JSON" 2>/dev/null
+      return
+    fi
+    cat "$RUNS_JSON" 2>/dev/null
+    return
+  fi
+  curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/$WORKFLOW/runs?per_page=50" 2>/dev/null
+}
+runs=$(read_runs 1)
 has_runs=$(printf '%s' "$runs" | jq -r 'if (.workflow_runs|type)=="array" then "yes" else "no" end' 2>/dev/null)
 inflight=unreadable
 attempts=0
@@ -252,12 +263,43 @@ else
   decision=attempt-not-landed
 fi
 
+# ---- A SECOND READ BEFORE IT ACTS ----------------------------------------------------------------
+# The same rule the two collector floors follow since 21 December 2026: ask the same question twice and
+# dispatch only when the answers agree, count any run created inside RECENT_MIN minutes as in flight,
+# and write a disagreement into the stamp in its own words rather than absorbing it.
+probe_note=""
+RECENT_MIN=${RECENT_MIN:-15}
+if [ "$dispatch" = "true" ] && [ "$blind" != "true" ]; then
+  runs2=$(read_runs 2)
+  has2=$(printf '%s' "$runs2" | jq -r 'if (.workflow_runs|type)=="array" then "yes" else "no" end' 2>/dev/null)
+  if [ "$has2" != "yes" ]; then
+    decision=recheck-unreadable
+    dispatch=false
+    probe_note="held: the first read said nothing was in flight, and the confirming read could not be made, so nothing was dispatched"
+  else
+    recent=$(printf '%s' "$runs2" | jq -r --argjson win "$RECENT_MIN" --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '
+      [ .workflow_runs[] | select((.created_at // "") != "") | select((($now|fromdate) - (.created_at|fromdate)) / 60 < $win) ] | length' 2>/dev/null)
+    ids1=$(printf '%s' "$runs"  | jq -r '[.workflow_runs[].id] | sort | join(",")' 2>/dev/null)
+    ids2=$(printf '%s' "$runs2" | jq -r '[.workflow_runs[].id] | sort | join(",")' 2>/dev/null)
+    if [ "${recent:-0}" -gt 0 ]; then
+      decision=in-flight
+      dispatch=false
+      probe_note="held: the confirming read shows a run created inside the last ${RECENT_MIN}m, so a check is already on its way"
+    elif [ "$ids1" != "$ids2" ]; then
+      decision=probe-disagreed
+      dispatch=false
+      probe_note="probe disagreed with itself, held: the two reads of the run list do not name the same runs, so this floor did not dispatch"
+    fi
+  fi
+fi
+
 echo "last_success: ${last:-unreadable}"
 echo "age_minutes: $age_min (window $WINDOW_MIN)"
 echo "runs_in_flight: $inflight"
 echo "attempts_since_success: $attempts"
 [ -n "$prev_id" ] && echo "last_attempt: $prev_id $prev_created status=$prev_status conclusion=$prev_conclusion (${prev_age}m old)"
 echo "decision: $decision"
+[ -n "${probe_note:-}" ] && echo "note: $probe_note"
 [ -n "${api_note:-}" ] && echo "note: $api_note"
 
 # The floor's own record, stamped before it acts, and only when it is going to act: an idle run that
@@ -273,6 +315,7 @@ if [ "$decision" != "in-flight" ] && [ "$dispatch" = "true" ]; then
  "started_at": "$started_at",
  "checked_at": "$started_at",
  "decision": "$decision",
+ "probe_note": "${probe_note:-}",
  "age_minutes": $age_min,
  "window_minutes": $WINDOW_MIN,
  "last_success": null,
@@ -365,6 +408,7 @@ stamp_json=$(cat <<EOF
  "checked_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
  "last_success": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
  "decision": "$decision",
+ "probe_note": "${probe_note:-}",
  "blind": ${blind:-false},
  "blind_reason": "${blind_reason:-}",
  "age_minutes": $age_min,
