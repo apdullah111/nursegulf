@@ -1,5 +1,5 @@
 {
-  "_why": "Where discovery looks. Provider home pages produce catalogues and footers; a dated, online-first listing is where an event or a free course actually lives. Each entry is a page that lists things with dates or a registration state, not a front door. Adding one here is a deliberate act: it puts a page in front of the verifier every night.",
+  "_why": "Where discovery looks. A provider's FREE-COURSE CATALOG is where a free accredited course actually lives; a listing or events page produces navigation, footers, grant programmes and poster images. Measured on 21 December 2026: 192 candidates from the ten sources below produced 4 verified rows, and every one of the 4 came from a provider catalogue (ANA continuing education catalogue: 106 rows enumerated, 22 at $0.00, 18 already in the feed, 3 new and verified; AchieveCE free nursing collection: 33 course links, 32 already in the feed, 1 new), while every candidate from a listing or events page died - nav, organisational-programme and grant pages, poster SVGs, past-dated events. Each entry is a page that lists individual offerings with a price, a date or a registration state, not a front door. Adding one here is a deliberate act: it puts a page in front of the verifier every night.",
   "sources": [
     {
       "name": "ISONG upcoming events",
@@ -49,6 +49,16 @@
     {
       "name": "APNA eLearning catalogue",
       "url": "https://e-learning.apna.org/",
+      "kind": "courses"
+    },
+    {
+      "name": "ANA continuing education catalogue",
+      "url": "https://www.nursingworld.org/continuing-education/",
+      "kind": "courses"
+    },
+    {
+      "name": "AchieveCE free nursing CE collection",
+      "url": "https://achievece.com/free-ce/nursing",
       "kind": "courses"
     }
   ]
