@@ -1,129 +1,138 @@
 {
-  "note": "Every job that must prove it is alive, and the state it owns. One entry per job; state/liveness/README.md owns the contract. Edit an entry to pause a job, not the workflow.",
-  "jobs": [
-    {
-      "job": "forms-recheck.recheck",
-      "workflow": "forms-recheck.yml",
-      "cadence_minutes": 300,
-      "stale_after_minutes": 720,
-      "gates": true,
-      "state": {
-        "file": "forms/state.json",
-        "field": "last_emit",
-        "stale_after_minutes": 720
-      }
-    },
-    {
-      "job": "forms-floor",
-      "workflow": null,
-      "cadence_minutes": 60,
-      "stale_after_minutes": 180,
-      "gates": false,
-      "state": null,
-      "note": "Added 20 December 2026 by the deploy lane on main's instruction; cadence corrected to 60 the same day on main's ruling, after guardian raised it. WHAT THIS ENTRY MEASURES: the floor's own record, which is a DECISION record, not a heartbeat - it is rewritten when the decision changes or when the previous one is over an hour old, so a fifteen-minute cadence here would read LATE on almost every run and train the next reader to skip the column. At 60 it is a three-hour death watch, not a fifteen-minute one: a floor that stops entirely prints MISSING after three hours, which is the failure this entry exists to catch. THE BACKSTOP BEHIND IT: the collector's own cron. Guardian measured forms-recheck's cron at eight scheduled runs in the workflow's whole history, 5h30m to 36h58m apart - so the cron is not the cadence and cannot be relied on as one, it is only the last thing that would run if this floor died. What actually keeps the sweep five-hourly is the floor's dispatch, whose wake is fifteen minutes; that wake is not what this entry reads. The collector's last_success is read from state/liveness/forms-recheck.recheck.json and not from here. gates false, because a floor that refused a publish could never let the next dispatch through, so a silent floor prints WATCH instead. Its pre-decision record carries last_success null on purpose, so a floor killed during a dispatch attempt reads as MISSING rather than as fresh."
-    },
-    {
-      "job": "documents-recheck.recheck",
-      "workflow": "documents-recheck.yml",
-      "cadence_minutes": 300,
-      "stale_after_minutes": 720,
-      "gates": true,
-      "state": {
-        "file": "documents/state.json",
-        "field": "last_emit",
-        "stale_after_minutes": 720
-      },
-      "note": "Five-hourly on purpose, decided 13 December 2026. These are official forms - immigration, licensing, examination - and a reader acting on a superseded one is worse off than a reader finding a dead link, so the window that keeps a changed document from sitting there as truth is the point of the cadence, not the page's freshness: the page only ever claims a sweep date to the day, and daily would satisfy that. The cost is about five requests a day per publisher across 67 documents, which no publisher notices. The counter-argument - that five-hourly is 350 requests a day against sites that do not need them - was weighed and rejected on that ground: it is the staleness, not the traffic, that decides."
-    },
-    {
-      "job": "documents-floor",
-      "workflow": null,
-      "cadence_minutes": 60,
-      "stale_after_minutes": 180,
-      "gates": false,
-      "state": null,
-      "note": "Added 20 December 2026 by the deploy lane on main's instruction; cadence corrected to 60 the same day on main's ruling, after guardian raised it. WHAT THIS ENTRY MEASURES: the floor's own record, which is a DECISION record, not a heartbeat - it is rewritten when the decision changes or when the previous one is over an hour old, so a fifteen-minute cadence here would read LATE on almost every run and train the next reader to skip the column. At 60 it is a three-hour death watch, not a fifteen-minute one: a floor that stops entirely prints MISSING after three hours, which is the failure this entry exists to catch. THE BACKSTOP BEHIND IT: the collector's own cron. Guardian measured documents-recheck's cron at eight scheduled runs in the workflow's whole history, 5h30m to 36h58m apart - so the cron is not the cadence and cannot be relied on as one, it is only the last thing that would run if this floor died. What actually keeps the sweep five-hourly is the floor's dispatch, whose wake is fifteen minutes; that wake is not what this entry reads. The collector's probe_at is read from state/liveness/documents-recheck.recheck.json and not from here. gates false, because a floor that refused a publish could never let the next dispatch through, so a silent floor prints WATCH instead. Its pre-decision record carries last_success null on purpose, so a floor killed during a dispatch attempt reads as MISSING rather than as fresh."
-    },
-    {
-      "job": "feeds-refresh.refresh-courses",
-      "workflow": "feeds-refresh.yml",
-      "cadence_minutes": 300,
-      "stale_after_minutes": 720,
-      "gates": true,
-      "state": {
-        "file": "courses/index.json",
-        "field": "generated_at",
-        "stale_after_minutes": 720
-      }
-    },
-    {
-      "job": "feeds-refresh.refresh-events",
-      "workflow": "feeds-refresh.yml",
-      "cadence_minutes": 300,
-      "stale_after_minutes": 720,
-      "gates": true,
-      "state": {
-        "file": "events/index.json",
-        "field": "generated_at",
-        "stale_after_minutes": 720
-      }
-    },
-    {
-      "job": "feeds-refresh.refresh-scholarships",
-      "workflow": "feeds-refresh.yml",
-      "cadence_minutes": 300,
-      "stale_after_minutes": 720,
-      "gates": true,
-      "state": {
-        "file": "scholarships/index.json",
-        "field": "generated_at",
-        "stale_after_minutes": 720
-      }
-    },
-    {
-      "job": "cv-rebuild.rebuild",
-      "workflow": "cv-rebuild.yml",
-      "cadence_minutes": 1440,
-      "stale_after_minutes": 2160,
-      "gates": true,
-      "state": {
-        "glob": "cv/req-*.json",
-        "field": "built_at",
-        "mode": "oldest",
-        "stale_after_minutes": 2160
-      },
-      "note": "Unpaused 13 Dec 2026 by the deploy lane, on main's instruction, because the job stamped: run 49067925464 wrote last_success 2026-12-13T04:42:12Z (previous 2026-12-13T01:34:50Z) and state cv/req-AE.json built_at as_of 2026-12-13T04:42:32Z. It now earns its stamp like the other six and gates a publish."
-    },
-    {
-      "job": "jobs-refresh",
-      "workflow": "jobs-refresh (agent sandbox)",
-      "cadence_minutes": 1440,
-      "stale_after_minutes": 2880,
-      "gates": true,
-      "state": {
-        "file": "jobs/index.json",
-        "field": "generated_at",
-        "stale_after_minutes": 2880
-      },
-      "note": "Added 13 Dec 2026 by the deploy lane on main's instruction, once the builder's stamp existed. last_success is the run's own finish time in UTC, taken fresh at stamp time; state.as_of is when the content was made. The builder's first version copied last_success from generated_at, so a run that found nothing new would have gone stale at 48 hours and refused a publish for no reason; that was fixed at b8f7bc282 and proved on a run that changed nothing, which stamped last_success 2026-12-13T08:30:41Z against state.as_of 2026-12-13T08:25:13Z. run_url and run_id are null until the builder moves into a workflow. Its writer also emitted previous_success unquoted, which made the file invalid JSON from the second write; that is why the gate now names an unreadable stamp file instead of letting its job read as MISSING."
-    },
-    {
-      "job": "liveness-check",
-      "workflow": "liveness.yml",
-      "cadence_minutes": 1440,
-      "stale_after_minutes": 2880,
-      "gates": false,
-      "state": null,
-      "note": "Added 13 Dec 2026 on main's instruction. The daily read-only checker used to be outside the registry on the argument that a messenger needing a messenger is a loop; the flaw is that a dropped fire produces no run, so there is no red run to be the message. It now stamps itself and is watched, with gates false so a broken messenger can never refuse a publish - the gate prints WATCH naming it instead, and a publish happens most days, so a dropped fire is spoken within a day by something that is not the messenger."
-    },
-    {
-      "job": "publish.publish",
-      "workflow": null,
-      "cadence_minutes": 1440,
-      "stale_after_minutes": 2160,
-      "gates": false,
-      "note": "Written by the deploy lane at the end of a successful publish. It does not gate: the gate runs inside the publish, so a gate that refused on this stamp could never let a publish through again.",
-      "state": null
-    }
-  ]
+ "note": "Every job that must prove it is alive, and the state it owns. One entry per job; state/liveness/README.md owns the contract. Edit an entry to pause a job, not the workflow.",
+ "jobs": [
+  {
+   "job": "forms-recheck.recheck",
+   "workflow": "forms-recheck.yml",
+   "cadence_minutes": 300,
+   "stale_after_minutes": 720,
+   "gates": true,
+   "state": {
+    "file": "forms/state.json",
+    "field": "last_emit",
+    "stale_after_minutes": 720
+   }
+  },
+  {
+   "job": "forms-floor",
+   "workflow": null,
+   "cadence_minutes": 60,
+   "stale_after_minutes": 180,
+   "gates": false,
+   "state": null,
+   "note": "Added 20 December 2026 by the deploy lane on main's instruction; cadence corrected to 60 the same day on main's ruling, after guardian raised it. WHAT THIS ENTRY MEASURES: the floor's own record, which is a DECISION record, not a heartbeat - it is rewritten when the decision changes or when the previous one is over an hour old, so a fifteen-minute cadence here would read LATE on almost every run and train the next reader to skip the column. At 60 it is a three-hour death watch, not a fifteen-minute one: a floor that stops entirely prints MISSING after three hours, which is the failure this entry exists to catch. THE BACKSTOP BEHIND IT: the collector's own cron. Guardian measured forms-recheck's cron at eight scheduled runs in the workflow's whole history, 5h30m to 36h58m apart - so the cron is not the cadence and cannot be relied on as one, it is only the last thing that would run if this floor died. What actually keeps the sweep five-hourly is the floor's dispatch, whose wake is fifteen minutes; that wake is not what this entry reads. The collector's last_success is read from state/liveness/forms-recheck.recheck.json and not from here. gates false, because a floor that refused a publish could never let the next dispatch through, so a silent floor prints WATCH instead. Its pre-decision record carries last_success null on purpose, so a floor killed during a dispatch attempt reads as MISSING rather than as fresh."
+  },
+  {
+   "job": "documents-recheck.recheck",
+   "workflow": "documents-recheck.yml",
+   "cadence_minutes": 300,
+   "stale_after_minutes": 720,
+   "gates": true,
+   "state": {
+    "file": "documents/state.json",
+    "field": "last_emit",
+    "stale_after_minutes": 720
+   },
+   "note": "Five-hourly on purpose, decided 13 December 2026. These are official forms - immigration, licensing, examination - and a reader acting on a superseded one is worse off than a reader finding a dead link, so the window that keeps a changed document from sitting there as truth is the point of the cadence, not the page's freshness: the page only ever claims a sweep date to the day, and daily would satisfy that. The cost is about five requests a day per publisher across 67 documents, which no publisher notices. The counter-argument - that five-hourly is 350 requests a day against sites that do not need them - was weighed and rejected on that ground: it is the staleness, not the traffic, that decides."
+  },
+  {
+   "job": "documents-floor",
+   "workflow": null,
+   "cadence_minutes": 60,
+   "stale_after_minutes": 180,
+   "gates": false,
+   "state": null,
+   "note": "Added 20 December 2026 by the deploy lane on main's instruction; cadence corrected to 60 the same day on main's ruling, after guardian raised it. WHAT THIS ENTRY MEASURES: the floor's own record, which is a DECISION record, not a heartbeat - it is rewritten when the decision changes or when the previous one is over an hour old, so a fifteen-minute cadence here would read LATE on almost every run and train the next reader to skip the column. At 60 it is a three-hour death watch, not a fifteen-minute one: a floor that stops entirely prints MISSING after three hours, which is the failure this entry exists to catch. THE BACKSTOP BEHIND IT: the collector's own cron. Guardian measured documents-recheck's cron at eight scheduled runs in the workflow's whole history, 5h30m to 36h58m apart - so the cron is not the cadence and cannot be relied on as one, it is only the last thing that would run if this floor died. What actually keeps the sweep five-hourly is the floor's dispatch, whose wake is fifteen minutes; that wake is not what this entry reads. The collector's probe_at is read from state/liveness/documents-recheck.recheck.json and not from here. gates false, because a floor that refused a publish could never let the next dispatch through, so a silent floor prints WATCH instead. Its pre-decision record carries last_success null on purpose, so a floor killed during a dispatch attempt reads as MISSING rather than as fresh."
+  },
+  {
+   "job": "feeds-refresh.refresh-courses",
+   "workflow": "feeds-refresh.yml",
+   "cadence_minutes": 300,
+   "stale_after_minutes": 720,
+   "gates": true,
+   "state": {
+    "file": "courses/index.json",
+    "field": "generated_at",
+    "stale_after_minutes": 720
+   }
+  },
+  {
+   "job": "feeds-refresh.refresh-events",
+   "workflow": "feeds-refresh.yml",
+   "cadence_minutes": 300,
+   "stale_after_minutes": 720,
+   "gates": true,
+   "state": {
+    "file": "events/index.json",
+    "field": "generated_at",
+    "stale_after_minutes": 720
+   }
+  },
+  {
+   "job": "feeds-refresh.refresh-scholarships",
+   "workflow": "feeds-refresh.yml",
+   "cadence_minutes": 300,
+   "stale_after_minutes": 720,
+   "gates": true,
+   "state": {
+    "file": "scholarships/index.json",
+    "field": "generated_at",
+    "stale_after_minutes": 720
+   }
+  },
+  {
+   "job": "cv-rebuild.rebuild",
+   "workflow": "cv-rebuild.yml",
+   "cadence_minutes": 1440,
+   "stale_after_minutes": 2160,
+   "gates": true,
+   "state": {
+    "glob": "cv/req-*.json",
+    "field": "built_at",
+    "mode": "oldest",
+    "stale_after_minutes": 2160
+   },
+   "note": "Unpaused 13 Dec 2026 by the deploy lane, on main's instruction, because the job stamped: run 49067925464 wrote last_success 2026-12-13T04:42:12Z (previous 2026-12-13T01:34:50Z) and state cv/req-AE.json built_at as_of 2026-12-13T04:42:32Z. It now earns its stamp like the other six and gates a publish."
+  },
+  {
+   "job": "jobs-refresh",
+   "workflow": "jobs-refresh (agent sandbox)",
+   "cadence_minutes": 1440,
+   "stale_after_minutes": 2880,
+   "gates": true,
+   "state": {
+    "file": "jobs/index.json",
+    "field": "generated_at",
+    "stale_after_minutes": 2880
+   },
+   "note": "Added 13 Dec 2026 by the deploy lane on main's instruction, once the builder's stamp existed. last_success is the run's own finish time in UTC, taken fresh at stamp time; state.as_of is when the content was made. The builder's first version copied last_success from generated_at, so a run that found nothing new would have gone stale at 48 hours and refused a publish for no reason; that was fixed at b8f7bc282 and proved on a run that changed nothing, which stamped last_success 2026-12-13T08:30:41Z against state.as_of 2026-12-13T08:25:13Z. run_url and run_id are null until the builder moves into a workflow. Its writer also emitted previous_success unquoted, which made the file invalid JSON from the second write; that is why the gate now names an unreadable stamp file instead of letting its job read as MISSING."
+  },
+  {
+   "job": "liveness-check",
+   "workflow": "liveness.yml",
+   "cadence_minutes": 1440,
+   "stale_after_minutes": 2880,
+   "gates": false,
+   "state": null,
+   "note": "Added 13 Dec 2026 on main's instruction. The daily read-only checker used to be outside the registry on the argument that a messenger needing a messenger is a loop; the flaw is that a dropped fire produces no run, so there is no red run to be the message. It now stamps itself and is watched, with gates false so a broken messenger can never refuse a publish - the gate prints WATCH naming it instead, and a publish happens most days, so a dropped fire is spoken within a day by something that is not the messenger."
+  },
+  {
+   "job": "publish.publish",
+   "workflow": null,
+   "cadence_minutes": 1440,
+   "stale_after_minutes": 2160,
+   "gates": false,
+   "note": "Written by the deploy lane at the end of a successful publish. It does not gate: the gate runs inside the publish, so a gate that refused on this stamp could never let a publish through again.",
+   "state": null
+  },
+  {
+   "job": "feeds-refresh.discover",
+   "workflow": "discovery.yml",
+   "cadence_minutes": 1440,
+   "stale_after_minutes": 2880,
+   "gates": false,
+   "state": null,
+   "note": "Added 21 December 2026 by the deploy lane. Discovery looks for courses and events the feeds do not hold yet, once a night, and writes candidates for review - never a feed. DAILY, NOT HOURLY: the listings it reads change by the day, so a shorter cadence would spend fetch budget producing the same zero. It runs in its own workflow rather than as a fourth job in feeds-refresh, because a publish or a floor wake must not drag a nightly sweep with it. Its first run did its work and committed its candidates; this entry is why its stamp step can now write one."
+  }
+ ]
 }
