@@ -40,15 +40,21 @@ on:
     paths-ignore:
       - 'state/liveness/**'
   schedule:
-    # RE-REGISTERED 18 Dec 10:32 Cairo, and the string is deliberately different from the one it
-    # replaces even though the cadence is identical. The */10 line delivered ZERO scheduled runs in its
-    # first 51 slots (and the hourly line before it delivered 5 of 30), while both collectors' schedules
-    # fired normally in the same window - so this is a property of this workflow's schedule, not of the
-    # scheduler. Changing the string is the one lever that distinguishes "the schedule was never
-    # registered" from "it is starved at any density": if it starts firing within the hour it was
-    # unregistered; if it does not, no cron here will work and mutual supervision is the only thing
-    # standing. Do not change it back without reading that sentence.
-    - cron: '5,15,25,35,45,55 * * * *'
+    # HOURLY, AND BEST EFFORT. This line has asked for more than the platform delivers and every
+    # version of it read like a promise the scheduler was not making. Measured on 22 December 2026
+    # from the Actions API: the ten-minute line ran 10 times in two days against 288 slots (about 5 a
+    # day, 3.5%), the hourly line before it 5 of 30, and today one fire out of six slots. The sparse
+    # schedules in this repository fire close to their slots in the same window (documents and forms
+    # every four hours -> 4-5 a day, feeds every five -> 4, liveness and a11y daily -> 1 each), so this
+    # is the high-frequency line being dropped, not the scheduler being off: scheduled workflows are
+    # demonstrably running here. Asking for 24 slots and getting 5 is an honest best effort; asking for
+    # 144 and getting 5 is a false promise.
+    #
+    # WHAT ACTUALLY KEEPS THE FLOOR FRESH IS THE PUSH TRIGGER above, not this. Every collector commit,
+    # publish and floor stamp is a push to main, and that is the path that has started this workflow
+    # every time it was needed tonight. The schedule is the quiet-night backstop for a night with no
+    # pushes at all, and a night with no pushes is also a night with nothing to sweep.
+    - cron: '5 * * * *'
   workflow_dispatch:
 
 permissions:
