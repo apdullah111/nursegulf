@@ -357,7 +357,16 @@ html.ng-intro-on #ng-intro{display:block}
   text-wrap:balance;
   font-size:var(--ngi-size); line-height:1.6;
   font-weight:500; letter-spacing:.004em;
-  color:#c6e2e0; opacity:0;
+  color:#c6e2e0;
+  /* THE LINE IS PAINTED BY THE COMPOSITOR, NOT BY A rAF LOOP. Measured on the served site 21 December
+     2026 on the fixed phone profile: the sign's own paint landed at 3.4-3.7s on two runs in three,
+     because its opacity ramp ran on the main thread while the app bundle was hydrating. The largest
+     paint on the first screen was therefore a paragraph that arrived after three seconds, and it won
+     LCP whenever it beat the hero image - which is what made the LCP element unstable. A CSS
+     animation starts at first paint and does not wait for the thread: the letters are there from the
+     first frame at half strength and come up over the arrival, the same picture without the wait. */
+  opacity:.5;
+  animation:ngi-sign-in 2000ms cubic-bezier(.16,.84,.44,1) both;
   will-change:opacity, transform;
   text-shadow:
     0 0 1px rgba(255,255,255,.5),
@@ -412,9 +421,15 @@ html.ng-intro-on #ng-intro{display:block}
 
 #ng-intro .ngi-dust{position:absolute; left:0; top:0; pointer-events:none}
 
+@keyframes ngi-sign-in{
+  from{opacity:.5}
+  to{opacity:.95}
+}
+
 @media (prefers-reduced-motion: reduce){
   #ng-intro .ngi-dust,#ng-intro .ngi-bloom{display:none}
   #ng-intro .ngi-stage,#ng-intro .ngi-sign{will-change:auto}
+  #ng-intro .ngi-sign{animation:none; opacity:.95}
 }
 </style>
 <script id="ng-intro-boot">
@@ -471,7 +486,7 @@ html.ng-intro-on #ng-intro{display:block}
 })();
 </script>
 <script defer src="/nursegulf/intro/ng-intro.js"></script>
-  <script type="module" crossorigin src="/nursegulf/assets/index-QQ_O4Kea.js"></script>
+  <script type="module" crossorigin src="/nursegulf/assets/index-B-Nup0Bm.js"></script>
   <link rel="modulepreload" crossorigin href="/nursegulf/assets/react-vendor-BriE5KIz.js">
   <link rel="stylesheet" crossorigin href="/nursegulf/assets/index-CgANbjNq.css">
   <link rel="canonical" href="https://nursegulf.pages.dev/documents/" />
