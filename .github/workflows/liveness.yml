@@ -43,6 +43,13 @@ jobs:
 
       - name: read every stamp
         id: check
+        # THE TOKEN IS THE DIFFERENCE BETWEEN A NAME AND A SHRUG. Without it, a stale job can only be
+        # reported as STALE; with it, the checker asks GitHub why that job's workflow is not running and
+        # says SCHEDULER LATE, STOPPED, NOT STAMPING or RUNNING LATE. GitHub does not put a token in a
+        # step's environment by itself, so leaving this out would have left the new verdicts unreachable
+        # in the one place they matter - a capability that degrades to "unknown" is not a capability.
+        env:
+          GH_TOKEN: ${{ github.token }}
         # --all prints every job with its ages, so the summary is a record even on a quiet day;
         # --strict exits 1 only when a job has newly crossed, so a recovery is a line and not a red run.
         # The exit code is recorded rather than raised here, so that a crossing still stamps the

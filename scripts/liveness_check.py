@@ -2,8 +2,10 @@
 """Read every liveness stamp and say which jobs have stopped.
 
 Read-only by design: it reads state/liveness/*.json, compares the times against the tolerances the
-stamps carry, and prints. It writes nothing, calls nothing, needs no token. Run it anywhere with a
-clone.
+stamps carry, and prints. It writes nothing. Run it anywhere with a clone. With GH_TOKEN or
+GITHUB_TOKEN set it can also ask GitHub why a stale job's workflow is not running it; without one it
+prints that the scheduler was not read rather than guessing, which is the honest answer for a hand run
+and is why liveness.yml hands the step its token.
 
 Two conditions per job:
 
@@ -103,6 +105,13 @@ def scheduler_fact(workflow, since, repo=None, token=None):
     except Exception as e:
         return 'unknown', 'the scheduler could not be read: %s' % e
     wf_runs = runs.get('workflow_runs') or []
+    # THE RUN THAT IS ASKING IS NOT EVIDENCE ABOUT THE SCHEDULER. When this checker judges its own job,
+    # its own run is in flight at that moment; without this line it would read as RUNNING LATE on every
+    # run - a false red on the one run that is about to write the stamp, and a false one every day. The
+    # id can only match when the job judged is this workflow, so nothing changes for any other job.
+    own = _os.environ.get('GITHUB_RUN_ID')
+    if own:
+        wf_runs = [r for r in wf_runs if str(r.get('id')) != str(own)]
     if state != 'active' or not wf_runs:
         return 'stopped', ('the workflow %s is %s and has %d recorded run(s): nothing is delivering it'
                            % (workflow, state, len(wf_runs)))
@@ -154,6 +163,28 @@ def self_test():
         print('ok    no token     -> unknown, and the note says the scheduler was not read')
     else:
         print('FAIL  no token     -> %s (must be unknown)' % got)
+        bad += 1
+    # the case that made the exclusion necessary: the checker's own run in flight must not be read as
+    # the scheduler's fault, nor as a job that ran and did not stamp.
+    import os as _os2
+    prev_own = _os2.environ.get('GITHUB_RUN_ID')
+    _os2.environ['GITHUB_RUN_ID'] = '999'
+    def fake_own(path, token):
+        if path.endswith('/runs?per_page=10'):
+            return {'workflow_runs': [dict(id=999, created_at='2026-12-21T05:00:00Z', status='in_progress'),
+                                      dict(id=1000, created_at='2026-12-19T12:50:00Z', status='completed')]}
+        return dict(state='active')
+    _gh = fake_own
+    got, detail = scheduler_fact('liveness.yml', since, repo='x/y', token='t')
+    _gh = real
+    if prev_own is None:
+        _os2.environ.pop('GITHUB_RUN_ID', None)
+    else:
+        _os2.environ['GITHUB_RUN_ID'] = prev_own
+    if got == 'scheduler-late':
+        print('ok    own run      -> scheduler-late (the run asking is not evidence about the scheduler)')
+    else:
+        print('FAIL  own run      -> %s (must be scheduler-late)' % got)
         bad += 1
     print('liveness self-test:', 'PASS' if bad == 0 else 'FAIL (%d)' % bad)
     return 0 if bad == 0 else 1
