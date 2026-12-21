@@ -37,6 +37,7 @@ const opt = (name, dflt = null) => {
 const flag = (name) => args.includes(name);
 
 const FEED = opt('--feed');
+const SOURCES = opt('--sources');   // a listing of dated, online-first pages to sweep instead of a feed
 const SECTION = opt('--section');
 const OUT = opt('--out', 'state/discovery/candidates.json');
 const LIMIT = Number(opt('--limit', '0')) || 0;
@@ -44,8 +45,9 @@ const DELAY = Number(opt('--delay', '250'));
 const FIXTURE = opt('--fixture-dir');
 const TIMEOUT = Number(opt('--timeout', '20000'));
 
-if (!FEED || !SECTION) {
+if (!(FEED && SECTION) && !SOURCES) {
   console.error('usage: discover-candidates.mjs --feed <feed.json> --section <courses|events> [--out file] [--limit N] [--fixture-dir DIR]');
+  console.error('   or: discover-candidates.mjs --sources scripts/discovery-sources.json --out state/discovery/candidates.json');
   process.exit(2);
 }
 
@@ -258,6 +260,82 @@ async function main() {
   }
 }
 
+/**
+ * THE LISTING SWEEP. The feed sweep above reads the pages the feeds already point at, which finds
+ * catalogues and footers. This reads a declared list of dated, online-first listings instead, and
+ * reports what is on them that the feeds do not hold. Same rule as everywhere else: candidates for
+ * review, never the feed, each with the page it came from and the date it was seen.
+ */
+async function sweepSources() {
+  const spec = JSON.parse(fs.readFileSync(SOURCES, 'utf8'));
+  const lists = spec.sources || [];
+  const known = new Set();
+  for (const feedPath of ['public/courses/index.json', 'public/events/index.json']) {
+    if (!fs.existsSync(feedPath)) continue;
+    const d = JSON.parse(fs.readFileSync(feedPath, 'utf8'));
+    for (const r of [...(d.courses || []), ...(d.events || [])]) {
+      for (const u of [r.url, r.direct_link, r.apply_url, r.info_url]) {
+        const n = u && normalise(u);
+        if (n) known.add(n);
+      }
+    }
+  }
+  const read = [];
+  const failed = [];
+  const candidates = [];
+  for (const src of lists) {
+    try {
+      const html = await fetchPage(src.url);
+      read.push(src.url);
+      for (const a of anchors(html, src.url)) {
+        if (!looksLikeCandidate({ text: a.text, url: a.url, rowUrl: src.url, known })) continue;
+        candidates.push({
+          section: src.kind === 'events' ? 'events' : 'courses',
+          title: a.text, url: a.url, found_on: src.url, provider: src.name,
+          related_row: null, seen: today(), source_kind: src.kind,
+        });
+      }
+    } catch (e) {
+      failed.push({ url: src.url, source: src.name, reason: String(e.message || e) });
+    }
+    if (DELAY) await sleep(DELAY);
+  }
+  const seen = new Set();
+  const unique = candidates.filter((c) => {
+    const n = normalise(c.url);
+    if (!n || seen.has(n)) return false;
+    seen.add(n);
+    return true;
+  });
+  const report = {
+    generated_at: new Date().toISOString(),
+    mode: 'listing-sweep',
+    what_this_is:
+      'Candidates for review, never the feed. Each carries the listing it was found on and the date it was seen. Nothing here reaches a page until a person approves it.',
+    limits: {
+      link_level_until_verified:
+        'a candidate is a link on a listing page that the feeds do not hold; it has not been checked for being free, accredited, current, online or open to nurses',
+      verified_by: 'a person or lane reading the candidate page for those things before anything is added to a feed',
+      a_quiet_run_still_reports:
+        'looked_at is written on every run, including one with zero candidates, so a quiet night is not a silence',
+    },
+    looked_at: { sources: lists.length, pages_read: read.length, pages_failed: failed.length, read, failed },
+    counts: { candidates: unique.length },
+    candidates: unique,
+  };
+  let merged;
+  try { merged = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { merged = {}; }
+  merged['listing_sweep'] = report;
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, JSON.stringify(merged, null, 1) + '\n');
+  console.log(`discover-candidates listing sweep: ${read.length}/${lists.length} listing(s) read, ${failed.length} failed, ${unique.length} candidate(s) -> ${OUT}`);
+  if (read.length === 0) {
+    console.error('discover-candidates: reached no listing at all, which is a bad day and not news about the world');
+    process.exit(1);
+  }
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  main().catch((e) => { console.error('discover-candidates:', e.message); process.exit(1); });
+  const entry = SOURCES ? sweepSources() : main();
+  entry.catch((e) => { console.error('discover-candidates:', e.message); process.exit(1); });
 }

@@ -283,10 +283,16 @@ jobs:
         node-version: '22'
     - name: the instrument's own red case, before it is trusted with the feeds
       run: node scripts/discover-candidates-test.mjs
+    - name: sweep the dated, online-first listings this lane declared
+      run: |
+        set -uo pipefail
+        node scripts/discover-candidates.mjs --sources scripts/discovery-sources.json --out state/discovery/candidates.json --delay 150 || echo "::warning::the listing sweep reached no listing"
     - name: look for courses and events that are not in the feeds yet
       run: |
         set -uo pipefail
-        node scripts/discover-candidates.mjs --feed courses/index.json --section courses --out state/discovery/candidates.json --delay 150 || echo "::warning::the courses pass reached no page; the events pass still runs"
+        # The feed sweep is the expensive half: it fetches every page the feeds point at. It is capped
+        # here so a nightly run stays inside the job's timeout, and the cap is visible in looked_at.
+        node scripts/discover-candidates.mjs --feed courses/index.json --section courses --out state/discovery/candidates.json --limit 60 --delay 150 || echo "::warning::the courses pass reached no page; the events pass still runs"
         node scripts/discover-candidates.mjs --feed events/index.json --section events --out state/discovery/candidates.json --delay 150 || echo "::warning::the events pass reached no page"
     - name: say what was found and what was looked at
       run: |
@@ -294,7 +300,17 @@ jobs:
         import json, sys
         d = json.load(open('state/discovery/candidates.json'))
         lines = []
+        ls = d.get('listing_sweep')
+        if ls:
+            looked = ls.get('looked_at', {})
+            lines.append('listing sweep: %d candidate(s), %d of %d listing(s) read, %d failed'
+                         % (ls.get('counts', {}).get('candidates', 0), looked.get('pages_read', 0),
+                            looked.get('sources', 0), looked.get('pages_failed', 0)))
+            for c in ls.get('candidates', [])[:10]:
+                lines.append('   %s  <- %s  (%s)' % (c.get('title', '')[:70], c.get('url', ''), c.get('seen', '')))
         for section, report in sorted(d.items()):
+            if section == 'listing_sweep':
+                continue
             looked = report.get('looked_at', {})
             found = report.get('counts', {}).get('candidates', 0)
             lines.append('%s: %d candidate(s), %d page(s) read, %d failed, %d provider(s)'
