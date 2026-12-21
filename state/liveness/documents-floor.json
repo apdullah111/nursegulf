@@ -1,12 +1,12 @@
 {
  "job": "documents-floor",
  "phase": "decided",
- "checked_at": "2026-12-21T00:48:56Z",
- "last_success": "2026-12-21T00:48:56Z",
+ "checked_at": "2026-12-21T01:53:26Z",
+ "last_success": "2026-12-21T01:53:26Z",
  "decision": "inside-cadence",
  "blind": false,
  "blind_reason": "",
- "age_minutes": 78,
+ "age_minutes": 142,
  "cadence_minutes": 300,
  "retry_minutes": 30,
  "basis": "documents/manifest.json probe_at (completed probe, not a run timestamp)",
@@ -23,6 +23,6 @@
  },
  "dispatched": false,
  "started_by": "none",
- "run_id": "",
- "run_url": ""
+ "run_id": "50710394044",
+ "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/50710394044"
 }
