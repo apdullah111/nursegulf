@@ -112,6 +112,12 @@ class Base(unittest.TestCase):
         lh.REPO = self.repo
         lh.HOST_SPACING = 0.01
         lh._robots_cache.clear()
+        # The one piece of module state the fixture never reset (2026-12-21). THROTTLED is where a
+        # 429 parks a host for the rest of the process, so without this line the one test that
+        # provokes a 429 parks 127.0.0.1 and every test after it reads a synthetic throttled_429
+        # where the fixture serves a 403, a 404 or a redirect. The assertions were right; the
+        # fixture reset the caches it knew about and missed this one.
+        lh.reset_throttles()
         lh.WAF_HOSTS = {'jobs.lifepointhealth.net', 'jobs.chs.net'}
         lh.SPA_HOSTS = {'www.mycareersfuture.gov.sg'}
         Handler.hits = []
@@ -222,8 +228,11 @@ class TestVerdicts(Base):
         return self.lh.check_record('courses', rec)
 
     def test_hard_failures_are_dead(self):
+        # e500's reason is the mapping's own name (upstream_500), not http_500: the 5xx are named
+        # upstream_5xx since 15 December and the verdict is what matters here - a page that answers
+        # 500 is dead, and it takes two readings plus a confirmation read before removal.
         for cid, reason in (('e404', 'http_404'), ('e410', 'http_410'),
-                            ('e500', 'http_500')):
+                            ('e500', 'upstream_500')):
             v = self.verdict(cid)
             self.assertEqual((v.kind, v.reason), ('dead', reason), cid)
             self.assertEqual(v.status, int(reason[-3:]))

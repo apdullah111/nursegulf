@@ -93,9 +93,17 @@ ALIVE, DEAD, FLAG, UNKNOWN = 'alive', 'dead', 'flag', 'unknown'
 HARD_STATUS = {404: 'http_404', 410: 'http_410'}
 # Blocked or throttled: the site is refusing the checker, not saying the page is gone.
 SOFT_STATUS = {401: 'auth_required', 403: 'blocked_403', 405: 'method_not_allowed',
-               406: 'not_acceptable_406', 429: 'throttled_429', 451: 'legal_block',
-               500: 'upstream_500', 501: 'upstream_501', 502: 'upstream_502',
-               503: 'upstream_503', 504: 'upstream_504', 505: 'upstream_505'}
+               406: 'not_acceptable_406', 429: 'throttled_429', 451: 'legal_block'}
+
+# A 5xx is the site failing to answer, not the site saying the page is gone - but it is also not a
+# page a nurse can use, and filing it as UNKNOWN meant such a row could never leave the feed at all
+# (found 2026-12-21: the reason names were renamed to upstream_5xx on 15 December and the branch that
+# consumes them was never brought along, so 500/501/502 fell through to the blocked-status path).
+# The 15 December protection is kept where it belongs: a 5xx is one strike, two separate readings
+# remove, and UNSTABLE_REASONS makes the removal read the page a third time first, so a bad minute at
+# a board cannot delete a live posting.
+UPSTREAM_STATUS = {500: 'upstream_500', 501: 'upstream_501', 502: 'upstream_502',
+                   503: 'upstream_503', 504: 'upstream_504', 505: 'upstream_505'}
 
 # A page that says, in its own words, that the thing is gone. Matched against visible text
 # near the top of the page only: a full-page substring search hits "expired" in a footer
@@ -259,6 +267,15 @@ def host_throttled(host):
 def mark_throttled(host):
     with THROTTLED_LOCK:
         THROTTLED.add(host)
+
+
+def reset_throttles():
+    """Forget which hosts parked us. Parking is a decision about one pass: the rest of that
+    host's records wait for a LATER pass, and a later pass is a later sweep. THROTTLED is
+    module-level, so without a reset one 429 parks the host for every later sweep in the same
+    process and for every direct check_record caller after it."""
+    with THROTTLED_LOCK:
+        THROTTLED.clear()
 _robots_cache = {}
 _robots_lock = threading.Lock()
 
@@ -406,7 +423,9 @@ NET_AMBIGUOUS = {'timeout', 'unreachable', 'network_error', 'connection_reset'}
 # (owner, 2026-12-08).
 UNSTABLE_REASONS = {'timeout', 'unreachable', 'network_error', 'connection_reset',
                     'dns_failure', 'connection_refused', 'tls_error',
-                    'http_500', 'http_501', 'http_505'}
+                    'http_500', 'http_501', 'http_505',
+                    'upstream_500', 'upstream_501', 'upstream_502',
+                    'upstream_503', 'upstream_504', 'upstream_505'}
 
 # A row no page will confirm for a fortnight is more likely gone than blocked, but a host that
 # refuses an automated read has told us nothing, so refusal alone must never delete a posting
@@ -498,7 +517,7 @@ def age_out_unreadable(st, rm, recs, summary, started, today, dry_run=False):
 
 def status_class(reason):
     """What kind of failure removed the record, for the archive."""
-    if reason.startswith('http_5'):
+    if reason.startswith('http_5') or reason.startswith('upstream_5'):
         return 'server_error_5xx'
     if reason in ('timeout', 'unreachable', 'network_error', 'connection_reset'):
         return 'network_timeout'
@@ -652,6 +671,8 @@ def classify(feed, rec, res):
             return Verdict(UNKNOWN, 'waf_ambiguous_status', status, res.final_url,
                            f'{status} from a host that 404s live pages; not a reading')
         return Verdict(DEAD, HARD_STATUS[status], status, res.final_url, '')
+    if status in UPSTREAM_STATUS:
+        return Verdict(DEAD, UPSTREAM_STATUS[status], status, res.final_url, '')
     if status in SOFT_STATUS:
         return Verdict(UNKNOWN, SOFT_STATUS[status], status, res.final_url, '')
     if status is None or not (200 <= status < 300):
@@ -958,6 +979,7 @@ def log_line(obj):
 # --- the sweep --------------------------------------------------------------------
 def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
           only_strikes=False):
+    reset_throttles()
     started = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     today = datetime.date.today().isoformat()
     st, rm, fl = state(), removed(), flags()
@@ -1186,6 +1208,7 @@ def recheck_removed(limit=200, budget=300.0):
     """Look at removed records again. A record that reads ALIVE goes back on the site: the
     archive is a quarantine, not a grave."""
     rm = removed()
+    reset_throttles()
     today = datetime.date.today().isoformat()
     items = sorted(rm.items(), key=lambda kv: (kv[1].get('rechecked_at') or '', kv[0]))
     items = [(k, v) for k, v in items if v.get('rechecked_at') != today][:limit]
