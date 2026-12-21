@@ -575,8 +575,29 @@ if (thin.length) {
     process.exit(1);
   }
   const repointed = rawForms.split(staleRefs[0]).join(cssMatch[0]);
-  fs.writeFileSync(formsPath, repointed);
-  const served = repointed;
+  /* /forms/ was the one content page with no JSON-LD graph. Every page this build writes carries the
+     same Organization, Person, WebSite and ImageObject with the same @id; the forms page is written by
+     forms/build.py and copied here, so it carried none, and a crawler reading it found a page with no
+     publisher and no breadcrumb. Measured on the served page 21 December 2026: zero ld+json blocks
+     against one on every other content page. The graph goes in here rather than in the generator
+     because this is the step that owns the file's head and knows the build's own hashes. */
+  const formsGraph = SITE_GRAPH_OUT
+    ? JSON.stringify({ '@context': 'https://schema.org', '@graph': SITE_GRAPH_OUT }).replace(/</g, '\\u003c')
+    : '';
+  let withGraph = repointed;
+  if (formsGraph) {
+    if (!withGraph.includes('</head>')) {
+      console.error('prerender: FAILED - forms/index.html has no </head>, so the JSON-LD graph cannot be added');
+      process.exit(1);
+    }
+    withGraph = withGraph.replace('</head>', '  <script type="application/ld+json">' + formsGraph + '</script>\n</head>');
+  }
+  if (!withGraph.includes('application/ld+json')) {
+    console.error('prerender: FAILED - /forms/ still carries no JSON-LD graph');
+    process.exit(1);
+  }
+  fs.writeFileSync(formsPath, withGraph);
+  const served = withGraph;
   if (!/<tr|<li/.test(served)) {
     console.error('prerender: FAILED - forms/index.html has no document rows in it');
     process.exit(1);

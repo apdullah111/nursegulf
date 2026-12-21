@@ -108,27 +108,16 @@ export const EXCLUDED_FROM_SITEMAP = {
   mistakes: 'Noindex state page: the items this visitor missed.',
   progress: "Noindex state page: this visitor's own analytics.",
   'privacy.html': 'A static file, not a route: linked from every footer, and the content gate measures 0 characters of its own text, so the sitemap refuses it until the page carries real text of its own.',
-  /* The old reason here said this page serves 0 characters of its own text. That stopped being true when
-     scripts/page-blocks.mjs was given real copy for it: /exam/ now carries 196 words of its own in the
-     served HTML and clears the content gate. The page stays unlisted because of what it is, not because it
-     is thin: a utility screen an attempt runs in, reachable from the mock page and from a sitting in
-     progress, and not a destination anybody should land on from a search result. Listing it is a product
-     decision that has not been taken, and the reason is written here so the next reader does not measure
-     the page, find it thick, and assume the entry is stale. */
-  exam: 'Utility screen: the timed shell an attempt runs in, reached from the mock page or from a sitting in progress. It is not thin - it carries 196 words of its own in the served HTML - and it is unlisted because it is not a destination, which is a product decision rather than a content gate.',
+  /* /exam/ was unlisted as a product decision - a utility screen rather than a destination - while the
+     page itself carried 196 words of its own and cleared the content gate. On 21 December 2026 main took
+     that decision the other way: it is a real page a candidate reaches from the mock page, from a sitting
+     in progress and from a shared link, so it is listed. The entry moved to APP_ROUTES_WITH_CONTENT. */
   'google85fec6de9fe1ed19.html': 'Search Console verification file, not a page.',
   '404.html': 'The GitHub Pages not-found document, which must never be indexed.',
   redeem: 'Noindex state page: the address the activation letter names, so a code can be entered from a link. Its content is the account dialog.',
   admin: 'The owner activation-code desk. Noindex, disallowed in robots.txt, not linked from the site, and refused by the database to anyone but the owner.',
   pay: 'The free page: what used to be the transfer page now says nothing is sold and an account opens everything. Noindex on purpose - it is reached from a saved link or the account, not from a search result.',
-  diplomas: 'Its feed has never been published, so the page states one fact - there are none yet - and measures 112 characters of its own text, under the sitemap content floor. Served for the footer and for a direct link, unlisted until the feed publishes.',
   results: 'Noindex state page: the score and review for the attempt this visitor just finished, rendered from the record in their own browser. Served so a direct GET answers with the app instead of the host 404 - it used to be the only route reached by finishing an exam and the only one with no page - and unlisted because there is nothing here for anyone but the person who sat it.',
-  ...Object.fromEntries(
-    COLLECTION_IDS.map((id) => [
-      `practice/collection/${id}`,
-      'A focused practice set, not a blueprint area: the page renders its items when the app runs, so the served HTML is a shell. It has a page because the Study cards link to it and a link the site emits must not answer 404; it earns a sitemap entry when it carries a block of its own.',
-    ]),
-  ),
   privacy: 'The trailing-slash form of the static privacy note: the same page as privacy.html, served so a reader who types /privacy/ lands on the note instead of the 404 the mirror would answer. The canonical points at /privacy, which stays the linked form.',
 };
 
@@ -208,6 +197,15 @@ export const APP_ROUTES_WITH_CONTENT = [
   ]),
   /* Written by scripts/page-blocks.mjs. /diplomas/ is not here: its feed has never been published,
      so the page has no fact to state beyond "there are none yet". */
+  /* Listed 21 December 2026, all nine on main's instruction. Each had been held out with a reason that
+     named the condition for listing it - the collections "earn a sitemap entry when they carry a block
+     of their own", /diplomas/ sat under the 149-character floor - and scripts/page-blocks.mjs now writes
+     that block for every one of them, so the condition is met rather than waived. The guard in
+     scripts/prerender.mjs still measures the served HTML, so an entry here for a page that stops
+     carrying its block fails the build instead of shipping. */
+  { id: 'exam', path: 'exam', priority: '0.6', changefreq: 'monthly' },
+  { id: 'diplomas', path: 'diplomas', priority: '0.5', changefreq: 'monthly' },
+  ...COLLECTION_IDS.map((id) => ({ id: `practice/collection/${id}`, path: `practice/collection/${id}`, priority: '0.6', changefreq: 'monthly' })),
   { id: 'cv', path: 'cv', priority: '0.7', changefreq: 'monthly' },
   { id: 'sim', path: 'sim', priority: '0.6', changefreq: 'monthly' },
   { id: 'books', path: 'books', priority: '0.6', changefreq: 'monthly' },
