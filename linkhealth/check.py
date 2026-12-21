@@ -408,6 +408,93 @@ UNSTABLE_REASONS = {'timeout', 'unreachable', 'network_error', 'connection_reset
                     'dns_failure', 'connection_refused', 'tls_error',
                     'http_500', 'http_501', 'http_505'}
 
+# A row no page will confirm for a fortnight is more likely gone than blocked, but a host that
+# refuses an automated read has told us nothing, so refusal alone must never delete a posting
+# (owner, 2026-12-21). The rule is narrow on purpose: it needs fourteen consecutive days of
+# UNKNOWN *and* no second, independent, readable posting for the same employer and role. Anything
+# that can be corroborated stays however long the original host refuses us, and a plain 404/410
+# still goes on the second reading through the DEAD path above.
+UNREADABLE_DAYS = 14
+UNREADABLE_REASON = 'unreadable_and_uncorroborated'
+
+
+def _norm(s):
+    return ' '.join((s or '').lower().split())
+
+
+def _pair(r):
+    """(employer, title) for a record. collect() keeps employer inside raw, not on the record."""
+    raw = r.get('raw') or {}
+    return (_norm(r.get('employer') or raw.get('employer')), _norm(r.get('title') or raw.get('title')))
+
+
+def _corroborating_keys(recs, st, since):
+    """(employer, title) pairs that some other record answers for, read as ALIVE inside the window."""
+    idx = {}
+    for r in recs:
+        if (st['records'].get(key_of(r)) or {}).get('verdict') != ALIVE:
+            continue
+        if (st['records'].get(key_of(r)) or {}).get('last_check', '') < since:
+            continue
+        pair = _pair(r)
+        if pair[0] and pair[1]:
+            idx.setdefault(pair, set()).add(key_of(r))
+    return idx
+
+
+def age_out_unreadable(st, rm, recs, summary, started, today, dry_run=False):
+    """Remove records unreadable for UNREADABLE_DAYS with no corroboration (owner, 2026-12-21).
+
+    Records that can be corroborated keep an entry saying which record corroborates them, so
+    "kept because another source confirms it is open" is visible rather than inferred.
+    """
+    idx = _corroborating_keys(recs, st, today)
+    for r in recs:
+        k = key_of(r)
+        e = st['records'].get(k) or {}
+        since = e.get('unknown_since')
+        if not since or e.get('verdict') != UNKNOWN:
+            continue
+        try:
+            days = (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(since)).days
+        except Exception:
+            continue
+        if days < UNREADABLE_DAYS:
+            continue
+        pair = _pair(r)
+        others = {x for x in idx.get(pair, set()) if x != k}
+        if others:
+            e['corroborated_by'] = sorted(others)[0]
+            e['corroborated_at'] = today
+            st['records'][k] = e
+            continue
+        entry = {'feed': r['feed'], 'id': r['id'], 'title': r['title'], 'url': r['url'],
+                 'failure_type': UNREADABLE_REASON, 'status_class': 'unreadable',
+                 'readings': list(e.get('readings') or []), 'http_status': e.get('status'),
+                 'final_url': e.get('final_url'), 'detail': f'unreadable {days} days, no corroboration',
+                 'strikes': e.get('strikes'), 'removed_at': today, 'unknown_since': since,
+                 'record': r['raw']}
+        summary['removed'] += 1
+        summary['by_feed'][r['feed']]['removed'] += 1
+        summary['removals'].append({'key': k, 'feed': r['feed'], 'id': r['id'],
+                                    'title': r['title'], 'url': r['url'],
+                                    'failure_type': UNREADABLE_REASON,
+                                    'http_status': e.get('status'),
+                                    'final_url': e.get('final_url'),
+                                    'detail': entry['detail']})
+        if dry_run:
+            continue
+        rm[k] = entry
+        log_line({'event': 'removed', 'at': started.isoformat(), **{
+            x: entry[x] for x in ('feed', 'id', 'title', 'url', 'failure_type',
+                                  'http_status', 'final_url', 'detail', 'strikes')}})
+        st['records'].pop(k, None)
+        if r['feed'] == 'jobs':
+            prune_jobs_files([k])
+        else:
+            prune_static_feed(r['feed'], [k])
+    return summary
+
 
 def status_class(reason):
     """What kind of failure removed the record, for the archive."""
@@ -981,6 +1068,8 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
         if v.kind == ALIVE:
             e['strikes'] = 0
             e['alive_since'] = e.get('alive_since') or today
+            e.pop('unknown_since', None)
+            e.pop('corroborated_by', None)
             summary['alive'] += 1
             bf['alive'] += 1
             st['records'][k] = e
@@ -1045,11 +1134,17 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
         else:
             # UNKNOWN: the checker could not read the page. No strike, no reset, no
             # removal. This is the branch that keeps a WAF block from deleting a course.
+            # The first day of the current unreadable run is remembered here and only here, so
+            # the fourteen-day rule can see a run longer than the five readings kept below.
+            e['unknown_since'] = e.get('unknown_since') or today
             summary['unknown'] += 1
             bf['unknown'] += 1
             if v.reason == 'checker_error':
                 summary['errors'] += 1
             st['records'][k] = e
+    # The narrow rule that does not read a refusal as a closure (owner, 2026-12-21): fourteen days
+    # unreadable and nothing corroborating it. Runs after the readings are applied, before the save.
+    age_out_unreadable(st, rm, recs, summary, started, today, dry_run=dry_run)
     if not dry_run:
         save_json(STATE_PATH, st)
         save_json(REMOVED_PATH, rm)
