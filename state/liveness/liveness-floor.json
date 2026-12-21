@@ -1,11 +1,28 @@
 {
  "job": "liveness-floor",
- "phase": "evaluating",
- "started_at": "2026-12-21T14:15:57Z",
- "checked_at": "2026-12-21T14:15:57Z",
+ "phase": "decided",
+ "checked_at": "2026-12-21T14:15:59Z",
+ "last_success": "2026-12-21T14:15:59Z",
  "decision": "stale-unattempted",
+ "blind": false,
+ "blind_reason": "",
  "age_minutes": 1525,
  "window_minutes": 1200,
- "last_success": null,
- "check_last_success": "2026-12-20T12:50:09Z"
+ "retry_minutes": 30,
+ "basis": "state/liveness/liveness-check.json last_success (the field the gate's bound is stated in)",
+ "check_last_success": "2026-12-20T12:50:09Z",
+ "runs_in_flight": "0",
+ "attempts_since_success": 0,
+ "last_attempt": {
+  "id": "",
+  "created_at": "",
+  "status": "",
+  "conclusion": "",
+  "age_minutes": 0,
+  "url": ""
+ },
+ "dispatched": true,
+ "started_by": "push",
+ "run_id": "",
+ "run_url": ""
 }
