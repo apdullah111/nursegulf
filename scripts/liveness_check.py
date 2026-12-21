@@ -9,6 +9,23 @@ Two conditions per job:
 
   STALE   the job has not succeeded within its tolerance. Something stopped it - the cron stopped
           firing, the job started failing, or its push stopped landing.
+
+          STALE IS NOT ONE FACT AND MUST NOT BE REPORTED AS ONE. On 21 December 2026 this gate went
+          red every cycle on liveness-check: its stamp was 1,513.9 minutes old against a 1,500-minute
+          bound, while the workflow was active, its cron was 40 6 * * *, and GitHub was firing it six
+          to eleven hours after the cron minute. The collector had not stopped; the scheduler was
+          late. One word for both is the same fault as a check date on a file nobody could open - a
+          status standing in for a fact it never measured. So when a stale job names a workflow in
+          the registry, this asks the workflow what it has done since the job last succeeded:
+
+            SCHEDULER LATE   active workflow, no run since the last success: the fire is not delivered
+            STOPPED          the workflow is disabled or has no runs: nothing will deliver it
+            NOT STAMPING     a run started after the last success and concluded: the job ran and did
+                             not stamp, which is a fault in the job
+            RUNNING LATE     a run started after the last success and has not concluded yet
+
+          --self-test proves all four against a stubbed API, including the case that made the old
+          gate useless: a healthy job whose scheduler is late must not read as a stopped collector.
   STUCK   the job is succeeding, but the state it owns has not moved within its own tolerance. The
           sharper failure: a green run that did no work reads as healthy to every other reader.
           forms-recheck on 12 December was this - green at 06:13Z, and forms/state.json still said
@@ -54,7 +71,96 @@ def hours(minutes):
     return '%.1fh' % (minutes / 60.0)
 
 
+
+def _gh(path, token):
+    """One GitHub API read. Returns parsed JSON, or raises."""
+    import urllib.request
+    req = urllib.request.Request('https://api.github.com' + path, headers={
+        'Accept': 'application/vnd.github+json',
+        'User-Agent': 'nursegulf-liveness-check',
+        'Authorization': 'Bearer %s' % token,
+    })
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read().decode('utf-8'))
+
+
+def scheduler_fact(workflow, since, repo=None, token=None):
+    """What the workflow itself has done since the job last succeeded.
+
+    Returns (verdict, detail). Verdicts: 'scheduler-late', 'stopped', 'not-stamping', 'running',
+    'unknown'. A late scheduler and a stopped collector need different people to do different things.
+    """
+    import os as _os
+    repo = repo or _os.environ.get('GITHUB_REPOSITORY') or 'apdullah111/nursegulf'
+    token = token or _os.environ.get('GH_TOKEN') or _os.environ.get('GITHUB_TOKEN')
+    if not workflow or not token:
+        return 'unknown', 'the scheduler was not read (%s)' % (
+            'no workflow named in the registry' if not workflow else 'no token in this run')
+    try:
+        wf = _gh('/repos/%s/actions/workflows/%s' % (repo, workflow), token)
+        state = wf.get('state')
+        runs = _gh('/repos/%s/actions/workflows/%s/runs?per_page=10' % (repo, workflow), token)
+    except Exception as e:
+        return 'unknown', 'the scheduler could not be read: %s' % e
+    wf_runs = runs.get('workflow_runs') or []
+    if state != 'active' or not wf_runs:
+        return 'stopped', ('the workflow %s is %s and has %d recorded run(s): nothing is delivering it'
+                           % (workflow, state, len(wf_runs)))
+    after = [r for r in wf_runs if (parse(r.get('created_at')) or since) > since]
+    if not after:
+        last = parse(wf_runs[0].get('created_at'))
+        lag = (since - last).total_seconds() / 60.0 if last else None
+        return 'scheduler-late', ('the workflow %s is active; its last run started %s%s and no run has '
+                                  'started since the job last succeeded - the fire has not been delivered'
+                                  % (workflow, wf_runs[0].get('created_at'),
+                                     '' if lag is None else ' (%.0f minutes before the last success)' % lag))
+    done = [r for r in after if r.get('status') == 'completed']
+    if not done:
+        return 'running', ('the workflow %s has a run in flight since the last success (%s)'
+                           % (workflow, after[0].get('created_at')))
+    r = done[0]
+    return 'not-stamping', ('a run of %s started %s and concluded %s after the last success, so the job '
+                            'ran and did not write its stamp (%s)'
+                            % (workflow, r.get('created_at'), r.get('conclusion'), r.get('html_url')))
+
+
+def self_test():
+    """Every verdict, against a stubbed API. The red case is the one this change exists for."""
+    global _gh
+    real = _gh
+    since = parse('2026-12-20T06:00:00Z')
+    cases = [
+        ('scheduler-late', dict(state='active'), [dict(created_at='2026-12-19T12:50:00Z', status='completed')]),
+        ('stopped', dict(state='disabled_manually'), [dict(created_at='2026-12-19T12:50:00Z', status='completed')]),
+        ('stopped', dict(state='active'), []),
+        ('not-stamping', dict(state='active'), [dict(created_at='2026-12-21T05:00:00Z', status='completed', conclusion='success', html_url='u')]),
+        ('running', dict(state='active'), [dict(created_at='2026-12-21T05:00:00Z', status='in_progress')]),
+    ]
+    bad = 0
+    for want, wf, runs in cases:
+        def fake(path, token, wf=wf, runs=runs):
+            if path.endswith('/runs?per_page=10'):
+                return {'workflow_runs': runs}
+            return wf
+        _gh = fake
+        got, detail = scheduler_fact('liveness.yml', since, repo='x/y', token='t')
+        ok = got == want
+        print(('ok    ' if ok else 'FAIL  ') + '%-14s -> %s' % (want, got if ok else got + ' (' + detail[:80] + ')'))
+        bad += 0 if ok else 1
+    _gh = real
+    # the control: with no token the fact is unread, and the gate must say so rather than guess
+    got, detail = scheduler_fact('liveness.yml', since, repo='x/y', token=None)
+    if got == 'unknown':
+        print('ok    no token     -> unknown, and the note says the scheduler was not read')
+    else:
+        print('FAIL  no token     -> %s (must be unknown)' % got)
+        bad += 1
+    print('liveness self-test:', 'PASS' if bad == 0 else 'FAIL (%d)' % bad)
+    return 0 if bad == 0 else 1
+
 def main():
+    if '--self-test' in sys.argv[1:]:
+        return self_test()
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--root', default=DEFAULT_ROOT)
     ap.add_argument('--interval-minutes', type=int, default=1440,
@@ -63,6 +169,8 @@ def main():
     ap.add_argument('--all', action='store_true', help='print a line for every job, healthy or not')
     ap.add_argument('--strict', action='store_true', help='exit 1 when a job has newly crossed')
     ap.add_argument('--json', action='store_true')
+    ap.add_argument('--self-test', action='store_true',
+                    help='prove the four scheduler verdicts against a stubbed API, then exit')
     args = ap.parse_args()
 
     root = os.path.abspath(args.root)
@@ -137,6 +245,18 @@ def main():
             note = ('last success %s (%s old; tolerance %s, cadence %s)' % (
                 stamp.get('last_success'), hours(age), hours(tol),
                 hours(stamp.get('cadence_minutes') or 0)))
+            wf = (entry or {}).get('workflow')
+            if wf and wf.endswith('.yml'):
+                verdict, detail = scheduler_fact(wf, last)
+                if verdict == 'scheduler-late':
+                    return ('SCHEDULER LATE', note + '; ' + detail, crossed, False)
+                if verdict == 'stopped':
+                    return ('STOPPED', note + '; ' + detail, crossed, False)
+                if verdict == 'not-stamping':
+                    return ('NOT STAMPING', note + '; ' + detail, crossed, False)
+                if verdict == 'running':
+                    return ('RUNNING LATE', note + '; ' + detail, crossed, False)
+                note += '; ' + detail
             return ('STALE', note, crossed, False)
         if stuck:
             note = ('succeeding (last success %s, %s old) but the state it owns has not moved: %s'

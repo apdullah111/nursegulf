@@ -10,7 +10,17 @@ name: liveness check
 # It writes nothing, calls nothing and needs no token beyond the checkout. It is deliberately not in
 # its own registry: a messenger that needs a messenger is a loop. If this job stops, its own red run
 # is the message.
+# TWO WAYS IN, AND THE PUSH IS THE PRIMARY ONE. On 21 December 2026 this gate was red every cycle:
+# the stamp was 1,513.9 minutes old against a 1,500-minute bound while the workflow was active and its
+# cron was 40 6 * * *, because GitHub fired it six to eleven hours after the cron minute and one fire
+# had not arrived at all. A cron that is best-effort cannot be the thing a daily check depends on, so
+# the deploy lane's floor pushes liveness.trigger (below) when the stamp is more than twenty hours old,
+# exactly as it drives the forms, documents and feeds sweeps. The cron stays as a backstop for the day
+# the lane is not running.
 on:
+  push:
+    paths:
+      - 'liveness.trigger'
   schedule:
     - cron: '40 6 * * *'   # 06:40 UTC, not a round hour: GitHub delays or drops fires at the top of the hour
   workflow_dispatch:
@@ -27,6 +37,9 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
+
+      - name: prove the scheduler probe can tell the four cases apart
+        run: python3 scripts/liveness_check.py --self-test
 
       - name: read every stamp
         id: check
