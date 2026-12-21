@@ -24,10 +24,14 @@ const offline = args.includes('--offline');
 const rootArg = args.indexOf('--root');
 const root = rootArg >= 0 ? args[rootArg + 1] : process.cwd();
 
-const HOSTS = [
-  ['github.io', 'https://apdullah111.github.io/nursegulf'],
-  ['pages.dev', 'https://nursegulf.pages.dev'],
-];
+/* Overridable so the unreadable case can be tested: BANK_CHECK_HOSTS='[["dead","http://127.0.0.1:9"]]'
+   must exit 2 rather than reporting the key absent from a host it never reached. */
+const HOSTS = process.env.BANK_CHECK_HOSTS
+  ? JSON.parse(process.env.BANK_CHECK_HOSTS)
+  : [
+    ['github.io', 'https://apdullah111.github.io/nursegulf'],
+    ['pages.dev', 'https://nursegulf.pages.dev'],
+  ];
 
 /* Where a batch file can hide: the main tree carries bank/, the source tree and a built tree carry
    public/bank/ and dist/bank/. A directory is checked rather than a fixed list so a new location is
@@ -94,19 +98,38 @@ for (const dir of ['bank', 'public/bank', 'dist/bank']) {
   } catch { /* an unparseable index is another check's problem */ }
 }
 
+/* UNREACHABLE IS NOT ABSENT. main's ruling, 21 December 2026. The old comment here said unreachable is
+   not the same as present - true, and it drew the wrong conclusion: it discarded the host and the
+   closing line still said the key was absent from both. The subject of this check is a NEGATIVE, and
+   nothing else in the system asserts it, so "I could not look" must never be reported as the negative.
+   Only a 200 or a 404 is evidence about a host; anything else - a 5xx, a timeout, a DNS failure - leaves
+   the check unable to answer, and it exits 2 naming the host it could not read. */
+const unreadable = [];
 if (!offline) {
   for (const [name, base] of HOSTS) {
+    let ok = true;
     try {
       const r = await fetch(`${base}/bank/batch-01.json?cb=${Date.now()}`);
       if (r.status === 200) problems.push(`${name} serves /bank/batch-01.json (HTTP 200, ${(await r.text()).length} bytes)`);
-    } catch { /* unreachable is not the same as present; the hourly surface check covers reachability */ }
+      else if (r.status !== 404) { unreadable.push(`${name} /bank/batch-01.json answered HTTP ${r.status}`); ok = false; }
+    } catch (e) {
+      unreadable.push(`${name} /bank/batch-01.json could not be read: ${e.message}`);
+      ok = false;
+    }
     try {
       const r = await fetch(`${base}/bank/index.json?cb=${Date.now()}`);
       if (r.ok) {
         const d = await r.json();
         if (Array.isArray(d.files) && d.files.length) problems.push(`${name} serves a bank/index.json listing ${d.files.length} batch file(s)`);
+      } else if (r.status !== 404) {
+        unreadable.push(`${name} /bank/index.json answered HTTP ${r.status}`);
+        ok = false;
       }
-    } catch { /* as above */ }
+    } catch (e) {
+      unreadable.push(`${name} /bank/index.json could not be read: ${e.message}`);
+      ok = false;
+    }
+    if (!ok) unreadable.push(`${name}: this host was not checked, so the key is NOT proved absent from it`);
   }
 }
 
@@ -122,6 +145,16 @@ if (problems.length) {
   console.error('public/ or dist/ file free of a "files" list that names them, and make sure');
   console.error('scripts/strip-bank-exports.mjs ran on the build being published.');
   process.exit(1);
+}
+
+if (unreadable.length) {
+  console.error('bank-batches: COULD NOT CHECK - a host could not be read, so this check cannot say the');
+  console.error('answer key is absent from it. That is not the same as absent, and it is not a pass.');
+  for (const u of unreadable) console.error(`  - ${u}`);
+  console.error('');
+  console.error('Exit 2: the check could not answer. Re-run when the hosts answer; the key is not proved');
+  console.error('absent from a host until one of these reads succeeds.');
+  process.exit(2);
 }
 
 console.log(`bank-batches: absent from ${root}${offline ? '' : ' and from both hosts'}`);

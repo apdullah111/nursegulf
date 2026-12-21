@@ -254,14 +254,20 @@ try { pins = JSON.parse(fs.readFileSync(PINS, 'utf8')); } catch { /* no pins is 
 const pinById = new Map((pins.links || []).filter((p) => p.field !== 'hiring').map((p) => [p.id, p]));
 const today = new Date().toISOString().slice(0, 10);
 const unusedPins = [];
+/* A PIN WITH NO EXPIRY IS THE SAME DEFECT AS A BLIND PASS. main's ruling, 21 December 2026: a pin records
+   that a link could not be read on a date, and it must stop covering the card when that reading is too
+   old to stand for the page as it is now. Expired or non-matching pins fail the run; unusedPins does not,
+   because "the pin can be removed now" is housekeeping while "this pin expired" is a check that has been
+   holding a hole open. */
+const expiredPins = [];
 for (const r of results) {
   const pin = pinById.get(r.id);
   if (!pin) continue;
-  if (pin.url !== r.url) { unusedPins.push(`${r.id}: pinned URL is ${pin.url}, the card now carries ${r.url} - the pin does not cover it`); continue; }
+  if (pin.url !== r.url) { expiredPins.push(`${r.id}: pinned URL is ${pin.url}, the card now carries ${r.url} - the pin does not cover it`); continue; }
   if (r.state === 'ok') { unusedPins.push(`${r.id}: answers a script now, so the pin in ${PINS} can be removed`); continue; }
   if (r.state === 'broken') continue;   // a real break is never covered by a pin
   if (pin.recheck_after && pin.recheck_after < today) {
-    unusedPins.push(`${r.id}: the pin expired on ${pin.recheck_after} - read the link again and renew it or drop it`);
+    expiredPins.push(`${r.id}: the pin expired on ${pin.recheck_after} - read the link again and renew it or drop it`);
     continue;
   }
   r.state = 'recorded';
@@ -285,6 +291,17 @@ if (recorded.length) {
 if (unusedPins.length) {
   console.log('\npins that no longer cover their card:');
   for (const p of unusedPins) console.log(`  ${p}`);
+}
+
+if (expiredPins.length) {
+  console.error('\nEXPIRED PINS - a link is held green by a reading that is too old or no longer matches the card:');
+  for (const p of expiredPins) console.error(`  ${p}`);
+  console.error('');
+  console.error('A pin says a link could not be read on a date. It stops covering the card when the recheck');
+  console.error('date passes or the URL changes, and this run fails rather than reporting a hole as a state.');
+  console.error(`Read each link by hand and renew it in ${PINS} with read_at, read_status, evidence and`);
+  console.error('recheck_after - or drop the pin and let the link be checked.');
+  process.exitCode = 1;
 }
 
 if (unlinked.length) {
