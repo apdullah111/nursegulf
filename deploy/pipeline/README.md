@@ -80,6 +80,16 @@ longer points at the answer", and never mix them.
 - `forms/` and `documents/` are restored from `main` after the rsync, so a publish cannot undo a
   collector's quarantine.
 - Never exercise `publish-cfroot.sh` against `cf-root` to see what it does.
+- A commit that changes a file pinned in `scripts/mirror-copies.json` carries its pin in the SAME
+  commit. The pin is a recorded sha, and a file that changes without it turns the next build into the
+  first thing to notice - which is how the documents floor's pin went stale on 21 December 2026 and
+  stopped a publish before it started. Re-pinning is only correct when every copy already agrees and
+  the recorded hash is the only thing out of date; when the copies themselves differ, that is a
+  different question and it stops for a person.
+- Changing a file that exists on BOTH branches (`.github/workflows/*`, `scripts/events_recheck.py`,
+  the floor scripts) is a two-branch change: source first, then main byte-identical, because
+  `scripts/check-workflow-mirror.mjs` refuses a build where the two branches disagree. Plan the order
+  before editing, or the build cannot run and main cannot be updated to fix it.
 
 ## Testing a floor script
 
@@ -107,3 +117,33 @@ survived a "passing" test on 21 December. The decision words are the record: `pr
 the floor could not see, `probe-disagreed` means its two reads disagreed, `in-flight` means something
 was running, and only `stale-unattempted` / `stale-retry` / `stale-blind` mean it acted or chose not to
 on evidence it actually read.
+
+## Reading a measurement
+
+A witness asked a narrower question than the property will answer confidently and wrongly. That is the
+sharpest form of the defect this pipeline keeps meeting, and it is worth more than any single fix,
+because every one of these looked like evidence at the time.
+
+21 December 2026, on one route, in one evening:
+
+- The network log answered "what was fetched and when". It was read as "why the paint was late". The
+  chunk really was late, and the late chunk was not the cause: instrumenting the load showed the page
+  painting at 4.6 s in both builds and the difference coming from whether hydration wiped the
+  prerendered body before or after that paint. To answer a question about paint, watch the paint.
+- The LCP column answered "what is the page-level largest paint". It printed `0` on a page whose
+  largest paint was the arrival splash, and a `0` in a column called LCP reads as "nothing to see"
+  rather than "this column does not apply". The column now says "not applicable" and names the element
+  that won.
+- An instrument that kept the largest LCP candidate was read as measuring the page. Chrome only emits
+  a candidate for a strictly larger paint, so a number that jumps between runs can mean the page is
+  unstable, not that the connection is.
+- A guard compared a pinned file against a recorded hash and was read as "the copies disagree". They
+  did not; the pin was stale. The same output covered two different situations and the reader supplied
+  the wrong one.
+- A collector's state file answered "when did the last sweep finish". It was read as "is a run in
+  flight", and a run created inside the cadence window was counted as absent because the probe had not
+  seen it yet.
+
+The rule that comes out of it: write down the question the instrument answers, next to the number it
+prints, and when a number surprises you, instrument the thing itself instead of reading the log that
+surrounds it. A reading is only as good as the question it was built for.
