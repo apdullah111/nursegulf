@@ -1,6 +1,6 @@
 {
- "at": "2026-12-21T04:37:21+00:00",
- "seconds": 50.1,
+ "at": "2026-12-21T05:35:47+00:00",
+ "seconds": 50.8,
  "documents": {
   "https://scfhs.org.sa/sites/default/files/2024-08/The%20Scope%20of%20Nursing%20and%20Midwifery%20Practice%20in%20Saudi%20Arabia%20%20%282%29_0.pdf": {
    "url": "https://scfhs.org.sa/sites/default/files/2024-08/The%20Scope%20of%20Nursing%20and%20Midwifery%20Practice%20in%20Saudi%20Arabia%20%20%282%29_0.pdf",
@@ -741,7 +741,7 @@
   "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/ETA-9089.pdf": {
    "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/ETA-9089.pdf",
    "status": 304,
-   "ct": "application/pdf",
+   "ct": "",
    "size": 0,
    "final_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/ETA-9089.pdf",
    "etag": "\"5f285ff1-898c3\"",
@@ -776,8 +776,8 @@
    "ct": "application/pdf",
    "size": 235464,
    "final_url": "https://portal.scfhs.org.sa/assets/files/%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9%20-%20%D8%AA%D8%A3%D8%AC%D9%8A%D9%84%20-%20%D8%A7%D9%86%D8%B3%D8%AD%D8%A7%D8%A8%20%20%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1%202023.pdf",
-   "etag": "\"b2e2f2277290dd1:0\"",
-   "last_modified": "Sun, 20 Dec 2026 11:06:26 GMT",
+   "etag": "\"28b4b44f7190dd1:0\"",
+   "last_modified": "Sun, 20 Dec 2026 11:00:23 GMT",
    "err": "",
    "sha256": "343dde6032c9e377e1b9136de93733d0f096746c7259b339bf10d9baa546c1eb",
    "kind": "pdf",
@@ -932,16 +932,19 @@
   },
   "https://www.dha.gov.ae/attachments/regulatoryDocuments/1790949482460-374216735.pdf": {
    "url": "https://www.dha.gov.ae/attachments/regulatoryDocuments/1790949482460-374216735.pdf",
-   "status": 0,
+   "status": 304,
    "ct": "",
    "size": 0,
    "final_url": "https://www.dha.gov.ae/attachments/regulatoryDocuments/1790949482460-374216735.pdf",
-   "etag": null,
-   "last_modified": null,
-   "err": "curl: (56) Send failure: Broken pipe",
+   "etag": "W/\"109e7c-1a0fce86193\"",
+   "last_modified": "Fri, 02 Oct 2026 13:58:02 GMT",
+   "err": "",
    "tls": null,
-   "first": "neterr",
-   "confirmed": true
+   "first": "ok",
+   "not_modified": true,
+   "sha256": "4f0cffe13bbad935fec1448dd47bf538dec496782fa28c9aabd3a067e01bdc30",
+   "kind": "pdf",
+   "confirmed": false
   },
   "https://www.dha.gov.ae/uploads/022022/NRG%20APL%202020202221941.pdf": {
    "url": "https://www.dha.gov.ae/uploads/022022/NRG%20APL%202020202221941.pdf",
@@ -980,7 +983,7 @@
    "final_url": "https://mohap.gov.ae/documents/20117/0/Renewal+of+Licenses+for+Nursing+and+Medical+Professionals+_+Ministry+of+Health+and+Prevention+-+UAE.pdf/f89dcbf8-ed8d-57f1-9667-0fb144de7124?t=1745908989408",
    "etag": null,
    "last_modified": null,
-   "err": "curl: (35) Recv failure: Connection reset by peer",
+   "err": "curl: (28) Connection timed out after 15001 milliseconds",
    "tls": null,
    "first": "neterr",
    "confirmed": true
@@ -1068,7 +1071,7 @@
    "url": "https://www.prometric.com/exams/schs/",
    "status": 403,
    "ct": "text/html",
-   "size": 5375,
+   "size": 5370,
    "final_url": "https://www.prometric.com/exams/schs/",
    "etag": null,
    "last_modified": null,
@@ -1078,7 +1081,7 @@
    "url": "https://www.prometric.com/test-center-policies/",
    "status": 403,
    "ct": "text/html",
-   "size": 5421,
+   "size": 5414,
    "final_url": "https://www.prometric.com/test-center-policies/",
    "etag": null,
    "last_modified": null,
@@ -1107,7 +1110,7 @@
    "etag": null,
    "last_modified": null,
    "err": "",
-   "sha256": "e5324527419962ac514bac189aa275819be2944ddb84918a249e891dba228c0e",
+   "sha256": "353ff8fe764eabebec4c3ec779d4800226e3e9aa6bc031a3da814580011408ce",
    "kind": "html",
    "text_sha": "19dafe16a25b8681940956ec8f18bfedcbb39aa234c5cafdf96e25968a0ef94d",
    "publisher_updated": null
@@ -1121,7 +1124,7 @@
    "etag": null,
    "last_modified": null,
    "err": "",
-   "sha256": "ea7f689c89ba684e420db9e6fd3442317b1b62539840279a490297feb93cd99c",
+   "sha256": "3ed93bc3d6a153a067687c0dad9e44c274dd5d1a0b68ef59c75da8201e4a0ced",
    "kind": "html",
    "text_sha": "ecb3bcbdb24ffa6257b1bd3360fd6a42cc1fee31f9665d412188394d2a8abf29",
    "publisher_updated": null
@@ -1130,12 +1133,12 @@
    "url": "https://dataflowgroup.com/check-a-report/",
    "status": 200,
    "ct": "text/html",
-   "size": 148412,
+   "size": 148463,
    "final_url": "https://dataflowgroup.com/check-a-report/",
    "etag": null,
-   "last_modified": "Sun, 20 Dec 2026 14:32:09 GMT",
+   "last_modified": "Mon, 21 Dec 2026 04:35:21 GMT",
    "err": "",
-   "sha256": "30aadc6b59937abe8d4c6b5bbe5eb799aa58c3a731bb2375169587b35517b390",
+   "sha256": "78876a2de678f5a98f85e84aa20213bd8950fda18e7e4e5b5344c9d99bdd3f3b",
    "kind": "html",
    "text_sha": "1978b0840a30bdb7fe9f16c122148be5f983699eb62a0f344ad7c0ecbf880bc8",
    "publisher_updated": null
@@ -1172,7 +1175,7 @@
    "url": "https://ncsbn.zendesk.com/hc/en-us/articles/6221365828887-Scam-Alert-Did-you-get-a-suspicious-call-or-email",
    "status": 403,
    "ct": "text/html",
-   "size": 5675,
+   "size": 5673,
    "final_url": "https://ncsbn.zendesk.com/hc/en-us/articles/6221365828887-Scam-Alert-Did-you-get-a-suspicious-call-or-email",
    "etag": null,
    "last_modified": null,
@@ -1182,7 +1185,7 @@
    "url": "https://ncsbn.zendesk.com/hc/en-us/articles/42903863770903-Is-the-NCLEX-fee-changing",
    "status": 403,
    "ct": "text/html",
-   "size": 5586,
+   "size": 5580,
    "final_url": "https://ncsbn.zendesk.com/hc/en-us/articles/42903863770903-Is-the-NCLEX-fee-changing",
    "etag": null,
    "last_modified": null,
@@ -1223,11 +1226,10 @@
    "etag": null,
    "last_modified": null,
    "err": "",
-   "sha256": "06f825af00365e10254c5bf2ae5f187a2ac15f2bc798e18c052f88dd2b9728aa",
+   "sha256": "77c81cc0cd44abfb4f64874b55d8804aebd33ddd1d9bf977c3520b5dcdd1aa5a",
    "kind": "html",
    "text_sha": "48f9d9a201cdcdd49949edebdaef4a7733c0537872deb8cb0c76d046e4ce5154",
-   "publisher_updated": null,
-   "text_delta": "was \"One moment, please... Loader Please wait while your request is being verified...\", now \"Updated English Language Proficiency (ELP) exams and score requirements by the Health Resources and Services A\""
+   "publisher_updated": null
   },
   "https://www.hrsa.gov/office-global-health/foreign-healthcare-worker-requirements": {
    "url": "https://www.hrsa.gov/office-global-health/foreign-healthcare-worker-requirements",
@@ -1245,8 +1247,8 @@
    "ct": "text/html",
    "size": 104521,
    "final_url": "https://www.uscis.gov/working-in-the-united-states/temporary-workers/health-care-worker-certification",
-   "etag": "\"1797826533\"",
-   "last_modified": "Mon, 21 Dec 2026 04:15:33 GMT",
+   "etag": "\"1797830653\"",
+   "last_modified": "Mon, 21 Dec 2026 05:24:13 GMT",
    "err": "",
    "sha256": "7cfec708db7a80376831483380b491221159ca3c5cf62f66210ef9c8eed66ff2",
    "kind": "html",
@@ -1276,7 +1278,7 @@
    "etag": null,
    "last_modified": null,
    "err": "",
-   "sha256": "113724115c6854560b51214ebdf197644c20e27d61bd9f3e476174f9734c0da4",
+   "sha256": "681dc05c197b87c74d1da09761547473848bfeb6e364fe80e25a9c40a5ffbfb1",
    "kind": "html",
    "text_sha": "54eb8c49af92513c9290cdd151273bac5c88db01648235871746eb7cf847233d",
    "publisher_updated": null
@@ -1290,11 +1292,10 @@
    "etag": null,
    "last_modified": null,
    "err": "",
-   "sha256": "38a1111b73afcca8851c1ba0665a89fc042d22c980a1b497f323722310f5519f",
+   "sha256": "49fd8c5502d448ec89e5dc24374f25c7bbffc9d4c5c79e041e346eca7b48471c",
    "kind": "html",
    "text_sha": "f78cc629b32be5cb73e626e8b230ed170b5f85deeeaec7272e1fc0b031bfaf07",
-   "publisher_updated": null,
-   "text_delta": "was \"One moment, please... Loader Please wait while your request is being verified...\", now \"CGFNS International Reaffirms its Commitment to Combatting Fraud in Nurse Credentialing\""
+   "publisher_updated": null
   },
   "https://www.cgfns.org/credentials-fraud-detection-and-prevention/": {
    "url": "https://www.cgfns.org/credentials-fraud-detection-and-prevention/",
@@ -1305,11 +1306,10 @@
    "etag": null,
    "last_modified": null,
    "err": "",
-   "sha256": "7332319b8b578c5aa66c52c02368b5e119ad80d8be8f8335d8a7b105eaa6dd7e",
+   "sha256": "ee85cccd094c46fbbf65ebcb8278b77b35e778461a258dae75d6d2205ae35941",
    "kind": "html",
    "text_sha": "a2a39582e8061eb7b6c930e2fd45c9fadbcba0a1d7b86099ad05c371fd009b15",
-   "publisher_updated": null,
-   "text_delta": "was \"One moment, please... Loader Please wait while your request is being verified...\", now \"Credentials Fraud Detection and Prevention - CGFNS International, Inc. Skip to main content Login CGFNS CONNEC\""
+   "publisher_updated": null
   },
   "https://www.uscis.gov/avoid-scams": {
    "url": "https://www.uscis.gov/avoid-scams",
@@ -1317,8 +1317,8 @@
    "ct": "text/html",
    "size": 88932,
    "final_url": "https://www.uscis.gov/avoid-scams",
-   "etag": "\"1797825779\"",
-   "last_modified": "Mon, 21 Dec 2026 04:02:59 GMT",
+   "etag": "\"1797829562\"",
+   "last_modified": "Mon, 21 Dec 2026 05:06:02 GMT",
    "err": "",
    "sha256": "3ab3870ca37b14c10d49df00da135871f3cf006f20bc95afd155c7f9f0c27be0",
    "kind": "html",
@@ -1334,10 +1334,11 @@
    "etag": null,
    "last_modified": null,
    "err": "",
-   "sha256": "25bc56cae495aa5ac5ecad8277a96630de89fae02a7a53b807606b38572b53f7",
+   "sha256": "187528dae60f923fe997e7be18cbe919ccaee0ef300b2e30830fc709f1175bed",
    "kind": "html",
-   "text_sha": "12d158d4976c2b0c7377ed0e6954295140aebd507f552104185ff6adcd783db3",
-   "publisher_updated": null
+   "text_sha": "2d5afa6941fa8c2e31fdf155895675fedf69ea96b3dacc3b37fcd8cdab1995bf",
+   "publisher_updated": null,
+   "text_delta": "was \"Embassy of India, Cairo, Egypt Embassy of India, Cairo, Egypt Sitemap Contact Feedback Intranet Media Login --\", now \"Embassy of India, Cairo, Egypt Embassy of India, Cairo, Egypt Sitemap Contact Feedback Intranet Media Login --\""
   }
  }
 }
