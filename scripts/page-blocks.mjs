@@ -15,6 +15,10 @@
  */
 
 import fs from 'fs';
+/* The eight focused collections are data in one place, and this block is the second reader of it: the
+   Study card, the picker and this page all name the same collection from the same record, so a rename
+   or a new collection cannot leave one of them describing a set that no longer exists. */
+import { COLLECTION_SPECS } from '../src/collections.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const plural = (n, one, many) => `${Number(n).toLocaleString('en-US')} ${n === 1 ? one : many}`;
@@ -252,18 +256,92 @@ function readyBlock() {
   ];
 }
 
+/* ---- the eight focused collections, and /diplomas/ -------------------------
+ *
+ * These nine pages were served as shells until 21 December 2026: each has a title, a canonical and a
+ * page of its own because the site links to it, but the set itself is drawn by React, so a crawler got
+ * a heading and a footer and the sitemap left all nine out - the collection reason read "it earns a
+ * sitemap entry when it carries a block of its own". This is that block.
+ *
+ * Every number here is read from public/bank/index.json, which is the same file the Study card prints
+ * its count from, so the sentence on the page and the number on the card cannot disagree. The rule
+ * sentence is read from the collection's own spec rather than restated, for the same reason.
+ */
+function collectionCount(id) {
+  const bank = BANK();
+  const byTrack = bank.collections || {};
+  for (const track of Object.keys(byTrack)) {
+    const n = byTrack[track] && byTrack[track][id];
+    if (typeof n === 'number') return n;
+  }
+  /* The two case-study collections are counted as case sets, not as items: casesByTrack holds how
+     many sets exist for each track. A set is several screens long, so counting them as items would
+     print a number an order of magnitude below what the picker draws from. */
+  const cases = bank.casesByTrack || {};
+  const track = id === 'case_studies_gulf' ? 'gulf' : id === 'case_studies' ? 'nclex' : null;
+  if (track && cases[track] && typeof cases[track].count === 'number') return cases[track].count;
+  return null;
+}
+
+function collectionBlock(id) {
+  const spec = COLLECTION_SPECS.find((c) => c.id === id);
+  need(spec, 'src/collections.mjs no longer defines the collection ' + id);
+  const n = collectionCount(id);
+  need(n !== null, 'public/bank/index.json no longer counts the collection ' + id);
+  const isCases = id === 'case_studies' || id === 'case_studies_gulf';
+  const unit = isCases ? 'case set' : 'item';
+  const counted = `${Number(n).toLocaleString('en-US')} ${unit}${n === 1 ? '' : 's'}`;
+  const trackName = spec.track === 'gulf' ? 'the Saudi SNLE track' : 'the NCLEX track';
+  const fields = (spec.fields || []).join(' or ');
+  const rule = spec.anyOf
+    ? `An item joins it when one of these word stems appears in its ${fields}${spec.section ? `, or when its section is exactly ${spec.section}` : ''}: ${spec.anyOf.map((w) => `"${w}"`).join(', ')}.`
+    : `It is drawn from the bank's own case sets.`;
+  const drawn = isCases
+    ? `the picker opens one set at a time from that pool, so a set is followed screen by screen rather than as a list`
+    : `the picker draws ten at a time from that pool, so the same set can be sat more than once without repeating the same order`;
+  return [
+    `${spec.name} is a focused practice set on ${trackName}. ${spec.blurb} The bank holds ${counted} for it, and ${drawn}.`,
+    `The set is built by rule rather than by hand. ${rule} Because the rule is stated, the count on this page is a measurement of the bank rather than a claim about it, and it moves when the bank moves.`,
+    isCases
+      ? 'A case set is not a list of separate questions: one patient is followed through several screens, and the answer to each screen is judged against the same record, so the reasoning carries from one decision to the next. Each screen explains the correct action and why the alternatives were wrong for that patient at that point.'
+      : 'Every item carries the explanation of the correct answer and, where a wrong option has a reason, a reason for that option, so a set is a reading of the material as well as a test of it. A set is free to sit; an account is the only thing it asks for, and it keeps the record of what was missed so the next set can be drawn from it.',
+  ];
+}
+
+function diplomasBlock() {
+  /* The page states one fact - there are none yet - because the diploma feed has never been
+     published. It was left out of the sitemap for that thinness (112 characters, under the 149 floor),
+     which is the right rule applied to a page nobody had written. This is the page written: what the
+     section is for, what a row will carry when the feed publishes, and where the reader goes now.
+     It does not invent a diploma, an institution or a date. */
+  return [
+    'Diplomas is the section for postgraduate nursing diplomas and specialisations: the qualification a registered nurse takes after the licence, the institution that awards it, how long it runs and what it asks for at entry. It is one row per programme, with the source for each row and the date that source was last read, in the same shape as the pathways and the documents.',
+    'No row is listed yet. The feed behind this page has never been published, so there is nothing to show and the page says so rather than printing an empty table that looks like a search that failed. When the feed publishes, each row will name the awarding institution, the duration and mode, the entry requirement as the institution states it, the fee where one is published, and the source with the date it was checked.',
+    'What the site does hold today is the route to a licence abroad: the Egyptian paperwork on the Egypt pathway, the Saudi SNLE route and the US NCLEX-RN route, each step with its fee, form and source dated. A diploma is what comes after that, and this is where it will be listed.',
+  ];
+}
+
+const COLLECTION_WRITERS = Object.fromEntries(
+  COLLECTION_SPECS.map((c) => [`practice/collection/${c.id}`, () => collectionBlock(c.id)]),
+);
+const COLLECTION_TITLES = Object.fromEntries(COLLECTION_SPECS.map((c) => [`practice/collection/${c.id}`, c.name]));
+
 const WRITERS = {
   credits: creditsBlock,
   cv: cvBlock, sim: simBlock,
   exam: examBlock, progress: progressBlock, mistakes: mistakesBlock,
   jobs: jobsBlock, scholarships: scholarshipsBlock,
   study: studyBlock, 'practice/all': practiceAllBlock, ready: readyBlock,
+  diplomas: diplomasBlock,
+  ...COLLECTION_WRITERS,
 };
 const TITLES = {
   cv: 'CV checker', sim: 'ICU simulator', credits: 'Credits',
   exam: 'Exam simulator', progress: 'Analytics', mistakes: 'Mistakes',
   study: 'Study', 'practice/all': 'Practice',
   jobs: 'Jobs', scholarships: 'Scholarships', ready: 'Gulf Ready report',
+  diplomas: 'Professional diplomas',
+  ...COLLECTION_TITLES,
 };
 
 /**

@@ -9,18 +9,92 @@
 // It is deliberately not in build:site. It needs the network, and a build that fails offline on a
 // network check teaches everyone to skip the build. Run it on a schedule instead.
 //
+// THE SIZE IS ONLY MEANINGFUL FOR THE FILE THE BUILD PRODUCED. On 21 December this check refused at
+// 13:03 with ng-intro.js at 53.6 KB and passed at 13:04 with the same files at 7.7 KB: it took each
+// file's size from the response's content-length header, so one response that carried a larger body
+// under that name - a challenge or error page in the file's place - read as a fatter file. A header
+// is a claim about a body nobody read, which is the same defect as the documents check date, one
+// layer down. So the body is hashed and compared with the file in dist/ before its size is believed,
+// and a substituted body is refused in those words rather than reported as a number. The comparison
+// is against the build's file and never against a previous response, because a response that recurs
+// would otherwise become its own baseline.
+//
 // The assertion is regression, not world-class: entry wire above 300 KB gzip, or more than ten per
 // cent above the recorded baseline, fails. LCP is not measured here - that needs a browser on the
 // guardian's phone profile, and inventing a second way to measure it would give two numbers for one
 // fact.
 //
-// Usage: node scripts/check-page-weight.mjs [--write-baseline]
+// Usage: node scripts/check-page-weight.mjs [--write-baseline] [--self-test]
 import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
 
 const BASE = process.env.WEIGHT_BASE || 'https://apdullah111.github.io/nursegulf';
 const BASELINE = 'scripts/page-weight-baseline.json';
+const DIST = process.env.WEIGHT_DIST || 'dist';
 const CAP_KB = 300;
 const DRIFT = 1.10;
+
+const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+
+/* The served URL a page names, mapped to the file the build produced for it. The base carries a path
+   prefix (/nursegulf), which the dist tree does not. */
+function distPathFor(u) {
+  const p = u.startsWith('http') ? new URL(u).pathname : u;
+  const prefix = new URL(BASE).pathname.replace(/\/$/, '');
+  const rel = p.startsWith(prefix) ? p.slice(prefix.length) : p;
+  return path.join(DIST, rel.replace(/^\//, ''));
+}
+
+/* One comparison, so the self-test exercises the same code the run does. Returns null when the body
+   is the file the build produced, or the refusal in words when it is not. */
+function compareBody(u, served, distFile) {
+  if (!fs.existsSync(distFile)) {
+    return `the served page names ${u}, which the build did not produce (${distFile} is not in the tree)`;
+  }
+  const built = fs.readFileSync(distFile);
+  const a = sha(served);
+  const b = sha(built);
+  if (a !== b) {
+    return `the body served for ${u} is not the file the build produced (served sha256 ${a.slice(0, 16)}, build sha256 ${b.slice(0, 16)})`
+      + ' - a dist built from a different source says this too, so check the tree before blaming the host';
+  }
+  return null;
+}
+
+function selfTest() {
+  const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'page-weight-'));
+  const built = path.join(tmp, 'index-abc.js');
+  fs.writeFileSync(built, 'console.log("the built file");\n');
+  let bad = 0;
+  const substituted = Buffer.from('<!doctype html><title>Just a moment...</title>' + 'x'.repeat(5000));
+  const refusal = compareBody('/nursegulf/assets/index-abc.js', substituted, built);
+  if (!refusal || !/is not the file the build produced/.test(refusal)) {
+    console.log('FAIL: a substituted body was not refused in the words the refusal must use');
+    bad++;
+  } else {
+    console.log('ok    a substituted body is refused: ' + refusal.slice(0, 90) + '...');
+  }
+  const match = compareBody('/nursegulf/assets/index-abc.js', fs.readFileSync(built), built);
+  if (match !== null) {
+    console.log('FAIL: the built file did not pass against itself: ' + match);
+    bad++;
+  } else {
+    console.log('ok    control: the built file passes against itself');
+  }
+  const missing = compareBody('/nursegulf/assets/index-zzz.js', Buffer.from('x'), path.join(tmp, 'index-zzz.js'));
+  if (!missing || !/which the build did not produce/.test(missing)) {
+    console.log('FAIL: a page naming a file the build did not produce was not refused');
+    bad++;
+  } else {
+    console.log('ok    a page naming a file the build did not produce is refused');
+  }
+  fs.rmSync(tmp, { recursive: true, force: true });
+  console.log('page-weight self-test:', bad === 0 ? 'PASS' : `FAIL (${bad})`);
+  return bad === 0 ? 0 : 1;
+}
+
+if (process.argv.includes('--self-test')) process.exit(selfTest());
 
 const html = await (await fetch(`${BASE}/?v=${Date.now()}`)).text();
 const urls = new Set();
@@ -32,11 +106,19 @@ for (const m of html.matchAll(/<link[^>]+href="([^"]+)"/g)) {
 const origin = new URL(BASE).origin;
 let wire = 0;
 const files = [];
+const problems = [];
 for (const u of urls) {
   const full = u.startsWith('http') ? u : origin + (u.startsWith('/') ? u : `/${u}`);
   const r = await fetch(full, { headers: { 'accept-encoding': 'gzip, br' } });
   const raw = Buffer.from(await r.arrayBuffer());
-  // fetch decompresses, so take the wire size from the header the host sent for the encoding
+  const refusal = compareBody(u, raw, distPathFor(u));
+  if (refusal) {
+    problems.push(refusal);
+    files.push({ file: u.split('/').pop(), kb: null, refused: true });
+    continue;
+  }
+  // fetch decompresses, so take the wire size from the header the host sent for the encoding; the
+  // body is now proved to be the build's file, so the header describes the thing being measured
   const len = Number(r.headers.get('content-length') || 0) || raw.length;
   files.push({ file: u.split('/').pop(), kb: +(len / 1024).toFixed(1) });
   wire += len;
@@ -44,6 +126,11 @@ for (const u of urls) {
 const entryKb = +(wire / 1024).toFixed(1);
 
 if (process.argv.includes('--write-baseline')) {
+  if (problems.length) {
+    for (const p of problems) console.log('REFUSED: ' + p);
+    console.log('page-weight: refusing to write a baseline from bodies the build did not produce');
+    process.exit(1);
+  }
   fs.writeFileSync(BASELINE, JSON.stringify({
     measured_at: new Date().toISOString(),
     base: BASE,
@@ -57,27 +144,33 @@ if (process.argv.includes('--write-baseline')) {
 
 const baseline = JSON.parse(fs.readFileSync(BASELINE, 'utf8'));
 const was = baseline.entry_wire_kb;
-const problems = [];
+const integrity = problems.slice();   // bodies that are not the build's file: refused in their own words
 if (entryKb > CAP_KB) problems.push(`entry wire ${entryKb} KB is above the ${CAP_KB} KB cap`);
 if (entryKb > was * DRIFT) problems.push(`entry wire ${entryKb} KB is more than ${Math.round((DRIFT - 1) * 100)}% above the ${was} KB baseline`);
+const sizeProblems = problems.slice(integrity.length);
 
 console.log(`page-weight: entry ${entryKb} KB gzip across ${files.length} file(s), baseline ${was} KB (${baseline.measured_at}); allowed ${(was * DRIFT).toFixed(1)} KB by the ${Math.round((DRIFT - 1) * 100)}% drift allowance, cap ${CAP_KB} KB`);
-for (const f of files) console.log(`  ${String(f.kb).padStart(7)} KB  ${f.file}`);
+for (const f of files) console.log(`  ${f.refused ? '  refused' : String(f.kb).padStart(7)} KB  ${f.file}`);
 /* The entry is the file that actually grows, and the total is what the assertion is written on, so a
    total inside the allowance can hide an entry that is past it on its own. That is reported, never
    gated: the check still passes or fails on exactly what it did before. */
 const wasEntry = (baseline.files || []).find((f) => /^index-.*\.js$/.test(f.file || ''));
 const nowEntry = files.find((f) => /^index-.*\.js$/.test(f.file || ''));
-if (wasEntry && nowEntry) {
+
+if (wasEntry && nowEntry && nowEntry.kb != null) {
   const deltaKb = +(nowEntry.kb - wasEntry.kb).toFixed(1);
   const deltaPct = +(((nowEntry.kb / wasEntry.kb) - 1) * 100).toFixed(1);
   const over = nowEntry.kb > wasEntry.kb * DRIFT;
   console.log(`  entry alone: ${nowEntry.kb} KB against ${wasEntry.kb} KB in the baseline, ${deltaKb >= 0 ? '+' : ''}${deltaKb} KB, ${deltaPct >= 0 ? '+' : ''}${deltaPct}%`
     + (over ? ` - PAST the ${Math.round((DRIFT - 1) * 100)}% drift allowance on its own, though the total above is what the check asserts` : ' - inside the drift allowance on its own'));
 }
-if (problems.length) {
+if (integrity.length) {
+  for (const p of integrity) console.error('REFUSED: ' + p);
+  process.exit(1);
+}
+if (sizeProblems.length) {
   console.error('REFUSED: the first visit got heavier');
-  for (const p of problems) console.error('  ' + p);
+  for (const p of sizeProblems) console.error('  ' + p);
   process.exit(1);
 }
 console.log(`page-weight: inside the ${CAP_KB} KB cap and inside the ${(was * DRIFT).toFixed(1)} KB the ${Math.round((DRIFT - 1) * 100)}% drift allowance permits above the ${was} KB baseline`);
