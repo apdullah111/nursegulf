@@ -304,18 +304,35 @@ def evaluate(jobs, records, crons, now, state, self_max=SELF_MAX_MINUTES,
             verdict = 'FAILED'
             exit_code = 1
         elif run_bound is not None and age > run_bound:
-            verdict = 'DELIVERY-STALE'
-            exit_code = 1
+            # REPORTED, NOT GATED (main, 22 Dec). This bound measures GitHub's delivery to a
+            # workflow whose schedule has never been reliable on this repo: zero of fifty-one slots
+            # on the */10 string, five of thirty on the hourly one before it, one of six today. A
+            # bound that is red by construction is not a to-do, it is the thing that teaches
+            # everyone to ignore red. The property it stands in for - that the floor keeps stamping
+            # - is bounded from the stamp on the floor's own line above, which is where a stale
+            # floor can actually be caught.
+            verdict = 'NO-RUN-ON-SCHEDULE'
         lines.append('%-34s %-14s newest %s %s %s, age %6.1f min = now %s - created %s, bound %s'
+                     ' (this measures the workflow, not the floor: the floor is bounded from its own'
+                     ' stamp on the line above)'
                      % (wf + '/delivery', verdict, t.strftime('%Y-%m-%dT%H:%M:%SZ'),
                         newest.get('event') or '?', newest.get('conclusion') or '-', age,
                         now.strftime('%Y-%m-%dT%H:%M:%SZ'), t.strftime('%Y-%m-%dT%H:%M:%SZ'),
                         '%d min' % run_bound if run_bound else 'none'))
-        lines.append('%-34s %-14s %d of %s slots in the %d min to %s%s'
+        epoch = datetime(1970, 1, 1, tzinfo=timezone.utc)
+        sched_runs = [r for r in rs if r.get('event') == 'schedule']
+        last_sched = (max(sched_runs, key=lambda r: when(r.get('created_at')) or epoch)
+                      if sched_runs else None)
+        last_sched_t = when(last_sched.get('created_at')) if last_sched else None
+        lines.append('%-34s %-14s %d of %s slots in the %d min to %s%s, last scheduled fire %s%s'
                      % (wf + '/scheduled', 'SCHEDULE', sched,
                         slots if slots else '?', DELIVERY_WINDOW_MIN,
                         now.strftime('%Y-%m-%dT%H:%M:%SZ'),
-                        '  (%.1f percent)' % (100.0 * sched / slots) if slots else ''))
+                        '  (%.1f percent)' % (100.0 * sched / slots) if slots else '',
+                        last_sched_t.strftime('%Y-%m-%dT%H:%M:%SZ') if last_sched_t else 'none in the list',
+                        ' (%6.1f min ago = now %s - that fire)' % (
+                            (now - last_sched_t).total_seconds() / 60.0,
+                            now.strftime('%Y-%m-%dT%H:%M:%SZ')) if last_sched_t else ''))
     # The floor's own silence, which is the thing that actually keeps the collectors alive. Until
     # deploy's fallback record exists there is nothing to read, and this says so and refuses rather
     # than passing on the strength of a stamp that is rate-limited by design.
@@ -435,8 +452,25 @@ def self_test():
                 'conclusion': 'success'}]
     lines, code = evaluate(jobs, beat, dict(crons, **{'floors.yml': 10}), now, state,
                            runs={'floors.yml': old_run}, run_bounds={'floors.yml': 360})
-    check('a fabricated stale run is DELIVERY-STALE and fails',
-          (code, [l for l in lines if 'DELIVERY-STALE' in l] != []), (1, True))
+    # The control that isolates this line's contribution: the same scenario with a run inside the
+    # bound must print RUN and no NO-RUN-ON-SCHEDULE, and the exit code must be identical to the
+    # stale case. Comparing against a fixed 0 would pass for the wrong reason when another line in
+    # the same fixture is red, which is what happened on the first attempt at this test.
+    fresh_run = [{'created_at': '2026-12-20T10:00:00Z', 'event': 'schedule', 'status': 'completed',
+                  'conclusion': 'success'}]
+    fresh_lines, fresh_code = evaluate(jobs, beat, dict(crons, **{'floors.yml': 10}), now, state,
+                                       runs={'floors.yml': fresh_run},
+                                       run_bounds={'floors.yml': 360})
+    check('a stale workflow run is reported, and the bound changes no exit code',
+          (code == fresh_code, [l for l in lines if 'NO-RUN-ON-SCHEDULE' in l] != [],
+           [l for l in fresh_lines if 'NO-RUN-ON-SCHEDULE' in l] == [],
+           [l for l in fresh_lines if '/delivery' in l and 'RUN ' in l] != []),
+          (True, True, True, True))
+    # 6c2. The control for 6c: the same stale run must still be visible as a fact, with its age and
+    #      the last scheduled fire, so "reported, not gated" does not mean "not said".
+    check('the stale run still names its last scheduled fire and the slots missed',
+          [bool(re.search(r'last scheduled fire 2026-12-20T03:00:00Z', l)) for l in lines
+           if '/scheduled' in l], [True])
     # 6d. An unreadable API is NOT-RUN, exit 3, and never a pass.
     lines, code = evaluate(jobs, beat, dict(crons, **{'floors.yml': 10}), now, state,
                            runs={'floors.yml': None}, run_bounds={'floors.yml': 360})
