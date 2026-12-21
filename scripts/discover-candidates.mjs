@@ -45,7 +45,10 @@ const DELAY = Number(opt('--delay', '250'));
 const FIXTURE = opt('--fixture-dir');
 const TIMEOUT = Number(opt('--timeout', '20000'));
 
-if (!(FEED && SECTION) && !SOURCES) {
+// The usage check lives in a function, not at the top of the file: importing this module to test
+// alreadyInFeed() must not exit the importer.
+function requireArgs() {
+  if ((FEED && SECTION) || SOURCES) return;
   console.error('usage: discover-candidates.mjs --feed <feed.json> --section <courses|events> [--out file] [--limit N] [--fixture-dir DIR]');
   console.error('   or: discover-candidates.mjs --sources scripts/discovery-sources.json --out state/discovery/candidates.json');
   process.exit(2);
@@ -99,6 +102,22 @@ export function anchors(html, pageUrl) {
     out.push({ url: abs, text });
   }
   return out;
+}
+
+/**
+ * THE MANUAL PATH'S DEDUPE. The sweep diffs against the feed by normalised URL; a person holding a page
+ * does not, which is how a course the feed had held since 9 December was proposed as new on 21 December.
+ * Anything a person proposes by hand should go through this first, with the same normalise().
+ */
+export function alreadyInFeed(url, feedDoc) {
+  const n = normalise(url);
+  if (!n) return false;
+  for (const r of [...(feedDoc.courses || []), ...(feedDoc.events || [])]) {
+    for (const u of [r.url, r.direct_link, r.apply_url, r.info_url]) {
+      if (u && normalise(u) === n) return true;
+    }
+  }
+  return false;
 }
 
 /** A link is a candidate when it is new, on the same site, and reads like a title rather than a menu. */
@@ -228,6 +247,8 @@ async function main() {
         'a person or lane reading the candidate page for those four things before anything is added to a feed',
       a_quiet_run_still_reports:
         'looked_at is written on every run, including one with zero candidates, so a quiet day is not a silence',
+      a_hand_verified_item_is_still_diffed:
+        'a person reading a listing page and proposing an item by hand must diff it against the feed by normalised URL first - on 21 December a hand-read item was proposed that the feed had held since 9 December, because the sweep had the dedupe and the manual path had none',
     },
     looked_at: {
       rows: rows.length,
@@ -336,6 +357,7 @@ async function sweepSources() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  requireArgs();
   const entry = SOURCES ? sweepSources() : main();
   entry.catch((e) => { console.error('discover-candidates:', e.message); process.exit(1); });
 }
