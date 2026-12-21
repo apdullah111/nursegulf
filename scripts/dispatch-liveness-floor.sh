@@ -186,12 +186,9 @@ auth_hdr=()
 # response or a list of them, consumed in order, so the lagging case is tested rather than assumed.
 read_runs() {
   if [ -n "${RUNS_JSON:-}" ]; then
-    _n=$(jq -r 'if type=="array" then length else 1 end' "$RUNS_JSON" 2>/dev/null)
-    if [ -n "$_n" ] && [ "$_n" -gt 1 ]; then
-      jq -c ".[$(( $1 - 1 ))]" "$RUNS_JSON" 2>/dev/null
-      return
-    fi
-    cat "$RUNS_JSON" 2>/dev/null
+    # One object, or a list of responses consumed in order. A one-element list is the first response,
+    # not a malformed fixture: the "a run is in flight" case is exactly one response.
+    jq -c --argjson i "$1" 'if type=="array" then (if length == 1 then .[0] else .[i-1] end) else . end' "$RUNS_JSON" 2>/dev/null
     return
   fi
   curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/$WORKFLOW/runs?per_page=50" 2>/dev/null
@@ -300,6 +297,17 @@ echo "attempts_since_success: $attempts"
 [ -n "$prev_id" ] && echo "last_attempt: $prev_id $prev_created status=$prev_status conclusion=$prev_conclusion (${prev_age}m old)"
 echo "decision: $decision"
 [ -n "${probe_note:-}" ] && echo "note: $probe_note"
+# WHERE AN IN-FLIGHT HOLD IS RECORDED, and why it is not on main. main's ruling, 21 December 2026: the
+# no-stamp-while-running rule exists because a push can reject a collector's own run, and that risk is
+# in the push, not in the content - so any stamp written while a collector might be running carries the
+# very race the rule exists to prevent. A visibility fix that can break the thing it describes is not a
+# fix. The hold goes to the workflow run's step summary instead: it shows on the Actions page beside the
+# run that held, it needs no commit, and it cannot reject anything. Outside Actions the variable is
+# absent and the line stays in the log. The disagreement case, which is the one that says the probe is
+# unreliable, is still stamped on main.
+if [ -n "${probe_note:-}" ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+  printf -- '- %s held: %s\n' "$(basename "$0")" "$probe_note" >> "$GITHUB_STEP_SUMMARY"
+fi
 [ -n "${api_note:-}" ] && echo "note: $api_note"
 
 # The floor's own record, stamped before it acts, and only when it is going to act: an idle run that
