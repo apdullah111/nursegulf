@@ -781,6 +781,17 @@ if [ -n "$CHANGED" ]; then
   else
     echo "cf-root carries every file this publish changed ($n file(s) checked)"
   fi
+  # THE CHECK ABOVE VERIFIES THE COMMIT, NOT THE PUBLISH. Its file list is the diff of the commit it
+  # just made, so a file the publish meant to change but never staged is invisible to it - which is
+  # how batch-140's input reached source and github.io but not cf-root on 21 December, leaving
+  # pages.dev rebuilding the bank from inputs that lacked it. This second reading asks the branch the
+  # build will read whether it holds every input this tree builds from, by bytes. Two readings on the
+  # real trees: it fails on cf-root e798dd5ca (batch-140.json absent) and passes on f7b607807.
+  if ! node "$PUB/scripts/check-cfroot-bank-inputs.mjs" --tree "$RT" --ref FETCH_HEAD >> "$LOG" 2>&1; then
+    echo "STOPPED: the branch this commit pushes does not carry every bank input this tree builds from. Nothing else was touched." >&2
+    grep -E 'check-cfroot-bank-inputs' "$LOG" | tail -3 >&2
+    exit 1
+  fi
 fi
 
 # ---- pages.dev's build-id.json: VERIFIED, never written --------------------------------------------
