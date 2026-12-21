@@ -745,7 +745,21 @@ if len(old) != 1 or len(new) != 1:
     sys.exit('forms page: main names %d site stylesheet(s), this build names %d' % (len(old), len(new)))
 if not re.search(r'<tr', page):
     sys.exit('forms page: main\'s page carries no document rows')
-open(page_path, 'w', encoding='utf-8').write(page.replace(old[0], new[0]))
+page = page.replace(old[0], new[0])
+# THE GRAPH COMES FROM THIS BUILD'S OWN HOME PAGE, NOT FROM A SECOND COPY WRITTEN HERE. /forms/ is
+# generated on main by forms/build.py, which cannot know the site graph, so it is the one content page
+# with no JSON-LD: measured 21 December 2026, one block on pages.dev and none on github.io. The graph is
+# read out of the page this build wrote, so there is one graph in the repository and the forms page
+# carries the same one as every other page rather than a copy that can drift.
+home = open(home_path, encoding='utf-8').read()
+m = re.search(r'<script type="application/ld\+json">.*?</script>', home, re.S)
+if not m:
+    sys.exit('forms page: this build\'s home page carries no JSON-LD graph to give it')
+if 'application/ld+json' not in page:
+    if '</head>' not in page:
+        sys.exit('forms page: the page has no </head> to put the graph in')
+    page = page.replace('</head>', '  ' + m.group(0) + '\n</head>', 1)
+open(page_path, 'w', encoding='utf-8').write(page)
 FORMS
   then
     echo "STOPPED: could not take main's forms page into this build: see the line above" >&2

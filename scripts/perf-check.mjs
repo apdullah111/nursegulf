@@ -134,7 +134,15 @@ for (const r of results) {
   const lt = r.longTasks || [];
   const splash = r.splashSeen === null ? 'never shown' : (r.splashGone === null ? `inserted at ${r.splashSeen} ms, never removed` : `inserted at ${r.splashSeen} ms, removed at ${r.splashGone} ms (${r.splashGone - r.splashSeen} ms on screen)`);
   console.log(`\n== ${r.url}`);
-  console.log(`  LCP page-only ${r.lcpPage} ms (${r.lcpPageEl || 'none'})   splash-inclusive ${r.lcp} ms (${r.lcpEl || 'none'})`);
+  /* A ZERO IN A COLUMN CALLED LCP IS NOT A READING. Since 21 December 2026 the arrival splash paints its
+     line at first paint, so it is the largest paint from the first frame and no page-level candidate
+     ever beats it - which means the page-only column emits nothing at all and used to print "0 ms".
+     That reads like a perfect score and is the opposite: it is a measurement that was never taken.
+     When there is no page-level entry, say what did happen and why there is no column value. */
+  const pageOnly = r.lcpPage > 0
+    ? `LCP page-only ${r.lcpPage} ms (${r.lcpPageEl || 'none'})`
+    : `LCP page-only not applicable - the splash element ${r.lcpEl || '(none)'} was the largest paint from first paint at ${r.lcp} ms, so no page-level candidate ever beat it`;
+  console.log(`  ${pageOnly}   splash-inclusive ${r.lcp} ms (${r.lcpEl || 'none'})`);
   console.log(`  DCL ${r.dcl} ms   load ${r.load} ms`);
   console.log(`  splash: ${splash}; page content present at ${r.readable === null ? 'not seen' : r.readable + ' ms'}`);
   console.log(`  long tasks: ${lt.length}${lt.length ? `, total ${lt.reduce((a, b) => a + b, 0)} ms, worst ${Math.max(...lt)} ms` : ''}`);
