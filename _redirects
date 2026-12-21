@@ -13,9 +13,16 @@
 
 # THE GOOGLE VERIFICATION FILE MUST ANSWER AT ITS LITERAL PATH. Pages redirects /x.html to /x when a
 # file exists behind it, so the verification file 308s and Search Console cannot read it - it answers
-# 200 only on github.io, which is why the property verified there. A 200 rewrite for this one path is
-# the single thing to try; if the automatic redirect wins, the fallback is the meta-tag method.
-/google85fec6de9fe1ed19.html   /google85fec6de9fe1ed19.html   200
+# 200 only on github.io, which is why the property verified there.
+#
+# Measured 21 December 2026: /google85fec6de9fe1ed19.html on pages.dev answered 308 to
+# /google85fec6de9fe1ed19 while github.io answered 200 with the 53-byte body. The first attempt at a
+# 200 rewrite pointed the path at ITSELF, which is a no-op that falls through to asset serving and then
+# to the pretty-URL redirect. This one points at a second copy with no .html in its name, at
+# public/verification/google85fec6de9fe1ed19, so the rewrite has an asset to serve that the .html
+# normalisation does not touch. The .html file stays in the tree for github.io, which serves it
+# directly and has no redirect rules at all.
+/google85fec6de9fe1ed19.html   /verification/google85fec6de9fe1ed19   200
 
 # THE OLD COLLECTION SPELLING REDIRECTS TO THE NEW ONE, WITH A SPLAT AND NOT EIGHT RULES. Collections
 # moved from /practice/c:<id>/ to /practice/collection/<id>/ when github.io's Jekyll build proved it

@@ -360,8 +360,14 @@
         var g = clamp(t / ARRIVE, 0, 1);
         var ge = easeOut(g);
         /* the line is made of the dust until it lands, then it settles: it
-           rises the last few pixels and comes up to full strength */
-        sign.style.opacity = (0.95 * easeOut(clamp((g - 0.26) / 0.58, 0, 1))).toFixed(3);
+           rises the last few pixels and comes up to full strength.
+           THE STRENGTH IS NO LONGER WRITTEN HERE. It is a CSS animation on
+           .ngi-sign (index.html), because this loop runs on the main thread and
+           the app bundle is hydrating on that same thread: measured on the served
+           site 21 December 2026, the ramp landed at 3.4-3.7s on two runs in three,
+           which made a paragraph that arrives late the largest paint on the first
+           screen and made LCP unstable. The compositor runs the animation from
+           first paint whether this frame ever fires or not. */
         if (!reduce) sign.style.transform = 'translate3d(0,' + ((1 - ge) * 18).toFixed(2) + 'px,0) scale(' + (0.988 + 0.012 * ge).toFixed(4) + ')';
         /* the room lights a beat after the letters do */
         spill.style.opacity = (0.62 * easeOut(clamp((g - 0.52) / 0.48, 0, 1))).toFixed(3);
@@ -369,7 +375,6 @@
 
       } else {
         /* dead still: nothing is written, nothing is drawn */
-        if (sign.style.opacity !== '1') sign.style.opacity = 1;
         if (!reduce && sign.style.transform !== 'none') sign.style.transform = 'none';
         if (spill.style.opacity !== '0.62') spill.style.opacity = 0.62;
         if (hint.style.opacity !== '0.85') hint.style.opacity = 0.85;
