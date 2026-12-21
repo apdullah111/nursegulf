@@ -239,12 +239,18 @@ if [ "$inflight" = "unreadable" ]; then
     blind=true
     api_note="api unreadable; overdue by $(( age_min - WINDOW_MIN ))m, dispatched without confirming no run was in flight"
     blind_reason="$api_note"
-  elif [ "$age_min" -gt "$WINDOW_MIN" ]; then
-    decision=stale-unattempted
-    api_note="api unreadable; overdue, but a blind dispatch inside the last ${BLIND_MIN}m was withheld"
   else
-    decision=inside-cadence
-    api_note="api unreadable; the record is ${age_min}m old, inside the ${WINDOW_MIN}m window"
+    # A BLIND RUN MUST NOT LOOK LIKE A DECIDED ONE, main's ruling 21 December 2026: an unreadable API used
+    # to decide inside-cadence or stale-unattempted, the same words this floor uses when it HAS read the
+    # run list and made a judgement - so from outside, a floor that could not see was indistinguishable
+    # from one that looked and found nothing to do. It names itself now, and says which case it was.
+    decision=probe-unreadable
+    if [ "$age_min" -gt "$WINDOW_MIN" ]; then
+      api_note="probe unreadable: overdue by $(( age_min - WINDOW_MIN ))m, and a blind dispatch inside the last ${BLIND_MIN}m was withheld - this floor could not see the run list, so it did not dispatch"
+    else
+      api_note="probe unreadable: the record is ${age_min}m old, inside the ${WINDOW_MIN}m window, but the run list could not be read - nothing was dispatched"
+    fi
+    probe_note="$api_note"
   fi
 elif [ "$inflight" -gt 0 ]; then
   decision=in-flight
@@ -264,7 +270,7 @@ fi
 # The same rule the two collector floors follow since 21 December 2026: ask the same question twice and
 # dispatch only when the answers agree, count any run created inside RECENT_MIN minutes as in flight,
 # and write a disagreement into the stamp in its own words rather than absorbing it.
-probe_note=""
+probe_note="${probe_note:-}"   # set above when the probe itself could not be read
 RECENT_MIN=${RECENT_MIN:-15}
 if [ "$dispatch" = "true" ] && [ "$blind" != "true" ]; then
   runs2=$(read_runs 2)
