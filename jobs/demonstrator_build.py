@@ -18,6 +18,7 @@ import os
 import re
 import ssl
 import subprocess
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -1152,8 +1153,81 @@ def untruncate(value):
     return v
 
 
+DEMO_SOURCES = [('squ', squ), ('dmu', dmu), ('egypt', egypt), ('united_states', united_states),
+                ('canada', canada), ('australia', australia), ('germany_teaching', germany_teaching),
+                ('britain', britain), ('britain_boards', britain_boards), ('ireland', ireland)]
+
+# One run cannot read every board inside a command window: that is why this file stood at 12 December
+# while the page promised a daily rebuild (2026-12-21). So each source keeps its own cache and a run
+# refreshes sources in order until its budget is spent, then writes the file from every cache it has -
+# the previous generation's still-open rows are carried below for anything no source produced. A run
+# that refreshes three boards is a section that moved; a run that dies before writing is not.
+DEMO_BUDGET = float(os.environ.get('DEMO_BUDGET', '95'))
+DEMO_MAX_AGE_H = float(os.environ.get('DEMO_MAX_AGE_H', '20'))
+
+
+def _demo_cache_path(name):
+    return os.path.join(os.path.dirname(CACHE), 'demo_' + name + '.json')
+
+
+def _demo_cache_load(name):
+    try:
+        d = json.load(open(_demo_cache_path(name), encoding='utf-8'))
+        if isinstance(d, dict) and isinstance(d.get('rows'), list):
+            return d
+    except Exception:
+        pass
+    return None
+
+
+def _demo_cache_save(name, rows):
+    try:
+        os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+        json.dump({'at': time.time(), 'rows': rows}, open(_demo_cache_path(name), 'w', encoding='utf-8'),
+                  ensure_ascii=False)
+    except Exception as e:
+        print(f'demo cache: {name} not saved ({e.__class__.__name__})')
+
+
+def demo_sources(budget=None):
+    """Every source, each one cached, refreshed in order while the budget lasts."""
+    budget = DEMO_BUDGET if budget is None else budget
+    t0 = time.time()
+    rows, status = [], []
+    for name, fn in DEMO_SOURCES:
+        cached = _demo_cache_load(name)
+        age_h = ((time.time() - cached['at']) / 3600.0) if cached else None
+        if cached and age_h is not None and age_h < DEMO_MAX_AGE_H:
+            rows += cached['rows']
+            status.append((name, 'cached', len(cached['rows']), round(age_h, 1)))
+            continue
+        if time.time() - t0 > budget:
+            if cached:
+                rows += cached['rows']
+                status.append((name, 'carried', len(cached['rows']), round(age_h, 1)))
+            else:
+                status.append((name, 'not-reached', 0, None))
+            continue
+        try:
+            got = fn()
+        except Exception as e:
+            if cached:
+                rows += cached['rows']
+                status.append((name, 'failed:' + type(e).__name__, len(cached['rows']), round(age_h, 1)))
+            else:
+                status.append((name, 'failed:' + type(e).__name__, 0, None))
+            continue
+        _demo_cache_save(name, got)
+        rows += got
+        status.append((name, 'fetched', len(got), 0.0))
+    print('sources: ' + '; '.join(
+        f'{n}={s}({k} rows' + (f', {a}h old' if a is not None else '') + ')'
+        for n, s, k, a in status), file=sys.stderr)
+    return rows
+
+
 def main():
-    rows = squ() + dmu() + egypt() + united_states() + canada() + australia() + germany_teaching() + britain() + britain_boards() + ireland()
+    rows = demo_sources()
     changed = []
     # No row leaves this builder with an empty sector (owner, 2026-12-11): whatever reads the file
     # next may filter on it, and an empty value is indistinguishable from an unrecognised one.
