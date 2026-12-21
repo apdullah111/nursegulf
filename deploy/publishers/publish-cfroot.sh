@@ -543,10 +543,22 @@ else
   # with a new built_at and so its bytes are not main's, which the collector-owned guard refuses.
   # Taking main's carried blobs satisfies both: the guard sees main's bytes, and the gate sees an index
   # that describes exactly the requirement files this commit carries.
-  git -C "$RT" checkout refs/remotes/nursegulf-publish/main -- public/cv/sets.json public/cv/profile.json >> "$LOG" 2>&1 || {
-    echo "STOPPED: the requirement files moved but main's cv/sets.json and cv/profile.json could not be placed in the root tree, so the commit would carry a description of files it does not have. Nothing committed, nothing pushed." >&2
-    exit 1
-  }
+  # main holds these at cv/, the root tree holds them at public/cv/ - the same two roots the carry
+  # resolves between. Try both rather than assume one, and write to the place this tree serves from.
+  for _f in sets.json profile.json; do
+    _placed=0
+    for _src in "cv/$_f" "public/cv/$_f"; do
+      if git -C "$RT" show "refs/remotes/nursegulf-publish/main:$_src" > "$RT/public/cv/$_f" 2>>"$LOG"; then
+        _placed=1
+        echo "   cv/$_f taken from main's $_src" >> "$LOG"
+        break
+      fi
+    done
+    if [ "$_placed" != "1" ]; then
+      echo "STOPPED: the requirement files moved but main's cv/$_f could not be placed in the root tree, so the commit would carry a description of files it does not have. Nothing committed, nothing pushed." >&2
+      exit 1
+    fi
+  done
 fi
 git add -A >> "$LOG" 2>&1
 # The page a reader gets is the one the COMMIT carries, not the one our build produced: pages.dev is
