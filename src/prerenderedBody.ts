@@ -22,8 +22,24 @@ export function capturePrerenderedBody(root: HTMLElement | null) {
      <main class="wrap">, so capturing all of #root would put a second footer inside main. The route
      body is the first element child, and its innerHTML is exactly what <main class="wrap"> holds once
      the real component renders - same markup, same nesting, so nothing shifts when it is replaced. */
-  const first = root && root.firstElementChild;
-  html = first ? (first.classList.contains('wrap') ? first.innerHTML : first.outerHTML) : '';
+  let captured = '';
+  if (root) {
+    /* Most prerendered pages put the body in a .wrap div, and the fallback renders inside the app's
+       own <main class="wrap">, so the wrap's innerHTML is what goes back in - same markup, same
+       nesting, nothing shifts. The pathway screens are the exception: their SSR body starts with the
+       pathways sub-nav and has no .wrap at all, so the first-element rule captured the nav alone and
+       the fallback showed a nav with an empty page under it. For those, take #root's whole content
+       and drop the footer, which the app renders itself. */
+    const wrap = root.querySelector('.wrap');
+    if (wrap) captured = wrap.innerHTML;
+    else {
+      const clone = root.cloneNode(true) as HTMLElement;
+      const foot = clone.querySelector('footer');
+      if (foot) foot.remove();
+      captured = clone.innerHTML;
+    }
+  }
+  html = captured;
   try { path = window.location.pathname; } catch { path = ''; }
 }
 
