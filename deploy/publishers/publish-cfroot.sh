@@ -538,13 +538,13 @@ if [ "${cv_moved:-0}" -eq 0 ]; then
     git -C "$RT" checkout -- "$f" >> "$LOG" 2>&1 || true
   done
 else
-  echo "== cv: ${cv_moved} requirement file(s) moved in this publish, so the index and profile derived from them are kept rather than restored to cf-root's committed copies"
-  ( cd "$RT" && node scripts/cv/index-requirement-sets.mjs >> "$LOG" 2>&1 ) || {
-    echo "STOPPED: the requirement files moved but the CV index could not be regenerated in the root tree, so the commit would carry a description of files it does not have. Nothing committed, nothing pushed." >&2
-    exit 1
-  }
-  ( cd "$RT" && node scripts/cv/derive-profile-counts.mjs >> "$LOG" 2>&1 && node scripts/cv/fill-profile-derived.mjs >> "$LOG" 2>&1 ) || {
-    echo "STOPPED: the requirement files moved but the CV profile could not be regenerated in the root tree. Nothing committed, nothing pushed." >&2
+  echo "== cv: ${cv_moved} requirement file(s) moved in this publish, so the index and profile are taken from main - the writer that made them from those same files - instead of cf-root's committed copies, which describe the files cf-root had before this publish"
+  # main is the one writer of all three, in one commit; the build in this tree re-derives the index
+  # with a new built_at and so its bytes are not main's, which the collector-owned guard refuses.
+  # Taking main's carried blobs satisfies both: the guard sees main's bytes, and the gate sees an index
+  # that describes exactly the requirement files this commit carries.
+  git -C "$RT" checkout refs/remotes/nursegulf-publish/main -- public/cv/sets.json public/cv/profile.json >> "$LOG" 2>&1 || {
+    echo "STOPPED: the requirement files moved but main's cv/sets.json and cv/profile.json could not be placed in the root tree, so the commit would carry a description of files it does not have. Nothing committed, nothing pushed." >&2
     exit 1
   }
 fi
