@@ -1,13 +1,33 @@
 {
- "built_at": "2026-12-20T11:19:11.307247Z",
+ "built_at": "2026-12-21T02:25:22.705501Z",
  "country": "GB",
  "source": "advert pages on the employers' own boards",
  "full_text": false,
- "note": "170 postings recorded for this country. 170 were read from their own advert text and 166 of those carry requirement items. 4 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
- "postings_with_items": 166,
+ "note": "167 postings recorded for this country. 167 were read from their own advert text and 163 of those carry requirement items. 4 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
+ "postings_with_items": 163,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
+  {
+   "key": "GB|ramsay health care uk|staff nurse pre assessment|salisbury",
+   "posting_id": "gb-ramsay-healt-16449a3d80",
+   "id": "gb-ramsay-healt-16449a3d80",
+   "title": "Staff Nurse Pre - Assessment",
+   "employer": "Ramsay Health Care UK",
+   "city": "Salisbury",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Salisbury/Staff-Nurse-Pre---Assessment_JR17533",
+   "posted": "2026-12-19",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "soft_shift"
+   ],
+   "chars": 4875,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
   {
    "key": "GB|ramsay health care uk|bank staff nurse ward|sawbridgeworth",
    "posting_id": "gb-ramsay-healt-f48630f7db",
@@ -1012,14 +1032,7 @@
    ],
    "chars": 5369,
    "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "gb-ramsay-healt-7e9d5e4866",
-     "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Sawbridgeworth/Staff-Nurse---Theatre_JR17971",
-     "posted": "2026-11-24"
-    }
-   ]
+   "cv_indexable": true
   },
   {
    "key": "GB|spire healthcare|registered nurse poa|gatwick",
@@ -2907,34 +2920,6 @@
    "cv_indexable": true
   },
   {
-   "key": "GB|ramsay health care uk|staff nurse theatre|sawbridgeworth",
-   "posting_id": "gb-ramsay-healt-7e9d5e4866",
-   "id": "gb-ramsay-healt-7e9d5e4866",
-   "title": "Staff Nurse - Theatre",
-   "employer": "Ramsay Health Care UK",
-   "city": "Sawbridgeworth",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Sawbridgeworth/Staff-Nurse---Theatre_JR17971",
-   "posted": "2026-11-24",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre",
-    "soft_shift"
-   ],
-   "chars": 5369,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "gb-ramsay-healt-1e57905ecc",
-     "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Sawbridgeworth/Staff-Nurse-Theatre_JR17831-1",
-     "posted": "2026-12-16"
-    }
-   ]
-  },
-  {
    "key": "GB|ramsay health care uk|staff nurse ward day unit part time|middlesbrough",
    "posting_id": "gb-ramsay-healt-fabfe0673d",
    "id": "gb-ramsay-healt-fabfe0673d",
@@ -3059,6 +3044,27 @@
    "cv_indexable": true
   },
   {
+   "key": "GB|ramsay health care uk|staff nurse theatre scrub|stafford",
+   "posting_id": "gb-ramsay-healt-99bc858c85",
+   "id": "gb-ramsay-healt-99bc858c85",
+   "title": "Staff Nurse Theatre - Scrub",
+   "employer": "Ramsay Health Care UK",
+   "city": "Stafford",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Stafford/Staff-Nurse-Theatre---Scrub_JR17698-1",
+   "posted": "2026-11-21",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_theatre",
+    "soft_shift"
+   ],
+   "chars": 5102,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "GB|hca uk|staff nurse ucc|the princess grace hospital",
    "posting_id": "gb-hca-uk-e89e1c7e37",
    "id": "gb-hca-uk-e89e1c7e37",
@@ -3080,22 +3086,237 @@
    "cv_indexable": true
   },
   {
-   "key": "GB|spire healthcare|registered nurse ftc|wrexham",
-   "posting_id": "gb-spire-health-8e169b86b9",
-   "id": "gb-spire-health-8e169b86b9",
-   "title": "Registered Nurse FTC",
-   "employer": "Spire Healthcare",
-   "city": "WREXHAM",
-   "url": "https://elij.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/job/28695",
-   "posted": "2026-11-20",
-   "spec": "general",
-   "level": "entry",
-   "years": 1,
+   "key": "GB|hca uk|senior staff nurse oncology|the harley street clinic",
+   "posting_id": "gb-hca-uk-fa000f3f48",
+   "id": "gb-hca-uk-fa000f3f48",
+   "title": "Senior Staff Nurse - Oncology",
+   "employer": "HCA UK",
+   "city": "The Harley Street Clinic",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Senior-Staff-Nurse---Oncology_0054151",
+   "posted": "2026-11-21",
+   "spec": "oncology",
+   "level": "advanced",
+   "years": null,
    "items": [
     "reg_nmc_uk",
-    "sk_triage"
+    "cl_oncology",
+    "sk_medication"
    ],
-   "chars": 3531,
+   "chars": 5750,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|nursing associate outpatients|the harley street clinic",
+   "posting_id": "gb-hca-uk-2a7df79498",
+   "id": "gb-hca-uk-2a7df79498",
+   "title": "Nursing Associate - Outpatients",
+   "employer": "HCA UK",
+   "city": "The Harley Street Clinic",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Nursing-Associate---Outpatients_0054250",
+   "posted": "2026-11-21",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_infection",
+    "cert_iv",
+    "sk_wound",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 5696,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|nursing associate medical ward|the princess grace hospital",
+   "posting_id": "gb-hca-uk-7a68ab3259",
+   "id": "gb-hca-uk-7a68ab3259",
+   "title": "Nursing Associate – Medical Ward",
+   "employer": "HCA UK",
+   "city": "The Princess Grace Hospital",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Princess-Grace-Hospital/Nursing-Associate---Medical-Ward_0054643",
+   "posted": "2026-11-21",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 6554,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|car t apheresis clinical nurse specialist|private care at guys",
+   "posting_id": "gb-hca-uk-824fbc5845",
+   "id": "gb-hca-uk-824fbc5845",
+   "title": "CAR-T / Apheresis - Clinical Nurse Specialist",
+   "employer": "HCA UK",
+   "city": "Private Care at Guys",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Private-Care-at-Guys/CNS---Apheresis---Stem-Cell-Transplant_0053782",
+   "posted": "2026-11-21",
+   "spec": "general",
+   "level": "specialist",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_medication"
+   ],
+   "chars": 5067,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|staff nurse|the harley street clinic",
+   "posting_id": "gb-hca-uk-a4c4b60e23",
+   "id": "gb-hca-uk-a4c4b60e23",
+   "title": "Staff Nurse",
+   "employer": "HCA UK",
+   "city": "The Harley Street Clinic",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0052993",
+   "posted": "2026-11-21",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 4774,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|senior staff nurse oncology haematology|private care at guys",
+   "posting_id": "gb-hca-uk-b7189b3d90",
+   "id": "gb-hca-uk-b7189b3d90",
+   "title": "Senior Staff Nurse – Oncology/Haematology",
+   "employer": "HCA UK",
+   "city": "Private Care at Guys",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Private-Care-at-Guys/Senior-Staff-Nurse_0050422-3",
+   "posted": "2026-11-21",
+   "spec": "oncology",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_iv",
+    "cl_oncology",
+    "sk_medication"
+   ],
+   "chars": 5579,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|staff nurse haematology|hca at uch",
+   "posting_id": "gb-hca-uk-3e8e43e14e",
+   "id": "gb-hca-uk-3e8e43e14e",
+   "title": "Staff Nurse – Haematology",
+   "employer": "HCA UK",
+   "city": "HCA at UCH",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/HCA-at-UCH/Staff-Nurse---Haematology_0054189",
+   "posted": "2026-11-21",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_medication"
+   ],
+   "chars": 4951,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|staff nurse itu|london bridge hospital",
+   "posting_id": "gb-hca-uk-ea3f20931c",
+   "id": "gb-hca-uk-ea3f20931c",
+   "title": "Staff Nurse - ITU",
+   "employer": "HCA UK",
+   "city": "London Bridge Hospital",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/London-Bridge-Hospital/Staff-Nurse---ITU_0053901",
+   "posted": "2026-11-21",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk"
+   ],
+   "chars": 5778,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|nursing associate oncology haematology|the harley street clinic",
+   "posting_id": "gb-hca-uk-fcef8b2c82",
+   "id": "gb-hca-uk-fcef8b2c82",
+   "title": "Nursing Associate – Oncology & Haematology",
+   "employer": "HCA UK",
+   "city": "The Harley Street Clinic",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Nursing-Associate---Oncology---Haematology_0053537",
+   "posted": "2026-11-21",
+   "spec": "oncology",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_oncology",
+    "sk_medication"
+   ],
+   "chars": 5822,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|bank staff nurse chemotherapy day unit|the christie private care",
+   "posting_id": "gb-hca-uk-56d153f898",
+   "id": "gb-hca-uk-56d153f898",
+   "title": "Bank Staff Nurse – Chemotherapy Day Unit",
+   "employer": "HCA UK",
+   "city": "The Christie Private Care",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Christie-Private-Care/Staff-Nurse---Bank_0053742",
+   "posted": "2026-11-21",
+   "spec": "oncology",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_oncology",
+    "sk_triage",
+    "sk_medication",
+    "soft_shift"
+   ],
+   "chars": 5577,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|hca uk|nursing associate neuro rehabilitation|the wellington hospital",
+   "posting_id": "gb-hca-uk-bbc67d4d9e",
+   "id": "gb-hca-uk-bbc67d4d9e",
+   "title": "Nursing Associate – Neuro Rehabilitation",
+   "employer": "HCA UK",
+   "city": "The Wellington Hospital",
+   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Wellington-Hospital/Nursing-Associate---Neuro-Rehabilitation_0052244-1",
+   "posted": "2026-11-21",
+   "spec": "periop_other",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "sk_wound",
+    "sk_medication"
+   ],
+   "chars": 5021,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3155,302 +3376,6 @@
     "sk_wound"
    ],
    "chars": 4514,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|ramsay health care uk|staff nurse theatre scrub|stafford",
-   "posting_id": "gb-ramsay-healt-99bc858c85",
-   "id": "gb-ramsay-healt-99bc858c85",
-   "title": "Staff Nurse Theatre - Scrub",
-   "employer": "Ramsay Health Care UK",
-   "city": "Stafford",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Stafford/Staff-Nurse-Theatre---Scrub_JR17698-1",
-   "posted": "2026-11-20",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre",
-    "soft_shift"
-   ],
-   "chars": 5102,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|ramsay health care uk|scrub nurse bank|milton keynes",
-   "posting_id": "gb-ramsay-healt-e4ec6f6aee",
-   "id": "gb-ramsay-healt-e4ec6f6aee",
-   "title": "Scrub nurse - Bank",
-   "employer": "Ramsay Health Care UK",
-   "city": "Milton Keynes",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Milton-Keynes/Scrub-nurse---Bank_JR18030",
-   "posted": "2026-11-20",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre"
-   ],
-   "chars": 4110,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|ramsay health care uk|bank orthopaedic scrub nurse odp|ashtead",
-   "posting_id": "gb-ramsay-healt-77b6a696d7",
-   "id": "gb-ramsay-healt-77b6a696d7",
-   "title": "Bank Orthopaedic Scrub Nurse/ODP",
-   "employer": "Ramsay Health Care UK",
-   "city": "Ashtead",
-   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Ashtead/Bank-Orthopaedic-Scrub-Nurse-ODP_JR17941",
-   "posted": "2026-11-20",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_theatre"
-   ],
-   "chars": 3457,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|senior staff nurse oncology|the harley street clinic",
-   "posting_id": "gb-hca-uk-fa000f3f48",
-   "id": "gb-hca-uk-fa000f3f48",
-   "title": "Senior Staff Nurse - Oncology",
-   "employer": "HCA UK",
-   "city": "The Harley Street Clinic",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Senior-Staff-Nurse---Oncology_0054151",
-   "posted": "2026-11-20",
-   "spec": "oncology",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_oncology",
-    "sk_medication"
-   ],
-   "chars": 5750,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|nursing associate outpatients|the harley street clinic",
-   "posting_id": "gb-hca-uk-2a7df79498",
-   "id": "gb-hca-uk-2a7df79498",
-   "title": "Nursing Associate - Outpatients",
-   "employer": "HCA UK",
-   "city": "The Harley Street Clinic",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Nursing-Associate---Outpatients_0054250",
-   "posted": "2026-11-20",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cert_infection",
-    "cert_iv",
-    "sk_wound",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 5696,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|nursing associate medical ward|the princess grace hospital",
-   "posting_id": "gb-hca-uk-7a68ab3259",
-   "id": "gb-hca-uk-7a68ab3259",
-   "title": "Nursing Associate – Medical Ward",
-   "employer": "HCA UK",
-   "city": "The Princess Grace Hospital",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Princess-Grace-Hospital/Nursing-Associate---Medical-Ward_0054643",
-   "posted": "2026-11-20",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cert_iv",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 6554,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|car t apheresis clinical nurse specialist|private care at guys",
-   "posting_id": "gb-hca-uk-824fbc5845",
-   "id": "gb-hca-uk-824fbc5845",
-   "title": "CAR-T / Apheresis - Clinical Nurse Specialist",
-   "employer": "HCA UK",
-   "city": "Private Care at Guys",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Private-Care-at-Guys/CNS---Apheresis---Stem-Cell-Transplant_0053782",
-   "posted": "2026-11-20",
-   "spec": "general",
-   "level": "specialist",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "sk_medication"
-   ],
-   "chars": 5067,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|staff nurse|the harley street clinic",
-   "posting_id": "gb-hca-uk-a4c4b60e23",
-   "id": "gb-hca-uk-a4c4b60e23",
-   "title": "Staff Nurse",
-   "employer": "HCA UK",
-   "city": "The Harley Street Clinic",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Staff-Nurse_0052993",
-   "posted": "2026-11-20",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cert_iv",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 4774,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|senior staff nurse oncology haematology|private care at guys",
-   "posting_id": "gb-hca-uk-b7189b3d90",
-   "id": "gb-hca-uk-b7189b3d90",
-   "title": "Senior Staff Nurse – Oncology/Haematology",
-   "employer": "HCA UK",
-   "city": "Private Care at Guys",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/Private-Care-at-Guys/Senior-Staff-Nurse_0050422-3",
-   "posted": "2026-11-20",
-   "spec": "oncology",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cert_iv",
-    "cl_oncology",
-    "sk_medication"
-   ],
-   "chars": 5579,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|staff nurse haematology|hca at uch",
-   "posting_id": "gb-hca-uk-3e8e43e14e",
-   "id": "gb-hca-uk-3e8e43e14e",
-   "title": "Staff Nurse – Haematology",
-   "employer": "HCA UK",
-   "city": "HCA at UCH",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/HCA-at-UCH/Staff-Nurse---Haematology_0054189",
-   "posted": "2026-11-20",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "sk_medication"
-   ],
-   "chars": 4951,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|staff nurse itu|london bridge hospital",
-   "posting_id": "gb-hca-uk-ea3f20931c",
-   "id": "gb-hca-uk-ea3f20931c",
-   "title": "Staff Nurse - ITU",
-   "employer": "HCA UK",
-   "city": "London Bridge Hospital",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/London-Bridge-Hospital/Staff-Nurse---ITU_0053901",
-   "posted": "2026-11-20",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk"
-   ],
-   "chars": 5778,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|nursing associate oncology haematology|the harley street clinic",
-   "posting_id": "gb-hca-uk-fcef8b2c82",
-   "id": "gb-hca-uk-fcef8b2c82",
-   "title": "Nursing Associate – Oncology & Haematology",
-   "employer": "HCA UK",
-   "city": "The Harley Street Clinic",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Harley-Street-Clinic/Nursing-Associate---Oncology---Haematology_0053537",
-   "posted": "2026-11-20",
-   "spec": "oncology",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_oncology",
-    "sk_medication"
-   ],
-   "chars": 5822,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|bank staff nurse chemotherapy day unit|the christie private care",
-   "posting_id": "gb-hca-uk-56d153f898",
-   "id": "gb-hca-uk-56d153f898",
-   "title": "Bank Staff Nurse – Chemotherapy Day Unit",
-   "employer": "HCA UK",
-   "city": "The Christie Private Care",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Christie-Private-Care/Staff-Nurse---Bank_0053742",
-   "posted": "2026-11-20",
-   "spec": "oncology",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "cl_oncology",
-    "sk_triage",
-    "sk_medication",
-    "soft_shift"
-   ],
-   "chars": 5577,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "GB|hca uk|nursing associate neuro rehabilitation|the wellington hospital",
-   "posting_id": "gb-hca-uk-bbc67d4d9e",
-   "id": "gb-hca-uk-bbc67d4d9e",
-   "title": "Nursing Associate – Neuro Rehabilitation",
-   "employer": "HCA UK",
-   "city": "The Wellington Hospital",
-   "url": "https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/The-Wellington-Hospital/Nursing-Associate---Neuro-Rehabilitation_0052244-1",
-   "posted": "2026-11-20",
-   "spec": "periop_other",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "reg_nmc_uk",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 5021,
    "text_source": "advert body",
    "cv_indexable": true
   },

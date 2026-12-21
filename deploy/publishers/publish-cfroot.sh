@@ -520,9 +520,46 @@ echo "   this is why a publish from now on always has something to carry: the ma
 # push_cv and the sitemap by the build on both hosts. Restoring cf-root's own committed copies before
 # staging is what keeps the publish from committing a path another writer owns - which the assertion
 # below then checks rather than assumes.
-for f in public/cv/sets.json public/cv/profile.json public/sitemap.xml; do
+# THE CARRY MUST REGENERATE WHAT SITS BESIDE WHAT IT CARRIES (21 December).
+#
+# cv/sets.json and cv/profile.json are descriptions of the req-*.json files next to them. This publish
+# carries main's newer req files into the root tree, and the build then derives both descriptions from
+# them. Restoring cf-root's committed copies after that put a description of yesterday's files beside
+# today's, and the cv-index-agrees gate below refused - correctly, six countries at once, twice in one
+# night. The restore exists so the publish does not commit a path another writer owns, and that reason
+# still holds when the carry moved nothing. When the carry DID move a requirement file, the description
+# has to move with it, or the commit ships a pair that disagrees with itself.
+cv_moved=$(git -C "$RT" status --porcelain -- 'public/cv/req-*.json' | wc -l | tr -d ' ')
+for f in public/sitemap.xml; do
   git -C "$RT" checkout -- "$f" >> "$LOG" 2>&1 || true
 done
+if [ "${cv_moved:-0}" -eq 0 ]; then
+  for f in public/cv/sets.json public/cv/profile.json; do
+    git -C "$RT" checkout -- "$f" >> "$LOG" 2>&1 || true
+  done
+else
+  echo "== cv: ${cv_moved} requirement file(s) moved in this publish, so the index and profile are taken from main - the writer that made them from those same files - instead of cf-root's committed copies, which describe the files cf-root had before this publish"
+  # main is the one writer of all three, in one commit; the build in this tree re-derives the index
+  # with a new built_at and so its bytes are not main's, which the collector-owned guard refuses.
+  # Taking main's carried blobs satisfies both: the guard sees main's bytes, and the gate sees an index
+  # that describes exactly the requirement files this commit carries.
+  # main holds these at cv/, the root tree holds them at public/cv/ - the same two roots the carry
+  # resolves between. Try both rather than assume one, and write to the place this tree serves from.
+  for _f in sets.json profile.json; do
+    _placed=0
+    for _src in "cv/$_f" "public/cv/$_f"; do
+      if git -C "$RT" show "refs/remotes/nursegulf-publish/main:$_src" > "$RT/public/cv/$_f" 2>>"$LOG"; then
+        _placed=1
+        echo "   cv/$_f taken from main's $_src" >> "$LOG"
+        break
+      fi
+    done
+    if [ "$_placed" != "1" ]; then
+      echo "STOPPED: the requirement files moved but main's cv/$_f could not be placed in the root tree, so the commit would carry a description of files it does not have. Nothing committed, nothing pushed." >&2
+      exit 1
+    fi
+  done
+fi
 git add -A >> "$LOG" 2>&1
 # The page a reader gets is the one the COMMIT carries, not the one our build produced: pages.dev is
 # built by Cloudflare from the commit, and the staging step above can put a different file in it than
