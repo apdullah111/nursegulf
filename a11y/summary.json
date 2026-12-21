@@ -1,5 +1,5 @@
 {
- "pagesAudited": 248,
+ "pagesAudited": 258,
  "pagesFailed": 0,
  "failed": [],
  "byImpact": {
@@ -14,9 +14,9 @@
    "pages": 0
   },
   "moderate": {
-   "violations": 12,
-   "nodes": 12,
-   "pages": 12
+   "violations": 15,
+   "nodes": 15,
+   "pages": 13
   },
   "minor": {
    "violations": 0,
@@ -34,9 +34,15 @@
     "cat.semantics",
     "best-practice"
    ],
-   "pages": 12,
-   "nodes": 12,
+   "pages": 13,
+   "nodes": 13,
    "sampleTargets": [
+    {
+     "url": "https://nursegulf.pages.dev/diplomas/",
+     "target": [
+      ".app > main"
+     ]
+    },
     {
      "url": "https://nursegulf.pages.dev/learn/adult/",
      "target": [
@@ -60,17 +66,67 @@
      "target": [
       ".recap-nav"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "landmark-main-is-top-level",
+   "impact": "moderate",
+   "help": "Main landmark should not be contained in another landmark",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-main-is-top-level?application=axeAPI",
+   "tags": [
+    "cat.semantics",
+    "best-practice"
+   ],
+   "pages": 1,
+   "nodes": 1,
+   "sampleTargets": [
     {
-     "url": "https://nursegulf.pages.dev/learn/management/",
+     "url": "https://nursegulf.pages.dev/diplomas/",
      "target": [
-      ".recap-nav"
+      "main > main"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "landmark-no-duplicate-main",
+   "impact": "moderate",
+   "help": "Document should not have more than one main landmark",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-main?application=axeAPI",
+   "tags": [
+    "cat.semantics",
+    "best-practice"
+   ],
+   "pages": 1,
+   "nodes": 1,
+   "sampleTargets": [
+    {
+     "url": "https://nursegulf.pages.dev/diplomas/",
+     "target": [
+      ".app > main"
      ]
     }
    ]
   }
  ],
  "worstPages": [
+  {
+   "url": "https://nursegulf.pages.dev/diplomas/",
+   "score": 6,
+   "counts": {
+    "moderate": 3
+   },
+   "rules": [
+    "landmark-main-is-top-level(1)",
+    "landmark-no-duplicate-main(1)",
+    "landmark-unique(1)"
+   ],
+   "title": "Professional diplomas · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
   {
    "url": "https://nursegulf.pages.dev/learn/adult/",
    "score": 2,
@@ -358,19 +414,25 @@
    "lang": "en",
    "h1Count": 1,
    "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/drugs/adenosine",
-   "score": 0,
-   "counts": {},
-   "rules": [],
-   "title": "Adenosine in SVT: the rapid push, the flush and the pause · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
   }
  ],
  "pages": [
+  {
+   "url": "https://nursegulf.pages.dev/diplomas/",
+   "score": 6,
+   "counts": {
+    "moderate": 3
+   },
+   "rules": [
+    "landmark-main-is-top-level(1)",
+    "landmark-no-duplicate-main(1)",
+    "landmark-unique(1)"
+   ],
+   "title": "Professional diplomas · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
   {
    "url": "https://nursegulf.pages.dev/learn/adult/",
    "score": 2,
@@ -2020,6 +2082,16 @@
    "status": 200
   },
   {
+   "url": "https://nursegulf.pages.dev/exam/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Start practising or take a timed mock exam · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
    "url": "https://nursegulf.pages.dev/forms/",
    "score": 0,
    "counts": {},
@@ -2765,6 +2837,86 @@
    "counts": {},
    "rules": [],
    "title": "Basic Care and Comfort practice questions · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/practice/collection/case_studies/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Clinical judgment case studies · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/practice/collection/case_studies_gulf/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Case study practice · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/practice/collection/community_health/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Community and public health · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/practice/collection/critical_care/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Critical care and ICU · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/practice/collection/fluids/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Fluids and electrolytes · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/practice/collection/maternal_focus/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Maternal and newborn · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/practice/collection/pharm_focus/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Pharmacology drills · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/practice/collection/prioritisation/",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Prioritisation and delegation · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200

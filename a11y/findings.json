@@ -1,9 +1,48 @@
 {
- "generated": "2026-12-21T15:10:21.036Z",
+ "generated": "2026-12-21T15:27:04.917Z",
  "base": "https://nursegulf.pages.dev",
  "viewport": "1280x800",
- "count": 12,
+ "count": 15,
  "nodes": [
+  {
+   "url": "https://nursegulf.pages.dev/diplomas/",
+   "rule": "landmark-main-is-top-level",
+   "impact": "moderate",
+   "target": [
+    "main > main"
+   ],
+   "html": "<main class=\"wrap\">",
+   "opacity": "1",
+   "reveal": null,
+   "revealOpacity": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/diplomas/",
+   "rule": "landmark-no-duplicate-main",
+   "impact": "moderate",
+   "target": [
+    ".app > main"
+   ],
+   "html": "<main class=\"wrap\">",
+   "opacity": "1",
+   "reveal": null,
+   "revealOpacity": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/diplomas/",
+   "rule": "landmark-unique",
+   "impact": "moderate",
+   "target": [
+    ".app > main"
+   ],
+   "html": "<main class=\"wrap\">",
+   "opacity": "1",
+   "reveal": null,
+   "revealOpacity": null,
+   "inIntro": false
+  },
   {
    "url": "https://nursegulf.pages.dev/learn/adult/",
    "rule": "landmark-unique",
