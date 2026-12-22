@@ -125,9 +125,13 @@ def verdict(pd, gh):
                          'that host publishes (%s)' % (h['host'], h.get('entry_path'), claimed[:16],
                                                        h.get('served_size'), h['bid'].get('built_at')))
         else:
+            # FULL HASHES ON THIS LINE, SIXTEEN ON THE OK LINE, and the difference is who reads which.
+            # The OK line is a heartbeat read at a glance; sixteen hex tells two bundles apart. This line
+            # is the one somebody will verify by hand against build-id.json, and a truncated hash makes
+            # that a copy-and-hope rather than a check.
             lines.append('SELF-CLAIM-FALSE %-9s %s publishes entry_sha256 %s but the bytes it serves '
                          'hash to %s (%s B). The host is serving a bundle it does not claim.'
-                         % (h['host'], h.get('entry_path'), claimed[:16], served[:16], h.get('served_size')))
+                         % (h['host'], h.get('entry_path'), claimed, served, h.get('served_size')))
             code = 1
     src_pd = pd['bid'].get('source_sha') or ''
     src_gh = gh['bid'].get('source_sha') or ''
@@ -135,7 +139,7 @@ def verdict(pd, gh):
         lines.append('SOURCE-AGREE    both hosts publish source_sha %s' % src_pd[:12])
     else:
         lines.append('SOURCE-DIFFERS  pages.dev publishes %s, github.io publishes %s - one host is '
-                     'serving a different source' % (src_pd[:12] or 'none', src_gh[:12] or 'none'))
+                     'serving a different source' % (src_pd or 'none', src_gh or 'none'))
         code = 1
     e_pd = (pd['bid'].get('entry_sha256') or '')
     e_gh = (gh['bid'].get('entry_sha256') or '')
