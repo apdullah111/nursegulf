@@ -70,7 +70,7 @@
       "paths": [
         ".github/workflows/forms-recheck.yml"
       ],
-      "sha256": "8e3d1e19a6000b47ccdcb4bc1ab1f8d1158200a50d497826dd23e6085405fdab",
+      "sha256": "7f914b34693cfcd245c9033933776b9d4b06bad6456703393cbbd4afe10e57af",
       "authoritative": "main",
       "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it."
     },
@@ -212,7 +212,7 @@
       "paths": [
         "forms/build.py"
       ],
-      "sha256": "976883682dd5d8770c0a23d6ef2d665fb76a579b23766259bc24710ca958b244",
+      "sha256": "7d65377a92518df5f9226bb22efdef555d78320832411878157dad7291262994",
       "authoritative": "main",
       "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
     },

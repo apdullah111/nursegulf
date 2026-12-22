@@ -96,6 +96,18 @@ jobs:
       # rows the mirror does not serve, so it is collector state and a builder's input at the same time.
       # Cached so a sweep's own state survives the runner, restored from the branch if the cache is
       # cold, and never tracked: the ignore rule and the two checks below keep it out of a commit.
+      # The collector's own per-document state, which is what carries first_seen from one run to
+      # the next. Nothing carried it before, so every runner started cold and one publisher refusal
+      # failed the whole sweep. A cache save is a post step and a failed job skips it, so this
+      # cannot be the only answer - the cold path has to finish a sweep on its own - but a run that
+      # does finish now leaves the next one a record.
+      - uses: actions/cache@v6
+        with:
+          path: forms/state.json
+          key: forms-state-${{ github.run_id }}
+          restore-keys: |
+            forms-state-
+
       - uses: actions/cache@v6
         with:
           path: documents/state.json
