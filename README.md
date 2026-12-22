@@ -44,3 +44,7 @@ The question to ask of any new step is not only what it writes, but which checks
 before this step runs - and if the answer is none, the step is unchecked rather than checked.
 `SUITES.md` says what each check asserts and never when it runs, so the order has to be read off the
 script list in `package.json` rather than remembered.
+
+A commit that changes a pinned file carries its pin in the same commit, and the pin is part of the
+change rather than a follow-up to it: `scripts/check-pin-same-commit.mjs` reads the commits on every
+push to source, and `scripts/check-mirror-copies.mjs` reads the tree before every build.
