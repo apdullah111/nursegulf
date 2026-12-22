@@ -70,7 +70,7 @@
       "paths": [
         ".github/workflows/forms-recheck.yml"
       ],
-      "sha256": "5dd5b409f67f1903d86e6530bf36b7035c6409994f68eeb80e2cf9d34f04c3f4",
+      "sha256": "b2d2283d6eadf31c81d0de19a9ec56fcc3d76f3897e5c5d2b90d2b6ee4bef10c",
       "authoritative": "main",
       "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it."
     },
