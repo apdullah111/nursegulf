@@ -1,5 +1,27 @@
 {
   "note": "One file that lives in more than one place, and the sha256 every copy must equal. The build refuses when a copy in this tree differs. A change to any copy updates this file in the same commit as the copies themselves. This is not a suggestion about which copy is right; the gate only refuses.",
+  "workflow_only_on": {
+    ".github/workflows/cv-rebuild.yml": {
+      "branch": "main",
+      "why": "it runs on workflow_run of 'jobs feed carry', which runs on main only, and builds cv/req-*.json from the job feed that lane writes to main"
+    },
+    ".github/workflows/floors.yml": {
+      "branch": "main",
+      "why": "it triggers on push to main and is the driver that starts the collectors by workflow_dispatch on main; a schedule event runs the default branch, and being that driver is its whole purpose"
+    },
+    ".github/workflows/jobs-carry.yml": {
+      "branch": "main",
+      "why": "it triggers on push to main of jobs/*, because the jobs lane writes those files to main and github.io serves main"
+    },
+    ".github/workflows/liveness.yml": {
+      "branch": "main",
+      "why": "its cron fires on the default branch and it reads state/liveness/* on main; a copy on source would never be the one that runs"
+    },
+    ".github/workflows/snle-dialog.yml": {
+      "branch": "source",
+      "why": "it builds and checks the Vite source tree - src/, vite.config.ts, tests/ - which exists only on source; there is nothing on main for it to build"
+    }
+  },
   "pairs": [
     {
       "name": "the served-tree audit",
