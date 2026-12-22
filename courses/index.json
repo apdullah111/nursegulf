@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T13:34:17+02:00",
+ "generated_at": "2026-12-22T14:06:46+02:00",
  "courses": [
   {
    "id": "unmc-npqic-obstetric-hemorrhage-beyond-atony",
@@ -5096,7 +5096,7 @@
  ],
  "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit.",
  "verification": {
-  "at": "2026-12-22T13:34:17+02:00",
+  "at": "2026-12-22T14:06:46+02:00",
   "rows": 122,
   "ok": 103,
   "blocked": 14,
@@ -5162,7 +5162,7 @@
   ]
  },
  "needs_review": {
-  "at": "2026-12-22T13:34:17+02:00",
+  "at": "2026-12-22T14:06:46+02:00",
   "gone": [],
   "unreachable": [],
   "login_walled": [
