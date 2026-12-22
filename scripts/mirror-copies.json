@@ -194,7 +194,7 @@
       "paths": [
         "scripts/site.mjs"
       ],
-      "sha256": "b0d089c18be50883e3f628db11d5bb228a473609032f12cb9e0cbf9fbe648242",
+      "sha256": "d1fe7a76620db6e49b4707390fa3352865e5c831aeb2b6ac94eee8aa9dcfdf62",
       "authoritative": "source",
       "authoritative_why": "Every canonical link, JSON-LD @id and sitemap entry is built from these constants. main now carries a copy because the forms step there injects the same graph the build does, and a second definition of the site's address is exactly the defect this pin exists to prevent."
     }
