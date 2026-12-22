@@ -141,7 +141,12 @@ export function appRouteBlock(id: string): string | null {
   if (id === 'events') return staticNav('events') + renderToStaticMarkup(<Courses part="events" onPart={() => {}} />);
   /* /diplomas/ carries its own copy in the served HTML: the page is one honest paragraph, and a
      crawler that cannot run JavaScript is exactly who it is written for. */
-  if (id === 'diplomas') return staticNav('diplomas') + renderToStaticMarkup(<Diplomas />);
+  /* THE SERVED DOCUMENT KEEPS ITS LANDMARK. <Diplomas /> is a div, not a main, because the app
+     shell already wraps every route body in <main className="wrap"> - a main inside a main was
+     the axe finding on this page. The static document has no app shell, so without this wrapper
+     it would ship with no main landmark at all and every word on it would fall outside a region.
+     Static and hydrated now have the same shape: one main, and the page's own div inside it. */
+  if (id === 'diplomas') return staticNav('diplomas') + '<main className="wrap">' + renderToStaticMarkup(<Diplomas />) + '</main>';
   return null;
 }
 
@@ -169,7 +174,12 @@ function routeBody(id: string, summary?: any): string | null {
   if (id === 'courses' || id === 'events') {
     return staticNav(id) + renderToStaticMarkup(<Courses part={id as any} onPart={noop} />);
   }
-  if (id === 'diplomas') return staticNav('diplomas') + renderToStaticMarkup(<Diplomas />);
+  /* THE SERVED DOCUMENT KEEPS ITS LANDMARK. <Diplomas /> is a div, not a main, because the app
+     shell already wraps every route body in <main className="wrap"> - a main inside a main was
+     the axe finding on this page. The static document has no app shell, so without this wrapper
+     it would ship with no main landmark at all and every word on it would fall outside a region.
+     Static and hydrated now have the same shape: one main, and the page's own div inside it. */
+  if (id === 'diplomas') return staticNav('diplomas') + '<main className="wrap">' + renderToStaticMarkup(<Diplomas />) + '</main>';
   if (FEED_PAGES[id]) {
     return staticNav(id) + renderToStaticMarkup(
       <main className="wrap">

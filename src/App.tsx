@@ -1946,7 +1946,10 @@ function Recap({ bank, track, sectionId, go, store }: any) {
         {/* Every sibling on this screen, because the served block carries that nav and the app did
             not: a reader with scripts on had no way from one section to the next except back through
             Study, and "Management and leadership" was reachable from the HTML but not the DOM. */}
-        <nav className="recap-nav" aria-label="Sections">
+        {/* "Sections" is the footer's nav name (SiteFooter.tsx), and two landmarks with one accessible
+            name cannot be told apart in a screen reader's landmark list. This nav is the study
+            sections of one track, so it says so. */}
+        <nav className="recap-nav" aria-label="Study sections">
           <button className="back" onClick={() => go('learn')}><IconArrowLeft size={16} /> All sections</button>
           {trackSections(track).map((s: SectionMeta) => (
             <button

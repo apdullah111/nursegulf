@@ -12,7 +12,12 @@ const BASE = (import.meta as any).env?.BASE_URL || '/';
 
 export function Diplomas() {
   return (
-    <main className="wrap">
+    /* A <div>, not a <main>: the app shell already wraps every route body in <main className="wrap">
+       (App.tsx), so this page was rendering a main inside a main. axe reported it as
+       landmark-main-is-top-level plus landmark-no-duplicate-main on /diplomas/ and on nothing else,
+       which is the signature of a second main rather than a missing one. The class is what carries
+       the layout, so the element name changes and the page does not. */
+    <div className="wrap">
       <h1>Professional diplomas</h1>
       <p className="sub">There are no free ones here yet, and that is deliberate.</p>
       <p>
@@ -30,6 +35,6 @@ export function Diplomas() {
       <p>
         If you find a diploma that is free from the body that awards it, send it to us and it goes up.
       </p>
-    </main>
+    </div>
   );
 }
