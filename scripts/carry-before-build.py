@@ -64,6 +64,11 @@ MAPPED_PREFIX = ('cv/req-', 'public/cv/req-')
 # to the path the build reads makes the tag and the served feed the same bytes by construction.
 MAPPED = [
     ('courses/index.json', 'public/courses/index.json'),
+    # The same defect one directory over, found on the 22 December refresh: the build reads
+    # public/scholarships/index.json for the page, main's patched feed (44 entries, with the DAAD
+    # record in unwatchable_sources) sat in the root copy, and the tree's tracked public copy was
+    # still the 43-entry file from before the patch. The page would have published without it.
+    ('scholarships/index.json', 'public/scholarships/index.json'),
 ]
 
 
