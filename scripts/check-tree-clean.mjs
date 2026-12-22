@@ -10,6 +10,14 @@
  * instead of a confusing failure ten minutes in. It is the second time in three days that tree state
  * rather than content defeated a gate.
  *
+ * WHERE IT RUNS, AND THE RULE THAT DECIDES THAT. The precondition runs before anything writes:
+ * the top of the build, before carry-before-build.py touches a tracked file, and the start of the
+ * publisher, before its own carry. If it ever has to run after a write, it allows exactly the paths
+ * that writer recorded - deploy/build-inputs.json for the carry, nothing else - and refuses
+ * everything else. Without that rule the next person puts it somewhere sensible-looking, between a
+ * carry and a stage, and it refuses every publish; that is why it is written here rather than in a
+ * commit message.
+ *
  * What counts as dirty: a tracked file with uncommitted changes, or a staged change, in the tree that
  * is about to be built or served. Untracked files are reported separately and are not fatal - a build
  * leaves them by design (node_modules, dist), and refusing on those would make the check useless.
