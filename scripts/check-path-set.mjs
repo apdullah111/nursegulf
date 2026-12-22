@@ -50,7 +50,7 @@ const PUBLISHED_BY_DECISION = new Map([
   ['package-lock.json', 'must stay tracked to build; it reveals dependencies, which is not a secret'],
   ['build-id.json', "the served build's own identifier, read by the canaries, the deploy lane and the site manager; a mirror that cannot name its build is worse than one that publishes its sha"],
   ['jobs/desc/', 'runtime data the job board fetches - the bundle builds "/jobs/desc/" + id, so a per-file match cannot see it'],
-  ['jobs/country-requirements/', "the jobs collector's source data for twelve countries. Nothing in the repository names the directory, but the collector writes these files and untracking them would break it rather than hide them: named as a leak, kept, and the site manager can rule otherwise"],
+  ['jobs/country-requirements/', "WHAT THESE FILES ARE, not what moving them would cost: country licensing requirements and the rules for reading them - public regulator facts about how each country licenses a nurse, plus RULES.md and the script that applies them, 115 KB. Not state, not third-party bulk, not machinery: closer to content than to a leak, and the sort of thing the site could publish on purpose as a country-requirements page. If it becomes a page it stops being a leak and becomes content, which is a content decision. A file landing there that is not a regulator fact - a credential, someone's note, a scraped body - changes this ruling immediately"],
   ['linkhealth/check.py', 'the link checker itself; the state is untracked, the tool stays, because a tool in the repository is the record of how the state was produced'],
   ['linkhealth/test_check.py', 'the link checker test'],
   ['linkhealth/README.md', 'the link checker notes'],
