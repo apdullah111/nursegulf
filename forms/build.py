@@ -568,6 +568,28 @@ def notice_transition(prev, r, vts, ts, day, n):
     return events
 
 
+def load_manifest_base():
+    """The manifest this sweep diffs against, and which state it was in.
+
+    Returns (manifest, state) where state is:
+      'present'  a manifest with documents in it - the normal case, restored from the actions cache
+                 or carried in by the publish
+      'empty'    the file exists but carries no documents, which is a full re-diff wearing the
+                 clothes of a manifest
+      'absent'   no file at all - a cold cache, or a first run
+    The distinction is the point: a sweep that diffs against nothing and a sweep that finds nothing
+    changed produce the same count, and only one of them is a measurement. Whoever reads the record
+    needs to know which one they are looking at.
+    """
+    doc = load_json(MANIFEST, None)
+    if not isinstance(doc, dict):
+        return {}, 'absent'
+    docs = doc.get('documents')
+    if not isinstance(docs, list) or not docs:
+        return doc, 'empty'
+    return doc, 'present'
+
+
 def sweep_stamp(probe, prev_manifest):
     """What the page prints as "last sweep", and which producer that value came from.
 
@@ -626,8 +648,26 @@ def stage_emit():
     vts = probe.get('at') or ts
     # What the page prints as "last sweep", and which producer wrote it: a probe this run, or the
     # sweep the manifest already in this tree records. Nothing else - see sweep_stamp().
-    prev = load_json(MANIFEST, {})
+    prev, base_state = load_manifest_base()
+    base_rows = len(prev.get('documents') or [])
+    base_probe_at = prev.get('probe_at') or None
     probe_at, probe_source = sweep_stamp(probe, prev)
+    # A DIFF BASE THAT IS MISSING IS NOT A DIFF THAT IS EMPTY. The manifest is the record a sweep
+    # compares against; it is restored from the actions cache before this runs, and a cache can be
+    # evicted. When it is absent every row is compared against nothing, which is a full re-diff, not
+    # "nothing changed" - and the two look identical in a count. So the state is named in the record
+    # this run writes and printed on the way, and a cold base is visible in the output rather than
+    # inferred from a number that happens to look quiet.
+    if base_state == 'absent':
+        print('forms: diff base ABSENT - no manifest in the tree and none restored from cache. This run '
+              'compares every row against nothing and reports the whole set as it now stands; it is not '
+              'a "nothing changed" sweep.', file=sys.stderr)
+    elif base_state == 'empty':
+        print('forms: diff base EMPTY - the manifest is present but carries no documents. Same '
+              'consequence as absent: this run is a full re-diff.', file=sys.stderr)
+    else:
+        print(f'forms: diff base present, {base_rows} row(s), sweep {base_probe_at or "unnamed"}',
+              file=sys.stderr)
     # Refuse rather than print an old date. A tree whose collector state is a week old should fail
     # its build: the carry puts main's manifest in the tree before the build, so a healthy tree
     # never reaches this, and a tree that does is one whose page would have lied to a reader.
@@ -825,6 +865,7 @@ def stage_emit():
 
     manifest = dict(
         generated_at=ts,
+        diff_base=dict(state=base_state, rows=base_rows, probe_at=base_probe_at),
         probe_at=probe_at,
         probe_source=probe_source,
         policy=dict(recheck_hours=5, confirm_sweeps=CONFIRM_SWEEPS,
