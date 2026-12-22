@@ -83,9 +83,27 @@ for (const [path, { roles }] of rows) {
     else if (plainMirror && !shas.has(path)) fail(`${path}: mirror role, but its mirror-copies entry carries no sha`);
   }
 }
-for (const p of mirrorPaths) {
-  if (!rows.has(p)) fail(`${p}: in scripts/mirror-copies.json, but no row in ${FILE}`);
+// THE MIRROR ROW IS DERIVED FROM THE PIN, NOT WRITTEN BESIDE IT.
+// On 22 December this check refused the build twice in five hours for the same thing: a path was
+// pinned in scripts/mirror-copies.json and the row here was forgotten - dispatch-smoke.mjs, then
+// site.mjs. A rule that says "when you pin a file, also remember to add a row in another file" is a
+// rule that gets broken by whoever is tired next, and it was broken twice by the same careful lane.
+// The pair already carries the two facts the row adds: which side wins (`authoritative`) and that the
+// copies must be identical. So a pinned path with no row is no longer an error - the row is derived
+// here. A row that is present is left exactly as written, because a pair carries ONE direction for all
+// its paths and a pair whose paths are owned by different sides cannot say so - comparing them would
+// invent a contradiction rather than find one. carry and protect rows are untouched too: they describe
+// paths that are not identical copies, and only a person can say what a publish should do with one.
+let derived = 0;
+for (const pair of mirror.pairs) {
+  const direction = pair.authoritative === 'main' ? 'main' : 'source';
+  const role = pair.intentional ? 'mirror:intentional' : 'mirror';
+  for (const path of pair.paths) {
+    const row = rows.get(path);
+    if (!row) { rows.set(path, { direction, roles: [role], derived: true }); derived += 1; }
+  }
 }
+if (derived) console.log(`ownership: ${derived} mirror row(s) derived from scripts/mirror-copies.json`);
 
 // Existence on the declared side. The local tree is one side; the other is read through git, and when
 // that ref is not present the check says so rather than passing quietly - a skipped test that prints
