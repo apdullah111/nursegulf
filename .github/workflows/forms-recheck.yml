@@ -371,8 +371,9 @@ jobs:
             # ci.py belong to source, which is why the publisher's documents carry excludes them the
             # same way. Carrying state.json here would put the collector's bookkeeping in a served tree
             # and let a later run read it back as if it were its own.
-            rsync -a --exclude='*.py' --exclude='state.json' --exclude='log.jsonl' --exclude='manifest.json' \
-                  --exclude='.gitignore' --exclude='RUNBOOK.md' forms/ "/tmp/carry-$branch/forms/"
+            rsync -a --exclude='*.py' --exclude='cache/' --exclude='state.json' --exclude='log.jsonl' \
+                  --exclude='manifest.json' --exclude='.gitignore' --exclude='RUNBOOK.md' \
+                  forms/ "/tmp/carry-$branch/forms/"
             # BOTH BRANCHES SERVE public/forms/, SO BOTH COPIES ARE WRITTEN. Until 22 December this
             # wrote public/forms/ for source only, on the belief that cf-root's build reads forms/ at
             # the root. It does not. That day's pages.dev deploy built from the carry commit itself -
@@ -381,8 +382,17 @@ jobs:
             # a publish had ever written. The canonical host read 07:48 while the mirror read 14:33.
             # The documents carry already writes both copies; this now matches it.
             mkdir -p "/tmp/carry-$branch/public/forms"
-            rsync -a --exclude='*.py' --exclude='state.json' --exclude='log.jsonl' --exclude='manifest.json' \
-                  --exclude='.gitignore' --exclude='RUNBOOK.md' forms/ "/tmp/carry-$branch/public/forms/"
+            # THE CACHE IS NOT OUTPUT, AND ON 22 DECEMBER IT WAS BEING PUBLISHED. This rsync without
+            # --exclude='cache/' put build.py's per-form etags and probe blobs into public/forms/ on
+            # cf-root, and vite copies public/ into dist: /forms/cache/probe.json answered 200 at
+            # 39,643 bytes, one b.* blob at 5,405,033, and the branch tracked 456 of them, 197.5 MB.
+            # documents' carry has excluded cache/ since it was written; this one does now, for the
+            # same reason - it is the collector's working state, read from the working tree during a
+            # sweep and never from the branch. Removing the copies already on cf-root is a separate
+            # change with its own emit-equivalence proof, not a side effect of this line.
+            rsync -a --exclude='*.py' --exclude='cache/' --exclude='state.json' --exclude='log.jsonl' \
+                  --exclude='manifest.json' --exclude='.gitignore' --exclude='RUNBOOK.md' \
+                  forms/ "/tmp/carry-$branch/public/forms/"
             # THE MANIFEST IS BUILD INPUT ON cf-root, AND IT IS THE ONE FILE THE EXCLUSION ABOVE
             # CANNOT AFFORD TO FREEZE THERE. build.py's sweep_stamp reads the manifest already in the
             # tree before it falls back to sweep.json, on the premise its own comment states - "the
