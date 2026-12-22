@@ -42,6 +42,51 @@ GONE = {404, 410}
 # network day rather than as news about the feed.
 MIN_REACHED_RATIO = 0.6
 
+# ENGLISH ONLY, READ FROM THE ROW'S OWN FIELD. The site is English-only by the owner's rule
+# (8 December), and "we could not tell" is not English: a row that declares no language, or any
+# language other than English, comes off the feed here rather than on the page. Every row also
+# carries card_language for the card's own wording, and a row that declares English in one field
+# and another language in the other is not English either, so both are read.
+#
+# The drop is logged with the provider and the language it declared, every time, because the next
+# non-English source has to arrive as a number in this sweep's log and the step summary, not as
+# Devanagari on a nurse's listing. Nothing is dropped silently: the count and each provider's
+# share are printed, and the rows themselves are recorded in the feed's language_filter block so
+# a later reader can see what left and why.
+ENGLISH = "English"
+
+
+def english_only(rows):
+    kept, dropped = [], []
+    for row in rows:
+        declared = []
+        for field in ("language", "card_language"):
+            if field in row:
+                declared.append((field, str(row.get(field) or "").strip()))
+        if declared and all(value.lower() == ENGLISH.lower() for _, value in declared):
+            kept.append(row)
+        else:
+            dropped.append({
+                "id": row.get("id"),
+                "provider": row.get("provider"),
+                "declared": {f: v for f, v in declared} or None,
+            })
+    return kept, dropped
+
+
+def report_dropped(dropped, where="courses"):
+    if not dropped:
+        print(f"{where}: every row declares English; nothing dropped")
+        return
+    by = {}
+    for row in dropped:
+        lang = ", ".join(sorted(v or "not declared" for v in (row["declared"] or {}).values())) \
+            if row["declared"] else "not declared"
+        by[(row["provider"], lang)] = by.get((row["provider"], lang), 0) + 1
+    for (provider, lang), n in sorted(by.items(), key=lambda kv: (-kv[1], str(kv[0]))):
+        print(f"{where}: dropped {n} row(s) from {provider} - language {lang}")
+    print(f"{where}: dropped {len(dropped)} non-English row(s) in total")
+
 
 def probe(url, timeout):
     req = urllib.request.Request(url, headers={
@@ -69,9 +114,33 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="only probe the first N rows (testing)")
     ap.add_argument("--delay", type=float, default=0.3, help="seconds between requests")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--filter-only", action="store_true",
+                    help="apply the English-only rule to the feed and write it; no network")
     args = ap.parse_args()
 
     feed = json.load(open(args.file, encoding="utf-8"))
+    now = datetime.now(ZoneInfo("Africa/Cairo")).replace(microsecond=0).isoformat()
+    kept, dropped = english_only(feed["courses"])
+    report_dropped(dropped)
+    feed["courses"] = kept
+
+    if args.filter_only:
+        if not dropped:
+            print("--filter-only: nothing to drop; nothing written.")
+            return 0
+        feed["generated_at"] = now
+        feed["written_by"] = "scripts/courses_refresh.py --filter-only (English-only rule)"
+        feed["language_filter"] = {
+            "at": now,
+            "rule": "a row stays only when every language field it declares is English",
+            "dropped": dropped,
+        }
+        with open(args.file, "w", encoding="utf-8") as f:
+            json.dump(feed, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        print(f"wrote {args.file}: {len(feed['courses'])} rows, generated_at {now}")
+        return 0
+
     rows = feed["courses"]
     if args.limit:
         rows = rows[: args.limit]
@@ -89,7 +158,6 @@ def main():
         time.sleep(args.delay)
 
     reached = counts["ok"] + counts["blocked"]
-    now = datetime.now(ZoneInfo("Africa/Cairo")).replace(microsecond=0).isoformat()
     summary = {
         "at": now,
         "rows": len(rows),
@@ -115,6 +183,12 @@ def main():
     feed["generated_at"] = now
     feed["written_by"] = "feeds-refresh.yml (refresh-courses job)"
     feed["verification"] = summary
+    if dropped:
+        feed["language_filter"] = {
+            "at": now,
+            "rule": "a row stays only when every language field it declares is English",
+            "dropped": dropped,
+        }
     if gone or unreachable:
         feed["needs_review"] = {"at": now, "gone": gone, "unreachable": unreachable}
     else:
