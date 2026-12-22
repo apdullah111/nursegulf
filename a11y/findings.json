@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-22T08:43:02.924Z",
+ "generated": "2026-12-22T08:45:39.615Z",
  "base": "https://nursegulf.pages.dev",
  "viewport": "1280x800",
- "count": 14,
+ "count": 15,
  "nodes": [
   {
    "url": "https://nursegulf.pages.dev/diplomas/",
@@ -97,6 +97,19 @@
   },
   {
    "url": "https://nursegulf.pages.dev/learn/management/",
+   "rule": "landmark-unique",
+   "impact": "moderate",
+   "target": [
+    ".recap-nav"
+   ],
+   "html": "<nav class=\"recap-nav\" aria-label=\"Sections\">",
+   "opacity": "1",
+   "reveal": null,
+   "revealOpacity": null,
+   "inIntro": false
+  },
+  {
+   "url": "https://nursegulf.pages.dev/learn/management_of_care/",
    "rule": "landmark-unique",
    "impact": "moderate",
    "target": [
