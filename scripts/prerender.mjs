@@ -662,18 +662,11 @@ await import('./exclude-retired.mjs');
    screen. */
 {
   const assetsDir = path.join(DIST, 'assets');
-  /* A STYLESHEET THIS BUILD DID NOT EMIT IS NOT THIS PAGE'S STYLESHEET. cf-root keeps the previous
-     build's chunks in assets-prev/ so a cached page's hashed URLs keep resolving, and the build puts
-     them beside the new ones - where the derivation below sees TWO Interview sheets with the same
-     class names and links both. That is the 22 December defect on pages.dev: 61 /interview/ pages
-     carrying a second, 11,938-byte Interview sheet this build never emitted, found by
-     scripts/check-head-signature.mjs. The exclusion is by NAME against assets-prev, which is the
-     build's own record of what it did not emit - not a guess at how many sheets are too many. */
-  const prevDir = path.join(DIST, '..', 'assets-prev');
-  let previous = new Set();
-  try { previous = new Set(fs.readdirSync(prevDir)); } catch { /* no previous build in this tree */ }
+  /* cf-root keeps the previous build's chunks in assets-prev/ so a cached page's hashed URLs keep
+     resolving, and the build puts them beside the new ones - which is why a page can see two route
+     sheets, and why the choice below is by match rather than by presence. */
   const routeCss = fs.readdirSync(assetsDir)
-    .filter((f) => f.endsWith('.css') && !f.startsWith('index-') && !previous.has(f))
+    .filter((f) => f.endsWith('.css') && !f.startsWith('index-'))
     .map((f) => {
       const css = fs.readFileSync(path.join(assetsDir, f), 'utf8');
       const classes = new Set();
@@ -711,7 +704,15 @@ await import('./exclude-retired.mjs');
     const scored = routeCss
       .map((r) => ({ file: r.file, hit: [...r.classes].filter((c) => used.has(c)).length }))
       .sort((a, b) => b.hit - a.hit);
-    const need = scored.filter((r) => r.hit >= 5);
+    /* THE PAGE'S OWN STYLESHEET IS THE ONE THAT MATCHES MOST OF ITS CLASSES - one sheet, the best
+       match, not every candidate that clears a bar. Linking every candidate was the defect: cf-root
+       keeps the previous build's chunks in assets-prev/ beside the new ones, so /interview/ had two
+       Interview sheets to choose from (15 of the page's classes on the current one, 14 on the stale
+       one) and linked both - 61 pages carrying a second, 11,938-byte sheet this build never emitted.
+       Excluding assets-prev names instead was tried and was wrong in the other direction: a chunk
+       whose content did not change keeps its hash, so /books lost its own sheet because the file was
+       in both places. The best match needs neither a list nor a guess - the page decides. */
+    const need = scored.filter((r) => r.hit >= 5).slice(0, 1);
     if (!need.length) continue;
     const links = need.map((r) => '<link rel="stylesheet" crossorigin href="' + BASE + 'assets/' + r.file + '">').join('\n  ');
     /* THIS STEP OWNS THE ROUTE-STYLESHEET LINKS IN THE HEAD, SO IT REPLACES THEM RATHER THAN ADDING
