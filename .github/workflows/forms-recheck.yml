@@ -238,32 +238,73 @@ jobs:
           set -euo pipefail
           git config user.name "nursegulf forms bot"
           git config user.email "forms-bot@users.noreply.github.com"
-          log_start="$(cat /tmp/log-start.txt)"
-          if [ "${{ steps.diff.outputs.reason }}" = "refresh" ]; then
-            python3 forms/ci.py message forms/log.jsonl "$log_start" refresh > /tmp/msg.txt
-          else
-            python3 forms/ci.py message forms/log.jsonl "$log_start" > /tmp/msg.txt
+          # EVERY COMMAND NAMES ITS OWN FAILURE. On 22 December this step failed twice at 14:01Z,
+          # instantly, and the run page carried one line - "Process completed with exit code 1" -
+          # while the reason sat in a log that needs a token nobody here has. Same treatment as the
+          # restore step above: a header ::error:: line plus at most six lines of the command's own
+          # output, because GitHub keeps about ten annotations per step and the eleventh is dropped.
+          if ! log_start=$(cat /tmp/log-start.txt 2>&1); then
+            echo "::error::the sweep's log-start marker is missing; the step before this one writes it"
+            printf '%s\n' "$log_start" | tail -n 6 | while IFS= read -r line; do echo "::error::log-start: $line"; done
+            exit 1
           fi
+          if [ "${{ steps.diff.outputs.reason }}" = "refresh" ]; then
+            if ! msg_out=$(python3 forms/ci.py message forms/log.jsonl "$log_start" refresh 2>&1); then
+              echo "::error::could not build the commit message from forms/log.jsonl (refresh sweep)"
+              printf '%s\n' "$msg_out" | tail -n 6 | while IFS= read -r line; do echo "::error::message: $line"; done
+              exit 1
+            fi
+          else
+            if ! msg_out=$(python3 forms/ci.py message forms/log.jsonl "$log_start" 2>&1); then
+              echo "::error::could not build the commit message from forms/log.jsonl"
+              printf '%s\n' "$msg_out" | tail -n 6 | while IFS= read -r line; do echo "::error::message: $line"; done
+              exit 1
+            fi
+          fi
+          printf '%s\n' "$msg_out" > /tmp/msg.txt
           cat /tmp/msg.txt
-          git add forms/ ':(exclude)forms/state.json' ':(exclude)forms/log.jsonl' ':(exclude)forms/manifest.json'
+          if ! add_out=$(git add -A -- forms/ 2>&1); then
+            echo "::error::could not stage forms/ for the sweep commit"
+            printf '%s\n' "$add_out" | tail -n 6 | while IFS= read -r line; do echo "::error::git add: $line"; done
+            exit 1
+          fi
+          # THE COLLECTOR'S OWN FILES STAY OUT BY CHECK, NOT BY HOPING. This used to name them as
+          # exclude pathspecs, and git refuses that whole add with "The following paths are ignored"
+          # whenever they are present - which is every run, because the build writes them. That
+          # refusal is what killed this step instantly at 14:01Z and said nothing a reader could
+          # reach. Ignored files cannot be staged by `git add` at all, so the exclusion is enforced
+          # here instead, and it fails loudly if the ignore rule itself has gone missing.
+          if staged_ignored=$(git diff --cached --name-only | grep -E '^forms/(state\.json|log\.jsonl|manifest\.json)$'); then
+            echo "::error::a collector file that must never be published was staged for this commit"
+            printf '%s\n' "$staged_ignored" | while IFS= read -r line; do echo "::error::staged: $line"; done
+            exit 1
+          fi
           if git diff --cached --quiet; then
             echo "Nothing staged under forms/; not committing."
             exit 0
           fi
-          git commit -F /tmp/msg.txt
+          if ! commit_out=$(git commit -F /tmp/msg.txt 2>&1); then
+            echo "::error::could not commit the sweep"
+            printf '%s\n' "$commit_out" | tail -n 6 | while IFS= read -r line; do echo "::error::git commit: $line"; done
+            exit 1
+          fi
+          printf '%s\n' "$commit_out"
+          push_out=""
           for attempt in 1 2 3; do
-            if git pull --rebase --autostash origin main; then
-              if git push origin HEAD:main; then
+            if pull_out=$(git pull --rebase --autostash origin main 2>&1); then
+              if push_out=$(git push origin HEAD:main 2>&1); then
                 echo "Pushed on attempt $attempt."
                 exit 0
               fi
+            else
+              push_out="$pull_out"
             fi
             echo "Attempt $attempt did not push; retrying."
             sleep $((attempt * 10))
           done
-          echo "Could not push after three attempts." >&2
+          echo "::error::could not push the sweep to main after three attempts"
+          printf '%s\n' "$push_out" | tail -n 6 | while IFS= read -r line; do echo "::error::push: $line"; done
           exit 1
-
       # The liveness stamp, last step on purpose: it is written after the work and after the content
       # commit, on every successful run including one that changed nothing, because the heartbeat is
       # its own reason to commit. Its time is the provider's run timestamp, never the runner's clock;
