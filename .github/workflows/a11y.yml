@@ -85,6 +85,15 @@ jobs:
           set -euo pipefail
           node scripts/a11y-check.mjs --base "$BASE" --merge --out a11y-out
         continue-on-error: true
+      # THE HEAD-SIGNATURE CHECK LIVES IN THE DAILY WIDER PASS, not in a morning like 22 December.
+      # That day it was written because two hosts' /interview/ pages disagreed, and it found the defect
+      # on its first run - then caught its own fix's regression (/books/ losing its route stylesheet)
+      # minutes later. Neither would have been visible without comparing all 258 routes on both hosts,
+      # so it runs here, daily, beside the audit. It fails the run rather than warning: a page carrying
+      # a different set of stylesheets from its twin is a rendering difference, and a warning about one
+      # would be read as noise within a week.
+      - name: the head of every route, on both hosts
+        run: node scripts/check-head-signature.mjs
       - name: record the numbers
         env:
           GH_TOKEN: ${{ github.token }}   # a push made with this token starts no workflow; the dispatch below is what covers the commit it pushes
