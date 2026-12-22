@@ -78,6 +78,17 @@ Every transition is appended to `log.jsonl` and the last 24 appear on the page u
   between two things needs a third, independent reference, and for a served stamp that reference is
   the clock.
 
+- **An exclude pathspec arms itself the day the file becomes ignored.** The commit step used to
+  stage with `git add forms/ ':(exclude)forms/state.json' ':(exclude)forms/log.jsonl'
+  ':(exclude)forms/manifest.json'`. git refuses that whole add - "The following paths are ignored by
+  one of your .gitignore files" - for any excluded path that is ignored, and a tracked path is never
+  ignored. All three were tracked until 428b17fe9 on 22 December 08:44Z stopped publishing the
+  collector's state; the identical command exits 0 at 07:47Z's head f8fd073 and exits 1 at
+  71af46bb, which is why every sweep after 08:44 died at the commit step and the last success is
+  07:47. The add now stages with `git add -A` and refuses afterwards if any of the three is staged,
+  which also catches the ignore rule itself going missing. Proved both ways in a clone, not reasoned
+  about: same command, same pathspecs, one tracked set and one ignored set.
+
 ## Publishing
 
     git pull --rebase origin main
