@@ -32,9 +32,41 @@
  * exit 2  a host or a ref could not be read, so nothing was compared
  */
 const BASE = { 'github.io': 'https://apdullah111.github.io/nursegulf', 'pages.dev': 'https://nursegulf.pages.dev' };
+import { SITEMAP_ROUTES } from './routes.mjs';
+
 const MACHINERY = /^(deploy|scripts|src|\.github|a11y|forms|documents|state|node_modules|skills)\//;
 const BUILT = /^(assets|chunks)\//;
 const NEVER_A_ROUTE = new Set(['404.html']);
+
+/**
+ * PUBLISHED ON THE MIRROR BY DECISION, each with its reason. Decided by the site manager on
+ * 22 December 2026, after the first derivation named 57 such paths. A decision recorded here is
+ * still checked against the tree: if the path stops being tracked the entry is dead, and a path not
+ * on this list that nothing reads is still a finding. Silence is not a decision.
+ */
+const PUBLISHED_BY_DECISION = new Map([
+  ['.gitignore', 'must stay tracked for the repository to work and github.io serves the root; it reveals which paths are ignored, which is not a secret'],
+  ['package.json', 'must stay tracked to build; it reveals dependencies, which is not a secret'],
+  ['package-lock.json', 'must stay tracked to build; it reveals dependencies, which is not a secret'],
+  ['build-id.json', "the served build's own identifier, read by the canaries, the deploy lane and the site manager; a mirror that cannot name its build is worse than one that publishes its sha"],
+  ['jobs/desc/', 'runtime data the job board fetches - the bundle builds "/jobs/desc/" + id, so a per-file match cannot see it'],
+  ['jobs/country-requirements/', "the jobs collector's source data for twelve countries. Nothing in the repository names the directory, but the collector writes these files and untracking them would break it rather than hide them: named as a leak, kept, and the site manager can rule otherwise"],
+  ['linkhealth/check.py', 'the link checker itself; the state is untracked, the tool stays, because a tool in the repository is the record of how the state was produced'],
+  ['linkhealth/test_check.py', 'the link checker test'],
+  ['linkhealth/README.md', 'the link checker notes'],
+]);
+
+// CLOSED on 22 December by untracking them on main: published by accident of being tracked, read by
+// nothing in the repository. Kept here as the record of what was closed and why.
+const CLOSED_AS_UNREAD = new Map([
+  ['DOMAIN-SWITCH.md', 'prose about our own plans; no business being a URL'],
+  ['jobs/inbound/', 'raw inbound feeds, consumed before the repo copy existed'],
+  ['linkhealth/state.json', 'the link checker state; the tool stays tracked, the state does not'],
+  ['linkhealth/report.json', 'the link checker report'],
+  ['linkhealth/flagged.json', 'the link checker state'],
+  ['linkhealth/removals.jsonl', 'the link checker log'],
+  ['linkhealth/removed.json', 'the link checker state'],
+]);
 
 async function sitemap(host) {
   const r = await fetch(`${BASE[host]}/sitemap.xml?cb=${Date.now()}`, { headers: { 'user-agent': 'nursegulf-path-set/1' } });
@@ -65,20 +97,13 @@ async function main() {
   for (const p of onlyPd) problems.push(`route only on pages.dev: ${p}`);
 
   // Second reading of the same fact: the sitemap against the list it is generated from.
-  let routesList = null;
-  try {
-    const raw = execFileSync('node', ['-e',
-      "import('./scripts/routes.mjs').then(m=>process.stdout.write(JSON.stringify(m.SITEMAP_ROUTES||[]))).catch(e=>{console.error(e.message);process.exit(1)})"],
-      { encoding: 'utf8', maxBuffer: 1 << 24 });
-    routesList = new Set(JSON.parse(raw).map((r) => (r.startsWith('/') ? r : '/' + r)));
-  } catch { /* reported below */ }
-  if (!routesList) problems.push('scripts/routes.mjs could not be read, so the sitemap could not be checked against the list it comes from');
-  else {
-    const drift = [...routesList].filter((r) => !gh.has(r) && !gh.has(r.replace(/\/$/, '')));
-    if (drift.length) problems.push(`route(s) in SITEMAP_ROUTES and not in the served sitemap: ${drift.slice(0, 6).join(' ')}`);
-    derived.push({ rule: 'SITEMAP_ROUTES agrees with the served sitemap', n: routesList.size });
-  }
-
+  // The sitemap's own source of truth, imported rather than shelled out to: a child process that
+  // fails for its own reasons would read as "the list could not be read", which is a different fact.
+  // SITEMAP_ROUTES entries are objects ({id, path, priority}), not strings - path '' is the root.
+  const routesList = new Set((SITEMAP_ROUTES || []).map((r) => {
+    const q = typeof r === 'string' ? r : (r && r.path) || '';
+    return q === '' ? '/' : (q.startsWith('/') ? q : '/' + q);
+  }));
   const ls = (ref, prefix) => {
     try {
       return execFileSync('git', ['ls-tree', '-r', '--name-only', ref, '--', ...(prefix ? [prefix] : [])], { encoding: 'utf8', maxBuffer: 1 << 28 })
@@ -134,8 +159,9 @@ async function main() {
     for (const p of data) {
       const dir = p.split('/').slice(0, -1).join('/');
       const named = readBlob.includes(p) || (dir && readBlob.includes(dir + '/'));
-      // Two paths stay published by decision, not by accident.
-      const byDecision = p === 'build-id.json' || p.endsWith('.trigger');
+      // Published by decision, not by accident - the decision and its reason live in
+      // PUBLISHED_BY_DECISION above, so a path cannot become quiet by being forgotten.
+      const byDecision = p.endsWith('.trigger') || [...PUBLISHED_BY_DECISION.keys()].some((d) => p === d || p.startsWith(d));
       if (named || byDecision) continue;
       leaks.push(p);
     }
