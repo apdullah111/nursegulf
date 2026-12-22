@@ -95,9 +95,28 @@ jobs:
         \ | python3 -c \"import json,sys;print(json.load(sys.stdin).get('generated_at',''))\" || true)\n  echo \"served build:    ${got:-<none>}\"\n  [ \"$got\" = \"$want\" ] && { echo \"The served feed carries\
         \ this build.\"; exit 0; }\n  sleep 30\ndone\necho \"::warning::The served feed does not carry this build yet. Pages can lag; check the live JSON before believing the deploy.\"\n"
     - name: fail loudly when a course page needs a person
-      run: "python3 - <<'EOF'\nimport json, sys\nf = json.load(open('courses/index.json'))\nnr = f.get('needs_review') or {}\nbad = (nr.get('gone') or []) + (nr.get('unreachable') or [])\nif not bad:\n  \
-        \  print('No course page needs review.')\n    sys.exit(0)\nfor r in bad:\n    print('::error::%s answered %s at %s' % (r['id'], r['status'], r['url']))\nsys.exit('%d course page(s) need a person to\
-        \ re-read them. The rows are still in the feed, '\n         'with their original last_checked, until someone confirms what happened.' % len(bad))\nEOF\n"
+      run: |
+        python3 - <<'EOF'
+        import json, sys
+        f = json.load(open('courses/index.json'))
+        nr = f.get('needs_review') or {}
+        bad = (nr.get('gone') or []) + (nr.get('unreachable') or [])
+        exempt = nr.get('login_walled') or []
+        # THE EXEMPTION IS SAID OUT LOUD EVERY RUN (main, 22 Dec 2026). A pass that does not say
+        # what it exempted is a pass nobody can audit, and the loud failure is reserved for a row
+        # that breaks its own promise: account_required false and a login wall is still in `bad`.
+        print('%d row(s) exempted, login-walled and declared account_required; %d needed a person'
+              % (len(exempt), len(bad)))
+        for r in exempt:
+            print('  exempt: %s answered %s to %s' % (r['id'], r['status'], r.get('location') or '?'))
+        if not bad:
+            print('No course page needs review.')
+            sys.exit(0)
+        for r in bad:
+            print('::error::%s answered %s at %s' % (r['id'], r['status'], r['url']))
+        sys.exit('%d course page(s) need a person to re-read them. The rows are still in the feed, '
+                 'with their original last_checked, until someone confirms what happened.' % len(bad))
+        EOF
 
     # The liveness stamp, last step on purpose: it is written after the work and after the content
     # commit, on every successful run including one that changed nothing, because the heartbeat is
