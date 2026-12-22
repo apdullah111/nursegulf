@@ -1,18 +1,18 @@
 {
  "job": "documents-floor",
  "phase": "decided",
- "checked_at": "2026-12-22T09:20:13Z",
- "last_success": "2026-12-22T09:20:13Z",
- "decision": "probe-unreadable",
- "probe_note": "probe unreadable: the record is 92m old, inside the 300m cadence, but the run list could not be read - nothing was dispatched",
+ "checked_at": "2026-12-22T09:26:57Z",
+ "last_success": "2026-12-22T09:26:57Z",
+ "decision": "inside-cadence",
+ "probe_note": "",
  "blind": false,
  "blind_reason": "",
- "age_minutes": 92,
+ "age_minutes": 99,
  "cadence_minutes": 300,
  "retry_minutes": 30,
  "basis": "documents/manifest.json probe_at (completed probe, not a run timestamp)",
  "last_probe_at": "2026-12-22T07:47:20Z",
- "runs_in_flight": "unreadable",
+ "runs_in_flight": "0",
  "attempts_since_probe": 0,
  "last_attempt": {
   "id": "",
@@ -24,6 +24,6 @@
  },
  "dispatched": false,
  "started_by": "none",
- "run_id": "",
- "run_url": ""
+ "run_id": "51021996946",
+ "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/51021996946"
 }
