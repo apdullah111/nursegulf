@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-22T11:03:41.627Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-22T11:18:02.527Z
 
 Pages audited: **129** (failed to load: 0)
 
@@ -25,12 +25,12 @@ Pages audited: **129** (failed to load: 0)
 
 - **https://nursegulf.pages.dev/diplomas/** — score 6 — landmark-main-is-top-level(1), landmark-no-duplicate-main(1), landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/adult/** — score 2 — landmark-unique(1)
-- **https://nursegulf.pages.dev/learn/maternal_child/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/fundamentals/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/learn/maternal_child/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/management/** — score 2 — landmark-unique(1)
-- **https://nursegulf.pages.dev/learn/physiological_adaptation/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/pharmacology/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/management_of_care/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/learn/physiological_adaptation/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/safety_infection/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/reduction_risk/** — score 2 — landmark-unique(1)
 
