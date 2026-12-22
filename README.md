@@ -48,3 +48,9 @@ script list in `package.json` rather than remembered.
 A commit that changes a pinned file carries its pin in the same commit, and the pin is part of the
 change rather than a follow-up to it: `scripts/check-pin-same-commit.mjs` reads the commits on every
 push to source, and `scripts/check-mirror-copies.mjs` reads the tree before every build.
+
+A workflow file is the same shape one step further out: a push runs the pushed ref's copy and a
+schedule runs the default branch's, so `check-workflow-mirror.mjs` refuses a push whose copy of a
+workflow differs from main's - and the mirror therefore has to land on main before the publish that
+carries it can pass the CI gate. That is not a deadlock, it is the order: source first, main's mirror
+naming the source commit, then the publish.
