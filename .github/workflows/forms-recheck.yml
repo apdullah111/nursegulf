@@ -129,7 +129,7 @@ jobs:
             python3 forms/ci.py message forms/log.jsonl "$log_start" > /tmp/msg.txt
           fi
           cat /tmp/msg.txt
-          git add forms/
+          git add forms/ ':(exclude)forms/state.json' ':(exclude)forms/log.jsonl'
           if git diff --cached --quiet; then
             echo "Nothing staged under forms/; not committing."
             exit 0
