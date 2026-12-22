@@ -89,6 +89,15 @@ jobs:
       - name: re-check the publishers and rebuild the page
         run: python3 forms/build.py all
 
+      # THE BUILD INJECTS THE GRAPH; THIS PAGE NEVER PASSES THROUGH THE BUILD ON THIS BRANCH.
+      # scripts/prerender.mjs adds the site's JSON-LD to every page it writes, including forms/index.html
+      # on pages.dev. main's copy is written by forms/build.py and github.io serves it as it stands, so on
+      # 22 December /forms/ carried one ld+json block on pages.dev and none on github.io from the same
+      # source sha. The graph lives in scripts/site-graph.mjs so both writers produce the same bytes from
+      # one array; the step is idempotent, and a page that already carries the graph is left alone.
+      - name: the page carries the site graph, not only on the host that builds it
+        run: node scripts/forms-graph.mjs forms/index.html
+
       # build.py rewrites index.html from BASE_CSS, so this reads back what the build just wrote.
       # It fails when the served copy of the stylesheet is not the one in the source: the page is
       # then styled by a block no one is editing, which no other check on this page would notice.

@@ -70,7 +70,7 @@
       "paths": [
         ".github/workflows/forms-recheck.yml"
       ],
-      "sha256": "08cd02cfdb3e4854e666a20b805fe9f09ff0b7c20d2bef5876587ff254028a6c",
+      "sha256": "f8b29f9af155ee5ecf0947fef0dbd60b65145526f2f57571a3746ad4538ccbe7",
       "authoritative": "main",
       "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it."
     },
@@ -188,6 +188,15 @@
       "sha256": "1346dd9fff6877f712b68234d5d53e139be5a3ae315c03831e82f1db6d2287aa",
       "authoritative": "source",
       "authoritative_why": "source is authoritative because the a11y sweep runs it from source while the feed carries run it from main's checkout, and both lanes must behave and fail in the same words. It exists because a push made with the default Actions token starts no workflow, so any automated push to source dispatches build and smoke for the commit it pushed and fails loudly when no run appears."
+    },
+    {
+      "name": "the site address module",
+      "paths": [
+        "scripts/site.mjs"
+      ],
+      "sha256": "b0d089c18be50883e3f628db11d5bb228a473609032f12cb9e0cbf9fbe648242",
+      "authoritative": "source",
+      "authoritative_why": "Every canonical link, JSON-LD @id and sitemap entry is built from these constants. main now carries a copy because the forms step there injects the same graph the build does, and a second definition of the site's address is exactly the defect this pin exists to prevent."
     }
   ]
 }
