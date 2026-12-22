@@ -7,7 +7,7 @@
       "maternal_child": 508,
       "fundamentals": 338,
       "management": 161,
-      "community_health": 24
+      "community_health": 30
     },
     "nclex": {
       "physiological_adaptation": 277,
@@ -935,11 +935,11 @@
         "research_ebp": 12
       },
       "community_health": {
-        "population_health": 6,
-        "prevention_levels": 6,
+        "population_health": 8,
+        "prevention_levels": 7,
         "health_equity_disparities": 6,
         "health_policy": 5,
-        "vulnerable_populations": 1
+        "vulnerable_populations": 4
       }
     },
     "nclex": {
@@ -2248,7 +2248,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1484,
+      "mcq": 1490,
       "sata": 71,
       "cloze": 18,
       "highlight": 18,
@@ -2266,16 +2266,16 @@
     }
   },
   "totals": {
-    "gulf": 1645,
+    "gulf": 1651,
     "nclex": 1723,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3368,
+    "items": 3374,
     "cases": 43,
-    "files": 26,
-    "counted_from": "src/generated/bank (26 emitted group file(s))"
+    "files": 140,
+    "counted_from": "bank-input (batch files)"
   },
   "standalone": {
     "gulf": 1605,
@@ -2310,7 +2310,7 @@
       "critical_care": 18
     },
     "gulf": {
-      "community_health": 24
+      "community_health": 30
     }
   }
 }
