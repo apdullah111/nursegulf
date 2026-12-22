@@ -23,10 +23,18 @@ CONDITIONS.
   REFUSE  the batch carries 8 or more four-option MCQ items whose four lengths are all different,
           and any single rank holds more than 40% of them. Tied items are counted separately and
           never contribute to the balance.
-  REPORT  everything else: a batch under 8 items is reported and never refused, because a single
-          correction should not be blocked and the bank measurement below catches drift; the spread
-          between longest and shortest option is printed per item and flagged over 20 characters,
-          because forcing a writer to pad an option is not discipline.
+  REPORT  everything else: a batch too small to satisfy the limit is reported and never refused;
+          the spread between longest and shortest option is printed per item and flagged over 20
+          characters, because forcing a writer to pad an option is not discipline.
+
+THE FLOOR IS THREE, AND IT IS ARITHMETIC RATHER THAN TASTE. A 40% limit is satisfiable only when the
+batch can be spread over enough ranks: two items can hold at most one rank each, so the worst rank is
+always 50% and no arrangement passes. Three items can hold 1:1:1, which is 33%. Below three the rule
+cannot be met by anything a writer does, so the gate reports instead of refusing; at three and above
+it refuses. It was eight until 22 December, and that exemption is why a six-item batch passed this gate
+with five keys at the shortest option while the publish gate - the same script, invoked by the publisher
+over the delta since the last published commit - refused the same items as part of a twelve-item batch.
+One property, one rule, wherever the rule can be applied.
   PRINT   the rank of every carried item, so a writer can see what to move.
 
 The block below the verdict is a MEASUREMENT of the bank as it stands, printed so the gate doubles as
@@ -42,7 +50,7 @@ import subprocess
 import sys
 
 SPREAD_FLAG = 20
-MIN_BATCH = 8
+MIN_BATCH = 3
 MAX_RANK_SHARE = 0.40
 
 
@@ -131,6 +139,24 @@ def report_bank(ref, repo):
           % (s2, 100 * s2 / len(distinct) if distinct else 0))
 
 
+def tell_fields_changed(before, after):
+    """True when an item's answer can be read off the length of its options in a way it could not before.
+
+    THE POPULATION OF THIS GATE IS ITEMS WHOSE OPTIONS OR KEY CHANGED, NOT EVERY ITEM WITH ANY FIELD TOUCHED.
+    On 22 December a batch of six new items shared a publish with six items whose key_point had been repaired
+    for an unrelated reason: a truncated sentence, cut at 80 characters, rewritten as a complete one. Their
+    options and keys were untouched, so nothing about the tell had moved - but a diff over the whole item
+    counted them, and twelve items were graded instead of six. That is the same defect as grading the whole
+    bank: a statistic about option ordering has to be computed over the items whose option ordering changed.
+    A key_point or explanation edit is invisible to a candidate choosing by length, and a scope that includes
+    it makes the answer depend on what else was edited in the same window.
+    """
+    for field in ('options', 'correct_index', 'correct_indices'):
+        if json.dumps(before.get(field), sort_keys=True) != json.dumps(after.get(field), sort_keys=True):
+            return True
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--batch', help='a batch file the publish is about to carry')
@@ -142,6 +168,10 @@ def main():
     args = ap.parse_args()
 
     carried, source = [], ''
+    # Defined here, not only in the --changed-from branch: a --batch run that reaches the rank limit used to
+    # die with UnboundLocalError, which is a gate that cannot answer. It only surfaced on 22 December, when the
+    # floor came down to three and a six-item batch finally reached the branch.
+    is_repair = False
     if args.batch:
         carried = items_in_batch(args.batch)
         source = 'batch file %s' % os.path.basename(args.batch)
@@ -154,7 +184,7 @@ def main():
         paths = [p for p in changed.splitlines() if p.endswith('.json')]
         new, old = items_at(args.head, args.repo, paths), items_at(args.changed_from, args.repo, paths)
         for iid, it in new.items():
-            if iid not in old or json.dumps(old[iid], sort_keys=True) != json.dumps(it, sort_keys=True):
+            if iid not in old or tell_fields_changed(old[iid], it):
                 carried.append(it)
         source = 'items added or changed between %s and %s' % (args.changed_from, args.head)
         # A REPAIR BATCH IS EXEMPT FROM THE BATCH RANK LIMIT, AND ONLY A REPAIR BATCH.

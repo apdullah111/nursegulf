@@ -28,6 +28,13 @@ match the batch files it rebuilds them once and re-checks, and if they still dis
 without writing a manifest. A step that writes a file from a source it has not verified should not be
 able to write it at all.
 
+The same week produced the same fault inside a gate rather than in the build order. `bank_tell_gate.py`'s
+refusal branch read a variable that was only assigned on one of its two input paths, so a `--batch` run
+that reached the rank limit died with `UnboundLocalError` - exit 1 with no verdict, which the publisher
+reads as "a gate that could not answer". It could not fire while the floor was eight items and every
+batch was six, so it survived; it surfaced the moment the floor came down to three. A refusal branch
+that can only die is not a refusal, and the constant that hid it was the only thing keeping it alive.
+
 The question to ask of any new step: what does it write, and which checks read that file before this
 step runs? `SUITES.md` says what each check asserts and never when it runs, so the order has to be
 read off the script list in `package.json` rather than remembered.
