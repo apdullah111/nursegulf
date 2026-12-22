@@ -35,6 +35,12 @@ reads as "a gate that could not answer". It could not fire while the floor was e
 batch was six, so it survived; it surfaced the moment the floor came down to three. A refusal branch
 that can only die is not a refusal, and the constant that hid it was the only thing keeping it alive.
 
-The question to ask of any new step: what does it write, and which checks read that file before this
-step runs? `SUITES.md` says what each check asserts and never when it runs, so the order has to be
-read off the script list in `package.json` rather than remembered.
+The same rule applied to writers that ship a blank file: `scripts/write-guard.mjs` refuses to write
+empty content, and `scripts/empty-write-test.mjs` proves the refusal and that each wired writer goes
+through it. `check-no-empty-files` still runs at step 0 for the committed tree, but it no longer has to
+be the only thing between a failed write and a blank page on the site.
+
+The question to ask of any new step is not only what it writes, but which checks read that file
+before this step runs - and if the answer is none, the step is unchecked rather than checked.
+`SUITES.md` says what each check asserts and never when it runs, so the order has to be read off the
+script list in `package.json` rather than remembered.
