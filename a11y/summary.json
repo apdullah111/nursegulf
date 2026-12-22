@@ -1,7 +1,12 @@
 {
- "pagesAudited": 258,
- "pagesFailed": 0,
- "failed": [],
+ "pagesAudited": 257,
+ "pagesFailed": 1,
+ "failed": [
+  {
+   "url": "https://nursegulf.pages.dev/learn/management_of_care/",
+   "error": "Navigation timeout of 30000 ms exceeded"
+  }
+ ],
  "byImpact": {
   "critical": {
    "violations": 0,
@@ -14,9 +19,9 @@
    "pages": 0
   },
   "moderate": {
-   "violations": 15,
-   "nodes": 15,
-   "pages": 13
+   "violations": 14,
+   "nodes": 14,
+   "pages": 12
   },
   "minor": {
    "violations": 0,
@@ -34,8 +39,8 @@
     "cat.semantics",
     "best-practice"
    ],
-   "pages": 13,
-   "nodes": 13,
+   "pages": 12,
+   "nodes": 12,
    "sampleTargets": [
     {
      "url": "https://nursegulf.pages.dev/diplomas/",
@@ -193,20 +198,6 @@
     "landmark-unique(1)"
    ],
    "title": "Management and leadership: the section, its weights and its items · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/learn/management_of_care/",
-   "score": 2,
-   "counts": {
-    "moderate": 1
-   },
-   "rules": [
-    "landmark-unique(1)"
-   ],
-   "title": "Management of Care: the section, its weights and its items · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200
@@ -414,6 +405,16 @@
    "lang": "en",
    "h1Count": 1,
    "status": 200
+  },
+  {
+   "url": "https://nursegulf.pages.dev/drugs/adenosine",
+   "score": 0,
+   "counts": {},
+   "rules": [],
+   "title": "Adenosine in SVT: the rapid push, the flush and the pause · NurseGulf",
+   "lang": "en",
+   "h1Count": 1,
+   "status": 200
   }
  ],
  "pages": [
@@ -499,20 +500,6 @@
     "landmark-unique(1)"
    ],
    "title": "Management and leadership: the section, its weights and its items · NurseGulf",
-   "lang": "en",
-   "h1Count": 1,
-   "status": 200
-  },
-  {
-   "url": "https://nursegulf.pages.dev/learn/management_of_care/",
-   "score": 2,
-   "counts": {
-    "moderate": 1
-   },
-   "rules": [
-    "landmark-unique(1)"
-   ],
-   "title": "Management of Care: the section, its weights and its items · NurseGulf",
    "lang": "en",
    "h1Count": 1,
    "status": 200

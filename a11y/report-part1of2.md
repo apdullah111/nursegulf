@@ -1,8 +1,8 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-22T08:39:23.563Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-22T08:43:02.599Z
 
-Pages audited: **129** (failed to load: 0)
+Pages audited: **128** (failed to load: 1)
 
 ## 1. Violations by impact
 
@@ -10,14 +10,14 @@ Pages audited: **129** (failed to load: 0)
 |---|---|---|---|
 | critical | 0 | 0 | 0 |
 | serious | 0 | 0 | 0 |
-| moderate | 15 | 15 | 13 |
+| moderate | 14 | 14 | 12 |
 | minor | 0 | 0 | 0 |
 
 ## 2. Violations by rule
 
 | Rule | Impact | Pages | Instances | What it is |
 |---|---|---|---|---|
-| landmark-unique | moderate | 13 | 13 | Landmarks should have a unique role or role/label/title (i.e. accessible name) combination |
+| landmark-unique | moderate | 12 | 12 | Landmarks should have a unique role or role/label/title (i.e. accessible name) combination |
 | landmark-main-is-top-level | moderate | 1 | 1 | Main landmark should not be contained in another landmark |
 | landmark-no-duplicate-main | moderate | 1 | 1 | Document should not have more than one main landmark |
 
@@ -28,11 +28,11 @@ Pages audited: **129** (failed to load: 0)
 - **https://nursegulf.pages.dev/learn/maternal_child/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/fundamentals/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/management/** — score 2 — landmark-unique(1)
-- **https://nursegulf.pages.dev/learn/management_of_care/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/pharmacology/** — score 2 — landmark-unique(1)
-- **https://nursegulf.pages.dev/learn/physiological_adaptation/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/safety_infection/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/learn/physiological_adaptation/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/reduction_risk/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/learn/basic_care/** — score 2 — landmark-unique(1)
 
 ## Page facts (language, title, headings)
 
@@ -42,3 +42,7 @@ Pages audited: **129** (failed to load: 0)
 - no h1: 0 
 - multiple h1: 0 
 - no main landmark: 0
+
+## Pages that failed to load
+
+- https://nursegulf.pages.dev/learn/management_of_care/ — Navigation timeout of 30000 ms exceeded
