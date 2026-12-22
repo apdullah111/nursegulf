@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-22T10:25:53.947Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-22T10:38:29.661Z
 
 Pages audited: **129** (failed to load: 0)
 
@@ -30,8 +30,8 @@ Pages audited: **129** (failed to load: 0)
 - **https://nursegulf.pages.dev/learn/management/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/management_of_care/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/pharmacology/** — score 2 — landmark-unique(1)
-- **https://nursegulf.pages.dev/learn/physiological_adaptation/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/safety_infection/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/learn/physiological_adaptation/** — score 2 — landmark-unique(1)
 - **https://nursegulf.pages.dev/learn/reduction_risk/** — score 2 — landmark-unique(1)
 
 ## Page facts (language, title, headings)
