@@ -1,0 +1,9 @@
+{
+ "file": "forms/log.jsonl",
+ "seed_commit": "00fc6b50b248f789b6d044f0a4ba46bd7f0c51f9",
+ "bytes": 12120,
+ "lines": 26,
+ "sha256": "79d8dc375e37f4785c5c02402784697bd1fee301e34c3512a3fcf2ddfc469b08",
+ "seeded_at": "2026-12-22T19:28:44Z",
+ "why": "log.jsonl stopped being tracked on 22 December and nothing carried it between runners, so the change history the page renders restarted at one entry. Seeded once, verbatim, from the last commit that held it; nothing was reconstructed."
+}
