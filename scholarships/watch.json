@@ -3,7 +3,7 @@
  "hash_of": "main text, not HTML: script/style/noscript/svg/template removed, tags removed, whitespace collapsed; sha256 and sha256_alpha (digits collapsed to #). Numbers after a label in strip_after are replaced by # because they are live visitor counters.",
  "thin_below_chars": 600,
  "baseline_at": "2026-12-16T02:55Z",
- "baseline_note": "Replaced 16 December 2026. The previous baseline could not be reproduced: a rebuild to its documented recipe matched 3 of 21 pages exactly, with character counts within a fraction of a per cent on the rest, so the difference is normalisation and not content. Comparisons begin from this baseline; anything that changed between the old baseline and this one was seen by the feed sweep rather than by the watch.",
+ "baseline_note": "Replaced 16 December 2026. The previous baseline could not be reproduced: a rebuild to its documented recipe matched 3 of 21 pages exactly, with character counts within a fraction of a per cent on the rest, so the difference is normalisation and not content. Comparisons begin from this baseline; anything that changed between the old baseline and this one was seen by the feed sweep rather than by the watch. Added 22 December 2026: Horus University, whose scholarships page states that the rules for the 2026-2027 academic year will be announced later.",
  "pages": [
   {
    "url": "http://scholarships.merit.edu.eg/",
@@ -651,6 +651,22 @@
     "9"
    ],
    "baseline_at": "2026-12-16T02:55Z"
+  },
+  {
+   "url": "https://horus.edu.eg/scholarships/",
+   "state": "read",
+   "chars": 12828,
+   "sha256": "9ef157e6020ab6774a98a63e7461f2997985d2826ece4a065d728edaf735323a",
+   "sha256_alpha": "0cabb16e6effcbf86862ce8ff0efa4e2b6668d462522bccf0b5edce63313fa42",
+   "numbers": [
+    "01144455582",
+    "2",
+    "2011",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "baseline_at": "2026-12-22T09:20Z"
   }
  ]
 }
