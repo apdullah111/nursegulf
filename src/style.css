@@ -1200,6 +1200,19 @@ body.exam-live .ng-auth-user{display:none !important}
 /* The section screen's own nav and its "where to go next" list. The nav is the app's answer to the
    sibling links the prerendered block carries: without it a reader could not move between sections
    from this screen, and "Management and leadership" existed in the HTML but nowhere in the DOM. */
+/* THE STATIC NAV'S LINKS HAD NO COLOUR WITHOUT JAVASCRIPT. Every prerendered page carries the
+   .pw-snav block, and its rules live in pathways.css, which is imported by the Pathways route rather
+   than globally - so on the served markup a reader with scripts off got the browser's default link
+   blue (#0000ee) on the near-black page (#070d10): axe measures 2.08:1 against the 4.5 it wants, on
+   the six links that are the only way around the page. The hydrated app replaces this nav with the
+   styled header, which is why the sweep never saw it. The same default blue was on the study-section
+   list of /learn/adult/ and on the remaining blocks, so the fix is a base rule for every link the
+   served document carries rather than a rule per block: components with their own link rules (`.nav-d
+   a`, `.foot-links a`, the drug library) are more specific and still win. The token is the one the
+   system already names as legible text. */
+a { color: var(--c-accent-bright, #2dd4bf); }
+a:hover { color: var(--c-ink, #eaf4f2); }
+
 .recap-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
 .recap-nav .btn { font-size: 13px; padding: 6px 12px; }
 .recap-next { margin: 0 0 18px; padding-left: 20px; }
