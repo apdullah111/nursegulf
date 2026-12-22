@@ -662,8 +662,18 @@ await import('./exclude-retired.mjs');
    screen. */
 {
   const assetsDir = path.join(DIST, 'assets');
+  /* A STYLESHEET THIS BUILD DID NOT EMIT IS NOT THIS PAGE'S STYLESHEET. cf-root keeps the previous
+     build's chunks in assets-prev/ so a cached page's hashed URLs keep resolving, and the build puts
+     them beside the new ones - where the derivation below sees TWO Interview sheets with the same
+     class names and links both. That is the 22 December defect on pages.dev: 61 /interview/ pages
+     carrying a second, 11,938-byte Interview sheet this build never emitted, found by
+     scripts/check-head-signature.mjs. The exclusion is by NAME against assets-prev, which is the
+     build's own record of what it did not emit - not a guess at how many sheets are too many. */
+  const prevDir = path.join(DIST, '..', 'assets-prev');
+  let previous = new Set();
+  try { previous = new Set(fs.readdirSync(prevDir)); } catch { /* no previous build in this tree */ }
   const routeCss = fs.readdirSync(assetsDir)
-    .filter((f) => f.endsWith('.css') && !f.startsWith('index-'))
+    .filter((f) => f.endsWith('.css') && !f.startsWith('index-') && !previous.has(f))
     .map((f) => {
       const css = fs.readFileSync(path.join(assetsDir, f), 'utf8');
       const classes = new Set();
