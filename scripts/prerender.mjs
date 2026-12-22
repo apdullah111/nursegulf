@@ -730,12 +730,21 @@ await import('./exclude-retired.mjs');
     for (const m of html.matchAll(/class="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) if (c) used.add(c);
     /* The page's own stylesheet is the one that matches most of its classes - Interview 15, Books 19
        on the pages that own them - and a page that shares a handful of class names with another
-       route's stylesheet is not that route. So the best match is taken from 3 up, and anything else
-       has to clear 5, which is far above the incidental overlap every page shows. */
+       route's stylesheet is not that route. Every candidate clears 5, which is far above the
+       incidental overlap every page shows.
+
+       THE BEST MATCH USED TO BE TAKEN FROM 3 UP (removed 22 December 2026 on main's instruction).
+       Seven pages sat exactly at 3 - /courses/, /diplomas/, /events/, /jobs/, /plan/, /ready/ and
+       /scholarships/ - all matching pathways-Dho5O4_p.css, and each of them was proved inert: with
+       that sheet blocked, document height and nav state were identical. A page that gains nothing
+       from a stylesheet should not carry it, and the fix for a page the rule gets wrong is to let it
+       fall back, never to tune the threshold until the visible ones pass. The allowance existed to
+       catch a page whose own sheet matched only 3 classes; no page in the build does that, so it was
+       buying the seven pages nothing and costing them a request each. */
     const scored = routeCss
       .map((r) => ({ file: r.file, hit: [...r.classes].filter((c) => used.has(c)).length }))
       .sort((a, b) => b.hit - a.hit);
-    const need = scored.filter((r, i) => (i === 0 ? r.hit >= 3 : r.hit >= 5));
+    const need = scored.filter((r) => r.hit >= 5);
     if (!need.length) continue;
     const links = need.map((r) => '<link rel="stylesheet" crossorigin href="' + BASE + 'assets/' + r.file + '">').join('\n  ');
     fs.writeFileSync(file, html.replace('</head>', '  ' + links + '\n</head>'));
