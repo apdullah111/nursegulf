@@ -13,6 +13,10 @@
 #     a11y/ are excluded, or the sweep's own output would start the next sweep.
 #   * workflow_dispatch - for a token holder who wants the numbers without a commit.
 #   * schedule, daily 04:17Z - kept, but no longer the only path, because it has never fired.
+#   * its own commits - a sweep that records new numbers pushes under a11y/ with this job's token,
+#     and a push made with that token starts no workflow at all. So the sweep dispatches
+#     `build and smoke` itself and holds the run to the commit it pushed: without it every sweep
+#     leaves source head with no run, and the publisher's CI gate keys on the head sha.
 #
 # Two slices, not one call. One sweep of 248 pages outlived a single runner call on 15 December, so
 # the work is split `--slice 0/2` and `--slice 1/2`, each writing its own page files, and a merge
