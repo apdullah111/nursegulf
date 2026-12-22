@@ -7,6 +7,32 @@
  * splash excluded (the number the site is held to), and the splash-inclusive reading (what the
  * arrival costs). A splash regression shows up in the second and cannot hide in the first.
  *
+ * WHAT A NUMBER FROM THIS INSTRUMENT CANNOT TELL YOU. Two rules, both learned the hard way on
+ * 21 December 2026, when a 2.9 s regression on /plan/ was blamed first on a code split and then on a
+ * fetch, and was neither.
+ *
+ * 1. A CANDIDATE IS NOT A PAINT OF THE PAGE YOU THINK. This instrument keeps the LARGEST candidate
+ *    start time, and Chrome only emits a new largest-contentful-paint entry for a paint that is
+ *    STRICTLY larger than the previous one. So a number that jumps between runs can mean the page
+ *    itself is unstable - two different elements competing to be largest, or a late re-render that
+ *    happens to outgrow the prerendered body - rather than that the connection is. Before quoting a
+ *    jump, ask which element won and whether a second paint could have replaced it. Same class as
+ *    the zero column below: a number that changes for a reason the instrument does not report.
+ *
+ * 2. A NETWORK LOG CANNOT TELL A FIRST PAINT FROM A REPAINT. The log answers "what was fetched and
+ *    when"; it does not answer "why was the paint late". On /plan/ the network log showed a chunk
+ *    arriving 2.9 s late and the obvious reading was a fetch that started late. Instrumenting the
+ *    load instead - a buffered PerformanceObserver for every LCP candidate, plus a MutationObserver
+ *    on #root - showed the page painting at 4.6 s in both builds and the extra time coming from
+ *    whether hydration wiped the prerendered body before or after that paint. To answer a question
+ *    about paint, watch the paint.
+ *
+ * AND ONE FACT ABOUT THIS SITE: the arrival splash is his design - the name, the dust, the three to
+ * four second hold, the scatter - and it is the largest paint until it is removed. So on a page that
+ * carries it, LCP here is the HANDOFF time by construction, not a first-paint time, and tuning
+ * anything before the handoff will not move it. Report the handoff and what paints behind it; do not
+ * buy a number by weakening the intro.
+ *
  * Usage: node perf-check.mjs <url> [<url> ...]
  *
  * For each URL it reports: LCP, long tasks (count, total, worst), DCL and load, the splash's lifetime
