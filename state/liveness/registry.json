@@ -123,7 +123,7 @@
    "stale_after_minutes": 2880,
    "gates": false,
    "state": null,
-   "note": "Added 13 Dec 2026 on main's instruction. The daily read-only checker used to be outside the registry on the argument that a messenger needing a messenger is a loop; the flaw is that a dropped fire produces no run, so there is no red run to be the message. It now stamps itself and is watched, with gates false so a broken messenger can never refuse a publish - the gate prints WATCH naming it instead, and a publish happens most days, so a dropped fire is spoken within a day by something that is not the messenger."
+   "note": "Added 13 Dec 2026 on main's instruction. The daily read-only checker used to be outside the registry on the argument that a messenger needing a messenger is a loop; the flaw is that a dropped fire produces no run, so there is no red run to be the message. It now stamps itself and is watched, with gates false so a broken messenger can never refuse a publish - the gate prints WATCH naming it instead, and a publish happens most days, so a dropped fire is spoken within a day by something that is not the messenger. WHY 2880 AND NOT 2160 (main, 22 Dec 2026): a 1440 cadence plus the 11 hours of lateness this repo has recorded for a scheduled fire is 35 hours, so a 36-hour bound would red on a normal late fire by one hour. The bound has to clear the worst lateness the mechanism has actually produced, not the cadence plus a margin that sounds comfortable. The same arithmetic rules out gating at cadence, which is why the record line gates at stale_after and not at 1440."
   },
   {
    "job": "publish.publish",
