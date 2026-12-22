@@ -101,6 +101,17 @@ Every transition is appended to `log.jsonl` and the last 24 appear on the page u
   newer ones with older ones, so do not "helpfully" re-enable it when a cache misses; the sentinel is
   the record that the restore already happened.
 
+- **A precedence rule whose premise was true on the other tree.** `sweep_stamp` takes the sweep date
+  from the manifest already in the tree before it looks at `sweep.json`, and its comment says why: "the
+  carry puts main's copy here before a build". That is true of source and was false of cf-root, where
+  the carry excluded the manifest, so the Cloudflare build's own `forms/build.py emit` re-rendered
+  `/forms/` at the date of the last publish while a fresh `sweep.json` sat beside it - pages.dev read
+  "last sweep 07:48 UTC" for five hours after the carry wrote 19:29, with the deploy current the whole
+  time. The carry now writes cf-root's root `manifest.json` and nothing else: the root copy is build
+  input, `prerender.mjs` copies only `index.html`, `files/` and `forms.css` into `dist/forms/`, and
+  `public/forms/manifest.json` is left as it was. Before adding a file to a carry's exclusion list, ask
+  which tree the rule was written in and whether this one is the tree that reads it.
+
 ## Publishing
 
     git pull --rebase origin main

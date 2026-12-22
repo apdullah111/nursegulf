@@ -383,6 +383,20 @@ jobs:
             mkdir -p "/tmp/carry-$branch/public/forms"
             rsync -a --exclude='*.py' --exclude='state.json' --exclude='log.jsonl' --exclude='manifest.json' \
                   --exclude='.gitignore' --exclude='RUNBOOK.md' forms/ "/tmp/carry-$branch/public/forms/"
+            # THE MANIFEST IS BUILD INPUT ON cf-root, AND IT IS THE ONE FILE THE EXCLUSION ABOVE
+            # CANNOT AFFORD TO FREEZE THERE. build.py's sweep_stamp reads the manifest already in the
+            # tree before it falls back to sweep.json, on the premise its own comment states - "the
+            # carry puts main's copy here before a build" - and that premise is true on source and was
+            # false on cf-root, where this exclusion is the only writer. So the Cloudflare build's own
+            # `forms/build.py emit` re-rendered /forms/ at the date the last publish left behind while a
+            # fresh sweep.json sat beside it: on 22 December pages.dev read "last sweep 07:48 UTC" for
+            # five hours after the carry wrote 19:29, and the deploy was current the whole time
+            # (build_commit 482f681ee, built_at 19:34:51Z). The root copy reaches no reader:
+            # prerender.mjs copies forms/index.html, forms/files/ and forms/forms.css into dist/forms/
+            # and nothing else. public/forms/manifest.json is left exactly as it is.
+            if [ "$branch" = "cf-root" ]; then
+              rsync -a forms/manifest.json "/tmp/carry-$branch/forms/manifest.json"
+            fi
             local here; here=$(pwd)
             cd "/tmp/carry-$branch" || return 1
             git config user.name "nursegulf forms bot"
