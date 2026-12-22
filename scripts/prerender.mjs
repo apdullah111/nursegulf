@@ -10,6 +10,7 @@ import path from 'path';
 import { ROUTES, APP_ROUTES_WITH_CONTENT, EXCLUDED_FROM_SITEMAP, sitemapPaths } from './routes.mjs';
 import { checkCoverage } from './coverage.mjs';
 import { SITE_URL, ORG_ID, WEBSITE_ID, PERSON_ID } from './site.mjs';
+import { SITE_GRAPH, graphJson } from './site-graph.mjs';
 
 /* The founder line and the address, read from the one file the app reads too. They were typed into
    three writers and had drifted, so the prerender said "Founder & CEO" while the app said
@@ -249,46 +250,6 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
      and there is no address, founding date, staff count, rating or price. The Arabic name is his own
      spelling of his own name, given on 8 December 2026 alongside his bio line; it is not a
      transliteration this site invented, and it should not be "corrected" to a different spelling. */
-  const SITE_GRAPH = [
-    {
-      '@type': 'Person',
-      '@id': PERSON_ID,
-      name: 'Abdullah Hassan',
-      /* The Latin form stays the primary name. This is the same person's name in Arabic, in his
-         spelling, so a search or a reader in Arabic can match the node without the Latin form being
-         replaced. Sourced, not transliterated. */
-      alternateName: 'Abdullah Hassan',
-      jobTitle: 'Founder',
-      worksFor: { '@id': ORG_ID },
-      sameAs: ['https://github.com/apdullah111'],
-    },
-    {
-      '@type': 'Organization',
-      '@id': ORG_ID,
-      name: 'NurseGulf',
-      alternateName: 'NurseGulf Practice',
-      url: SITE_URL,
-      description:
-        'A free nursing platform: practice questions with a rationale for every option, timed mock ' +
-        'exams on the published blueprint, licensing pathways, and jobs and scholarships abroad.',
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}logo-512.png`, width: 512, height: 512 },
-      founder: { '@id': PERSON_ID },
-      sameAs: [
-        'https://nursegulf.substack.com/',
-        'https://substack.com/@nursegulf',
-        'https://medium.com/@nursegulf',
-        'https://www.tiktok.com/@nurse_gulf',
-      ],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': WEBSITE_ID,
-      name: 'NurseGulf Practice',
-      url: SITE_URL,
-      publisher: { '@id': ORG_ID },
-      inLanguage: 'en',
-    },
-  ];
 
   /* Structured data, written at build time so it exists without JavaScript. Only the two types
      whose required fields this site can actually fill: a WebSite and Organization for the landing,
@@ -393,9 +354,7 @@ for (const rel of APP_PATHS || []) {
      sees nobody. So it goes into #root on every app route as well, and React replaces it on mount. */
   /* The app shells carry the same graph as the SSR pages, so a crawler reading /practice/ alone
      still finds the Organization, Person and WebSite with the same @id. */
-  const appGraph = SITE_GRAPH_OUT
-    ? JSON.stringify({ '@context': 'https://schema.org', '@graph': SITE_GRAPH_OUT }).replace(/</g, '\\u003c')
-    : '';
+  const appGraph = SITE_GRAPH_OUT ? graphJson() : '';
   const htmlWithGraph = appGraph
     ? html.replace('</head>', '  <script type="application/ld+json">' + appGraph + '</script>\n</head>')
     : html;
@@ -581,9 +540,7 @@ if (thin.length) {
      publisher and no breadcrumb. Measured on the served page 21 December 2026: zero ld+json blocks
      against one on every other content page. The graph goes in here rather than in the generator
      because this is the step that owns the file's head and knows the build's own hashes. */
-  const formsGraph = SITE_GRAPH_OUT
-    ? JSON.stringify({ '@context': 'https://schema.org', '@graph': SITE_GRAPH_OUT }).replace(/</g, '\\u003c')
-    : '';
+  const formsGraph = SITE_GRAPH_OUT ? graphJson() : '';
   let withGraph = repointed;
   if (formsGraph) {
     if (!withGraph.includes('</head>')) {
