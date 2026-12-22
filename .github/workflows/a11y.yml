@@ -91,6 +91,14 @@ jobs:
           AUDITED: ${{ github.sha }}      # the commit these numbers were taken on, recorded in the record itself
         run: |
           set -euo pipefail
+          # A STEP THAT FAILS INVISIBLY IS THE SAME DEFECT AS A CHECK THAT PASSES WITHOUT MEASURING.
+          # On 22 December this step exited 1 on a860f1ad3 after pushing the numbers AND the covering-run
+          # commit: every effect it exists to produce had happened, and nothing in the run page, the job
+          # page or the annotation said which line failed - the annotation is the whole of "Process
+          # completed with exit code 1". A rehearsal of this script at that commit with the two network
+          # calls stubbed exits 0, so the failure is in the real path and not in the logic. This trap
+          # makes the next failure name its own line and command, where an anonymous reader can see it.
+          trap 'rc=$?; echo "::error title=a11y record step failed::line $LINENO exited $rc: $BASH_COMMAND"; exit $rc' ERR
           mkdir -p a11y
           cp a11y-out/summary-0of2.json a11y/summary-part0of2.json
           cp a11y-out/summary-1of2.json a11y/summary-part1of2.json

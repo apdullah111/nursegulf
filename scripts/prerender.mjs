@@ -704,7 +704,17 @@ await import('./exclude-retired.mjs');
     const need = scored.filter((r) => r.hit >= 5);
     if (!need.length) continue;
     const links = need.map((r) => '<link rel="stylesheet" crossorigin href="' + BASE + 'assets/' + r.file + '">').join('\n  ');
-    fs.writeFileSync(file, html.replace('</head>', '  ' + links + '\n</head>'));
+    /* THIS STEP OWNS THE ROUTE-STYLESHEET LINKS IN THE HEAD, SO IT REPLACES THEM RATHER THAN ADDING
+       TO THEM. On a fresh build the head carries none and this is the same append it always was. On a
+       build whose pages came from a previous publish - cf-root's do - the head already carries what
+       the last build put there, and appending again produced THREE stylesheets on /interview/: the
+       app's, the current Interview chunk, and an older Interview chunk that exists in no current build
+       at all (11,938 bytes, 200 on pages.dev, 404 on github.io, linked on 61 pages). Found on
+       22 December by scripts/check-head-signature.mjs comparing the head of all 258 routes on both
+       hosts. Removing what a previous run of this same step wrote, before writing what this run
+       derives, is the difference between a link list and an accumulation. */
+    const withoutOld = html.replace(/[ \t]*<link rel="stylesheet" crossorigin href="[^"]*assets\/(?!index-)[^"]*\.css">\n?/g, '');
+    fs.writeFileSync(file, withoutOld.replace('</head>', '  ' + links + '\n</head>'));
     linked += 1;
   }
   console.log(`prerender: route stylesheet linked in ${linked} of ${pages.length} page(s)`);
