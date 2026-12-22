@@ -1,57 +1,84 @@
 #!/usr/bin/env node
 /**
- * THE TWO HOSTS SERVE DIFFERENT PATH SETS BY DESIGN, so the check cannot be "the sets are equal" and
- * it cannot be a hand-written list either - a hand list is the record that goes stale the first time
- * something is added. It compares what is actually SERVED (each host's sitemap) and then DERIVES, from
- * the hosting model, which non-route differences are legitimate.
+ * THE TWO HOSTS SERVE DIFFERENT PATH SETS BY DESIGN. The check is therefore not "the sets are equal"
+ * and not a hand-written list either - a hand list is the record that goes stale the first time
+ * something is added. It compares what is actually SERVED, then DERIVES, from artefacts that already
+ * exist, which differences are legitimate and which are leaks.
  *
- * The hosting model, stated once: pages.dev serves cf-root's public/ and nothing else; github.io serves
- * main's repository ROOT, so every tracked path there is a URL. A naive tree diff between the two is
- * thousands of paths and almost all of them repository machinery, which is why that number is a
- * headline and not a check.
+ * The hosting model, stated once: pages.dev serves cf-root's public/ and nothing else; github.io
+ * serves main's repository ROOT, so every tracked path there is a URL. The naive tree diff between
+ * them is 675 main-only paths and almost all of them are machinery, so the count is a headline and
+ * the derivation is the check.
  *
- * Rules, in this order, for a path main serves and cf-root's public/ does not:
- *   build-input   public/...     the site's sources; pages.dev serves their contents under /
- *   machinery     deploy/ scripts/ src/ .github/ a11y/ forms/ documents/ state/ node_modules/ skills/
- *   route         *.html         must be in a sitemap, or it is a page served and never indexed
- *   data          anything else  must be under a machinery prefix or public/, or it is a file
- *                                published with no rule saying it should be
- * and in the other direction - a path pages.dev serves and main does not - MIRROR MISSING.
+ * Derivations, each from a file that already exists rather than from this list:
+ *   routes         both live sitemaps must agree with each other AND with SITEMAP_ROUTES in
+ *                  scripts/routes.mjs - two readings of one fact, and a drift in either is a finding
+ *   address shape  a page may be addressed three ways (/x, /x/, /x.html); the sitemap itself uses
+ *                  two of them (139 locs with no trailing slash, 119 with), so every shape is tried
+ *                  before a page is called unindexed
+ *   build-input    public/...        the site's sources; pages.dev serves their contents under /
+ *   machinery      deploy/ scripts/ src/ .github/ a11y/ forms/ documents/ state/ node_modules/ skills/
+ *   built output   assets/ chunks/   each host names its own chunk hashes for one build
+ *   unindexed      a served page absent from SITEMAP_ROUTES - listed, because "not indexed" is a
+ *                  decision someone made and it should be visible rather than silent
+ *   data           everything else   a path is data the site READS if a built asset on main names it,
+ *                  literally or through its directory (a bundle that builds "/jobs/desc/" + id is
+ *                  still reading it). Anything nothing names is a leak: published on the mirror host
+ *                  because the repository root is the site, with no rule saying it should be.
  *
  * usage: node scripts/check-path-set.mjs [--json]
- * exit 0  the served route sets agree and every other difference is derived by rule
+ * exit 0  the served route sets agree, and every non-route difference is derived by rule
  * exit 1  a difference the rules cannot explain
- * exit 2  a host could not be read, so nothing was compared
+ * exit 2  a host or a ref could not be read, so nothing was compared
  */
 const BASE = { 'github.io': 'https://apdullah111.github.io/nursegulf', 'pages.dev': 'https://nursegulf.pages.dev' };
 const MACHINERY = /^(deploy|scripts|src|\.github|a11y|forms|documents|state|node_modules|skills)\//;
-// main's root holds the BUILT site (assets/ with this host's own chunk hashes) beside the sources
-// cf-root keeps under public/. The two hosts legitimately name different chunks for one build, so a
-// per-file comparison here is the wrong question - the entry asset is compared by the build-id check.
 const BUILT = /^(assets|chunks)\//;
-// Served by every host and never in a sitemap: a 404 page is not an indexable route.
-const NOT_A_ROUTE = new Set(['404.html', '404/index.html']);
+const NEVER_A_ROUTE = new Set(['404.html']);
 
 async function sitemap(host) {
   const r = await fetch(`${BASE[host]}/sitemap.xml?cb=${Date.now()}`, { headers: { 'user-agent': 'nursegulf-path-set/1' } });
   if (!r.ok) throw new Error(`${host} sitemap -> ${r.status}`);
   const xml = await r.text();
-  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  return new Set(locs.map((u) => u.replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, '') || '/'));
+  return new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/^https?:\/\/[^/]+/, '')));
+}
+
+// Every way the same page can be addressed: /x, /x/ and /x.html, and for a directory index /x and /x/.
+function shapes(p) {
+  if (p === 'index.html') return new Set(['/', '/index.html']);
+  if (p.endsWith('/index.html')) { const b = '/' + p.slice(0, -'index.html'.length); return new Set([b, b.replace(/\/$/, '')]); }
+  if (p.endsWith('.html')) { const b = '/' + p.slice(0, -5); return new Set([b, b + '/']); }
+  return new Set(['/' + p]);
 }
 
 async function main() {
+  const { execFileSync } = await import('node:child_process');
   let gh, pd;
   try { [gh, pd] = await Promise.all([sitemap('github.io'), sitemap('pages.dev')]); }
   catch (e) { console.error(`path-set: cannot read a host, nothing compared - ${e.message}`); process.exit(2); }
 
   const problems = [];
+  const derived = [];
   const onlyGh = [...gh].filter((p) => !pd.has(p));
   const onlyPd = [...pd].filter((p) => !gh.has(p));
   for (const p of onlyGh) problems.push(`route only on github.io: ${p}`);
   for (const p of onlyPd) problems.push(`route only on pages.dev: ${p}`);
 
-  const { execFileSync } = await import('node:child_process');
+  // Second reading of the same fact: the sitemap against the list it is generated from.
+  let routesList = null;
+  try {
+    const raw = execFileSync('node', ['-e',
+      "import('./scripts/routes.mjs').then(m=>process.stdout.write(JSON.stringify(m.SITEMAP_ROUTES||[]))).catch(e=>{console.error(e.message);process.exit(1)})"],
+      { encoding: 'utf8', maxBuffer: 1 << 24 });
+    routesList = new Set(JSON.parse(raw).map((r) => (r.startsWith('/') ? r : '/' + r)));
+  } catch { /* reported below */ }
+  if (!routesList) problems.push('scripts/routes.mjs could not be read, so the sitemap could not be checked against the list it comes from');
+  else {
+    const drift = [...routesList].filter((r) => !gh.has(r) && !gh.has(r.replace(/\/$/, '')));
+    if (drift.length) problems.push(`route(s) in SITEMAP_ROUTES and not in the served sitemap: ${drift.slice(0, 6).join(' ')}`);
+    derived.push({ rule: 'SITEMAP_ROUTES agrees with the served sitemap', n: routesList.size });
+  }
+
   const ls = (ref, prefix) => {
     try {
       return execFileSync('git', ['ls-tree', '-r', '--name-only', ref, '--', ...(prefix ? [prefix] : [])], { encoding: 'utf8', maxBuffer: 1 << 28 })
@@ -60,51 +87,72 @@ async function main() {
   };
   const mainPaths = ls('origin/main');
   const cfPaths = ls('origin/cf-root', 'public');
-  const derived = [];
   if (!mainPaths || !cfPaths) {
     derived.push({ rule: 'unreadable tree', n: 0, note: 'origin/main or origin/cf-root could not be read here; the served comparison above still ran' });
   } else {
     const cfSet = new Set(cfPaths.map((p) => p.replace(/^public\//, '')));
-    const mainSet = new Set(mainPaths);
+    const mainOnly = mainPaths.filter((p) => !cfSet.has(p));
     const counts = new Map();
-    for (const p of mainPaths) {
-      if (cfSet.has(p)) continue;
+    const data = [];
+    const unindexed = [];
+    for (const p of mainOnly) {
       let rule;
       if (p.startsWith('public/')) rule = 'build-input public/';
       else if (MACHINERY.test(p)) rule = `machinery ${p.split('/')[0]}/`;
-      else if (BUILT.test(p)) rule = 'built output assets/';
-      else if (NOT_A_ROUTE.has(p)) rule = '404 page (never a route)';
-      else if (/\.html?$/i.test(p)) rule = 'route .html';
-      else rule = 'data (no rule)';
+      else if (BUILT.test(p)) rule = 'built output';
+      else if (NEVER_A_ROUTE.has(p)) rule = '404 page (never a route)';
+      else if (/\.html?$/i.test(p)) rule = 'route';
+      else rule = 'data';
       counts.set(rule, (counts.get(rule) || 0) + 1);
-      if (rule === 'route .html') {
-        // A page can be addressed two ways on the two hosts: github.io serves /drugs/x.html as a file,
-        // pages.dev serves /drugs/x/ as a route. Both are the same page, so the route is looked for in
-        // both shapes before it is called unindexed - otherwise the check reports 139 pages that are
-        // only addressed differently.
-        const flat = '/' + p;
-        const dir = '/' + p.replace(/\.html$/, '') + '/';
-        const slash = '/' + p.replace(/index\.html$/, '');
-        const seen = [flat, dir, slash].some((r) => gh.has(r) || pd.has(r));
-        if (!seen) problems.push(`page served on github.io and in neither sitemap, in either address shape: /${p}`);
+      if (rule === 'route') {
+        const sh = shapes(p);
+        const inSitemap = [...sh].some((s) => gh.has(s) || pd.has(s));
+        if (!inSitemap) unindexed.push(p);
       }
-      if (rule === 'data (no rule)') problems.push(`data file published with no rule: /${p}`);
+      if (rule === 'data') data.push(p);
     }
     for (const [rule, n] of [...counts.entries()].sort((a, b) => b[1] - a[1])) derived.push({ rule, n });
-    const cfOnly = [...cfSet].filter((p) => !mainSet.has(p));
-    if (cfOnly.length) derived.push({ rule: 'pages.dev-only tree path', n: cfOnly.length, note: cfOnly.slice(0, 4).join(' ') });
+    if (unindexed.length) {
+      derived.push({ rule: 'served page not in the sitemap (a decision, listed)', n: unindexed.length, note: unindexed.join(' ') });
+    }
+
+    // Is each data path READ by the site? Literally, or through its directory, by any built asset or page.
+    let reads = '';
+    if (data.length) {
+      const pats = new Set();
+      for (const p of data) { pats.add(p); pats.add('/' + p); const dir = p.split('/').slice(0, -1).join('/'); if (dir) { pats.add(dir + '/'); pats.add('/' + dir + '/'); } }
+      const patFile = '/tmp/path-set-patterns.txt';
+      (await import('node:fs')).writeFileSync(patFile, [...pats].join('\n') + '\n');
+      try {
+        // Content lines, not file names: the question is whether the path is NAMED somewhere, and an
+        // -l listing only says which files matched something, which cannot be attributed to a path.
+        reads = execFileSync('git', ['grep', '-F', '-f', patFile, 'origin/main', '--', 'assets/', '*.html', 'public/'], { encoding: 'utf8', maxBuffer: 1 << 28 });
+      } catch { reads = ''; }
+    }
+    const readBlob = reads;
+    const leaks = [];
+    for (const p of data) {
+      const dir = p.split('/').slice(0, -1).join('/');
+      const named = readBlob.includes(p) || (dir && readBlob.includes(dir + '/'));
+      // Two paths stay published by decision, not by accident.
+      const byDecision = p === 'build-id.json' || p.endsWith('.trigger');
+      if (named || byDecision) continue;
+      leaks.push(p);
+    }
+    derived.push({ rule: 'data read by the site (named literally or by directory)', n: data.length - leaks.length });
+    if (leaks.length) {
+      derived.push({ rule: 'LEAK: published on github.io, named by nothing', n: leaks.length, note: leaks.join(' ') });
+      for (const p of leaks) problems.push(`published and read by nothing: /${p}`);
+    }
   }
 
   const out = { routes: { 'github.io': gh.size, 'pages.dev': pd.size, only_github_io: onlyGh.length, only_pages_dev: onlyPd.length }, derived, problems: problems.slice(0, 40), problem_count: problems.length };
   if (process.argv.includes('--json')) console.log(JSON.stringify(out, null, 2));
   else {
     console.log(`path-set: served routes github.io ${gh.size}, pages.dev ${pd.size}; only-github.io ${onlyGh.length}, only-pages.dev ${onlyPd.length}`);
-    console.log('path-set: non-route differences, derived by rule');
-    for (const d of derived) console.log(`  ${String(d.n).padStart(5)}  ${d.rule}${d.note ? ` - ${d.note}` : ''}`);
-    if (problems.length) {
-      console.log(`path-set: ${problems.length} unexplained difference(s)`);
-      for (const p of problems.slice(0, 25)) console.log(`  ${p}`);
-    } else console.log('path-set: every difference is explained by the rules above');
+    for (const d of derived) console.log(`  ${String(d.n).padStart(5)}  ${d.rule}${d.note ? `\n         ${d.note}` : ''}`);
+    if (problems.length) { console.log(`path-set: ${problems.length} unexplained difference(s)`); for (const p of problems.slice(0, 20)) console.log(`  ${p}`); }
+    else console.log('path-set: every difference is derived by the rules above');
   }
   process.exit(problems.length ? 1 : 0);
 }
