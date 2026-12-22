@@ -26,7 +26,7 @@
       "paths": [
         ".github/workflows/smoke.yml"
       ],
-      "sha256": "c2f39847e5f6028b3bffecdeb4a0d72748c077ab15065199489067c44fe4850c",
+      "sha256": "9befd074ce866a7e94b41a6d43831599198389d21b6bd1e30b129a75dfd909d3",
       "why": "A push event runs the PUSHED ref's workflow file and a schedule event runs the default branch's, so this file exists twice and the two copies are two different programs. On 15 December two guards were added to main's copy and neither ever ran, because source's copy is the one CI executes on a push. scripts/check-workflow-mirror.mjs compares the branches; this entry pins the content so an edit to one copy cannot pass the build without the manifest moving with it."
     },
     {

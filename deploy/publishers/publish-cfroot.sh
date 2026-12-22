@@ -574,7 +574,7 @@ if ! git -C "$RT" show :forms/index.html > /tmp/cfroot-staged-page.$$ 2>>"$LOG";
   exit 1
 fi
 if ! python3 - /tmp/cfroot-staged-page.$$ "$PUB" <<'FORMSSTAMP' >> "$LOG" 2>&1
-import datetime, json, re, subprocess, sys
+import datetime, json, os, re, subprocess, sys
 page_path, pub = sys.argv[1], sys.argv[2]
 try:
     html = open(page_path, encoding='utf-8').read()
@@ -586,14 +586,42 @@ if not m:
              'cannot be shown to be current')
 stamp = datetime.datetime.strptime(m.group(1) + ' ' + m.group(2), '%d %b %Y %H:%M').replace(
     tzinfo=datetime.timezone.utc)
-raw = subprocess.run(['git', '-C', pub, 'show',
-                      'refs/remotes/nursegulf-publish/main:forms/manifest.json'],
-                     capture_output=True, text=True)
-if raw.returncode != 0:
-    sys.exit("cf-root forms page: cannot read main's forms/manifest.json to compare against")
-probe = (json.loads(raw.stdout or '{}') or {}).get('probe_at')
+# THE COMPARISON MOVED OFF THE MANIFEST WITH THE MANIFEST ITSELF, AND IT NOW ANSWERS A NARROWER
+# QUESTION - said here rather than left to look like the old check under a new name. The old check
+# asked "is the manifest this publish is about to ship main's manifest": it compared a 187 KB base
+# of rows, etags and sha256s, which this publish no longer ships at all. The question it was really
+# serving is the one that matters to a reader: can the page this commit publishes be shown to be as
+# new as the newest sweep main knows about? The committed forms/sweep.json answers exactly that,
+# because it is written by the same emit that writes the page and carries that emit's probe_at. What
+# is no longer checked: that the row-level base behind the page matches main's byte for byte. That
+# comparison has no subject now - the base is in the actions cache, not in either tree.
+def main_sweep():
+    raw = subprocess.run(['git', '-C', pub, 'show',
+                          'refs/remotes/nursegulf-publish/main:forms/sweep.json'],
+                         capture_output=True, text=True)
+    if raw.returncode == 0:
+        try:
+            at = (json.loads(raw.stdout or '{}') or {}).get('probe_at')
+        except ValueError:
+            at = None
+        if at:
+            return at, "main's committed forms/sweep.json"
+    # A stamp that cannot be read is not a sweep that did not happen. Fall back to the collector's
+    # live manifest in the publish tree - the file the build just diffed against - and print which
+    # one answered, so a publish that leaned on the fallback is visible rather than assumed.
+    try:
+        with open(os.path.join(pub, 'forms', 'manifest.json'), encoding='utf-8') as fh:
+            at = (json.load(fh) or {}).get('probe_at')
+    except (OSError, ValueError):
+        at = None
+    if at:
+        return at, 'the live forms/manifest.json in the publish tree'
+    return None, None
+
+probe, sweep_from = main_sweep()
 if not probe:
-    sys.exit("cf-root forms page: main's manifest carries no probe_at, so there is nothing to compare against")
+    sys.exit("cf-root forms page: neither main's committed forms/sweep.json nor the live manifest "
+             "in the publish tree names a sweep, so there is nothing to compare against")
 # RULE for every comparison in this publisher: compare at the precision of the thing being
 # compared, never at the precision of the field that happens to hold it. This page prints the sweep
 # to the minute and the manifest carries seconds, so a naive compare calls a forty-second gap
@@ -603,8 +631,8 @@ if stamp < want:
     sys.exit('cf-root forms page: this commit would publish a page naming %s but the collector\'s newest '
              'sweep is %s; refusing to commit a page older than the sweep main records'
              % (stamp.strftime('%Y-%m-%dT%H:%MZ'), want.strftime('%Y-%m-%dT%H:%MZ')))
-print('forms: the staged page names %s, not older than main\'s sweep %s'
-      % (stamp.strftime('%Y-%m-%dT%H:%MZ'), want.strftime('%Y-%m-%dT%H:%MZ')))
+print('forms: the staged page names %s, not older than the sweep %s names (%s)'
+      % (stamp.strftime('%Y-%m-%dT%H:%MZ'), want.strftime('%Y-%m-%dT%H:%MZ'), sweep_from))
 FORMSSTAMP
 then
   echo "STOPPED: the /forms/ page this commit would publish is older than the collector's newest sweep, or cannot be shown to be current. Nothing committed, nothing pushed." >&2
