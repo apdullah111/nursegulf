@@ -145,15 +145,6 @@
       "why": "Written on main by `python3 forms/build.py all` in forms-recheck.yml, which has no carry step, so main is the only writer and source's copy is frozen at 16 December. The publish takes main's copy into dist rather than the build's, so main is the copy that reaches a reader. Declared intentional 17 December 2026."
     },
     {
-      "name": "the forms manifest",
-      "paths": [
-        "forms/manifest.json"
-      ],
-      "intentional": true,
-      "authoritative": "main",
-      "why": "Same writer as the forms page: the collector on main rewrites it and nothing carries it back to source, so source's copy is frozen at 16 December. Declared intentional 17 December 2026."
-    },
-    {
       "name": "the forms sweep state",
       "paths": [
         "forms/state.json"
