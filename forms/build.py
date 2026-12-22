@@ -33,6 +33,7 @@ CACHE = os.path.join(HERE, 'cache')
 NOTICE_SNAPS = os.path.join(CACHE, 'notices')
 # No FILES or QUAR: this collector writes no bytes. documents/files owns every PDF.
 MANIFEST = os.path.join(HERE, 'manifest.json')
+SWEEP = os.path.join(HERE, 'sweep.json')
 PAGE = os.path.join(HERE, 'index.html')
 
 # The documents collector owns the bytes and it is allowed to take a document out of the mirror -
@@ -615,6 +616,16 @@ def sweep_stamp(probe, prev_manifest):
     recorded = (prev_manifest or {}).get('probe_at')
     if isinstance(recorded, str) and recorded:
         return recorded, 'manifest'
+    # THE STAMP IS THE LAST NAMED SWEEP, AND IT IS THE FALLBACK, NOT THE PRIMARY. The manifest is
+    # about to live in the actions cache rather than the published tree, and a build on the other
+    # branch regenerates this page from whatever base the carry could give it - which can be none.
+    # The stamp is a few dozen bytes carrying the one fact the page needs from the collector, so a
+    # tree with no base still dates the page from a sweep that actually happened instead of losing
+    # the line. It is read only when neither a probe nor a manifest can name one: if it ever becomes
+    # the usual source, the record says so through probe_source and that is a defect to look at.
+    stamp = load_json(SWEEP, {})
+    if isinstance(stamp, dict) and isinstance(stamp.get('probe_at'), str) and stamp['probe_at']:
+        return stamp['probe_at'], 'stamp'
     return '', None
 
 
@@ -903,6 +914,12 @@ def stage_emit():
     save_json(STATE, st)
     with open(PAGE, 'w', encoding='utf-8') as f:
         f.write(render_page(manifest).replace('@@SITE@@', site_origin()))
+    # THE STAMP IS WRITTEN HERE, IN THE SAME STEP THAT WRITES THE PAGE, so the date on the page and
+    # the date in the stamp cannot disagree. And it is written ONLY when this run can name a sweep:
+    # a failed or skipped sweep leaves the previous stamp untouched, because a stale honest date is
+    # worth more than a current dishonest one.
+    if probe_at:
+        save_json(SWEEP, dict(probe_at=probe_at, source=probe_source, written_at=ts))
     print(json.dumps(counts), f'{len(entries)} rows, {len(events)} transitions', file=sys.stderr)
 
 
