@@ -8,6 +8,11 @@
  * report 258 false differences. What must agree is that each page HAS an entry, HAS a stylesheet, and
  * carries the same title, the same number of JSON-LD blocks and the same number of images.
  *
+ * THE EXAMPLE THAT PROVED IT. /pathways/ serves two route sheets on each host - the page's own sheet
+ * and the shared one - but the two hosts serve DIFFERENT files for the second slot. Presence and count
+ * agree; the names do not, and must not be compared. A check that compared names would have called
+ * that page broken on a day it was correct.
+ *
  * usage: node scripts/check-head-signature.mjs [--limit N] [--json]
  * exit 0  every route's head agrees on both hosts
  * exit 1  a route whose head disagrees
