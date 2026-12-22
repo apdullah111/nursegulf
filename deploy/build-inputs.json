@@ -39,15 +39,6 @@
    ]
   },
   {
-   "path": "forms/manifest.json",
-   "to": "forms/manifest.json",
-   "why": "the forms collector's manifest",
-   "branches": [
-    "source",
-    "main"
-   ]
-  },
-  {
    "path": "forms/state.json",
    "to": "forms/state.json",
    "why": "the collector's record of what it has seen",

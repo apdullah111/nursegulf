@@ -219,6 +219,16 @@ for (const f of files) {
 /* The forms page's dates are its product: every document it shows must still have its
    mirrored file, and the manifest must be dated from a real probe, not from an emit. */
 const manPath = join(ROOT, 'forms/manifest.json');
+if (!existsSync(manPath)) {
+  /* A CHECK THAT DID NOT RUN IS NOT A CHECK THAT PASSED. The manifest is the sweep's diff base and
+     lives in the actions cache now, so a cold cache means this tree has none - and until 22 December
+     the whole per-document mirror check below simply vanished in that case, leaving a green that had
+     looked at nothing. It is named as a finding instead, so "checked and clean" and "not checked"
+     cannot be read as the same result. */
+  soft.push({ what: 'forms manifest absent, per-document mirror checks DID NOT RUN',
+    detail: `${manPath} is not in this tree (the actions cache was cold, or the collector has not run here). ` +
+      'Every other check in this report ran; this one did not, and its absence is not a pass.' });
+}
 if (existsSync(manPath)) {
   const man = JSON.parse(readFileSync(manPath, 'utf8'));
   const statePath = join(ROOT, 'forms/state.json');

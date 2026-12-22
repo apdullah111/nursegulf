@@ -27,7 +27,11 @@ MAIN = 'refs/remotes/origin/main'
 
 SAME = [
     'documents/manifest.json', 'documents/state.json', 'documents/log.jsonl',
-    'documents/catalog.json', 'forms/manifest.json', 'forms/state.json',
+    'documents/catalog.json', 'forms/state.json',
+    # forms/manifest.json LEFT THIS LIST on 22 December, with the file: it stopped being tracked
+    # on main and became the sweep's diff base in the actions cache, so there is no committed
+    # copy to carry and the collector's live file is already in the tree this carries into. A
+    # carry of a path that no longer exists in git fails at the first build.
     'forms/log.jsonl', 'courses/index.json', 'scholarships/index.json',
     'public/documents/manifest.json',
     'jobs/index.json',

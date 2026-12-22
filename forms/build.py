@@ -33,6 +33,7 @@ CACHE = os.path.join(HERE, 'cache')
 NOTICE_SNAPS = os.path.join(CACHE, 'notices')
 # No FILES or QUAR: this collector writes no bytes. documents/files owns every PDF.
 MANIFEST = os.path.join(HERE, 'manifest.json')
+SWEEP = os.path.join(HERE, 'sweep.json')
 PAGE = os.path.join(HERE, 'index.html')
 
 # The documents collector owns the bytes and it is allowed to take a document out of the mirror -
@@ -568,6 +569,28 @@ def notice_transition(prev, r, vts, ts, day, n):
     return events
 
 
+def load_manifest_base():
+    """The manifest this sweep diffs against, and which state it was in.
+
+    Returns (manifest, state) where state is:
+      'present'  a manifest with documents in it - the normal case, restored from the actions cache
+                 or carried in by the publish
+      'empty'    the file exists but carries no documents, which is a full re-diff wearing the
+                 clothes of a manifest
+      'absent'   no file at all - a cold cache, or a first run
+    The distinction is the point: a sweep that diffs against nothing and a sweep that finds nothing
+    changed produce the same count, and only one of them is a measurement. Whoever reads the record
+    needs to know which one they are looking at.
+    """
+    doc = load_json(MANIFEST, None)
+    if not isinstance(doc, dict):
+        return {}, 'absent'
+    docs = doc.get('documents')
+    if not isinstance(docs, list) or not docs:
+        return doc, 'empty'
+    return doc, 'present'
+
+
 def sweep_stamp(probe, prev_manifest):
     """What the page prints as "last sweep", and which producer that value came from.
 
@@ -593,6 +616,16 @@ def sweep_stamp(probe, prev_manifest):
     recorded = (prev_manifest or {}).get('probe_at')
     if isinstance(recorded, str) and recorded:
         return recorded, 'manifest'
+    # THE STAMP IS THE LAST NAMED SWEEP, AND IT IS THE FALLBACK, NOT THE PRIMARY. The manifest is
+    # about to live in the actions cache rather than the published tree, and a build on the other
+    # branch regenerates this page from whatever base the carry could give it - which can be none.
+    # The stamp is a few dozen bytes carrying the one fact the page needs from the collector, so a
+    # tree with no base still dates the page from a sweep that actually happened instead of losing
+    # the line. It is read only when neither a probe nor a manifest can name one: if it ever becomes
+    # the usual source, the record says so through probe_source and that is a defect to look at.
+    stamp = load_json(SWEEP, {})
+    if isinstance(stamp, dict) and isinstance(stamp.get('probe_at'), str) and stamp['probe_at']:
+        return stamp['probe_at'], 'stamp'
     return '', None
 
 
@@ -626,8 +659,26 @@ def stage_emit():
     vts = probe.get('at') or ts
     # What the page prints as "last sweep", and which producer wrote it: a probe this run, or the
     # sweep the manifest already in this tree records. Nothing else - see sweep_stamp().
-    prev = load_json(MANIFEST, {})
+    prev, base_state = load_manifest_base()
+    base_rows = len(prev.get('documents') or [])
+    base_probe_at = prev.get('probe_at') or None
     probe_at, probe_source = sweep_stamp(probe, prev)
+    # A DIFF BASE THAT IS MISSING IS NOT A DIFF THAT IS EMPTY. The manifest is the record a sweep
+    # compares against; it is restored from the actions cache before this runs, and a cache can be
+    # evicted. When it is absent every row is compared against nothing, which is a full re-diff, not
+    # "nothing changed" - and the two look identical in a count. So the state is named in the record
+    # this run writes and printed on the way, and a cold base is visible in the output rather than
+    # inferred from a number that happens to look quiet.
+    if base_state == 'absent':
+        print('forms: diff base ABSENT - no manifest in the tree and none restored from cache. This run '
+              'compares every row against nothing and reports the whole set as it now stands; it is not '
+              'a "nothing changed" sweep.', file=sys.stderr)
+    elif base_state == 'empty':
+        print('forms: diff base EMPTY - the manifest is present but carries no documents. Same '
+              'consequence as absent: this run is a full re-diff.', file=sys.stderr)
+    else:
+        print(f'forms: diff base present, {base_rows} row(s), sweep {base_probe_at or "unnamed"}',
+              file=sys.stderr)
     # Refuse rather than print an old date. A tree whose collector state is a week old should fail
     # its build: the carry puts main's manifest in the tree before the build, so a healthy tree
     # never reaches this, and a tree that does is one whose page would have lied to a reader.
@@ -825,6 +876,7 @@ def stage_emit():
 
     manifest = dict(
         generated_at=ts,
+        diff_base=dict(state=base_state, rows=base_rows, probe_at=base_probe_at),
         probe_at=probe_at,
         probe_source=probe_source,
         policy=dict(recheck_hours=5, confirm_sweeps=CONFIRM_SWEEPS,
@@ -861,7 +913,13 @@ def stage_emit():
     st['last_emit'] = ts
     save_json(STATE, st)
     with open(PAGE, 'w', encoding='utf-8') as f:
-        f.write(render_page(manifest))
+        f.write(render_page(manifest).replace('@@SITE@@', site_origin()))
+    # THE STAMP IS WRITTEN HERE, IN THE SAME STEP THAT WRITES THE PAGE, so the date on the page and
+    # the date in the stamp cannot disagree. And it is written ONLY when this run can name a sweep:
+    # a failed or skipped sweep leaves the previous stamp untouched, because a stale honest date is
+    # worth more than a current dishonest one.
+    if probe_at:
+        save_json(SWEEP, dict(probe_at=probe_at, source=probe_source, written_at=ts))
     print(json.dumps(counts), f'{len(entries)} rows, {len(events)} transitions', file=sys.stderr)
 
 
@@ -992,6 +1050,28 @@ def page_row(p):
             f'</tr>')
 
 
+def site_origin():
+    """The site's address, read from the one place it is written down.
+
+    scripts/site.mjs holds SITE_ORIGIN and SITE_PATH, and every canonical link, JSON-LD @id and
+    sitemap entry in the build is derived from them. This generator used to hardcode the address in
+    ten links of its own - the icon, the canonical, the forms stylesheet and the nav - which made a
+    second copy of it, so a domain move would have had to find them. The template carries @@SITE@@
+    where the address goes and the page is written with it substituted, so there is one source and
+    this module refuses rather than guessing if it is missing.
+    """
+    path = os.path.join(HERE, '..', 'scripts', 'site.mjs')
+    try:
+        src = open(path, encoding='utf-8').read()
+    except OSError:
+        raise SystemExit('forms/build.py: scripts/site.mjs is missing, and it is where the site address lives')
+    origin = re.search(r"export const SITE_ORIGIN = '([^']+)'", src)
+    spath = re.search(r"export const SITE_PATH = '([^']*)'", src)
+    if not origin or not spath:
+        raise SystemExit('forms/build.py: scripts/site.mjs no longer exports SITE_ORIGIN and SITE_PATH')
+    return (origin.group(1) + spath.group(1)).rstrip('/')
+
+
 def site_stylesheet():
     """The stylesheet the rest of the site is using right now.
 
@@ -1107,15 +1187,15 @@ def render_page(m):
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0f766e" />
-<link rel="icon" type="image/svg+xml" href="https://nursegulf.pages.dev/favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="@@SITE@@/favicon.svg" />
 <title>Official forms and documents, mirrored and re-checked · NurseGulf</title>
 <meta name="description" content="Every official form and document on the Saudi SNLE and US NCLEX paths, served from NurseGulf or linked to the body that publishes it where the publisher does not allow a copy, with the date it was last verified." />
-<link rel="canonical" href="https://nursegulf.pages.dev/forms/" />
+<link rel="canonical" href="@@SITE@@/forms/" />
 <link rel="stylesheet" href="''' + site_stylesheet() + '''" />
-<link rel="stylesheet" href="https://nursegulf.pages.dev/forms/forms.css" />
+<link rel="stylesheet" href="@@SITE@@/forms/forms.css" />
 </head>
 <body>
-<nav class="pw-snav" aria-label="Pathways"><a class="pw-snav-brand" href="https://nursegulf.pages.dev/">NurseGulf</a><span class="pw-snav-links"><a href="https://nursegulf.pages.dev/pathways/">Pathways</a><a href="https://nursegulf.pages.dev/pathway/egypt/">The Egyptian paperwork</a><a href="https://nursegulf.pages.dev/pathway/snle/">Saudi SNLE</a><a href="https://nursegulf.pages.dev/pathway/nclex/">US NCLEX-RN</a><a href="https://nursegulf.pages.dev/pathway/india/">Sitting the NCLEX in India</a><a href="https://nursegulf.pages.dev/forms/" aria-current="page">Official forms</a></span></nav>
+<nav class="pw-snav" aria-label="Pathways"><a class="pw-snav-brand" href="@@SITE@@/">NurseGulf</a><span class="pw-snav-links"><a href="@@SITE@@/pathways/">Pathways</a><a href="@@SITE@@/pathway/egypt/">The Egyptian paperwork</a><a href="@@SITE@@/pathway/snle/">Saudi SNLE</a><a href="@@SITE@@/pathway/nclex/">US NCLEX-RN</a><a href="@@SITE@@/pathway/india/">Sitting the NCLEX in India</a><a href="@@SITE@@/forms/" aria-current="page">Official forms</a></span></nav>
 <main class="pw">
 <header class="pw-head">
 <span class="pw-kicker">Official forms</span>

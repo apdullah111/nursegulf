@@ -40,7 +40,13 @@ documents/log.jsonl                    main    carry?,protect
 documents/catalog.json                 main    carry?,protect
 documents/files                        main    carry?,protect,dir
 public/documents/files                 main    carry?,protect,dir
-forms/manifest.json                    main    carry!,protect
+# forms/manifest.json HAD A ROW HERE - main, carry!, protect - AND IT WAS DROPPED DELIBERATELY on
+# 22 December, when the file stopped being tracked: it is the sweep's diff base in the actions
+# cache, gitignored on both sides. The protect claim exists so a publish will not COMMIT a
+# collector-owned path that git would otherwise stage, and with the file ignored git add -A
+# cannot stage it, so the claim has no subject. Do not restore a row for a file that is in no
+# tree. If a collector-owned path is tracked again, check-ownership's derivation from its pin
+# pair is what catches it.
 forms/state.json                       main    carry!,protect
 forms/log.jsonl                        main    carry,protect
 forms/files                            main    carry,protect,dir
@@ -116,6 +122,8 @@ public/scholarships/refresh.py         source  mirror
 package.json                           source  mirror
 package-lock.json                      source  mirror
 scripts/check-keys-present.mjs         source  mirror
+scripts/dispatch-smoke.mjs             source  mirror
+scripts/site.mjs                      source  mirror
 scripts/dispatch-documents-floor.sh     main    mirror
 forms/RUNBOOK.md                        source  carry
 scripts/dispatch-forms-floor.sh         source  carry

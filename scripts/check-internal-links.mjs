@@ -23,7 +23,10 @@ const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i;
    the site and can never resolve in dist. Declared here rather than skipped by pattern, so a
    second one has to be named with its reason instead of quietly matching. */
 const SERVER_ONLY = new Map([
-  ['forms/manifest.json', 'written by the forms watcher on main; present in the deploy tree, never built'],
+  // forms/manifest.json was here until 22 December: an allowance for a file the page linked to and
+  // the build never emitted. The page no longer links to it and the file is published nowhere, so
+  // the allowance named something that exists in no tree - a record that would one day be read as a
+  // fact. An allowance earns its line by describing a link that exists.
 ]);
 
 const walk = (dir, out = []) => {
