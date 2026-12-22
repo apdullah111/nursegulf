@@ -120,16 +120,41 @@ jobs:
           if [ -s documents/state.json ]; then
             echo "documents/state.json was already in the tree (cache restore or a previous step)."
           else
-            git fetch -q --depth=1 origin source:refs/remotes/origin/source
-            git show origin/source:documents/state.json > documents/state.json
+            # A fetch of another branch races that branch's own pushes, so one rejection must not
+            # cost a sweep: two attempts with a pause between them, and only the final failure is
+            # annotated, so the annotation budget below stays available to it.
+            ok=0
+            for attempt in 1 2; do
+              if fetch_out=$(git fetch --no-tags origin source:refs/remotes/origin/source 2>&1); then
+                ok=1
+                break
+              fi
+              echo "fetch attempt $attempt of 2 failed; its output follows"
+              printf '%s\n' "$fetch_out" | tail -n 6
+              if [ "$attempt" -lt 2 ]; then sleep 5; fi
+            done
+            if [ "$ok" -ne 1 ]; then
+              # Six lines plus the header, because GitHub keeps about ten annotations per step and
+              # the eleventh - the line a reader actually needs - is the one it drops.
+              echo "::error::could not fetch origin/source to restore documents/state.json"
+              printf '%s\n' "$fetch_out" | tail -n 6 | while IFS= read -r line; do echo "::error::fetch: $line"; done
+              exit 1
+            fi
+            if ! git show origin/source:documents/state.json > documents/state.json 2>/tmp/show-state.err; then
+              echo "::error::origin/source holds no documents/state.json to restore"
+              tail -n 6 /tmp/show-state.err | while IFS= read -r line; do echo "::error::git show: $line"; done
+              exit 1
+            fi
             echo "documents/state.json came from origin/source; the cache was cold."
           fi
-          python3 - <<'EOF'
-          import json
-          d = json.load(open('documents/state.json', encoding='utf-8'))
-          rows = d.get('documents') or {}
-          print('documents/state.json: %d document(s), version %s' % (len(rows), d.get('version')))
-          EOF
+          # The parse is a command like any other: a bare exit 1 here is what made this step fail
+          # without saying why, so its own failure is named and its exception line carried.
+          if ! parse_out=$(python3 -c "import json;d=json.load(open('documents/state.json',encoding='utf-8'));rows=d.get('documents') or {};print('documents/state.json: %d document(s), version %s' % (len(rows), d.get('version')))" 2>&1); then
+            echo "::error::the restored documents/state.json could not be read as JSON"
+            printf '%s\n' "$parse_out" | tail -n 6 | while IFS= read -r line; do echo "::error::state: $line"; done
+            exit 1
+          fi
+          printf '%s\n' "$parse_out"
           # THE RULE, ENFORCED RATHER THAN REMEMBERED. A file that must exist at runtime and must never
           # be published needs a check, not a step someone has to remember: refuse if it is tracked, and
           # refuse if the ignore rule that keeps it out of a commit has gone missing.
@@ -142,7 +167,6 @@ jobs:
             exit 1
           fi
           echo "documents/state.json is untracked and ignored, as it must be."
-
       - name: what the page says now
         run: |
           python3 forms/ci.py fingerprint forms/manifest.json > /tmp/before.txt
