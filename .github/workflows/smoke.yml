@@ -99,20 +99,25 @@ jobs:
       # The forms guard reads the collector's manifest, which lives on main and not in this tree:
       # forms/build.py refuses to emit a page whose stamp would claim a sweep older than the tree can
       # name. That is the honesty the guard was built for, and this workflow never fed it - so from
-      # 12:50 today every push went red at step 55 of build:site with "refusing to write /forms/: the
-      # newest sweep this tree can name is ... (26.6h old, from manifest)", six times, while the
-      # commits themselves were fine. Same shape as the jobs-feed carry above, same reason: the
-      # collector's outputs live on main, the guard runs here, so the artefact is carried across.
-      - name: the collector's forms manifest, for the guard
+      # 12:50 on 22 December every push went red at step 55 of build:site with "refusing to write
+      # /forms/: the newest sweep this tree can name is ... (26.6h old, from manifest)", six times,
+      # while the commits themselves were fine. The artefact is carried across, but it is no longer
+      # carried OUT OF A REF: forms/manifest.json stopped being tracked on main on 22 December, when
+      # it became the sweep's diff base in the actions cache. A `git show main:forms/manifest.json`
+      # here would have died the first time this ran, which is the same defect in the other
+      # direction - a step reading a path that had moved. So it restores from the cache the sweep
+      # writes (same key family, forms-manifest-), and a cold cache is named rather than silent:
+      # build.py records the base as ABSENT and dates the page from the committed stamp.
+      - name: the collector's diff base, restored from the cache the sweep writes
+        uses: actions/cache/restore@v6
+        with:
+          path: forms/manifest.json
+          key: forms-manifest-${{ github.run_id }}
+          restore-keys: forms-manifest-
+      - name: which diff base this build has, named rather than inferred
         run: |
           set -euo pipefail
-          git fetch --no-tags --depth=1 origin main
-          mkdir -p forms
-          git show FETCH_HEAD:forms/manifest.json > forms/manifest.json
-          if git cat-file -e FETCH_HEAD:forms/state.json 2>/dev/null; then
-            git show FETCH_HEAD:forms/state.json > forms/state.json
-          fi
-          node -e 'const m=require("./forms/manifest.json");console.log("forms manifest carried from main:", m.probe_at || m.generated_at || "(no stamp)")'
+          node -e 'const fs=require("fs");const p="forms/manifest.json";if(!fs.existsSync(p)){console.log("forms: no diff base in this build - the cache restored none; build.py records the state as ABSENT and dates the page from the committed stamp, refusing only if that stamp is over 24h old")}else{const m=JSON.parse(fs.readFileSync(p,"utf8"));console.log("forms: diff base restored from the cache, probe_at",m.probe_at||"(unnamed)","-",(m.documents||[]).length,"rows")}'
       # build:site is one npm script of 69 commands joined by &&, so a red run says only that
       # build:site failed - and the run log needs admin rights on this repository, so the one line
       # that matters is the one nobody can read. This keeps the same single command but lifts the
