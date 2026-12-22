@@ -14,9 +14,9 @@
       "pages": 0
     },
     "moderate": {
-      "violations": 15,
-      "nodes": 15,
-      "pages": 13
+      "violations": 0,
+      "nodes": 0,
+      "pages": 0
     },
     "minor": {
       "violations": 0,
@@ -24,277 +24,8 @@
       "pages": 0
     }
   },
-  "rules": [
-    {
-      "id": "landmark-unique",
-      "impact": "moderate",
-      "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=axeAPI",
-      "tags": [
-        "cat.semantics",
-        "best-practice"
-      ],
-      "pages": 13,
-      "nodes": 13,
-      "sampleTargets": [
-        {
-          "url": "https://nursegulf.pages.dev/diplomas/",
-          "target": [
-            ".app > main"
-          ]
-        },
-        {
-          "url": "https://nursegulf.pages.dev/learn/adult/",
-          "target": [
-            ".recap-nav"
-          ]
-        },
-        {
-          "url": "https://nursegulf.pages.dev/learn/basic_care/",
-          "target": [
-            ".recap-nav"
-          ]
-        },
-        {
-          "url": "https://nursegulf.pages.dev/learn/fundamentals/",
-          "target": [
-            ".recap-nav"
-          ]
-        },
-        {
-          "url": "https://nursegulf.pages.dev/learn/health_promotion/",
-          "target": [
-            ".recap-nav"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "landmark-main-is-top-level",
-      "impact": "moderate",
-      "help": "Main landmark should not be contained in another landmark",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-main-is-top-level?application=axeAPI",
-      "tags": [
-        "cat.semantics",
-        "best-practice"
-      ],
-      "pages": 1,
-      "nodes": 1,
-      "sampleTargets": [
-        {
-          "url": "https://nursegulf.pages.dev/diplomas/",
-          "target": [
-            "main > main"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "landmark-no-duplicate-main",
-      "impact": "moderate",
-      "help": "Document should not have more than one main landmark",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-main?application=axeAPI",
-      "tags": [
-        "cat.semantics",
-        "best-practice"
-      ],
-      "pages": 1,
-      "nodes": 1,
-      "sampleTargets": [
-        {
-          "url": "https://nursegulf.pages.dev/diplomas/",
-          "target": [
-            ".app > main"
-          ]
-        }
-      ]
-    }
-  ],
+  "rules": [],
   "worstPages": [
-    {
-      "url": "https://nursegulf.pages.dev/diplomas/",
-      "score": 6,
-      "counts": {
-        "moderate": 3
-      },
-      "rules": [
-        "landmark-main-is-top-level(1)",
-        "landmark-no-duplicate-main(1)",
-        "landmark-unique(1)"
-      ],
-      "title": "Professional diplomas · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/adult/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Adult nursing: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/basic_care/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Basic Care and Comfort: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/fundamentals/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Nursing fundamentals: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/health_promotion/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Health Promotion and Maintenance: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/management/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Management and leadership: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/management_of_care/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Management of Care: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/maternal_child/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Maternal-child nursing: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/pharmacology/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Pharmacological and Parenteral Therapies: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/physiological_adaptation/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Physiological Adaptation: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/psychosocial/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Psychosocial Integrity: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/reduction_risk/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Reduction of Risk Potential: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/safety_infection/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Safety and Infection Prevention and Control: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
     {
       "url": "https://nursegulf.pages.dev/about/",
       "score": 0,
@@ -351,6 +82,16 @@
       "counts": {},
       "rules": [],
       "title": "CV check: what your CV already proves · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/diplomas/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Professional diplomas · NurseGulf",
       "lang": "en",
       "h1Count": 1,
       "status": 200
@@ -414,193 +155,129 @@
       "lang": "en",
       "h1Count": 1,
       "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/drugs/adenosine",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Adenosine in SVT: the rapid push, the flush and the pause · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/drugs/alteplase",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Alteplase in stroke: 0.9 mg/kg, the 90 mg cap and the bolus · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/drugs/amikacin",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Amikacin: 15 mg/kg a day and the level that decides the next dose · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/drugs/aminophylline",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Aminophylline: the loading dose, the infusion and the level behind both · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/drugs/amiodarone",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Amiodarone infusion: 150 mg, then the 30 mg/min ceiling · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/drugs/amphotericin-b",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Liposomal amphotericin B: 3 to 6 mg/kg over 120 minutes · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/drugs/andexanet-alfa",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Andexanet alfa: 400 or 800 mg bolus and the 120 minute infusion · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/drugs/angiotensin-ii",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Angiotensin II infusion: 20 ng/kg/min start and ceilings · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/drugs/apixaban",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Apixaban in ICU: 5 mg twice daily and the three halving rules · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/drugs/argatroban",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Argatroban infusion: 2 mcg/kg/min and the aPTT it is titrated to · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/drugs/aspirin",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Aspirin in suspected MI: 150 to 300 mg loading dose and the 300 mg ceiling · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/drugs/atracurium",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Atracurium: 0.4 to 0.5 mg/kg and the block you must measure · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
     }
   ],
   "pages": [
-    {
-      "url": "https://nursegulf.pages.dev/diplomas/",
-      "score": 6,
-      "counts": {
-        "moderate": 3
-      },
-      "rules": [
-        "landmark-main-is-top-level(1)",
-        "landmark-no-duplicate-main(1)",
-        "landmark-unique(1)"
-      ],
-      "title": "Professional diplomas · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/adult/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Adult nursing: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/basic_care/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Basic Care and Comfort: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/fundamentals/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Nursing fundamentals: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/health_promotion/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Health Promotion and Maintenance: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/management/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Management and leadership: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/management_of_care/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Management of Care: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/maternal_child/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Maternal-child nursing: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/pharmacology/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Pharmacological and Parenteral Therapies: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/physiological_adaptation/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Physiological Adaptation: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/psychosocial/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Psychosocial Integrity: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/reduction_risk/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Reduction of Risk Potential: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
-    {
-      "url": "https://nursegulf.pages.dev/learn/safety_infection/",
-      "score": 2,
-      "counts": {
-        "moderate": 1
-      },
-      "rules": [
-        "landmark-unique(1)"
-      ],
-      "title": "Safety and Infection Prevention and Control: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 1,
-      "status": 200
-    },
     {
       "url": "https://nursegulf.pages.dev/about/",
       "score": 0,
@@ -657,6 +334,16 @@
       "counts": {},
       "rules": [],
       "title": "CV check: what your CV already proves · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/diplomas/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Professional diplomas · NurseGulf",
       "lang": "en",
       "h1Count": 1,
       "status": 200
@@ -2742,6 +2429,126 @@
       "status": 200
     },
     {
+      "url": "https://nursegulf.pages.dev/learn/adult/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Adult nursing: the section, its weights and its items · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/learn/basic_care/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Basic Care and Comfort: the section, its weights and its items · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/learn/fundamentals/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Nursing fundamentals: the section, its weights and its items · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/learn/health_promotion/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Health Promotion and Maintenance: the section, its weights and its items · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/learn/management/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Management and leadership: the section, its weights and its items · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/learn/management_of_care/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Management of Care: the section, its weights and its items · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/learn/maternal_child/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Maternal-child nursing: the section, its weights and its items · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/learn/pharmacology/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Pharmacological and Parenteral Therapies: the section, its weights and its items · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/learn/physiological_adaptation/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Physiological Adaptation: the section, its weights and its items · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/learn/psychosocial/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Psychosocial Integrity: the section, its weights and its items · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/learn/reduction_risk/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Reduction of Risk Potential: the section, its weights and its items · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/learn/safety_infection/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Safety and Infection Prevention and Control: the section, its weights and its items · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
       "url": "https://nursegulf.pages.dev/mock/",
       "score": 0,
       "counts": {},
@@ -3060,6 +2867,6 @@
     "multiH1": [],
     "noMain": []
   },
-  "audited_commit": "2963fa425c1b4e9b8dd9ee082eee1ebbd958661c",
-  "covered_by_run": "build and smoke dispatched for this commit: dispatch-smoke: build and smoke run 51043911925 covers 68186429532a067ba43c6efa19b3d323d653964a (queued)"
+  "audited_commit": "95e422d68571d56d9e7373306803a191a71eb586",
+  "covered_by_run": "none recorded - this sweep pushes with the workflow token, so no run covers this commit unless the dispatch that follows starts one"
 }

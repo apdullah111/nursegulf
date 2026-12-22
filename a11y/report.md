@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-22T11:18:02.814Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-22T11:41:49.128Z
 
 Pages audited: **258** (failed to load: 0)
 
@@ -10,29 +10,26 @@ Pages audited: **258** (failed to load: 0)
 |---|---|---|---|
 | critical | 0 | 0 | 0 |
 | serious | 0 | 0 | 0 |
-| moderate | 15 | 15 | 13 |
+| moderate | 0 | 0 | 0 |
 | minor | 0 | 0 | 0 |
 
 ## 2. Violations by rule
 
 | Rule | Impact | Pages | Instances | What it is |
 |---|---|---|---|---|
-| landmark-unique | moderate | 13 | 13 | Landmarks should have a unique role or role/label/title (i.e. accessible name) combination |
-| landmark-main-is-top-level | moderate | 1 | 1 | Main landmark should not be contained in another landmark |
-| landmark-no-duplicate-main | moderate | 1 | 1 | Document should not have more than one main landmark |
 
 ## 3. Worst pages
 
-- **https://nursegulf.pages.dev/diplomas/** — score 6 — landmark-main-is-top-level(1), landmark-no-duplicate-main(1), landmark-unique(1)
-- **https://nursegulf.pages.dev/learn/adult/** — score 2 — landmark-unique(1)
-- **https://nursegulf.pages.dev/learn/basic_care/** — score 2 — landmark-unique(1)
-- **https://nursegulf.pages.dev/learn/fundamentals/** — score 2 — landmark-unique(1)
-- **https://nursegulf.pages.dev/learn/health_promotion/** — score 2 — landmark-unique(1)
-- **https://nursegulf.pages.dev/learn/management/** — score 2 — landmark-unique(1)
-- **https://nursegulf.pages.dev/learn/management_of_care/** — score 2 — landmark-unique(1)
-- **https://nursegulf.pages.dev/learn/maternal_child/** — score 2 — landmark-unique(1)
-- **https://nursegulf.pages.dev/learn/pharmacology/** — score 2 — landmark-unique(1)
-- **https://nursegulf.pages.dev/learn/physiological_adaptation/** — score 2 — landmark-unique(1)
+- **https://nursegulf.pages.dev/about/** — score 0 — 
+- **https://nursegulf.pages.dev/books/** — score 0 — 
+- **https://nursegulf.pages.dev/cases/** — score 0 — 
+- **https://nursegulf.pages.dev/courses/** — score 0 — 
+- **https://nursegulf.pages.dev/credits/** — score 0 — 
+- **https://nursegulf.pages.dev/cv/** — score 0 — 
+- **https://nursegulf.pages.dev/diplomas/** — score 0 — 
+- **https://nursegulf.pages.dev/documents/** — score 0 — 
+- **https://nursegulf.pages.dev/drugs/** — score 0 — 
+- **https://nursegulf.pages.dev/drugs/acetazolamide** — score 0 — 
 
 ## Page facts (language, title, headings)
 
