@@ -143,7 +143,22 @@ jobs:
           cat forms/log.jsonl 2>/dev/null | wc -l > /tmp/log-start.txt
 
       - name: re-check the publishers and rebuild the page
-        run: python3 forms/build.py all
+        run: |
+          set -o pipefail
+          log=/tmp/forms-build.log
+          status=0
+          python3 forms/build.py all > "$log" 2>&1 || status=$?
+          if [ "$status" -ne 0 ]; then
+            # A step that knows why it failed and says it nowhere a reader can reach is the defect
+            # this wrapper removes. The run page showed one line, "Process completed with exit code
+            # 1", and the reason sat in a log that needs a token nobody on this team has. An
+            # annotation is readable without one, so the reason now travels with the failure.
+            echo "::error::forms build failed (exit $status); the last lines of its output follow"
+            tail -n 10 "$log" | while IFS= read -r line; do echo "::error::forms build: $line"; done
+            tail -n 40 "$log"
+            exit "$status"
+          fi
+          tail -n 20 "$log"
 
       # THE BUILD INJECTS THE GRAPH; THIS PAGE NEVER PASSES THROUGH THE BUILD ON THIS BRANCH.
       # scripts/prerender.mjs adds the site's JSON-LD to every page it writes, including forms/index.html
