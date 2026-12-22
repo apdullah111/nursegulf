@@ -58,6 +58,7 @@ Usage: python3 liveness.py [repo] [--state PATH] [--self-test]
 """
 import json
 import re
+import socket
 import subprocess
 import sys
 import urllib.error
@@ -353,19 +354,33 @@ def evaluate(jobs, records, crons, now, state, self_max=SELF_MAX_MINUTES,
         exit_code = 1
     # The monitor watching itself. A gap longer than its own interval means it was silent, and a
     # silent monitor reports a fresh-looking table the moment it returns.
+    # REPORTED, NOT GATED (main, 22 Dec 2026). What this reads is STATE: this machine's own run
+    # diary, a scratch file rewritten at the end of each run, not committed and not shared between
+    # boxes. A box that does not run the half-hourly cycle therefore prints a gap that measures its
+    # habits, not the site - deploy's box read 2030.1 minutes against a limit of 35 while the site
+    # was healthy, and a workflow runner reads FIRST RUN because no file exists there. A bound that
+    # is red by construction is not a to-do, it is the thing that teaches everyone to ignore red,
+    # so the line says what it read and where and sets no exit code. The property it stands in for -
+    # that the liveness workflow has actually run - is gated on the liveness-check record line
+    # above, against that record's own cadence and stale bound.
     prev = when((state or {}).get('last_run'))
     if prev is None:
-        lines.append('%-34s FIRST RUN  no previous run recorded in %s' % ('liveness (self)', state and 'state' or 'state'))
+        lines.append('%-34s FIRST RUN  no previous run recorded in %s on %s (this machine\'s own'
+                     ' run diary, not committed: reported, not gated)'
+                     % ('liveness (self)', STATE, socket.gethostname()))
     else:
         gap = (now - prev).total_seconds() / 60.0
         if gap > self_max:
-            lines.append('%-34s SELF-SILENT  gap %6.1f min = now %s - last run %s, limit %d'
+            lines.append('%-34s SELF-SILENT  gap %6.1f min = now %s - last run %s, limit %d, read'
+                         ' from %s on %s (this machine\'s own run diary, not committed: reported,'
+                         ' not gated)'
                          % ('liveness (self)', gap, now.strftime('%Y-%m-%dT%H:%M:%SZ'),
-                            prev.strftime('%Y-%m-%dT%H:%M:%SZ'), self_max))
-            exit_code = 1
+                            prev.strftime('%Y-%m-%dT%H:%M:%SZ'), self_max, STATE,
+                            socket.gethostname()))
         else:
-            lines.append('%-34s OK      gap %6.1f min since its last run at %s'
-                         % ('liveness (self)', gap, prev.strftime('%Y-%m-%dT%H:%M:%SZ')))
+            lines.append('%-34s OK      gap %6.1f min since its last run at %s, read from %s on %s'
+                         % ('liveness (self)', gap, prev.strftime('%Y-%m-%dT%H:%M:%SZ'), STATE,
+                            socket.gethostname()))
     if exit_code == 0 and silent:
         exit_code = 0   # LATE alone is not a failure: the registry's stale_after is the site's own rule
     return lines, exit_code
@@ -405,10 +420,45 @@ def self_test():
     lines, code = evaluate(jobs, fresh, {'documents-recheck.yml': None}, now, state)
     check('an unreadable cron exits 3 with no verdict',
           (code, 'NOT-RUN' in lines[0], 'PASS' in lines[0]), (3, True, False))
-    # 5. The self-watch: a monitor that has not run inside its own interval says so and fails.
+    # 5. The self-watch: a monitor that has not run inside its own interval says so, names the file
+    #    it read, and sets NO exit code. REPORTED, NOT GATED (main, 22 Dec): the file is this
+    #    machine's own run diary, so in a box that does not run the cycle a red here would be red by
+    #    construction. The property - that the liveness workflow ran - is gated on the liveness-check
+    #    record line, which case 5c proves in both directions.
     lines, code = evaluate(jobs, fresh, crons, now, {'last_run': '2026-12-20T08:00:00Z'})
-    check('a silent monitor fails itself',
-          (code, [l for l in lines if 'SELF-SILENT' in l][:1] != []), (1, True))
+    check('a silent monitor says so',
+          [l for l in lines if 'SELF-SILENT' in l][:1] != [], True)
+    check('and names the state file it read',
+          [l for l in lines if 'SELF-SILENT' in l and STATE in l] != [], True)
+    check('and sets no exit code', code, 0)
+    # 5a. The control that the gap is real arithmetic and not a fixed string: 40 minutes past the
+    #     limit prints 40.0, and 10 minutes inside it prints OK. Without this, a line that printed
+    #     SELF-SILENT forever would still pass the checks above.
+    lines, code = evaluate(jobs, fresh, crons, now, {'last_run': '2026-12-20T09:41:58Z'})
+    check('a 40 minute gap prints its own subtraction',
+          ([l for l in lines if 'SELF-SILENT' in l and 'gap   40.0 min' in l] != [], code),
+          (True, 0))
+    lines, code = evaluate(jobs, fresh, crons, now, {'last_run': '2026-12-20T10:11:58Z'})
+    check('and a 10 minute gap prints OK',
+          ([l for l in lines if 'liveness (self)' in l and 'OK' in l] != [], code), (True, 0))
+    # 5c. The gate that replaced it: the liveness-check record, against its own cadence and stale
+    #     bound. Same fixture as case 5, so only that record's age changes between the two runs.
+    live_jobs = jobs + [{'job': 'liveness-check', 'workflow': 'liveness.yml',
+                         'cadence_minutes': 1440, 'stale_after_minutes': 2880}]
+    live_crons = {'liveness.yml': 1440, 'documents-recheck.yml': 240}
+    live_fresh = dict(beatrec, **{'documents-recheck.recheck': {'last_probe_at': '2026-12-20T09:30:00Z'},
+                                  'liveness-check': {'last_success': '2026-12-20T09:00:00Z'}})
+    live_late = dict(live_fresh, **{'liveness-check': {'last_success': '2026-12-19T04:00:00Z'}})
+    live_stale = dict(live_fresh, **{'liveness-check': {'last_success': '2026-12-18T09:00:00Z'}})
+    lines, code = evaluate(live_jobs, live_fresh, live_crons, now, state)
+    check('a fresh liveness record passes',
+          (code, [l.split()[1] for l in lines if l.startswith('liveness-check')]), (0, ['PASS']))
+    lines, code = evaluate(live_jobs, live_late, live_crons, now, state)
+    check('one 40 minutes past its cadence is LATE and does not fail',
+          (code, [l.split()[1] for l in lines if l.startswith('liveness-check')]), (0, ['LATE']))
+    lines, code = evaluate(live_jobs, live_stale, live_crons, now, state)
+    check('and one past its stale bound fails the run',
+          (code, [l.split()[1] for l in lines if l.startswith('liveness-check')]), (1, ['STALE']))
     # 6. A record the registry does not name is still reported, but its stamp is NOT a heartbeat:
     #    the floor skips the commit for an hour when its decision is unchanged, so this row must not
     #    fail on age alone. It carries the reason it cannot be judged.
