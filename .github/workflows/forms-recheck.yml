@@ -114,6 +114,17 @@ jobs:
           key: documents-state-${{ github.run_id }}
           restore-keys: documents-state-
 
+      # THE COLLECTOR'S OWN LOG, CARRIED BETWEEN RUNS. log.jsonl is not published, and until 22
+      # December it was tracked, so the checkout supplied it and every sweep appended to a real
+      # history. Once it stopped being tracked nothing carried it: each runner started empty, and the
+      # window the page renders under "What has changed" fell to one entry. Cached so the history
+      # accumulates again. The seed step below fills it once; state/log-seed/ records that it happened.
+      - uses: actions/cache@v6
+        with:
+          path: forms/log.jsonl
+          key: forms-log-${{ github.run_id }}
+          restore-keys: |
+            forms-log-
       - name: restore the documents state this collector reads, untracked and never published
         run: |
           set -euo pipefail
@@ -167,6 +178,35 @@ jobs:
             exit 1
           fi
           echo "documents/state.json is untracked and ignored, as it must be."
+      - name: seed the collector's log once, from the commit that last tracked it
+        run: |
+          set -euo pipefail
+          # ONE TIME ONLY, BY CONSTRUCTION. This restores the bytes forms/log.jsonl held at the commit
+          # before it stopped being tracked, and writes a sentinel the commit step publishes, so it
+          # cannot run a second time and duplicate anything. A gap in the history where the sweeps
+          # failed is left as a gap: nothing here invents an entry or re-dates one.
+          seed=00fc6b50b248f789b6d044f0a4ba46bd7f0c51f9
+          if [ -s forms/log.jsonl ]; then
+            echo "forms/log.jsonl came from the cache; nothing to seed."
+            exit 0
+          fi
+          if [ -f state/log-seed/forms.json ]; then
+            echo "the log was seeded once already - state/log-seed/forms.json holds the record; not seeding again."
+            exit 0
+          fi
+          if ! git show "$seed:forms/log.jsonl" > forms/log.jsonl 2>/tmp/seed.err; then
+            echo "::error::could not read forms/log.jsonl from $seed"
+            tail -n 6 /tmp/seed.err | while IFS= read -r line; do echo "::error::seed: $line"; done
+            exit 1
+          fi
+          mkdir -p state/log-seed
+          seeded_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          bytes=$(wc -c < forms/log.jsonl)
+          lines=$(wc -l < forms/log.jsonl)
+          sha=$(sha256sum forms/log.jsonl | cut -d' ' -f1)
+          printf '{\n "file": "forms/log.jsonl",\n "seed_commit": "%s",\n "bytes": %s,\n "lines": %s,\n "sha256": "%s",\n "seeded_at": "%s",\n "why": "log.jsonl stopped being tracked on 22 December and nothing carried it between runners, so the change history the page renders restarted at one entry. Seeded once, verbatim, from the last commit that held it; nothing was reconstructed."\n}\n' \
+            "$seed" "$bytes" "$lines" "$sha" "$seeded_at" > state/log-seed/forms.json
+          echo "seeded $lines line(s) ($bytes B, sha256 $sha) from $seed"
       - name: what the page says now
         run: |
           python3 forms/ci.py fingerprint forms/manifest.json > /tmp/before.txt
@@ -263,7 +303,7 @@ jobs:
           fi
           printf '%s\n' "$msg_out" > /tmp/msg.txt
           cat /tmp/msg.txt
-          if ! add_out=$(git add -A -- forms/ 2>&1); then
+          if ! add_out=$(git add -A -- forms/ state/log-seed/ 2>&1); then
             echo "::error::could not stage forms/ for the sweep commit"
             printf '%s\n' "$add_out" | tail -n 6 | while IFS= read -r line; do echo "::error::git add: $line"; done
             exit 1

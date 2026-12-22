@@ -89,6 +89,18 @@ Every transition is appended to `log.jsonl` and the last 24 appear on the page u
   which also catches the ignore rule itself going missing. Proved both ways in a clone, not reasoned
   about: same command, same pathspecs, one tracked set and one ignored set.
 
+- **A history that nothing carries restarts from empty.** `forms/log.jsonl` and `documents/log.jsonl`
+  are collector state: not published, and from 22 December not tracked either. Nothing carried them
+  between runners, so every sweep appended to an empty file, and the window /forms/ renders under
+  "What has changed" fell from a real history to a single entry. Both workflows now cache their log,
+  and one seed step in each restored the bytes the file held at the commit before it stopped being
+  tracked - `00fc6b50b` for forms, `b7fff7afd` for documents - verbatim, leaving a gap where the
+  failed sweeps were rather than inventing entries for them. The seed is one-time by construction: it
+  writes `state/log-seed/<collector>.json`, the sweep's own commit publishes that file, and the step
+  refuses to run again while it exists. Running it twice would either duplicate entries or overwrite
+  newer ones with older ones, so do not "helpfully" re-enable it when a cache misses; the sentinel is
+  the record that the restore already happened.
+
 ## Publishing
 
     git pull --rebase origin main
