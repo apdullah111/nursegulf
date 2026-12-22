@@ -192,6 +192,12 @@ if (!flag('batches', null) && ratchet && out.length > ratchet.outOfBand) {
   process.exit(1);
 }
 if (!flag('batches', null)) console.log(`\nOK: out-of-band count ${out.length} is at or below the ratchet ${ratchet ? ratchet.outOfBand : '(none stored)'}.`);
+/* MONOTONE. The count may hold or fall between publishes, never rise: the ratchet is lowered to the
+   observed count as each publish lands, so the number that was measured is the number that has to be
+   beaten. A ratchet left above the measurement lets the bank drift back up to it and nobody sees it. */
+if (!flag('batches', null) && ratchet && out.length < ratchet.outOfBand) {
+  console.log(`RATCHET: the count fell to ${out.length} from ${ratchet.outOfBand}. Lower outOfBand in scripts/key-ratio-baseline.json to ${out.length} so it cannot drift back up.`);
+}
 
 /* The rank rule. Self-tested first, so a check that has stopped looking at the data fails instead
    of reporting a clean run. */
@@ -214,13 +220,19 @@ const rankSelfTest = () => {
 };
 rankSelfTest();
 
-if (knownDebt.length > rankBase.pending_repair.count) {
-  console.error(`\nFAIL: known rank debt ${knownDebt.length} is above the ratchet ${rankBase.pending_repair.count}. Lower the ratchet when a repair lands; never raise it to pass.`);
-  process.exit(1);
+/* THE PER-BATCH RANK CLAUSE IS RETIRED, 22 DECEMBER 2026. It refused any item from batch 139 or later
+ * whose key sat at rank 3 or 4. The publish gate refuses a batch in which any one rank holds more than
+ * 40% of the items, and the two cannot both hold above four items: at six items the balance rule allows
+ * at most two per rank, and forbidding ranks 3 and 4 leaves room for four. So the clause was not a guard,
+ * it was a ban on normal batches - and obeyed literally it drives every new item to ranks 1 and 2, which
+ * is the opposite skew from the one the length-tell lane exists to close. The rule that replaces it is the
+ * one in scripts/bank_tell_gate.py (the gate the publisher runs), applied to the batch the publish carries.
+ *
+ * The rank counts stay printed, because they are the trend a reader needs. What holds the bank steady
+ * without the clause is the out-of-band ratchet above: the whole-bank count may only fall. That is a
+ * measurement of the bank rather than a rule on each batch, so it cannot be satisfied by writing fewer
+ * items, and it cannot be gamed by the shape of one publish. */
+if (gated.length) {
+  console.log(`rank report (no longer refused): ${gated.length} item(s) from batch ${FIRST_GATED_BATCH} or later - ${gatedOk.length} at rank 1-2, ${refused.length} at rank 3-4${knownDebt.length ? ` (${knownDebt.length} on the old repair list)` : ''}.`);
+  if (refused.length) console.log(`  at rank 3-4: ${refused.map((r) => `${r.id} rank ${r.rank}`).join(', ')} - balanced batches need keys there; see scripts/bank_tell_gate.py`);
 }
-if (refused.length) {
-  console.error(`\nFAIL: ${refused.length} item(s) from batch ${FIRST_GATED_BATCH} or later put the key at rank 3 or 4 (rank 1 = shortest), where length announces the answer:`);
-  for (const r of refused) console.error(`  ${r.file} ${r.id} rank ${r.rank}${PENDING.has(r.id) ? ' [known debt, on the repair list]' : ' [NEW - not on the repair list]'} lengths=${r.lengths.join('/')} ratio=${r.ratio.toFixed(3)}`);
-  process.exit(1);
-}
-if (gated.length) console.log(`rank gate: ${gated.length} item(s) from batch ${FIRST_GATED_BATCH} or later, all at rank 1-2, 0 refused.`);
