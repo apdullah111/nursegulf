@@ -60,13 +60,19 @@ jobs:
         with:
           python-version: '3.12'
 
-      # the notice snapshots are what let a change be reported as the sentence that moved rather
-      # than as a hash, so they are worth carrying between runs
+      # THE COLLECTOR'S CACHE IS NOT PUBLISHED, SO IT HAS TO LIVE SOMEWHERE ELSE.
+      # github.io serves this repository's ROOT, so every tracked path is a URL: on 22 December
+      # /documents/cache/ answered 200 there with 1,119 cached third-party page bodies under it,
+      # 543.6 MB of other people's HTML served from our origin, while pages.dev 404'd all of it
+      # because that host serves only what the build writes under public/. The cache is therefore
+      # not committed any more - it is restored and saved here instead, keyed on the manifest so a
+      # run that changes no document reuses the previous save rather than uploading again. The
+      # sweep stays fast and nothing under documents/cache/ can reach a reader by construction.
       - uses: actions/cache@v6
         with:
-          path: documents/cache/notices
-          key: forms-notices-${{ github.run_id }}
-          restore-keys: forms-notices-
+          path: documents/cache
+          key: documents-cache-${{ hashFiles('documents/manifest.json') }}
+          restore-keys: documents-cache-
 
       - name: what the page says now
         run: |
@@ -114,7 +120,7 @@ jobs:
             python3 documents/ci.py message documents/log.jsonl "$log_start" > /tmp/msg.txt
           fi
           cat /tmp/msg.txt
-          git add documents/
+          git add documents/ ':(exclude)documents/cache'
           if git diff --cached --quiet; then
             echo "Nothing staged under documents/; not committing."
             exit 0
@@ -180,7 +186,7 @@ jobs:
             # (the change history) answered 200 beside it. All of it stays in documents/, where the
             # collector writes and reads it.
             rsync -a --exclude='*.py' --exclude='cache/' --exclude='state.json' --exclude='log.jsonl' documents/ "/tmp/carry-$branch/public/documents/"
-            if [ -d "/tmp/carry-$branch/documents" ]; then rsync -a --exclude='*.py' documents/ "/tmp/carry-$branch/documents/"; fi
+            if [ -d "/tmp/carry-$branch/documents" ]; then rsync -a --exclude='*.py' --exclude='cache/' --exclude='state.json' --exclude='log.jsonl' documents/ "/tmp/carry-$branch/documents/"; fi
             local here; here=$(pwd)
             cd "/tmp/carry-$branch" || return 1
             git config user.name "nursegulf forms bot"
