@@ -78,12 +78,17 @@ async function reading(url, browser) {
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
 
   await page.evaluateOnNewDocument(() => {
-    window.__cold = { lcp: 0, lcpEl: '' };
+    window.__cold = { lcp: 0, lcpEl: '', splashMax: 0, splashCount: 0 };
     new PerformanceObserver((l) => {
       for (const e of l.getEntries()) {
         const el = e.element;
         const inSplash = el && typeof el.closest === 'function' && el.closest('#ng-intro');
-        if (!inSplash && e.startTime > window.__cold.lcp) {
+        if (inSplash) {
+          // Kept, and reported separately: the splash is excluded from the page's LCP on purpose,
+          // but a reading that observed ONLY splash paints has not measured the page at all.
+          window.__cold.splashCount++;
+          if (e.startTime > window.__cold.splashMax) window.__cold.splashMax = e.startTime;
+        } else if (e.startTime > window.__cold.lcp) {
           window.__cold.lcp = e.startTime;
           window.__cold.lcpEl = (el && (el.tagName + (el.className ? '.' + String(el.className).split(' ')[0] : ''))) || e.url || '';
         }
@@ -114,8 +119,10 @@ async function reading(url, browser) {
       const sup = find('supabase');
       const feeds = find('feeds.json');
       return {
-        lcp: Math.round(window.__cold.lcp),
+        lcp: window.__cold.lcp ? Math.round(window.__cold.lcp) : null,
         lcpEl: window.__cold.lcpEl,
+        splashMax: Math.round(window.__cold.splashMax),
+        splashCount: window.__cold.splashCount,
         dcl: Math.round(nav.domContentLoadedEventEnd || 0),
         load: Math.round(nav.loadEventEnd || 0),
         supabaseStart: sup ? Math.round(sup.startTime) : null,
@@ -200,7 +207,12 @@ for (const url of args) {
       console.log(`  cold ${i}/${CONTEXTS}: NOT A PAGE - status ${r.status}, content-type ${r.contentType || r.why}`);
       continue;
     }
-    console.log(`  cold ${i}/${CONTEXTS}: LCP ${r.lcp} ms (${r.lcpEl})  DCL ${r.dcl}  load ${r.load}  `
+    // A null here is NOT a fast page: no LCP candidate was observed outside the splash, which is
+    // what an opaque full-viewport splash produces. Printed as its own state, never as 0 ms.
+    const lcpText = r.lcp === null
+      ? `LCP NOT OBSERVED outside the splash (${r.splashCount} splash paint(s), largest ${r.splashMax} ms)`
+      : `LCP ${r.lcp} ms (${r.lcpEl})`;
+    console.log(`  cold ${i}/${CONTEXTS}: ${lcpText}  DCL ${r.dcl}  load ${r.load}  `
       + `supabase ${r.supabaseStart} ms  feeds.json ${r.feedsStart} ms  requests ${r.requests}  `
       + `from-cache ${r.fromCache.length ? r.fromCache.join(',') : 'none'}`);
   }
@@ -211,14 +223,26 @@ for (const url of args) {
     exitCode = 1;
     continue;
   }
-  const lcps = good.map((r) => r.lcp).sort((a, b) => a - b);
+  const observed = good.filter((r) => r.lcp !== null);
+  if (!observed.length) {
+    console.log(`  ${good.length} of ${CONTEXTS} reading(s) usable, one fresh browser process each, fresh profile, HTTP cache disabled`);
+    console.log('  LCP: NOT OBSERVED on any reading - every paint was the splash, which covers the viewport.');
+    console.log('  This is an unmeasured page, not a fast one. DCL/load above are the numbers this run has.');
+    console.log(`  resources from cache: ${good.map((r) => (r.fromCache.length ? r.fromCache.join('+') : 'none')).join(', ')}`);
+    console.log('');
+    continue;
+  }
+  if (observed.length < good.length) {
+    console.log(`  note  ${good.length - observed.length} reading(s) observed no LCP outside the splash and are left out of the median, not counted as 0.`);
+  }
+  const lcps = observed.map((r) => r.lcp).sort((a, b) => a - b);
   // A median of two readings is the mean of the middle pair, not the larger of them: reporting the
   // upper value as the median makes a two-reading run look worse than either reading.
   const median = lcps.length % 2
     ? lcps[(lcps.length - 1) / 2]
     : Math.round((lcps[lcps.length / 2 - 1] + lcps[lcps.length / 2]) / 2);
   console.log(`  ${good.length} of ${CONTEXTS} reading(s) usable, one fresh browser process each, fresh profile, HTTP cache disabled`);
-  console.log(`  LCP page-only: ${lcps.join(', ')} ms   median ${median} ms`);
+  console.log(`  LCP page-only: ${lcps.join(', ')} ms   median ${median} ms  (${observed.length} of ${good.length} readings observed an LCP outside the splash)`);
   console.log(`  resources from cache: ${good.map((r) => (r.fromCache.length ? r.fromCache.join('+') : 'none')).join(', ')}`);
   console.log('');
 }
