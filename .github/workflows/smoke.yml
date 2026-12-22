@@ -21,7 +21,12 @@ jobs:
       actions: write   # to dispatch a missed sweep
     timeout-minutes: 10
     steps:
+      # fetch-depth: 0 because the pin check reads the commits a push carries, not only the head:
+      # a shallow checkout makes the before-sha unavailable and the check would fall back to
+      # checking one commit, which is the case that let 6f6cd45ba through in the first place.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 20
