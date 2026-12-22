@@ -43,7 +43,7 @@
       "paths": [
         "scripts/check-keys-present.mjs"
       ],
-      "sha256": "074e41b91875b23ad0d79553a90f40b5262232c74b7fedf66f8825f7a8252de1",
+      "sha256": "5deaf3d94fd22c25572c0efa15757dd221cf625cc914052a6c913d914a68d656",
       "authoritative": "source",
       "authoritative_why": "source reads the bank through scripts/bank-dir.mjs; main still hardcoded public/bank, the same latent bug fixed in the duplicate guard on 15 December. Harmless only because nothing builds main, which is not a reason to leave it."
     },
