@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T06:38:11+00:00",
+  "generated_at": "2026-12-22T08:39:04+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -30,13 +30,13 @@
       "last_checked": "2026-12-08",
       "deadline_source": "https://www.chevening.org/scholarship/egypt/",
       "deadline_quote": "Applications for 2027-2028 Chevening Scholarships are now closed.",
-      "check_status": "blocked",
+      "check_status": "unreachable",
       "stage": "experience",
       "stage_quote": "Hold an undergraduate degree that qualifies you for a UK master's programme. You must have finished your undergraduate studies at least two years before our application deadline, even if you have not yet received your certificate.",
       "stage_source": "https://www.chevening.org/scholarships/eligibility/",
       "stage_state": "stated",
       "stage_checked": "2026-12-08",
-      "check_note": "HTTP 403 to an automated request",
+      "check_note": "TimeoutError",
       "closed": true,
       "closed_on": "",
       "bar_kind": "unread",
@@ -44,7 +44,7 @@
       "window_quote": "Applications for 2027-2028 Chevening Scholarships are now closed.",
       "window_source": "https://www.chevening.org/scholarship/egypt/",
       "window_checked": "2026-12-15",
-      "unread_misses": 31
+      "unread_misses": 32
     },
     {
       "id": "commonwealth-masters-gb",
@@ -178,7 +178,7 @@
       "stage_state": "stated",
       "stage_checked": "2026-12-08",
       "quote_misses": 0,
-      "check_note": "the answer carried no programme text (gate page or script shell), so nothing was counted against the quote on this pass; the row keeps the state it was read in (1 of 2)",
+      "check_note": "",
       "link_state": "live",
       "link_checked": "2026-12-22",
       "link_dead_url": null,
@@ -192,7 +192,7 @@
       },
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 1
+      "unread_misses": 0
     },
     {
       "id": "mext-jp",
@@ -332,7 +332,7 @@
       "stage_state": "stated",
       "stage_checked": "2026-12-08",
       "quote_misses": 0,
-      "check_note": "URLError on this pass; the row keeps the state it was read in (1 of 2)",
+      "check_note": "",
       "link_state": "live",
       "link_checked": "2026-12-22",
       "link_dead_url": null,
@@ -340,7 +340,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 1
+      "unread_misses": 0
     },
     {
       "id": "stipendium-hungaricum-hu",
@@ -630,7 +630,7 @@
       "window_quote": "Semester One 2027 8 December 2026",
       "window_source": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-nursing-mnurs.html",
       "window_checked": "2026-12-15",
-      "unread_misses": 31
+      "unread_misses": 32
     },
     {
       "id": "jhu-msn-us",
@@ -673,7 +673,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 31
+      "unread_misses": 32
     },
     {
       "id": "yale-msn-us",
@@ -852,7 +852,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 31
+      "unread_misses": 32
     },
     {
       "id": "melbourne-grs-au",
@@ -896,7 +896,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 31
+      "unread_misses": 32
     },
     {
       "id": "sydney-rtp-au",
@@ -986,7 +986,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 31
+      "unread_misses": 32
     },
     {
       "id": "auckland-doc-nz",
@@ -1031,7 +1031,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 31
+      "unread_misses": 32
     },
     {
       "id": "toronto-phd-ca",
@@ -1205,7 +1205,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 31
+      "unread_misses": 32
     },
     {
       "id": "penn-phd-us",
@@ -1249,7 +1249,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 31
+      "unread_misses": 32
     },
     {
       "id": "hkpfs-hk",
@@ -1343,7 +1343,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 31
+      "unread_misses": 32
     },
     {
       "id": "kaust-sa",
@@ -1779,7 +1779,7 @@
       "stage_state": "stated",
       "stage_checked": "2026-12-09",
       "hand_note": "Read 2026-12-09. Every award on the page is a percentage reduction on the university's own tuition, not an outside funder; the top-ten award is the only one tied to a national ranking. No date is attached to any award.",
-      "check_note": "URLError on this pass; the row keeps the state it was read in (1 of 2)",
+      "check_note": "",
       "link_state": "live",
       "link_checked": "2026-12-22",
       "link_dead_url": null,
@@ -1795,7 +1795,7 @@
       "window_quote": "المنح الدراسية",
       "window_source": "https://sue.edu.eg/ar/scholarships/",
       "window_checked": "2026-12-16",
-      "unread_misses": 1
+      "unread_misses": 0
     },
     {
       "id": "bdgs-bn",
@@ -2128,12 +2128,12 @@
     }
   ],
   "sweep": {
-    "at": "2026-12-22T06:38:11+00:00",
+    "at": "2026-12-22T08:39:04+00:00",
     "entries": 44,
     "verified": 20,
     "no_date": 14,
-    "blocked": 8,
-    "unreachable": 1,
+    "blocked": 7,
+    "unreachable": 2,
     "unparsed": 1,
     "date_mismatch": 0,
     "quote_missing": 0,
@@ -2143,11 +2143,11 @@
     "by": "feeds refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-22T05:54:12+00:00",
+      "at": "2026-12-22T06:38:11+00:00",
       "verified": 20,
       "no_date": 14,
-      "blocked": 7,
-      "unreachable": 2,
+      "blocked": 8,
+      "unreachable": 1,
       "unparsed": 1,
       "unverified": 10
     }
