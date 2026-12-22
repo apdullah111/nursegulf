@@ -33,10 +33,44 @@ NOTE = ("One row per provider, with that provider's courses nested. A field whos
         "'unknown' means the provider publishes nothing on that point; nothing here is inferred "
         "from what a provider is generally known to accept.")
 
+# ENGLISH ONLY. The site is English-only by the owner's rule (8 December) and a row that declares
+# no language, or a language other than English, is not English. The same rule is in
+# scripts/courses_refresh.py, which is the writer of the served feed; it is here too so a row
+# written down in courses/source.json cannot reach the feed by this path either. The drop is
+# printed with the provider every time, so a non-English source shows up as a number in the build
+# log rather than as Devanagari on the page.
+ENGLISH = 'English'
+
+
+def english_only(rows):
+    kept, dropped = [], []
+    for row in rows:
+        declared = [(f, str(row.get(f) or '').strip()) for f in ('language', 'card_language')
+                    if f in row]
+        if declared and all(v.lower() == ENGLISH.lower() for _, v in declared):
+            kept.append(row)
+        else:
+            dropped.append((row.get('provider'), declared))
+    return kept, dropped
+
+
+def report_dropped(dropped):
+    if not dropped:
+        print('courses: every row declares English; nothing dropped')
+        return
+    by = {}
+    for provider, declared in dropped:
+        lang = ', '.join(sorted(v or 'not declared' for _, v in declared)) or 'not declared'
+        by[(provider, lang)] = by.get((provider, lang), 0) + 1
+    for (provider, lang), n in sorted(by.items(), key=lambda kv: (-kv[1], str(kv[0]))):
+        print('courses: dropped %d row(s) from %s - language %s' % (n, provider, lang))
+    print('courses: dropped %d non-English row(s) in total' % len(dropped))
+
 
 def build():
     src = json.load(open(SOURCE, encoding='utf-8'))
-    rows = src['courses']
+    rows, dropped = english_only(src['courses'])
+    report_dropped(dropped)
     feed = {'generated_at': src['generated_at'], 'courses': rows}
 
     by = {}

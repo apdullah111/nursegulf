@@ -345,7 +345,7 @@ const WHAT: Record<Part, string> = {
 };
 
 const SUBS: Record<Part, string> = {
-  courses: 'Courses from nursing education providers in the US and India, in English and Hindi. The price is on each row, and the certificate comes from the provider.',
+  courses: 'Courses from nursing education providers in the US and India, in English. The price is on each row, and the certificate comes from the provider.',
   diplomas: 'Free accredited nursing diplomas. The certificate comes from the provider.',
   events: 'Nursing conferences and events, in person and online.',
 };
@@ -356,8 +356,8 @@ function coursesSub(feed: Loaded<Course>) {
   const rows = feed.kind === 'ok' ? feed.rows : [];
   const allFree = rows.length > 0 && rows.every((c) => /^free\b/i.test((c.cost || '').trim()));
   return allFree
-    ? 'Courses from nursing education providers in the US and India, in English and Hindi. Every course here is free, and the certificate comes from the provider.'
-    : 'Courses from nursing education providers in the US and India, in English and Hindi. The price is on each row, and the certificate comes from the provider.';
+    ? 'Courses from nursing education providers in the US and India, in English. Every course here is free, and the certificate comes from the provider.'
+    : 'Courses from nursing education providers in the US and India, in English. The price is on each row, and the certificate comes from the provider.';
 }
 
 export function Courses({ part, onPart }: { part: Part; onPart: (p: Part) => void }) {
