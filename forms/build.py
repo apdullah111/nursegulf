@@ -702,9 +702,24 @@ def stage_emit():
                            title=doc.get('title'), url=doc.get('url'), detail=detail,
                            before=before, after=after))
 
+    # A COLD RUNNER IS NOT A FAILED SWEEP. The collector's own state is what carries first_seen
+    # between runs, and a fresh runner starts without it: no cache had ever saved one, because a
+    # cache save is a post step and a failed job skips it. The manifest this sweep diffs against
+    # carries the same record per row, so when the state has nothing for a document, the previous
+    # manifest is where that document's history comes from. Nothing is invented: a row with no
+    # record in either place keeps none, and is dealt with below.
+    base_by_url = {r.get('url'): r for r in (prev.get('documents') or []) if r.get('url')}
     for d in cat['documents']:
         u = d['url']
         s = st['documents'].setdefault(u, {})
+        if not s and u in base_by_url:
+            b = base_by_url[u]
+            for k in ('sha256', 'bytes', 'ct', 'etag', 'last_modified', 'kind', 'tls',
+                      'first_seen', 'last_verified', 'status', 'previous_sha256',
+                      'previous_verified', 'pending_sha256', 'pending_count', 'blocked_at',
+                      'fail_count', 'publisher_updated'):
+                if b.get(k) is not None:
+                    s[k] = b[k]
         r = probe.get('documents', {}).get(u) or {}
         first = r.get('first')
         status = s.get('status', 'pending')
@@ -859,9 +874,22 @@ def stage_emit():
            and (e.get('sha256') or '')[:16] not in pub_only]
     if bad:
         raise SystemExit(f'{len(bad)} rows are ok but have no file: {bad[:5]}')
-    missing_meta = [e['id'] for e in entries if not (e['first_seen'] and e['last_verified'])]
-    if missing_meta:
-        raise SystemExit(f'{len(missing_meta)} rows have no first_seen/last_verified')
+    # ONE REFUSAL DOES NOT VOID THE SWEEP. A row that did not answer and has no record anywhere is
+    # a row with no date to show, and writing one would put a verification in front of a reader
+    # that did not happen. So it stays on the page as what it is - not checked, no earlier record -
+    # and it is named in the output and recorded under left_out, so the sweep's own record says
+    # which rows it could not describe. The other rows are not made to fail for it. A sweep that
+    # could describe none of them is still a failed sweep, and says so.
+    left_out = [dict(id=e['id'], url=e['url'], status=e['status'])
+                for e in entries if not (e['first_seen'] and e['last_verified'])]
+    if left_out:
+        print(f'forms: {len(left_out)} row(s) did not answer and have no record of being verified '
+              f'before; they are on the page as not checked rather than failing the sweep: '
+              f'{[r["id"] for r in left_out][:5]}', file=sys.stderr)
+        if len(left_out) == len(entries):
+            raise SystemExit(
+                f'refusing to write /forms/: not one of {len(entries)} documents could be checked '
+                'or has a record, which is a failed sweep wearing the shape of a quiet one')
 
     counts = {}
     for e in entries:
@@ -884,6 +912,7 @@ def stage_emit():
                     changed='removed at once, restored when the new version survives a sweep'),
         counts=counts,
         documents=entries,
+        left_out=left_out,
         pages=[dict(p) for p in cat['pages']],
         notices=notices,
         log=[],
@@ -1010,6 +1039,13 @@ def row(e):
     elif st == 'unverified':
         state = (f'<div class="fg-soft">We could not re-check this file. The copy offered is the one '
                  f'last seen on {when(e["last_verified"])}.</div>')
+    if not e['last_verified']:
+        # A ROW WE HAVE NEVER VERIFIED HAS NO DATE, AND IT DOES NOT BORROW ONE. It stays on the
+        # page - a document missing from the list is harder to notice than one labelled unknown,
+        # and an absence is not more honest than a labelled unknown - and it says what is true:
+        # this sweep could not check it, and no earlier sweep recorded one either.
+        state = ('<div class="fg-soft">Not verified yet. This sweep could not reach the '
+                 'publisher, and there is no earlier record of this document.</div>')
     if e['superseded'] and st == 'ok':
         state += '<div class="fg-retired">Superseded edition. A newer one is listed above.</div>'
 
