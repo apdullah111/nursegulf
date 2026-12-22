@@ -75,6 +75,20 @@ jobs:
           key: forms-notices-${{ github.run_id }}
           restore-keys: forms-notices-
 
+      # THE DIFF BASE LIVES HERE NOW, NOT IN THE PUBLISHED TREE. github.io serves this repository's
+      # root, so a tracked forms/manifest.json is published there and 404s on pages.dev - a file
+      # nothing reads at runtime, 187 KB of collector state, the last of the root-level leaks. It is
+      # untracked and restored from here instead. The stamp beside the page (forms/sweep.json, a few
+      # dozen bytes, committed by the same step that commits the page) is what keeps /forms/ dating
+      # itself from a named sweep when this cache is cold; build.py prints and records which of the
+      # three states it ran in - present, empty, absent - so a cold base reads as a full re-diff
+      # rather than as a quiet sweep.
+      - uses: actions/cache@v6
+        with:
+          path: forms/manifest.json
+          key: forms-manifest-${{ github.run_id }}
+          restore-keys: forms-manifest-
+
       - name: what the page says now
         run: |
           python3 forms/ci.py fingerprint forms/manifest.json > /tmp/before.txt
@@ -138,7 +152,7 @@ jobs:
             python3 forms/ci.py message forms/log.jsonl "$log_start" > /tmp/msg.txt
           fi
           cat /tmp/msg.txt
-          git add forms/ ':(exclude)forms/state.json' ':(exclude)forms/log.jsonl'
+          git add forms/ ':(exclude)forms/state.json' ':(exclude)forms/log.jsonl' ':(exclude)forms/manifest.json'
           if git diff --cached --quiet; then
             echo "Nothing staged under forms/; not committing."
             exit 0
@@ -183,13 +197,13 @@ jobs:
             # ci.py belong to source, which is why the publisher's documents carry excludes them the
             # same way. Carrying state.json here would put the collector's bookkeeping in a served tree
             # and let a later run read it back as if it were its own.
-            rsync -a --exclude='*.py' --exclude='state.json' --exclude='log.jsonl' \
+            rsync -a --exclude='*.py' --exclude='state.json' --exclude='log.jsonl' --exclude='manifest.json' \
                   --exclude='.gitignore' --exclude='RUNBOOK.md' forms/ "/tmp/carry-$branch/forms/"
             # source serves public/forms/, so it needs both; cf-root's build reads forms/ at the root,
             # and it has carried a root copy since before this step existed.
             if [ "$branch" = "source" ]; then
               mkdir -p "/tmp/carry-$branch/public/forms"
-              rsync -a --exclude='*.py' --exclude='state.json' --exclude='log.jsonl' \
+              rsync -a --exclude='*.py' --exclude='state.json' --exclude='log.jsonl' --exclude='manifest.json' \
                     --exclude='.gitignore' --exclude='RUNBOOK.md' forms/ "/tmp/carry-$branch/public/forms/"
             fi
             local here; here=$(pwd)
