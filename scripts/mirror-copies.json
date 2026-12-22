@@ -61,7 +61,7 @@
       "paths": [
         ".github/workflows/feeds-refresh.yml"
       ],
-      "sha256": "058c05911745da965ee965409bc6ddc4c2349e623bc456fc1193f77d2993d2d2",
+      "sha256": "688611139cc0eda9c20d63fae78ee904273ef572be344c1d9a96c9c95c05d9cc",
       "authoritative": "main",
       "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line. Re-pinned 20 December 2026 to the bytes both copies carry after the events and scholarships carry retry landed (main 58af99069, source b64b60ea2): the pin was not updated in that change, so build-and-smoke went red at 04:48:55Z on a byte comparison of two identical files and no publish since could find a green build."
     },
@@ -79,7 +79,7 @@
       "paths": [
         ".github/workflows/a11y.yml"
       ],
-      "sha256": "a9568000e31d4e569715893759b1690a3e95260d5eaaa552338fc7e23f5e46c3",
+      "sha256": "85f9f76ffe6bf05fe6b4b352c0f68ff64d2f2dd332637d26eb7071d1ee81d90f",
       "authoritative": "source",
       "authoritative_why": "source is authoritative here, which is the reverse of feeds-refresh.yml and forms-recheck.yml: those are authored on main because their scheduled trigger reads the default branch, while this workflow's working trigger is a push on source and its cron backstop is dead in this repository - a main copy carrying only cron describes a run that never happens. Do not assume all workflow files go the same way."
     },
@@ -188,6 +188,15 @@
       "sha256": "5b7f06b2b0db72313a994fbd590a45e2512e02cd5e0857f973eddb62929de996",
       "authoritative": "source",
       "authoritative_why": "Every canonical link, JSON-LD @id and sitemap entry is built from these constants. main now carries a copy because the forms step there injects the same graph the build does, and a second definition of the site's address is exactly the defect this pin exists to prevent."
+    },
+    {
+      "name": "the courses sweep",
+      "paths": [
+        "scripts/courses_refresh.py"
+      ],
+      "sha256": "e7b06ed3a28d92f36ed466180d15e628b44f6f8d4ad2850259d047743cabdb2a",
+      "authoritative": "main",
+      "authoritative_why": "main is the copy that EXECUTES: .github/workflows/feeds-refresh.yml checks out ref: main and runs python3 scripts/courses_refresh.py --file courses/index.json from that checkout, and the workflow carries feeds to source and cf-root but never carries scripts back. This file is the reason the entry exists. On 22 December 2026 main's copy had NEVER carried the owner's English-only rule (8 December): pickaxe on origin/main returned no commit containing english_only or language_filter for this path, and the only language line in main's copy was an Accept-Language request header, which filters nothing that comes back. Source had carried the rule since 7b15df88c. So the rule was holding on the provider answering English and on the publish carrying source's feed to main, and one main-side sweep would have put a Hindi row on a nurse's listing. Nothing refused, because this file did not name the pair; the first symptom was a guardian patch failing to apply. Both copies are byte-identical at this sha since 22 December 2026."
     }
   ]
 }

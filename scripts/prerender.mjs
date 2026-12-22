@@ -367,7 +367,14 @@ for (const rel of APP_PATHS || []) {
      floor. A block nobody can see is not a block. */
   const pageB = pageBlock(rel, PAGE_FACTS, { heading: !license });
   const block = license ? license + pageB : (appRouteBlock && appRouteBlock(rel)) || appBlock(rel) || sectionBlock(rel, SECTION_FACTS) || pageB;
-  const injected = block ? block + FOUNDER : FOUNDER;
+  /* ONE MAIN IN THE SERVED DOCUMENT, the same rule renderRoute applies to the pages it writes. The
+     app shell supplies the main after hydration (main.tsx calls createRoot, whose first commit
+     replaces this markup rather than nesting inside it), so a document without one here is a document
+     whose every word falls outside a landmark for a crawler and for a reader with scripts off. A block
+     that already carries a main is left alone rather than wrapped twice. */
+  const injected = block
+    ? (/<main[\s>]/.test(block) ? block : '<main class="wrap">' + block + '</main>') + FOUNDER
+    : FOUNDER;
   const out = htmlWithGraph.replace('<div id="root"></div>', '<div id="root">' + injected + '</div>');
   const dir = path.join(DIST, rel);
   fs.mkdirSync(dir, { recursive: true });
