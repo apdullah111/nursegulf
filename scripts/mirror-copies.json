@@ -197,6 +197,78 @@
       "sha256": "e7b06ed3a28d92f36ed466180d15e628b44f6f8d4ad2850259d047743cabdb2a",
       "authoritative": "main",
       "authoritative_why": "main is the copy that EXECUTES: .github/workflows/feeds-refresh.yml checks out ref: main and runs python3 scripts/courses_refresh.py --file courses/index.json from that checkout, and the workflow carries feeds to source and cf-root but never carries scripts back. This file is the reason the entry exists. On 22 December 2026 main's copy had NEVER carried the owner's English-only rule (8 December): pickaxe on origin/main returned no commit containing english_only or language_filter for this path, and the only language line in main's copy was an Accept-Language request header, which filters nothing that comes back. Source had carried the rule since 7b15df88c. So the rule was holding on the provider answering English and on the publish carrying source's feed to main, and one main-side sweep would have put a Hindi row on a nurse's listing. Nothing refused, because this file did not name the pair; the first symptom was a guardian patch failing to apply. Both copies are byte-identical at this sha since 22 December 2026."
+    },
+    {
+      "name": "the documents recheck driver",
+      "paths": [
+        "documents/ci.py"
+      ],
+      "sha256": "f2412696f9e2699fc321a764492b6289422c1ad13e4ab3a39a3a5f07209fb8e6",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the forms builder",
+      "paths": [
+        "forms/build.py"
+      ],
+      "sha256": "976883682dd5d8770c0a23d6ef2d665fb76a579b23766259bc24710ca958b244",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the forms recheck driver",
+      "paths": [
+        "forms/ci.py"
+      ],
+      "sha256": "7699ef7ad801ba831c1d98049faa1dd287d812bb6af362691d60872743ddd985",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the candidate-discovery self-test",
+      "paths": [
+        "scripts/discover-candidates-test.mjs"
+      ],
+      "sha256": "a23811c0f3228329909ff81673c48f133fbde45aa40272ec37ad6b8816c0cb35",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the candidate discovery",
+      "paths": [
+        "scripts/discover-candidates.mjs"
+      ],
+      "sha256": "3b2e512469bac45f6446b77e3176dcc1e434ca9a339698e53a71ad3d1d036c94",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the forms floor",
+      "paths": [
+        "scripts/dispatch-forms-floor.sh"
+      ],
+      "sha256": "bb1c5773908079324cb568a72753e209d2d10611aad196ebd690d182bd2c7313",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the forms graph",
+      "paths": [
+        "scripts/forms-graph.mjs"
+      ],
+      "sha256": "fc37be4f32acfcd0f48b2431c340ffcb330338f509b7f2179ef1d4edf66c9dc0",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the liveness stamp writer",
+      "paths": [
+        "scripts/liveness_stamp.py"
+      ],
+      "sha256": "f4bd7e1669c719ef6ea0222595cd6e50e52b579461d4b35c5a59060b41318d2e",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
     }
   ]
 }
