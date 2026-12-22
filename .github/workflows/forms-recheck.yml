@@ -89,6 +89,48 @@ jobs:
           key: forms-manifest-${{ github.run_id }}
           restore-keys: forms-manifest-
 
+      # THE DOCUMENTS STATE IS READ BY THIS COLLECTOR AND MUST NEVER BE PUBLISHED.
+      # On 22 December the documents exposure fix stopped publishing documents/state.json - it was a
+      # root-level leak - and this collector failed at its next sweep with "cannot read the documents
+      # catalogue (FileNotFoundError)". link_only_set() reads that file to learn the sha256 of the nine
+      # rows the mirror does not serve, so it is collector state and a builder's input at the same time.
+      # Cached so a sweep's own state survives the runner, restored from the branch if the cache is
+      # cold, and never tracked: the ignore rule and the two checks below keep it out of a commit.
+      - uses: actions/cache@v6
+        with:
+          path: documents/state.json
+          key: documents-state-${{ github.run_id }}
+          restore-keys: documents-state-
+
+      - name: restore the documents state this collector reads, untracked and never published
+        run: |
+          set -euo pipefail
+          if [ -s documents/state.json ]; then
+            echo "documents/state.json was already in the tree (cache restore or a previous step)."
+          else
+            git fetch -q --depth=1 origin source:refs/remotes/origin/source
+            git show origin/source:documents/state.json > documents/state.json
+            echo "documents/state.json came from origin/source; the cache was cold."
+          fi
+          python3 - <<'EOF'
+          import json
+          d = json.load(open('documents/state.json', encoding='utf-8'))
+          rows = d.get('documents') or {}
+          print('documents/state.json: %d document(s), version %s' % (len(rows), d.get('version')))
+          EOF
+          # THE RULE, ENFORCED RATHER THAN REMEMBERED. A file that must exist at runtime and must never
+          # be published needs a check, not a step someone has to remember: refuse if it is tracked, and
+          # refuse if the ignore rule that keeps it out of a commit has gone missing.
+          if git ls-files --error-unmatch documents/state.json >/dev/null 2>&1; then
+            echo "::error::documents/state.json is tracked on this branch; it is collector state and must stay unpublished"
+            exit 1
+          fi
+          if ! git check-ignore -q documents/state.json; then
+            echo "::error::documents/state.json is not ignored; it could be committed by accident"
+            exit 1
+          fi
+          echo "documents/state.json is untracked and ignored, as it must be."
+
       - name: what the page says now
         run: |
           python3 forms/ci.py fingerprint forms/manifest.json > /tmp/before.txt

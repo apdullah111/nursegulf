@@ -74,6 +74,16 @@ jobs:
           key: documents-cache-${{ hashFiles('documents/manifest.json') }}
           restore-keys: documents-cache-
 
+      # THE COLLECTOR'S OWN STATE, CACHED AND NEVER PUBLISHED. documents/state.json stopped being
+      # tracked on 22 December because the repository root is the mirror host's site; it is written by
+      # this sweep and read by the forms collector, which failed the moment it disappeared. Caching it
+      # here is what gives the forms job something to restore that is not a published path.
+      - uses: actions/cache@v6
+        with:
+          path: documents/state.json
+          key: documents-state-${{ github.run_id }}
+          restore-keys: documents-state-
+
       - name: what the page says now
         run: |
           python3 documents/ci.py fingerprint documents/manifest.json > /tmp/before.txt
