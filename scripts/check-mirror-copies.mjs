@@ -65,6 +65,35 @@ function gitMainReader(p) {
   }
 }
 
+/**
+ * THE SET IS DERIVED FROM WHAT THE WORKFLOWS EXECUTE, not from a list somebody remembers to update.
+ * Every script a workflow that checks out `ref: main` runs, that also exists on main, must be named in
+ * this file: the workflow runs main's copy from main's checkout and never carries scripts back, so a
+ * divergence between the two copies is invisible to every other gate. scripts/courses_refresh.py ran
+ * on main for weeks without the owner's English-only rule that way, and the first symptom was a patch
+ * that would not apply. Returns {paths} or {error} - an unreadable main is an error, never an empty set.
+ */
+function deriveMainExecuted({ root = '.', mainReader }) {
+  const dir = path.join(root, '.github/workflows');
+  if (!fs.existsSync(dir)) return { error: 'this tree has no .github/workflows, so the derived set cannot be read' };
+  const found = new Set();
+  for (const f of fs.readdirSync(dir)) {
+    if (!/\.ya?ml$/.test(f)) continue;
+    const txt = fs.readFileSync(path.join(dir, f), 'utf8');
+    if (!/ref:\s*main\b/.test(txt)) continue;
+    for (const m of txt.matchAll(/(?:python3?|bash|node)\s+([A-Za-z0-9_./-]+\.(?:py|sh|mjs))/g)) {
+      const rel = m[1];
+      if (rel.startsWith('/')) continue;                       // a scratch path in the runner, not a repo file
+      if (!fs.existsSync(path.join(root, rel))) continue;      // not in this tree, so nothing to pin
+      const onMain = mainReader(rel);
+      if (onMain.error) return { error: `cannot read main:${rel} to decide whether it must be pinned: ${onMain.error}` };
+      if (onMain.absent) continue;                             // cannot drift as a pair
+      found.add(rel);
+    }
+  }
+  return { paths: [...found].sort() };
+}
+
 /** A directory standing in for main, used by the self-test so the cases do not need a repository. */
 const dirMainReader = (dir) => (p) => {
   const f = path.join(dir, p);
@@ -204,6 +233,29 @@ export function run({ manifest = MANIFEST, root = '.', mainReader = gitMainReade
     }
   }
 
+  /* THE DERIVED SET. A pin a person has to remember to write is the same defect as an ownership row a
+     person has to remember to write, and that one was solved by deriving it. This fails when a script
+     a main-checking-out workflow executes, and that exists on both branches, has no entry here. */
+  if (useMainCheck) {
+    const pinned = new Set(pairs.flatMap((e) => e.paths || []));
+    const derived = deriveMainExecuted({ root, mainReader });
+    if (derived.error) {
+      say(`mirror-copies: FAIL the derived set could not be read, so nothing is known about what must be pinned`);
+      say(`  ${derived.error}`);
+      bad++;
+    } else {
+      const missing = derived.paths.filter((p) => !pinned.has(p));
+      if (missing.length) {
+        say(`mirror-copies: FAIL ${missing.length} script(s) a main-checking-out workflow executes have no entry here`);
+        for (const p of missing) say(`  MISSING  ${p}`);
+        say(`  add an entry to ${PIN_FILE} for each, authoritative main, pinned to the bytes both branches carry.`);
+        bad++;
+      } else {
+        say(`mirror-copies: ok every script a main-checking-out workflow executes and that exists on both branches is named here (${derived.paths.length} path(s) derived from the workflows)`);
+      }
+    }
+  }
+
   if (!bad) {
     /* WHICH TREE THE PINS DESCRIBE, said out loud so a green is never read as covering the other one.
        package.json is source's build definition and main's served leftover, and scripts/site.mjs is
@@ -232,7 +284,7 @@ function selfTest() {
   };
   const A = 'the bytes both copies agreed on\n';
   const B = 'main changed alone\n';
-  const tree = mk('tree', { 'scripts/watched.sh': A, 'scripts/mirror-copies.json': JSON.stringify({ pairs: [{ name: 'a watched file', paths: ['scripts/watched.sh'], sha256: sha(A), authoritative: 'main', authoritative_why: 'it runs there' }] }) });
+  const tree = mk('tree', { 'scripts/watched.sh': A, 'scripts/mirror-copies.json': JSON.stringify({ pairs: [{ name: 'a watched file', paths: ['scripts/watched.sh'], sha256: sha(A), authoritative: 'main', authoritative_why: 'it runs there' }] }), '.github/workflows/w.yml': 'jobs:\n  j:\n    steps:\n      - run: echo hi\n' });
   const PIN = JSON.stringify({ pairs: [{ name: 'a watched file', paths: ['scripts/watched.sh'], sha256: sha(A), authoritative: 'main', authoritative_why: 'it runs there' }] });
   const mainGood = mk('main-good', { 'scripts/watched.sh': A, 'scripts/mirror-copies.json': PIN });
   const mainBad = mk('main-bad', { 'scripts/watched.sh': B, 'scripts/mirror-copies.json': PIN });
@@ -267,7 +319,7 @@ function selfTest() {
 
   // 5. A pair with no main-authoritative flag is not read from main at all, so an unreachable main
   //    cannot fail a source-authoritative pair.
-  const srcOnly = mk('tree-src', { 'scripts/watched.sh': A, 'scripts/mirror-copies.json': JSON.stringify({ pairs: [{ name: 'source-authored file', paths: ['scripts/watched.sh'], sha256: sha(A), authoritative: 'source' }] }) });
+  const srcOnly = mk('tree-src', { 'scripts/watched.sh': A, 'scripts/mirror-copies.json': JSON.stringify({ pairs: [{ name: 'source-authored file', paths: ['scripts/watched.sh'], sha256: sha(A), authoritative: 'source' }] }), '.github/workflows/w.yml': 'jobs:\n  j:\n    steps:\n      - run: echo hi\n' });
   const srcPin = JSON.stringify({ pairs: [{ name: 'source-authored file', paths: ['scripts/watched.sh'], sha256: sha(A), authoritative: 'source' }] });
   const srcMain = mk('main-src', { 'scripts/mirror-copies.json': srcPin });
   const src = run({ manifest: 'scripts/mirror-copies.json', root: srcOnly, mainReader: dirMainReader(srcMain) });
@@ -278,6 +330,16 @@ function selfTest() {
   const pinDiff = run({ manifest: 'scripts/mirror-copies.json', root: tree, mainReader: dirMainReader(mainPinDiffers) });
   const names = pinDiff.lines.some((l) => l.includes('copies of the pin file differ'));
   check('the two branches\' copies of the pin file are compared by the gate', pinDiff.bad > 0 && names, pinDiff.bad > 0 ? '' : pinDiff.lines.join(' | '));
+
+  // 7. THE DERIVED SET: a workflow that checks out main and runs an unpinned script must be refused.
+  const derTree = mk('tree-derived', {
+    'scripts/watched.sh': A,
+    'scripts/mirror-copies.json': JSON.stringify({ pairs: [] }),
+    '.github/workflows/w.yml': 'jobs:\n  j:\n    steps:\n      - uses: actions/checkout@v7\n        with:\n          ref: main\n      - run: bash scripts/watched.sh\n',
+  });
+  const derMain = mk('main-derived', { 'scripts/watched.sh': A, 'scripts/mirror-copies.json': JSON.stringify({ pairs: [] }) });
+  const der = run({ manifest: 'scripts/mirror-copies.json', root: derTree, mainReader: dirMainReader(derMain) });
+  check('a main-executed script with no entry is refused by the derived set', der.bad > 0 && der.lines.some((l) => l.includes('MISSING  scripts/watched.sh')), der.bad > 0 ? '' : der.lines.join(' | '));
 
   fs.rmSync(dir, { recursive: true, force: true });
   for (const line of out) console.log(` ${line}`);
