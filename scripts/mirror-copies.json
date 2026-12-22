@@ -92,9 +92,9 @@
       "paths": [
         ".github/workflows/forms-recheck.yml"
       ],
-      "sha256": "7df31047cb397bac48576323723d86c1b954c4e17ca31b203ba0adb6f6f94f2b",
+      "sha256": "eb9dbffeac426daf180b8be47f3cfe365b57013d97d633a29730b54e6e137779",
       "authoritative": "main",
-      "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it. Re-pinned 22 December 2026 when the carry began writing cf-root's root forms/manifest.json: build.py's stamp takes the manifest already in the tree before sweep.json, and the manifest was the one file the carry excluded, so the Cloudflare build re-rendered /forms/ at the last publish's date while a fresh sweep.json sat beside it - pages.dev read 07:48 UTC for five hours after the carry wrote 19:29. The root copy is build input and reaches no reader; public/forms/manifest.json is untouched."
+      "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it. Re-pinned 22 December 2026 when the carry began writing cf-root's root forms/manifest.json: build.py's stamp takes the manifest already in the tree before sweep.json, and the manifest was the one file the carry excluded, so the Cloudflare build re-rendered /forms/ at the last publish's date while a fresh sweep.json sat beside it - pages.dev read 07:48 UTC for five hours after the carry wrote 19:29. The root copy is build input and reaches no reader; public/forms/manifest.json is untouched. Re-pinned again the same evening when both rsyncs began excluding cache/: the carry had been publishing build.py's per-form etags and probe blobs to the primary host (456 files, 197.5 MB on cf-root; /forms/cache/probe.json answered 200) because the forms carry never had the exclude documents' carry has. Removing the copies already there is a separate change."
     },
     {
       "name": "the accessibility workflow",
