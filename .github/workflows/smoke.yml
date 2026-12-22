@@ -21,12 +21,36 @@ jobs:
       actions: write   # to dispatch a missed sweep
     timeout-minutes: 10
     steps:
+      # fetch-depth: 0 because the pin check reads the commits a push carries, not only the head:
+      # a shallow checkout makes the before-sha unavailable and the check would fall back to
+      # checking one commit, which is the case that let 6f6cd45ba through in the first place.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: npm
       - run: npm ci
+      # A COMMIT THAT CHANGES A PINNED FILE CARRIES ITS PIN IN THE SAME COMMIT. The tree check
+      # (scripts/check-mirror-copies.mjs) reads the checkout and refuses a build when two copies
+      # disagree; it caught a real commit on 22 December - the write-guard patch changed
+      # package.json's build:site and mirror-copies.json still held the old hash, so the next build
+      # stopped - but that commit was already two commits back and CI had been green on it. This
+      # reads the commits themselves, so the red lands on the change rather than on the build after
+      # it. On a push it checks github.event.before..github.sha; on a manual run, the head commit.
+      - name: a pinned change carries its pin in the same commit
+        env:
+          BEFORE: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ -n "${BEFORE:-}" ] && [ "${BEFORE}" != "0000000000000000000000000000000000000000" ]              && git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            node scripts/check-pin-same-commit.mjs --range "${BEFORE}..${HEAD_SHA}"
+          else
+            echo "no usable before-sha (first push or manual run); checking the head commit only"
+            node scripts/check-pin-same-commit.mjs --commit "${HEAD_SHA}"
+          fi
       # build:site starts with scripts/jobs-guard.mjs, which refuses a missing, tiny or stale
       # jobs feed, and check-jobs-freshness.mjs, which refuses an index and the country files it
       # points at when they come from different crawls. The collector's feed lives on main, not in
