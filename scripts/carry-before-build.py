@@ -54,6 +54,18 @@ DIRS = [
 # public/cv/req-XX.json. Same content, two paths - so the carry maps one to the other.
 MAPPED_PREFIX = ('cv/req-', 'public/cv/req-')
 
+# THE PAGE'S FEED AND THE SERVED FEED ARE ONE FILE. /courses/ carries the feed inside its own HTML,
+# in the ng-courses-feed tag, and the build fills that tag from dist/courses/index.json, which comes
+# from the tree's public/courses/index.json - a tracked copy the collector's source carry rewrites
+# only when that job runs. On 22 December that copy was one sweep behind main: the tree held 128 rows
+# stamped 02:21:42, six of them Hindi, while main served 122 rows stamped 02:24:49. The page's first
+# paint and its crawler view therefore carried rows the feed it fetches no longer had, which is the
+# same two-sources-one-fact defect the cv/ mapping above exists for. Carrying main's courses/index.json
+# to the path the build reads makes the tag and the served feed the same bytes by construction.
+MAPPED = [
+    ('courses/index.json', 'public/courses/index.json'),
+]
+
 
 def git(*args, binary=False):
     out = subprocess.run(('git', '-C', TREE) + args, capture_output=True)
@@ -79,7 +91,7 @@ def carry(src, dst):
 
 def main():
     carried, missing, failed = [], [], []
-    pairs = [(p, p) for p in SAME]
+    pairs = [(p, p) for p in SAME] + list(MAPPED)
     for src_dir, dst_dir in DIRS:
         for path in (git('ls-tree', '-r', '--name-only', MAIN, src_dir + '/') or '').splitlines():
             pairs.append((path, path.replace(src_dir + '/', dst_dir + '/', 1)))
