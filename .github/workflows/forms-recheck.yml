@@ -373,13 +373,16 @@ jobs:
             # and let a later run read it back as if it were its own.
             rsync -a --exclude='*.py' --exclude='state.json' --exclude='log.jsonl' --exclude='manifest.json' \
                   --exclude='.gitignore' --exclude='RUNBOOK.md' forms/ "/tmp/carry-$branch/forms/"
-            # source serves public/forms/, so it needs both; cf-root's build reads forms/ at the root,
-            # and it has carried a root copy since before this step existed.
-            if [ "$branch" = "source" ]; then
-              mkdir -p "/tmp/carry-$branch/public/forms"
-              rsync -a --exclude='*.py' --exclude='state.json' --exclude='log.jsonl' --exclude='manifest.json' \
-                    --exclude='.gitignore' --exclude='RUNBOOK.md' forms/ "/tmp/carry-$branch/public/forms/"
-            fi
+            # BOTH BRANCHES SERVE public/forms/, SO BOTH COPIES ARE WRITTEN. Until 22 December this
+            # wrote public/forms/ for source only, on the belief that cf-root's build reads forms/ at
+            # the root. It does not. That day's pages.dev deploy built from the carry commit itself -
+            # build-id built_at 14:38:37Z, build_commit b4ecf9a6b - and still served the previous
+            # sweep's page, because the bytes it serves come from public/forms/index.html, which only
+            # a publish had ever written. The canonical host read 07:48 while the mirror read 14:33.
+            # The documents carry already writes both copies; this now matches it.
+            mkdir -p "/tmp/carry-$branch/public/forms"
+            rsync -a --exclude='*.py' --exclude='state.json' --exclude='log.jsonl' --exclude='manifest.json' \
+                  --exclude='.gitignore' --exclude='RUNBOOK.md' forms/ "/tmp/carry-$branch/public/forms/"
             local here; here=$(pwd)
             cd "/tmp/carry-$branch" || return 1
             git config user.name "nursegulf forms bot"
