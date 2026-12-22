@@ -861,7 +861,7 @@ def stage_emit():
     st['last_emit'] = ts
     save_json(STATE, st)
     with open(PAGE, 'w', encoding='utf-8') as f:
-        f.write(render_page(manifest))
+        f.write(render_page(manifest).replace('@@SITE@@', site_origin()))
     print(json.dumps(counts), f'{len(entries)} rows, {len(events)} transitions', file=sys.stderr)
 
 
@@ -992,6 +992,28 @@ def page_row(p):
             f'</tr>')
 
 
+def site_origin():
+    """The site's address, read from the one place it is written down.
+
+    scripts/site.mjs holds SITE_ORIGIN and SITE_PATH, and every canonical link, JSON-LD @id and
+    sitemap entry in the build is derived from them. This generator used to hardcode the address in
+    ten links of its own - the icon, the canonical, the forms stylesheet and the nav - which made a
+    second copy of it, so a domain move would have had to find them. The template carries @@SITE@@
+    where the address goes and the page is written with it substituted, so there is one source and
+    this module refuses rather than guessing if it is missing.
+    """
+    path = os.path.join(HERE, '..', 'scripts', 'site.mjs')
+    try:
+        src = open(path, encoding='utf-8').read()
+    except OSError:
+        raise SystemExit('forms/build.py: scripts/site.mjs is missing, and it is where the site address lives')
+    origin = re.search(r"export const SITE_ORIGIN = '([^']+)'", src)
+    spath = re.search(r"export const SITE_PATH = '([^']*)'", src)
+    if not origin or not spath:
+        raise SystemExit('forms/build.py: scripts/site.mjs no longer exports SITE_ORIGIN and SITE_PATH')
+    return (origin.group(1) + spath.group(1)).rstrip('/')
+
+
 def site_stylesheet():
     """The stylesheet the rest of the site is using right now.
 
@@ -1107,15 +1129,15 @@ def render_page(m):
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0f766e" />
-<link rel="icon" type="image/svg+xml" href="https://nursegulf.pages.dev/favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="@@SITE@@/favicon.svg" />
 <title>Official forms and documents, mirrored and re-checked · NurseGulf</title>
 <meta name="description" content="Every official form and document on the Saudi SNLE and US NCLEX paths, served from NurseGulf or linked to the body that publishes it where the publisher does not allow a copy, with the date it was last verified." />
-<link rel="canonical" href="https://nursegulf.pages.dev/forms/" />
+<link rel="canonical" href="@@SITE@@/forms/" />
 <link rel="stylesheet" href="''' + site_stylesheet() + '''" />
-<link rel="stylesheet" href="https://nursegulf.pages.dev/forms/forms.css" />
+<link rel="stylesheet" href="@@SITE@@/forms/forms.css" />
 </head>
 <body>
-<nav class="pw-snav" aria-label="Pathways"><a class="pw-snav-brand" href="https://nursegulf.pages.dev/">NurseGulf</a><span class="pw-snav-links"><a href="https://nursegulf.pages.dev/pathways/">Pathways</a><a href="https://nursegulf.pages.dev/pathway/egypt/">The Egyptian paperwork</a><a href="https://nursegulf.pages.dev/pathway/snle/">Saudi SNLE</a><a href="https://nursegulf.pages.dev/pathway/nclex/">US NCLEX-RN</a><a href="https://nursegulf.pages.dev/pathway/india/">Sitting the NCLEX in India</a><a href="https://nursegulf.pages.dev/forms/" aria-current="page">Official forms</a></span></nav>
+<nav class="pw-snav" aria-label="Pathways"><a class="pw-snav-brand" href="@@SITE@@/">NurseGulf</a><span class="pw-snav-links"><a href="@@SITE@@/pathways/">Pathways</a><a href="@@SITE@@/pathway/egypt/">The Egyptian paperwork</a><a href="@@SITE@@/pathway/snle/">Saudi SNLE</a><a href="@@SITE@@/pathway/nclex/">US NCLEX-RN</a><a href="@@SITE@@/pathway/india/">Sitting the NCLEX in India</a><a href="@@SITE@@/forms/" aria-current="page">Official forms</a></span></nav>
 <main class="pw">
 <header class="pw-head">
 <span class="pw-kicker">Official forms</span>
