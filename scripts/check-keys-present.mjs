@@ -38,25 +38,44 @@ export function problemsOf(items, file = '') {
     const ci = it.correct_index;
     const indexOk = Number.isInteger(ci) && ci >= 0 && (opts.length === 0 || ci < opts.length);
     const setOk = cis.length > 0 && (opts.length === 0 || cis.every((n) => n >= 0 && n < opts.length));
-    if (!indexOk && !setOk) {
-      const shape = type === 'sata' ? 'correct_indices' : 'correct_index';
-      out.push(`${where}${id}: ${type || 'item'} carries no usable ${shape}`);
-    }
+    /* BOTH FIELDS, AND THEY MUST AGREE. Until 22 December this gate accepted either field, and 48 MCQ
+       items carried correct_index with no correct_indices at all. They were graded correctly, but only
+       because two pieces of code repaired the gap on the way to the reader: normalizeItem unshifts
+       correct_index into correctIndices, and applyKey overwrites both from the database key. Nothing in
+       the data would have refused the next one, and a refactor of either repair would have turned an
+       absent field into an ungradeable item. The shape is now held where it belongs - an item that names
+       its key in one field and not the other is not shipped, and neither is one whose two fields name
+       different options. */
+    if (!indexOk) out.push(`${where}${id}: ${type || 'item'} carries no usable correct_index`);
+    else if (!setOk) out.push(`${where}${id}: ${type || 'item'} carries no usable correct_indices`);
+    else if (!cis.includes(ci)) out.push(`${where}${id}: ${type || 'item'} names different keys - correct_index ${ci} is not in correct_indices [${cis.join(',')}]`);
+    else if (type === 'mcq' && (cis.length !== 1 || cis[0] !== ci)) out.push(`${where}${id}: mcq names more than one key - correct_indices [${cis.join(',')}] against correct_index ${ci}`);
   }
   return out;
 }
 
 if (process.argv.includes('--selftest')) {
-  const good = [{ id: 'a', item_type: 'mcq', options: ['x', 'y'], correct_index: 1 }];
+  /* The first good case is the shape every item must now have: both fields, naming the same option.
+     The bad cases include the three the old gate passed - one field only, an mcq whose array names a
+     second option, and an mcq whose array omits its own index - because a self-test that only feeds
+     the gate what it already refused proves nothing about the rule that changed. */
+  const good = [
+    { id: 'a', item_type: 'mcq', options: ['x', 'y'], correct_index: 1, correct_indices: [1] },
+    { id: 'a2', item_type: 'sata', options: ['x', 'y', 'z'], correct_index: 0, correct_indices: [0, 2] },
+  ];
   const bad = [
     { id: 'b', item_type: 'mcq', options: ['x', 'y'] },
-    { id: 'c', item_type: 'sata', options: ['x', 'y'], correct_indices: [] },
+    { id: 'b2', item_type: 'mcq', options: ['x', 'y'], correct_index: 1 },
+    { id: 'b3', item_type: 'mcq', options: ['x', 'y'], correct_indices: [1] },
+    { id: 'b4', item_type: 'mcq', options: ['x', 'y'], correct_index: 1, correct_indices: [0] },
+    { id: 'b5', item_type: 'mcq', options: ['x', 'y'], correct_index: 1, correct_indices: [1, 0] },
+    { id: 'c', item_type: 'sata', options: ['x', 'y'], correct_index: 0, correct_indices: [] },
     { id: 'd', item_type: 'matrix', interaction: { rows: [{ text: 'x' }] } },
     { id: 'e', item_type: 'bowtie', interaction: { rows: [{ bucket: 'a' }] } },
-    { id: 'f', item_type: 'mcq', options: ['x', 'y'], correct_index: 9 },
+    { id: 'f', item_type: 'mcq', options: ['x', 'y'], correct_index: 9, correct_indices: [9] },
   ];
-  const ok = problemsOf(good).length === 0 && problemsOf(bad).length === 5;
-  console.log(ok ? 'check-keys-present: self-test passes, 5 broken shapes all caught' : `check-keys-present: SELF-TEST FAILED - ${JSON.stringify(problemsOf(bad))}`);
+  const ok = problemsOf(good).length === 0 && problemsOf(bad).length === bad.length;
+  console.log(ok ? `check-keys-present: self-test passes, ${bad.length} broken shapes all caught` : `check-keys-present: SELF-TEST FAILED - ${JSON.stringify(problemsOf(bad))}`);
   process.exit(ok ? 0 : 1);
 }
 
