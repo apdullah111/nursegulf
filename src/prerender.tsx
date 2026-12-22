@@ -141,12 +141,7 @@ export function appRouteBlock(id: string): string | null {
   if (id === 'events') return staticNav('events') + renderToStaticMarkup(<Courses part="events" onPart={() => {}} />);
   /* /diplomas/ carries its own copy in the served HTML: the page is one honest paragraph, and a
      crawler that cannot run JavaScript is exactly who it is written for. */
-  /* THE SERVED DOCUMENT KEEPS ITS LANDMARK. <Diplomas /> is a div, not a main, because the app
-     shell already wraps every route body in <main className="wrap"> - a main inside a main was
-     the axe finding on this page. The static document has no app shell, so without this wrapper
-     it would ship with no main landmark at all and every word on it would fall outside a region.
-     Static and hydrated now have the same shape: one main, and the page's own div inside it. */
-  if (id === 'diplomas') return staticNav('diplomas') + '<main className="wrap">' + renderToStaticMarkup(<Diplomas />) + '</main>';
+  if (id === 'diplomas') return staticNav('diplomas') + renderToStaticMarkup(<Diplomas />);
   return null;
 }
 
@@ -156,10 +151,21 @@ export function setCatalogueFeeds(feeds: Record<string, any>) {
   for (const [path, raw] of Object.entries(feeds || {})) setInlineFeed(path, raw);
 }
 
-/** Route id (the last path segment) to rendered markup, with the footer every page carries. */
+/** Route id (the last path segment) to rendered markup, with the footer every page carries.
+ *
+ * ONE MAIN, IN BOTH STATES. The app wraps every route body in <main className="wrap"> (App.tsx), and
+ * main.tsx calls createRoot(#root) rather than hydrateRoot, so the first React commit REPLACES this
+ * markup instead of nesting inside it. That is what makes one wrapper here correct rather than a
+ * second main: the served document has exactly one main, and after hydration it has exactly one -
+ * the shell's. Route bodies therefore must NOT carry a main of their own; a main inside a main was
+ * the /diplomas/ axe finding, and emitting one here as well would reproduce it on all 258 routes. */
 export function renderRoute(id: string, summary?: any): string | null {
   const body = routeBody(id, summary);
-  return body === null ? null : body + FOOT;
+  /* A body that already carries a main keeps its own: /ready/ renders one, and wrapping it again
+     would put two in the document - the same defect this wrapper exists to remove, one page at a
+     time. One main either way. */
+  return body === null ? null
+    : (/<main[\s>]/.test(body) ? body : '<main class="wrap">' + body + '</main>') + FOOT;
 }
 
 function routeBody(id: string, summary?: any): string | null {
@@ -174,19 +180,12 @@ function routeBody(id: string, summary?: any): string | null {
   if (id === 'courses' || id === 'events') {
     return staticNav(id) + renderToStaticMarkup(<Courses part={id as any} onPart={noop} />);
   }
-  /* THE SERVED DOCUMENT KEEPS ITS LANDMARK. <Diplomas /> is a div, not a main, because the app
-     shell already wraps every route body in <main className="wrap"> - a main inside a main was
-     the axe finding on this page. The static document has no app shell, so without this wrapper
-     it would ship with no main landmark at all and every word on it would fall outside a region.
-     Static and hydrated now have the same shape: one main, and the page's own div inside it. */
-  if (id === 'diplomas') return staticNav('diplomas') + '<main className="wrap">' + renderToStaticMarkup(<Diplomas />) + '</main>';
+  if (id === 'diplomas') return staticNav('diplomas') + renderToStaticMarkup(<Diplomas />);
   if (FEED_PAGES[id]) {
     return staticNav(id) + renderToStaticMarkup(
-      <main className="wrap">
-        <section className="sec">
-          <div className="sec-head"><h1>{FEED_PAGES[id]}</h1></div>
-        </section>
-      </main>,
+      <section className="sec">
+        <div className="sec-head"><h1>{FEED_PAGES[id]}</h1></div>
+      </section>,
     );
   }
   if (id === 'pathways') return staticNav('pathways') + renderToStaticMarkup(<PathwaysHub go={noop} />);
