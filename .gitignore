@@ -7,3 +7,15 @@ documents/log.jsonl
 forms/state.json
 forms/log.jsonl
 forms/manifest.json
+
+# THE REPOSITORY ROOT IS THE MIRROR HOST'S SITE, so every tracked path here is a URL. These are
+# collector working material that nothing in the repository reads - no script, workflow or build
+# names them - so they stop being tracked and stop being published. Untracked, not deleted: the
+# files stay on disk for whoever runs the collector locally.
+DOMAIN-SWITCH.md
+linkhealth/state.json
+linkhealth/report.json
+linkhealth/flagged.json
+linkhealth/removals.jsonl
+linkhealth/removed.json
+jobs/inbound/
