@@ -20,6 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { writeJson } from './write-guard.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
@@ -217,7 +218,7 @@ if (allow) {
 
 }
 
-if (!dryRun && metaAdded.length) fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n');
+if (!dryRun && metaAdded.length) writeJson(metaPath, meta);
 
 console.log(`merge-directory: ${added.length} added${added.length ? ` (${added.join(', ')})` : ''}, ${updated.length} updated${updated.length ? ` (${updated.join(', ')})` : ''}, ${skipped.length} already in the bank, ${unchanged.length} update(s) with no change, bank ${before} -> ${present.size} collections`);
 if (metaAdded.length) console.log(`merge-directory: route meta added for ${metaAdded.join(', ')}`);

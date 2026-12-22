@@ -20,6 +20,7 @@ import path from 'path';
 import { spawnSync } from 'node:child_process';
 import { COLLECTION_SPECS, collectionMatches } from '../src/collections.mjs';
 import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
+import { writeJson } from './write-guard.mjs';
 
 const dir = 'public/bank';
 const genDir = 'src/generated/bank';
@@ -232,7 +233,7 @@ index.topics = keepOrder(index.topics, topics);
 index.types = keepOrder(index.types, types);
 index.totals = keepOrder(index.totals, totals);
 index.summary = { items, cases, files: groupFiles, counted_from: countedFrom };
-fs.writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n');
+writeJson(indexPath, index);
 console.log(`bank counts: ${items} items, ${cases} cases, from ${countedFrom}`);
 for (const [track, byId] of Object.entries(collectionCounts)) {
   console.log(`  ${track} collections: ${Object.entries(byId).map(([id, n]) => `${id} ${n}`).join(', ')}`);

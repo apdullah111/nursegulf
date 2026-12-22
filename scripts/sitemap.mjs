@@ -13,6 +13,7 @@
 import fs from 'fs';
 import { SITEMAP_ROUTES } from './routes.mjs';
 import { SITE_URL } from './site.mjs';
+import { writeText } from './write-guard.mjs';
 
 const BASE = SITE_URL;
 
@@ -33,6 +34,6 @@ const body = all.map((r) => {
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 fs.mkdirSync('public', { recursive: true });
-fs.writeFileSync('public/sitemap.xml', xml);
-fs.writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${BASE}sitemap.xml\n`);
+writeText('public/sitemap.xml', xml);
+writeText('public/robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${BASE}sitemap.xml\n`);
 console.log(`sitemap: ${all.length} url(s) written from scripts/routes.mjs`);
