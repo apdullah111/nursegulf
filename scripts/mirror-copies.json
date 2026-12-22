@@ -7,7 +7,7 @@
         "scripts/audit-served.mjs",
         "deploy/pipeline/audit-served.mjs"
       ],
-      "sha256": "c29f334fab9bc0c988957efbefcd985025a1c721c259435ac2776b743845d5bf",
+      "sha256": "2b1b7c30bf6e8777759814f5ecfc4a93c39727e6393a61d4cf8436ddecaa4ec8",
       "authoritative": "source",
       "authoritative_why": "scripts/ is where the runtime copy at /downloads/block/scripts/audit-served.mjs is refreshed from, and the path CI would run; deploy/pipeline/ is the repo record of the publish pipeline, which its README says is not the runtime. The pair drifted twice in five days - the clean-URL mapping reached only the deploy copy on 11 December, the probe_source chain only the scripts copy on 13 December - so neither copy was safe to copy over the other, and the gate that runs publishes was reading a third copy all along. Edit both copies and this hash in one commit."
     },
@@ -34,7 +34,7 @@
       "paths": [
         "package.json"
       ],
-      "sha256": "2ccc450147ac76722bcaad431d8e39e895009126119ec37dc567a42b2eb1e3e3",
+      "sha256": "81587ca52f5ee9d9589b5942365162f7c458f404581771de3f701e48462f8adc",
       "authoritative": "source",
       "authoritative_why": "source is the tree CI builds and the tree the publish builds from; main is the served output tree and nothing runs its package.json, so main's copy is a stale description of a build that never happens."
     },
@@ -61,7 +61,7 @@
       "paths": [
         ".github/workflows/feeds-refresh.yml"
       ],
-      "sha256": "058c05911745da965ee965409bc6ddc4c2349e623bc456fc1193f77d2993d2d2",
+      "sha256": "688611139cc0eda9c20d63fae78ee904273ef572be344c1d9a96c9c95c05d9cc",
       "authoritative": "main",
       "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line. Re-pinned 20 December 2026 to the bytes both copies carry after the events and scholarships carry retry landed (main 58af99069, source b64b60ea2): the pin was not updated in that change, so build-and-smoke went red at 04:48:55Z on a byte comparison of two identical files and no publish since could find a green build."
     },
@@ -98,9 +98,9 @@
       "paths": [
         "scripts/dispatch-documents-floor.sh"
       ],
-      "sha256": "4c26c4b2360c4b77bced997fdf28bea70f2821dbb729d81478494ece48ec15d5",
+      "sha256": "1da6ac2c6e1ed83c582245e3f9c07b3e59c2dd4a52e10f31cf60d992e9b468aa",
       "authoritative": "main",
-      "authoritative_why": "same shape as the forms floor: floors.yml runs main's copy, source carries a copy at the same path, and nothing compared them until 15 December."
+      "authoritative_why": "same shape as the forms floor: floors.yml runs main's copy, source carries a copy at the same path, and nothing compared them until 15 December. Re-pinned 21 December 2026: commit a42163c06 changed this script and left the pin on the old bytes, so the next build refused with the copies themselves in agreement - source and main both hold 1da6ac2c6e1e. The pin follows the bytes both copies carry; nothing was edited in the script to make this pass."
     },
     {
       "name": "the dependency lock",
@@ -145,15 +145,6 @@
       "why": "Written on main by `python3 forms/build.py all` in forms-recheck.yml, which has no carry step, so main is the only writer and source's copy is frozen at 16 December. The publish takes main's copy into dist rather than the build's, so main is the copy that reaches a reader. Declared intentional 17 December 2026."
     },
     {
-      "name": "the forms manifest",
-      "paths": [
-        "forms/manifest.json"
-      ],
-      "intentional": true,
-      "authoritative": "main",
-      "why": "Same writer as the forms page: the collector on main rewrites it and nothing carries it back to source, so source's copy is frozen at 16 December. Declared intentional 17 December 2026."
-    },
-    {
       "name": "the forms sweep state",
       "paths": [
         "forms/state.json"
@@ -194,9 +185,18 @@
       "paths": [
         "scripts/site.mjs"
       ],
-      "sha256": "d1fe7a76620db6e49b4707390fa3352865e5c831aeb2b6ac94eee8aa9dcfdf62",
+      "sha256": "5b7f06b2b0db72313a994fbd590a45e2512e02cd5e0857f973eddb62929de996",
       "authoritative": "source",
       "authoritative_why": "Every canonical link, JSON-LD @id and sitemap entry is built from these constants. main now carries a copy because the forms step there injects the same graph the build does, and a second definition of the site's address is exactly the defect this pin exists to prevent."
+    },
+    {
+      "name": "the courses sweep",
+      "paths": [
+        "scripts/courses_refresh.py"
+      ],
+      "sha256": "e7b06ed3a28d92f36ed466180d15e628b44f6f8d4ad2850259d047743cabdb2a",
+      "authoritative": "main",
+      "authoritative_why": "main is the copy that EXECUTES: .github/workflows/feeds-refresh.yml checks out ref: main and runs python3 scripts/courses_refresh.py --file courses/index.json from that checkout, and the workflow carries feeds to source and cf-root but never carries scripts back. This file is the reason the entry exists. On 22 December 2026 main's copy had NEVER carried the owner's English-only rule (8 December): pickaxe on origin/main returned no commit containing english_only or language_filter for this path, and the only language line in main's copy was an Accept-Language request header, which filters nothing that comes back. Source had carried the rule since 7b15df88c. So the rule was holding on the provider answering English and on the publish carrying source's feed to main, and one main-side sweep would have put a Hindi row on a nurse's listing. Nothing refused, because this file did not name the pair; the first symptom was a guardian patch failing to apply. Both copies are byte-identical at this sha since 22 December 2026."
     }
   ]
 }
