@@ -61,7 +61,7 @@
       "paths": [
         ".github/workflows/feeds-refresh.yml"
       ],
-      "sha256": "6320ff1e81eb2ea35c033e04069ec39e571f3079367371aa445adc6acfa12ce7",
+      "sha256": "058c05911745da965ee965409bc6ddc4c2349e623bc456fc1193f77d2993d2d2",
       "authoritative": "main",
       "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line. Re-pinned 20 December 2026 to the bytes both copies carry after the events and scholarships carry retry landed (main 58af99069, source b64b60ea2): the pin was not updated in that change, so build-and-smoke went red at 04:48:55Z on a byte comparison of two identical files and no publish since could find a green build."
     },
@@ -79,7 +79,7 @@
       "paths": [
         ".github/workflows/a11y.yml"
       ],
-      "sha256": "fb106ceaea1e3ec7ebeaf748d1417e5b0e7c41ee5f9f9fa0addd2bca4b1631bc",
+      "sha256": "267fd39e3f216b896036120c14641e6159819a007c60da7a54cd098b53728c4c",
       "authoritative": "source",
       "authoritative_why": "source is authoritative here, which is the reverse of feeds-refresh.yml and forms-recheck.yml: those are authored on main because their scheduled trigger reads the default branch, while this workflow's working trigger is a push on source and its cron backstop is dead in this repository - a main copy carrying only cron describes a run that never happens. Do not assume all workflow files go the same way."
     },
@@ -179,6 +179,15 @@
       "intentional": true,
       "authoritative": "source",
       "why": "Written during build:site on source, so the two sides hold baselines taken on different build dates and from different trees. Source is the side that builds; main's copy is a leftover of a publish. Declared intentional 17 December 2026."
+    },
+    {
+      "name": "the dispatch-smoke helper",
+      "paths": [
+        "scripts/dispatch-smoke.mjs"
+      ],
+      "sha256": "1346dd9fff6877f712b68234d5d53e139be5a3ae315c03831e82f1db6d2287aa",
+      "authoritative": "source",
+      "authoritative_why": "source is authoritative because the a11y sweep runs it from source while the feed carries run it from main's checkout, and both lanes must behave and fail in the same words. It exists because a push made with the default Actions token starts no workflow, so any automated push to source dispatches build and smoke for the commit it pushed and fails loudly when no run appears."
     }
   ]
 }
