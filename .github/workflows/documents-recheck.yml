@@ -379,20 +379,33 @@ jobs:
             --commit
 
       - name: notice the sibling collector if it has gone quiet
-        if: always()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.workspace }}
         run: |
-          # MUTUAL SUPERVISION. This workflow's schedule demonstrably fires - it is running now, on it -
-          # and floors.yml's does not: zero scheduled runs in 51 ten-minute slots on 18 December, while
-          # this one and its sibling both fired. So the collector that is alive checks the one that may
-          # not be. The script is idempotent: it reads the sibling's liveness stamp, decides
-          # inside-cadence or stale, and dispatches only when stale, so running it on every completion
-          # cannot cause a second dispatch.
-          #
-          # continue-on-error because this collector's own work succeeded and its stamp is written: a
-          # failure here is a fact about the sibling check, not about the sweep, and it says so in a
-          # warning rather than turning a green collector red.
-          bash scripts/dispatch-forms-floor.sh check || echo "::warning::the sibling check for forms did not complete - that collector may need a hand dispatch"
+          # THIS STEP USED TO CALL A FLOOR SCRIPT BUILT FOR THE DEPLOY BOX, so on a runner it could
+          # only fail. The floor script defaults REPO to /downloads/ng-final, which does not exist on
+          # a runner, and it commits and pushes to main over ssh with no key. It exited 1 on every
+          # run, and the `|| echo ::warning::` turned that into "the sibling check for forms did not
+          # complete" on green runs - a warning that cried wolf every time the two collectors ran
+          # together, which is now every time. The question this step exists to ask is small and needs
+          # no push: has the sibling's own record gone quiet against its own cadence? floors.yml holds
+          # actions:write and is the driver that dispatches; this only tells a reader when it should.
+          python3 - "forms-recheck.recheck.json" "forms-recheck.recheck" <<'EOF'
+          import json, sys
+          from datetime import datetime, timezone
+          sib, job = sys.argv[1], sys.argv[2]
+          now = datetime.now(timezone.utc)
+          try:
+              rec = json.load(open('state/liveness/' + sib, encoding='utf-8'))
+              reg = json.load(open('state/liveness/registry.json', encoding='utf-8'))
+              cadence = next(j['cadence_minutes'] for j in reg['jobs'] if j['job'] == job)
+              last = rec.get('last_success')
+              age = (now - datetime.fromisoformat(last.replace('Z', '+00:00'))).total_seconds() / 60
+          except Exception as e:
+              print('::warning::could not read the sibling record for %s (%s: %s); this step has '
+                    'nothing to report rather than a failure to report' % (job, e.__class__.__name__, e))
+              sys.exit(0)
+          print('sibling %s: last_success %s, %.1f min ago = now %s minus that, against a %d-minute cadence'
+                % (job, last, age, now.strftime('%Y-%m-%dT%H:%M:%SZ'), cadence))
+          if age > cadence:
+              print('::warning::the %s collector has not completed since %s, %.1f min ago against a '
+                    '%d-minute cadence - it may need a hand dispatch' % (job, last, age, cadence))
+          EOF
