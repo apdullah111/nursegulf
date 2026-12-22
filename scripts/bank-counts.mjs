@@ -17,6 +17,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { spawnSync } from 'node:child_process';
 import { COLLECTION_SPECS, collectionMatches } from '../src/collections.mjs';
 import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
@@ -50,7 +51,56 @@ function sourceBatches() {
   return files.map((f) => ({ file: f, data: JSON.parse(fs.readFileSync(path.join(BANK_INPUT, f), 'utf8')) }));
 }
 
-const emitted = emittedGroups();
+/* A manifest may not be written from a source that has not been checked against the batch files.
+ *
+ * On 22 December 2026 a batch landed whose manifest disagreed with its own batch files: the emitted
+ * groups under src/generated/bank had not been rebuilt after the new batch file arrived, this script
+ * counted those groups, and it wrote summary.items from 3,368 stale items while the tree held 3,374.
+ * Every count guard before it had passed, because each of them ran before this step rewrote the file
+ * it guarded. The rule that comes out of that: the writer checks its own source, and refuses rather
+ * than writes.
+ *
+ * The check is the id set, both ways. An id in the batch files and missing from the groups is a group
+ * that is behind its input; an id in the groups and not in the batch files is a group that outlived
+ * its batch. A disagreement rebuilds the groups once, because that is the fix, and a disagreement
+ * that survives the rebuild stops the build with no manifest written.
+ */
+function idsOf(batchList) {
+  const ids = new Set();
+  for (const { data } of batchList) for (const raw of data.items || []) if (raw.id) ids.add(raw.id);
+  return ids;
+}
+function disagreement(groups, sources) {
+  const g = idsOf(groups);
+  const s = idsOf(sources);
+  return {
+    missing: [...s].filter((id) => !g.has(id)),
+    extra: [...g].filter((id) => !s.has(id)),
+    count: g.size,
+  };
+}
+
+let emitted = emittedGroups();
+let verified = null;
+if (emitted) {
+  verified = disagreement(emitted.batches, sourceBatches());
+  if (verified.missing.length || verified.extra.length) {
+    console.error(`bank counts: the emitted groups disagree with the batch files - ${verified.missing.length} item(s) in the batch files are not in the groups, ${verified.extra.length} in the groups are not in the batch files. Rebuilding them once.`);
+    const rebuilt = spawnSync(process.execPath, ['scripts/bank-bundle.mjs'], { stdio: 'inherit' });
+    if (rebuilt.status !== 0) {
+      console.error('bank counts: bank-bundle failed, so no manifest is written.');
+      process.exit(1);
+    }
+    emitted = emittedGroups();
+    verified = disagreement(emitted.batches, sourceBatches());
+    if (verified.missing.length || verified.extra.length) {
+      const example = [...verified.missing, ...verified.extra].slice(0, 5).join(', ');
+      console.error(`bank counts: the groups still disagree after a rebuild (${verified.missing.length} missing, ${verified.extra.length} extra: ${example}) - no manifest is written.`);
+      process.exit(1);
+    }
+  }
+  console.log(`bank counts: ${verified.count} item(s) in the emitted groups match the batch files.`);
+}
 const batches = emitted ? emitted.batches : sourceBatches();
 const groupFiles = emitted ? emitted.files : batchNames().length;
 const countedFrom = emitted ? `${genDir} (${groupFiles} emitted group file(s))` : `${BANK_INPUT} (batch files)`;
