@@ -47,6 +47,13 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write   # to record the numbers in a11y/
+      # AND THE RIGHT TO COVER ITS OWN COMMIT. A push made with this job's token starts no
+      # workflow, so the sweep dispatches `build and smoke` for the sha it pushed
+      # (scripts/dispatch-smoke.mjs). That call needs actions:write, and without it every sweep
+      # since the dispatch landed has failed at "record the numbers" AFTER its push - leaving
+      # the numbers on source with no run covering them, which is the state the dispatch exists
+      # to prevent. feeds-refresh carries the same grant for the same reason.
+      actions: write
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
