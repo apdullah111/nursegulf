@@ -120,7 +120,7 @@ jobs:
             python3 documents/ci.py message documents/log.jsonl "$log_start" > /tmp/msg.txt
           fi
           cat /tmp/msg.txt
-          git add documents/ ':(exclude)documents/cache'
+          git add documents/ ':(exclude)documents/cache' ':(exclude)documents/state.json' ':(exclude)documents/log.jsonl'
           if git diff --cached --quiet; then
             echo "Nothing staged under documents/; not committing."
             exit 0
