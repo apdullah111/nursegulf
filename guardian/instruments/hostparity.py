@@ -754,11 +754,33 @@ def verdict(a, b, SAMPLE, sample_div, sample_edge, write=True):
     if div or sample_div:
         content = [k for k, _, _ in div if not k.endswith('_age')]
         if stale and not content and not sample_div:
-            print('  STALE: %s past the %d-minute bound. The other host is current, so this is one host'
-                  ' that stopped sweeping rather than two current builds disagreeing - the number that'
-                  ' matters is the age, and it is shown above with the stamp it came from.'
-                  % (', '.join('%s %.1f min on %s' % (h, age, label) for label, h, age in stale),
-                     STAMP_BOUND_MIN))
+            # THE SENTENCE MUST READ THE STATE IT FOUND. Until 22 December this printed "The other host
+            # is current, so this is one host that stopped sweeping" whenever the only divergence was an
+            # age, and at 13:56Z that day it printed it while BOTH hosts read 368.0 min on /forms/ - a red
+            # line asserting the opposite of its own numbers, because the sentence had been written for
+            # the one-host case and never checked which one it was in. Both stale is the collector
+            # having stopped; one stale is that host having stopped. They are different findings and the
+            # line now says which it found.
+            line = ', '.join('%s %.1f min on %s' % (h, age, label) for label, h, age in stale)
+            by_label = {}
+            for label, h, age in stale:
+                by_label.setdefault(label, []).append(h)
+            both = [l for l, hosts in by_label.items() if len(hosts) > 1]
+            one = [l for l, hosts in by_label.items() if len(hosts) == 1]
+            if both and not one:
+                print('  STALE: %s past the %d-minute bound on BOTH hosts. No host is current, so this'
+                      ' is the collector that stopped sweeping rather than one host lagging the other -'
+                      ' each age above is that host\'s own, shown with the stamp it came from.'
+                      % (line, STAMP_BOUND_MIN))
+            elif one and not both:
+                print('  STALE: %s past the %d-minute bound on one host. The other host is current, so'
+                      ' this is one host that stopped sweeping rather than two current builds disagreeing'
+                      ' - the number that matters is the age, and it is shown above with the stamp it came'
+                      ' from.' % (line, STAMP_BOUND_MIN))
+            else:
+                print('  STALE: %s past the %d-minute bound, on both hosts for some field(s) and one for'
+                      ' others. Read the ages above: a field stale on both hosts means the collector'
+                      ' stopped, a field stale on one means that host did.' % line)
         else:
             print('  DIVERGENT: %d comparable field(s) differ and %d of %d sampled documents disagree by'
                   ' request. A visitor gets a different product depending on which address they typed.'
