@@ -61,7 +61,7 @@
       "paths": [
         ".github/workflows/feeds-refresh.yml"
       ],
-      "sha256": "058c05911745da965ee965409bc6ddc4c2349e623bc456fc1193f77d2993d2d2",
+      "sha256": "688611139cc0eda9c20d63fae78ee904273ef572be344c1d9a96c9c95c05d9cc",
       "authoritative": "main",
       "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line. Re-pinned 20 December 2026 to the bytes both copies carry after the events and scholarships carry retry landed (main 58af99069, source b64b60ea2): the pin was not updated in that change, so build-and-smoke went red at 04:48:55Z on a byte comparison of two identical files and no publish since could find a green build."
     },
