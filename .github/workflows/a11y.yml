@@ -88,6 +88,7 @@ jobs:
       - name: record the numbers
         env:
           GH_TOKEN: ${{ github.token }}   # a push made with this token starts no workflow; the dispatch below is what covers the commit it pushes
+          AUDITED: ${{ github.sha }}      # the commit these numbers were taken on, recorded in the record itself
         run: |
           set -euo pipefail
           mkdir -p a11y
@@ -135,6 +136,13 @@ jobs:
           fi
           git config user.email deploy@nursegulf.invalid
           git config user.name 'NurseGulf deploy lane'
+          # THE NUMBERS NAME THEIR TREE AND THEIR COVERING RUN, in words rather than by a missing
+          # field. On 22 December seven sweeps pushed numbers whose dispatch had been refused, and a
+          # reader - me - took "pagesAudited 258, pagesFailed 0" as checked when no run covered the
+          # commit it sat on. The record now says which commit it was taken on, and states plainly
+          # that nothing covered it unless the dispatch below starts a run; that line is rewritten
+          # with the run once one exists.
+          node -e 'const fs=require("fs");for(const f of ["a11y/summary.json","a11y/summary-part0of2.json","a11y/summary-part1of2.json"]){if(!fs.existsSync(f))continue;const j=JSON.parse(fs.readFileSync(f,"utf8"));j.audited_commit=process.env.AUDITED||null;j.covered_by_run="none recorded - this sweep pushes with the workflow token, so no run covers this commit unless the dispatch that follows starts one";fs.writeFileSync(f,JSON.stringify(j,null,2)+"\n")}'
           git add a11y
           git diff --cached --quiet && exit 0
           git commit -m "a11y: the sweep's numbers"
@@ -156,7 +164,14 @@ jobs:
           # for the commit it pushed. scripts/dispatch-smoke.mjs is that rule, shared with the feed
           # carries rather than written twice: it dispatches, waits for the run, names the commit it
           # covers, and fails loudly when no run appears.
-          node scripts/dispatch-smoke.mjs "$pushed" || exit 1
+          dispatch_out=$(node scripts/dispatch-smoke.mjs "$pushed") || exit 1
+          echo "$dispatch_out"
+          # The record is corrected only now, because only now is there a run to name. If the push
+          # below loses a race the step fails and the record keeps the honest "none recorded" line.
+          AUDITED="$pushed" COVERED="$dispatch_out" node -e 'const fs=require("fs");const line=(process.env.COVERED||"").split("\n").filter(Boolean).pop()||"dispatched";for(const f of ["a11y/summary.json","a11y/summary-part0of2.json","a11y/summary-part1of2.json"]){if(!fs.existsSync(f))continue;const j=JSON.parse(fs.readFileSync(f,"utf8"));j.covered_by_run="build and smoke dispatched for this commit: "+line;fs.writeFileSync(f,JSON.stringify(j,null,2)+"\n")}'
+          git add a11y
+          git -c user.email=deploy@nursegulf.invalid -c user.name='NurseGulf deploy lane' commit -q -m "a11y: the covering run for $pushed" || true
+          git push origin HEAD:source || echo "a11y: the covering-run line did not push; the record keeps its honest none-recorded line"
       - uses: actions/upload-artifact@v7
         if: always()
         with:

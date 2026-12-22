@@ -7,7 +7,7 @@
         "scripts/audit-served.mjs",
         "deploy/pipeline/audit-served.mjs"
       ],
-      "sha256": "c29f334fab9bc0c988957efbefcd985025a1c721c259435ac2776b743845d5bf",
+      "sha256": "2b1b7c30bf6e8777759814f5ecfc4a93c39727e6393a61d4cf8436ddecaa4ec8",
       "authoritative": "source",
       "authoritative_why": "scripts/ is where the runtime copy at /downloads/block/scripts/audit-served.mjs is refreshed from, and the path CI would run; deploy/pipeline/ is the repo record of the publish pipeline, which its README says is not the runtime. The pair drifted twice in five days - the clean-URL mapping reached only the deploy copy on 11 December, the probe_source chain only the scripts copy on 13 December - so neither copy was safe to copy over the other, and the gate that runs publishes was reading a third copy all along. Edit both copies and this hash in one commit."
     },
@@ -79,7 +79,7 @@
       "paths": [
         ".github/workflows/a11y.yml"
       ],
-      "sha256": "f72f4d7d048524398e144cbe26742cbad09b429dd5a689859c65e00010cc688a",
+      "sha256": "2fdf5c0ca76b0151e0b1f72022da0294370b761cc545f8a2fb2bb228d1c09447",
       "authoritative": "source",
       "authoritative_why": "source is authoritative here, which is the reverse of feeds-refresh.yml and forms-recheck.yml: those are authored on main because their scheduled trigger reads the default branch, while this workflow's working trigger is a push on source and its cron backstop is dead in this repository - a main copy carrying only cron describes a run that never happens. Do not assume all workflow files go the same way."
     },
