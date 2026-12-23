@@ -1,5 +1,27 @@
 {
   "note": "One file that lives in more than one place, and the sha256 every copy must equal. The build refuses when a copy in this tree differs. A change to any copy updates this file in the same commit as the copies themselves. This is not a suggestion about which copy is right; the gate only refuses.",
+  "workflow_only_on": {
+    ".github/workflows/cv-rebuild.yml": {
+      "branch": "main",
+      "why": "it runs on workflow_run of 'jobs feed carry', which runs on main only, and builds cv/req-*.json from the job feed that lane writes to main"
+    },
+    ".github/workflows/floors.yml": {
+      "branch": "main",
+      "why": "it triggers on push to main and is the driver that starts the collectors by workflow_dispatch on main; a schedule event runs the default branch, and being that driver is its whole purpose"
+    },
+    ".github/workflows/jobs-carry.yml": {
+      "branch": "main",
+      "why": "it triggers on push to main of jobs/*, because the jobs lane writes those files to main and github.io serves main"
+    },
+    ".github/workflows/liveness.yml": {
+      "branch": "main",
+      "why": "its cron fires on the default branch and it reads state/liveness/* on main; a copy on source would never be the one that runs"
+    },
+    ".github/workflows/snle-dialog.yml": {
+      "branch": "source",
+      "why": "it builds and checks the Vite source tree - src/, vite.config.ts, tests/ - which exists only on source; there is nothing on main for it to build"
+    }
+  },
   "pairs": [
     {
       "name": "the served-tree audit",
@@ -70,18 +92,18 @@
       "paths": [
         ".github/workflows/forms-recheck.yml"
       ],
-      "sha256": "feb4c11d4ae4dd31357211643c0d9203d0d10ab381aec0a7eb8a3a97f2718b63",
+      "sha256": "eb9dbffeac426daf180b8be47f3cfe365b57013d97d633a29730b54e6e137779",
       "authoritative": "main",
-      "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it."
+      "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it. Re-pinned 22 December 2026 when the carry began writing cf-root's root forms/manifest.json: build.py's stamp takes the manifest already in the tree before sweep.json, and the manifest was the one file the carry excluded, so the Cloudflare build re-rendered /forms/ at the last publish's date while a fresh sweep.json sat beside it - pages.dev read 07:48 UTC for five hours after the carry wrote 19:29. The root copy is build input and reaches no reader; public/forms/manifest.json is untouched. Re-pinned again the same evening when both rsyncs began excluding cache/: the carry had been publishing build.py's per-form etags and probe blobs to the primary host (456 files, 197.5 MB on cf-root; /forms/cache/probe.json answered 200) because the forms carry never had the exclude documents' carry has. Removing the copies already there is a separate change."
     },
     {
       "name": "the accessibility workflow",
       "paths": [
         ".github/workflows/a11y.yml"
       ],
-      "sha256": "85f9f76ffe6bf05fe6b4b352c0f68ff64d2f2dd332637d26eb7071d1ee81d90f",
+      "sha256": "8278053091580410c97ce41e8bbf874f77c3fb5c103d246a9c78c5cdbc064b69",
       "authoritative": "source",
-      "authoritative_why": "source is authoritative here, which is the reverse of feeds-refresh.yml and forms-recheck.yml: those are authored on main because their scheduled trigger reads the default branch, while this workflow's working trigger is a push on source and its cron backstop is dead in this repository - a main copy carrying only cron describes a run that never happens. Do not assume all workflow files go the same way."
+      "authoritative_why": "source is authoritative here, which is the reverse of feeds-refresh.yml and forms-recheck.yml: those are authored on main because their scheduled trigger reads the default branch, while this workflow's working trigger is a push on source and its cron backstop is dead in this repository - a main copy carrying only cron describes a run that never happens. Do not assume all workflow files go the same way. Re-pinned 23 December 2026 when the push-retry loop began deepening the fetch, autostashing and naming the rebase's own error: three runs on 22 December failed there and each run page said only the abort line - \"line 73 exited 128: git rebase --abort\" - the abort masking a rebase that had refused to start."
     },
     {
       "name": "the documents sweep program",
@@ -212,7 +234,7 @@
       "paths": [
         "forms/build.py"
       ],
-      "sha256": "976883682dd5d8770c0a23d6ef2d665fb76a579b23766259bc24710ca958b244",
+      "sha256": "7d65377a92518df5f9226bb22efdef555d78320832411878157dad7291262994",
       "authoritative": "main",
       "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
     },

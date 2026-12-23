@@ -78,6 +78,60 @@ Every transition is appended to `log.jsonl` and the last 24 appear on the page u
   between two things needs a third, independent reference, and for a served stamp that reference is
   the clock.
 
+- **An exclude pathspec arms itself the day the file becomes ignored.** The commit step used to
+  stage with `git add forms/ ':(exclude)forms/state.json' ':(exclude)forms/log.jsonl'
+  ':(exclude)forms/manifest.json'`. git refuses that whole add - "The following paths are ignored by
+  one of your .gitignore files" - for any excluded path that is ignored, and a tracked path is never
+  ignored. All three were tracked until 428b17fe9 on 22 December 08:44Z stopped publishing the
+  collector's state; the identical command exits 0 at 07:47Z's head f8fd073 and exits 1 at
+  71af46bb, which is why every sweep after 08:44 died at the commit step and the last success is
+  07:47. The add now stages with `git add -A` and refuses afterwards if any of the three is staged,
+  which also catches the ignore rule itself going missing. Proved both ways in a clone, not reasoned
+  about: same command, same pathspecs, one tracked set and one ignored set.
+
+- **A history that nothing carries restarts from empty.** `forms/log.jsonl` and `documents/log.jsonl`
+  are collector state: not published, and from 22 December not tracked either. Nothing carried them
+  between runners, so every sweep appended to an empty file, and the window /forms/ renders under
+  "What has changed" fell from a real history to a single entry. Both workflows now cache their log,
+  and one seed step in each restored the bytes the file held at the commit before it stopped being
+  tracked - `00fc6b50b` for forms, `b7fff7afd` for documents - verbatim, leaving a gap where the
+  failed sweeps were rather than inventing entries for them. The seed is one-time by construction: it
+  writes `state/log-seed/<collector>.json`, the sweep's own commit publishes that file, and the step
+  refuses to run again while it exists. Running it twice would either duplicate entries or overwrite
+  newer ones with older ones, so do not "helpfully" re-enable it when a cache misses; the sentinel is
+  the record that the restore already happened.
+
+- **A precedence rule whose premise was true on the other tree.** `sweep_stamp` takes the sweep date
+  from the manifest already in the tree before it looks at `sweep.json`, and its comment says why: "the
+  carry puts main's copy here before a build". That is true of source and was false of cf-root, where
+  the carry excluded the manifest, so the Cloudflare build's own `forms/build.py emit` re-rendered
+  `/forms/` at the date of the last publish while a fresh `sweep.json` sat beside it - pages.dev read
+  "last sweep 07:48 UTC" for five hours after the carry wrote 19:29, with the deploy current the whole
+  time. The carry now writes cf-root's root `manifest.json` and nothing else: the root copy is build
+  input, `prerender.mjs` copies only `index.html`, `files/` and `forms.css` into `dist/forms/`, and
+  `public/forms/manifest.json` is left as it was. Before adding a file to a carry's exclusion list, ask
+  which tree the rule was written in and whether this one is the tree that reads it.
+
+- **A node_modules symlink that points at itself.** On 23 December the build refused with EXIT=216 and
+  `PRECONDITION: /downloads/pub/node_modules is not a directory` - and `ls -ld node_modules` showed
+  `node_modules -> /downloads/pub/node_modules`, a link resolving to its own path, which reads as a
+  directory at a glance and is not one. `npm ci` in the tree restores it. The build was right to refuse:
+  every guard in build:site would have run against nothing.
+- **A stale origin/main in the lane's own fetch makes a freshness gate refuse, and the gate is right.**
+  Same night: `check-jobs-freshness` refused because the tree held source's newer `jobs/index.json`
+  against main's older country files. Nothing was wrong with either feed - `origin/main` was stale in
+  the fetch that fed `carry-before-build`, so it carried main's older copies over source's newer ones.
+  Fetch BOTH refs with explicit refspecs before the carry, and read a refusal as a statement about the
+  tree rather than about the gate. This is the third time this week that state, not content, defeated a
+  gate: a stale ref, a cached tab, a frozen manifest.
+
+- **What to check first when a gate refuses.** Before reading the gate as wrong, check three things in
+  this order: is the tree the gate read the tree you meant (a stale ref, a carry fed by a stale fetch)?
+  is the file a file (a symlink pointing at itself reads as a directory to `ls -l`)? is the value one
+  this run wrote or one a previous run left behind (a frozen manifest, a cached copy)? Both blockers on
+  the night of 22-23 December were state rather than content, and the gate was right both times. The
+  cost of learning it again is a publish window, which is what this list is for.
+
 ## Publishing
 
     git pull --rebase origin main

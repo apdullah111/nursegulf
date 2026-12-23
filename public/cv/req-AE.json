@@ -1,13 +1,83 @@
 {
- "built_at": "2026-12-22T11:38:53.492190Z",
+ "built_at": "2026-12-23T01:54:56.623571Z",
  "country": "AE",
  "source": "advert pages on the employers' own boards",
  "full_text": true,
- "note": "Requirement records for 107 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
- "postings_with_items": 107,
+ "note": "Requirement records for 108 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
+ "postings_with_items": 108,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
+  {
+   "key": "AE|nmc healthcare|registered nurse obg|abu dhabi",
+   "posting_id": "ae-nmc-healthca-da986fab9d",
+   "id": "ae-nmc-healthca-da986fab9d",
+   "title": "Registered Nurse -OBG",
+   "employer": "NMC Healthcare",
+   "city": "Abu Dhabi",
+   "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12861",
+   "posted": "2026-12-22",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls",
+    "cert_infection",
+    "edu_diploma",
+    "sk_medication"
+   ],
+   "chars": 3004,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "ae-nmc-healthca-59a8174814",
+     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13202",
+     "posted": "2026-12-15"
+    },
+    {
+     "id": "ae-nmc-healthca-508ff8fb7b",
+     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13333",
+     "posted": "2026-12-14"
+    },
+    {
+     "id": "ae-nmc-healthca-d2c651895d",
+     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12329",
+     "posted": "2026-09-17"
+    }
+   ]
+  },
+  {
+   "key": "AE|nmc healthcare|registered nurse obgyn|dubai",
+   "posting_id": "ae-nmc-healthca-6757e4d093",
+   "id": "ae-nmc-healthca-6757e4d093",
+   "title": "Registered Nurse - OBGYN",
+   "employer": "NMC Healthcare",
+   "city": "Dubai",
+   "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13219",
+   "posted": "2026-12-22",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "reg_dha_ae",
+    "reg_doh_ae",
+    "cert_bls",
+    "cert_acls",
+    "cert_pals",
+    "cert_infection",
+    "cert_iv",
+    "sk_emr",
+    "sk_wound",
+    "sk_medication",
+    "lang_arabic",
+    "lang_english"
+   ],
+   "chars": 18786,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
   {
    "key": "AE|nmc healthcare|registered nurse|abu dhabi",
    "posting_id": "ae-nmc-healthca-41986e151a",
@@ -231,11 +301,6 @@
      "id": "ae-nmc-healthca-6b4aece95f",
      "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13257",
      "posted": "2026-12-14"
-    },
-    {
-     "id": "ae-nmc-healthca-2bcafd77d9",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12813",
-     "posted": "2026-11-04"
     }
    ]
   },
@@ -302,11 +367,6 @@
      "id": "ae-nmc-healthca-6b4aece95f",
      "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13257",
      "posted": "2026-12-14"
-    },
-    {
-     "id": "ae-nmc-healthca-2bcafd77d9",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12813",
-     "posted": "2026-11-04"
     }
    ]
   },
@@ -474,6 +534,11 @@
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
+    {
+     "id": "ae-nmc-healthca-da986fab9d",
+     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12861",
+     "posted": "2026-12-22"
+    },
     {
      "id": "ae-nmc-healthca-508ff8fb7b",
      "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13333",
@@ -843,11 +908,6 @@
      "id": "ae-nmc-healthca-7d7be06b84",
      "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12719",
      "posted": "2026-12-17"
-    },
-    {
-     "id": "ae-nmc-healthca-2bcafd77d9",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12813",
-     "posted": "2026-11-04"
     }
    ]
   },
@@ -965,6 +1025,11 @@
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
+    {
+     "id": "ae-nmc-healthca-da986fab9d",
+     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12861",
+     "posted": "2026-12-22"
+    },
     {
      "id": "ae-nmc-healthca-59a8174814",
      "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13202",
@@ -1263,51 +1328,6 @@
    "cv_indexable": true
   },
   {
-   "key": "AE|nmc healthcare|registered nurse icu|abu dhabi",
-   "posting_id": "ae-nmc-healthca-2bcafd77d9",
-   "id": "ae-nmc-healthca-2bcafd77d9",
-   "title": "Registered Nurse -ICU",
-   "employer": "NMC Healthcare",
-   "city": "Abu Dhabi",
-   "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12813",
-   "posted": "2026-11-04",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_bls",
-    "cert_acls",
-    "cert_pals",
-    "cert_iv",
-    "cl_icu",
-    "sk_emr",
-    "sk_wound",
-    "sk_medication",
-    "lang_arabic",
-    "lang_english"
-   ],
-   "chars": 3974,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "ae-nmc-healthca-b0887ca248",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12721",
-     "posted": "2026-12-21"
-    },
-    {
-     "id": "ae-nmc-healthca-7d7be06b84",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12719",
-     "posted": "2026-12-17"
-    },
-    {
-     "id": "ae-nmc-healthca-6b4aece95f",
-     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13257",
-     "posted": "2026-12-14"
-    }
-   ]
-  },
-  {
    "key": "AE|nmc healthcare|registered nurse ot|abu dhabi",
    "posting_id": "ae-nmc-healthca-7d8dceca58",
    "id": "ae-nmc-healthca-7d8dceca58",
@@ -1466,6 +1486,11 @@
    "text_source": "advert body",
    "cv_indexable": true,
    "also": [
+    {
+     "id": "ae-nmc-healthca-da986fab9d",
+     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12861",
+     "posted": "2026-12-22"
+    },
     {
      "id": "ae-nmc-healthca-59a8174814",
      "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13202",
