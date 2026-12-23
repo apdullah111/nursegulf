@@ -282,8 +282,15 @@ rm -f /tmp/cfroot-forms-main.$$
 
 step "the root tree's own settings"
 bash /downloads/cfroot-site-origin.sh >> "$LOG" 2>&1 || { echo "STOPPED: the root tree's own settings did not apply" >&2; exit 1; }
-if ! grep -q "const BASE = '/';" "$RT/scripts/prerender.mjs" || ! grep -q "base: '/'," "$RT/vite.config.ts" || ! grep -q "SITE_ORIGIN = 'https://nursegulf.pages.dev'" "$RT/scripts/site.mjs"; then
-  echo "STOPPED: the root tree is carrying the wrong path base or the wrong origin." >&2
+# The path base is no longer a literal in either file: scripts/host-base.mjs resolves it from SITE_BASE,
+# then deploy/host-base in this tree, then the subpath default. So the guard checks the two things that
+# decide it on THIS host - the marker says "/", and both files ask the resolver instead of carrying a
+# value - and the build itself refuses a page that disagrees (scripts/check-base.mjs, after vite build).
+# Until 23 December this guard grepped for "base: '/'," and a build passed it while serving a page whose
+# every asset 404'd, because the literal it matched was in the file and the base it produced was not.
+_rt_base=$(tr -d '[:space:]' < "$RT/deploy/host-base" 2>/dev/null || true)
+if [ "$_rt_base" != "/" ] || ! grep -q "hostBase()" "$RT/scripts/prerender.mjs" || ! grep -q "hostBase()" "$RT/vite.config.ts" || ! grep -q "SITE_ORIGIN = 'https://nursegulf.pages.dev'" "$RT/scripts/site.mjs"; then
+  echo "STOPPED: the root tree is carrying the wrong path base or the wrong origin (deploy/host-base='${_rt_base:-absent}')." >&2
   exit 1
 fi
 

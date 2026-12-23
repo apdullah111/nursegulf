@@ -1,10 +1,15 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { hostBase } from './scripts/host-base.mjs';
 // Real paths need an absolute base: a page served at /nursegulf/pathway/snle must resolve its
-// assets from /nursegulf/assets, not from a path relative to itself. Changing this one string to
-// '/' is the whole custom-domain switch (see BASE_URL in scripts/sitemap.mjs and scripts/prerender.mjs).
+// assets from /nursegulf/assets, not from a path relative to itself. The VALUE is deliberately not
+// written here: the two hosts need different ones - github.io serves the site under /nursegulf/,
+// Cloudflare Pages serves cf-root at the root - and a base typed into this file is a base that a
+// carry between the two trees gets wrong. On 23 December 2026 exactly that broke pages.dev from
+// 13:43:22Z to 13:50:16Z. scripts/host-base.mjs resolves it (SITE_BASE, then deploy/host-base, then
+// '/nursegulf/') and scripts/check-base.mjs refuses a build whose page disagrees with the answer.
 export default defineConfig({
-  base: '/nursegulf/',
+  base: hostBase(),
   plugins: [react()],
   build: {
     /* The prerenderer emits one modulepreload per route, naming that route's own chunk, and it needs
