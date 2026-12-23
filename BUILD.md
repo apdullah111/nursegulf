@@ -326,3 +326,25 @@ it names, then fetch that bundle cache-busted and grep it for the string the fix
 the served bundle does not contain the old string, the deploy landed and the browser is the thing
 that is stale. Do not re-publish to "make it take": that spends a publish on a cache, and a second
 publish cannot change a bundle the reader is not asking for.
+
+## A hand-run build must re-run the carry first (23 December 2026)
+
+`scripts/carry-before-build.py` maps main's collector files onto this tree's copies - main's
+`cv/req-*.json` onto `public/cv/req-*.json`, and the rest of the ownership list - and the build derives
+`cv/sets.json` from whatever it finds there. Those tree copies are TRACKED, so `git checkout -- .` puts
+the committed, older bytes back.
+
+That is how a build came to derive an index from two-day-old requirement files: the carry ran, a sandbox
+restart killed the build, and the next hand-run build began with `git checkout -- .` to clear the debris
+of the killed one. The checkout looks like housekeeping and is not: it undoes the carry. The build derived
+AU 247 where main holds 218, and the publish's CV gate refused it eight times over - correctly, and at the
+cost of a publish that would have closed a one-day difference on /forms/.
+
+The wrapper now runs the carry itself, before any build step, and stops the build if the carry fails. So
+the trap is closed at the source. Two things still worth knowing:
+
+* If you run `npm run build:site` by hand instead of `/downloads/build.sh`, you have skipped the carry.
+  Run `python3 scripts/carry-before-build.py` first, every time, and especially after a restart.
+* A build that derives from a copy the host does not serve is caught by `scripts/check-cv-index-agrees.mjs`
+  at publish time. If that gate refuses, read the numbers before assuming the gate is wrong: the index is
+  derived, the requirement files are carried, and the disagreement is real until both come from main.
