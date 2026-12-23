@@ -1,296 +1,296 @@
 {
- "note": "One file that lives in more than one place, and the sha256 every copy must equal. The build refuses when a copy in this tree differs. A change to any copy updates this file in the same commit as the copies themselves. This is not a suggestion about which copy is right; the gate only refuses.",
- "workflow_only_on": {
-  ".github/workflows/cv-rebuild.yml": {
-   "branch": "main",
-   "why": "it runs on workflow_run of 'jobs feed carry', which runs on main only, and builds cv/req-*.json from the job feed that lane writes to main"
+  "note": "One file that lives in more than one place, and the sha256 every copy must equal. The build refuses when a copy in this tree differs. A change to any copy updates this file in the same commit as the copies themselves. This is not a suggestion about which copy is right; the gate only refuses.",
+  "workflow_only_on": {
+    ".github/workflows/cv-rebuild.yml": {
+      "branch": "main",
+      "why": "it runs on workflow_run of 'jobs feed carry', which runs on main only, and builds cv/req-*.json from the job feed that lane writes to main"
+    },
+    ".github/workflows/floors.yml": {
+      "branch": "main",
+      "why": "it triggers on push to main and is the driver that starts the collectors by workflow_dispatch on main; a schedule event runs the default branch, and being that driver is its whole purpose"
+    },
+    ".github/workflows/jobs-carry.yml": {
+      "branch": "main",
+      "why": "it triggers on push to main of jobs/*, because the jobs lane writes those files to main and github.io serves main"
+    },
+    ".github/workflows/liveness.yml": {
+      "branch": "main",
+      "why": "its cron fires on the default branch and it reads state/liveness/* on main; a copy on source would never be the one that runs"
+    },
+    ".github/workflows/snle-dialog.yml": {
+      "branch": "source",
+      "why": "it builds and checks the Vite source tree - src/, vite.config.ts, tests/ - which exists only on source; there is nothing on main for it to build"
+    }
   },
-  ".github/workflows/floors.yml": {
-   "branch": "main",
-   "why": "it triggers on push to main and is the driver that starts the collectors by workflow_dispatch on main; a schedule event runs the default branch, and being that driver is its whole purpose"
-  },
-  ".github/workflows/jobs-carry.yml": {
-   "branch": "main",
-   "why": "it triggers on push to main of jobs/*, because the jobs lane writes those files to main and github.io serves main"
-  },
-  ".github/workflows/liveness.yml": {
-   "branch": "main",
-   "why": "its cron fires on the default branch and it reads state/liveness/* on main; a copy on source would never be the one that runs"
-  },
-  ".github/workflows/snle-dialog.yml": {
-   "branch": "source",
-   "why": "it builds and checks the Vite source tree - src/, vite.config.ts, tests/ - which exists only on source; there is nothing on main for it to build"
-  }
- },
- "pairs": [
-  {
-   "name": "the served-tree audit",
-   "paths": [
-    "scripts/audit-served.mjs",
-    "deploy/pipeline/audit-served.mjs"
-   ],
-   "sha256": "2b1b7c30bf6e8777759814f5ecfc4a93c39727e6393a61d4cf8436ddecaa4ec8",
-   "authoritative": "source",
-   "authoritative_why": "scripts/ is where the runtime copy at /downloads/block/scripts/audit-served.mjs is refreshed from, and the path CI would run; deploy/pipeline/ is the repo record of the publish pipeline, which its README says is not the runtime. The pair drifted twice in five days - the clean-URL mapping reached only the deploy copy on 11 December, the probe_source chain only the scripts copy on 13 December - so neither copy was safe to copy over the other, and the gate that runs publishes was reading a third copy all along. Edit both copies and this hash in one commit."
-  },
-  {
-   "name": "the scholarship sweep parser",
-   "paths": [
-    "scholarships/refresh.py",
-    "public/scholarships/refresh.py"
-   ],
-   "sha256": "cef6d1479ea55b623986ac2619b3752df6340c8c674d57a940a4610f12083973",
-   "authoritative": "main",
-   "authoritative_why": "main is the copy that EXECUTES: .github/workflows/feeds-refresh.yml checks out ref: main and runs python3 scholarships/refresh.py from that checkout, and the workflow carries feeds to source and cf-root but never carries scripts back. Until 17 December 2026 the newer copy was source's - it derives the closed flag from the evidence on every sweep and refuses a row whose flag disagrees with it - so a funder's page saying the round is closed could sit in the feed flagged open and be listed under live scholarships while the fix sat inert on the branch that does not run. main now carries source's bytes and this file names the side that runs."
-  },
-  {
-   "name": "the build-and-smoke workflow",
-   "paths": [
-    ".github/workflows/smoke.yml"
-   ],
-   "sha256": "9befd074ce866a7e94b41a6d43831599198389d21b6bd1e30b129a75dfd909d3",
-   "why": "A push event runs the PUSHED ref's workflow file and a schedule event runs the default branch's, so this file exists twice and the two copies are two different programs. On 15 December two guards were added to main's copy and neither ever ran, because source's copy is the one CI executes on a push. scripts/check-workflow-mirror.mjs compares the branches; this entry pins the content so an edit to one copy cannot pass the build without the manifest moving with it."
-  },
-  {
-   "name": "the build definition",
-   "paths": [
-    "package.json"
-   ],
-   "sha256": "81587ca52f5ee9d9589b5942365162f7c458f404581771de3f701e48462f8adc",
-   "authoritative": "source",
-   "authoritative_why": "source is the tree CI builds and the tree the publish builds from; main is the served output tree and nothing runs its package.json, so main's copy is a stale description of a build that never happens."
-  },
-  {
-   "name": "the bank key guard",
-   "paths": [
-    "scripts/check-keys-present.mjs"
-   ],
-   "sha256": "5deaf3d94fd22c25572c0efa15757dd221cf625cc914052a6c913d914a68d656",
-   "authoritative": "source",
-   "authoritative_why": "source reads the bank through scripts/bank-dir.mjs; main still hardcoded public/bank, the same latent bug fixed in the duplicate guard on 15 December. Harmless only because nothing builds main, which is not a reason to leave it."
-  },
-  {
-   "name": "the events sweep",
-   "paths": [
-    "scripts/events_recheck.py"
-   ],
-   "sha256": "947ec821860f4b5c811402510dd3cd88a02c81ac41194faf4a74b4b63a474b00",
-   "authoritative": "main",
-   "authoritative_why": "main is the copy that EXECUTES, for the same reason as the scholarship parser: feeds-refresh.yml checks out ref: main and runs this file from that checkout, so a line added on source never reaches a sweep. The line is provenance - feed[\"written_by\"] names the job that wrote the feed - and it sat inert on source from 17 December until main carried it the same day. This entry previously named source authoritative, which was true about which copy was newer and wrong about which one runs."
-  },
-  {
-   "name": "the feeds refresh workflow",
-   "paths": [
-    ".github/workflows/feeds-refresh.yml"
-   ],
-   "sha256": "688611139cc0eda9c20d63fae78ee904273ef572be344c1d9a96c9c95c05d9cc",
-   "authoritative": "main",
-   "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line. Re-pinned 20 December 2026 to the bytes both copies carry after the events and scholarships carry retry landed (main 58af99069, source b64b60ea2): the pin was not updated in that change, so build-and-smoke went red at 04:48:55Z on a byte comparison of two identical files and no publish since could find a green build."
-  },
-  {
-   "name": "the forms recheck workflow",
-   "paths": [
-    ".github/workflows/forms-recheck.yml"
-   ],
-   "sha256": "b6224d8b141f1c295db58f7e7d7bdf0f0090bda1539579dd66943ac8e0e6cd3f",
-   "authoritative": "main",
-   "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it. Re-pinned 22 December 2026 when the carry began writing cf-root's root forms/manifest.json: build.py's stamp takes the manifest already in the tree before sweep.json, and the manifest was the one file the carry excluded, so the Cloudflare build re-rendered /forms/ at the last publish's date while a fresh sweep.json sat beside it - pages.dev read 07:48 UTC for five hours after the carry wrote 19:29. The root copy is build input and reaches no reader; public/forms/manifest.json is untouched. Re-pinned again the same evening when both rsyncs began excluding cache/: the carry had been publishing build.py's per-form etags and probe blobs to the primary host (456 files, 197.5 MB on cf-root; /forms/cache/probe.json answered 200) because the forms carry never had the exclude documents' carry has. Removing the copies already there is a separate change."
-  },
-  {
-   "name": "the accessibility workflow",
-   "paths": [
-    ".github/workflows/a11y.yml"
-   ],
-   "sha256": "12efe23a2798c7d67e12a97905154cc711cf83d7ba78610d601c1ac94e8a920e",
-   "authoritative": "source",
-   "authoritative_why": "source is authoritative here, which is the reverse of feeds-refresh.yml and forms-recheck.yml: those are authored on main because their scheduled trigger reads the default branch, while this workflow's working trigger is a push on source and its cron backstop is dead in this repository - a main copy carrying only cron describes a run that never happens. Do not assume all workflow files go the same way. Re-pinned 23 December 2026 when the push-retry loop began deepening the fetch, autostashing and naming the rebase's own error: three runs on 22 December failed there and each run page said only the abort line - \"line 73 exited 128: git rebase --abort\" - the abort masking a rebase that had refused to start."
-  },
-  {
-   "name": "the documents sweep program",
-   "paths": [
-    "documents/build.py",
-    "public/documents/build.py"
-   ],
-   "sha256": "37d5d295b3e0d6bc5443cd8c18fe864e3a59c7fcb7157d4dd7693ee97d20f39b",
-   "authoritative": "source",
-   "authoritative_why": "documents/build.py is a build program, not collector output. Until 15 December the blanket 'documents main protect,dir' row covered it, so a publish never carried a fix to it and the sweep's own carry rsynced main's older copy back over source - which reverted patches 09 and 10 on source at 19:39:48Z (aa140103b0) ten seconds after the sweep that needed them. Both copies are now byte-identical and the carry excludes *.py. public/documents/build.py is a third copy that vite copies into dist, and the publish rsyncs dist over the deploy tree - so an unpatched copy there overwrote main's build.py on every publish, which is how the 19:38Z sweep ran old code even after the file on main was patched."
-  },
-  {
-   "name": "the documents floor",
-   "paths": [
-    "scripts/dispatch-documents-floor.sh"
-   ],
-   "sha256": "f46a12d6f34faeeea3732ca25d448ed4b63550e43efcba16612b969053da2071",
-   "authoritative": "main",
-   "authoritative_why": "same shape as the forms floor: floors.yml runs main's copy, source carries a copy at the same path, and nothing compared them until 15 December. Re-pinned 21 December 2026: commit a42163c06 changed this script and left the pin on the old bytes, so the next build refused with the copies themselves in agreement - source and main both hold 1da6ac2c6e1e. The pin follows the bytes both copies carry; nothing was edited in the script to make this pass."
-  },
-  {
-   "name": "the dependency lock",
-   "paths": [
-    "package-lock.json"
-   ],
-   "sha256": "af9c07dcd01540df408295368c04a695d7bd50d5d8c31980c966ef5235d59dc0",
-   "authoritative": "source",
-   "authoritative_why": "npm ci refuses a tree whose package.json and lock disagree, and until 15 December nobody noticed because our CI only ever builds source: smoke.yml runs on pushes to source, so the commits Cloudflare builds (main, cf-root) were never installed anywhere. cf-root's lock is deliberately NOT this file - cf-root carries its own package.json variant and its lock is generated from that one, on cf-root, by npm install --package-lock-only. Do not copy this lock onto cf-root: it would resolve a different tree than that branch's package.json declares."
-  },
-  {
-   "name": "the ignore file",
-   "paths": [
-    ".gitignore"
-   ],
-   "intentional": true,
-   "why": "Hand-kept on both sides for different purposes: source lists the build tree's ignores, main lists the served tree's. They were never meant to match, so a byte comparison here is the wrong question. Declared intentional 17 December 2026 after the guardian's parity check read this as an unexplained difference."
-  },
-  {
-   "name": "the root page",
-   "paths": [
-    "index.html"
-   ],
-   "intentional": true,
-   "why": "Different artefacts at the same path: source holds the Vite template with its placeholders, main holds the built page with /nursegulf/ substituted into it. Neither is a copy of the other, and the publish regenerates main's from source's. Declared intentional 17 December 2026."
-  },
-  {
-   "name": "the documents page",
-   "paths": [
-    "documents/index.html"
-   ],
-   "intentional": true,
-   "why": "A build output on both sides, regenerated by the publish's page phase from documents/manifest.json. The two differ only by the hashed entry name of the build that last wrote them, which changes on every publish. Declared intentional 17 December 2026."
-  },
-  {
-   "name": "the forms page",
-   "paths": [
-    "forms/index.html"
-   ],
-   "intentional": true,
-   "authoritative": "main",
-   "why": "Written on main by `python3 forms/build.py all` in forms-recheck.yml, which has no carry step, so main is the only writer and source's copy is frozen at 16 December. The publish takes main's copy into dist rather than the build's, so main is the copy that reaches a reader. Declared intentional 17 December 2026."
-  },
-  {
-   "name": "the forms sweep state",
-   "paths": [
-    "forms/state.json"
-   ],
-   "intentional": true,
-   "authoritative": "main",
-   "why": "Same writer as the forms page and manifest. State is the collector's record of what it has seen; a second copy on source would be a second source of truth, which is the defect this repository keeps paying for. Declared intentional 17 December 2026."
-  },
-  {
-   "name": "the forms dispatch signal",
-   "paths": [
-    "forms-recheck.trigger"
-   ],
-   "intentional": true,
-   "authoritative": "main",
-   "why": "The floor pushes this path on main to start a run; the workflow reads none of its content. A copy on source is a record of a dispatch that happened on main, not a mirror to keep equal. Declared intentional 17 December 2026."
-  },
-  {
-   "name": "the duplicate-stem baseline",
-   "paths": [
-    "scripts/duplicate-stems-baseline.json"
-   ],
-   "intentional": true,
-   "authoritative": "source",
-   "why": "Written during build:site on source, so the two sides hold baselines taken on different build dates and from different trees. Source is the side that builds; main's copy is a leftover of a publish. Declared intentional 17 December 2026."
-  },
-  {
-   "name": "the dispatch-smoke helper",
-   "paths": [
-    "scripts/dispatch-smoke.mjs"
-   ],
-   "sha256": "1346dd9fff6877f712b68234d5d53e139be5a3ae315c03831e82f1db6d2287aa",
-   "authoritative": "source",
-   "authoritative_why": "source is authoritative because the a11y sweep runs it from source while the feed carries run it from main's checkout, and both lanes must behave and fail in the same words. It exists because a push made with the default Actions token starts no workflow, so any automated push to source dispatches build and smoke for the commit it pushed and fails loudly when no run appears."
-  },
-  {
-   "name": "the site address module",
-   "paths": [
-    "scripts/site.mjs"
-   ],
-   "sha256": "5b7f06b2b0db72313a994fbd590a45e2512e02cd5e0857f973eddb62929de996",
-   "authoritative": "source",
-   "authoritative_why": "Every canonical link, JSON-LD @id and sitemap entry is built from these constants. main now carries a copy because the forms step there injects the same graph the build does, and a second definition of the site's address is exactly the defect this pin exists to prevent."
-  },
-  {
-   "name": "the courses sweep",
-   "paths": [
-    "scripts/courses_refresh.py"
-   ],
-   "sha256": "99110ea6eaf3ad4b5e456f6de883ca818fc23316bb10c04d80433119c1edeb6f",
-   "authoritative": "main",
-   "authoritative_why": "main is the copy that EXECUTES: .github/workflows/feeds-refresh.yml checks out ref: main and runs python3 scripts/courses_refresh.py --file courses/index.json from that checkout, and the workflow carries feeds to source and cf-root but never carries scripts back. This file is the reason the entry exists. On 22 December 2026 main's copy had NEVER carried the owner's English-only rule (8 December): pickaxe on origin/main returned no commit containing english_only or language_filter for this path, and the only language line in main's copy was an Accept-Language request header, which filters nothing that comes back. Source had carried the rule since 7b15df88c. So the rule was holding on the provider answering English and on the publish carrying source's feed to main, and one main-side sweep would have put a Hindi row on a nurse's listing. Nothing refused, because this file did not name the pair; the first symptom was a guardian patch failing to apply. Both copies are byte-identical at this sha since 22 December 2026."
-  },
-  {
-   "name": "the documents recheck driver",
-   "paths": [
-    "documents/ci.py"
-   ],
-   "sha256": "f2412696f9e2699fc321a764492b6289422c1ad13e4ab3a39a3a5f07209fb8e6",
-   "authoritative": "main",
-   "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
-  },
-  {
-   "name": "the forms builder",
-   "paths": [
-    "forms/build.py"
-   ],
-   "sha256": "952f30418befd20b7d668cc5f0400f2caf7556d79b9f7f6ffd1f724007d222db",
-   "authoritative": "main",
-   "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
-  },
-  {
-   "name": "the forms recheck driver",
-   "paths": [
-    "forms/ci.py"
-   ],
-   "sha256": "7699ef7ad801ba831c1d98049faa1dd287d812bb6af362691d60872743ddd985",
-   "authoritative": "main",
-   "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
-  },
-  {
-   "name": "the candidate-discovery self-test",
-   "paths": [
-    "scripts/discover-candidates-test.mjs"
-   ],
-   "sha256": "a23811c0f3228329909ff81673c48f133fbde45aa40272ec37ad6b8816c0cb35",
-   "authoritative": "main",
-   "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
-  },
-  {
-   "name": "the candidate discovery",
-   "paths": [
-    "scripts/discover-candidates.mjs"
-   ],
-   "sha256": "3b2e512469bac45f6446b77e3176dcc1e434ca9a339698e53a71ad3d1d036c94",
-   "authoritative": "main",
-   "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
-  },
-  {
-   "name": "the forms floor",
-   "paths": [
-    "scripts/dispatch-forms-floor.sh"
-   ],
-   "sha256": "9fa309ddd8e72af8af497566392bd01d80f458d439a9403dc9a2038c0a29c2e4",
-   "authoritative": "main",
-   "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
-  },
-  {
-   "name": "the forms graph",
-   "paths": [
-    "scripts/forms-graph.mjs"
-   ],
-   "sha256": "fc37be4f32acfcd0f48b2431c340ffcb330338f509b7f2179ef1d4edf66c9dc0",
-   "authoritative": "main",
-   "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
-  },
-  {
-   "name": "the liveness stamp writer",
-   "paths": [
-    "scripts/liveness_stamp.py"
-   ],
-   "sha256": "f4bd7e1669c719ef6ea0222595cd6e50e52b579461d4b35c5a59060b41318d2e",
-   "authoritative": "main",
-   "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
-  }
- ]
+  "pairs": [
+    {
+      "name": "the served-tree audit",
+      "paths": [
+        "scripts/audit-served.mjs",
+        "deploy/pipeline/audit-served.mjs"
+      ],
+      "sha256": "2b1b7c30bf6e8777759814f5ecfc4a93c39727e6393a61d4cf8436ddecaa4ec8",
+      "authoritative": "source",
+      "authoritative_why": "scripts/ is where the runtime copy at /downloads/block/scripts/audit-served.mjs is refreshed from, and the path CI would run; deploy/pipeline/ is the repo record of the publish pipeline, which its README says is not the runtime. The pair drifted twice in five days - the clean-URL mapping reached only the deploy copy on 11 December, the probe_source chain only the scripts copy on 13 December - so neither copy was safe to copy over the other, and the gate that runs publishes was reading a third copy all along. Edit both copies and this hash in one commit."
+    },
+    {
+      "name": "the scholarship sweep parser",
+      "paths": [
+        "scholarships/refresh.py",
+        "public/scholarships/refresh.py"
+      ],
+      "sha256": "cef6d1479ea55b623986ac2619b3752df6340c8c674d57a940a4610f12083973",
+      "authoritative": "main",
+      "authoritative_why": "main is the copy that EXECUTES: .github/workflows/feeds-refresh.yml checks out ref: main and runs python3 scholarships/refresh.py from that checkout, and the workflow carries feeds to source and cf-root but never carries scripts back. Until 17 December 2026 the newer copy was source's - it derives the closed flag from the evidence on every sweep and refuses a row whose flag disagrees with it - so a funder's page saying the round is closed could sit in the feed flagged open and be listed under live scholarships while the fix sat inert on the branch that does not run. main now carries source's bytes and this file names the side that runs."
+    },
+    {
+      "name": "the build-and-smoke workflow",
+      "paths": [
+        ".github/workflows/smoke.yml"
+      ],
+      "sha256": "9befd074ce866a7e94b41a6d43831599198389d21b6bd1e30b129a75dfd909d3",
+      "why": "A push event runs the PUSHED ref's workflow file and a schedule event runs the default branch's, so this file exists twice and the two copies are two different programs. On 15 December two guards were added to main's copy and neither ever ran, because source's copy is the one CI executes on a push. scripts/check-workflow-mirror.mjs compares the branches; this entry pins the content so an edit to one copy cannot pass the build without the manifest moving with it."
+    },
+    {
+      "name": "the build definition",
+      "paths": [
+        "package.json"
+      ],
+      "sha256": "81587ca52f5ee9d9589b5942365162f7c458f404581771de3f701e48462f8adc",
+      "authoritative": "source",
+      "authoritative_why": "source is the tree CI builds and the tree the publish builds from; main is the served output tree and nothing runs its package.json, so main's copy is a stale description of a build that never happens."
+    },
+    {
+      "name": "the bank key guard",
+      "paths": [
+        "scripts/check-keys-present.mjs"
+      ],
+      "sha256": "5deaf3d94fd22c25572c0efa15757dd221cf625cc914052a6c913d914a68d656",
+      "authoritative": "source",
+      "authoritative_why": "source reads the bank through scripts/bank-dir.mjs; main still hardcoded public/bank, the same latent bug fixed in the duplicate guard on 15 December. Harmless only because nothing builds main, which is not a reason to leave it."
+    },
+    {
+      "name": "the events sweep",
+      "paths": [
+        "scripts/events_recheck.py"
+      ],
+      "sha256": "947ec821860f4b5c811402510dd3cd88a02c81ac41194faf4a74b4b63a474b00",
+      "authoritative": "main",
+      "authoritative_why": "main is the copy that EXECUTES, for the same reason as the scholarship parser: feeds-refresh.yml checks out ref: main and runs this file from that checkout, so a line added on source never reaches a sweep. The line is provenance - feed[\"written_by\"] names the job that wrote the feed - and it sat inert on source from 17 December until main carried it the same day. This entry previously named source authoritative, which was true about which copy was newer and wrong about which one runs."
+    },
+    {
+      "name": "the feeds refresh workflow",
+      "paths": [
+        ".github/workflows/feeds-refresh.yml"
+      ],
+      "sha256": "688611139cc0eda9c20d63fae78ee904273ef572be344c1d9a96c9c95c05d9cc",
+      "authoritative": "main",
+      "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line. Re-pinned 20 December 2026 to the bytes both copies carry after the events and scholarships carry retry landed (main 58af99069, source b64b60ea2): the pin was not updated in that change, so build-and-smoke went red at 04:48:55Z on a byte comparison of two identical files and no publish since could find a green build."
+    },
+    {
+      "name": "the forms recheck workflow",
+      "paths": [
+        ".github/workflows/forms-recheck.yml"
+      ],
+      "sha256": "b6224d8b141f1c295db58f7e7d7bdf0f0090bda1539579dd66943ac8e0e6cd3f",
+      "authoritative": "main",
+      "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it. Re-pinned 22 December 2026 when the carry began writing cf-root's root forms/manifest.json: build.py's stamp takes the manifest already in the tree before sweep.json, and the manifest was the one file the carry excluded, so the Cloudflare build re-rendered /forms/ at the last publish's date while a fresh sweep.json sat beside it - pages.dev read 07:48 UTC for five hours after the carry wrote 19:29. The root copy is build input and reaches no reader; public/forms/manifest.json is untouched. Re-pinned again the same evening when both rsyncs began excluding cache/: the carry had been publishing build.py's per-form etags and probe blobs to the primary host (456 files, 197.5 MB on cf-root; /forms/cache/probe.json answered 200) because the forms carry never had the exclude documents' carry has. Removing the copies already there is a separate change."
+    },
+    {
+      "name": "the accessibility workflow",
+      "paths": [
+        ".github/workflows/a11y.yml"
+      ],
+      "sha256": "12efe23a2798c7d67e12a97905154cc711cf83d7ba78610d601c1ac94e8a920e",
+      "authoritative": "source",
+      "authoritative_why": "source is authoritative here, which is the reverse of feeds-refresh.yml and forms-recheck.yml: those are authored on main because their scheduled trigger reads the default branch, while this workflow's working trigger is a push on source and its cron backstop is dead in this repository - a main copy carrying only cron describes a run that never happens. Do not assume all workflow files go the same way. Re-pinned 23 December 2026 when the push-retry loop began deepening the fetch, autostashing and naming the rebase's own error: three runs on 22 December failed there and each run page said only the abort line - \"line 73 exited 128: git rebase --abort\" - the abort masking a rebase that had refused to start."
+    },
+    {
+      "name": "the documents sweep program",
+      "paths": [
+        "documents/build.py",
+        "public/documents/build.py"
+      ],
+      "sha256": "37d5d295b3e0d6bc5443cd8c18fe864e3a59c7fcb7157d4dd7693ee97d20f39b",
+      "authoritative": "source",
+      "authoritative_why": "documents/build.py is a build program, not collector output. Until 15 December the blanket 'documents main protect,dir' row covered it, so a publish never carried a fix to it and the sweep's own carry rsynced main's older copy back over source - which reverted patches 09 and 10 on source at 19:39:48Z (aa140103b0) ten seconds after the sweep that needed them. Both copies are now byte-identical and the carry excludes *.py. public/documents/build.py is a third copy that vite copies into dist, and the publish rsyncs dist over the deploy tree - so an unpatched copy there overwrote main's build.py on every publish, which is how the 19:38Z sweep ran old code even after the file on main was patched."
+    },
+    {
+      "name": "the documents floor",
+      "paths": [
+        "scripts/dispatch-documents-floor.sh"
+      ],
+      "sha256": "c2cf163a7ca899ad1f58a99ae1e748ff69de18665be5e987c6f0b6f03d1950ce",
+      "authoritative": "main",
+      "authoritative_why": "same shape as the forms floor: floors.yml runs main's copy, source carries a copy at the same path, and nothing compared them until 15 December. Re-pinned 21 December 2026: commit a42163c06 changed this script and left the pin on the old bytes, so the next build refused with the copies themselves in agreement - source and main both hold 1da6ac2c6e1e. The pin follows the bytes both copies carry; nothing was edited in the script to make this pass."
+    },
+    {
+      "name": "the dependency lock",
+      "paths": [
+        "package-lock.json"
+      ],
+      "sha256": "af9c07dcd01540df408295368c04a695d7bd50d5d8c31980c966ef5235d59dc0",
+      "authoritative": "source",
+      "authoritative_why": "npm ci refuses a tree whose package.json and lock disagree, and until 15 December nobody noticed because our CI only ever builds source: smoke.yml runs on pushes to source, so the commits Cloudflare builds (main, cf-root) were never installed anywhere. cf-root's lock is deliberately NOT this file - cf-root carries its own package.json variant and its lock is generated from that one, on cf-root, by npm install --package-lock-only. Do not copy this lock onto cf-root: it would resolve a different tree than that branch's package.json declares."
+    },
+    {
+      "name": "the ignore file",
+      "paths": [
+        ".gitignore"
+      ],
+      "intentional": true,
+      "why": "Hand-kept on both sides for different purposes: source lists the build tree's ignores, main lists the served tree's. They were never meant to match, so a byte comparison here is the wrong question. Declared intentional 17 December 2026 after the guardian's parity check read this as an unexplained difference."
+    },
+    {
+      "name": "the root page",
+      "paths": [
+        "index.html"
+      ],
+      "intentional": true,
+      "why": "Different artefacts at the same path: source holds the Vite template with its placeholders, main holds the built page with /nursegulf/ substituted into it. Neither is a copy of the other, and the publish regenerates main's from source's. Declared intentional 17 December 2026."
+    },
+    {
+      "name": "the documents page",
+      "paths": [
+        "documents/index.html"
+      ],
+      "intentional": true,
+      "why": "A build output on both sides, regenerated by the publish's page phase from documents/manifest.json. The two differ only by the hashed entry name of the build that last wrote them, which changes on every publish. Declared intentional 17 December 2026."
+    },
+    {
+      "name": "the forms page",
+      "paths": [
+        "forms/index.html"
+      ],
+      "intentional": true,
+      "authoritative": "main",
+      "why": "Written on main by `python3 forms/build.py all` in forms-recheck.yml, which has no carry step, so main is the only writer and source's copy is frozen at 16 December. The publish takes main's copy into dist rather than the build's, so main is the copy that reaches a reader. Declared intentional 17 December 2026."
+    },
+    {
+      "name": "the forms sweep state",
+      "paths": [
+        "forms/state.json"
+      ],
+      "intentional": true,
+      "authoritative": "main",
+      "why": "Same writer as the forms page and manifest. State is the collector's record of what it has seen; a second copy on source would be a second source of truth, which is the defect this repository keeps paying for. Declared intentional 17 December 2026."
+    },
+    {
+      "name": "the forms dispatch signal",
+      "paths": [
+        "forms-recheck.trigger"
+      ],
+      "intentional": true,
+      "authoritative": "main",
+      "why": "The floor pushes this path on main to start a run; the workflow reads none of its content. A copy on source is a record of a dispatch that happened on main, not a mirror to keep equal. Declared intentional 17 December 2026."
+    },
+    {
+      "name": "the duplicate-stem baseline",
+      "paths": [
+        "scripts/duplicate-stems-baseline.json"
+      ],
+      "intentional": true,
+      "authoritative": "source",
+      "why": "Written during build:site on source, so the two sides hold baselines taken on different build dates and from different trees. Source is the side that builds; main's copy is a leftover of a publish. Declared intentional 17 December 2026."
+    },
+    {
+      "name": "the dispatch-smoke helper",
+      "paths": [
+        "scripts/dispatch-smoke.mjs"
+      ],
+      "sha256": "1346dd9fff6877f712b68234d5d53e139be5a3ae315c03831e82f1db6d2287aa",
+      "authoritative": "source",
+      "authoritative_why": "source is authoritative because the a11y sweep runs it from source while the feed carries run it from main's checkout, and both lanes must behave and fail in the same words. It exists because a push made with the default Actions token starts no workflow, so any automated push to source dispatches build and smoke for the commit it pushed and fails loudly when no run appears."
+    },
+    {
+      "name": "the site address module",
+      "paths": [
+        "scripts/site.mjs"
+      ],
+      "sha256": "5b7f06b2b0db72313a994fbd590a45e2512e02cd5e0857f973eddb62929de996",
+      "authoritative": "source",
+      "authoritative_why": "Every canonical link, JSON-LD @id and sitemap entry is built from these constants. main now carries a copy because the forms step there injects the same graph the build does, and a second definition of the site's address is exactly the defect this pin exists to prevent."
+    },
+    {
+      "name": "the courses sweep",
+      "paths": [
+        "scripts/courses_refresh.py"
+      ],
+      "sha256": "99110ea6eaf3ad4b5e456f6de883ca818fc23316bb10c04d80433119c1edeb6f",
+      "authoritative": "main",
+      "authoritative_why": "main is the copy that EXECUTES: .github/workflows/feeds-refresh.yml checks out ref: main and runs python3 scripts/courses_refresh.py --file courses/index.json from that checkout, and the workflow carries feeds to source and cf-root but never carries scripts back. This file is the reason the entry exists. On 22 December 2026 main's copy had NEVER carried the owner's English-only rule (8 December): pickaxe on origin/main returned no commit containing english_only or language_filter for this path, and the only language line in main's copy was an Accept-Language request header, which filters nothing that comes back. Source had carried the rule since 7b15df88c. So the rule was holding on the provider answering English and on the publish carrying source's feed to main, and one main-side sweep would have put a Hindi row on a nurse's listing. Nothing refused, because this file did not name the pair; the first symptom was a guardian patch failing to apply. Both copies are byte-identical at this sha since 22 December 2026."
+    },
+    {
+      "name": "the documents recheck driver",
+      "paths": [
+        "documents/ci.py"
+      ],
+      "sha256": "f2412696f9e2699fc321a764492b6289422c1ad13e4ab3a39a3a5f07209fb8e6",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the forms builder",
+      "paths": [
+        "forms/build.py"
+      ],
+      "sha256": "952f30418befd20b7d668cc5f0400f2caf7556d79b9f7f6ffd1f724007d222db",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the forms recheck driver",
+      "paths": [
+        "forms/ci.py"
+      ],
+      "sha256": "7699ef7ad801ba831c1d98049faa1dd287d812bb6af362691d60872743ddd985",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the candidate-discovery self-test",
+      "paths": [
+        "scripts/discover-candidates-test.mjs"
+      ],
+      "sha256": "a23811c0f3228329909ff81673c48f133fbde45aa40272ec37ad6b8816c0cb35",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the candidate discovery",
+      "paths": [
+        "scripts/discover-candidates.mjs"
+      ],
+      "sha256": "3b2e512469bac45f6446b77e3176dcc1e434ca9a339698e53a71ad3d1d036c94",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the forms floor",
+      "paths": [
+        "scripts/dispatch-forms-floor.sh"
+      ],
+      "sha256": "939002642e2821902b6c1f09f3b56d9311c312e5ec86644d0ed37ee977c76087",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the forms graph",
+      "paths": [
+        "scripts/forms-graph.mjs"
+      ],
+      "sha256": "fc37be4f32acfcd0f48b2431c340ffcb330338f509b7f2179ef1d4edf66c9dc0",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the liveness stamp writer",
+      "paths": [
+        "scripts/liveness_stamp.py"
+      ],
+      "sha256": "f4bd7e1669c719ef6ea0222595cd6e50e52b579461d4b35c5a59060b41318d2e",
+      "authoritative": "main",
+      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    }
+  ]
 }

@@ -462,6 +462,28 @@ if [ -n "$prev_stamp_epoch" ]; then
   fi
 fi
 
+# ---- IS A SWEEP ALREADY ON ITS WAY? -------------------------------------------------------------
+# The Actions run list lagged a real run by 36s on 23 December: a second evaluation at 09:00:32Z still
+# saw the run created at 08:59:56Z as absent, decided stale, and dispatched again. The floor knows
+# better than the run list, because it pushes the trigger file itself: a trigger pushed inside this
+# window is in flight by definition. This sits after every writer of `decision` and immediately before
+# the act gate, so nothing below can overwrite it.
+TRIG_MIN=${TRIG_MIN:-20}
+if [ "$dispatch" = "true" ] && [ "${blind:-false}" != "true" ]; then
+  if trig_ct=$(git -C "$REPO" log -1 --format=%ct -- forms-recheck.trigger 2>/dev/null) && [ -n "$trig_ct" ]; then
+    trig_age=$(( ( $(date -u +%s) - trig_ct ) / 60 ))
+    if [ "$trig_age" -lt "$TRIG_MIN" ]; then
+      decision=trigger-in-flight
+      dispatch=false
+      echo "note the trigger file forms-recheck.trigger was pushed ${trig_age}m ago, inside the ${TRIG_MIN}m window, so a sweep is already on its way - held on the record rather than the run list"
+    fi
+  else
+    decision=trigger-unreadable
+    dispatch=false
+    echo "note the push time of forms-recheck.trigger could not be read in $REPO, so this run will not act on a guess"
+  fi
+fi
+# ---- ACTS ----------------------------------------------------------------------------------------
 started_by=none
 if [ "$dispatch" = "true" ]; then
   line="dispatched $(date -Iseconds) by forms floor ($decision), last success $last, ${age_min}m old"
