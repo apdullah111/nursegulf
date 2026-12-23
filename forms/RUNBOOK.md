@@ -112,6 +112,19 @@ Every transition is appended to `log.jsonl` and the last 24 appear on the page u
   `public/forms/manifest.json` is left as it was. Before adding a file to a carry's exclusion list, ask
   which tree the rule was written in and whether this one is the tree that reads it.
 
+- **A node_modules symlink that points at itself.** On 23 December the build refused with EXIT=216 and
+  `PRECONDITION: /downloads/pub/node_modules is not a directory` - and `ls -ld node_modules` showed
+  `node_modules -> /downloads/pub/node_modules`, a link resolving to its own path, which reads as a
+  directory at a glance and is not one. `npm ci` in the tree restores it. The build was right to refuse:
+  every guard in build:site would have run against nothing.
+- **A stale origin/main in the lane's own fetch makes a freshness gate refuse, and the gate is right.**
+  Same night: `check-jobs-freshness` refused because the tree held source's newer `jobs/index.json`
+  against main's older country files. Nothing was wrong with either feed - `origin/main` was stale in
+  the fetch that fed `carry-before-build`, so it carried main's older copies over source's newer ones.
+  Fetch BOTH refs with explicit refspecs before the carry, and read a refusal as a statement about the
+  tree rather than about the gate. This is the third time this week that state, not content, defeated a
+  gate: a stale ref, a cached tab, a frozen manifest.
+
 ## Publishing
 
     git pull --rebase origin main
