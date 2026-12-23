@@ -35,8 +35,13 @@
 #     the previous attempt recorded). A sweep that ran and failed leaves the page exactly as stale as
 #     one that never ran; the difference is that the stamp says which, and which run it was.
 #
-# The cadence is read from the liveness stamp's own cadence_minutes, so the floor and the heartbeat
-# cannot disagree about it. CADENCE_MIN overrides it for testing only.
+# THE THRESHOLD IS THE CRON'S PERIOD, NOT THE RECORD'S CADENCE. What this floor protects is the
+# reader-facing stamp, which has a 360-minute bound; cadence_minutes in the record (300) says when the
+# collector calls itself late, which is a different question - and it left a missed cron slot invisible
+# for an hour. forms-recheck.yml runs '23 */4 * * *', every 240 minutes, so 240 is the period this
+# dispatches on. An extra sweep costs a few minutes of runner; waiting costs margin on the only number
+# a reader sees. Do not "correct" this back to the record's cadence - that is the value it deliberately
+# no longer uses. CADENCE_MIN overrides it for testing only.
 #
 # If the API cannot be read it does not dispatch. A duplicate sweep is a write on main; a missed sweep
 # is the state the page now reports honestly, naming the last completed check.
@@ -206,11 +211,10 @@ if [ -z "$last" ] || [ "$last" = "null" ]; then
   echo "FAIL cannot read last_success from origin/main:$LIVE"
   exit 1
 fi
-# the cadence the heartbeat itself records, so the floor cannot drift from it
-if [ -z "$CADENCE_MIN" ]; then
-  CADENCE_MIN=$(printf '%s' "$live" | jq -r '.cadence_minutes // empty' 2>/dev/null)
-  [ -n "$CADENCE_MIN" ] || CADENCE_MIN=300
-fi
+# THE CRON'S PERIOD, NOT THE RECORD'S CADENCE (main, 23 December 2026): forms-recheck.yml is
+# '23 */4 * * *', so a slot that did not fire is due again 240 minutes later, and the reader-facing
+# stamp is what this protects. See the header for why this is not cadence_minutes.
+CADENCE_MIN=${CADENCE_MIN:-240}
 last_epoch=$(printf '%s' "$last" | jq -Rr 'fromdate' 2>/dev/null)
 [ -n "$last_epoch" ] || last_epoch=$(date -u -d "$last" +%s 2>/dev/null)
 if [ -z "$last_epoch" ]; then
@@ -355,7 +359,7 @@ if [ "$dispatch" = "true" ] && [ "$blind" != "true" ]; then
 fi
 
 echo "last_success: $last"
-echo "age_minutes: $age_min (cadence $CADENCE_MIN)"
+echo "age_minutes: $age_min (threshold $CADENCE_MIN)"
 echo "runs_in_flight: $inflight"
 echo "attempts_since_success: $attempts"
 [ -n "$prev_id" ] && echo "last_attempt: $prev_id $prev_created status=$prev_status conclusion=$prev_conclusion (${prev_age}m old)"
