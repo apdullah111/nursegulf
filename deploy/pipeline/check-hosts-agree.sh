@@ -39,6 +39,34 @@ FILES=${FILES:-"sitemap.xml 9f17365a7c1dde671d73b1e5e5286d9b.txt interview/bank.
 # with a stale copy that a second writer had put there. Pairs are "served-path:local-path".
 TREE_FILES=${TREE_FILES:-"jobs/demonstrator/index.json"}
 
+# WHICH BUILD IS EACH HOST ON (main, 23 December 2026). The bytes can differ for two reasons that need
+# different answers: a host is still building the commit that was just pushed (pending - wait, then it
+# matches), or it is already on that commit and still serves different bytes (a disagreement - stop and
+# look). Collapsing both into "HOSTS DISAGREE" cannot be acted on: on 23 December github.io was a whole
+# build behind, so /forms/ differed on the stylesheet asset name alone, and the message read like a
+# content fault. Both hosts publish their build-id.json; the source sha it names is the common key, and
+# pages.dev also names the cf-root build_commit. So the gate reads those, and a host that is not yet on
+# the source being published is PENDING, not a disagreement.
+EXPECT_SOURCE=${EXPECT_SOURCE:-}
+if [ -z "$EXPECT_SOURCE" ]; then
+  for f in /downloads/root-tree/public/deploy-source.json /downloads/root-tree/deploy-source.json; do
+    [ -f "$f" ] || continue
+    EXPECT_SOURCE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("source_sha") or "")' "$f" 2>/dev/null)
+    [ -n "$EXPECT_SOURCE" ] && break
+  done
+fi
+
+host_build() { # host -> "<source_sha> <build_commit>"
+  curl -sL -m 20 "$1/build-id.json?cb=$(date +%s)" 2>/dev/null | python3 -c '
+import json, sys
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    print("unreadable unreadable"); raise SystemExit
+print(d.get("source_sha") or "unnamed", d.get("build_commit") or "unnamed")
+'
+}
+
 page_text_hash() {
   curl -sL -m 30 "$1?cb=$2" | python3 -c '
 import sys, re
@@ -145,8 +173,25 @@ if [ -n "$unreadable" ]; then
   echo "  exit 2: the gate could not answer. Re-run when both hosts answer, or read the host named above." >&2
   exit 2
 fi
+read -r REF_SHA REF_COMMIT <<<"$(host_build "$REF")"
+read -r CF_SHA CF_COMMIT <<<"$(host_build "$CF")"
+pending=""
+if [ -n "$EXPECT_SOURCE" ]; then
+  [ "$REF_SHA" = "$EXPECT_SOURCE" ] || pending="$pending
+  github.io is still on source ${REF_SHA}, waiting for ${EXPECT_SOURCE}"
+  [ "$CF_SHA" = "$EXPECT_SOURCE" ] || pending="$pending
+  pages.dev is still on source ${CF_SHA}, waiting for ${EXPECT_SOURCE}"
+fi
+if [ -n "$pending" ]; then
+  echo "PENDING after ${waited}s of waiting (${ATTEMPTS} reads): a host has not finished building the source this publish names (${EXPECT_SOURCE})." >&2
+  printf '%s\n' "$pending" >&2
+  echo "  github.io build-id: source ${REF_SHA} build_commit ${REF_COMMIT}" >&2
+  echo "  pages.dev build-id: source ${CF_SHA} build_commit ${CF_COMMIT}" >&2
+  echo "  this is not a content disagreement: nothing here says the site is wrong, only that a host has not caught up inside the bound." >&2
+  exit 3
+fi
 echo "HOSTS DISAGREE after ${waited}s of waiting (${ATTEMPTS} reads):" >&2
 printf '%s\n' "$bad" | sed 's/^</  github.io:/; s/^>/  pages.dev:/' >&2
 echo "  each line is <what> <name> <content-hash> <characters-or-rows>" >&2
-echo "  if pages.dev is still serving an older build, the publish is slow rather than wrong; if it never catches up, cf-root's build is failing - check Cloudflare, not the source" >&2
+echo "  both hosts report source ${EXPECT_SOURCE:-unknown} (github.io build_commit ${REF_COMMIT}, pages.dev build_commit ${CF_COMMIT}), so this is a content difference on the same source, not a build still running." >&2
 exit 1

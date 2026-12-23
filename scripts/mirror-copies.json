@@ -101,7 +101,7 @@
       "paths": [
         ".github/workflows/a11y.yml"
       ],
-      "sha256": "8278053091580410c97ce41e8bbf874f77c3fb5c103d246a9c78c5cdbc064b69",
+      "sha256": "12efe23a2798c7d67e12a97905154cc711cf83d7ba78610d601c1ac94e8a920e",
       "authoritative": "source",
       "authoritative_why": "source is authoritative here, which is the reverse of feeds-refresh.yml and forms-recheck.yml: those are authored on main because their scheduled trigger reads the default branch, while this workflow's working trigger is a push on source and its cron backstop is dead in this repository - a main copy carrying only cron describes a run that never happens. Do not assume all workflow files go the same way. Re-pinned 23 December 2026 when the push-retry loop began deepening the fetch, autostashing and naming the rebase's own error: three runs on 22 December failed there and each run page said only the abort line - \"line 73 exited 128: git rebase --abort\" - the abort masking a rebase that had refused to start."
     },
@@ -234,7 +234,7 @@
       "paths": [
         "forms/build.py"
       ],
-      "sha256": "e606c7ae122772103c242bbe43e68c27655257388675eb43b93293a516908d5c",
+      "sha256": "853ed217ae5985743a157ecc4145127fe9ed695ac21cba7ef453cc3f0f17dd0c",
       "authoritative": "main",
       "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
     },
