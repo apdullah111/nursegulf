@@ -896,6 +896,14 @@ def stage_emit():
         entries = [dict(e) for e in given['documents']]
         counts = dict(given.get('counts') or {})
         left_out = [dict(r) for r in (given.get('left_out') or [])]
+        # THE NOTICES ARE ON THE PAGE TOO (main, 23 December 2026). They are derived from this tree's
+        # page state, which the carry does not supply either - so the same emit that renders the
+        # manifest's documents re-derived each notice's "page checked" date from a stale state and put
+        # 22 December beside 23 December on the other host. The manifest already carries the notices the
+        # sweep decided; render those. A notice the catalog gained since the sweep appears at the next
+        # probe, which is the same rule the documents follow.
+        if given.get('notices') is not None:
+            notices = [dict(n) for n in (given.get('notices') or [])]
         print(f'forms: no probe this emit - rendering the manifest already in the tree '
               f'({len(entries)} row(s), {counts}) instead of re-deriving it from state',
               file=sys.stderr)
