@@ -18,9 +18,13 @@ Two kinds of entry, because the two hosts have different site roots:
 A carried file is verified by comparing bytes with main's after the write: a carry that copies without
 checking is how the documents classifier drifted for three days.
 """
+import hashlib
+import json
 import os
 import subprocess
 import sys
+import tempfile
+from datetime import datetime, timezone
 
 TREE = '/downloads/pub'
 MAIN = 'refs/remotes/origin/main'
@@ -75,6 +79,57 @@ MAPPED = [
     ('scholarships/index.json', 'public/scholarships/index.json'),
 ]
 
+# THE CYCLE RECORDS WHAT IT WRITES, so the tree-clean check never has to be given a list of paths to
+# excuse. On 23 December a version of that check allowed "the paths the carry owns" from
+# deploy/build-inputs.json, and refused a real publish because a built tree also carries what the BUILD
+# wrote - 25 tracked files - and build-inputs.json names none of them. A second hand-kept list would
+# drift the way the first one did, so the record is generated: this script appends each file it writes
+# with its sha256, the build appends the tracked paths it left modified, and the check accepts a path
+# only when the record is about this tree at this HEAD and the file still hashes to what the cycle left.
+RECORD = os.environ.get('NG_CYCLE_RECORD') or os.path.join(
+    '/downloads', '.build-dirt-%s.json' % os.path.basename(TREE.rstrip('/')))
+
+
+def _record_write(rec):
+    d = os.path.dirname(os.path.abspath(RECORD)) or '.'
+    os.makedirs(d, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=d, prefix='.cycle-record-')
+    with os.fdopen(fd, 'w', encoding='utf-8') as fh:
+        json.dump(rec, fh, indent=2, sort_keys=True)
+        fh.write('\n')
+    os.replace(tmp, RECORD)
+
+
+def _record_load():
+    try:
+        with open(RECORD, encoding='utf-8') as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def note_written(dst, path_on_disk, sha=None):
+    """Append what this carry wrote, so a later run can tell it from someone else's change."""
+    head = (git('rev-parse', 'HEAD') or '').strip()
+    rec = _record_load()
+    if not rec or os.path.abspath(str(rec.get('tree', ''))) != os.path.abspath(TREE) or str(rec.get('head', '')) != head:
+        # No usable record for this tree at this HEAD. Write one that is honest about that: it excuses
+        # nothing until the build completes it.
+        rec = {
+            'tree': os.path.abspath(TREE),
+            'head': head,
+            'started_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+            'complete': False,
+            'written': [],
+        }
+    entries = {w.get('path'): w for w in rec.get('written', []) if isinstance(w, dict)}
+    if sha is None and path_on_disk is None:
+        entries[dst] = {'path': dst, 'sha256': None, 'deleted': True, 'by': 'carry'}
+    else:
+        entries[dst] = {'path': dst, 'sha256': sha, 'by': 'carry'}
+    rec['written'] = list(entries.values())
+    _record_write(rec)
+
 
 def git(*args, binary=False):
     out = subprocess.run(('git', '-C', TREE) + args, capture_output=True)
@@ -95,6 +150,7 @@ def carry(src, dst):
         fh.write(data)
     after = git('hash-object', f'{TREE}/{dst}')
     want = git('rev-parse', f'{MAIN}:{src}')
+    note_written(dst, f'{TREE}/{dst}', sha=hashlib.sha256(data).hexdigest())
     return after == want
 
 
@@ -135,6 +191,7 @@ def main():
         for name in sorted(os.listdir(tree_cv)):
             if name.startswith('req-') and name.endswith('.json') and name not in main_cv:
                 os.remove(os.path.join(tree_cv, name))
+                note_written(f'public/cv/{name}', None, sha=None)
                 pruned.append(name)
 
     print(f'carry-before-build: carried {len(carried)}, not on main {len(missing)}, FAILED {len(failed)}, pruned {len(pruned)}')
