@@ -85,6 +85,17 @@ instrument's name, header or exit code can be quoted as a broader claim than the
 name or the line, not the reader's expectation - and print the count of what differs on every run, not
 only when it is bad enough to fail.
 
+## A gate that stopped firing is not a problem that went away
+
+On 23 Dec 2026 the courses sweep's "fail loudly when a course page needs a person" step went from red to
+green with nothing about the pages changed. Five Medscape rows had answered 302 to a login host; the sweep
+began classifying that redirect as a login wall instead of a failure, and the run list then showed a red
+followed by a green. The green reads as a fix and was not one: at 11:41 Cairo the same five URLs still
+answered 302 to login.medscape.com, and only the classification had moved. So when a failing condition
+stops firing, the receipt has to say which of two things happened - the condition was met, or the
+condition was redefined - and when it was redefined, name the rows it now classifies and leave the
+reader's question open rather than closing it with a green run.
+
 ## Before comparing any served field across the two hosts
 
 Ask first: is this value the one the source wrote, or the one the host rewrote? Cloudflare
