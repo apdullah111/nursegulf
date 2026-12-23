@@ -243,6 +243,12 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
     html = html.replace('</head>', `  <link rel="canonical" href="${canonical}" />\n</head>`);
   }
 
+  /* THE PRERENDERED PAGES NEED THIS MOST, and they are not the shell pages: /interview/ is the route
+     the measurement found at 5.5 s, and it is rendered here rather than from shellWithTags. Its route
+     chunk is the one the wipe waits for, so the preload goes in beside the canonical. */
+  const preloadTags = routePreload(rel);
+  if (preloadTags) html = html.replace('</head>', preloadTags + '\n</head>');
+
   /* One graph for the whole site, built once so every page carries the same @id for the Person,
      Organization and WebSite rather than only the landing page carrying them at all. The ids come
      from SITE_URL, so the domain move changes them in one place. Claims kept to what the site can
