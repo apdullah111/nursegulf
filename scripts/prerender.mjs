@@ -542,15 +542,40 @@ if (thin.length) {
      because this is the step that owns the file's head and knows the build's own hashes. */
   const formsGraph = SITE_GRAPH_OUT ? graphJson() : '';
   let withGraph = repointed;
-  if (formsGraph) {
+  /* ONE BLOCK, AND IT IS THE SITE GRAPH. On 23 December 2026 /forms/ carried the graph TWICE on
+     pages.dev and once on github.io. forms/build.py had begun writing the graph into the page itself,
+     and this step added a second copy of the same graph - byte-identical, adjacent, saying nothing a
+     crawler can use twice. The a11y workflow's head-signature check went red on /forms/ alone, and the
+     publisher's CI gate keys on the head sha, so a red head stalled publishes; it appeared and vanished
+     between runs because it only showed once the duplicated build had reached pages.dev (red at 06:18Z,
+     06:28Z and 08:39Z, green at 07:58, 08:03, 08:13 and 08:15).
+     The insertion now asks whether a block is already there - the guard scripts/site-graph.mjs uses,
+     and true wherever it runs - and the checks below refuse a page with none AND a page with two, so a
+     generator that starts writing a graph again fails the build instead of shipping a duplicate. */
+  const blocksOf = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  if (formsGraph && blocksOf(withGraph).length === 0) {
     if (!withGraph.includes('</head>')) {
       console.error('prerender: FAILED - forms/index.html has no </head>, so the JSON-LD graph cannot be added');
       process.exit(1);
     }
     withGraph = withGraph.replace('</head>', '  <script type="application/ld+json">' + formsGraph + '</script>\n</head>');
   }
-  if (!withGraph.includes('application/ld+json')) {
-    console.error('prerender: FAILED - /forms/ still carries no JSON-LD graph');
+  const formsBlocks = blocksOf(withGraph);
+  if (formsBlocks.length !== 1) {
+    console.error('prerender: FAILED - /forms/ carries ' + formsBlocks.length + ' JSON-LD block(s), expected exactly 1');
+    process.exit(1);
+  }
+  let formsTypes = [];
+  try {
+    formsTypes = ((JSON.parse(formsBlocks[0])['@graph']) || []).map((n) => n['@type']);
+  } catch (e) {
+    console.error('prerender: FAILED - the /forms/ JSON-LD block is not valid JSON: ' + e.message);
+    process.exit(1);
+  }
+  const formsMissing = ['Organization', 'Person', 'WebSite'].filter((t) => !formsTypes.includes(t));
+  if (formsMissing.length) {
+    console.error('prerender: FAILED - the /forms/ JSON-LD block is not the site graph; missing '
+      + formsMissing.join(', ') + ' (it carries ' + formsTypes.join(', ') + ')');
     process.exit(1);
   }
   fs.writeFileSync(formsPath, withGraph);
