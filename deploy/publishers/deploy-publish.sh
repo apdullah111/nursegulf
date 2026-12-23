@@ -800,7 +800,8 @@ fi
 # script that decides what a publish commits belongs in the set this preflight refuses to run stale.
 for pair in "deploy/publishers/publish-cfroot.sh:/downloads/publish-cfroot.sh" \
             "deploy/publishers/deploy-publish.sh:/downloads/nightly/deploy-publish.sh" \
-            "deploy/publishers/carry-collector-owned.sh:/downloads/carry-collector-owned.sh"; do
+            "deploy/publishers/carry-collector-owned.sh:/downloads/carry-collector-owned.sh" \
+            "deploy/pipeline/check-hosts-agree.sh:/downloads/nightly/check-hosts-agree.sh"; do
   repo_rel=${pair%%:*}
   live=${pair##*:}
   want=$(git -C "${SRC_TREE:-/downloads/pub}" show "HEAD:$repo_rel" 2>/dev/null | sha256sum | cut -d' ' -f1)
