@@ -75,35 +75,6 @@ if [ ! -f /downloads/.build-ok-root ]; then
   exit 1
 fi
 
-# THE PUBLISH DOES NOT COMMIT A COLLECTOR'S FILE (23 December).
-# forms/manifest.json is the sweep's own record. The collector writes it, commits it to main and
-# carries it to this branch; the build's emit step reads it to render the page and, when no probe ran,
-# rewrites it in the tree from state that is already one generation behind the file it was given.
-# Committing that rewrite is how pages.dev came to serve a notice dated 22 December while the manifest
-# it was built from said 23 December: the emit did exactly what it was told, and then the publish
-# replaced the collector's file with a render of it. The build reads this file; it does not write it
-# back. Restore the branch's own copy - the collector's, already carried here - after the last writer
-# and before staging.
-#
-# Enumerated rather than sampled: the only collector-owned paths the build writes in this tree are
-# forms/manifest.json and forms/state.json. forms/state.json is a carry! row and is placed from main
-# after the build above; forms/index.html is a page, and the page main carries is the one committed.
-# Nothing else the build writes is collector-owned: stamp-feeds.mjs stamps only dist/courses/index.json
-# and documents-bundle.mjs writes only src/generated/documents.ts. If a collector-owned path is added
-# to that set later, it belongs in this list, and the staged-offender guard below will not catch it
-# on its own - it only refuses paths ownership.txt knows about.
-for _f in forms/manifest.json; do
-  if [ -n "$(git -C "$RT" status --porcelain -- "$_f" 2>/dev/null)" ]; then
-    _was=$(git -C "$RT" hash-object "$RT/$_f" 2>/dev/null || echo unreadable)
-    if git -C "$RT" checkout -- "$_f" 2>>"$LOG"; then
-      echo "     $_f: collector-owned, the build rewrote it ($_was -> $(git -C "$RT" hash-object "$RT/$_f" 2>/dev/null)); the branch's copy is committed, not the rewrite" >> "$LOG"
-    else
-      echo "STOPPED: $_f is collector-owned and the build rewrote it; restoring the branch's copy failed, and committing the rewrite would publish a manifest no sweep wrote. Nothing committed, nothing pushed." >&2
-      exit 1
-    fi
-  fi
-done
-
 step "commit"
 # the build rewrites these again; put source's committed copies back before staging
 for f in public/cv/sets.json public/cv/profile.json public/sitemap.xml; do
