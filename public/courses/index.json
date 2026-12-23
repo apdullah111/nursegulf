@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T13:50:45+02:00",
+ "generated_at": "2026-12-23T14:38:05+02:00",
  "courses": [
   {
    "id": "unmc-npqic-obstetric-hemorrhage-beyond-atony",
@@ -3062,7 +3062,7 @@
    "topics": "Neurology and sports medicine",
    "url": "https://achievece.com/courses/sport-related-concussion-definition-pathophysiology-and-early-recovery",
    "direct_link": "https://achievece.com/courses/sport-related-concussion-definition-pathophysiology-and-early-recovery",
-   "last_checked": "2026-12-08",
+   "last_checked": "2026-12-23",
    "prestige_rank": 4,
    "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
    "credit_expires": "2029-11-20",
@@ -3080,7 +3080,8 @@
    "card_language": "English",
    "show_language_on_card": true,
    "link_status": 200,
-   "link_checked": "2026-12-23"
+   "link_checked": "2026-12-23",
+   "last_checked_by": "auto: page re-read, title and duration_hours, cost_free, credit_expires"
   },
   {
    "id": "achievece-treating-cyclosporiasis-tmp-smx-medication-safety-and-special-po",
@@ -3102,7 +3103,7 @@
    "topics": "Infectious disease",
    "url": "https://achievece.com/courses/treating-cyclosporiasis-tmp-smx-medication-safety-and-special-populations",
    "direct_link": "https://achievece.com/courses/treating-cyclosporiasis-tmp-smx-medication-safety-and-special-populations",
-   "last_checked": "2026-12-08",
+   "last_checked": "2026-12-23",
    "prestige_rank": 4,
    "prestige_basis": "ANCC-accredited provider of nursing continuing professional development, Provider ID P0982.",
    "credit_expires": "2029-11-29",
@@ -3120,7 +3121,8 @@
    "card_language": "English",
    "show_language_on_card": true,
    "link_status": 200,
-   "link_checked": "2026-12-23"
+   "link_checked": "2026-12-23",
+   "last_checked_by": "auto: page re-read, title and duration_hours, cost_free, credit_expires"
   },
   {
    "id": "ana-risk-associated-with-non-sterile-glove-use-free",
@@ -4913,7 +4915,7 @@
  ],
  "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit.",
  "verification": {
-  "at": "2026-12-23T13:50:45+02:00",
+  "at": "2026-12-23T14:38:05+02:00",
   "rows": 117,
   "ok": 103,
   "blocked": 14,
@@ -5045,11 +5047,11 @@
   ]
  },
  "recheck": {
-  "at": "2026-12-23T13:50:45+02:00",
+  "at": "2026-12-23T14:38:05+02:00",
   "checked": 8,
   "advanced": [
    {
-    "id": "achievece-persisting-symptoms-and-special-populations-in-concussion-care",
+    "id": "achievece-sport-related-concussion-definition-pathophysiology-and-early-re",
     "last_checked": "2026-12-23",
     "confirmed": [
      "duration_hours",
@@ -5059,57 +5061,7 @@
     "what": "auto: page re-read, title and duration_hours, cost_free, credit_expires"
    },
    {
-    "id": "achievece-pharmacologic-management-of-irritable-bowel-syndrome-in-adults",
-    "last_checked": "2026-12-23",
-    "confirmed": [
-     "duration_hours",
-     "cost_free",
-     "credit_expires"
-    ],
-    "what": "auto: page re-read, title and duration_hours, cost_free, credit_expires"
-   },
-   {
-    "id": "achievece-physical-health-effects-of-screen-and-social-media-use",
-    "last_checked": "2026-12-23",
-    "confirmed": [
-     "duration_hours",
-     "cost_free",
-     "credit_expires"
-    ],
-    "what": "auto: page re-read, title and duration_hours, cost_free, credit_expires"
-   },
-   {
-    "id": "achievece-recognizing-and-assessing-concussion-red-flags-time-appropriate-",
-    "last_checked": "2026-12-23",
-    "confirmed": [
-     "duration_hours",
-     "cost_free",
-     "credit_expires"
-    ],
-    "what": "auto: page re-read, title and duration_hours, cost_free, credit_expires"
-   },
-   {
-    "id": "achievece-recognizing-cyclosporiasis-transmission-and-clinical-presentatio",
-    "last_checked": "2026-12-23",
-    "confirmed": [
-     "duration_hours",
-     "cost_free",
-     "credit_expires"
-    ],
-    "what": "auto: page re-read, title and duration_hours, cost_free, credit_expires"
-   },
-   {
-    "id": "achievece-safe-social-media-use-counseling-and-clinical-practice-strategie",
-    "last_checked": "2026-12-23",
-    "confirmed": [
-     "duration_hours",
-     "cost_free",
-     "credit_expires"
-    ],
-    "what": "auto: page re-read, title and duration_hours, cost_free, credit_expires"
-   },
-   {
-    "id": "achievece-social-media-and-mental-health",
+    "id": "achievece-treating-cyclosporiasis-tmp-smx-medication-safety-and-special-po",
     "last_checked": "2026-12-23",
     "confirmed": [
      "duration_hours",
@@ -5125,6 +5077,36 @@
     "kind": "disagrees",
     "reason": "page disagrees with the row - duration_hours: page states 1 hour(s) where the row says 0.5",
     "last_checked": "2026-12-07"
+   },
+   {
+    "id": "ana-2023-nurses-month-free-webinar",
+    "kind": "not-stated",
+    "reason": "page does not state duration_hours",
+    "last_checked": "2026-12-08"
+   },
+   {
+    "id": "ana-antimicrobial-resistance",
+    "kind": "not-stated",
+    "reason": "page does not state duration_hours",
+    "last_checked": "2026-12-08"
+   },
+   {
+    "id": "ana-economic-value-of-nurses",
+    "kind": "not-stated",
+    "reason": "page does not state duration_hours",
+    "last_checked": "2026-12-08"
+   },
+   {
+    "id": "ana-environmental-infection-control-a-focus-on-high-t",
+    "kind": "not-stated",
+    "reason": "page does not state duration_hours",
+    "last_checked": "2026-12-08"
+   },
+   {
+    "id": "ana-how-do-viruses-cause-infection-free",
+    "kind": "not-stated",
+    "reason": "page does not state duration_hours",
+    "last_checked": "2026-12-08"
    }
   ]
  },
