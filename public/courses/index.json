@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T14:38:05+02:00",
+ "generated_at": "2026-12-23T16:30:43+02:00",
  "courses": [
   {
    "id": "unmc-npqic-obstetric-hemorrhage-beyond-atony",
@@ -4915,7 +4915,7 @@
  ],
  "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit.",
  "verification": {
-  "at": "2026-12-23T14:38:05+02:00",
+  "at": "2026-12-23T16:30:43+02:00",
   "rows": 117,
   "ok": 103,
   "blocked": 14,
@@ -5047,30 +5047,9 @@
   ]
  },
  "recheck": {
-  "at": "2026-12-23T14:38:05+02:00",
+  "at": "2026-12-23T16:30:43+02:00",
   "checked": 8,
-  "advanced": [
-   {
-    "id": "achievece-sport-related-concussion-definition-pathophysiology-and-early-re",
-    "last_checked": "2026-12-23",
-    "confirmed": [
-     "duration_hours",
-     "cost_free",
-     "credit_expires"
-    ],
-    "what": "auto: page re-read, title and duration_hours, cost_free, credit_expires"
-   },
-   {
-    "id": "achievece-treating-cyclosporiasis-tmp-smx-medication-safety-and-special-po",
-    "last_checked": "2026-12-23",
-    "confirmed": [
-     "duration_hours",
-     "cost_free",
-     "credit_expires"
-    ],
-    "what": "auto: page re-read, title and duration_hours, cost_free, credit_expires"
-   }
-  ],
+  "advanced": [],
   "kept": [
    {
     "id": "achievece-recognizing-and-responding-to-ebola-virus-disease-a-clinicia",
@@ -5104,6 +5083,18 @@
    },
    {
     "id": "ana-how-do-viruses-cause-infection-free",
+    "kind": "not-stated",
+    "reason": "page does not state duration_hours",
+    "last_checked": "2026-12-08"
+   },
+   {
+    "id": "ana-how-respiratory-viruses-spread-from-surfaces-to-pe",
+    "kind": "not-stated",
+    "reason": "page does not state duration_hours",
+    "last_checked": "2026-12-08"
+   },
+   {
+    "id": "ana-injection-safety-a-focus-on-infection-prevention-",
     "kind": "not-stated",
     "reason": "page does not state duration_hours",
     "last_checked": "2026-12-08"
