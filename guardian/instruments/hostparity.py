@@ -1000,6 +1000,14 @@ if __name__ == '__main__':
         print('  stamp-versus-liveness: %d disagreement(s), so exit 1 whatever the hosts said to each'
               ' other' % len(lv_bad))
         code = 1
+        # THE CLOSING LINE CARRIES THIS TOO. On 23 Dec at 10:30Z the run ended "0 of 16 comparable
+        # field(s) differ; hosts a generation apart (LAG)" and exited 1, because a page's own sweep
+        # stamp disagreed with the liveness record - and the line a tail-only receipt keeps said nothing
+        # about it. A count that leaves out the reason for the exit code is the same defect as a name
+        # that claims more than the check.
+        if SUMMARY.get('line'):
+            SUMMARY['line'] += '; %d stamp(s) disagree with the liveness record (%s)' % (
+                len(lv_bad), '; '.join(lv_bad))
     if SUMMARY.get('line'):
         print('  ' + SUMMARY['line'])
     print('  exit %d' % code)
