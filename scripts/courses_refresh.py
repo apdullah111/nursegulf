@@ -32,14 +32,29 @@ What this job does, and what it deliberately does not do:
   still printed a twelve-day-old 200. A card that renders the row is printing the
   row, so the row is what gets written.
 
+A BOUNDED RE-READ OF THE OLDEST ROWS (23 Dec 2026). Every row's link is probed on every sweep,
+so `link_checked` is already today for the whole feed; what goes stale is `last_checked`, the date
+the row's own facts were read, because only a person reading the page could move it. The tail was
+eleven to sixteen days deep with nothing catching it. Each sweep now re-reads the N oldest rows by
+`last_checked` (default 8, `--recheck-oldest`), oldest first, and moves `last_checked` for a row
+only when the re-read actually confirms it: the page answers 200, its visible text still carries
+the row's title, and every fact the row declares in a form that appears on a page (a duration in
+hours, a free price, a credit expiry date) is still there. A row that fails any of those keeps its
+date and is recorded in the feed's `recheck` block with the reason, so a skip is a stated fact and
+not a silent one. What moved is named on the row itself: `last_checked_by` is "person" unless this
+pass moved it, and then it says what was confirmed.
+
 Usage:
     python3 scripts/courses_refresh.py --file courses/index.json
     python3 scripts/courses_refresh.py --file courses/index.json --limit 5 --dry-run
+    python3 scripts/courses_refresh.py --file courses/index.json --recheck-oldest 0   # probe only
 """
 import argparse
 import json
+import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -166,6 +181,186 @@ def probe(url, timeout):
         return "unreachable", None, None
 
 
+
+def page_text(url, timeout):
+    """(visible text, code) for a page, or (None, code) when it did not answer 200.
+
+    Deliberately small: the body is capped, scripts and styles are dropped, and the
+    result is whitespace-normalised, because the only questions asked of it are
+    "does the row's title still appear" and "is a declared fact still there".
+    """
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en",
+    })
+    try:
+        with OPENER.open(req, timeout=timeout) as r:
+            raw = r.read(400000)
+            code = r.status
+    except AuthWall as w:
+        return None, w.code
+    except urllib.error.HTTPError as e:
+        return None, e.code
+    except Exception:
+        return None, None
+    text = raw.decode("utf-8", "replace")
+    text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text)
+    text = re.sub(r"(?s)<[^>]+>", " ", text)
+    text = text.replace("&amp;", "&").replace("&#39;", "'").replace("&quot;", '"')
+    return re.sub(r"\s+", " ", text), code
+
+
+def norm(s):
+    """Lowercase, diacritics folded, punctuation to single spaces.
+
+    Folding matters: a page renders "Calmette-Guerin" as "Calmette-Guérin" and a
+    title check that cannot see through the accent keeps a row's date forever.
+    """
+    s = unicodedata.normalize("NFKD", str(s or ""))
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+
+def _hours_seen(hay_dots):
+    """Every duration the page states in hours or minutes, as floats in hours."""
+    seen = []
+    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|contact hours?)\b", hay_dots):
+        try:
+            seen.append(float(m.group(1)))
+        except ValueError:
+            pass
+    for m in re.finditer(r"(\d+)\s*(?:minutes?|mins?)\b", hay_dots):
+        try:
+            seen.append(float(m.group(1)) / 60.0)
+        except ValueError:
+            pass
+    return seen
+
+
+def _date_present(iso, hay_dots):
+    """True when the page states that date, ISO or written, with or without leading zeros."""
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", iso or "")
+    if not m:
+        return False
+    y, mo, d = m.group(1), int(m.group(2)), int(m.group(3))
+    months = ["january", "february", "march", "april", "may", "june", "july",
+              "august", "september", "october", "november", "december"]
+    mon, abbr = months[mo - 1], months[mo - 1][:3]
+    forms = [
+        r"\b%s\s*%d\s*,?\s*%s" % (mon, d, y),
+        r"\b%d\s*%s\s*,?\s*%s" % (d, mon, y),
+        r"\b%s\.?\s*%d\s*,?\s*%s" % (abbr, d, y),
+        r"\b%d\s*%s\.?\s*,?\s*%s" % (d, abbr, y),
+        r"\b0?%d/0?%d/%s" % (mo, d, y),
+        r"\b%s-0?%d-0?%d" % (y, mo, d),
+    ]
+    return any(re.search(f, hay_dots) for f in forms)
+
+
+def declared_facts(row):
+    """The facts this row declares that a page can confirm, as (label, kind, value)."""
+    facts = []
+    hours = row.get("duration_hours")
+    try:
+        if hours not in (None, "", 0):
+            facts.append(("duration_hours", "hours", float(hours)))
+    except (TypeError, ValueError):
+        pass
+    cost = str(row.get("cost") or "").strip().lower()
+    if cost in ("free", "0", "$0", "0.0"):
+        facts.append(("cost_free", "free", None))
+    exp = str(row.get("credit_expires") or "").strip()[:10]
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", exp):
+        facts.append(("credit_expires", "date", exp))
+    return facts
+
+
+def fact_present(kind, value, hay_dots):
+    """(present, seen) - seen names what the page says when it says something else."""
+    if kind == "hours":
+        seen = _hours_seen(hay_dots)
+        if not seen:
+            return False, None
+        want = float(value)
+        if any(abs(x - want) < 0.01 for x in seen):
+            return True, None
+        return False, "%.2g hour(s) where the row says %g" % (sorted(seen)[0], want)
+    if kind == "free":
+        return bool(re.search(r"\b(?:free|no cost|\$\s*0(?:\.00)?)\b", hay_dots)), None
+    if kind == "date":
+        return _date_present(value, hay_dots), None
+    return False, None
+
+
+def recheck_row(row, timeout):
+    """(advanced, kind, reason, confirmed) for one row, reading its page rather than probing it.
+
+    kind is what a person needs to triage the block: "disagrees" is a defect in our own data,
+    "not-stated" is a provider page that does not state the fact at all, "no-answer" is a page
+    that would not load, "title-missing" is a page that no longer presents the course. The last
+    three are limits, not errors, and they must not be worked like a disagreement.
+    """
+    text, code = page_text(row.get("url") or "", timeout)
+    if text is None:
+        return False, "no-answer", "page did not answer 200 (code %s)" % code, []
+    hay = norm(text)
+    hay_dots = re.sub(r"[^a-z0-9./]+", " ", text.lower())
+    hay_dots = re.sub(r"\s+", " ", hay_dots)
+    tokens = [t for t in norm(row.get("title") or "").split() if len(t) >= 4 and not t.isdigit()]
+    if not tokens:
+        return False, "title-missing", "row has no title to look for", []
+    missing = [t for t in tokens if t not in hay]
+    if missing:
+        return False, "title-missing", "title no longer on the page: missing %s" % ", ".join(missing[:4]), []
+    confirmed, absent, differs = [], [], []
+    for label, kind, value in declared_facts(row):
+        present, seen = fact_present(kind, value, hay_dots)
+        if present:
+            confirmed.append(label)
+        elif seen:
+            differs.append("%s: page states %s" % (label, seen))
+        else:
+            absent.append(label)
+    if differs:
+        return False, "disagrees", "page disagrees with the row - " + "; ".join(differs), confirmed
+    if absent:
+        return False, "not-stated", "page does not state %s" % ", ".join(absent), confirmed
+    return True, "confirmed", "title and %d declared fact(s) still on the page" % len(confirmed), confirmed
+
+
+def recheck_oldest(feed, n, today, timeout, delay, dry):
+    """Re-read the n oldest rows. Returns the block written to feed['recheck']."""
+    rows = feed.get("courses") or []
+    if n <= 0:
+        return None
+    order = sorted(rows, key=lambda r: (str(r.get("last_checked") or ""), str(r.get("id") or "")))
+    picked = [r for r in order if str(r.get("last_checked") or "")[:10] != today][:n]
+    advanced, kept = [], []
+    for row in picked:
+        ok, kind, reason, confirmed = recheck_row(row, timeout)
+        if ok:
+            row["last_checked"] = today
+            row["last_checked_by"] = "auto: page re-read, " + (
+                "title and " + ", ".join(confirmed) if confirmed else "title")
+            advanced.append({"id": row.get("id"), "last_checked": today,
+                             "confirmed": confirmed, "what": row["last_checked_by"]})
+            print("recheck   advanced  %s - %s" % (row.get("id"), reason))
+        else:
+            kept.append({"id": row.get("id"), "kind": kind, "reason": reason,
+                         "last_checked": row.get("last_checked")})
+            print("recheck   kept-date %s - %s" % (row.get("id"), reason))
+        time.sleep(delay)
+    by_kind = {}
+    for k in kept:
+        by_kind[k["kind"]] = by_kind.get(k["kind"], 0) + 1
+    print("recheck: %d row(s) re-read, %d advanced, %d kept their date (%s)%s"
+          % (len(picked), len(advanced), len(kept),
+             ", ".join("%s %d" % (k, by_kind[k]) for k in sorted(by_kind)) or "none",
+             " (dry run, not written)" if dry else ""))
+    return {"at": None, "checked": len(picked), "advanced": advanced, "kept": kept}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", default="courses/index.json")
@@ -175,6 +370,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--filter-only", action="store_true",
                     help="apply the English-only rule to the feed and write it; no network")
+    ap.add_argument("--recheck-oldest", type=int, default=8,
+                    help="re-read the N rows with the oldest last_checked (0 disables)")
     args = ap.parse_args()
 
     feed = json.load(open(args.file, encoding="utf-8"))
@@ -230,6 +427,17 @@ def main():
         print(f"{state:12s} {str(code or ''):>4s}  {row['id']}")
         time.sleep(args.delay)
 
+    # The bounded re-read of the oldest rows, before anything is written, so the dates it moves
+    # land in the same commit as the link answers. It never fails the sweep: a page that cannot be
+    # read is a kept date with a stated reason, which is the honest outcome and not a reason to
+    # lose a whole run.
+    recheck = None
+    if not args.limit:
+        recheck = recheck_oldest(feed, args.recheck_oldest, today, args.timeout, args.delay,
+                                 args.dry_run)
+        if recheck:
+            recheck["at"] = now
+
     # A login wall reached the server, so it counts as reached: a day when every
     # provider gates its articles must not read as a dead network.
     reached = counts["ok"] + counts["blocked"] + counts["login_wall"]
@@ -261,6 +469,8 @@ def main():
     feed["generated_at"] = now
     feed["written_by"] = "feeds-refresh.yml (refresh-courses job)"
     feed["verification"] = summary
+    if recheck:
+        feed["recheck"] = recheck
     if dropped:
         feed["language_filter"] = {
             "at": now,
