@@ -30,7 +30,7 @@ VERDICTS
 
 WHAT IT DOES NOT COVER: that the bundle is CORRECT or that the page runs it; whether the source_sha
 it publishes is the source that was built (that is the deploy lane's provenance, and github.io
-serves no deploy-source.json); and any file other than the entry bundle. servedparity.py owns the
+serves no deploy-source.json); and any file other than the entry bundle. servedbytes.py owns the
 runtime files a page fetches, hostparity.py owns the two hosts against each other.
 
 Usage: python3 entryclaim.py [--json]      exit 0 all claims hold; 1 a false claim or a source

@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""servedparity.py - does the file a visitor downloads from one host match the other host's copy?
+"""servedbytes.py - what each host serves for the files a page fetches, compared, every difference named.
+
+WHY THE NAME CHANGED (main, 23 Dec 2026 10:28 Cairo). This was servedparity.py, and on the morning of
+23 Dec it printed "served parity, 6 files" and exited 0 while /courses/index.json was diverged
+between the hosts on the thing a reader sees: pages.dev served the pre-correction courses feed, 26
+AchieveCE rows at half an hour, where github.io served the corrected one, 21 at half an hour and 11
+at one. Both statements were true - the divergence was minutes old and had not yet passed the bound
+that makes it a finding - and together they read as "the hosts agree". A name that claims more than
+the check does is the same defect as a count taken from a subset: accurate about a narrow thing,
+misleading about a broad one. So the name now says what is measured, and the LAST line of every run
+states how many files differ, whatever the exit code says. Exit 0 means no divergence has outlived
+its bound; it does not mean the hosts serve the same thing, and the closing line says so.
 
 WHY THIS EXISTS. A publish has three phases - main assets, main pages, cf-root - and on 18 Dec 2026 the
 third died after launching its build, with no push and no error: main carried the new
@@ -75,9 +86,10 @@ which htmlparity and hostparity own; and /cv/sets.json, excluded because its bui
 content clock on github.io. src/App.tsx cannot be compared at all: main carries no such file and no
 host serves it.
 
-Usage: python3 servedparity.py [repo]       exit 0 all same; 1 a CONFIRMED divergence;
+Usage: python3 servedbytes.py [repo]        exit 0 nothing confirmed; 1 a CONFIRMED divergence;
                                             3 NOT-RUN (a fetch failed or answered non-200)
-       python3 servedparity.py --self-test  the truth table and both clocks, asserted; exit 1 on FAIL
+       python3 servedbytes.py --self-test   the truth table, both clocks and the closing line, asserted;
+                                           exit 1 on FAIL
 """
 import hashlib
 import json
@@ -92,7 +104,9 @@ REPO = next((a for a in sys.argv[1:] if not a.startswith('-')), None) or (
 # State lives outside the repo, the way dmca.py and hostparity.py keep theirs: a state file written into
 # guardian/ would be an untracked file in the tree a publish walks. If /tmp does not survive to the next
 # cycle the clock restarts, which delays a finding and never invents one.
-STATE = os.environ.get('SERVEDPARITY_STATE', '/tmp/ng/uptime/served-parity-state.json')
+STATE = os.environ.get('SERVEDBYTES_STATE') or os.environ.get('SERVEDPARITY_STATE') or (
+    '/tmp/ng/uptime/served-parity-state.json')  # the old path is kept: a divergence in flight keeps
+                                                # its first_seen across the rename
 UA = {'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15'}
 HOSTS = (('pages.dev', 'https://nursegulf.pages.dev'),
          ('github.io', 'https://apdullah111.github.io/nursegulf'))
@@ -242,6 +256,33 @@ def classify(a_body, b_body):
     return 'DIVERGED', leaves
 
 
+def summary_line(rows, notrun, stamp):
+    """The last line of every run: how many files differ, named. Pure, so --self-test can assert it.
+
+    rows is [(path, verdict, first_seen_or_None, age_minutes_or_None)] for every file that was compared.
+    TREE-ONLY-DIFFERS counts as identical: the served bytes agree, and the tree difference is context.
+    A receipt that captures only the tail of this instrument must not be able to read as parity while
+    the hosts differ, which is what the closing line is for.
+    """
+    if not rows:
+        return 'verdict at %s: nothing was compared, so this run says nothing about either host' % stamp
+    diff = [r for r in rows if r[1] not in ('SAME', 'TREE-ONLY-DIFFERS')]
+    same = len(rows) - len(diff)
+    if not diff and not notrun:
+        return 'verdict at %s: all %d file(s) identical on both hosts' % (stamp, len(rows))
+    parts = []
+    for path, kind, first, age in diff:
+        if age is None:
+            parts.append('%s %s since %s (not yet confirmed)' % (path, kind, first))
+        else:
+            parts.append('%s %s CONFIRMED, first seen %s, %.1f min' % (path, kind, first, age))
+    line = 'verdict at %s: %d of %d file(s) identical, %d differ - %s' % (
+        stamp, same, len(rows), len(diff), '; '.join(parts))
+    if notrun:
+        line += '; NOT RUN for %s' % ', '.join(notrun)
+    return line
+
+
 def promotes(kind, age_minutes):
     return age_minutes >= PROMOTE_MINUTES.get(kind, 60)
 
@@ -312,6 +353,21 @@ def self_test():
         ok = ok and good
         print('  %-22s -> refused %-12s %s' % (' '.join(argv) or '(no option)', got or '-',
                                                'ok' if good else 'WRONG, wanted ' + str(want)))
+    print('closing line (a tail-only receipt must not read as parity):')
+    cases = [
+        ([('/a', 'SAME', None, None), ('/b', 'TREE-ONLY-DIFFERS', None, None)], [],
+         'all 2 file(s) identical'),
+        ([('/a', 'SAME', None, None), ('/courses/index.json', 'DIVERGED', '2026-12-23T08:27:00Z', None)], [],
+         '1 of 2 file(s) identical, 1 differ - /courses/index.json DIVERGED since 2026-12-23T08:27:00Z'),
+        ([('/a', 'DIVERGED', '2026-12-23T08:00:00Z', 12.5)], [], 'CONFIRMED'),
+        ([('/a', 'SAME', None, None)], ['/b'], 'NOT RUN for /b'),
+        ([], [], 'nothing was compared'),
+    ]
+    for rows_, nr, want in cases:
+        got = summary_line(rows_, nr, '2026-12-23T08:30:00Z')
+        good = want in got
+        ok = ok and good
+        print('  %-58s -> %s %s' % (got[:58], 'ok' if good else 'WRONG, wanted ' + want, ''))
     print('SELFTEST %s' % ('PASS' if ok else 'FAIL'))
     return 0 if ok else 1
 
@@ -390,15 +446,17 @@ def main():
 
     tips = current_tips()
     if tips:
-        print('served parity, %d files, %s  (refs ls-remote-verified: main %s cf-root %s)' % (
-            len(FILES), stamp, tips['main'][:10], tips['cf-root'][:10]))
+        print('served bytes, %d files, %s  (refs ls-remote-verified: main %s cf-root %s; a difference is '
+              'named on its line and counted in the closing verdict)' % (
+                  len(FILES), stamp, tips['main'][:10], tips['cf-root'][:10]))
     else:
-        print('served parity, %d files, %s  (refs NOT CURRENT: the branches could not be resolved, so the '
+        print('served bytes, %d files, %s  (refs NOT CURRENT: the branches could not be resolved, so the '
               'tree column is blank and a served divergence promotes at 60 minutes, not 10)' % (
                   len(FILES), stamp))
 
     confirmed = []
     notrun = []
+    rows = []
     new_state = {}
     for path, mpath, cpath, kind in FILES:
         got = {}
@@ -425,6 +483,7 @@ def main():
             print('      %s' % NOTES[path])
         if kind_ in ('SAME', 'TREE-ONLY-DIFFERS'):
             state.pop(path, None)
+            rows.append((path, kind_, None, None))
             continue
         prev = state.get(path) or {}
         same_subject = (prev.get('pages_dev') == ph and prev.get('github_io') == gh)
@@ -436,8 +495,11 @@ def main():
         if same_subject:
             seen = datetime.strptime(first, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
             age = (now - seen).total_seconds() / 60.0
+            rows.append((path, kind_, first, age if promotes(kind_, age) else None))
             if promotes(kind_, age):
                 confirmed.append((path, kind_, first, age, ph, gh))
+        else:
+            rows.append((path, kind_, first, None))
     try:
         os.makedirs(os.path.dirname(STATE), exist_ok=True)
         with open(STATE, 'w') as f:
@@ -453,6 +515,7 @@ def main():
     if notrun:
         print('  NOT-RUN for %d file(s): %s - those comparisons were not taken, so this run does not '
               'say they agree.' % (len(notrun), ', '.join(notrun)))
+    print('  ' + summary_line(rows, notrun, stamp))
     if confirmed:
         return 1
     if notrun and len(notrun) == len(FILES):
@@ -463,7 +526,7 @@ def main():
 if __name__ == '__main__':
     _bad = unknown_flags(sys.argv[1:])
     if _bad:
-        print('servedparity: unknown option %s - this build does not implement it, so NOTHING was '
+        print('servedbytes: unknown option %s - this build does not implement it, so NOTHING was '
               'compared and this is not a pass. Implemented: %s' % (
                   ' '.join(_bad), ' '.join(KNOWN_FLAGS)))
         sys.exit(2)
