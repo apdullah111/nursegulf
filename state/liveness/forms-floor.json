@@ -1,12 +1,28 @@
 {
  "job": "forms-floor",
- "phase": "evaluating",
- "started_at": "2026-12-23T23:36:25Z",
- "checked_at": "2026-12-23T23:36:25Z",
+ "phase": "decided",
+ "checked_at": "2026-12-23T23:36:32Z",
+ "last_success": "2026-12-23T23:36:32Z",
+ "collector_last_success": "2026-12-23T19:10:06Z",
  "decision": "stale-blind",
  "probe_note": "",
+ "blind": true,
+ "blind_reason": "api unreadable; age 266m past cadence 240m, dispatched without confirming no run was in flight",
  "age_minutes": 266,
  "cadence_minutes": 240,
- "last_success": null,
- "collector_last_success": "2026-12-23T19:10:06Z"
+ "retry_minutes": 30,
+ "runs_in_flight": "unreadable",
+ "attempts_since_success": 0,
+ "last_attempt": {
+  "id": "",
+  "created_at": "",
+  "status": "",
+  "conclusion": "",
+  "age_minutes": 0,
+  "url": ""
+ },
+ "dispatched": true,
+ "started_by": "push",
+ "run_id": "",
+ "run_url": ""
 }
