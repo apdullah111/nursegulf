@@ -406,6 +406,19 @@ jobs:
             # and nothing else. public/forms/manifest.json is left exactly as it is.
             if [ "$branch" = "cf-root" ]; then
               rsync -a forms/manifest.json "/tmp/carry-$branch/forms/manifest.json"
+              # THE LOG IS ON THE PAGE, SO IT IS CARRIED THE SAME WAY - root only, never public/.
+              # "What has changed" is rendered from forms/log.jsonl, and nothing carried it to cf-root:
+              # on 23 December pages.dev's history stopped at 21 December while the mirror showed that
+              # day's quarantined entry, so a reader comparing the two hosts saw a record that ended
+              # early. Root only, for the manifest's reason: prerender.mjs copies forms/index.html,
+              # forms/files/ and forms/forms.css into dist/forms/ and nothing else, and
+              # public/forms/manifest.json is left exactly as it is.
+              # Guarded, unlike the manifest line above: emit always writes a manifest, but a sweep
+              # with no transitions writes no log at all, and an unguarded rsync would fail the step
+              # on exactly the quiet run that has nothing to carry.
+              if [ -f forms/log.jsonl ]; then
+                rsync -a forms/log.jsonl "/tmp/carry-$branch/forms/log.jsonl"
+              fi
             fi
             local here; here=$(pwd)
             cd "/tmp/carry-$branch" || return 1
