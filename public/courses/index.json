@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T03:51:17+02:00",
+ "generated_at": "2026-12-23T06:29:17+02:00",
  "courses": [
   {
    "id": "unmc-npqic-obstetric-hemorrhage-beyond-atony",
@@ -1552,7 +1552,7 @@
    "show_language_on_card": true,
    "review_by": "2027-01-09",
    "review_cadence_days": 30,
-   "link_status": 200,
+   "link_status": 403,
    "link_checked": "2026-12-23"
   },
   {
@@ -1594,7 +1594,7 @@
    "show_language_on_card": true,
    "review_by": "2027-01-09",
    "review_cadence_days": 30,
-   "link_status": 200,
+   "link_status": 403,
    "link_checked": "2026-12-23"
   },
   {
@@ -1636,7 +1636,7 @@
    "show_language_on_card": true,
    "review_by": "2027-01-09",
    "review_cadence_days": 30,
-   "link_status": 200,
+   "link_status": 403,
    "link_checked": "2026-12-23"
   },
   {
@@ -5096,10 +5096,10 @@
  ],
  "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit.",
  "verification": {
-  "at": "2026-12-23T03:51:17+02:00",
+  "at": "2026-12-23T06:29:17+02:00",
   "rows": 122,
-  "ok": 106,
-  "blocked": 11,
+  "ok": 103,
+  "blocked": 14,
   "gone": 0,
   "unreachable": 0,
   "login_wall": 5,
@@ -5162,7 +5162,7 @@
   ]
  },
  "needs_review": {
-  "at": "2026-12-23T03:51:17+02:00",
+  "at": "2026-12-23T06:29:17+02:00",
   "gone": [],
   "unreachable": [],
   "login_walled": [
@@ -5170,31 +5170,31 @@
     "id": "medscape-app-anti-her2-gastroesophageal",
     "url": "https://www.medscape.org/viewarticle/app-role-advancing-anti-her2-treatment-gastroesophageal-2026a10019uh",
     "status": 302,
-    "location": "https://login.medscape.com/login/sso/getlogin?sc=ng&dc=la&wcode=101&client=205502&scode=msporg&urlCache=aHR0cHM6Ly93d3cubWVkc2NhcGUub3JnL3ZpZXdhcnRpY2xlL2FwcC1yb2xlLWFkdmFuY2luZy1hbnRpLWhlcjItdHJlYXRtZW50LWdhc3Ryb2Vzb3BoYWdlYWwtMjAyNmExMDAxOXVo&redid=1"
+    "location": "https://login.medscape.com/login/sso/getlogin?sc=ng&dc=ma&wcode=101&client=205502&scode=msporg&urlCache=aHR0cHM6Ly93d3cubWVkc2NhcGUub3JnL3ZpZXdhcnRpY2xlL2FwcC1yb2xlLWFkdmFuY2luZy1hbnRpLWhlcjItdHJlYXRtZW50LWdhc3Ryb2Vzb3BoYWdlYWwtMjAyNmExMDAxOXVo&redid=1"
    },
    {
     "id": "medscape-cgm-type-2-diabetes",
     "url": "https://www.medscape.org/viewarticle/redefining-continuous-glucose-monitoring-type-2-diabetes-2026a1001anp",
     "status": 302,
-    "location": "https://login.medscape.com/login/sso/getlogin?sc=ng&dc=la&wcode=101&client=205502&scode=msporg&urlCache=aHR0cHM6Ly93d3cubWVkc2NhcGUub3JnL3ZpZXdhcnRpY2xlL3JlZGVmaW5pbmctY29udGludW91cy1nbHVjb3NlLW1vbml0b3JpbmctdHlwZS0yLWRpYWJldGVzLTIwMjZhMTAwMWFucA&redid=1"
+    "location": "https://login.medscape.com/login/sso/getlogin?sc=ng&dc=ma&wcode=101&client=205502&scode=msporg&urlCache=aHR0cHM6Ly93d3cubWVkc2NhcGUub3JnL3ZpZXdhcnRpY2xlL3JlZGVmaW5pbmctY29udGludW91cy1nbHVjb3NlLW1vbml0b3JpbmctdHlwZS0yLWRpYWJldGVzLTIwMjZhMTAwMWFucA&redid=1"
    },
    {
     "id": "medscape-opioid-analgesics-safe-effective",
     "url": "https://www.medscape.org/viewarticle/current-practice-use-opioid-analgesics-review-safe-and-2026a100064c",
     "status": 302,
-    "location": "https://login.medscape.com/login/sso/getlogin?sc=ng&dc=la&wcode=101&client=205502&scode=msporg&urlCache=aHR0cHM6Ly93d3cubWVkc2NhcGUub3JnL3ZpZXdhcnRpY2xlL2N1cnJlbnQtcHJhY3RpY2UtdXNlLW9waW9pZC1hbmFsZ2VzaWNzLXJldmlldy1zYWZlLWFuZC0yMDI2YTEwMDA2NGM&redid=1"
+    "location": "https://login.medscape.com/login/sso/getlogin?sc=ng&dc=ma&wcode=101&client=205502&scode=msporg&urlCache=aHR0cHM6Ly93d3cubWVkc2NhcGUub3JnL3ZpZXdhcnRpY2xlL2N1cnJlbnQtcHJhY3RpY2UtdXNlLW9waW9pZC1hbmFsZ2VzaWNzLXJldmlldy1zYWZlLWFuZC0yMDI2YTEwMDA2NGM&redid=1"
    },
    {
     "id": "medscape-iga-nephropathy-baff-april",
     "url": "https://www.medscape.org/viewarticle/new-frontiers-iga-nephropathy-understanding-roles-baff-and-2026a10019o1",
     "status": 302,
-    "location": "https://login.medscape.com/login/sso/getlogin?sc=ng&dc=la&wcode=101&client=205502&scode=msporg&urlCache=aHR0cHM6Ly93d3cubWVkc2NhcGUub3JnL3ZpZXdhcnRpY2xlL25ldy1mcm9udGllcnMtaWdhLW5lcGhyb3BhdGh5LXVuZGVyc3RhbmRpbmctcm9sZXMtYmFmZi1hbmQtMjAyNmExMDAxOW8x&redid=1"
+    "location": "https://login.medscape.com/login/sso/getlogin?sc=ng&dc=ma&wcode=101&client=205502&scode=msporg&urlCache=aHR0cHM6Ly93d3cubWVkc2NhcGUub3JnL3ZpZXdhcnRpY2xlL25ldy1mcm9udGllcnMtaWdhLW5lcGhyb3BhdGh5LXVuZGVyc3RhbmRpbmctcm9sZXMtYmFmZi1hbmQtMjAyNmExMDAxOW8x&redid=1"
    },
    {
     "id": "medscape-mitral-regurgitation-structural-heart",
     "url": "https://www.medscape.org/viewarticle/mitral-regurgitation-update-applying-latest-data-real-world-2026a100191l",
     "status": 302,
-    "location": "https://login.medscape.com/login/sso/getlogin?sc=ng&dc=la&wcode=101&client=205502&scode=msporg&urlCache=aHR0cHM6Ly93d3cubWVkc2NhcGUub3JnL3ZpZXdhcnRpY2xlL21pdHJhbC1yZWd1cmdpdGF0aW9uLXVwZGF0ZS1hcHBseWluZy1sYXRlc3QtZGF0YS1yZWFsLXdvcmxkLTIwMjZhMTAwMTkxbA&redid=1"
+    "location": "https://login.medscape.com/login/sso/getlogin?sc=ng&dc=ma&wcode=101&client=205502&scode=msporg&urlCache=aHR0cHM6Ly93d3cubWVkc2NhcGUub3JnL3ZpZXdhcnRpY2xlL21pdHJhbC1yZWd1cmdpdGF0aW9uLXVwZGF0ZS1hcHBseWluZy1sYXRlc3QtZGF0YS1yZWFsLXdvcmxkLTIwMjZhMTAwMTkxbA&redid=1"
    }
   ]
  }
