@@ -101,9 +101,9 @@
       "paths": [
         ".github/workflows/a11y.yml"
       ],
-      "sha256": "85f9f76ffe6bf05fe6b4b352c0f68ff64d2f2dd332637d26eb7071d1ee81d90f",
+      "sha256": "8278053091580410c97ce41e8bbf874f77c3fb5c103d246a9c78c5cdbc064b69",
       "authoritative": "source",
-      "authoritative_why": "source is authoritative here, which is the reverse of feeds-refresh.yml and forms-recheck.yml: those are authored on main because their scheduled trigger reads the default branch, while this workflow's working trigger is a push on source and its cron backstop is dead in this repository - a main copy carrying only cron describes a run that never happens. Do not assume all workflow files go the same way."
+      "authoritative_why": "source is authoritative here, which is the reverse of feeds-refresh.yml and forms-recheck.yml: those are authored on main because their scheduled trigger reads the default branch, while this workflow's working trigger is a push on source and its cron backstop is dead in this repository - a main copy carrying only cron describes a run that never happens. Do not assume all workflow files go the same way. Re-pinned 23 December 2026 when the push-retry loop began deepening the fetch, autostashing and naming the rebase's own error: three runs on 22 December failed there and each run page said only the abort line - \"line 73 exited 128: git rebase --abort\" - the abort masking a rebase that had refused to start."
     },
     {
       "name": "the documents sweep program",

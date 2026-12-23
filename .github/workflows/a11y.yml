@@ -170,8 +170,21 @@ jobs:
           for attempt in 1 2 3 4 5; do
             if git push origin HEAD:source; then pushed=$(git rev-parse HEAD); break; fi
             echo "a11y: push rejected (attempt $attempt), rebasing on source"
-            git fetch -q origin source
-            git rebase origin/source || { git rebase --abort; exit 1; }
+            # THE RETRY NAMES ITS OWN FAILURE, AND NOT THE ABORT'S. On 22 December this loop failed
+            # at 14:12Z, 16:08Z and 19:43Z, and every run page carried one line - "line 73 exited 128:
+            # git rebase --abort" - because the abort ran on a rebase that had REFUSED TO START and so
+            # masked whatever the rebase itself said. Three reds on routine collector pushes, none of
+            # them readable, which is the same defect as a warning that cries wolf.
+            #   --deepen: the checkout is depth 1, so a new tip can arrive with no history in common
+            #   and a rebase needs a merge base.
+            #   rebase.autoStash: a dirty tree makes rebase refuse before it starts; the sweep's own
+            #   a11y-out/ files are the reason a tree here is ever dirty.
+            git fetch -q --deepen=50 origin source || git fetch -q origin source
+            if ! rebase_out=$(git -c rebase.autoStash=true rebase origin/source 2>&1); then
+              echo "::error title=a11y push retry failed::attempt $attempt could not rebase onto source: $rebase_out"
+              git rebase --abort 2>/dev/null || true
+              exit 1
+            fi
           done
           if [ -z "$pushed" ]; then
             echo "a11y: could not push the numbers after 5 attempts"
