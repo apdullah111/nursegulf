@@ -152,7 +152,7 @@ export const isRestricted = (row: TeachingRow) => {
   return e !== '' && !/^open$/i.test(e);
 };
 
-export async function loadTeaching(path = 'jobs/teaching/index.json'): Promise<TeachingState> {
+export async function loadTeaching(path: string): Promise<TeachingState> {
   let res: Response;
   try {
     res = await fetch(`${BASE}${path}`, { cache: 'no-cache' });

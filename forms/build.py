@@ -643,6 +643,20 @@ def stage_emit():
         if 'last_probe_status' in row:
             row.setdefault('last_mirror_status', row.pop('last_probe_status'))
     probe = load_json(os.path.join(CACHE, 'probe.json'), {})
+    # THE BUILD DOES NOT RENDER /forms/ FROM STATE IT DOES NOT HAVE (main, 23 December 2026).
+    # A build has no probe: forms/cache/probe.json belongs to the sweep, and the sweep is the only
+    # renderer that ever has the live state. This emit used to render anyway - from the manifest and
+    # state.json in the tree - and that is how pages.dev came to serve a notice dated 22 December, and
+    # then 19 December, from a commit whose own page said 23 December: two renderers, one of them
+    # reading a state file the tree does not carry, disagreeing about a field that needs one answer.
+    # So with no probe this writes NOTHING: not the page, not the manifest, not the state. The page a
+    # build ships is the one the sweep committed to main, which the publisher places in dist, and the
+    # manifest stays the collector's diff base instead of being overwritten by its own stale copy.
+    # The sweep still writes all three, and the guards below still refuse a sweep whose probe is old.
+    if not probe.get('at'):
+        print('forms: no probe this emit - leaving the committed page, manifest and state exactly as '
+              'they are; the sweep is the only renderer with the state to date this page', file=sys.stderr)
+        return
     if st.get('notice_hash') != 2:
         # first run under the normalised hash: re-baseline instead of reporting 21 false changes
         for pg in st.get('pages', {}).values():

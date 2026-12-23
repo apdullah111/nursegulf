@@ -17,7 +17,7 @@ SHA=${2:-}
 URL=${URL:-git@github.com:apdullah111/nursegulf.git}
 export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nursegulf_pages -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
 
-FILES="jobs/index.json jobs/manifest.json jobs/teaching/index.json jobs/demonstrator/index.json"
+FILES="jobs/index.json jobs/manifest.json jobs/demonstrator/index.json"
 
 [ -d "$SRC_DIR" ] || { echo "JOBS PUSH FAILED: no built tree at $SRC_DIR" >&2; exit 1; }
 [ -n "$SHA" ] || { echo "JOBS PUSH FAILED: the source sha is required" >&2; exit 1; }
