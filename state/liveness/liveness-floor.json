@@ -1,13 +1,13 @@
 {
  "job": "liveness-floor",
  "phase": "decided",
- "checked_at": "2026-12-23T05:37:15Z",
- "last_success": "2026-12-23T05:37:15Z",
+ "checked_at": "2026-12-23T06:38:46Z",
+ "last_success": "2026-12-23T06:38:46Z",
  "decision": "inside-cadence",
  "probe_note": "",
  "blind": false,
  "blind_reason": "",
- "age_minutes": 902,
+ "age_minutes": 963,
  "window_minutes": 1200,
  "retry_minutes": 30,
  "basis": "state/liveness/liveness-check.json last_success (the field the gate's bound is stated in)",
@@ -24,6 +24,6 @@
  },
  "dispatched": false,
  "started_by": "none",
- "run_id": "51257784542",
- "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/51257784542"
+ "run_id": "51267766330",
+ "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/51267766330"
 }
