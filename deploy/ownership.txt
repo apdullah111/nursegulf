@@ -40,13 +40,17 @@ documents/log.jsonl                    main    carry?,protect
 documents/catalog.json                 main    carry?,protect
 documents/files                        main    carry?,protect,dir
 public/documents/files                 main    carry?,protect,dir
-# forms/manifest.json HAD A ROW HERE - main, carry!, protect - AND IT WAS DROPPED DELIBERATELY on
-# 22 December, when the file stopped being tracked: it is the sweep's diff base in the actions
-# cache, gitignored on both sides. The protect claim exists so a publish will not COMMIT a
-# collector-owned path that git would otherwise stage, and with the file ignored git add -A
-# cannot stage it, so the claim has no subject. Do not restore a row for a file that is in no
-# tree. If a collector-owned path is tracked again, check-ownership's derivation from its pin
-# pair is what catches it.
+# forms/manifest.json: RESTORED 23 December, after it was dropped on 22 December for a reason that
+# was not true. The 22 December note said the file had stopped being tracked and was "in no tree", so
+# the protect claim had no subject. It is tracked on cf-root - 37a3fce49:forms/manifest.json exists -
+# and three things depend on it there: the publisher's page guard reads it as the sweep's diff base,
+# the build's emit step reads it to render the page, and Cloudflare's own build of this branch renders
+# /forms/ from it, which is why pages.dev served a notice dated 22 December from a commit whose
+# public/forms/index.html said 23 December. Dropping the row removed the protect claim AND the carry in
+# one move: with no row the collector never carried it to cf-root, so the branch's copy could only ever
+# be what the last publish's emit wrote. It is main's file, carried to cf-root and protected from the
+# publish, and the row is back.
+forms/manifest.json                     main    carry!,protect
 forms/state.json                       main    carry!,protect
 forms/log.jsonl                        main    carry,protect
 forms/files                            main    carry,protect,dir
