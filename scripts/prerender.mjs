@@ -290,6 +290,54 @@ for (const { id, path: rel } of PRERENDER_ROUTES) {
  * quietly shipping as another page's title again. */
 const shellWithTags = shell.replace('</head>', '  ' + siteTags() + '\n</head>');
 
+/* ---- THE ROUTE CHUNK STARTS LOADING WITH THE HTML, NOT AFTER THE WIPE ----
+ *
+ * The entry mounts with createRoot, whose first commit discards #root's prerendered children, and every
+ * route component is a lazy import. So the prerendered page is painted, taken away, and put back when
+ * the route's chunk arrives: page-only LCP on /interview/ measured 5,520 ms on pages.dev and 5,684 on
+ * github.io against 1,724-1,760 first contentful paint. Prerendering was buying the first paint and
+ * costing the second.
+ *
+ * The mitigation (src/prerenderedBody.ts) keeps the captured body on screen in the meantime, and it
+ * stays: this does not change the mount shape. What it changes is when the chunk starts - a
+ * modulepreload in the page's own head starts the fetch while the HTML is still parsing, so the chunk
+ * is in flight during the entry's own download instead of after it.
+ *
+ * The mapping comes from Vite's manifest, not from a guess at hashed names: the manifest is emitted
+ * because vite.config.ts sets build.manifest. A route with no entry, or a build without a manifest,
+ * simply gets no preload - a page that loads as it did before, never a page that preloads the wrong
+ * file. */
+const ROUTE_SOURCE = {
+  interview: 'src/Interview.tsx', documents: 'src/Documents.tsx', jobs: 'src/Jobs.tsx',
+  cv: 'src/Cv.tsx', scholarships: 'src/Scholarships.tsx', books: 'src/Books.tsx',
+  courses: 'src/Courses.tsx', events: 'src/Courses.tsx', cases: 'src/Cases.tsx',
+  exam: 'src/Exam.tsx', diplomas: 'src/Diplomas.tsx', practice: 'src/Exam.tsx',
+};
+const viteManifest = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(DIST, '.vite', 'manifest.json'), 'utf8'));
+  } catch {
+    return null;
+  }
+})();
+function routePreload(rel) {
+  const key = String(rel || '').split('/')[0];
+  const src = ROUTE_SOURCE[key];
+  if (!viteManifest || !src) return '';
+  const seen = new Set();
+  const files = [];
+  const walk = (id) => {
+    const e = viteManifest[id];
+    if (!e || seen.has(id)) return;
+    seen.add(id);
+    if (e.file && e.file.endsWith('.js')) files.push(e.file);
+    for (const dep of e.imports || []) walk(dep);
+  };
+  walk(src);
+  if (!files.length) return '';
+  return '\n  ' + files.map((f) => `<link rel="modulepreload" crossorigin href="${BASE}${f}">`).join('\n  ');
+}
+
 /* ---- /sim paints the bay from the document ----
  *
  * /sim is the one route whose first second is spent waiting: the entry chunk is 207 KB and nothing of
@@ -334,7 +382,7 @@ for (const rel of APP_PATHS || []) {
     '  <meta property="og:description" content="' + esc(meta.desc) + '" />',
     '  <meta property="og:url" content="' + canonical + '" />',
   ].join('\n');
-  const base = rel === 'sim' ? shellSim : shellWithTags;
+  const base = (rel === 'sim' ? shellSim : shellWithTags).replace('</head>', routePreload(rel) + '\n</head>');
   const html = base
     .replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(meta.title) + '</title>')
     .replace(/<meta name="description" content="[^"]*"\s*\/?>/, '<meta name="description" content="' + esc(meta.desc) + '" />')

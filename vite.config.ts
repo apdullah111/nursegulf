@@ -7,6 +7,10 @@ export default defineConfig({
   base: '/nursegulf/',
   plugins: [react()],
   build: {
+    /* The prerenderer emits one modulepreload per route, naming that route's own chunk, and it needs
+       the mapping from source file to emitted file to do it. Without the manifest it would have to
+       guess at hashed names, which is the kind of guess that silently stops working. */
+    manifest: true,
     rollupOptions: {
       output: {
         /* React changes far less often than anything of ours, and it was the largest single thing in
