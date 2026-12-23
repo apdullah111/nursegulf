@@ -790,17 +790,56 @@ def verdict(a, b, SAMPLE, sample_div, sample_edge, write=True):
         if sample_div:
             print('    own_origin_sample: %d of %d differ - see /tmp/hostparity-sample.json'
                   % (len(sample_div), SAMPLE['picked']))
+        SUMMARY['line'] = summary_line(len(FIELDS), [k for k, _, _ in div], level, stale,
+                                       len(sample_div), SAMPLE['picked'] if SAMPLE else 0,
+                                       sample_edge, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(now)))
         print('  written /tmp/hostparity.json' if write else '  (self-test: nothing written)')
         return 1
     if not level:
         print('  LAG: the hosts are a generation apart - one serves the new build, the other has not'
               ' been rebuilt yet. Both stamps are inside the %d-minute bound, so this is the publisher'
               ' moving, not a host serving a stale bank.' % STAMP_BOUND_MIN)
+        SUMMARY['line'] = summary_line(len(FIELDS), [k for k, _, _ in div], level, stale,
+                                       len(sample_div), SAMPLE['picked'] if SAMPLE else 0,
+                                       sample_edge, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(now)))
         print('  written /tmp/hostparity.json' if write else '  (self-test: nothing written)')
         return 0
     print('  PARITY: every comparable field agrees at one generation.')
+    SUMMARY['line'] = summary_line(len(FIELDS), [k for k, _, _ in div], level, stale,
+                                   len(sample_div), SAMPLE['picked'] if SAMPLE else 0,
+                                   sample_edge, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(now)))
     print('  written /tmp/hostparity.json' if write else '  (self-test: nothing written)')
     return 0
+
+
+SUMMARY = {}
+
+
+def summary_line(compared, differing, same_generation, stale, sample_diff, sample_total,
+                 edge_paths, stamp):
+    """The last line of every run: what was compared, what differs, and which generation the hosts
+    are on. Pure, so self_test() can assert it.
+
+    WHY THIS EXISTS (main, 23 Dec 2026 10:32 Cairo). This instrument printed LAG and exited 0, and a
+    receipt that kept only the tail said "hostparity exit 0" while the two hosts were a generation
+    apart - the same shape as servedparity.py saying "6 files, exit 0" while /courses/index.json was
+    diverged on what a reader sees. The name is right for this one (it names what it compares); the
+    missing piece was the count. So every run now ends with how many fields were compared, how many
+    differ and which, and whether the hosts are at one generation or two, whatever the exit code says.
+    """
+    parts = ['%d of %d comparable field(s) differ' % (len(differing), compared)]
+    if differing:
+        parts.append('named: ' + ', '.join(differing))
+    parts.append('hosts ' + ('at one generation' if same_generation else 'a generation apart (LAG)'))
+    if stale:
+        parts.append('%d stamp(s) past the bound: %s'
+                     % (len(stale), ', '.join('%s on %s %.1f min' % (label, h, age)
+                                              for label, h, age in stale)))
+    if sample_total:
+        parts.append('%d of %d sampled document(s) differ' % (sample_diff, sample_total))
+    if edge_paths:
+        parts.append('%d retired path(s) still open on the edge' % len(edge_paths))
+    return 'verdict at %s: %s' % (stamp, '; '.join(parts))
 
 
 def self_test():
@@ -901,6 +940,28 @@ def self_test():
     print('  %-4s %-52s old rule on the race inputs: %s'
           % ('PASS' if old_ok is False else 'FAIL', 'the old rule fails the race case',
              'FAIL (the change was needed)' if old_ok is False else 'pass - the change was not needed'))
+    # ---- THE CLOSING LINE. A tail-only receipt must not be able to read as parity while the hosts
+    # are apart or a field differs, and the line must name what differs rather than counting only.
+    summary_cases = [
+        ((9, [], True, [], 0, 10, [], 'T'),
+         '0 of 9 comparable field(s) differ; hosts at one generation'),
+        ((9, ['items'], True, [], 0, 10, [], 'T'),
+         '1 of 9 comparable field(s) differ; named: items; hosts at one generation'),
+        ((9, [], False, [], 0, 10, [], 'T'),
+         'hosts a generation apart (LAG)'),
+        ((9, ['documents_stamp_age'], False, [('documents', 'pages.dev', 400.0)], 3, 10, ['a'], 'T'),
+         '3 of 10 sampled document(s) differ'),
+        ((9, ['documents_stamp_age'], False, [('documents', 'pages.dev', 400.0)], 0, 10, ['a'], 'T'),
+         '1 stamp(s) past the bound: documents on pages.dev 400.0 min'),
+        ((9, [], False, [], 0, 10, ['a', 'b'], 'T'),
+         '2 retired path(s) still open on the edge'),
+    ]
+    for args, want in summary_cases:
+        got = summary_line(*args)
+        good = want in got
+        if not good:
+            bad += 1
+        print('  %-4s %-52s %s' % ('PASS' if good else 'FAIL', want[:52], got[:110]))
     print('self-test: %s' % ('PASS' if not bad else 'FAIL'))
     return 1 if bad else 0
 
@@ -939,5 +1000,7 @@ if __name__ == '__main__':
         print('  stamp-versus-liveness: %d disagreement(s), so exit 1 whatever the hosts said to each'
               ' other' % len(lv_bad))
         code = 1
+    if SUMMARY.get('line'):
+        print('  ' + SUMMARY['line'])
     print('  exit %d' % code)
     sys.exit(code)
