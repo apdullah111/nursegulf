@@ -56,7 +56,7 @@
       "paths": [
         "package.json"
       ],
-      "sha256": "445d42b6ee2935fce2dbe7f0e3d4c937dbbc3203645a5d8e41258dc050eec753",
+      "sha256": "6acac1f000bb9e6c7aa077d4f136be6920fca88dbef20a02272d091c208b24c4",
       "authoritative": "source",
       "authoritative_why": "source is the tree CI builds and the tree the publish builds from; main is the served output tree and nothing runs its package.json, so main's copy is a stale description of a build that never happens."
     },
@@ -327,6 +327,15 @@
       "sha256": "7b2eddd008d4dd1ff8eedc72d3a51832204c1e723753437a7453913ff3bdba3c",
       "authoritative": "source",
       "authoritative_why": "It types the path base into every route it writes, so a copy that resolves the base differently from vite.config.ts produces a site whose landing page works and whose other routes do not. It carried the base as a literal until 23 December and cfroot-site-origin.sh rewrote it on the way to cf-root - a rewrite that only ran inside the publisher, which a direct cf-root push bypasses. It now calls scripts/host-base.mjs, and the copies must stay identical."
+    },
+    {
+      "name": "the served-page reference guard",
+      "paths": [
+        "scripts/check-page-refs.mjs"
+      ],
+      "sha256": "df3ce92157aa1d4b4c5d61b6706f5e11a1ea81d1b46f97448183862138a1ba47",
+      "authoritative": "source",
+      "authoritative_why": "Runs after the prerenderer on both hosts and refuses a page carrying a base this host does not serve, which is the check the 23 December outage needed: the build succeeded, the host published it, and every asset 404'd. Written for cf-root with --base / --forbid /nursegulf/ in that branch's chain; it now asks scripts/host-base.mjs instead, because cf-root's chain is generated from source's and a host-specific argument in the step is either wrong on one host or dropped at the next publish. It exempts /forms/ from the preload assertion with the reason in the file - a static page has no route chunk and asking it for one would fail a correct build."
     }
   ]
 }
