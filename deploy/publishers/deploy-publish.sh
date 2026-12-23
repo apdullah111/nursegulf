@@ -288,6 +288,18 @@ push_main() {
   fi
   echo "== the $what push was rejected; attempt $ATTEMPT of 3. Rebasing on origin/main and restarting so the gates re-run." >&2
   git fetch -q "$URL" main || { echo "STOPPED: could not fetch main after a rejected $what push." >&2; return 1; }
+  # THE RETRY HAS TO WORK FROM THE STATE IT FIRES IN. An assets push is rejected after the pages phase
+  # has already written files into this tree, so a bare rebase refuses with "You have unstaged changes"
+  # and the retry stops on a state its own failure created. On 23 December that cost a publish a whole
+  # attempt and needed a hand reconcile to clear. Discarding those files here loses nothing: the
+  # restarted run rewrites the pages from the tree it rebuilds.
+  git reset -q 2>/dev/null || true
+  git checkout -- . 2>/dev/null || true
+  if [ -n "$(git status --porcelain 2>/dev/null | grep -v '^??')" ]; then
+    echo "STOPPED: the deploy tree still has tracked changes after the reset, so the retry cannot rebase it. Nothing pushed." >&2
+    git status --porcelain | grep -v '^??' | head -5 >&2
+    return 1
+  fi
   git rebase FETCH_HEAD || { echo "STOPPED: could not rebase the deploy tree onto main; nothing pushed." >&2; return 1; }
   exec 9>&-
   # The run id is what lets the restarted process recognise its own record and resume instead of
