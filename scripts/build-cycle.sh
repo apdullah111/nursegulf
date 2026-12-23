@@ -55,8 +55,21 @@ if [ "${DRY_RUN:-0}" = "1" ]; then
 fi
 
 echo "cycle: 2/4 the tree goes back to the commit"
+# `git checkout -- .` restores files from the INDEX, so a staged change survives it - proved on the
+# first run of this script, which left five staged paths behind and would have carried them into the
+# build. Unstage first with a mixed reset, which moves no branch, then restore the files.
+if ! git -C "$TREE" reset -q; then
+  echo "STOPPED at step 2: could not unstage in $TREE. Nothing was fetched or built." >&2
+  exit 1
+fi
 if ! git -C "$TREE" checkout -- .; then
   echo "STOPPED at step 2: git checkout -- . failed in $TREE. Nothing was fetched or built." >&2
+  exit 1
+fi
+_left=$(git -C "$TREE" status --porcelain | grep -vc '^??')
+if [ "${_left:-0}" -ne 0 ]; then
+  echo "STOPPED at step 2: $_left tracked change(s) survived the restore, so this is not the commit." >&2
+  git -C "$TREE" status --porcelain | grep -v '^??' | head -5 >&2
   exit 1
 fi
 
