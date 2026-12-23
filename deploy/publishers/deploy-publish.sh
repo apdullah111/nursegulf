@@ -21,6 +21,34 @@ DIST=${1:?dist dir}; TREE=${2:?tree dir}; MSG=${3:?commit message}
 # calls a stop a refusal.
 SRC_TREE=$(cd "$(dirname "$DIST")" && pwd) || { echo "STOPPED: cannot resolve the source tree from $DIST. Nothing committed, nothing pushed." >&2; exit 1; }
 
+# ---- A PUBLISH REFUSES A TREE THAT IS NOT THE COMMIT ------------------------------------------------
+# On 22 December a tree left modified by an aborted run defeated the CV gate and cost a publish: the
+# rebuild derived the CV index from a stale copy while the host served main's. Two guards catch
+# neighbouring failures and neither catches this one - the dist-older-than-its-stamp refusal catches a
+# clean tree with stale output, and the machinery preflight catches live scripts that differ from the
+# commit, but only on the four paths it names. A modified public/cv/* is invisible to both.
+#
+# So the first thing a publish does, before the unfinished-run record and before anything is carried or
+# built, is ask whether the tree it is about to publish is the commit at all. No --after-carry here: at
+# this point the carry has not run, so the tree the lane hands over should be pristine, and allowing the
+# carry's paths through at this point is what made an earlier placement refuse correct work.
+#
+# The check's three answers are kept apart. Exit 0 is clean. Exit 1 names the modified tracked files and
+# is a refusal. Exit 2 means the tree could not be read at all, which is also a refusal and says so -
+# a guard that passes what it could not look at is decoration.
+if [ ! -f "$SRC_TREE/scripts/check-tree-clean.mjs" ]; then
+  echo "STOPPED: $SRC_TREE/scripts/check-tree-clean.mjs is missing, so the tree was not checked. Nothing committed, nothing pushed." >&2
+  exit 1
+fi
+TC=0
+node "$SRC_TREE/scripts/check-tree-clean.mjs" --tree "$SRC_TREE" || TC=$?
+case "$TC" in
+  0) echo "preflight: the source tree is clean" ;;
+  2) echo "STOPPED: the source tree could not be read, so nothing about it was checked. Nothing committed, nothing pushed." >&2; exit 1 ;;
+  127) echo "STOPPED: node could not be run, so the tree was not checked. Nothing committed, nothing pushed." >&2; exit 1 ;;
+  *) echo "STOPPED: the source tree has uncommitted changes to tracked files (named above). A publish starts from the commit, not from a working copy. Nothing committed, nothing pushed." >&2; exit 1 ;;
+esac
+
 # ---- A PUBLISH THAT DID NOT FINISH SAYS SO, AND THE NEXT ONE REFUSES TO BUILD ON IT -------------------
 # On 18 December a publish completed its two main phases and died in the cf-root phase: the log ended at
 # "build launched at 16:36:33" with no push and no failure line. main moved, cf-root did not, the two hosts
