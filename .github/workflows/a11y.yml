@@ -22,6 +22,12 @@
 # the work is split `--slice 0/2` and `--slice 1/2`, each writing its own page files, and a merge
 # step reads them back into one summary. That is why a11y/ carries part files as well as a whole.
 name: accessibility
+# THIS FILE IS MIRRORED, AND A ONE-SIDED EDIT IS A RED ON THE NEXT PUSH. check-workflow-mirror
+# refuses a tree whose copies of a workflow differ, because a push event runs the pushed ref's copy
+# and a schedule event runs the default branch's - so a guard added to one of them does not run from
+# the other. On 23 December the covering-run dispatch was added here alone; the red landed on the
+# push that followed, not on the change, and the publisher's CI gate then had no green head to key
+# on. Land a change here on source AND main in the same push, main first.
 on:
   push:
     branches: [source]
@@ -202,6 +208,21 @@ jobs:
           git add a11y
           git -c user.email=deploy@nursegulf.invalid -c user.name='NurseGulf deploy lane' commit -q -m "a11y: the covering run for $pushed" || true
           git push origin HEAD:source || echo "a11y: the covering-run line did not push; the record keeps its honest none-recorded line"
+          # THE COVERING-RUN COMMIT IS A PUSH TOO, AND IT WAS THE ONE PUSH NOTHING COVERED. It lands
+          # seconds after the numbers commit and it moves the head of source; the dispatch above names
+          # the NUMBERS commit, so the new head had no run at all. The publisher's CI gate keys on the
+          # head sha, and a head with no run is neither red nor green: it waits, then stops. On 23
+          # December that was f18fc4057 - zero runs, and the gate could not fall back to an identical
+          # tree either, because the near-miss trees differ in the collector-owned files every sweep
+          # rewrites (forms/manifest.json, forms/build.py, documents/manifest.json). So every a11y
+          # sweep left the next publish blocked. The covering commit is dispatched like any other
+          # automated push; the run it starts writes no files, so this cannot chain.
+          if cover_head=$(git rev-parse HEAD); then
+            if ! cover_out=$(node scripts/dispatch-smoke.mjs "$cover_head"); then
+              echo "::error title=a11y covering-run commit uncovered::no build and smoke run for $cover_head, so the next publish will refuse it; dispatch one by hand"
+            fi
+            [ -n "${cover_out:-}" ] && echo "$cover_out"
+          fi
       - uses: actions/upload-artifact@v7
         if: always()
         with:
