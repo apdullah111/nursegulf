@@ -363,6 +363,44 @@ last success passes `cadence_minutes`.
   dispatched. A floor that saw a sweep fail has to be separable from one that saw nothing try. A floor that has been finding
   no work has to be separable from a floor that never ran.
 
+### A change to this script cannot be tested by editing it
+
+These floor scripts are self-re-executing, and that has a consequence anyone working on them has to
+know before they start. At the top of a run the script fetches `origin/main`, and if the checkout is
+behind it runs `git reset --hard origin/main`. Then it reads its own body out of `origin/main` with
+`git show origin/main:scripts/dispatch-forms-floor.sh`, writes that to a temp file and execs it. So an
+uncommitted edit to the working copy is discarded twice before it can run: once by the reset, and once
+by the exec, which runs the committed body rather than the file on disk.
+
+The blunt rule: you cannot test a change to one of these floors by editing the working copy, and any
+test that appears to show your edit taking effect is showing you something else. Commit the change
+first, then prove it with `DRY_RUN=1` on the committed bytes.
+
+The corollary, which is what made this cost an evening on 23 December: a proof that extracts a block
+and sources it in isolation proves the block, not the script. Both proofs can be true and only one of
+them is about the thing being changed. The block that held a dispatch passed its isolated proof and
+never ran in place, because the file it was written into was never the file that executed.
+
+### The trigger-in-flight hold
+
+The Actions run list is eventually consistent. On 23 December a dispatch at 08:59:56Z was evaluated
+again at 09:00:32Z, the run list still did not show it, the floor decided `stale-unattempted` and
+dispatched a second sweep. The floor knows better than the run list does, because it pushes the
+trigger file itself.
+
+So the last thing before the act gate, after every writer of `decision`, the script reads its own
+trigger file's push time out of the repo it is running in:
+
+    git -C "$REPO" log -1 --format=%ct -- forms-recheck.trigger
+
+A push inside `TRIG_MIN` (default 20 minutes) sets `trigger-in-flight` and does not dispatch: a sweep
+is already on its way, on the record rather than on the run list. A push time that cannot be read sets
+`trigger-unreadable` and does not dispatch either - a check that fails open on an empty read is how the
+duplicate got there in the first place. Both states are named in the stamp, so a held cycle is
+separable from one that found nothing to do. Prove the hold with `TRIG_MIN=600` (it holds) and
+`TRIG_MIN=1` (it does not), and use `DRY_RUN=1` for both: a proof run must never be able to do the
+thing it is proving.
+
 Two modes, because one shell call cannot wait for a sweep: `check` decides and dispatches, `verify
 <last_success> [seconds]` polls for the liveness stamp to move past that value. Test the decision
 without touching main:
