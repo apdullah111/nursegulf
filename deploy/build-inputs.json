@@ -1,134 +1,143 @@
 {
- "note": "The paths the build reads that are NOT authored on the branch it builds from. Every writer that stages a tree reads this file: scripts/carry-before-build.py carries these before a build, scripts/check-build-inputs.mjs refuses when one is present on one branch and absent or older on another, and scripts/check-tree-clean.mjs refuses a build tree that has changes outside it. One list, derived from what the build actually reads - not a second hand-kept list, which is how batch-140.json went missing from cf-root and public/courses/index.json went a sweep stale on 21 and 22 December 2026. Each entry says which branches must HAVE the path (branches). Age is not compared across branches: source legitimately lags main between collector sweeps and carry-before-build closes that at build time, so a tip-to-tip age comparison cries wolf every few hours.",
- "from": "main",
- "carry": [
-  {
-   "path": "documents/manifest.json",
-   "to": "documents/manifest.json",
-   "why": "the documents collector's manifest; the build reads it and the publisher serves it",
-   "branches": [
-    "source",
-    "main"
-   ]
-  },
-  {
-   "path": "documents/state.json",
-   "to": "documents/state.json",
-   "why": "the collector's record of what it has seen",
-   "branches": [
-    "source",
-    "main"
-   ]
-  },
-  {
-   "path": "documents/log.jsonl",
-   "to": "documents/log.jsonl",
-   "why": "the collector's log, read by the freshness check",
-   "branches": [
-    "source",
-    "main"
-   ]
-  },
-  {
-   "path": "documents/catalog.json",
-   "to": "documents/catalog.json",
-   "why": "the catalog the documents pages are built from",
-   "branches": [
-    "source",
-    "main"
-   ]
-  },
-  {
-   "path": "forms/state.json",
-   "to": "forms/state.json",
-   "why": "the collector's record of what it has seen",
-   "branches": [
-    "source",
-    "main"
-   ]
-  },
-  {
-   "path": "forms/log.jsonl",
-   "to": "forms/log.jsonl",
-   "why": "the collector's log",
-   "branches": [
-    "source",
-    "main"
-   ]
-  },
-  {
-   "path": "courses/index.json",
-   "to": "courses/index.json",
-   "why": "the courses feed: the served file and the page's inline tag both come from it",
-   "branches": [
-    "source",
-    "main"
-   ]
-  },
-  {
-   "path": "courses/index.json",
-   "to": "public/courses/index.json",
-   "why": "the path the build reads for the feed it bakes into /courses/; without this mapping the tag and the served feed are two different copies, which is what happened on 22 December",
-   "branches": [
-    "source",
-    "cf-root"
-   ]
-  },
-  {
-   "path": "scholarships/index.json",
-   "to": "scholarships/index.json",
-   "why": "the scholarships feed",
-   "branches": [
-    "source",
-    "main"
-   ]
-  },
-  {
-   "path": "scholarships/index.json",
-   "to": "public/scholarships/index.json",
-   "why": "the path the build reads for the scholarships page; the same defect as courses, found the same day when the lane's patch was 44 entries in one copy and 43 in the other",
-   "branches": [
-    "source",
-    "cf-root"
-   ]
-  },
-  {
-   "path": "public/documents/manifest.json",
-   "to": "public/documents/manifest.json",
-   "why": "the copy the documents pages are built from; absent from main, which is recorded and expected",
-   "branches": [
-    "source"
-   ]
-  },
-  {
-   "path": "jobs/index.json",
-   "to": "jobs/index.json",
-   "why": "the jobs index; the freshness check compares it with the country files it lists",
-   "branches": [
-    "source",
-    "main"
-   ]
-  }
- ],
- "dirs": [
-  {
-   "from": "jobs/countries",
-   "to": "public/jobs/countries",
-   "why": "the crawl's country files; carried with the index so both come from one crawl"
-  }
- ],
- "mapped_prefix": [
-  {
-   "from": "cv/req-",
-   "to": "public/cv/req-",
-   "suffix": ".json",
-   "why": "main serves the requirement files from the repo root, the build reads them from public/cv/"
-  }
- ],
- "not_carried_but_read": [
-  {
-   "path": "cv/sets.json",
-   "why": "DERIVED at build time from the requirement files above. It is not carried because it does not exist on main as an input; the rule for it is that the requirement files are carried immediately before it is derived, and the publish carries them again before it stages. If main's cv moves between the build and the stage, the served directory holds an index derived from one copy and files from another - which is what the publish's CV gate caught on 21 December."
-  }
- ]
+  "note": "The paths the build reads that are NOT authored on the branch it builds from. Every writer that stages a tree reads this file: scripts/carry-before-build.py carries these before a build, scripts/check-build-inputs.mjs refuses when one is present on one branch and absent or older on another, and scripts/check-tree-clean.mjs refuses a build tree that has changes outside it. One list, derived from what the build actually reads - not a second hand-kept list, which is how batch-140.json went missing from cf-root and public/courses/index.json went a sweep stale on 21 and 22 December 2026. Each entry says which branches must HAVE the path (branches). Age is not compared across branches: source legitimately lags main between collector sweeps and carry-before-build closes that at build time, so a tip-to-tip age comparison cries wolf every few hours.",
+  "from": "main",
+  "carry": [
+    {
+      "path": "documents/manifest.json",
+      "to": "documents/manifest.json",
+      "why": "the documents collector's manifest; the build reads it and the publisher serves it",
+      "branches": [
+        "source",
+        "main"
+      ]
+    },
+    {
+      "path": "documents/state.json",
+      "to": "documents/state.json",
+      "why": "the collector's record of what it has seen",
+      "branches": [
+        "source",
+        "main"
+      ]
+    },
+    {
+      "path": "documents/log.jsonl",
+      "to": "documents/log.jsonl",
+      "why": "the collector's log, read by the freshness check",
+      "branches": [
+        "source",
+        "main"
+      ]
+    },
+    {
+      "path": "documents/catalog.json",
+      "to": "documents/catalog.json",
+      "why": "the catalog the documents pages are built from",
+      "branches": [
+        "source",
+        "main"
+      ]
+    },
+    {
+      "path": "forms/state.json",
+      "to": "forms/state.json",
+      "why": "the collector's record of what it has seen",
+      "branches": [
+        "source",
+        "main"
+      ]
+    },
+    {
+      "path": "forms/log.jsonl",
+      "to": "forms/log.jsonl",
+      "why": "the collector's log",
+      "branches": [
+        "source",
+        "main"
+      ]
+    },
+    {
+      "path": "courses/index.json",
+      "to": "courses/index.json",
+      "why": "the courses feed: the served file and the page's inline tag both come from it",
+      "branches": [
+        "source",
+        "main"
+      ]
+    },
+    {
+      "path": "courses/index.json",
+      "to": "public/courses/index.json",
+      "why": "the path the build reads for the feed it bakes into /courses/; without this mapping the tag and the served feed are two different copies, which is what happened on 22 December",
+      "branches": [
+        "source",
+        "cf-root"
+      ]
+    },
+    {
+      "path": "scholarships/index.json",
+      "to": "scholarships/index.json",
+      "why": "the scholarships feed",
+      "branches": [
+        "source",
+        "main"
+      ]
+    },
+    {
+      "path": "scholarships/index.json",
+      "to": "public/scholarships/index.json",
+      "why": "the path the build reads for the scholarships page; the same defect as courses, found the same day when the lane's patch was 44 entries in one copy and 43 in the other",
+      "branches": [
+        "source",
+        "cf-root"
+      ]
+    },
+    {
+      "path": "public/documents/manifest.json",
+      "to": "public/documents/manifest.json",
+      "why": "the copy the documents pages are built from; absent from main, which is recorded and expected",
+      "branches": [
+        "source"
+      ]
+    },
+    {
+      "path": "jobs/index.json",
+      "to": "jobs/index.json",
+      "why": "the jobs index; the freshness check compares it with the country files it lists",
+      "branches": [
+        "source",
+        "main"
+      ]
+    },
+    {
+      "path": "cv/profile.json",
+      "to": "public/cv/profile.json",
+      "why": "the CV profile header the build reads; the requirement records are carried beside it by the carry's MAPPED_PREFIX, and a header from one generation with records from another is what stopped a publish on 23 December",
+      "branches": [
+        "source",
+        "cf-root"
+      ]
+    }
+  ],
+  "dirs": [
+    {
+      "from": "jobs/countries",
+      "to": "public/jobs/countries",
+      "why": "the crawl's country files; carried with the index so both come from one crawl"
+    }
+  ],
+  "mapped_prefix": [
+    {
+      "from": "cv/req-",
+      "to": "public/cv/req-",
+      "suffix": ".json",
+      "why": "main serves the requirement files from the repo root, the build reads them from public/cv/"
+    }
+  ],
+  "not_carried_but_read": [
+    {
+      "path": "cv/sets.json",
+      "why": "DERIVED at build time from the requirement files above. It is not carried because it does not exist on main as an input; the rule for it is that the requirement files are carried immediately before it is derived, and the publish carries them again before it stages. If main's cv moves between the build and the stage, the served directory holds an index derived from one copy and files from another - which is what the publish's CV gate caught on 21 December."
+    }
+  ]
 }

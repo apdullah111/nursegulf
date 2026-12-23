@@ -49,9 +49,13 @@ TREE_FILES=${TREE_FILES:-"jobs/demonstrator/index.json"}
 # the source being published is PENDING, not a disagreement.
 EXPECT_SOURCE=${EXPECT_SOURCE:-}
 if [ -z "$EXPECT_SOURCE" ]; then
-  for f in /downloads/root-tree/public/deploy-source.json /downloads/root-tree/deploy-source.json; do
+  for f in /downloads/ng-final/deploy-source.json /downloads/root-tree/dist/deploy-source.json \
+           /downloads/root-tree/public/deploy-source.json /downloads/root-tree/deploy-source.json; do
     [ -f "$f" ] || continue
-    EXPECT_SOURCE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("source_sha") or "")' "$f" 2>/dev/null)
+    # the marker names the commit under "source"; build-id.json names it under "source_sha". Read both,
+    # because reading only the wrong key made the gate say "source unknown" and fall back to the
+    # disagreement branch on a publish that was only waiting for Cloudflare (23 December, /forms/).
+    EXPECT_SOURCE=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("source") or d.get("source_sha") or "")' "$f" 2>/dev/null)
     [ -n "$EXPECT_SOURCE" ] && break
   done
 fi
