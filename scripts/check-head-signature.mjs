@@ -47,6 +47,23 @@ async function head(host, route) {
   return { status: r.status, title, ld, entry, css, imgs };
 }
 
+/* A GENERATION GAP IS NOT A DISAGREEMENT (main, 23 December 2026). This step compares five fields on
+   every route, so it goes red whenever the two hosts are on different builds AND one of those fields
+   moved between them - which is most publishes for the ten minutes Cloudflare takes. Run 51293478064
+   at 09:04:41Z failed exactly that way: pages.dev had rebuilt at 08:58:34Z and github.io was still on
+   its 08:42:21Z build. The publish's host gate already decides whether a publish converged, and it
+   splits PENDING from DISAGREE for the same reason; this does too. Each host publishes build-id.json
+   naming the source commit it was built from, so ask that first: different commits means PENDING and
+   no content comparison, the same commit means a difference here is real and it fails. */
+async function sourceOf(host) {
+  try {
+    const r = await fetch(`${BASE[host]}/build-id.json?hs=1`, { headers: { 'user-agent': 'nursegulf-head-signature/1' }, signal: AbortSignal.timeout(15000) });
+    if (!r.ok) return null;
+    const j = await r.json();
+    return { sha: String(j.source_sha || ''), at: String(j.built_at || '') };
+  } catch { return null; }
+}
+
 async function pool(items, fn, n) {
   const out = new Array(items.length);
   let i = 0;
@@ -54,6 +71,15 @@ async function pool(items, fn, n) {
     while (i < items.length) { const k = i++; out[k] = await fn(items[k]); }
   }));
   return out;
+}
+
+/* Ask each host which commit it was built from BEFORE comparing any content. */
+const [srcGh, srcPd] = await Promise.all([sourceOf('github.io'), sourceOf('pages.dev')]);
+if (srcGh && srcPd && srcGh.sha && srcPd.sha && srcGh.sha !== srcPd.sha) {
+  const line = `head-signature: PENDING - the hosts are a generation apart, so a content difference here is a deploy in flight rather than a disagreement: github.io ${srcGh.sha.slice(0, 9)} (built ${srcGh.at}), pages.dev ${srcPd.sha.slice(0, 9)} (built ${srcPd.at}). The publish's host gate decides whether they converged.`;
+  if (process.argv.includes('--json')) console.log(JSON.stringify({ pending: true, github_io: srcGh, pages_dev: srcPd, problems: [], problem_count: 0 }, null, 2));
+  else console.log(line);
+  process.exit(0);
 }
 
 const list = LIMIT ? routes.slice(0, LIMIT) : routes;
