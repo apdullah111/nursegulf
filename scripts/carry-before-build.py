@@ -77,6 +77,12 @@ MAPPED = [
     # record in unwatchable_sources) sat in the root copy, and the tree's tracked public copy was
     # still the 43-entry file from before the patch. The page would have published without it.
     ('scholarships/index.json', 'public/scholarships/index.json'),
+    # AND THE HEADER OF THE SAME GENERATION, found on 23 December when a publish stopped at
+    # profile-generations: the tree held main's requirement records (11:31Z) beside a header from the
+    # source commit (01:54Z), so the page would have published a header and a body from different days
+    # while looking internally consistent - worse than either being stale alone. cv/req-* was mapped on
+    # 18 December for exactly this class; the header was simply not on the list.
+    ('cv/profile.json', 'public/cv/profile.json'),
 ]
 
 # THE CYCLE RECORDS WHAT IT WRITES, so the tree-clean check never has to be given a list of paths to
