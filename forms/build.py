@@ -660,6 +660,7 @@ def stage_emit():
     # What the page prints as "last sweep", and which producer wrote it: a probe this run, or the
     # sweep the manifest already in this tree records. Nothing else - see sweep_stamp().
     prev, base_state = load_manifest_base()
+    given = prev  # the manifest this tree was handed; `prev` is reused per page further down
     base_rows = len(prev.get('documents') or [])
     base_probe_at = prev.get('probe_at') or None
     probe_at, probe_source = sweep_stamp(probe, prev)
@@ -882,25 +883,42 @@ def stage_emit():
     # could describe none of them is still a failed sweep, and says so.
     left_out = [dict(id=e['id'], url=e['url'], status=e['status'])
                 for e in entries if not (e['first_seen'] and e['last_verified'])]
-    if left_out:
-        print(f'forms: {len(left_out)} row(s) did not answer and have no record of being verified '
-              f'before; they are on the page as not checked rather than failing the sweep: '
-              f'{[r["id"] for r in left_out][:5]}', file=sys.stderr)
-        if len(left_out) == len(entries):
-            raise SystemExit(
-                f'refusing to write /forms/: not one of {len(entries)} documents could be checked '
-                'or has a record, which is a failed sweep wearing the shape of a quiet one')
+    # AN EMIT THAT RAN NO PROBE RENDERS THE MANIFEST IT WAS GIVEN (main, 23 December 2026). Every
+    # status below is derived from this tree's collector state, and the carry deliberately does not
+    # supply that state - it supplies the manifest, which is the record the sweep decided. Re-deriving
+    # from a tree that has no state therefore overwrites the truth it was given: on 23 December the
+    # Cloudflare build turned a manifest saying 45 verified and 1 taken down into one saying 46
+    # verified and none, and the primary host told readers a document was verified that the sweep had
+    # already found taken down. So when no probe ran here, the manifest already in the tree is the
+    # answer: its documents, its statuses, its counts, its dates. Derivation happens only when there
+    # is nothing to render, which is the cold path, and that path is unchanged.
+    if not probe.get('at') and (given.get('documents') or []):
+        entries = [dict(e) for e in given['documents']]
+        counts = dict(given.get('counts') or {})
+        left_out = [dict(r) for r in (given.get('left_out') or [])]
+        print(f'forms: no probe this emit - rendering the manifest already in the tree '
+              f'({len(entries)} row(s), {counts}) instead of re-deriving it from state',
+              file=sys.stderr)
+    else:
+        if left_out:
+            print(f'forms: {len(left_out)} row(s) did not answer and have no record of being verified '
+                  f'before; they are on the page as not checked rather than failing the sweep: '
+                  f'{[r["id"] for r in left_out][:5]}', file=sys.stderr)
+            if len(left_out) == len(entries):
+                raise SystemExit(
+                    f'refusing to write /forms/: not one of {len(entries)} documents could be checked '
+                    'or has a record, which is a failed sweep wearing the shape of a quiet one')
 
-    counts = {}
-    for e in entries:
-        counts[e['status']] = counts.get(e['status'], 0) + 1
-    # the headline numbers must account for every document. A status with no term in the line would
-    # silently drop a document from the arithmetic, and a dropped document reads exactly like a fine one.
-    accounted = sum(counts.get(k, 0) for k in
-                    ('ok', 'unverified', 'changed', 'missing', 'retired', 'pending'))
-    if accounted != len(entries):
-        raise SystemExit(f'counts do not add up: {accounted} rows against {len(entries)} documents '
-                         f'({counts})')
+        counts = {}
+        for e in entries:
+            counts[e['status']] = counts.get(e['status'], 0) + 1
+        # the headline numbers must account for every document. A status with no term in the line would
+        # silently drop a document from the arithmetic, and a dropped document reads exactly like a fine one.
+        accounted = sum(counts.get(k, 0) for k in
+                        ('ok', 'unverified', 'changed', 'missing', 'retired', 'pending'))
+        if accounted != len(entries):
+            raise SystemExit(f'counts do not add up: {accounted} rows against {len(entries)} documents '
+                             f'({counts})')
 
     manifest = dict(
         generated_at=ts,
