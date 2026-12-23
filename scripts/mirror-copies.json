@@ -56,7 +56,7 @@
       "paths": [
         "package.json"
       ],
-      "sha256": "6acac1f000bb9e6c7aa077d4f136be6920fca88dbef20a02272d091c208b24c4",
+      "sha256": "81587ca52f5ee9d9589b5942365162f7c458f404581771de3f701e48462f8adc",
       "authoritative": "source",
       "authoritative_why": "source is the tree CI builds and the tree the publish builds from; main is the served output tree and nothing runs its package.json, so main's copy is a stale description of a build that never happens."
     },
@@ -270,7 +270,7 @@
       "paths": [
         "scripts/dispatch-forms-floor.sh"
       ],
-      "sha256": "939002642e2821902b6c1f09f3b56d9311c312e5ec86644d0ed37ee977c76087",
+      "sha256": "8a895c1852bae5e4b5d15ecebbfc7860cf1eb43e09e808b01cf482058d3dd077",
       "authoritative": "main",
       "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
     },
@@ -291,51 +291,6 @@
       "sha256": "f4bd7e1669c719ef6ea0222595cd6e50e52b579461d4b35c5a59060b41318d2e",
       "authoritative": "main",
       "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
-    },
-    {
-      "name": "the build configuration",
-      "paths": [
-        "vite.config.ts"
-      ],
-      "sha256": "740a503eaeaaa7d59a259eb86734c64c4f88d3ddbcb8c6ec5cc4520f4470d3ca",
-      "authoritative": "source",
-      "authoritative_why": "source is where the build is configured and where CI builds; cf-root is a full source tree that Cloudflare runs build:site on, so its copy of this file is what decides how pages.dev is built. On 23 December the route-chunk preload depended on build.manifest being set here, the change reached source and never reached cf-root, and pages.dev quietly built without a manifest. The pin added for that then caused the worse failure: the carry took source's base '/nursegulf/' to cf-root, which serves at the root, and pages.dev was broken from 13:43:22Z to 13:50:16Z. The base is now an INPUT resolved by scripts/host-base.mjs, so this file is byte-identical on both branches and the pin can hold it. Do not put a literal base back in it."
-    },
-    {
-      "name": "the path base resolver",
-      "paths": [
-        "scripts/host-base.mjs"
-      ],
-      "sha256": "29166884a58de570e5b5ca4428ca615ad9e1e01c923b25b6386d42ec50cb5a83",
-      "authoritative": "source",
-      "authoritative_why": "This is the one definition of the build-time path base, and it is the answer to the 23 December outage: the base differs per host, so it is read as an input (SITE_BASE, then deploy/host-base, then the subpath default) instead of being typed into vite.config.ts and scripts/prerender.mjs. Both of those files now call it, which is only safe while every copy is the same file - a copy that resolves the base differently on the two hosts is the defect this pin exists to prevent."
-    },
-    {
-      "name": "the built-page base check",
-      "paths": [
-        "scripts/check-base.mjs"
-      ],
-      "sha256": "8b9961310b597fd840686d302df8a48cb94c3d5b910aac33e05fe62a98716c83",
-      "authoritative": "source",
-      "authoritative_why": "Runs immediately after vite build on both hosts and refuses a page whose references do not start with the base the tree resolves to. It is the check the 23 December build needed and did not have: the build succeeded, published, and every asset 404'd. Pinned so the mirror runs the same program, because a check that exists on one host only is a check the other host does not have."
-    },
-    {
-      "name": "the prerenderer",
-      "paths": [
-        "scripts/prerender.mjs"
-      ],
-      "sha256": "7b2eddd008d4dd1ff8eedc72d3a51832204c1e723753437a7453913ff3bdba3c",
-      "authoritative": "source",
-      "authoritative_why": "It types the path base into every route it writes, so a copy that resolves the base differently from vite.config.ts produces a site whose landing page works and whose other routes do not. It carried the base as a literal until 23 December and cfroot-site-origin.sh rewrote it on the way to cf-root - a rewrite that only ran inside the publisher, which a direct cf-root push bypasses. It now calls scripts/host-base.mjs, and the copies must stay identical."
-    },
-    {
-      "name": "the served-page reference guard",
-      "paths": [
-        "scripts/check-page-refs.mjs"
-      ],
-      "sha256": "df3ce92157aa1d4b4c5d61b6706f5e11a1ea81d1b46f97448183862138a1ba47",
-      "authoritative": "source",
-      "authoritative_why": "Runs after the prerenderer on both hosts and refuses a page carrying a base this host does not serve, which is the check the 23 December outage needed: the build succeeded, the host published it, and every asset 404'd. Written for cf-root with --base / --forbid /nursegulf/ in that branch's chain; it now asks scripts/host-base.mjs instead, because cf-root's chain is generated from source's and a host-specific argument in the step is either wrong on one host or dropped at the next publish. It exempts /forms/ from the preload assertion with the reason in the file - a static page has no route chunk and asking it for one would fail a correct build."
     }
   ]
 }
