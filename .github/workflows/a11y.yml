@@ -22,6 +22,12 @@
 # the work is split `--slice 0/2` and `--slice 1/2`, each writing its own page files, and a merge
 # step reads them back into one summary. That is why a11y/ carries part files as well as a whole.
 name: accessibility
+# THIS FILE IS MIRRORED, AND A ONE-SIDED EDIT IS A RED ON THE NEXT PUSH. check-workflow-mirror
+# refuses a tree whose copies of a workflow differ, because a push event runs the pushed ref's copy
+# and a schedule event runs the default branch's - so a guard added to one of them does not run from
+# the other. On 23 December the covering-run dispatch was added here alone; the red landed on the
+# push that followed, not on the change, and the publisher's CI gate then had no green head to key
+# on. Land a change here on source AND main in the same push, main first.
 on:
   push:
     branches: [source]
