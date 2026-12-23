@@ -794,8 +794,13 @@ fi
 # The rule it enforces: the live copy of a publisher is a cache, not the source. A file that lives only
 # in /downloads is reported with its hash so a change to it is at least visible in the log; a file the
 # repo also has must MATCH, and if it does not, nothing is built and nothing is pushed.
+# The carry is the third member: it decides which copy of a collector's file a publish commits, and on
+# 23 December a copy of it that lived only in /downloads resolved a feed to the repository root while
+# the host served public/, so a publish reported "already identical" over a file nobody served. A
+# script that decides what a publish commits belongs in the set this preflight refuses to run stale.
 for pair in "deploy/publishers/publish-cfroot.sh:/downloads/publish-cfroot.sh" \
-            "deploy/publishers/deploy-publish.sh:/downloads/nightly/deploy-publish.sh"; do
+            "deploy/publishers/deploy-publish.sh:/downloads/nightly/deploy-publish.sh" \
+            "deploy/publishers/carry-collector-owned.sh:/downloads/carry-collector-owned.sh"; do
   repo_rel=${pair%%:*}
   live=${pair##*:}
   want=$(git -C "${SRC_TREE:-/downloads/pub}" show "HEAD:$repo_rel" 2>/dev/null | sha256sum | cut -d' ' -f1)

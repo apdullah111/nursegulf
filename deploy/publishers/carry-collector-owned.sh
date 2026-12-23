@@ -112,9 +112,18 @@ while IFS= read -r raw; do
     echo "  $entry: not in $REF, as written or under public/ - left alone"
     continue
   fi
-  # resolve in the tree
-  if [ -e "$TREE/$entry" ]; then dst="$TREE/$entry"; dpath=$entry
-  elif [ -e "$TREE/public/$entry" ]; then dst="$TREE/public/$entry"; dpath="public/$entry"
+  # resolve in the tree. THE SERVED COPY IS THE ONE UNDER public/ WHEN THE TREE HAS ONE (23 December
+  # 2026). cf-root keeps two copies of a feed: the one at the repository root, which is what this
+  # script used to write, and the one under public/, which is what pages.dev actually serves. With
+  # courses/index.json both existed, so the carry kept main's bytes at the root while the served copy
+  # stayed a generation behind - 397,935 bytes against main's 401,677 - and the publish could not
+  # correct it either, because the collector exclude list turns the ownership row into an rsync
+  # --exclude=courses/ that skips the whole directory. One feed, two paths, and neither writer owned
+  # the served one; the carry then reported it "already identical" because it was comparing the copy
+  # nobody serves. So public/ wins when it holds the path, and the root is the fallback for a tree
+  # that serves from its root.
+  if [ -e "$TREE/public/$entry" ]; then dst="$TREE/public/$entry"; dpath="public/$entry"
+  elif [ -e "$TREE/$entry" ]; then dst="$TREE/$entry"; dpath=$entry
   else dst="$TREE/$spath"; dpath=$spath
   fi
   note=""
