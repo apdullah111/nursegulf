@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-23T01:56:40.017Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-23T01:59:26.682Z
 
 Pages audited: **258** (failed to load: 0)
 
