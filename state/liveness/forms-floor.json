@@ -1,28 +1,12 @@
 {
  "job": "forms-floor",
- "phase": "decided",
- "checked_at": "2026-12-23T04:26:10Z",
- "last_success": "2026-12-23T04:26:10Z",
- "collector_last_success": "2026-12-23T00:34:34Z",
- "decision": "inside-cadence",
+ "phase": "evaluating",
+ "started_at": "2026-12-23T04:54:17Z",
+ "checked_at": "2026-12-23T04:54:17Z",
+ "decision": "stale-unattempted",
  "probe_note": "",
- "blind": false,
- "blind_reason": "",
- "age_minutes": 231,
- "cadence_minutes": 300,
- "retry_minutes": 30,
- "runs_in_flight": "0",
- "attempts_since_success": 0,
- "last_attempt": {
-  "id": "",
-  "created_at": "",
-  "status": "",
-  "conclusion": "",
-  "age_minutes": 0,
-  "url": ""
- },
- "dispatched": false,
- "started_by": "none",
- "run_id": "",
- "run_url": ""
+ "age_minutes": 259,
+ "cadence_minutes": 240,
+ "last_success": null,
+ "collector_last_success": "2026-12-23T00:34:34Z"
 }
