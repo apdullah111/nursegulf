@@ -125,6 +125,13 @@ Every transition is appended to `log.jsonl` and the last 24 appear on the page u
   tree rather than about the gate. This is the third time this week that state, not content, defeated a
   gate: a stale ref, a cached tab, a frozen manifest.
 
+- **What to check first when a gate refuses.** Before reading the gate as wrong, check three things in
+  this order: is the tree the gate read the tree you meant (a stale ref, a carry fed by a stale fetch)?
+  is the file a file (a symlink pointing at itself reads as a directory to `ls -l`)? is the value one
+  this run wrote or one a previous run left behind (a frozen manifest, a cached copy)? Both blockers on
+  the night of 22-23 December were state rather than content, and the gate was right both times. The
+  cost of learning it again is a publish window, which is what this list is for.
+
 ## Publishing
 
     git pull --rebase origin main
