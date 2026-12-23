@@ -496,6 +496,13 @@ echo "     collector-owned paths committed because they carry main's bytes:${_ca
 # on its own - it only refuses paths ownership.txt knows about.
 for _f in forms/manifest.json; do
   if [ -n "$(git -C "$RT" status --porcelain -- "$_f" 2>/dev/null)" ]; then
+    # With the ownership row back (23 December) this path is a carry! entry, and the loop above has
+    # already placed main's bytes in the tree after the build. Those bytes are the collector's, so
+    # they are the ones to commit; restoring the branch's older copy over them is the 15 December bug.
+    if is_carry_copy "$_f"; then
+      echo "     $_f: the build rewrote it, but main's bytes are in the tree - the collector's copy is committed, not the rewrite" >> "$LOG"
+      continue
+    fi
     _was=$(git -C "$RT" hash-object "$RT/$_f" 2>/dev/null || echo unreadable)
     if git -C "$RT" checkout -- "$_f" 2>>"$LOG"; then
       echo "     $_f: collector-owned, the build rewrote it ($_was -> $(git -C "$RT" hash-object "$RT/$_f" 2>/dev/null)); the branch's copy is committed, not the rewrite" >> "$LOG"
