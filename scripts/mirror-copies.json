@@ -291,6 +291,15 @@
       "sha256": "f4bd7e1669c719ef6ea0222595cd6e50e52b579461d4b35c5a59060b41318d2e",
       "authoritative": "main",
       "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the build configuration",
+      "paths": [
+        "vite.config.ts"
+      ],
+      "sha256": "db0f0d28667b25b3837e8a1c39fb1c2a74e385b21ce3e794026fc36d26de0c10",
+      "authoritative": "source",
+      "authoritative_why": "source is where the build is configured and where CI builds; cf-root is a full source tree that Cloudflare runs build:site on, so its copy of this file is what decides how pages.dev is built. On 23 December the route-chunk preload depended on build.manifest being set here, the change reached source and never reached cf-root, and pages.dev quietly built without a manifest and fell back to no preload while its build-id named the new source - a change complete where it was written and incomplete where it was carried to. A build-config change that is not pinned here is a change that silently applies to one host."
     }
   ]
 }
