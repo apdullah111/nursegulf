@@ -302,6 +302,18 @@ echo "runs_in_flight: $inflight"
 echo "attempts_since_success: $attempts"
 [ -n "$prev_id" ] && echo "last_attempt: $prev_id $prev_created status=$prev_status conclusion=$prev_conclusion (${prev_age}m old)"
 echo "decision: $decision"
+# WHAT THIS RUN IS ABOUT TO DO, BEFORE IT DOES IT (23 December 2026). The line above says what the
+# floor concluded; it does not say whether this run will act on it, so a reader who greps for
+# "decision" cannot tell a read from a dispatch - which is how this floor came to dispatch twice in
+# one minute on 23 December, on a second run made only to read the first one's output. The intent is
+# printed here, before any side effect, and DRY_RUN=1 decides without starting anything.
+if [ "${dispatch:-false}" = "true" ]; then
+  if [ "${DRY_RUN:-0}" = "1" ]; then
+    echo "would act: this run would start liveness.yml - DRY_RUN=1, so nothing was started"
+  else
+    echo "acting: this run will start liveness.yml - DRY_RUN=1 decides without starting anything"
+  fi
+fi
 [ -n "${probe_note:-}" ] && echo "note: $probe_note"
 # WHERE AN IN-FLIGHT HOLD IS RECORDED, and why it is not on main. main's ruling, 21 December 2026: the
 # no-stamp-while-running rule exists because a push can reject a collector's own run, and that risk is
