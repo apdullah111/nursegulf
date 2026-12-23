@@ -270,7 +270,7 @@
       "paths": [
         "scripts/dispatch-forms-floor.sh"
       ],
-      "sha256": "939002642e2821902b6c1f09f3b56d9311c312e5ec86644d0ed37ee977c76087",
+      "sha256": "8a895c1852bae5e4b5d15ecebbfc7860cf1eb43e09e808b01cf482058d3dd077",
       "authoritative": "main",
       "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
     },
