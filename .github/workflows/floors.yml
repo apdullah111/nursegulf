@@ -121,3 +121,25 @@ jobs:
         run: |
           git fetch -q origin main && git rebase -q origin/main || true
           bash scripts/dispatch-liveness-floor.sh check
+
+      # The fourth floor, added 23 December 2026, and the first one that watches a feed rather than a
+      # collector's own stamp. feeds-refresh.yml's cron is 29 */5 * * *, and measured from the Actions
+      # API the gaps between its scheduled fires since 18 December were 5.8, 9.9, 7.7, 6.2, 10.3, 8.0,
+      # 6.3, 13.8, 6.4, 10.6 and 8.1 hours - two fires a day against 4.8 slots. The feed stayed fresh
+      # through that only because pushes kept arriving: across 118 intervals between successful
+      # scholarships sweeps from 17 to 23 December the median was 0.72 hours and the longest 5.42. A
+      # night with no pushes has nothing behind it but the cron, so this step starts the sweep when the
+      # feed's own stamp passes 600 minutes - 1.8x the longest interval ever recorded, and below the
+      # 720-minute bound the liveness gate calls LATE, so the floor acts before the gate has to speak.
+      # One stale episode produces one dispatch: after one, it waits 240 minutes or until the feed
+      # moves. It stamps state/liveness/scholarships-floor.json on every settled decision, quiet ones
+      # included, so a floor finding no work is separable from a floor that never ran.
+      - name: scholarships feed floor
+        env:
+          REPO: ${{ github.workspace }}
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+          API: https://api.github.com/repos/${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin main && git rebase -q origin/main || true
+          bash scripts/dispatch-scholarships-floor.sh check
