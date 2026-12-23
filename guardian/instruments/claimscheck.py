@@ -48,15 +48,32 @@ def get(url):
 
 
 def forms_rows(html):
-    """Document rows carry class fg-row fg-ok. A row is mirrored when it links a PDF on our origin."""
+    """Document rows carry class fg-row fg-ok, or fg-row fg-changed for a copy held back.
+
+    A row is mirrored when it links a PDF on our origin. A changed row is a document the page
+    still counts and still shows, with its copy deliberately down until the publisher's new file
+    survives a sweep: it has no link of ours, so it is not mirrored, and it is still a row.
+
+    COUNTING ONLY fg-ok IS HOW THIS CHECK CRIED WOLF ON 23 DECEMBER 2026. The forms sweep
+    quarantined one document (Nurse Form 2F, file changed at the publisher), the page rendered it
+    as fg-changed with "Our copy is down until the new version is confirmed", the counter went on
+    saying 46 documents, and this instrument counted 45 rows and called the page contradictory on
+    both hosts. The page was right and the counter was right; the selector was wrong. A page that
+    shows a withheld row is doing the honest thing, and the check must count it.
+    """
     out = []
     for chunk in html.split('class="fg-row')[1:]:
-        if not chunk.startswith(' fg-ok'):
+        kind = None
+        if chunk.startswith(' fg-ok'):
+            kind = 'ok'
+        elif chunk.startswith(' fg-changed'):
+            kind = 'changed'
+        if kind is None:
             continue
         links = re.findall(r'href="([^"]+\.pdf)"', chunk)
         own = [l for l in links if '/documents/files/' in l or '/forms/files/' in l]
         text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', chunk))
-        out.append({'title': text[:60].strip(), 'mirrored': bool(own)})
+        out.append({'title': text[:60].strip(), 'mirrored': bool(own), 'kind': kind})
     return out
 
 
@@ -81,6 +98,7 @@ def check(host, base, path, parser):
     rows = parser(html)
     mirrored = sum(1 for r in rows if r['mirrored'])
     not_mirrored = len(rows) - mirrored
+    withheld = sum(1 for r in rows if r.get('kind') == 'changed')
     claims = [c for c in CLAIMS if c in plain]
     qualified = any(q in plain for q in QUALIFIERS)
     m = COUNTER.search(plain)
@@ -102,8 +120,8 @@ def check(host, base, path, parser):
         problems.append("counter says %d open on the publisher's site, %d rows are not mirrored"
                         % (counter['open_on_publisher'], not_mirrored))
     return {'host': host, 'path': path, 'status': st, 'rows': len(rows), 'mirrored': mirrored,
-            'not_mirrored': not_mirrored, 'claims': claims, 'qualified': qualified,
-            'counter': counter,
+            'not_mirrored': not_mirrored, 'withheld': withheld, 'claims': claims,
+            'qualified': qualified, 'counter': counter,
             'verdict': 'CONTRADICTS' if problems else 'CONSISTENT', 'problems': problems}
 
 
@@ -117,8 +135,10 @@ def main():
             print('  NOT-RUN %-10s %-12s status %s' % (r['host'], r['path'], r['status']))
             bad = 3
             continue
-        print('  %-11s %-10s %-12s rows %d, served here %d, not %d, counter %s'
-              % (r['verdict'], r['host'], r['path'], r['rows'], r['mirrored'], r['not_mirrored'], r['counter']))
+        print('  %-11s %-10s %-12s rows %d, served here %d, not %d%s, counter %s'
+              % (r['verdict'], r['host'], r['path'], r['rows'], r['mirrored'], r['not_mirrored'],
+                 ' (%d withheld, copy down)' % r['withheld'] if r.get('withheld') else '',
+                 r['counter']))
         for p in r['problems']:
             print('      - %s' % p)
         if r['verdict'] == 'CONTRADICTS' and bad != 3:
