@@ -74,7 +74,14 @@ if [ "${_left:-0}" -ne 0 ]; then
 fi
 
 echo "cycle: 3/4 fetch, and cut $BRANCH from origin/source"
-if ! git -C "$TREE" fetch -q origin source main; then
+# THE REFSPECS ARE NAMED, because this tree's remote.origin.fetch carries ONE refspec - source - so a
+# plain `git fetch origin main` updates FETCH_HEAD and leaves refs/remotes/origin/main where it was. The
+# first real run of this script found that the hard way: the build's mirror-copies gate compared the tree
+# against a main ref an hour stale and refused, reporting a content disagreement that was really a ref
+# that had not moved. Name both refs, so what the build reads from main is main.
+if ! git -C "$TREE" fetch -q origin \
+     "+refs/heads/source:refs/remotes/origin/source" \
+     "+refs/heads/main:refs/remotes/origin/main"; then
   echo "STOPPED at step 3: the fetch failed. The tree is at the commit; nothing was built." >&2
   exit 1
 fi
