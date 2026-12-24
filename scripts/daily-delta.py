@@ -53,7 +53,7 @@ def rows_of(doc, path):
         for k, v in doc.items():
             if isinstance(v, list) and v and isinstance(v[0], dict) and 'id' in v[0]:
                 return {r['id']: r for r in v if isinstance(r, dict) and 'id' in r}, k
-        return {}, None
+        return None, None          # a shape this script cannot count; never an empty set
     return {r['id']: r for r in doc.get(key) or [] if isinstance(r, dict) and 'id' in r}, key
 
 
@@ -102,6 +102,13 @@ def main():
             bad += 1
             continue
         cur, key = rows_of(current, path)
+        if cur is None:
+            # THE SAME RULE AS A MISSING BASELINE: an unknown is not a zero. jobs/index.json nests its
+            # postings inside countries[] rather than a flat list, and reporting that as "0 rows" would
+            # read as "nothing changed" when nothing was counted at all.
+            lines.append('daily %s: this feed keeps its rows in a shape this script does not count, so no '
+                         'added or removed is reported. This is not zero.' % path)
+            continue
 
         sha, iso, why = commit_before(a.repo, path, when)
         base, base_label, fell_back = None, None, None
