@@ -76,6 +76,24 @@ And the four minutes was the wrong cost to weigh. The movers changed data the pr
 their own text, so the build WAS stale both times and the refusals were the build catching up, not
 overhead. Nothing was wasted.
 
+## The cap (main, 24 December, after the third refusal)
+
+Three refusals tonight - 17:45, 19:43, 21:43 - each reconciled, retried and published clean within
+minutes. That is a race, not a lock, so the frozen ref is NOT the default: shipping one routinely would
+put the pages a feed behind on normal nights.
+
+What is now the rule: cap the retries at three consecutive refusals in one publish cycle. If a fourth
+attempt would be refused, publish against the sha the run started from instead - the dist is already
+built from it, so there is no rebuild - and log it in words that cannot be missed:
+
+    PUBLISHED AGAINST THE START SHA: three consecutive attempts were refused by a mover on main.
+    The pages will state the previous feed's counts until the next publish, because the build was
+    made before <sha>. This is deliberate, not a fault.
+
+Normal nights never reach the cap and behave exactly as they do now. A pathological night completes
+instead of hanging, and the line above means the next reader knows the site is deliberately one feed
+behind rather than discovering it.
+
 ## The durable improvement, if it ever gets built
 
 `reaches_output` per entry in `deploy/build-inputs.json`: baked into the HTML or the bundle, versus
