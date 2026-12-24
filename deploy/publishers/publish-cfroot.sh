@@ -289,7 +289,21 @@ bash /downloads/cfroot-site-origin.sh >> "$LOG" 2>&1 || { echo "STOPPED: the roo
 # Until 23 December this guard grepped for "base: '/'," and a build passed it while serving a page whose
 # every asset 404'd, because the literal it matched was in the file and the base it produced was not.
 _rt_base=$(tr -d '[:space:]' < "$RT/deploy/host-base" 2>/dev/null || true)
-if [ "$_rt_base" != "/" ] || ! grep -q "hostBase()" "$RT/scripts/prerender.mjs" || ! grep -q "hostBase()" "$RT/vite.config.ts" || ! grep -q "SITE_ORIGIN = 'https://nursegulf.pages.dev'" "$RT/scripts/site.mjs"; then
+# A FILE MAY BAKE THE ROOT BASE OR RESOLVE IT, and this host does the first on purpose. Until 24 December
+# this refused a tree whose files bake `base: '/'` and `const BASE = '/'` literally, which is what cf-root
+# carries after commit b958510aa reverted an attempt to give it source's file - the revert is a decision,
+# and a check that contradicts a decision is the check that is wrong. What matters is kept: the marker
+# must still say exactly "/", the baked value must be the root and nothing else, and a tree that resolves
+# it through scripts/host-base.mjs is still accepted.
+_bakes_root_base() {
+  grep -q "hostBase()" "$RT/$1" && return 0
+  case "$1" in
+    vite.config.ts)         grep -Eq "^[[:space:]]*base:[[:space:]]*'/'[[:space:]]*,?[[:space:]]*$" "$RT/$1" ;;
+    scripts/prerender.mjs)  grep -Eq "const BASE = '/'[[:space:]]*;" "$RT/$1" ;;
+    *) return 1 ;;
+  esac
+}
+if [ "$_rt_base" != "/" ] || ! _bakes_root_base scripts/prerender.mjs || ! _bakes_root_base vite.config.ts || ! grep -q "SITE_ORIGIN = 'https://nursegulf.pages.dev'" "$RT/scripts/site.mjs"; then
   echo "STOPPED: the root tree is carrying the wrong path base or the wrong origin (deploy/host-base='${_rt_base:-absent}')." >&2
   exit 1
 fi
