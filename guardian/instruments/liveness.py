@@ -158,6 +158,16 @@ def cron_minutes(spec):
             if gaps and gaps[0] == gaps[-1]:
                 return gaps[0]
         return None
+    if hour.count(',') and minute.isdigit() and fields[2] == '*':
+        # '29 1,6,11,16,21 * * *' is every five hours, and it is how feeds-refresh.yml is written. The
+        # cron is readable and regular; it is just not one of the */N shapes above, and returning None
+        # for it made the line below say "cron unreadable" about a file anybody can read.
+        hours = [int(x) for x in hour.split(',') if x.strip().isdigit()]
+        if len(hours) > 1:
+            gaps = sorted(b - a for a, b in zip(hours, hours[1:]))
+            if gaps and gaps[0] == gaps[-1]:
+                return gaps[0] * 60
+        return None
     if hour.isdigit() and minute.isdigit() and fields[2] == '*':
         return 1440
     return None
@@ -212,7 +222,8 @@ def delivery(runs, now, interval):
 
 
 def evaluate(jobs, records, crons, now, state, self_max=SELF_MAX_MINUTES,
-             runs=None, run_bounds=None):
+             runs=None, run_bounds=None,
+             cron_specs=None):
     """Pure: rows in, (lines, exit_code) out. jobs is a list of dicts from the registry; records maps
     job name to its parsed record (or None); crons maps workflow to its interval in minutes (or None
     when unreadable); runs maps workflow to its API run list (or None when the API could not be
@@ -225,7 +236,12 @@ def evaluate(jobs, records, crons, now, state, self_max=SELF_MAX_MINUTES,
         cadence = job.get('cadence_minutes')
         stale = job.get('stale_after_minutes')
         if wf and wf.endswith('.yml') and crons.get(wf) is None:
-            lines.append('%-34s NOT-RUN  cron unreadable for %s' % (name, wf))
+            spec = (cron_specs or {}).get(wf)
+            if spec:
+                lines.append('%-34s NOT-RUN  %s runs cron %r, which is readable; its interval is not one '
+                             'number this tool can reduce, so no slot count is offered' % (name, wf, spec))
+            else:
+                lines.append('%-34s NOT-RUN  no cron found in %s' % (name, wf))
             exit_code = 3
             continue
         interval = crons.get(wf) if wf and wf.endswith('.yml') else None
@@ -576,13 +592,14 @@ def main(argv):
     listing = run(['git', '-C', REPO, 'ls-tree', '--name-only', 'origin/%s' % BRANCH, RECORD_DIR]).stdout
     names = [n.split('/')[-1][:-5] for n in listing.split() if n.endswith('.json')
              and n.split('/')[-1] not in ('registry.json',)]
-    records, crons = {}, {}
+    records, crons, cron_specs = {}, {}, {}
     for job in jobs:
         wf = job.get('workflow')
         if wf and wf.endswith('.yml') and wf not in crons:
             text = read_text(REPO, 'origin/%s' % BRANCH, '.github/workflows/%s' % wf)
             found = workflow_cron(text)
             crons[wf] = cron_minutes(found[0]) if found else None
+            cron_specs[wf] = found[0] if found else None
     for name in names:
         text = read_text(REPO, 'origin/%s' % BRANCH, RECORD_DIR + name + '.json')
         try:
@@ -594,6 +611,7 @@ def main(argv):
             text = read_text(REPO, 'origin/%s' % BRANCH, '.github/workflows/%s' % name)
             found = workflow_cron(text)
             crons[name] = cron_minutes(found[0]) if found else None
+            cron_specs[name] = found[0] if found else None
     # What GitHub actually started, for every workflow this table depends on. One request per
     # workflow; an unauthenticated read is 60 an hour and a half-hourly cycle spends 12.
     watched = sorted({j.get('workflow') for j in jobs if (j.get('workflow') or '').endswith('.yml')}
@@ -635,7 +653,8 @@ def main(argv):
         state = {}
     print('liveness: origin/%s %s verified against ls-remote, read %s'
           % (BRANCH, ref[:8], now.strftime('%Y-%m-%dT%H:%M:%SZ')))
-    lines, code = evaluate(jobs, records, crons, now, state, runs=runs, run_bounds=run_bounds)
+    lines, code = evaluate(jobs, records, crons, now, state, runs=runs, run_bounds=run_bounds,
+                        cron_specs=cron_specs)
     for line in lines:
         print('  ' + line)
     json.dump({'last_run': now.strftime('%Y-%m-%dT%H:%M:%SZ')}, open(STATE, 'w'))
