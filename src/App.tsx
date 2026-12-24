@@ -1,4 +1,5 @@
 import { prerenderedBodyFor } from './prerenderedBody';
+import { PrerenderedRouteBody } from './prerenderedRouteBody';
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PhotoWall } from './photos';
 import { PHOTO_WALL } from './generated/photo-wall';
@@ -571,55 +572,6 @@ class RouteBoundary extends React.Component<{ children: any; keep?: string }, { 
 /* A boundary catches what its children throw, never what it throws itself: the route has to be a
    component below the boundary, not a call the boundary makes in its own render. */
 const RouteBody = ({ render }: { render: () => any }) => render();
-
-/* The prerendered body of the page the reader actually loaded, shown while that route's chunk
-   loads. It only matches the path it was captured for, so an in-app navigation shows nothing rather
-   than the previous page's body, and it unmounts the moment the real component commits - no
-   duplicate content, no second heading.
-
-   WIDENED FROM CREDITS ALONE ON 21 DECEMBER 2026. Every prerendered route with a lazy chunk had the
-   same gap: the page was on screen, the entry hydrated, and <main> went empty until the chunk
-   landed. Measured on a throttled 390: /plan/ 2,695 ms, /pathways/ 2,367 ms, /documents/ 1,206 ms.
-   The gap existed because this fallback answered only for credits.
-
-   HELD, NOT STUCK. The body is the page the server sent, so its controls have no handlers behind
-   them until the route commits. After HELD_LIMIT the body is made inert - no clicks, no focus - and
-   a line above it says the page is still loading, with a way to retry. A chunk that never arrives
-   must not leave a reader clicking a dead page. */
-const HELD_LIMIT = 12000;
-function PrerenderedRouteBody({ name }: { name: string }) {
-  const html = prerenderedBodyFor(window.location.pathname);
-  const [late, setLate] = useState(false);
-  const held = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    if (!html) return undefined;
-    const t = window.setTimeout(() => setLate(true), HELD_LIMIT);
-    return () => window.clearTimeout(t);
-  }, [html]);
-  useEffect(() => {
-    const el = held.current;
-    if (!el) return;
-    if (late) el.setAttribute('inert', '');
-    else el.removeAttribute('inert');
-  }, [late]);
-  if (!html) return null;
-  return (
-    <>
-      {late && (
-        <div
-          role="status"
-          style={{ position: 'relative', zIndex: 2, margin: '0 0 14px', padding: '12px 14px', borderRadius: 12, background: '#0b1a19', border: '1px solid rgba(45,212,191,.28)', color: '#e6f6f3', font: '15px/1.55 "Inter Variable",system-ui,sans-serif' }}
-        >
-          <b style={{ display: 'block', marginBottom: 4 }}>This page could not finish loading</b>
-          The text below came with the page, but its controls are not live. That is usually a weak
-          connection rather than anything wrong with the site.{' '}
-          <a href="" style={{ color: '#2dd4bf', fontWeight: 700 }}>Try again</a>
-        </div>
-      )}
-      <div ref={held} dangerouslySetInnerHTML={{ __html: html }} />
-    </>
-  );
-}
 
 export function App() {
   // the landing's counts are written into the HTML at build time: the first paint has them
@@ -1397,7 +1349,7 @@ export function App() {
             <SignInEntry />
           </div>
         </header>
-        <main className="wrap" key={route.name + (route.arg || '')}><Suspense fallback={<PrerenderedRouteBody name={route.name} />}><RouteBoundary keep={route.name === 'credits' ? prerenderedBodyFor(window.location.pathname) : ''}><RouteBody render={body} /></RouteBoundary></Suspense>
+        <main className="wrap" key={route.name + (route.arg || '')}><Suspense fallback={<PrerenderedRouteBody />}><RouteBoundary keep={route.name === 'credits' ? prerenderedBodyFor(window.location.pathname) : ''}><RouteBody render={body} /></RouteBoundary></Suspense>
         </main>
         {/* the simulator is a place, not a page: the bar would sit between the patient and
             his drugs on a phone, so it steps aside there. The sticky site header, and the
