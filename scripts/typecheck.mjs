@@ -6,11 +6,15 @@
  * shape and the build stays green. That is how an unimported constant shipped once: the app threw
  * on /practice/ at runtime and the build had passed.
  *
- * The tree already carries 35 pre-existing errors (missing vite/client types, css side-effect
- * imports, a duplicate identifier in Sim.tsx, a few real ones). Fixing them all is a separate job,
- * so this compares against scripts/tsc-baseline.txt and fails only on errors that are not in it.
- * The baseline is a floor, not an excuse: shrink it, never grow it. `node scripts/typecheck.mjs
- * --write-baseline` re-records it, and that should be a deliberate act with a reason in the commit.
+ * THIS TREE TYPECHECKS CLEAN. The baseline file exists so a known error can be recorded deliberately
+ * rather than by loosening the gate, and it is EMPTY on source, main and cf-root as of 24 December
+ * 2026. It was empty before that too, but for the wrong reason: it had been written by a run in which
+ * TypeScript never executed, and the header here still claimed 35 pre-existing errors that no longer
+ * existed. An empty baseline is the better state; the sentence claiming 35 was the defect.
+ *
+ * So: the gate fails on any type error, `node scripts/typecheck.mjs --write-baseline` records the
+ * current errors as known, and that should be a deliberate act with a reason in the commit. Shrink
+ * the baseline, never grow it, and do not grow it to make a red run green.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -19,9 +23,40 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const BASELINE = path.join(ROOT, 'scripts', 'tsc-baseline.txt');
 
+/* THE PROJECT'S OWN CHECKER, NOT WHATEVER npx FINDS (24 December 2026). `npx --no-install tsc` was
+   measured finding a tsc in a worktree with no node_modules at all - a global or cached one - so this
+   gate could report on a toolchain the build does not use. That is the same defect as the guard below,
+   one layer down: a check measuring something other than the thing it claims to measure. The checker
+   is resolved from this tree's own node_modules and from nowhere else. Absent means the gate did not
+   run, and says so, even when some other tsc is sitting on the PATH waiting to answer. */
+const TSC_CANDIDATES = ['node_modules/typescript/bin/tsc', 'node_modules/.bin/tsc'];
+const tscPath = TSC_CANDIDATES.map((p) => path.join(ROOT, p)).find((p) => fs.existsSync(p));
+if (!tscPath) {
+  console.error('typecheck: THE CHECKER DID NOT RUN - this tree has no TypeScript in node_modules.');
+  console.error(`  looked for ${TSC_CANDIDATES.join(' and ')} under ${ROOT}`);
+  console.error('  npx is deliberately not used: it can find a tsc that is not the one this build uses,');
+  console.error('  and a gate that passes on a stranger\'s toolchain is not a gate.');
+  console.error('  Nothing was checked, so this is not a clean tree. Install the dependencies and run it again.');
+  process.exit(1);
+}
+
+/* Run the file itself, so a checker that is a native binary and a checker that is a JavaScript file
+   with a shebang are both run the way their author intended. If the file cannot be executed at all -
+   no shebang, no exec bit - run it through node rather than reporting a failure that is about the
+   launcher and not about the types. */
+const runChecker = () => {
+  const opts = { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] };
+  try {
+    return execFileSync(tscPath, ['--noEmit'], opts);
+  } catch (e) {
+    if (e.status === null || e.status === undefined) return execFileSync(process.execPath, [tscPath, '--noEmit'], opts);
+    throw e;
+  }
+};
+
 let raw = '';
 try {
-  raw = execFileSync('npx', ['--no-install', 'tsc', '--noEmit'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  raw = runChecker();
 } catch (e) {
   raw = `${e.stdout || ''}${e.stderr || ''}`;
   /* WHY THIS BRANCH EXISTS (24 Dec 2026). tsc exits non-zero for exactly one reason this script
@@ -33,8 +68,8 @@ try {
      the build on a type error. A gate that is green when the checker is absent is worse than no
      gate, because everything downstream trusts it. */
   if (!/error TS\d+/.test(raw)) {
-    console.error('typecheck: THE CHECKER DID NOT RUN - `npx --no-install tsc --noEmit` failed without reporting a single type error.');
-    console.error(`  exit status ${e.status === undefined ? 'none' : e.status}, signal ${e.signal || 'none'}`);
+    console.error('typecheck: THE CHECKER DID NOT RUN - the project\'s tsc failed without reporting a single type error.');
+    console.error(`  ran ${path.relative(ROOT, tscPath)}: exit status ${e.status === undefined ? 'none' : e.status}, signal ${e.signal || 'none'}`);
     const said = raw.trim();
     if (said) console.error('  it said: ' + said.split('\n').slice(0, 6).join('\n           '));
     console.error('  Nothing was checked, so this is not a clean tree. Install the dependencies and run it again.');
