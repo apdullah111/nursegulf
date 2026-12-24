@@ -283,11 +283,27 @@ def chs():
     for loc in re.findall(r'<loc>([^<]+)</loc>',sm):
         mm=re.search(r'-(\d+)-jobs--',loc)
         if mm: m[mm.group(1)]=loc
+    # The sitemap is where a CHS row gets its public URL, not where it is declared closed. It is
+    # regenerated on its own schedule, so a requisition the ORC API still returns can be missing
+    # from it while its page is live - 20 such rows were dropped on 2026-12-24 as "source did not
+    # return it" and every one checked still answered with its own title. Keep the last known URL
+    # for those instead of dropping the row; a sitemap gap is not a closure (2026-12-24).
+    # The map is kept on its own and only ever grows: a requisition keeps the last URL it was
+    # seen under, so a sitemap that regenerates late cannot take a live posting out of the feed.
+    prev={}
+    mp=os.path.join(CACHE,'chs_urls.json')
+    try:
+        prev=json.load(open(mp))
+    except Exception:
+        prev={}
+    prev.update(m)
+    try: json.dump(prev,open(mp,'w'))
+    except Exception: pass
     out=[]
     for r in rows:
         rid=re.search(r'/job/(\d+)$',r['url'] or '')
         if not rid: continue
-        u=m.get(rid.group(1))
+        u=m.get(rid.group(1)) or prev.get(rid.group(1))
         if not u: continue
         r['url']=u; out.append(r)
     return out
