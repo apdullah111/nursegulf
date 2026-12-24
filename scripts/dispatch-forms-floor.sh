@@ -289,7 +289,16 @@ if [ "$has_runs" != "yes" ]; then
   # API no longer has a decision word of its own: the record picks inside-cadence or a dispatch, and
   # the note says the API could not be read. Still bounded to one blind dispatch per BLIND_MIN, so a
   # dark API cannot become a run storm.
-  if [ "$age_min" -gt "$CADENCE_MIN" ] && blind_dispatch_allowed; then
+  #
+  # THE BLIND THRESHOLD IS TWO PERIODS, main's ruling 24 December 2026. One period overdue used to be
+  # enough to dispatch without being able to see the run list, and on 23 December the API hit its
+  # unauthenticated rate limit with this floor 26m overdue, so it dispatched blind while a sweep may
+  # already have been running - the one state a blind dispatch cannot tell from "nothing started". A
+  # readable pass is now at most one floor interval away, so waiting is nearly free; the blind dispatch
+  # is kept for when waiting has already cost a full extra period and the missed sweep is the bigger
+  # risk. BLIND_AFTER_MIN overrides it for a test.
+  blind_after_min=${BLIND_AFTER_MIN:-$(( CADENCE_MIN * 2 ))}
+  if [ "$age_min" -gt "$blind_after_min" ] && blind_dispatch_allowed; then
     decision=stale-blind
     dispatch=true
     blind=true
@@ -303,7 +312,11 @@ if [ "$has_runs" != "yes" ]; then
     # note says which of the two situations it was in. A green run must never be a blind run.
     decision=probe-unreadable
     if [ "$age_min" -gt "$CADENCE_MIN" ]; then
-      api_note="probe unreadable: overdue by $(( age_min - CADENCE_MIN ))m, and a blind dispatch inside the last ${BLIND_MIN}m was withheld - this floor could not see the run list, so it did not dispatch"
+      if [ "$age_min" -gt "$blind_after_min" ]; then
+        api_note="probe unreadable: overdue by $(( age_min - CADENCE_MIN ))m, past the ${blind_after_min}m blind threshold, and a blind dispatch inside the last ${BLIND_MIN}m was withheld - this floor could not see the run list, so it did not dispatch"
+      else
+        api_note="probe unreadable: overdue by $(( age_min - CADENCE_MIN ))m but inside the ${blind_after_min}m blind threshold, so this floor waited for a readable pass rather than dispatch blind - it could not see the run list"
+      fi
     else
       api_note="probe unreadable: the record is ${age_min}m old, inside the ${CADENCE_MIN}m cadence, but the run list could not be read - nothing was dispatched"
     fi
@@ -488,7 +501,7 @@ started_by=none
 if [ "$dispatch" = "true" ]; then
   line="dispatched $(date -Iseconds) by forms floor ($decision), last success $last, ${age_min}m old"
   if [ "$blind" = "true" ]; then
-    line="BLIND dispatch $(date -Iseconds) by forms floor: the API was unreadable, so this floor did not know whether a run was already in flight; last completed probe $last, ${age_min}m old, past cadence ${CADENCE_MIN}m plus ${BLIND_MIN}m"
+    line="BLIND dispatch $(date -Iseconds) by forms floor: the API was unreadable, so this floor did not know whether a run was already in flight; last completed probe $last, ${age_min}m old, past the ${blind_after_min}m blind threshold (two periods)"
     blind_reason="api unreadable; age ${age_min}m past cadence ${CADENCE_MIN}m, dispatched without confirming no run was in flight"
   fi
   if [ "$DRY_RUN" = "1" ]; then

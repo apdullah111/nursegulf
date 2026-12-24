@@ -1407,6 +1407,31 @@ prerender_pin_preflight() {
 # <<< prerender-pin-preflight
 prerender_pin_preflight
 
+# ---- PREFLIGHT: has main moved under this build? ---------------------------------------------------
+# THE GAP THE TWO PHASES LEAVE. Phase one below pushes everything that is not HTML - build-id.json, the
+# asset chunks, and every non-HTML data file - and its safety argument is that "the pages still name the
+# previous build's chunks, which are still in the tree, so nothing a reader can load is broken by this
+# commit". That is true for the entry chunk and false for the data. On 24 December a CV gate refused
+# between the two phases and github.io was left serving a page that loads the previous bundle beside a
+# bank/index.json declaring 1,663 gulf items while that bundle held 1,657: a candidate saw a count six
+# higher than the bank could serve.
+#
+# The cause is that a build is a snapshot of main and the collectors do not stop while it runs. The build
+# reads main's collector files and derives served files from them; if main moves after that, the tree
+# holds a generation main has already left. So the inputs the build DERIVES FROM are compared against
+# main by bytes, here, before anything is staged or pushed - and a moved input is a rebuild, not a push.
+# This compares the TREE against main rather than the build against main, which is the distinction that
+# let 24 December's publish report "already identical" about files the host would never serve.
+if [ -f "$SRC_TREE/scripts/check-publish-inputs.mjs" ]; then
+  if ! node "$SRC_TREE/scripts/check-publish-inputs.mjs" --tree "$SRC_TREE" --main "$MAIN_SHA"; then
+    echo "STOPPED: main moved after this build started, so the files derived from it are one generation behind. Rebuild and publish again. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+else
+  echo "STOPPED: scripts/check-publish-inputs.mjs is not in $SRC_TREE, so whether main moved under this build cannot be answered." >&2
+  exit 1
+fi
+
 git add -A
 
 # Phase one: everything that is not HTML. The pages still name the previous build's chunks, which

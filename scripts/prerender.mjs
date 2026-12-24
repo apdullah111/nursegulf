@@ -11,6 +11,7 @@ import { ROUTES, APP_ROUTES_WITH_CONTENT, EXCLUDED_FROM_SITEMAP, sitemapPaths } 
 import { checkCoverage } from './coverage.mjs';
 import { SITE_URL, ORG_ID, WEBSITE_ID, PERSON_ID } from './site.mjs';
 import { SITE_GRAPH, graphJson } from './site-graph.mjs';
+import { hostBase } from './host-base.mjs';
 
 /* The founder line and the address, read from the one file the app reads too. They were typed into
    three writers and had drifted, so the prerender said "Founder & CEO" while the app said
@@ -43,7 +44,11 @@ const PRACTICE_CREDITS = JSON.parse(fs.readFileSync('src/credits-practice.json',
    nodes, so the last one built is kept here rather than duplicated. */
 let SITE_GRAPH_OUT = null;
 
-const BASE = '/'; // the build-time path base (vite.config.ts); the public address lives in scripts/site.mjs
+/* The build-time path base, resolved exactly as vite.config.ts resolves it. One definition, because a
+   base typed into two files is a base that goes wrong in one of them, and the prerenderer is where a
+   wrong base multiplies across every route rather than showing up on one page. The public address is
+   a different thing and lives in scripts/site.mjs. */
+const BASE = hostBase();
 const DIST = 'dist';
 
 /* prerender is not idempotent: a second run on the same dist takes the previous run's landing page

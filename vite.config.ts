@@ -7,6 +7,7 @@ export default defineConfig({
   base: '/',
   plugins: [react()],
   build: {
+    manifest: true,
     rollupOptions: {
       output: {
         /* React changes far less often than anything of ours, and it was the largest single thing in

@@ -56,7 +56,7 @@
       "paths": [
         "package.json"
       ],
-      "sha256": "81587ca52f5ee9d9589b5942365162f7c458f404581771de3f701e48462f8adc",
+      "sha256": "6acac1f000bb9e6c7aa077d4f136be6920fca88dbef20a02272d091c208b24c4",
       "authoritative": "source",
       "authoritative_why": "source is the tree CI builds and the tree the publish builds from; main is the served output tree and nothing runs its package.json, so main's copy is a stale description of a build that never happens."
     },
@@ -83,9 +83,9 @@
       "paths": [
         ".github/workflows/feeds-refresh.yml"
       ],
-      "sha256": "688611139cc0eda9c20d63fae78ee904273ef572be344c1d9a96c9c95c05d9cc",
+      "sha256": "9f5919c5221a858764145f6249ef365a01398c68e2fdd366c4c680f8acbe3c62",
       "authoritative": "main",
-      "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line. Re-pinned 20 December 2026 to the bytes both copies carry after the events and scholarships carry retry landed (main 58af99069, source b64b60ea2): the pin was not updated in that change, so build-and-smoke went red at 04:48:55Z on a byte comparison of two identical files and no publish since could find a green build."
+      "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line. Re-pinned 20 December 2026 to the bytes both copies carry after the events and scholarships carry retry landed (main 58af99069, source b64b60ea2): the pin was not updated in that change, so build-and-smoke went red at 04:48:55Z on a byte comparison of two identical files and no publish since could find a green build. Re-pinned 24 December 2026 to the bytes both copies carry (main 373772aab, source bc0f06992): the cron phase moved so nothing sweeps between midnight and the 03:00 Cairo refresh, and each job gained a daily-delta step. The pin was not updated in that change and the gate caught it within the hour - which is the gate working, not a defect in it."
     },
     {
       "name": "the forms recheck workflow",
@@ -270,7 +270,7 @@
       "paths": [
         "scripts/dispatch-forms-floor.sh"
       ],
-      "sha256": "939002642e2821902b6c1f09f3b56d9311c312e5ec86644d0ed37ee977c76087",
+      "sha256": "8a895c1852bae5e4b5d15ecebbfc7860cf1eb43e09e808b01cf482058d3dd077",
       "authoritative": "main",
       "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
     },
@@ -291,6 +291,15 @@
       "sha256": "f4bd7e1669c719ef6ea0222595cd6e50e52b579461d4b35c5a59060b41318d2e",
       "authoritative": "main",
       "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+    },
+    {
+      "name": "the daily delta",
+      "paths": [
+        "scripts/daily-delta.py"
+      ],
+      "sha256": "bffa21da4ef5e99c931b8342fa6c177f1833e45e7974bfb51fd01ebb6f56f05c",
+      "authoritative": "main",
+      "authoritative_why": "main is the copy that EXECUTES: feeds-refresh.yml checks out ref: main and runs this file from that checkout, so the daily number is computed by main's copy. It reads the feed as it stood twenty-four hours earlier out of main's own history, which is why main is authoritative rather than merely newer. Added 24 December 2026 with the change itself, in the same commit as the bytes it pins. Re-pinned 24 December 2026 (04:24 Cairo) when the script gained one rule: a feed whose rows it cannot count is reported as uncountable, never as zero. jobs/index.json nests its postings inside countries[] and the first version printed '0 rows then, 0 now' for it - the exact failure main's instruction forbids."
     }
   ]
 }
