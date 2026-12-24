@@ -280,6 +280,26 @@ fi
 # every check have to run again on what will actually be pushed. Three attempts, then stop loudly.
 push_main() {
   what=$1
+  # THE TIP CHECK, AND WHY IT EXISTS (24 December 2026). Everything above compares this tree against
+  # MAIN_SHA - the tip read when the carry began. Between that read and this push, main can move: on
+  # 24 December a lane rebuilt twice in nine minutes while a publish was in flight, so a carry that was
+  # correct when it was computed was stale when it was pushed. What caught it was the push itself being
+  # rejected, which threw the whole run away and printed "the assets push was rejected on attempt 1 of 3"
+  # - a line that reads as a push problem rather than as main having moved, and cost seven minutes.
+  # So the tip is re-read here, immediately before the push, and a moved main is refused by name. The
+  # rejection path below STAYS: a push can be rejected for reasons other than main moving, and rebuilding
+  # from scratch is still the right answer then. This pre-empts it, it does not replace it.
+  if ! git fetch -q "$URL" main; then
+    echo "STOPPED: could not re-read main before the $what push, so whether main moved cannot be answered. Nothing pushed." >&2
+    return 1
+  fi
+  now_tip=$(git rev-parse FETCH_HEAD 2>/dev/null)
+  if [ -n "${MAIN_SHA:-}" ] && [ -n "$now_tip" ] && [ "$now_tip" != "$MAIN_SHA" ]; then
+    echo "STOPPED: main moved between the check and the $what push: ${MAIN_SHA:0:9} -> ${now_tip:0:9}. These paths changed on main after this build read it, so the tree is a generation behind them:" >&2
+    git diff --name-only "$MAIN_SHA" "$now_tip" 2>/dev/null | head -25 | sed 's/^/  /' >&2
+    echo "  Nothing pushed. Rebuild from the current main and publish again." >&2
+    return 1
+  fi
   if git push "$URL" HEAD:main; then return 0; fi
   if [ "$ATTEMPT" -ge 3 ]; then
     echo "STOPPED: the $what push was rejected on attempt $ATTEMPT of 3 and main keeps moving." >&2
@@ -1296,7 +1316,7 @@ for p in $BOT_PATHS; do
       echo "     $p: the bytes differ (build ${osha} ${obytes} B stamped ${ostamp}, main ${tsha} ${tbytes} B stamped ${tstamp}) - the build is newer, keeping it"
       ;;
     no-direction)
-      echo "     $p: THE BYTES DIFFER AND THE STAMPS DO NOT SAY WHICH IS NEWER (build ${osha} ${obytes} B stamped ${ostamp}, main ${tsha} ${tbytes} B stamped ${tstamp}) - taking main's, a publish cannot undo a collector. This pair wants a look: a collector file whose content and stamp disagree."
+      echo "     $p: THE BYTES DIFFER AND THE STAMPS DO NOT SAY WHICH IS NEWER (tree ${osha} ${obytes} B stamped ${ostamp}, main ${tsha} ${tbytes} B stamped ${tstamp}) - taking main's, a publish cannot undo a collector. This pair wants a look: a collector file whose content and stamp disagree."
       git checkout -q "$MAIN_SHA" -- "$p" || { echo "STOPPED: could not take $p from main. Nothing committed, nothing pushed." >&2; exit 1; }
       subs=$((subs + 1)); taken_names="$taken_names $p"
       nodir=$((nodir + 1))
