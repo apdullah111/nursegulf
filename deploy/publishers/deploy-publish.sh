@@ -294,13 +294,22 @@ push_main() {
     return 1
   fi
   now_tip=$(git rev-parse FETCH_HEAD 2>/dev/null)
-  if [ -n "${MAIN_SHA:-}" ] && [ -n "$now_tip" ] && [ "$now_tip" != "$MAIN_SHA" ]; then
-    echo "STOPPED: main moved between the check and the $what push: ${MAIN_SHA:0:9} -> ${now_tip:0:9}. These paths changed on main after this build read it, so the tree is a generation behind them:" >&2
-    git diff --name-only "$MAIN_SHA" "$now_tip" 2>/dev/null | head -25 | sed 's/^/  /' >&2
+  # WHAT THIS COMPARES AGAINST, AND THE BUG THE FIRST CONTROL CAUGHT (24 December 2026). The first
+  # version compared the tip with MAIN_SHA - the tip read before the carry - at every push. On a
+  # two-phase publish that is wrong by construction: the assets push moves main itself, so the pages
+  # push then found main "moved" and refused, turning every publish into a half-publish with the
+  # assets up and the HTML held back. That is exactly what the control produced on its first run.
+  # EXPECT_TIP exists for that: it starts as MAIN_SHA and becomes this run's own tip after each
+  # successful push, so the question asked at every push is "has anyone OTHER than this publish moved
+  # main", which is the question that matters.
+  EXPECT_TIP=${EXPECT_TIP:-${MAIN_SHA:-}}
+  if [ -n "$EXPECT_TIP" ] && [ -n "$now_tip" ] && [ "$now_tip" != "$EXPECT_TIP" ]; then
+    echo "STOPPED: main moved between the check and the $what push: ${EXPECT_TIP:0:9} -> ${now_tip:0:9}. These paths changed on main after this build read it, so the tree is a generation behind them:" >&2
+    git diff --name-only "${MAIN_SHA:-$EXPECT_TIP}" "$now_tip" 2>/dev/null | head -25 | sed 's/^/  /' >&2
     echo "  Nothing pushed. Rebuild from the current main and publish again." >&2
     return 1
   fi
-  if git push "$URL" HEAD:main; then return 0; fi
+  if git push "$URL" HEAD:main; then EXPECT_TIP=$(git rev-parse HEAD); return 0; fi
   if [ "$ATTEMPT" -ge 3 ]; then
     echo "STOPPED: the $what push was rejected on attempt $ATTEMPT of 3 and main keeps moving." >&2
     git log --oneline -3 >&2
