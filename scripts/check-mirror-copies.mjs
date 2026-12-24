@@ -66,6 +66,59 @@ function gitMainReader(p) {
 }
 
 /**
+ * WHAT MAIN SAYS IT IS SERVING. main's build-id.json is written by the build that produced the bytes on
+ * main, so it names the source commit those bytes came from. That is the commit whose pin file main
+ * should be carrying, and it is the only honest thing to compare main's pin file against - see the
+ * rule at the pin-file comparison below. {sha} | {absent} | {error}; never a guess.
+ */
+function gitStampReader() {
+  const got = gitMainReader('build-id.json');
+  if (got.error) return got;
+  if (got.absent) return { absent: true };
+  try {
+    const j = JSON.parse(got.buf.toString('utf8'));
+    if (!j || typeof j.source_sha !== 'string' || !/^[0-9a-f]{7,40}$/.test(j.source_sha)) {
+      return { error: `main's build-id.json carries no usable source_sha: ${got.buf.toString('utf8').slice(0, 120)}` };
+    }
+    return { sha: j.source_sha };
+  } catch (e) {
+    return { error: `main's build-id.json is not JSON: ${String(e.message).split('\n')[0]}` };
+  }
+}
+
+/** The pin file at one commit, fetched shallowly if this checkout does not have it. */
+function gitStampedPinReader(shaStr) {
+  const git = (args) => execFileSync('git', args, { maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    git(['rev-parse', '--verify', '--quiet', `${shaStr}^{commit}`]);
+  } catch {
+    try {
+      git(['fetch', '--no-tags', '--depth=1', 'origin', shaStr]);
+    } catch (e) {
+      return { error: `the stamped commit ${shaStr} is not in this checkout and fetching it failed: ${String(e.message).split('\n')[0]}` };
+    }
+  }
+  try {
+    return { buf: git(['show', `${shaStr}:${MANIFEST}`]) };
+  } catch (e) {
+    const msg = String(e.message);
+    if (/does not exist|exists on disk, but not in|Path .* does not exist/i.test(msg)) return { absent: true };
+    return { error: `could not read ${shaStr}:${MANIFEST}: ${msg.split('\n')[0]}` };
+  }
+}
+
+/** Is the stamped commit one this branch could have produced? {yes} | {no} | {unknown, why}. */
+function gitIsAncestor(shaStr) {
+  try {
+    execFileSync('git', ['merge-base', '--is-ancestor', shaStr, 'HEAD'], { stdio: ['ignore', 'pipe', 'pipe'] });
+    return { yes: true };
+  } catch (e) {
+    if (e.status === 1) return { yes: false };
+    return { unknown: String(e.stderr || e.message).split('\n')[0] || 'git could not answer' };
+  }
+}
+
+/**
  * THE SET IS DERIVED FROM WHAT THE WORKFLOWS EXECUTE, not from a list somebody remembers to update.
  * Every script a workflow that checks out `ref: main` runs, that also exists on main, must be named in
  * this file: the workflow runs main's copy from main's checkout and never carries scripts back, so a
@@ -105,7 +158,7 @@ const dirMainReader = (dir) => (p) => {
  * Run the check. Returns {bad, lines}. `mainReader` returns {buf} | {absent} | {error} for a path.
  * `useMainCheck` false is the pre-change rule.
  */
-export function run({ manifest = MANIFEST, root = '.', mainReader = gitMainReader, useMainCheck = true, label = MANIFEST }) {
+export function run({ manifest = MANIFEST, root = '.', mainReader = gitMainReader, useMainCheck = true, label = MANIFEST, stampReader = gitStampReader, stampedPinReader = gitStampedPinReader, isAncestor = gitIsAncestor }) {
   const lines = [];
   const say = (s) => lines.push(s);
   let bad = 0;
@@ -211,7 +264,23 @@ export function run({ manifest = MANIFEST, root = '.', mainReader = gitMainReade
      itself - a pin inside the pinned file is circular, and would either always pass or always fail
      depending on which side it read. So the gate compares its own two copies by name. Until 22
      December the two branches' copies had drifted apart in five pins and two entry names, and the
-     guard that refuses drift had been drifting; nothing could see it because no entry names it. */
+     guard that refuses drift had been drifting; nothing could see it because no entry names it.
+
+     THE RULE, AND WHY IT IS NOT "tip must equal main" (24 December 2026). The first version compared
+     this tree's tip to main, and that comparison cannot be satisfied in the normal case: a pin change
+     is authored on source and reaches main in the next publish, so between the two there is always a
+     window where tip and main differ. In that window the gate refused, the gate runs inside
+     build:site, and the build that would have closed the window could not run. The circle was in the
+     comparison. So:
+
+       main's copy of the pin file must equal the pin file at the source commit main's own
+       build-id.json names.
+
+     Equal means main is consistent with the build it says it serves, and any difference from this
+     tree's tip is a pin change awaiting publication: a note, not a refusal. Not equal means main
+     holds a pin file belonging to a build it does not claim to serve - genuine drift, and the gate
+     refuses as it always did. "Cannot tell" is never "agree": an unreadable or absent stamp, a stamp
+     whose commit cannot be read, and a stamp this branch could not have produced are all failures. */
   if (useMainCheck) {
     const mine = fs.readFileSync(path.join(root, manifest));
     const theirs = mainReader(manifest);
@@ -222,14 +291,48 @@ export function run({ manifest = MANIFEST, root = '.', mainReader = gitMainReade
     } else if (theirs.absent) {
       say(`mirror-copies: FAIL ${label} itself: main holds no copy, so the branches do not agree on what is pinned`);
       bad++;
-    } else if (sha(theirs.buf) !== sha(mine)) {
-      say(`mirror-copies: FAIL ${label} itself: the two branches' copies of the pin file differ`);
-      say(`  this tree sha256 ${sha(mine)}`);
-      say(`  main      sha256 ${sha(theirs.buf)}`);
-      say('  a file cannot pin itself, so this comparison is made by the gate; make the two copies identical.');
-      bad++;
-    } else {
+    } else if (sha(theirs.buf) === sha(mine)) {
       say(`mirror-copies: ok ${label} itself (identical on both branches at ${sha(mine).slice(0, 12)}; compared by the gate because a file cannot pin itself)`);
+    } else {
+      const mainSha = sha(theirs.buf);
+      say(`mirror-copies: note ${label} itself differs from this tree (this tree ${sha(mine).slice(0, 12)}, main ${mainSha.slice(0, 12)}); main's copy is judged against the source commit main says it serves`);
+      const stamp = stampReader();
+      if (stamp.error) {
+        say(`mirror-copies: FAIL ${label} itself: cannot read main's build-id.json, so the pin file main should carry cannot be known`);
+        say(`  ${stamp.error}`);
+        bad++;
+      } else if (stamp.absent) {
+        say(`mirror-copies: FAIL ${label} itself: main holds no build-id.json, so the pin file it should be carrying cannot be known`);
+        bad++;
+      } else {
+        const anc = isAncestor(stamp.sha);
+        const got = stampedPinReader(stamp.sha);
+        if (anc.yes === false) {
+          say(`mirror-copies: FAIL ${label} itself: main serves a build of ${stamp.sha.slice(0, 9)}, which is not an ancestor of this tree's HEAD`);
+          say("  main is serving a build this branch cannot produce; that is not an unpublished pin change and it is not this gate's to accept.");
+          bad++;
+        } else if (anc.unknown) {
+          say(`mirror-copies: note ancestry of ${stamp.sha.slice(0, 9)} could not be established (${anc.unknown}); the hash comparison below stands on its own`);
+        }
+        if (anc.yes !== false) {
+          if (got.error) {
+            say(`mirror-copies: FAIL ${label} itself: main's build-id.json names ${stamp.sha.slice(0, 9)} and its pin file could not be read`);
+            say(`  ${got.error}`);
+            bad++;
+          } else if (got.absent) {
+            say(`mirror-copies: FAIL ${label} itself: main's build-id.json names ${stamp.sha.slice(0, 9)}, which holds no pin file`);
+            bad++;
+          } else if (sha(got.buf) !== mainSha) {
+            say(`mirror-copies: FAIL ${label} itself: main holds a pin file that does not belong to the build it says it serves`);
+            say(`  main's pin file                sha256 ${mainSha}`);
+            say(`  the pin file at ${stamp.sha.slice(0, 9)}   sha256 ${sha(got.buf)}`);
+            say('  that is drift, not an unpublished pin change: main must carry the pin file of the commit its build-id names.');
+            bad++;
+          } else {
+            say(`mirror-copies: ok ${label} itself: main carries the pin file of the source commit it serves (${stamp.sha.slice(0, 9)}); the difference from this tree is a pin change awaiting publication - a note, not a refusal`);
+          }
+        }
+      }
     }
   }
 
@@ -325,11 +428,40 @@ function selfTest() {
   const src = run({ manifest: 'scripts/mirror-copies.json', root: srcOnly, mainReader: dirMainReader(srcMain) });
   check('a source-authoritative pair does not need main', src.bad === 0, src.bad === 0 ? '' : src.lines.join(' | '));
 
-  // 6. THE PIN FILE ITSELF: two branches whose copies differ must be refused by name, because no entry
-  //    inside the file can cover the file. This is the case that went unseen until 22 December.
-  const pinDiff = run({ manifest: 'scripts/mirror-copies.json', root: tree, mainReader: dirMainReader(mainPinDiffers) });
-  const names = pinDiff.lines.some((l) => l.includes('copies of the pin file differ'));
-  check('the two branches\' copies of the pin file are compared by the gate', pinDiff.bad > 0 && names, pinDiff.bad > 0 ? '' : pinDiff.lines.join(' | '));
+  // 6. THE PIN FILE ITSELF: no entry inside the file can cover the file, so the gate compares it by name.
+  //    From 24 December the comparison is against the pin file at the source commit main's build-id.json
+  //    names, not against this tree's tip - see the rule in run(). Six cases, and the two that matter
+  //    most are 6c (an unpublished pin change is a NOTE) and 6d (real drift is still REFUSED).
+  const stampAbsent = () => ({ absent: true });
+  const stampErr = () => ({ error: 'no build-id.json on main' });
+  const stamp = (s) => () => ({ sha: s });
+  const pinAt = (body) => () => ({ buf: body });
+  const ancYes = () => ({ yes: true });
+  const ancNo = () => ({ yes: false });
+  const base = { manifest: 'scripts/mirror-copies.json', root: tree, mainReader: dirMainReader(mainPinDiffers) };
+
+  const noStamp = run({ ...base, stampReader: stampAbsent, isAncestor: ancYes });
+  check('a differing pin file with no build-id.json on main is refused', noStamp.bad > 0 && noStamp.lines.some((l) => l.includes('holds no build-id.json')), noStamp.bad > 0 ? '' : noStamp.lines.join(' | '));
+
+  const badStamp = run({ ...base, stampReader: stampErr, isAncestor: ancYes });
+  check('an unreadable build-id.json on main is refused', badStamp.bad > 0 && badStamp.lines.some((l) => l.includes("cannot read main's build-id.json")), badStamp.bad > 0 ? '' : badStamp.lines.join(' | '));
+
+  const unpublished = run({ ...base, stampReader: stamp('a792b8a11'), stampedPinReader: pinAt(PIN + '\n'), isAncestor: ancYes });
+  const notes = unpublished.lines.some((l) => l.includes('pin change awaiting publication'));
+  const visible = unpublished.lines.some((l) => l.includes('differs from this tree'));
+  check('an unpublished pin change is a note, not a refusal, and is still printed', unpublished.bad === 0 && notes && visible, unpublished.bad === 0 ? (notes ? '' : 'no note') : unpublished.lines.join(' | '));
+
+  const drift = run({ ...base, stampReader: stamp('a792b8a11'), stampedPinReader: pinAt(PIN), isAncestor: ancYes });
+  check('main holding a pin file that is not the one its build names is refused', drift.bad > 0 && drift.lines.some((l) => l.includes('does not belong to the build it says it serves')), drift.bad > 0 ? '' : drift.lines.join(' | '));
+
+  const noPin = run({ ...base, stampReader: stamp('a792b8a11'), stampedPinReader: () => ({ absent: true }), isAncestor: ancYes });
+  check('a stamped commit that holds no pin file is refused', noPin.bad > 0 && noPin.lines.some((l) => l.includes('which holds no pin file')), noPin.bad > 0 ? '' : noPin.lines.join(' | '));
+
+  const alien = run({ ...base, stampReader: stamp('deadbeef1'), stampedPinReader: pinAt(PIN + '\n'), isAncestor: ancNo });
+  check('a stamp this branch could not have produced is refused', alien.bad > 0 && alien.lines.some((l) => l.includes('not an ancestor of this tree')), alien.bad > 0 ? '' : alien.lines.join(' | '));
+
+  const unreadable = run({ ...base, stampReader: stamp('a792b8a11'), stampedPinReader: () => ({ error: 'could not read a792b8a11:scripts/mirror-copies.json' }), isAncestor: ancYes });
+  check('a stamped commit whose pin file cannot be read is refused', unreadable.bad > 0 && unreadable.lines.some((l) => l.includes('its pin file could not be read')), unreadable.bad > 0 ? '' : unreadable.lines.join(' | '));
 
   // 7. THE DERIVED SET: a workflow that checks out main and runs an unpinned script must be refused.
   const derTree = mk('tree-derived', {
