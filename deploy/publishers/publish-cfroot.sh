@@ -166,7 +166,12 @@ excludes_for() {
       printf '%s\n' "${COLLECTOR_EXCLUDES[@]}" ;;
   esac
 }
-for d in public src scripts docs deploy; do
+# tests/ is here because the build now reads it: build:site runs scripts/cv/check-cases.mjs, which
+# reads tests/cv-cases/. Until 24 December 2026 nothing on cf-root read tests/, so leaving it out of
+# this sync was invisible - and the first publish that wired the suite into the chain failed the root
+# build with the stale expectation file cf-root had been carrying, while src/cv/parse.ts arrived
+# because src/ is synced. A directory the build reads has to be a directory the build tree receives.
+for d in public src scripts docs deploy tests; do
   [ -d "$PUB/$d" ] || continue
   _ex=()
   while IFS= read -r _line; do [ -n "$_line" ] && _ex+=("$_line"); done < <(excludes_for "$d")
