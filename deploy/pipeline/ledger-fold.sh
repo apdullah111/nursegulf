@@ -24,7 +24,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 [ -n "$SERVED" ] && [ -f "$SERVED" ] || { echo "ledger-fold: no served rows file at '${SERVED:-}'" >&2; exit 2; }
-[ -d "$WORKTREE/.git" ] || { echo "ledger-fold: $WORKTREE is not a git worktree" >&2; exit 2; }
+git -C "$WORKTREE" rev-parse --git-dir >/dev/null 2>&1 || { echo "ledger-fold: $WORKTREE is not a git worktree" >&2; exit 2; }
 LEDGER="$WORKTREE/guardian/deploy-ledger.jsonl"
 [ -f "$LEDGER" ] || { echo "ledger-fold: no ledger at $LEDGER" >&2; exit 2; }
 
