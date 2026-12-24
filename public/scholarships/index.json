@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T19:56:55+00:00",
+  "generated_at": "2026-12-24T20:35:22+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -44,7 +44,7 @@
       "window_quote": "Applications for 2027-2028 Chevening Scholarships are now closed.",
       "window_source": "https://www.chevening.org/scholarship/egypt/",
       "window_checked": "2026-12-15",
-      "unread_misses": 68
+      "unread_misses": 69
     },
     {
       "id": "commonwealth-masters-gb",
@@ -271,14 +271,14 @@
       "last_checked": "2026-12-24",
       "deadline_source": "https://www.studyinkorea.go.kr/graduate/plan/scholarship.do",
       "deadline_quote": "Application Period : February - March",
-      "check_status": "unreachable",
+      "check_status": "verified",
       "stage": "bachelor",
       "stage_quote": "Level of Education: Must have graduated a Bachelor’s or Master’s degree.",
       "stage_source": "https://www.studyinkorea.go.kr/graduate/plan/scholarship.do",
       "stage_state": "stated",
       "stage_checked": "2026-12-08",
       "quote_misses": 0,
-      "check_note": "URLError",
+      "check_note": "",
       "link_state": "live",
       "link_checked": "2026-12-24",
       "link_dead_url": null,
@@ -293,7 +293,7 @@
       "min_grade_source": "https://www.studyinkorea.go.kr/graduate/plan/scholarship.do",
       "bar_checked": "2026-12-15",
       "window_state": "dates_not_verified",
-      "unread_misses": 2
+      "unread_misses": 0
     },
     {
       "id": "si-sweden",
@@ -630,7 +630,7 @@
       "window_quote": "Semester One 2027 8 December 2026",
       "window_source": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-nursing-mnurs.html",
       "window_checked": "2026-12-15",
-      "unread_misses": 68
+      "unread_misses": 69
     },
     {
       "id": "jhu-msn-us",
@@ -673,7 +673,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 68
+      "unread_misses": 69
     },
     {
       "id": "yale-msn-us",
@@ -852,7 +852,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 68
+      "unread_misses": 69
     },
     {
       "id": "melbourne-grs-au",
@@ -896,7 +896,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 68
+      "unread_misses": 69
     },
     {
       "id": "sydney-rtp-au",
@@ -986,7 +986,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 68
+      "unread_misses": 69
     },
     {
       "id": "auckland-doc-nz",
@@ -1031,7 +1031,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 68
+      "unread_misses": 69
     },
     {
       "id": "toronto-phd-ca",
@@ -1205,7 +1205,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 68
+      "unread_misses": 69
     },
     {
       "id": "penn-phd-us",
@@ -1343,7 +1343,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 68
+      "unread_misses": 69
     },
     {
       "id": "kaust-sa",
@@ -1847,7 +1847,7 @@
       "window_quote": "The closing date for application of the Scholarship is 15 February 2026.",
       "window_source": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
       "window_checked": "2026-12-15",
-      "unread_misses": 16
+      "unread_misses": 17
     },
     {
       "id": "stipendium-hungaricum-ba-hu",
@@ -2128,28 +2128,28 @@
     }
   ],
   "sweep": {
-    "at": "2026-12-24T19:56:55+00:00",
+    "at": "2026-12-24T20:35:22+00:00",
     "entries": 44,
-    "verified": 18,
+    "verified": 19,
     "no_date": 15,
     "blocked": 6,
-    "unreachable": 3,
+    "unreachable": 2,
     "unparsed": 2,
     "date_mismatch": 0,
     "quote_missing": 0,
-    "unverified": 11,
+    "unverified": 10,
     "held_out_unfunded": 15,
     "stale": 8,
     "by": "feeds refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-24T18:52:39+00:00",
-      "verified": 19,
+      "at": "2026-12-24T19:56:55+00:00",
+      "verified": 18,
       "no_date": 15,
       "blocked": 6,
-      "unreachable": 2,
+      "unreachable": 3,
       "unparsed": 2,
-      "unverified": 10
+      "unverified": 11
     }
   },
   "written_by": "feeds-refresh.yml (refresh-scholarships job)",
