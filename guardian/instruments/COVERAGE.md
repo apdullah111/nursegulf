@@ -91,6 +91,29 @@ What it cost, measured on 24 December 2026:
   that samples it. When a reading is in doubt, measure the behaviour rather than the artefact that is
   supposed to describe it.
 
+## hostparity.py (in the repository from 24 Dec 2026)
+
+Two hosts, one product: the entry chunk after normalising its hash suffix, the item and case totals, the
+sitemap URL count, the own-origin document links, ten sampled documents fetched from both hosts, and each
+page's own sweep stamp against the liveness record.
+
+COVERS: whether the two hosts serve the same product and the same bank, and whether a page's own claim
+about its last sweep agrees with the only independent record that the collector ran.
+DOES NOT COVER: whether a page renders or says anything right, anything a page fetches after load, or
+github.io's build clock - that host's built_at is a content clock there and is reported as informational
+rather than compared.
+
+EXIT CODES: 0 every comparable field agrees; 1 a field differs, or a page disagrees with the record; 3
+NOT-RUN, which is never a verdict; 4 LAG - a page behind its record with NO publish landed since the record
+was written, the minutes named, informational. A page behind the record after a publish is exit 1, because
+then the publish failed to carry the file rather than simply not having run yet. An unreadable publish stamp
+keeps the red, because a lag nobody could classify must not inherit the word LAG.
+
+Why the distinction exists: the benign case fires several times a day, whenever a collector lands between
+publishes, and a gate that fires routinely for a benign reason is one people learn to read past - the same
+failure as a gate that stopped firing. The page's claim and the record disagreeing is still not nothing, so
+the severity does not go to zero either; it gets its own word and its own exit code.
+
 ## edgeprobe.py (rebuilt 13 Dec 12:11)
 The served edge probe from item 15 of the heartbeat. Reads the 39 retired ids from guardian/edge-population.txt (the "== STALE ON PAGES.DEV 39 ==" section, so the population is the derived anchor, not a hand list), then requests /interview/<id>/ plain and cache-busted on both hosts and buckets each id: stale = 200 plain and 404 busted on pages.dev; dead = 404 both ways. 156 requests in about 1.5s with 10 threads. Replaced the lost node check-served-probe-5b2f0a34.mjs and the lost /tmp/u-deep.txt.
 COVERS: whether pages.dev still serves a retired path, and whether github.io has purged it.
