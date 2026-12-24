@@ -1480,7 +1480,7 @@ report_unbuilt_writes() {
 # is knowable before the first push, so it is asked here, where a refusal leaves nothing behind. Phase
 # three keeps its own check because root-tree is not staged until then; this is the pre-push half, and
 # it asks it of the deploy tree and of the source tree whose package files root-tree will carry.
-for T in /downloads/ng-final "$SRC_TREE"; do
+for T in "$TREE" "$SRC_TREE"; do
   if [ ! -f "$T/package-lock.json" ]; then
     echo "STOPPED: $T has no package-lock.json, so npm ci cannot install it and Cloudflare would refuse this tree. Nothing committed, nothing pushed." >&2
     exit 1
