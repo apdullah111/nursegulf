@@ -7,6 +7,7 @@ import { writeStore, type Store } from './progress';
 import { HospitalHero } from './photos';
 import { PhotoGallery } from './gallery';
 import { setInterviewDescription } from './meta';
+import { PrerenderedRouteBody } from './prerenderedRouteBody';
 import './interview.css';
 
 /**
@@ -830,8 +831,21 @@ export const Interview = ({
 
   if (current) return <CollectionPage c={current} go={go} mode={mode} find={find} store={store} setStore={setStore} />;
 
+  /* THE PRERENDERED PAGE STAYS UNTIL THE BANK ARRIVES (24 Dec 2026). The served HTML carries the
+     whole index - header and hospital grid - and the shell shows it while this route's chunk
+     loads. The moment the chunk landed this branch replaced it with one line, "Loading the bank…",
+     so the page a reader was already reading vanished and came back only when the bank arrived:
+     measured on a throttled 390 at 1.78 s on screen, gone at 2.02 s, real page back at 5.47 s, and
+     the lede that had already been painted never became the largest paint because it was removed
+     before it could be. So the loading branch shows the same prerendered body instead. The reader
+     keeps the page it was reading, and the live render replaces it with the same markup. An in-app
+     navigation has no captured body for the new path, so that case keeps the one-line state. */
   if (state.kind === 'loading') {
-    return <div className="iv-wrap"><p className="iv-plain">Loading the bank…</p></div>;
+    return (
+      <PrerenderedRouteBody
+        fallback={<div className="iv-wrap"><p className="iv-plain">Loading the bank…</p></div>}
+      />
+    );
   }
   if (state.kind === 'missing') {
     return <div className="iv-wrap"><p className="iv-plain">The bank has not been published yet.</p></div>;
