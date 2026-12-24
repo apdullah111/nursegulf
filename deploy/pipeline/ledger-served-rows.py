@@ -159,6 +159,15 @@ for host, name in HOSTS:
 # were about the refs, not the deploy, and a reader at 18:05 would have concluded the site was broken.
 # Same shape as hostparity exiting 1 when it could not find its subject: an instrument that cannot see
 # what it measures must say so in a vocabulary that cannot be mistaken for a finding about the site.
+#
+# TWO TESTS FOR ONE QUESTION, and the difference is a property of the branches, not a preference:
+# cf-root is tested by CONTAINMENT (does this ref contain the build_commit the served build names),
+# because the build_commit is a cf-root commit and the tip is its descendant. main is tested by the
+# CLOCK, because source commits are never ancestors of main - main is the built-pages branch - so
+# containment cannot answer it there. The clock test is the weaker of the two: the ten minutes of
+# slack is a judgement about clock skew, not a measured fact, and a publish whose pages commit landed
+# more than ten minutes before the build finished would slip past it. Read the two as what they are,
+# not as equal evidence.
 def has(ref, commit):
     if not commit:
         return False
