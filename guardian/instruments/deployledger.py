@@ -209,6 +209,14 @@ for base in HOSTS:
     print('  page : sha %s %s B | tree %s | %s%s' % (
         str(page.get('page_sha256'))[:12], page.get('page_bytes'), str(page.get('tree_html_sha256'))[:12],
         page.get('page_vs_tree'), (' -> ' + rec['disagreement']) if rec.get('disagreement') else ''))
+    # RUN THIS BEFORE THE LANE'S FOLD, OR IT WILL DEDUPE AND WRITE NOTHING (24 December 2026).
+    # The key below is the same four values the deploy lane's reader puts in its served rows: written_at is
+    # deploy-source.json's stamp and entry is the chunk the page names, so a deploy the lane has already
+    # folded looks identical to one this instrument is about to write. That is not a fault in the dedupe -
+    # refusing to write a second copy of a row that is already there is the same instinct as the honest
+    # nulls - but it means the ORDER decides who writes. On 24 December the lane folded first twice and
+    # this instrument wrote nothing on either publish, while agreeing with both rows. Order for a publish:
+    # publish -> read the served rows -> run this -> commit and push its row -> then the lane's fold.
     key = (rec.get('host'), rec.get('source'), rec.get('written_at'), rec.get('entry'))
     dupe = any((e.get('host'), e.get('source'), e.get('written_at'), e.get('entry')) == key for e in existing)
     print('deployledger: %-45s source %s written %s | entry %s %s | items %s | cases %s'
