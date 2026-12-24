@@ -9,6 +9,11 @@ passes moved keys off the longest position and made it 2.65 points worse, which 
 a rule that pushes mass out of one rank and into another does not fix a defect caused by mass
 sitting in one rank.
 
+The same rule is applied to the key's POSITION, for the same reason one layer over: on 24 December a
+batch of six carried correct_index 0 six times because the writer typed the correct option first every
+time. No bank-wide check could see it (six items cannot move a percentage) and the display permutation
+hides it from a candidate, so it is refused at the batch, where a habit is still a habit.
+
 So this gate does not refuse a rank. It refuses a batch that repeats the shape - any single rank
 holding more than 40% of a batch of eight or more four-option MCQ items. An eight-item batch has to
 put roughly two keys at each rank, and it does not matter which two go where.
@@ -210,13 +215,14 @@ def main():
     print('  This gate never checks the bank. Green means this batch does not repeat the shape, NOT'
           '\n  that the bank is clean; red means this batch is refused, NOT that the site is broken.')
 
-    shapes, skipped, tied = [], 0, []
+    shapes, skipped, tied, all_mcq = [], 0, [], []
     for it in carried:
         s = shape(it)
         if not s:
             skipped += 1
             continue
         s['id'] = it.get('id')
+        all_mcq.append(s)
         if s['distinct']:
             shapes.append(s)
         else:
@@ -269,6 +275,28 @@ def main():
         ranks = collections.Counter(s['rank'] for s in shapes)
         print('  balance: %s | %d item(s), under the %d-item floor, so reported and not refused'
               % (' '.join('%d:%d' % (r, ranks[r]) for r in (1, 2, 3, 4)), len(shapes), MIN_BATCH))
+
+    # THE SAME RULE ON THE KEY'S POSITION, because the same habit makes the same shape and the rank
+    # rule cannot see it. On 24 December six items in one batch all carried correct_index 0: the writer
+    # typed the correct option first every time, six times running. Nothing in the bank showed it -
+    # over 1,502 gulf MCQs index 0 sits at 27.9% against a 25% chance rate and check-option-positions
+    # allows 30% for a four-option format - because six items cannot move a bank-wide percentage. A
+    # batch can be asked the per-batch question the rank rule already asks of length: no single index
+    # above 40% of it. The display permutation hides the source index from a candidate, which is why
+    # this is not a tell a reader can use; it is a habit, and a habit is what a gate is for.
+    if len(all_mcq) >= MIN_BATCH:
+        idx = collections.Counter(s['ci'] for s in all_mcq)
+        top_i, top_ic = idx.most_common(1)[0]
+        ishare = top_ic / len(all_mcq)
+        print('  key position: %s | worst index %d holds %d of %d (%.1f%%, limit %.0f%%)'
+              % (' '.join('%d:%d' % (i, idx[i]) for i in sorted(idx)), top_i, top_ic, len(all_mcq),
+                 100 * ishare, 100 * MAX_RANK_SHARE))
+        if ishare > MAX_RANK_SHARE and not is_repair:
+            refused = True
+            print('  REFUSE: correct_index %d holds %.1f%% of a batch of %d, over the %.0f%% limit'
+                  % (top_i, 100 * ishare, len(all_mcq), 100 * MAX_RANK_SHARE))
+            print('          a writer typing the key first every time is a habit to break at the batch,')
+            print('          not a tell to argue about, because a permutation that is ever wrong exposes it')
 
     if not args.quiet_measurement:
         report_bank(args.bank_ref, args.repo)
