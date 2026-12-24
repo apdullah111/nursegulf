@@ -624,7 +624,20 @@ fi
   #   forms/build.py               - a BUILD PROGRAM; the forms collector runs main's copy
   #   forms/RUNBOOK.md             - prose a reader opens on main; absent from dist
   #   scripts/dispatch-forms-floor.sh - the floor script that RUNS on main; absent from dist
-  CARRIED_SCRIPTS="scripts/liveness_stamp.py forms/build.py forms/RUNBOOK.md scripts/dispatch-forms-floor.sh"
+  #   scripts/mirror-copies.json   - the PIN FILE. Authored on source, read on main by the gate in
+  #                       build:site, and absent from dist, so before this entry main's copy could only
+  #                       change by a commit made on main itself. That is the circle main ruled on at
+  #                       08:55 on 24 December: a pin change made only on source could never reach
+  #                       main, and the build refused the very publish that would have closed the gap.
+  #                       Carried under three conditions, all of which this mechanism already meets:
+  #                       (1) byte-identical from origin/source, never regenerated or edited here, and
+  #                           refused when the exact bytes cannot be read - the two guards above do it;
+  #                       (2) the gate runs BEFORE the carry: check-mirror-copies.mjs is the first step
+  #                           of build:site and compares main's pin with the pin at the commit main's
+  #                           own build-id names, against main as it stands, before this publish writes
+  #                           anything - so a hand edit on main is refused rather than overwritten;
+  #                       (3) proved with the hand-edited-pin control before it is trusted.
+  CARRIED_SCRIPTS="scripts/liveness_stamp.py forms/build.py forms/RUNBOOK.md scripts/dispatch-forms-floor.sh scripts/mirror-copies.json"
   SRC_TREE=$(cd "$(dirname "$DIST")" && pwd)
   # AN EXPLICIT REFSPEC, because `git fetch <url> source` updates FETCH_HEAD and nothing else -
   # origin/source stays at whatever the tree last fetched, and the copy below reads origin/source.
