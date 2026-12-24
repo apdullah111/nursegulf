@@ -11,7 +11,7 @@ name: feeds refresh
 # So freshness follows activity rather than a clock:
 #   * every publish starts this workflow, by touching feeds-refresh.trigger on main - the publish
 #     already has a git key, so no token and no secret is involved;
-#   * this cron is the floor for quiet hours, not the mechanism: '0 */5 * * *';
+#   * this cron is the floor for quiet hours, not the mechanism: '29 1,6,11,16,21 * * *';
 #   * scripts/collector-supervisor.py keeps its overdue check as the safety net.
 #
 # Each job below is copied unchanged from the workflow that ran it before, including its own
@@ -34,7 +34,18 @@ on:
     # The two paths that do work are the publish dispatch (deploy-publish.sh writes
     # feeds-refresh.trigger as the last thing a publish does) and the supervisor's overdue check.
     # The minute is 29 rather than the other sweeps' 17 and 23 so the three never contend.
-    - cron: '29 */5 * * *'
+    #
+    # The phase is 1,6,11,16,21 UTC rather than */5, and the reason is the daily refresh. A fire at
+    # 00:29Z is 02:29 Cairo, thirty-one minutes before the 03:00 Cairo refresh, and on 24 December
+    # that is what made the daily numbers zero: the refresh measured the thirty-one minutes since
+    # that fire rather than a day. No fire now lands between midnight and the 03:00 dispatch, so the
+    # refresh is the first sweep of the day.
+    #
+    # That alone does not make the count a daily one: the last fire before the refresh is 21:29Z,
+    # 23:29 Cairo, so the window the refresh can see is three and a half hours. A genuinely daily
+    # number needs the collector to count against a day-old snapshot; that is the feeds lane's
+    # counting and it is raised with main rather than changed here.
+    - cron: '29 1,6,11,16,21 * * *'
   workflow_dispatch:
   # The publish path's entry point. It touches a file nothing else reads, so a run cannot trigger
   # itself and an ordinary commit cannot start a sweep.
