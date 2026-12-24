@@ -11,7 +11,7 @@ which is not on the deploy box; that is a gap to report, not a number to invent.
 
 Usage: ledger-served-rows.py [--repo DIR] [--main-ref REF] [--cf-ref REF]
 """
-import argparse, hashlib, json, re, subprocess, sys, time, urllib.request
+import argparse, datetime, hashlib, json, re, subprocess, sys, time, urllib.request
 
 HOSTS = [('https://nursegulf.pages.dev', 'pages.dev'),
          ('https://apdullah111.github.io/nursegulf', 'github.io')]
@@ -47,6 +47,8 @@ main_html = None
 cf_ds = None
 cf_line = git('log', '-1', '--format=%H %cI', args.cf_ref).split(' ') or ['', '']
 cf_tip, cf_tip_at = cf_line[0], (cf_line[1] if len(cf_line) > 1 else '')
+main_line = git('log', '-1', '--format=%H %cI', args.main_ref).split(' ') or ['', '']
+main_tip, main_tip_at = main_line[0], (main_line[1] if len(main_line) > 1 else '')
 try:
     main_build = json.loads(git_bytes('show', args.main_ref + ':build-id.json'))
 except Exception:
@@ -69,6 +71,7 @@ for host, name in HOSTS:
         rec['entry'] = (bi.get('entry_name') or '').split('/')[-1] or None
         rec['entry_sha'] = bi.get('entry_sha256')
         rec['built_at'] = bi.get('built_at')
+        rec['build_commit'] = bi.get('build_commit')
     except Exception as e:
         rec['source'] = rec['entry'] = rec['entry_sha'] = rec['built_at'] = None
         rec['build_id_error'] = str(e)[:80]
@@ -149,6 +152,56 @@ for host, name in HOSTS:
         rec['tree_verdict'] = 'UNREADABLE'
         rec['tree_line'] = 'could not run: %s build-id.json unreadable from this box' % args.main_ref
     rows.append(rec)
+
+# A READING MUST KNOW WHETHER ITS REFS PREDATE THE PUBLISH IT IS READING.
+# On 24 December this reader reported DIFFERS on both hosts against refs older than the publish:
+# origin/cf-root still named source 1fe7101237 and origin/main was a generation behind. Both verdicts
+# were about the refs, not the deploy, and a reader at 18:05 would have concluded the site was broken.
+# Same shape as hostparity exiting 1 when it could not find its subject: an instrument that cannot see
+# what it measures must say so in a vocabulary that cannot be mistaken for a finding about the site.
+#
+# TWO TESTS FOR ONE QUESTION, and the difference is a property of the branches, not a preference:
+# cf-root is tested by CONTAINMENT (does this ref contain the build_commit the served build names),
+# because the build_commit is a cf-root commit and the tip is its descendant. main is tested by the
+# CLOCK, because source commits are never ancestors of main - main is the built-pages branch - so
+# containment cannot answer it there. The clock test is the weaker of the two: the ten minutes of
+# slack is a judgement about clock skew, not a measured fact, and a publish whose pages commit landed
+# more than ten minutes before the build finished would slip past it. Read the two as what they are,
+# not as equal evidence.
+def has(ref, commit):
+    if not commit:
+        return False
+    return subprocess.run(['git', '-C', REPO, 'merge-base', '--is-ancestor', commit, ref],
+                          capture_output=True).returncode == 0
+
+refusals = []
+for r in rows:
+    if 'pages.dev' in (r.get('host') or ''):
+        bc = r.get('build_commit')
+        if bc and not has(args.cf_ref, bc):
+            refusals.append('%s is at %s (%s); the served build names build_commit %s (built %s), which is not in that ref'
+                            % (args.cf_ref, cf_tip[:12], cf_tip_at, bc[:12], r.get('built_at')))
+    else:
+        # main is the built-pages branch, so a source commit is never an ancestor of it: the test is
+        # the clock. The pages commit is pushed at publish time, so a main tip OLDER than the build the
+        # host serves means this ref predates the publish. Ten minutes of slack for clock skew.
+        def epoch(iso):
+            if not iso:
+                return None
+            try:
+                return datetime.datetime.fromisoformat(iso.replace('Z', '+00:00')).timestamp()
+            except Exception:
+                return None
+        mt, bt = epoch(main_tip_at), epoch(r.get('built_at'))
+        if mt is not None and bt is not None and mt < bt - 600:
+            refusals.append('%s is at %s (%s); the publish it serves was built %s, so that ref predates it'
+                            % (args.main_ref, main_tip[:12], main_tip_at, r.get('built_at')))
+if refusals:
+    print('REFUSED: this reading cannot compare what it sees with refs older than the publish.', file=sys.stderr)
+    for m in refusals:
+        print('  ' + m, file=sys.stderr)
+    print('  Fetch origin/main and origin/cf-root into %s and read again. No rows written.' % REPO, file=sys.stderr)
+    sys.exit(4)
 
 for r in rows:
     print(json.dumps(r, sort_keys=True))

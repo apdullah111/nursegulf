@@ -689,6 +689,15 @@ fi
   git fetch -q "$URL" main || { echo "STOPPED: could not fetch main. Nothing committed, nothing pushed." >&2; exit 1; }
   behind=$(git rev-list --count HEAD..FETCH_HEAD 2>/dev/null || echo 0)
   ahead=$(git rev-list --count FETCH_HEAD..HEAD 2>/dev/null || echo 0)
+  # WHAT "RECONCILE THE TREE" MEANS, so the next run does not have to guess (decided 24 December 2026).
+  # The commit that puts this tree ahead is this publisher's own un-pushed output: machine-generated,
+  # reproducible from the dist by running again, and never seen by anyone else. Setting it aside is
+  # reconciliation, not a decision about a person's work - tag it so nothing is lost, reset the tree to
+  # origin/main, run again. That is allowed.
+  # What stays a person's decision: PUSHING that commit, MERGING it, or rewriting anything already on a
+  # remote. The guard below is about those, and about a divergence a human caused. If the ahead commit
+  # is not this publisher's output - it has an author other than this script, or it touches files the
+  # dist does not produce - stop and report instead; do not reset over someone's work.
   if [ "$behind" -gt 0 ] && [ "$ahead" -gt 0 ]; then
     echo "STOPPED: the deploy tree has diverged from origin/main ($behind behind, $ahead ahead)." >&2
     echo "         Refusing to publish: a merge or a force is a person's decision, not a deploy's." >&2
