@@ -330,6 +330,10 @@ def chs():
         if not rid or rid.group(1) in seen_ids: continue
         u=r.get('url')
         if not u: continue
+        # A remembered row that is missing a field the feed prints cannot be carried: the row would
+        # reach emit half-formed and take the whole generation down (2026-12-24). Skip it and say so.
+        if not all(r.get(k) is not None for k in ('title','employer','city','country','source')):
+            print('chs_carry_skipped_incomplete',rid.group(1),file=sys.stderr); continue
         try:
             body=get(u)
         except Exception:
