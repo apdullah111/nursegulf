@@ -76,6 +76,14 @@ jobs:
         python-version: '3.12'
     - name: re-resolve every course source
       run: python3 scripts/courses_refresh.py --file courses/index.json | tee /tmp/sweep.txt
+    # THE DAILY NUMBER, not the number since the last sweep (main, 24 Dec 2026). Every sweep used to
+    # count against the copy it found, so a fire thirty-one minutes earlier made the 03:00 refresh
+    # report half an hour of change as a day - and on 24 December that number was zero. This reads the
+    # feed as it stood twenty-four hours ago out of main's own history, which at a 03:00 Cairo run is
+    # yesterday's 03:00 snapshot exactly. A missing baseline is reported as missing and falls back to
+    # the window since the previous commit, labelled as a window; it never prints a zero.
+    - name: daily delta against yesterday's 03:00 snapshot
+      run: python3 scripts/daily-delta.py --feed courses/index.json
     # The page is not this job's output. courses/index.html is a build artefact carrying hashed asset
     # names and prerendered markup that only a publish can produce for the build it serves. While this
     # job wrote it too, three publishes on 14 December stopped on the same conflict. One writer: the
@@ -161,11 +169,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0        # the daily delta reads the feed as it stood a day ago out of history
     - uses: actions/setup-python@v7
       with:
         python-version: '3.12'
     - name: Re-check every event source
       run: python3 scripts/events_recheck.py --file events/index.json
+    - name: daily delta against yesterday's 03:00 snapshot
+      run: python3 scripts/daily-delta.py --feed events/index.json
     - name: Commit the refreshed feed
       id: commit
       if: always()
@@ -222,6 +234,8 @@ jobs:
       run: python3 scholarships/refresh.py --lint
     - name: re-check every entry against the page it cites
       run: python3 scholarships/refresh.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }} | tee /tmp/sweep.txt
+    - name: daily delta against yesterday's 03:00 snapshot
+      run: python3 scripts/daily-delta.py --feed scholarships/index.json
     - name: refuse a sweep that reached almost nothing
       run: "python3 - <<'EOF'\nimport json, sys\ns = json.load(open('scholarships/index.json'))['sweep']\nprint(s)\nread = s['verified'] + s['no_date']\nif read < 12:\n    sys.exit('%d of %d entries could\
         \ be read on this sweep; nothing committed.' % (read, s['entries']))\nEOF\n"
