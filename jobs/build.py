@@ -300,12 +300,48 @@ def chs():
     try: json.dump(prev,open(mp,'w'))
     except Exception: pass
     out=[]
+    seen_ids=set()
     for r in rows:
         rid=re.search(r'/job/(\d+)$',r['url'] or '')
         if not rid: continue
         u=m.get(rid.group(1)) or prev.get(rid.group(1))
         if not u: continue
-        r['url']=u; out.append(r)
+        r['url']=u; out.append(r); seen_ids.add(rid.group(1))
+    # The ORC list is not the only authority on whether a CHS posting exists: on 2026-12-24 it
+    # returned 1,582 nursing requisitions with twenty of ours missing, while every one of those
+    # twenty pages answered 200 with its own title and an Apply control. A candidate sees the page,
+    # so when the list omits a row we already had and the page still serves it, the row is carried
+    # (owner, 2026-12-24). A page that answers 404/410, or that says the post is closed, still
+    # removes the row - this only decides the case where the list is silent and the page is not.
+    # Rows are remembered on their own, keyed by requisition id, so the record of a row survives the
+    # generation that dropped it: the API omitting a requisition must not erase the only copy of the
+    # row we would carry back when its page still answers.
+    seen_path=os.path.join(CACHE,'chs_seen.json')
+    try:
+        seen=json.load(open(seen_path))
+    except Exception:
+        seen={}
+    before=list(seen.values())
+    CLOSED=re.compile(r'no longer accepting|position (?:has been )?filled|job has (?:been )?closed|'
+                      r'this (?:posting|position) is closed|applications are closed',re.I)
+    carried=0
+    for r in before:
+        rid=re.search(r'-(\d+)-jobs--',r.get('url') or '')
+        if not rid or rid.group(1) in seen_ids: continue
+        u=r.get('url')
+        if not u: continue
+        try:
+            body=get(u)
+        except Exception:
+            continue
+        if CLOSED.search(body or ''): continue
+        out.append(r); carried+=1
+    if carried: print('chs_page_carried',carried,'row(s) the ORC list omitted while the page still serves them',file=sys.stderr)
+    for r in out:
+        rid=re.search(r'-(\d+)-jobs--',r.get('url') or '')
+        if rid: seen[rid.group(1)]=r
+    try: json.dump(seen,open(seen_path,'w'))
+    except Exception: pass
     return out
 def ucm(): return orc('fa-etnf-saasfaprod1.fa.ocs.oraclecloud.com','CX_1001','US','UCM')
 def texaschildrens(): return orc('eohh.fa.us2.oraclecloud.com','CX_1001','US',"Texas Children's")
