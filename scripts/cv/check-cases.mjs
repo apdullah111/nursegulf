@@ -7,7 +7,9 @@
  * reported but does not fail the run, so the file stays honest about what the checks still get
  * wrong instead of only listing the wins.
  *
- * Run it: node scripts/cv/check-cases.mjs        (also the last step of npm run build:site)
+ * Run it: node scripts/cv/check-cases.mjs        (also a step of npm run build:site, where a
+ *         failure stops the build - it was NOT in that chain until 24 December 2026, while this
+ *         comment claimed it was, and a red suite sat on source unnoticed for that reason)
  *         node scripts/cv/check-cases.mjs --capture   print what the evaluator says now, as JSON
  */
 import { build } from 'esbuild';
