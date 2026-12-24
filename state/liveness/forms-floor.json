@@ -1,14 +1,14 @@
 {
  "job": "forms-floor",
  "phase": "decided",
- "checked_at": "2026-12-24T23:28:43Z",
- "last_success": "2026-12-24T23:28:43Z",
- "collector_last_success": "2026-12-24T18:58:12Z",
- "decision": "trigger-in-flight",
+ "checked_at": "2026-12-24T23:56:55Z",
+ "last_success": "2026-12-24T23:56:55Z",
+ "collector_last_success": "2026-12-24T23:28:35Z",
+ "decision": "inside-cadence",
  "probe_note": "",
  "blind": false,
  "blind_reason": "",
- "age_minutes": 270,
+ "age_minutes": 28,
  "cadence_minutes": 240,
  "retry_minutes": 30,
  "runs_in_flight": "0",
@@ -23,6 +23,6 @@
  },
  "dispatched": false,
  "started_by": "none",
- "run_id": "",
- "run_url": ""
+ "run_id": "51689959699",
+ "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/51689959699"
 }
