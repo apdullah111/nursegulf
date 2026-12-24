@@ -30,6 +30,22 @@
 # courses; the collector writes source instead." A row here would take that ownership back, so its
 # absence is the rule, not an omission. Read that before adding one.
 #
+# THE INTERVIEW SECTION WAS UNDECLARED (24 December). Nothing in this file named the three files the
+# interview section is made of, so a publish's direction for the whole section was unstated - and the
+# case that found it proved a route can be added without any check having an opinion: a hospital card
+# merged into public/interview/bank.json and its key added to scripts/route-meta.json put a page in the
+# sitemap (258 -> 259 paths) while check-ownership exited 0 over 56 rows that mentioned none of them.
+# SOURCE OWNS ALL THREE. They are authored on source and written by the build there (merge-directory
+# writes the bank and the route meta, merge-directory-collections writes the credits record); the
+# publish carries the built copies. main has NO copy of any of the three - the copies that exist are
+# source and cf-root, and on 24 December they were byte-identical (bank 85cb9c4b1b, route meta
+# 214c22ae06, credits 9b05596e19). So the carry declared here is a statement of ownership first: the
+# half of it that acts on main has nothing to act on today, which is the forms/manifest.json lesson of
+# 23 December, and the reason it is written down rather than left silent is that silence is what let a
+# route arrive unowned. If main ever gains a copy, this row becomes a real carry with no edit.
+public/interview/bank.json             source  carry
+scripts/route-meta.json                source  carry
+public/credits/assets.json             source  carry
 courses/index.json                     main    carry?,protect
 events/index.json                      main    carry?,protect
 scholarships/index.json                main    carry?,protect
