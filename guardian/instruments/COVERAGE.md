@@ -8,6 +8,15 @@ Every instrument is run against the served build, never against a local ref. Eve
 carries the entry bundle and the minute it was read. Profile, unless the instrument says otherwise:
 390x844, DPR 2, cold cache, 4x CPU, 1.6 Mbps, 150 ms RTT.
 
+## Which copy this is, and which one to patch
+
+This file exists twice and the two copies are not the same file. The copy in this repository - this
+one - is a table of instruments. `guardian/instruments/COVERAGE.md` on the `guardian` branch is longer
+and carries rule sections this one does not. A patch cut against one does not apply to the other: on
+24 December 2026 a patch cut against the guardian copy (pre-image blob 8e784d6c, 169 lines) was
+refused here, where the file is blob 852b93d2 at 74 lines. Patch the copy you mean, and say which in
+the patch's own message.
+
 ## Site and deploy
 
 | instrument | proves | does not cover |
@@ -57,6 +66,30 @@ carries the entry bundle and the minute it was read. Profile, unless the instrum
   entry can pass while the retained-entry half never ran.
 - An instrument that has not been validated against a case seen with the eyes is not quoted as a
   population.
+
+## A host serves a build, not a branch
+
+github.io serves the BUILT artifacts the publish carried, not main's src tree, so main's src can
+diverge from what a host serves - and on 24 December 2026 it did: main at f6450b09a carried no
+`src/prerenderedRouteBody.tsx` while the host served the built change. Every question of the form
+"is X on main" therefore has two answers and they can differ: main's tree, and main's build. Say which
+one is meant. main's src is not the source of truth for what a host serves; the served build is.
+
+COVERS: nothing on its own. It is a rule for reading every other instrument's output.
+DOES NOT COVER: how far main's src can drift before someone reading it to understand the live site is
+misled. That is open, and it belongs to the publish lane.
+
+What it cost, measured on 24 December 2026:
+
+- A branch reading is not a host reading. Two lanes reached opposite conclusions and both were right
+  about different questions: "main does not carry the patch", true of main's tree, and "github.io
+  serves it", true of the built artifacts.
+- A stamp is not the behaviour. github.io's `build-id.json` named source `3d58eb8a` from 07:53:50Z
+  while the host still served the previous HTML, because the publish was killed between its asset and
+  pages phases and completed at 08:22Z.
+- The decisive test is the behaviour on the served bytes - the page a reader loads, the instrument
+  that samples it. When a reading is in doubt, measure the behaviour rather than the artefact that is
+  supposed to describe it.
 
 ## edgeprobe.py (rebuilt 13 Dec 12:11)
 The served edge probe from item 15 of the heartbeat. Reads the 39 retired ids from guardian/edge-population.txt (the "== STALE ON PAGES.DEV 39 ==" section, so the population is the derived anchor, not a hand list), then requests /interview/<id>/ plain and cache-busted on both hosts and buckets each id: stale = 200 plain and 404 busted on pages.dev; dead = 404 both ways. 156 requests in about 1.5s with 10 threads. Replaced the lost node check-served-probe-5b2f0a34.mjs and the lost /tmp/u-deep.txt.
