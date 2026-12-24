@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-24T09:00:14.350Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-24T09:21:05.858Z
 
 Pages audited: **129** (failed to load: 0)
 
@@ -23,13 +23,13 @@ Pages audited: **129** (failed to load: 0)
 - **https://nursegulf.pages.dev/interview/taiba-hospital/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/royale-hayat-hospital/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/baheya/** — score 0 — 
-- **https://nursegulf.pages.dev/documents/** — score 0 — 
 - **https://nursegulf.pages.dev/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/dar-al-fouad/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/al-nas/** — score 0 — 
+- **https://nursegulf.pages.dev/interview/dar-al-fouad/** — score 0 — 
+- **https://nursegulf.pages.dev/documents/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/general/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/khoula-hospital/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/nizwa-hospital/** — score 0 — 
+- **https://nursegulf.pages.dev/interview/khoula-hospital/** — score 0 — 
 
 ## Page facts (language, title, headings)
 
