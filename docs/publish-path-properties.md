@@ -39,3 +39,21 @@ Both pushes run the same comparison against the same `EXPECT_TIP`. What has been
 Do not close the assets-push half with a synthetic push. A push takes about a second, the
 window is two to three seconds wide, and the attempt would be a coin flip reported as a
 proof. It will be exercised by the next real concurrent commit; record it when it happens.
+
+## 3. The host Abdullah shares cannot name its own build
+
+Recorded 24 December 2026, from the guardian's 13:09 pass and verified here.
+
+`build-id.json` on pages.dev carries `build_commit`, the cf-root commit Cloudflare built. On
+github.io the file carries only `source_sha`, `built_at`, `entry_name` and `entry_sha256`, so the
+publish gate prints "github.io build_commit unnamed" and is honest about a gap rather than closing it.
+
+Why it matters: a feed carry commits data straight to main without a rebuild, so github.io serves
+newer bytes than its stamp names and nothing on the host says which build it is. On 24 December at
+13:15, both hosts' `deploy-source.json` named source 4c751867b while github.io's served
+`courses/index.json` was byte-identical to origin/main's copy at b5d94f714, and source's tip was
+e0a073c95. The record was one publish stale on the host with no way to correct itself.
+
+The fix, when it is picked up after the ledger writer: have the publisher write `build_commit` into
+github.io's `build-id.json` too, so the gate's line is complete on both hosts instead of complete on
+one and candid on the other.
