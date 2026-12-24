@@ -1612,7 +1612,12 @@ else
     fi
   done
   if bash /downloads/publish-cfroot.sh "$MSG"; then
-    echo "PUBLISHED (pages.dev): $(git -C /downloads/root-tree log --oneline -1)"
+    # PUSHED IS NOT PUBLISHED (24 December 2026). This line used to say PUBLISHED here, for a push, and on
+    # 24 December it printed "PUBLISHED (pages.dev): ea17d8414" at 08:49 while pages.dev was serving the
+    # previous build - a true sentence about the push, read as a sentence about the host. One word per
+    # event: the push is reported as a push, and PUBLISHED is printed below only after the gate has read
+    # the served build-id and found it naming the source this publish carries.
+    echo "PUSHED (pages.dev): $(git -C /downloads/root-tree log --oneline -1) - the deploy is verified below, not by this line"
     # Both trees are pushed. That is not the same as both hosts serving the same site: pages.dev is
     # built by Cloudflare after the push, and twice on 11 Dec a publish reported success while the
     # two hosts were on different builds. So the last thing a publish does is read what a reader
@@ -1621,6 +1626,9 @@ else
       echo "STOPPED: both trees were pushed but the two hosts do not serve the same site; the table above says which file and what each host said." >&2
       exit 1
     fi
+    # The gate has now read both hosts' build-id.json and found each naming the source this publish
+    # carries; its own line names the build commits it compared. So this one can say published.
+    echo "PUBLISHED (pages.dev): $(git -C /downloads/root-tree log --oneline -1) - both hosts serve the source this publish carries, verified above"
   else
     echo "STOPPED: main was published but the pages.dev tree was not; the two hosts are now on different generations." >&2
     exit 1

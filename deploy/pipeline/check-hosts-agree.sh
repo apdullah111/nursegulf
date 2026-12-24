@@ -165,8 +165,25 @@ for i in $(seq 1 "$ATTEMPTS"); do
   tree $path: published $want, served $got"
   done
   if [ -z "$bad" ] && [ -z "$unreadable" ]; then
-    echo "hosts agree: $(printf '%s\n' "$REF_TABLE" | wc -l | tr -d ' ') comparison(s), pages.dev caught up after ${waited}s"
-    exit 0
+        read -r REF_SHA REF_COMMIT <<<"$(host_build "$REF")"
+        read -r CF_SHA CF_COMMIT <<<"$(host_build "$CF")"
+        # THE QUESTION THIS GATE EXISTS TO ANSWER IS NOT "DO THE TWO HOSTS LOOK ALIKE" (24 December 2026).
+        # Content tables matched on a publish that changed no reader-visible content while pages.dev was
+        # still serving the previous build, and the line printed "hosts agree" - true, about the wrong
+        # subject. The build ids were already being fetched here and were used only to explain a failure.
+        # So the pass now requires the identity as well as the content, and the line carries the evidence
+        # it was decided on: which source each host says it is serving, and which commit each built.
+        if [ -z "$EXPECT_SOURCE" ]; then
+          echo "content agrees, BUILD IDENTITY UNKNOWN: nothing named the source this publish carries, so this is not a pass." >&2
+          echo "  github.io build-id: source ${REF_SHA} build_commit ${REF_COMMIT}" >&2
+          echo "  pages.dev build-id: source ${CF_SHA} build_commit ${CF_COMMIT}" >&2
+          exit 2
+        fi
+        if [ "$REF_SHA" = "$EXPECT_SOURCE" ] && [ "$CF_SHA" = "$EXPECT_SOURCE" ]; then
+          echo "hosts agree: both serve source ${EXPECT_SOURCE} (github.io build_commit ${REF_COMMIT}, pages.dev build_commit ${CF_COMMIT}); $(printf '%s\n' "$REF_TABLE" | wc -l | tr -d ' ') comparison(s) matched; pages.dev caught up after ${waited}s"
+          exit 0
+        fi
+        # Otherwise a host has not caught up yet: fall through to the sleep and read again inside the bound.
   fi
   if [ "$i" -lt "$ATTEMPTS" ]; then sleep "$SLEEP"; waited=$((waited + SLEEP)); fi
 done
