@@ -1628,6 +1628,37 @@ else
     exit "$commit_status"
   fi
   push_main pages || { echo "STOPPED: the pages push failed." >&2; exit 1; }
+  # <<< github-io-build-commit
+  # pages.dev's build-id names the cf-root commit Cloudflare built; github.io's named nothing, so the
+  # host Abdullah shares could not say which build it serves. That stopped being a record nicety on
+  # 24 December, when a guard that decides "same generation, so a content difference is real" by
+  # comparing source_sha produced a false red: a feed carry moves cf-root and rebuilds pages.dev while
+  # source_sha stays put, so the guard compared two different builds while both hosts named one source.
+  #
+  # What this writes is the commit that CARRIED this build's files into main - the pages commit just
+  # pushed - and it writes it as its own single-file commit, because a file cannot name the commit
+  # that contains it. So github.io's build-id names the build, and the commit above it changes one
+  # file. It is non-fatal: a stamp that does not land leaves the host candid ("unnamed"), which is
+  # worse than complete and better than a failed publish.
+  PAGES_COMMIT=$(git -C "$TREE" rev-parse HEAD)
+  if [ -n "$PAGES_COMMIT" ] && [ -f "$TREE/build-id.json" ] && jq -e . "$TREE/build-id.json" >/dev/null 2>&1; then
+    _bid_tmp=$(mktemp)
+    # -c keeps the file in the compact shape the build writes it in, so the stamp commit's diff is the
+    # one field and not a reformat of the whole file.
+    if jq -c --arg bc "$PAGES_COMMIT" '. + {build_commit:$bc}' "$TREE/build-id.json" > "$_bid_tmp"; then
+      mv "$_bid_tmp" "$TREE/build-id.json"
+      if [ -n "$(git -C "$TREE" status --porcelain build-id.json)" ]; then
+        git -C "$TREE" add build-id.json
+        if git -C "$TREE" commit -q -m "$MSG (build-id: names the commit that carried this build)"; then
+          push_main build-id || echo "WARN the build-id stamp did not reach main; the publish continues and github.io will keep saying build_commit unnamed" >&2
+        fi
+      fi
+    else
+      rm -f "$_bid_tmp"
+      echo "WARN could not write build_commit into build-id.json; github.io will keep saying build_commit unnamed" >&2
+    fi
+  fi
+  # >>> github-io-build-commit
   printf 'phase=pages at=%s run=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$PUB_RUN_ID" > "$PUB_STATE"
   echo "PUBLISHED (pages): $(git log --oneline -1)"
 fi
