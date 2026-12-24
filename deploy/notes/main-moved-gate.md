@@ -63,3 +63,22 @@ one whose failure is a four-minute rebuild rather than a page that describes yes
 
 Queue position: after the manifest patch, because both touch what the publisher knows about the files it
 carries, and doing them in the other order would mean editing the same declarations twice.
+
+## The real risk is livelock, not the four minutes (main, 24 December, after reading the test above)
+
+If the floors commit faster than a build takes, a publisher that refuses on every movement can be
+refused indefinitely: every retry sees a new mover and it never gets a window. That is the failure worth
+watching for - not a slow publish, a publish that never completes. Watch, do not patch: two more
+occurrences and the answer is a frozen ref (build and push against the sha the run started from, accept
+that a later sweep supersedes it, and say so in the log). Not built on one night's evidence.
+
+And the four minutes was the wrong cost to weigh. The movers changed data the prerendered pages state in
+their own text, so the build WAS stale both times and the refusals were the build catching up, not
+overhead. Nothing was wasted.
+
+## The durable improvement, if it ever gets built
+
+`reaches_output` per entry in `deploy/build-inputs.json`: baked into the HTML or the bundle, versus
+copied into the output and fetched at runtime. That turns the judgement into a fact, which is the method
+of 24 December. It is optional. If it is never built, the conservative refusal above is still correct: a
+rule that refuses too often costs patience, a rule that allows a stale build costs an afternoon.
