@@ -177,7 +177,7 @@ export const SA_REQUIREMENTS: Requirement[] = [
   },
   {
     id: 'sa_name_consistency',
-    label: 'Name written once, in full, the way the passport writes it',
+    label: 'Name written once, in full, in the header',
     severity: 'minor',
     test: (p) => Boolean(p.identity.name) && p.identity.nameConsistent,
     missing: () => ['the full name at the top of the CV in the same form as the passport, with no shortened version'],
