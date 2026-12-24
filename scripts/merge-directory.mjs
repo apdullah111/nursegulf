@@ -29,8 +29,13 @@ const bankPath = opt('--bank', 'public/interview/bank.json');
 const metaPath = opt('--meta', path.join('scripts', 'route-meta.json'));
 const dryRun = args.includes('--dry-run');
 
-const stop = (lines) => {
-  console.error('REFUSED, nothing written:');
+/* Two refusals, not one. Everything above the fragment loop refuses before a byte is written, so
+   "nothing written" is true there. The roster checks below the loop run after the child has written the
+   bank, and on 24 December one of them refused a card it had just written while the message said nothing
+   had been: a reader who believed that line would commit a tree that had changed. */
+const merged = () => added.length + updated.length > 0;
+const stop = (lines, afterWrite = false) => {
+  console.error(afterWrite ? 'REFUSED after writing, the tree has changed:' : 'REFUSED, nothing written:');
   for (const line of lines) console.error('  ' + line);
   process.exit(1);
 };
@@ -185,6 +190,17 @@ for (const file of metaFiles) {
   metaAdded.push(row.key);
 }
 
+/* The child writes the bank; this process read it before the loop, so every check below would be
+   judging a copy that no longer exists. On 24 December that refused a card the same run had just
+   written - "roster id with no served card" for a card added seconds earlier - and it made the missing
+   check below ask a question the file on disk already answered. Re-read before judging. */
+try {
+  bank = JSON.parse(fs.readFileSync(bankPath, 'utf8'));
+  const fresh = new Set((bank.collections || []).map((c) => c && c.id).filter(Boolean));
+  present.clear();
+  for (const id of fresh) present.add(id);
+} catch (e) { stop([`cannot re-read the bank at ${bankPath} after the merge: ${e.message}`], true); }
+
 /* The point of the whole exercise: after the merge, every fragment on disk has a record in the
    bank. If one does not, the build stops rather than shipping a card that is packaged and not
    published, which is the state that started this. */
@@ -193,7 +209,7 @@ const missing = fragments
     try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).collection.id; } catch { return f; }
   })
   .filter((id) => !present.has(id) && !(allow && !allow.has(id)));
-if (missing.length) stop(missing.map((id) => `${id} is in ${dir} and has no record in ${bankPath} after the merge`));
+if (missing.length) stop(missing.map((id) => `${id} is in ${dir} and has no record in ${bankPath} after the merge`), merged());
 
 if (allow) {
   const outside = (bank.collections || [])
@@ -203,7 +219,7 @@ if (allow) {
        This is the guard's own subject - the cards that are served - not a hole in it. */
     .filter((c) => c && c.kind === 'hospital' && c.id && !c.retired && !allow.has(c.id))
     .map((c) => c.id);
-  if (outside.length) stop([`served hospital card outside the roster allowlist: ${outside.join(', ')}`]);
+  if (outside.length) stop([`served hospital card outside the roster allowlist: ${outside.join(', ')}`], merged());
   console.log(`merge-directory: roster allowlist holds ${allow.size} ids; ${retired.length} fragment(s) name retired ids and were left alone${retired.length ? ` (${retired.join(', ')})` : ''}`);
   /* The other direction, which nothing checked until 10 December: a roster id with no served card in
      front of a nurse. Three hospitals sat in the allowlist with nothing on the wall and nobody noticed,
@@ -212,9 +228,9 @@ if (allow) {
   const retiredInRoster = new Set((rosterDoc.retired || []).map((r) => r && r.id).filter(Boolean));
   const servedIds = new Set((bank.collections || []).filter((c) => c && c.kind === 'hospital' && c.id && !c.retired).map((c) => c.id));
   const noCard = [...allow].filter((id) => !servedIds.has(id) && !retiredInRoster.has(id));
-  if (noCard.length) stop([`roster id with no served card: ${noCard.join(', ')} - put it on the wall or record it in the roster's retired list with a reason`]);
+  if (noCard.length) stop([`roster id with no served card: ${noCard.join(', ')} - put it on the wall or record it in the roster's retired list with a reason`], merged());
   const retiredWithCard = [...allow].filter((id) => servedIds.has(id) && retiredInRoster.has(id));
-  if (retiredWithCard.length) stop([`roster records ${retiredWithCard.join(', ')} as retired and the bank still serves a card for it`]);
+  if (retiredWithCard.length) stop([`roster records ${retiredWithCard.join(', ')} as retired and the bank still serves a card for it`], merged());
 
 }
 
