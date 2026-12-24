@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T05:33:12+00:00",
+  "generated_at": "2026-12-24T06:49:10+00:00",
   "entries": [
     {
       "id": "chevening-gb",
@@ -44,7 +44,7 @@
       "window_quote": "Applications for 2027-2028 Chevening Scholarships are now closed.",
       "window_source": "https://www.chevening.org/scholarship/egypt/",
       "window_checked": "2026-12-15",
-      "unread_misses": 53
+      "unread_misses": 54
     },
     {
       "id": "commonwealth-masters-gb",
@@ -630,7 +630,7 @@
       "window_quote": "Semester One 2027 8 December 2026",
       "window_source": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-nursing-mnurs.html",
       "window_checked": "2026-12-15",
-      "unread_misses": 53
+      "unread_misses": 54
     },
     {
       "id": "jhu-msn-us",
@@ -673,7 +673,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 53
+      "unread_misses": 54
     },
     {
       "id": "yale-msn-us",
@@ -852,7 +852,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 53
+      "unread_misses": 54
     },
     {
       "id": "melbourne-grs-au",
@@ -896,7 +896,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 53
+      "unread_misses": 54
     },
     {
       "id": "sydney-rtp-au",
@@ -986,7 +986,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 53
+      "unread_misses": 54
     },
     {
       "id": "auckland-doc-nz",
@@ -1031,7 +1031,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 53
+      "unread_misses": 54
     },
     {
       "id": "toronto-phd-ca",
@@ -1205,7 +1205,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 53
+      "unread_misses": 54
     },
     {
       "id": "penn-phd-us",
@@ -1343,7 +1343,7 @@
       "closed_on": null,
       "bar_kind": "unread",
       "window_state": "dates_not_verified",
-      "unread_misses": 53
+      "unread_misses": 54
     },
     {
       "id": "kaust-sa",
@@ -1833,8 +1833,8 @@
       "stage_checked": "2026-12-12",
       "last_checked": "2026-12-24",
       "source_checked": "2026-12-24",
-      "check_status": "verified",
-      "check_note": "the answer carried no programme text (gate page or script shell), so nothing was counted against the quote on this pass; the row keeps the state it was read in (1 of 2)",
+      "check_status": "unparsed",
+      "check_note": "the answer carried no programme text (gate page or script shell), so nothing was counted against the quote",
       "hand_note": "Read 2026-12-12. The page sets an age limit and an English requirement and states no school-leaving average. The 15 February 2026 closing date is the one it prints for the session it describes.",
       "link_state": "live",
       "link_checked": "2026-12-24",
@@ -1847,7 +1847,7 @@
       "window_quote": "The closing date for application of the Scholarship is 15 February 2026.",
       "window_source": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
       "window_checked": "2026-12-15",
-      "unread_misses": 1
+      "unread_misses": 2
     },
     {
       "id": "stipendium-hungaricum-ba-hu",
@@ -2128,28 +2128,28 @@
     }
   ],
   "sweep": {
-    "at": "2026-12-24T05:33:12+00:00",
+    "at": "2026-12-24T06:49:10+00:00",
     "entries": 44,
-    "verified": 20,
+    "verified": 19,
     "no_date": 15,
     "blocked": 6,
     "unreachable": 2,
-    "unparsed": 1,
+    "unparsed": 2,
     "date_mismatch": 0,
     "quote_missing": 0,
-    "unverified": 9,
+    "unverified": 10,
     "held_out_unfunded": 15,
     "stale": 8,
     "by": "feeds refresh",
     "oldest_read": "2026-12-08",
     "previous": {
-      "at": "2026-12-24T01:20:29+00:00",
-      "verified": 18,
+      "at": "2026-12-24T05:33:12+00:00",
+      "verified": 20,
       "no_date": 15,
       "blocked": 6,
-      "unreachable": 4,
+      "unreachable": 2,
       "unparsed": 1,
-      "unverified": 11
+      "unverified": 9
     }
   },
   "written_by": "feeds-refresh.yml (refresh-scholarships job)",
