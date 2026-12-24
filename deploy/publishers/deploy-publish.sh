@@ -1907,4 +1907,20 @@ if [ -z "$MAIN_TIP" ] || [ -z "$CF_TIP" ]; then
   echo "STOPPED: a tree tip could not be read, so this publish cannot say what it moved." >&2
   exit 1
 fi
+# <<< ledger-publish-rows
+# The ledger's FIRST moment. What this publish knows - source, cf-root commit and its time, the build
+# it stamped, the tree's bank totals, the clock - appended to a pending file the lane folds into
+# guardian/deploy-ledger.jsonl on source with the served half, which is written from a reading the
+# lane takes and never from anything here. Non-fatal on purpose: a record that can stop a deploy is a
+# worse record than a missing row, because a missing row shows up as a difference between publishes
+# and a stopped deploy does not.
+LEDGER_PENDING=/downloads/.ledger-publish-pending.jsonl
+CF_FULL=$(git -C /downloads/root-tree ls-remote "$URL" refs/heads/cf-root 2>/dev/null | cut -f1)
+if [ -x /downloads/nightly/ledger-publish-rows.sh ] && [ -n "${SRC:-}" ] && [ -n "$CF_FULL" ]; then
+  bash /downloads/nightly/ledger-publish-rows.sh "$SRC" "$CF_FULL" "$DIST" "$TREE" "$LEDGER_PENDING" \
+    || echo "WARN the ledger publish row was not written; the publish is unaffected and the row is missing" >&2
+else
+  echo "WARN the ledger publish row was not attempted: script missing, or the source or cf-root sha unreadable" >&2
+fi
+# >>> ledger-publish-rows
 rm -f "$PUB_STATE"
