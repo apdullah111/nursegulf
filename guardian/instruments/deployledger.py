@@ -81,6 +81,15 @@ def _plus_minutes(ts, minutes):
 HOSTS = ('https://nursegulf.pages.dev', 'https://apdullah111.github.io/nursegulf')
 REPO = next((c for c in ('/tmp/ngrepo', '/tmp/guardian') if os.path.isdir(os.path.join(c, '.git'))), '/tmp/ngrepo')
 LEDGER = os.path.join(REPO, 'guardian', 'deploy-ledger.jsonl')
+
+# WHICH BRANCH THE RECORD LIVES ON, AND WHY IT MOVED (main, 24 Dec 2026). The ledger lived on
+# origin/guardian, which is where this reader looked for it - wrong twice over. It is a record of
+# deploys, the deploy lane is its writer, and a record that only a watcher's box holds dies when that
+# box is rebuilt. Main moved the file to origin/source and made the deploy lane append to it on every
+# publish. So this compares what it can see against SOURCE's copy, and a difference is now a finding
+# about the publisher - a deploy that went unrecorded, or a row nobody published - rather than a filing
+# annoyance. Read it that way.
+LEDGER_REF = os.environ.get('DEPLOYLEDGER_REF', 'origin/source')
 UA = 'nursegulf-guardian'
 now = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
 
@@ -317,7 +326,7 @@ try:
     # The ref path must be RELATIVE to the repo: LEDGER is absolute, so joining it onto the ref asked
     # git for 'origin/guardian:/tmp/...' and got a non-zero exit - which this line would have reported as
     # UNREADABLE on every run, a warning that always fires being the same as no warning at all.
-    out = subprocess.run(['git', '-C', REPO, 'show', 'origin/guardian:' + os.path.relpath(LEDGER, REPO)],
+    out = subprocess.run(['git', '-C', REPO, 'show', LEDGER_REF + ':' + os.path.relpath(LEDGER, REPO)],
                          capture_output=True, text=True, timeout=30)
     if out.returncode == 0:
         branch_rows = len([l for l in out.stdout.splitlines() if l.strip()])
