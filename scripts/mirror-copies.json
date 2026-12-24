@@ -300,6 +300,50 @@
       "sha256": "bffa21da4ef5e99c931b8342fa6c177f1833e45e7974bfb51fd01ebb6f56f05c",
       "authoritative": "main",
       "authoritative_why": "main is the copy that EXECUTES: feeds-refresh.yml checks out ref: main and runs this file from that checkout, so the daily number is computed by main's copy. It reads the feed as it stood twenty-four hours earlier out of main's own history, which is why main is authoritative rather than merely newer. Added 24 December 2026 with the change itself, in the same commit as the bytes it pins. Re-pinned 24 December 2026 (04:24 Cairo) when the script gained one rule: a feed whose rows it cannot count is reported as uncountable, never as zero. jobs/index.json nests its postings inside countries[] and the first version printed '0 rows then, 0 now' for it - the exact failure main's instruction forbids."
+    },
+    {
+      "name": "the prerenderer",
+      "paths": [
+        "scripts/prerender.mjs"
+      ],
+      "sha256": "7b2eddd008d4dd1ff8eedc72d3a51832204c1e723753437a7453913ff3bdba3c",
+      "authoritative": "source",
+      "authoritative_why": "it runs in BOTH builds - source's build:site and the chain Cloudflare runs on cf-root - so the two copies must be one program. It resolves the site base through scripts/host-base.mjs rather than carrying a literal, which is what let the two branches hold the same bytes."
+    },
+    {
+      "name": "the host-base resolver",
+      "paths": [
+        "scripts/host-base.mjs"
+      ],
+      "sha256": "29166884a58de570e5b5ca4428ca615ad9e1e01c923b25b6386d42ec50cb5a83",
+      "authoritative": "source",
+      "authoritative_why": "the single definition of the site base, read by vite.config.ts and prerender.mjs on both branches: SITE_BASE, then deploy/host-base in the tree, then the default. The branches differ only in that marker file, never in this program."
+    },
+    {
+      "name": "the base checker",
+      "paths": [
+        "scripts/check-base.mjs"
+      ],
+      "sha256": "8b9961310b597fd840686d302df8a48cb94c3d5b910aac33e05fe62a98716c83",
+      "authoritative": "source",
+      "authoritative_why": "it judges a built page's absolute references against the base its own tree resolves to, and runs in both builds. Its first version passed the exact page it exists to refuse, so it is a file whose bytes decide whether a wrong base ships."
+    },
+    {
+      "name": "the page-reference checker",
+      "paths": [
+        "scripts/check-page-refs.mjs"
+      ],
+      "sha256": "df3ce92157aa1d4b4c5d61b6706f5e11a1ea81d1b46f97448183862138a1ba47",
+      "authoritative": "source",
+      "authoritative_why": "it asserts every app page carries the reference its build expects, and runs in both builds; a copy that differed between branches would judge the same page by two different rules."
+    },
+    {
+      "name": "the vite config",
+      "paths": [
+        "vite.config.ts"
+      ],
+      "intentional": true,
+      "why": "MEANT to differ, and the difference is the one thing the two branches do not share: source's copy resolves its base through scripts/host-base.mjs, while cf-root's carries base '/' baked as a literal because that is the base Cloudflare serves it under. Every other line is the same program. Declared intentional 24 December 2026 - this is the file the five missing pins were about, and the honest entry for it is this one rather than a sha256 that would refuse one of the two builds."
     }
   ]
 }
