@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T10:52:01+02:00",
+ "generated_at": "2026-12-24T11:15:56+02:00",
  "courses": [
   {
    "id": "unmc-npqic-obstetric-hemorrhage-beyond-atony",
@@ -1552,7 +1552,7 @@
    "show_language_on_card": true,
    "review_by": "2027-01-09",
    "review_cadence_days": 30,
-   "link_status": 403,
+   "link_status": 200,
    "link_checked": "2026-12-24"
   },
   {
@@ -1594,7 +1594,7 @@
    "show_language_on_card": true,
    "review_by": "2027-01-09",
    "review_cadence_days": 30,
-   "link_status": 403,
+   "link_status": 200,
    "link_checked": "2026-12-24"
   },
   {
@@ -1636,7 +1636,7 @@
    "show_language_on_card": true,
    "review_by": "2027-01-09",
    "review_cadence_days": 30,
-   "link_status": 403,
+   "link_status": 200,
    "link_checked": "2026-12-24"
   },
   {
@@ -4915,10 +4915,10 @@
  ],
  "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit.",
  "verification": {
-  "at": "2026-12-24T10:52:01+02:00",
+  "at": "2026-12-24T11:15:56+02:00",
   "rows": 117,
-  "ok": 103,
-  "blocked": 14,
+  "ok": 106,
+  "blocked": 11,
   "gone": 0,
   "unreachable": 0,
   "login_wall": 0,
@@ -5047,7 +5047,7 @@
   ]
  },
  "recheck": {
-  "at": "2026-12-24T10:52:01+02:00",
+  "at": "2026-12-24T11:15:56+02:00",
   "checked": 8,
   "advanced": [],
   "kept": [
