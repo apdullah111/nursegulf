@@ -7,7 +7,8 @@
     "was green the whole time because the source chain had the writer.",
     "So: a step added to the source chain appears in the mirror by default, and can only be absent if it is",
     "named here with a reason. scripts/cfroot-chain.mjs refuses to write a chain that drops a step without",
-    "one, and refuses to keep an exclusion whose step no longer exists in the source chain."
+    "one, and refuses to keep an exclusion whose step no longer exists in the source chain.",
+    "THE TWO TREES ARE NOT SHAPED THE SAME, and a step placed by what it needs on one of them will be wrong on the other. src/generated/ is COMMITTED on source (34 tracked files, no .gitignore entry) and GITIGNORED on cf-root, where the steps above write it during the build. So on source a fresh checkout already has every generated module, and on cf-root a fresh checkout has none until the chain runs. That is why node scripts/typecheck.mjs sits immediately before vite build and not at the front: put first, it ran tsc against a cf-root tree with no generated modules, refused with eight TS2307 errors, and the deploy never landed - pages.dev quietly stayed a generation behind github.io while the publisher printed PUBLISHED (pages.dev) for the push. Before moving any step in this chain, ask what it needs ON EACH HOST, not on the tree you happen to be looking at."
   ],
   "exclude": {
     "node scripts/check-mirror-copies.mjs": "the mirror is the thing this check compares against; it cannot check itself",
@@ -19,6 +20,8 @@
     "node scripts/check-credits-served.mjs": "a gate on the built page, kept on the source side where a red can be acted on"
   },
   "insertAfter": {
-    "vite build": ["node scripts/keep-prev-assets.mjs"]
+    "vite build": [
+      "node scripts/keep-prev-assets.mjs"
+    ]
   }
 }
