@@ -231,8 +231,8 @@ function tally(items) {
   const rows = new Map();
   let unkeyed = 0;
   let multiAnswerMcq = 0;
+  let notFourOptions = 0;
   for (const it of items) {
-    if (typeOf(it) !== 'mcq') continue;
     const opts = it.options || [];
     const correct = correctOf(it);
     if (!correct.length || opts.length < 2) {
@@ -241,6 +241,17 @@ function tally(items) {
     }
     if (correct.length > 1) {
       multiAnswerMcq += 1;
+      continue;
+    }
+    // THE RULE IS ABOUT THE ITEM'S SHAPE, NOT ITS LABEL (main, 24 Dec 2026). Until today this loop
+    // skipped anything whose item_type was not 'mcq', which excluded 242 case_study items and 62
+    // cloze items that are four-option single-answer questions with a key - the population the rule
+    // was written for. Measured on 24 Dec: 147 of the 242 case studies (60.7%) and 6 of the 62 cloze
+    // items carried the cue, 157 in all, against 2 of 2,711 inside the old population. A candidate
+    // who learned to pick the longest option could pass the case studies and never meet this rule.
+    // What is excluded now is excluded by shape and counted: not four options, or not one answer.
+    if (opts.length !== 4) {
+      notFourOptions += 1;
       continue;
     }
     const k = sectionOf(it);
@@ -257,7 +268,7 @@ function tally(items) {
     } else if (verdict.reason === 'homogeneous') row.exempt += 1;
     else row.notLongest += 1;
   }
-  return { rows, unkeyed, multiAnswerMcq };
+  return { rows, unkeyed, multiAnswerMcq, notFourOptions };
 }
 
 const { files, items } = loadBank(DIR);
@@ -296,7 +307,17 @@ if (walkedMcq !== declaredMcq) {
 }
 
 const tested = selfTest(items);
-const { rows, unkeyed, multiAnswerMcq } = tally(items);
+const { rows, unkeyed, multiAnswerMcq, notFourOptions } = tally(items);
+
+// EVERY ITEM IS EITHER IN THE RULE'S POPULATION OR ACCOUNTED FOR OUTSIDE IT. The guards above
+// prove the walk reached every item index.json declares; this one proves the rule was applied to
+// every item the walk reached. Without it a rule that silently skips items reports a share of a
+// population it never says it narrowed - on 24 December the totals line read 2,711 of 3,386 and
+// nothing said where the other 675 went. The exclusions are legitimate (not an mcq, no usable key
+// or fewer than two options, more than one correct answer) but they were unaccounted, and an
+// unaccounted exclusion is the difference between a measured population and an assumed one.
+const nonMcq = items.length - walkedMcq;
+const excluded = unkeyed + multiAnswerMcq + notFourOptions;
 
 const order = [...rows.keys()].sort((a, b) => {
   const [ta, sa] = a.split('|');
@@ -337,6 +358,21 @@ for (const k of order) {
   );
   if (bad) debt.push(`${k}: ${r.failing} of ${r.items} items carry the cue (${(share * 100).toFixed(1)}%, limit ${(sectionFloor * 100).toFixed(1)}%), ${queue} to change`);
 }
+
+if (totals.items + excluded !== declared) {
+  console.error(
+    `GUARD FAILED: the rule was applied to ${totals.items} items and ${excluded} were excluded ` +
+      `(${unkeyed} with no usable key or fewer than two options, ` +
+      `${multiAnswerMcq} with more than one correct answer, ${notFourOptions} without exactly four options), ` +
+      `which is ${totals.items + excluded} of the ` +
+      `${declared} index.json declares. Items went missing between the walk and the rule.`
+  );
+  process.exit(1);
+}
+lines.push(
+  `${'population'.padEnd(28)} ${String(totals.items).padStart(5)} items  of ${declared} walked  ` +
+    `${excluded} excluded (${unkeyed} no usable key or under two options, ${multiAnswerMcq} more than one correct answer, ${notFourOptions} not four options)`
+);
 
 // The ratchet. A section that is over the limit today is not allowed to get worse while the content
 // pass works through it, and a section that has been cleaned is not allowed to come back.
@@ -399,7 +435,7 @@ if (baselinePath) {
 const report = {
   floors,
   tree: { head: headTree, bankUncommittedFiles: bankDirty },
-  population: { items: items.length, mcq: walkedMcq, singleAnswer: totals.items, unkeyed, multiAnswerMcq },
+  population: { items: items.length, mcq: walkedMcq, singleAnswer: totals.items, unkeyed, multiAnswerMcq, notFourOptions },
   totals,
   sections: order.map((k) => {
     const r = rows.get(k);

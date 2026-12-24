@@ -7,7 +7,11 @@
    breaks - the site keeps working and quietly stops syncing, or quietly stops
    gating. This script is the alarm.
 
-   Run it in the build, or by hand:
+   IT RUNS IN THE BUILD. `npm run build:site` calls it as the second step, because it is
+   deterministic and needs no network, no database and no browser - it reads src/ and
+   public/auth/ as text. Until 24 December 2026 this file said "run it in the build" and the
+   build did not: it was in neither chain and nothing invoked it, which is the same shape as a
+   check that reports green because nothing ran it. By hand:
      node scripts/check-couplings.mjs
 
    Exit 0: every join still lines up. Exit 1: a join drifted, with the two
