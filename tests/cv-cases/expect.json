@@ -15,7 +15,8 @@
     },
     "fp03-contact-only-referee.txt": {
       "fail": [
-        "contact"
+        "contact",
+        "phone_intl"
       ],
       "phone": "empty"
     },
@@ -54,6 +55,14 @@
     },
     "fn28-two-column-degree-line.txt": {
       "fail": []
+    },
+    "fn29-skill-word-not-a-certificate.txt": {
+      "fail": []
+    },
+    "fn30-cert-undated.txt": {
+      "fail": [
+        "certs_dated"
+      ]
     }
   },
   "known": [

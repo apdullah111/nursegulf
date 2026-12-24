@@ -395,12 +395,19 @@ export function parseCV(raw: string): ParsedCV {
   }
 
   // ---- certificates
-  const certLines = (sections.certifications || '') + '\n' + text;
+  const certSection = sections.certifications || '';
+  const certSectionLines = certSection.split('\n');
+  const certLines = certSection + '\n' + text;
   const certificates: CertHit[] = [];
   for (const it of ITEMS) {
     // A course that the vocabulary files as a skill (infection control, IV cannulation) is still a
-    // certificate when the CV prints it in the Certifications section, so it belongs in this list.
-    const onCertLine = it.where === 'Certifications';
+    // certificate when the CV prints it in the Certifications section, so it belongs in this list -
+    // but only when the CV prints it THERE. it.where is where a MISSING line belongs, not evidence
+    // of where this CV put it: cert_infection's where is "Certifications", so asking it whether the
+    // item is on a certificate line read the words "infection control" in a SKILLS list as an
+    // undated certificate and told the reader to add a year to something that is not one. The
+    // question is asked of the CV's own section text instead.
+    const onCertLine = certSectionLines.some((l) => it.re.test(l));
     if (it.cat !== 'registration' && it.cat !== 'certification' && !onCertLine) continue;
     const line = certLines.split('\n').find((l) => it.re.test(l));
     if (!line) continue;
