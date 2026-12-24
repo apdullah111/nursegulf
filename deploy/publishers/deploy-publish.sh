@@ -1459,6 +1459,39 @@ report_unbuilt_writes() {
 }
 # <<< report-unbuilt-writes
 
+# ---- THE INSTALL CLOUDFLARE RUNS, ASKED BEFORE ANYTHING IS PUSHED (24 December 2026) --------------
+# npm ci is the command Cloudflare runs on the trees it builds, and it refuses a tree whose
+# package.json and its lock disagree. That check existed, but it ran in phase three - after both main
+# pushes - so a lock that could not install left main published and cf-root untouched. That is the 18
+# December shape: main moved, pages.dev did not, and every gate that had run had passed. The condition
+# is knowable before the first push, so it is asked here, where a refusal leaves nothing behind. Phase
+# three keeps its own check because root-tree is not staged until then; this is the pre-push half, and
+# it asks it of the deploy tree and of the source tree whose package files root-tree will carry.
+for T in /downloads/ng-final "$SRC_TREE"; do
+  if [ ! -f "$T/package-lock.json" ]; then
+    echo "STOPPED: $T has no package-lock.json, so npm ci cannot install it and Cloudflare would refuse this tree. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+  if ( cd "$T" && npm ci --dry-run > "/tmp/ci-pre-$(basename "$T").log" 2>&1 ); then
+    echo "pre-push lock check: $(basename "$T") npm ci --dry-run ok"
+  else
+    echo "STOPPED: $(basename "$T") cannot npm ci - package.json and package-lock.json disagree, and Cloudflare refuses such a tree. Nothing committed, nothing pushed. The install says:" >&2
+    tail -8 "/tmp/ci-pre-$(basename "$T").log" >&2
+    exit 1
+  fi
+done
+
+# The head-asset checker is the other gate between the phases that can refuse for a condition that was
+# already true before the push: if the tree lost the checker or its allowlist, the publish used to push
+# the assets and only then say so. The files' presence is a fact about the tree, so it is asked here.
+for f in "$TREE/scripts/check-head-assets.mjs" "$TREE/scripts/head-asset-allowlist.json"; do
+  if [ ! -f "$f" ]; then
+    echo "STOPPED: $f is missing, so this publish could not prove the pages it is about to push are renderable. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+done
+echo "pre-push file check: the head-asset checker and its allowlist are in the tree"
+
 refuse_collector_revert
 report_unbuilt_writes
 if git diff --cached --quiet; then
