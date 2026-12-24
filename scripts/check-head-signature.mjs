@@ -60,7 +60,7 @@ async function sourceOf(host) {
     const r = await fetch(`${BASE[host]}/build-id.json?hs=1`, { headers: { 'user-agent': 'nursegulf-head-signature/1' }, signal: AbortSignal.timeout(15000) });
     if (!r.ok) return null;
     const j = await r.json();
-    return { sha: String(j.source_sha || ''), at: String(j.built_at || '') };
+    return { sha: String(j.source_sha || ''), at: String(j.built_at || ''), build: String(j.build_commit || '') };
   } catch { return null; }
 }
 
@@ -75,9 +75,32 @@ async function pool(items, fn, n) {
 
 /* Ask each host which commit it was built from BEFORE comparing any content. */
 const [srcGh, srcPd] = await Promise.all([sourceOf('github.io'), sourceOf('pages.dev')]);
-if (srcGh && srcPd && srcGh.sha && srcPd.sha && srcGh.sha !== srcPd.sha) {
-  const line = `head-signature: PENDING - the hosts are a generation apart, so a content difference here is a deploy in flight rather than a disagreement: github.io ${srcGh.sha.slice(0, 9)} (built ${srcGh.at}), pages.dev ${srcPd.sha.slice(0, 9)} (built ${srcPd.at}). The publish's host gate decides whether they converged.`;
-  if (process.argv.includes('--json')) console.log(JSON.stringify({ pending: true, github_io: srcGh, pages_dev: srcPd, problems: [], problem_count: 0 }, null, 2));
+
+/* WHICH FIELD DECIDES "A GENERATION APART" (main, 24 Dec 2026). build_commit is the commit the build
+   was made from; source_sha is the publish stamp, and a carry moves cf-root and rebuilds pages.dev
+   without moving the stamp. So the generation test asks build_commit first and falls back to
+   source_sha only when a host does not name a build - otherwise the shortcut is blind in exactly the
+   window it was written for, which is how run 51596247442 went red on 24 Dec with both hosts naming
+   one source_sha while serving different builds.
+   source_sha is kept as a SECOND check rather than replaced: two hosts naming the SAME build and
+   different sources disagree about what that build is, which is a worse finding than either field
+   alone, so it fails instead of printing PENDING. */
+const genOf = (h) => (h && (h.build || h.sha)) || '';
+const namedBuild = (h) => Boolean(h && h.build);
+const genGh = genOf(srcGh);
+const genPd = genOf(srcPd);
+const field = namedBuild(srcGh) && namedBuild(srcPd) ? 'build_commit' : 'source_sha';
+
+if (namedBuild(srcGh) && namedBuild(srcPd) && srcGh.build === srcPd.build && srcGh.sha !== srcPd.sha) {
+  const line = `head-signature: DISAGREE - both hosts name the same build ${srcGh.build.slice(0, 9)} but different sources: github.io ${srcGh.sha.slice(0, 9)} (built ${srcGh.at}), pages.dev ${srcPd.sha.slice(0, 9)} (built ${srcPd.at}). One build cannot have two sources, so this is a stamp written against the wrong build rather than a deploy in flight.`;
+  if (process.argv.includes('--json')) console.log(JSON.stringify({ disagree: true, field: 'source_sha', github_io: srcGh, pages_dev: srcPd, problems: [{ route: 'build-id.json', detail: line }], problem_count: 1 }, null, 2));
+  else console.log(line);
+  process.exit(1);
+}
+
+if (srcGh && srcPd && genGh && genPd && genGh !== genPd) {
+  const line = `head-signature: PENDING - the hosts are a generation apart by ${field}, so a content difference here is a deploy in flight rather than a disagreement: github.io ${genGh.slice(0, 9)} (built ${srcGh.at}), pages.dev ${genPd.slice(0, 9)} (built ${srcPd.at}). The publish's host gate decides whether they converged.`;
+  if (process.argv.includes('--json')) console.log(JSON.stringify({ pending: true, field, github_io: srcGh, pages_dev: srcPd, problems: [], problem_count: 0 }, null, 2));
   else console.log(line);
   process.exit(0);
 }
