@@ -1131,6 +1131,7 @@ except Exception:
 print("%s %s" % (sha, state))
 ' "$_slug" 2>/dev/null
 }
+entry=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' "$DIST/index.html" | head -1)
 if [ -n "$entry" ]; then
   ok=0
   tries=0
