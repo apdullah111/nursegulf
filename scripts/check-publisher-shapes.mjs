@@ -55,12 +55,35 @@ if (!/skipped\+\+/.test(co)) {
   fail("check-ownership.mjs does not count a skip; an unresolved path must be printed, not passed");
 }
 
-// 3. the sync set carries deploy/
-if (!/for d in [^;]*\bdeploy\b[^;]*; do/.test(cf)) {
-  fail("publish-cfroot.sh does not sync deploy/, so a build tree has no deploy/ownership.txt");
+// 3. the sync set is derived from the manifest, and the manifest carries deploy/
+//
+// Until 25 December this asserted that a literal list in the publisher happened to contain `deploy`. It
+// did, and that was the whole of the protection: a directory the build reads could be missing from the
+// list and this shape would still pass, because it only ever asked about one name. tests/ was in exactly
+// that position on 24 December. The shape now asserts the mechanism instead of one member of it - the
+// sweep reads `_own sync`, the manifest has a sync row for deploy/ - and refuses the literal list by name,
+// so the old form cannot come back and pass.
+if (!/_own sync/.test(cf)) {
+  fail('publish-cfroot.sh does not read its sync set from scripts/ownership.mjs (_own sync); the sweep is a second copy of a fact the manifest owns');
+}
+if (/for d in public src scripts docs deploy tests; do/.test(cf)) {
+  fail('publish-cfroot.sh still carries the literal sweep list');
+}
+const own = fs.readFileSync('deploy/ownership.txt', 'utf8');
+const syncRows = own.split('\n')
+  .map((l) => l.trim())
+  .filter((l) => l && !l.startsWith('#'))
+  .map((l) => l.split(/\s+/))
+  .filter((p) => p.length === 3 && p[2].split(',').includes('sync'))
+  .map((p) => p[0]);
+if (!syncRows.includes('deploy')) {
+  fail('deploy/ownership.txt has no sync row for deploy/, so a build tree has no deploy/ownership.txt');
+}
+if (!syncRows.length) {
+  fail('deploy/ownership.txt has no sync rows at all, so the publisher would sync nothing and build whatever the tree already held');
 }
 
 console.log(bad
   ? `publisher-shapes: ${bad} shape(s) broken`
-  : 'publisher-shapes: 3 shape(s) hold - directory rows carried whole, source paths resolved on the source side, deploy/ synced');
+  : `publisher-shapes: 3 shape(s) hold - directory rows carried whole, source paths resolved on the source side, the sync set derived from the manifest (${syncRows.length} rows, deploy/ among them)`);
 process.exit(bad ? 1 : 0);

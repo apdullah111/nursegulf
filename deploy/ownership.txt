@@ -23,6 +23,28 @@
 #            github.io half that restores the collector's copy before staging; on the pages.dev half
 #            the built pages never enter the tree at all, so the row has nothing to act on there.
 #   `dir`    a modifier: the path is a directory and the rule covers everything under it.
+#   sync     the build tree receives this path from source before it builds. The publisher derives its
+#            sweep from these rows (publish-cfroot.sh, the loop that reads `_own sync`), so the list of
+#            directories a publish delivers is written here once and nowhere else.
+#
+# WHAT THE BUILD TREE RECEIVES FROM SOURCE, AND WHY IT IS WRITTEN DOWN HERE (25 December). The cf-root
+# publisher used to carry this as a literal list in its own code - `for d in public src scripts docs
+# deploy tests` - which was a second copy of a fact this file owns. A directory the chain reads could
+# be missing from it and no check had an opinion: tests/ was added on 24 December only after a publish
+# failed the root build on a stale expectation file cf-root had been carrying, and bank-input/ is
+# carried by a separate block for exactly the same reason, a directory the sweep did not name.
+# NO `dir` MODIFIER ON THESE ROWS, ON PURPOSE. `dir` is what deploy-publish.sh's refuse_collector_revert
+# reads as "a collector-owned directory a publish may not write" (`ownership.mjs --paths dir`). Marking
+# public/, src/, scripts/, docs/, deploy/ and tests/ as dir rows would put six source directories under
+# that guard, and every legitimate source change staged under them would be refused as a collector
+# revert. These rows name directories the tree RECEIVES; the modifier belongs to the collector rows.
+public                                 source  sync
+src                                    source  sync
+scripts                                source  sync
+docs                                   source  sync
+deploy                                 source  sync
+tests                                  source  sync
+bank-input                             source  sync
 #
 # events/ deliberately has no row. deploy-excludes.txt, 11 Dec: "events/ was on this list until
 # 11 Dec, on the theory that its collector owned it. It does not: the collector wrote main and the
@@ -97,9 +119,18 @@ cv/profile.json                        main    carry,protect
 # A row that says SOURCE owns a file INSIDE a protected directory is honoured by an rsync include
 # placed before the exclude (publish-cfroot.sh, excludes_for), not by a directory row and no longer by
 # carrying the file by hand.
+# why: the jobs lane writes this directory on both branches (the feed carries it to cf-root itself), so a
+# publish that synced source's copy over it would revert a collector - the rule stated above the block.
+# It is a `dir` row and not a carry row for that reason: the publish protects it and moves no bytes.
 jobs                                   main    protect,dir
+# why: the courses collector writes it and carries it to cf-root; a publish that carried source's copy
+# would put the build's own output back over the collector's newer one (see the note above cv/).
 courses                                main    protect,dir
+# why: the scholarships sweep writes index.json and carries it; the publish protects the served copy.
+# Its refresh.py is the one file inside it that source owns, and excludes_for includes that file first.
 scholarships                           main    protect,dir
+# why: the documents sweep writes this directory and carries it to cf-root itself. The build reads it,
+# which is why the four collector files are carried by name in the block below rather than by the sweep.
 documents                              main    protect,dir
 # documents/build.py is a BUILD PROGRAM, not collector output. Until 15 December the blanket
 # `documents main protect,dir` row above covered it, so a publish never carried a fix to it and
@@ -119,7 +150,10 @@ documents/build.py                     source  mirror
 # over the deploy tree, so this copy is what actually reached main. Same owner, same bytes.
 public/documents/build.py              source  mirror
 # the served copy under public/, as above; src/cv and scripts/cv are source code and are synced
+# why: push_cv writes public/cv on source AND cf-root with a never-older comparison; a publish writing
+# it again from source's HEAD with no comparison is how a newer set was put back to an older copy.
 cv                                     main    protect,dir
+# why: the diplomas collector writes it on both branches; a publish carries no diplomas bytes.
 diplomas                               main    protect,dir
 # THE JOB RECORDS. state/liveness/<job>.json is written by the job that just ran and committed and pushed
 # by scripts/liveness_stamp.py; the gate, hostparity and the floor all read it. Nothing serves it and no
@@ -129,6 +163,8 @@ diplomas                               main    protect,dir
 # assets commit d453a37dd restored the 19 December 23:12:29Z copy five seconds later, while the sweep was
 # green and its data current. main owns every stamp; the publisher's own publish.publish.json is written
 # at the end of a publish, after the restore below, and commits itself.
+# why: scripts/liveness_stamp.py writes a stamp per job and main owns every one of them; a publish that
+# carried the tree's copy put a 20 December 23:12 stamp back over one written at 04:23 the same day.
 state/liveness                         main    protect,dir
 # The same url on both hosts: github.io serves main's root, where the bot's own scholarships/refresh.py
 # is the copy it runs; pages.dev serves public/, so this copy is what makes /scholarships/refresh.py
