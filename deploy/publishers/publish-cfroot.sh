@@ -171,13 +171,36 @@ excludes_for() {
 # this sync was invisible - and the first publish that wired the suite into the chain failed the root
 # build with the stale expectation file cf-root had been carrying, while src/cv/parse.ts arrived
 # because src/ is synced. A directory the build reads has to be a directory the build tree receives.
-for d in public src scripts docs deploy tests; do
-  [ -d "$PUB/$d" ] || continue
+# THE SWEEP IS DERIVED FROM THE MANIFEST, NOT WRITTEN BESIDE IT (25 December). Until today it was the
+# literal `public src scripts docs deploy tests` - a second copy of a fact deploy/ownership.txt owns, in
+# the one place where being wrong is invisible. A directory the chain reads could be missing from it and
+# no check had an opinion: tests/ was missing until 24 December and was added only after a publish failed
+# the root build, and bank-input/ is carried by a separate block for the same reason. So the list now
+# comes from the `sync` rows, and there are two refusals instead of one skip:
+#   - no rows at all: the tree would receive no source and build whatever cf-root already held, which is
+#     a publish that reports success and ships yesterday's site
+#   - a row naming a directory source does not have: the row is wrong or the tree is, and either way the
+#     `|| continue` that used to sit here turned that into a silent skip
+SYNC_DIRS=()
+while IFS= read -r _p; do
+  [ -n "$_p" ] || continue
+  case "$_p" in
+    *'/*') SYNC_DIRS+=("${_p%/*}") ;;
+    *)     SYNC_DIRS+=("$_p") ;;
+  esac
+done < <(_own sync)
+if [ "${#SYNC_DIRS[@]}" -eq 0 ]; then
+  echo "STOPPED: $OWNERSHIP names no sync path, so this tree would receive no source at all and would build whatever cf-root already holds. Nothing was built or committed." >&2
+  exit 1
+fi
+step "sync: ${#SYNC_DIRS[@]} director(ies) from $OWNERSHIP - ${SYNC_DIRS[*]}"
+for d in "${SYNC_DIRS[@]}"; do
+  [ -d "$PUB/$d" ] || { echo "STOPPED: $OWNERSHIP declares a sync row for $d and source has no such directory, so the tree cannot receive it. Fix the row or the tree; nothing was built." >&2; exit 1; }
   _ex=()
   while IFS= read -r _line; do [ -n "$_line" ] && _ex+=("$_line"); done < <(excludes_for "$d")
   rsync -a "${_ex[@]}" "$PUB/$d/" "$RT/$d/" >> "$LOG" 2>&1 || { echo "STOPPED: rsync $d failed" >&2; exit 1; }
 done
-# The HTML entry is a template carrying %BASE_URL% placeholders AND the inline boot script that decides
+done# The HTML entry is a template carrying %BASE_URL% placeholders AND the inline boot script that decides
 # whether the intro splash shows. Until 16 December this publish never copied it, so cf-root kept its own
 # copy from 10 December: the bundle updated on every publish and the HTML did not, which is why an
 # HTML-resident fix could be live on github.io and absent from pages.dev while both stamped the same
@@ -343,6 +366,29 @@ if ! git fetch -q origin cf-root 2>>"$LOG"; then
   echo "STOPPED: could not fetch cf-root, so this cannot tell whether the tree is already carried. Nothing was touched." >&2
   exit 1
 fi
+
+# THE BUILD INPUTS ARE GRADED BEFORE ANYTHING IS CARRIED (25 December). scripts/check-build-inputs.mjs
+# existed and ran nowhere in this chain, so a path present on one branch and absent on another was found
+# by whoever noticed the served pages disagree - the class the check was written for after batch-140.json
+# went missing from cf-root. Its exit codes mean different things and must not read the same:
+#   0  every carried path is on the branches that must have it
+#   1  the branches disagree - this tree would build from a copy another branch has moved past
+#   2  it could not read the list or a branch, so nothing was compared
+# 2 is a REFUSAL here, never a pass: a gate that is green when its checker cannot run is worse than no
+# gate, and `unreadable` and `agreed` must never print the same line. Until today the check itself could
+# not tell those two apart - it resolved its refs lazily and reported an unreadable branch as
+# "present on source and absent from cf-root" - so this wiring depends on the fix in that file.
+echo "== build inputs: do the three branches agree?"
+_bi=0
+node "$RT/scripts/check-build-inputs.mjs" --repo "$RT" \
+  --source HEAD --main refs/remotes/nursegulf-publish/main --cf-root FETCH_HEAD \
+  >> "$LOG" 2>&1 || _bi=$?
+case "$_bi" in
+  0) echo "build inputs: every carried path is present on the branches that must have it" ;;
+  1) echo "STOPPED: the build inputs disagree across source, main and cf-root (see $LOG). This tree would build from a copy another branch has moved past. Nothing was carried, built or committed." >&2; exit 1 ;;
+  2) echo "STOPPED: check-build-inputs could not read the list or a branch (see $LOG), so nothing about the build inputs was compared. Unverified is not agreed. Nothing was carried, built or committed." >&2; exit 1 ;;
+  *) echo "STOPPED: check-build-inputs exited $_bi - neither agreement (0), disagreement (1) nor unreadable (2). Nothing was carried, built or committed." >&2; exit 1 ;;
+esac
 
 # Every collector-owned path, carried from main into this tree before the build, in one step.
 # The three faults this week were one fault - a build tree keeping its own stale copy of a

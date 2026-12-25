@@ -55,12 +55,62 @@ if (!/skipped\+\+/.test(co)) {
   fail("check-ownership.mjs does not count a skip; an unresolved path must be printed, not passed");
 }
 
-// 3. the sync set carries deploy/
-if (!/for d in [^;]*\bdeploy\b[^;]*; do/.test(cf)) {
-  fail("publish-cfroot.sh does not sync deploy/, so a build tree has no deploy/ownership.txt");
+// 3. the sync set is derived from the manifest, and the manifest carries deploy/
+//
+// Until 25 December this asserted that a literal list in the publisher happened to contain `deploy`. It
+// did, and that was the whole of the protection: a directory the build reads could be missing from the
+// list and this shape would still pass, because it only ever asked about one name. tests/ was in exactly
+// that position on 24 December. The shape now asserts the mechanism instead of one member of it - the
+// sweep reads `_own sync`, the manifest has a sync row for deploy/ - and refuses the literal list by name,
+// so the old form cannot come back and pass.
+if (!/_own sync/.test(cf)) {
+  fail('publish-cfroot.sh does not read its sync set from scripts/ownership.mjs (_own sync); the sweep is a second copy of a fact the manifest owns');
+}
+if (/for d in public src scripts docs deploy tests; do/.test(cf)) {
+  fail('publish-cfroot.sh still carries the literal sweep list');
+}
+const own = fs.readFileSync('deploy/ownership.txt', 'utf8');
+const syncRows = own.split('\n')
+  .map((l) => l.trim())
+  .filter((l) => l && !l.startsWith('#'))
+  .map((l) => l.split(/\s+/))
+  .filter((p) => p.length === 3 && p[2].split(',').includes('sync'))
+  .map((p) => p[0]);
+if (!syncRows.includes('deploy')) {
+  fail('deploy/ownership.txt has no sync row for deploy/, so a build tree has no deploy/ownership.txt');
+}
+if (!syncRows.length) {
+  fail('deploy/ownership.txt has no sync rows at all, so the publisher would sync nothing and build whatever the tree already held');
+}
+
+// 4. NO GLUED KEYWORDS. A shell keyword run together with the next word - `donethen`, `fielse`, `dodone` -
+// is the shape a bad edit makes, and the publisher has printed command-not-found and then reported
+// PUBLISH COMPLETE because of one. Asked for on 25 December after the patch that carries this check was
+// already cut, so its absence there is expected rather than an oversight.
+const KEYWORDS = new Set(['done', 'fi', 'esac', 'else', 'then', 'do', '}']);
+const glued = cf.split('\n')
+  .map((line, i) => ({ line, n: i + 1 }))
+  // The FIRST WORD of the line, and only when it starts with a keyword but is not one. A regex on the
+  // line alone cannot do this: `do` is a prefix of `done`, so `^(do)[^\s]` matches `done < <(...)` and
+  // the first version of this lint flagged eighteen legitimate lines. A lint that cries wolf on correct
+  // code is how a check gets switched off, so it compares words.
+  .filter(({ line }) => {
+    const w = line.trim().split(/\s+/)[0] || '';
+    if (!w || KEYWORDS.has(w)) return false;
+    // The defect is a keyword run into a WORD: `donethen`, `fielse`, `dodone`. `done# comment` is
+    // ordinary shell and `done < <(...)` is the loop this file is built on, so only a following letter
+    // or underscore counts.
+    const kw = ['esac', 'done', 'else', 'then', 'fi', 'do', '}']
+      .sort((a, b) => b.length - a.length)
+      .find((k) => w.startsWith(k));
+    if (!kw || w.length === kw.length) return false;
+    return /[A-Za-z_]/.test(w[kw.length]);
+  });
+if (glued.length) {
+  fail(`publish-cfroot.sh has a shell keyword run into the next word at line(s) ${glued.map((g) => g.n).join(', ')}: ${glued[0].line.slice(0, 60)}`);
 }
 
 console.log(bad
   ? `publisher-shapes: ${bad} shape(s) broken`
-  : 'publisher-shapes: 3 shape(s) hold - directory rows carried whole, source paths resolved on the source side, deploy/ synced');
+  : `publisher-shapes: 4 shape(s) hold - directory rows carried whole, source paths resolved on the source side, the sync set derived from the manifest (${syncRows.length} rows, deploy/ among them)`);
 process.exit(bad ? 1 : 0);
