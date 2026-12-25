@@ -29,6 +29,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { freshRefs } from './refs.mjs';
 
 function arg(name, dflt) {
   const i = process.argv.indexOf(`--${name}`);
@@ -122,39 +123,26 @@ if (!paths.length) {
 // as if it were the branch. A ref that RESOLVES is not a ref that is CURRENT, and the difference is
 // invisible in the old message. So every ref is fetched here, best effort, and what was read is carried
 // into every verdict: the ref name and the commit it pointed at, plus whether the fetch happened.
-let remoteName = 'origin';
-try {
-  const names = git(['remote']).split('\n').map((x) => x.trim()).filter(Boolean);
-  if (names.length) remoteName = names[0];
-} catch { /* a repo with no remote still gets a verdict, it just cannot refresh */ }
-const readRef = {};
-for (const [branch, ref] of Object.entries(refs)) {
-  let fetched = false;
-  try {
-    git(['fetch', '-q', '--no-tags', remoteName, `+refs/heads/${branch}:${ref}`]);
-    fetched = true;
-  } catch { /* left as it was; the verdict below says so */ }
-  let commit = '';
-  try { commit = git(['rev-parse', '--verify', '--quiet', ref + '^{commit}']).trim(); } catch { commit = ''; }
-  readRef[branch] = { ref, commit, fetched };
-}
-const where = (branch) => {
-  const r = readRef[branch] || {};
-  return `${branch} (${r.ref || '?'} at ${(r.commit || 'unreadable').slice(0, 7)}${r.fetched ? '' : ', NOT refreshed'})`;
-};
-
-const unreadable = [];
-for (const [branch, ref] of Object.entries(refs)) {
-  try {
-    git(['rev-parse', '--verify', '--quiet', ref + '^{commit}']);
-  } catch {
-    unreadable.push(`${branch} (${ref})`);
-  }
-}
-if (unreadable.length) {
-  console.error(`build-inputs: NOT-RUN could not read ${unreadable.join(', ')}; nothing was compared, so this is not agreement and not a disagreement`);
+// FETCH BEFORE COMPARING, AND REFUSE WHEN THE FETCH FAILS (scripts/refs.mjs, 25 December 2026).
+//
+// On the 13:00 publish this check refused with "scholarships/index.json: present on main and absent
+// from source" while origin/source in the same repository held the file. The ref was stale; it
+// resolved, so the check read it. A ref that RESOLVES is not a ref that is CURRENT.
+//
+// The first fix fetched each ref best-effort and carried "NOT refreshed" into the verdict. That was
+// still a verdict drawn from a ref nobody fetched, printed in smaller type. A ref is now trusted only
+// when this run fetched it, and a fetch that fails is a refusal: NOT-RUN, exit 2, nothing compared.
+const { resolved, failed } = freshRefs(Object.values(refs), { repo });
+if (failed.length) {
+  console.error(`build-inputs: NOT-RUN ${failed.join('; ')}; nothing was compared, so this is not agreement and not a disagreement`);
   process.exit(2);
 }
+const readRef = {};
+for (const [branch, ref] of Object.entries(refs)) readRef[branch] = resolved.get(ref);
+const where = (branch) => {
+  const r = readRef[branch];
+  return `${branch} (${r.ref} at ${r.sha.slice(0, 7)}, fetched this run)`;
+};
 
 const problems = [];
 let checked = 0;
@@ -189,5 +177,8 @@ if (problems.length) {
   process.exit(1);
 }
 
-if (!quiet) console.log(`build-inputs: ${checked} carried path(s) agree across source, main and cf-root`);
+if (!quiet) {
+  const seen = Object.keys(refs).map((b) => `${b} ${readRef[b].sha.slice(0, 7)}`).join(', ');
+  console.log(`build-inputs: ${checked} carried path(s) agree across source, main and cf-root (${seen}; all fetched this run)`);
+}
 process.exit(0);

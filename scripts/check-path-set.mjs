@@ -33,6 +33,7 @@
  */
 const BASE = { 'github.io': 'https://apdullah111.github.io/nursegulf', 'pages.dev': 'https://nursegulf.pages.dev' };
 import { SITEMAP_ROUTES } from './routes.mjs';
+import { freshRef } from './refs.mjs';
 
 const MACHINERY = /^(deploy|scripts|src|\.github|a11y|forms|documents|state|node_modules|skills)\//;
 const BUILT = /^(assets|chunks)\//;
@@ -110,10 +111,23 @@ async function main() {
         .split('\n').map((s) => s.trim()).filter(Boolean);
     } catch { return null; }
   };
-  const mainPaths = ls('origin/main');
-  const cfPaths = ls('origin/cf-root', 'public');
+  // FETCHED, NOT REMEMBERED (scripts/refs.mjs, 25 December 2026). These two trees used to be read
+  // through whatever origin/main and origin/cf-root happened to be in the checkout, and an unreadable
+  // one was a note that let the check continue. A served comparison that cannot see the tree it is
+  // comparing to is a comparison of one thing, so both refs are fetched now and a failed fetch is a
+  // refusal rather than a footnote.
+  const mainRef = freshRef('origin/main');
+  const cfRef = freshRef('origin/cf-root');
+  if (!mainRef.ok || !cfRef.ok) {
+    const why = [mainRef, cfRef].filter((r) => !r.ok).map((r) => r.error).join('; ');
+    console.error(`path-set: NOT-RUN ${why}; the derived comparison needs both trees, so it was not made`);
+    process.exit(2);
+  }
+  const mainPaths = ls(mainRef.ref);
+  const cfPaths = ls(cfRef.ref, 'public');
   if (!mainPaths || !cfPaths) {
-    derived.push({ rule: 'unreadable tree', n: 0, note: 'origin/main or origin/cf-root could not be read here; the served comparison above still ran' });
+    console.error(`path-set: NOT-RUN ${mainRef.ref} or ${cfRef.ref} could not be listed after fetching it`);
+    process.exit(2);
   } else {
     const cfSet = new Set(cfPaths.map((p) => p.replace(/^public\//, '')));
     const mainOnly = mainPaths.filter((p) => !cfSet.has(p));

@@ -19,6 +19,7 @@
  * Usage: node scripts/check-ownership.mjs [--file deploy/ownership.txt] [--ref main]
  */
 import fs from 'node:fs';
+import { freshRef, describe } from './refs.mjs';
 import { execFileSync } from 'node:child_process';
 
 const arg = (name, dflt) => {
@@ -241,10 +242,12 @@ console.log(`ownership: ${chainCovered} director(ies) the chain reads, each with
 // Existence on the declared side. The local tree is one side; the other is read through git, and when
 // that ref is not present the check says so rather than passing quietly - a skipped test that prints
 // nothing is how a guard stops being one.
-const hasRef = (() => {
-  try { execFileSync('git', ['rev-parse', '--verify', '--quiet', REF], { stdio: 'ignore' }); return true; }
-  catch { return false; }
-})();
+// A ref is trusted only when THIS RUN fetched it (scripts/refs.mjs). Until 25 December this asked
+// rev-parse whether the ref resolved, which is a different question: a stale origin/main resolves
+// perfectly and mislabels a path's direction. A fetch that fails is now a refusal, not a quiet skip.
+const refResolved = freshRef(REF);
+const hasRef = refResolved.ok;
+if (!hasRef) fail(`${refResolved.error}; nothing was compared on the ${REF} side, so this is not a pass`);
 const glob = (pattern) => pattern.includes('*');
 // A cf-root build tree is not a source checkout: it carries public/, src/, scripts/, docs/ and deploy/
 // but not .github/, so a source-direction path legitimately has no local copy there. Rather than fail
@@ -313,6 +316,6 @@ if (!stillThere.length) {
 }
 
 console.log(`ownership: ${rows.size} path(s) - ${rows.size - bad} ok, ${bad} problem(s); `
-  + `existence checked against ${TREE} ${checkedLocal}, against ${REF} ${checkedRef}, `
+  + `existence checked against ${TREE} ${checkedLocal}, against ${hasRef ? describe(refResolved) : REF + ' (NOT READ)'} ${checkedRef}, `
   + `skipped ${skipped}${hasRef ? '' : ' (no ' + REF + ' here)'}`);
 process.exit(bad ? 1 : 0);
