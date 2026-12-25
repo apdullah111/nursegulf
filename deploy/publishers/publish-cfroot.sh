@@ -391,8 +391,15 @@ if ! git -C "$RT" fetch -q git@github.com:apdullah111/nursegulf.git +refs/heads/
   exit 1
 fi
 _bi=0
+# BRANCH NAMES, NOT REFS AND NOT FETCH_HEAD (25 December 2026). The ref resolver that landed at adaad7b60
+# derives the branch from the name it is given and FETCHES it, refusing when the fetch fails - the property
+# that makes it worth having. Handed `refs/remotes/nursegulf-publish/main` it looked for a branch literally
+# called `nursegulf-publish/main`; handed `FETCH_HEAD` it looked for a branch called `FETCH_HEAD`, and this
+# tree carries a local branch by that name, which is the same trap one step along from HEAD. The gate then
+# reported NOT-RUN and the pages.dev half of the 14:38 publish stopped on a naming mismatch rather than on
+# anything about the branches. Plain names are what the resolver documents and what its self-test proves.
 node "$RT/scripts/check-build-inputs.mjs" --repo "$RT" \
-  --source refs/remotes/origin/source --main refs/remotes/nursegulf-publish/main --cf-root FETCH_HEAD \
+  --source source --main main --cf-root cf-root \
   >> "$LOG" 2>&1 || _bi=$?
 case "$_bi" in
   0) echo "build inputs: every carried path is present on the branches that must have it" ;;
