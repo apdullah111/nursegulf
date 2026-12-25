@@ -40,7 +40,12 @@ on:
 
 permissions:
   contents: write
-  actions: read     # to read this run's own created_at: the stamp's time is the provider's, not the runner's
+  # actions: WRITE, because this workflow now dispatches a run (25 December 2026). The carry below pushes
+  # to source with the job's token, and a push made with that token starts NO workflow - GitHub suppresses
+  # it so a workflow cannot trigger itself in a loop. The publisher's CI gate then waits for a green
+  # `build and smoke` on the sha the carry just pushed and finds none, so a publish that had nothing wrong
+  # with it stops. The dispatch-smoke call in carry() is what covers the commit; `read` cannot make it.
+  actions: write
 
 concurrency:
   group: documents-recheck
@@ -296,6 +301,8 @@ jobs:
       # lag, not loss. Nothing is deleted: rsync without --delete, so a file this tree lacks is left
       # alone rather than removed on the strength of a comparison.
       - name: carry the sweep to source and cf-root
+        env:
+          GH_TOKEN: ${{ github.token }}   # a push made with this token starts no workflow; the dispatch in carry() covers the commit it pushes
         run: |
           set -uo pipefail
           stamp() { python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('generated_at','') or '')" "$1" 2>/dev/null || true; }
@@ -339,7 +346,18 @@ jobs:
             if git diff --cached --quiet; then echo "$branch: already carries this sweep"; cd "$here"; return 0; fi
             git commit -q -m "documents: carry the sweep the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
             for attempt in 1 2 3; do
-              if git push origin "HEAD:$branch"; then echo "$branch carried: $(git rev-parse --short HEAD) (attempt $attempt)"; cd "$here"; return 0; fi
+              if git push origin "HEAD:$branch"; then
+                echo "$branch carried: $(git rev-parse --short HEAD) (attempt $attempt)"
+                # SOURCE ONLY, AND ONLY BECAUSE A TOKEN PUSH STARTS NOTHING (25 December 2026). main and
+                # cf-root are served directly and their carries need no run; source is what the publisher
+                # builds and gates on, so a source carry whose head has no run is a publish stopped for a
+                # reason nobody can see. Guarded to source so a main or cf-root carry never dispatches a
+                # build of a commit that is not the one being published.
+                if [ "$branch" = "source" ]; then
+                  node "$GITHUB_WORKSPACE/scripts/dispatch-smoke.mjs" "$(git rev-parse HEAD)" || { echo "::error::the $branch carry landed but no build covers it"; cd "$here"; return 1; }
+                fi
+                cd "$here"; return 0
+              fi
               echo "$branch attempt $attempt rejected; re-fetching and rebasing"
               git fetch -q origin "$branch" && git rebase "origin/$branch" || { echo "::error::rebase onto $branch failed"; cd "$here"; return 1; }
               sleep $((attempt * 3))
