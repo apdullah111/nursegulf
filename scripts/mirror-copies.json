@@ -1,5 +1,5 @@
 {
-  "note": "One file that lives in more than one place, and the sha256 every copy must equal. The build refuses when a copy in this tree differs. A change to any copy updates this file in the same commit as the copies themselves. This is not a suggestion about which copy is right; the gate only refuses.",
+  "note": "One file that lives in more than one place, and the sha256 every copy must equal. The build refuses when a copy in this tree differs. A change to any copy updates this file in the same commit as the copies themselves. This is not a suggestion about which copy is right; the gate only refuses. 25 December 2026: the carry-dispatch change to forms-recheck.yml and documents-recheck.yml was reverted the same night. Both files are pinned with main authoritative, because a scheduled run executes main's copy, so a source-only edit changes nothing the runner sees and breaks the pin in the act of not fixing anything. The change has to land on main and source together, with this file updated in the same commit on both branches.",
   "workflow_only_on": {
     ".github/workflows/cv-rebuild.yml": {
       "branch": "main",
