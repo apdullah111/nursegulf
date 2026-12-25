@@ -1203,6 +1203,63 @@ if ! node "$HEADS" --base "$SITE" --dist-root "$DIST" --html-list "$HEAD_PAGES" 
 fi
 rm -f "$HEAD_PAGES"
 
+# TWO GUARDS THAT WERE CALLED AND NEVER RAN (25 December 2026). `refuse_collector_revert` and
+# `report_unbuilt_writes` were called here and their definitions were gone: the 5b81da6be rewrite of the
+# entry-wait section replaced a 555-line block with 77 lines and carried these two call lines forward
+# without the functions above them. Every publish since then printed
+#   deploy-publish.sh: line 1208: refuse_collector_revert: command not found
+# and carried on, because a failed command that is not the last one does not stop a script without -e.
+# So a guard that stops a publish from reverting a collector record ran zero times while its name sat in
+# the log looking like a step that passed. They are defined here, above the phase that calls them, and
+# MAIN_SHA - which the rewrite also removed - is resolved first: the branch this commit is being added to,
+# as it stands now, is what a staged blob is compared against.
+MAIN_SHA=$(git rev-parse -q --verify refs/remotes/origin/main 2>/dev/null || git rev-parse -q --verify origin/main 2>/dev/null || true)
+if [ -z "$MAIN_SHA" ]; then
+  echo "STOPPED: cannot resolve main, so this publish cannot tell a collector-owned path it would revert from one it would write. Nothing committed, nothing pushed." >&2
+  exit 1
+fi
+refuse_collector_revert() {
+  own_file=${OWNERSHIP_FILE:-/downloads/pub/deploy/ownership.txt}
+  own_root=$(cd "$(dirname "$own_file")/.." 2>/dev/null && pwd)
+  protect_dirs=$( ( cd "$own_root" && node scripts/ownership.mjs --paths dir ) 2>/dev/null )
+  if [ -z "$protect_dirs" ]; then
+    echo "STOPPED: the ownership rule answered no directory rows, so this publish cannot tell a collector path from its own. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+  bad=""
+  for f in $(git diff --cached --name-only); do
+    for d in $protect_dirs; do
+      case "$f" in
+        $d)
+          [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ] && continue   # the build produced it; the publish may write it
+          main_blob=$(git rev-parse -q --verify "$MAIN_SHA:$f" 2>/dev/null || true)
+          staged_blob=$(git rev-parse -q --verify ":$f" 2>/dev/null || true)
+          if [ -n "$main_blob" ] && [ -n "$staged_blob" ] && [ "$main_blob" != "$staged_blob" ]; then
+            bad="$bad $f"
+          fi
+          ;;
+      esac
+    done
+  done
+  if [ -n "$bad" ]; then
+    echo "STOPPED: the commit would write collector-owned path(s) that this build does not produce and whose bytes are not main's:$bad. A publish does not revert a collector; nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+}
+report_unbuilt_writes() {
+  n=0
+  for f in $(git diff --cached --name-only); do
+    if [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ]; then continue; fi
+    main_blob=$(git rev-parse -q --verify "$MAIN_SHA:$f" 2>/dev/null || true)
+    staged_blob=$(git rev-parse -q --verify ":$f" 2>/dev/null || true)
+    if [ "$main_blob" != "$staged_blob" ]; then
+      echo "     unbuilt write: $f (main ${main_blob:0:12} -> this ${staged_blob:0:12})"
+      n=$((n + 1))
+    fi
+  done
+  echo "     unbuilt writes: $n path(s) staged that the dist does not produce and that differ from main"
+}
+
 # Phase two: the pages.
 git add -A
 refuse_collector_revert
