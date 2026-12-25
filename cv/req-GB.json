@@ -1,10 +1,10 @@
 {
- "built_at": "2026-12-25T01:49:16.571326Z",
+ "built_at": "2026-12-25T01:52:34.985857Z",
  "country": "GB",
  "source": "advert pages on the employers' own boards",
  "full_text": false,
- "note": "152 postings recorded for this country. 152 were read from their own advert text and 149 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
- "postings_with_items": 149,
+ "note": "155 postings recorded for this country. 155 were read from their own advert text and 152 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
+ "postings_with_items": 152,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
@@ -25,6 +25,26 @@
     "soft_shift"
    ],
    "chars": 4880,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|ramsay health care uk|bank scrub nurse odp|preston",
+   "posting_id": "gb-ramsay-healt-81a00cf043",
+   "id": "gb-ramsay-healt-81a00cf043",
+   "title": "Bank Scrub Nurse / ODP",
+   "employer": "Ramsay Health Care UK",
+   "city": "Preston",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Preston/Scrub-Nurse---ODP_JR17290-1",
+   "posted": "2026-12-25",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_theatre"
+   ],
+   "chars": 4571,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -123,6 +143,47 @@
     "sk_medication"
    ],
    "chars": 6040,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|ramsay health care uk|senior staff nurse ward|chorley",
+   "posting_id": "gb-ramsay-healt-5bf76c7d19",
+   "id": "gb-ramsay-healt-5bf76c7d19",
+   "title": "Senior Staff Nurse - Ward",
+   "employer": "Ramsay Health Care UK",
+   "city": "Chorley",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Chorley/Senior-Staff-Nurse---Ward_JR18318",
+   "posted": "2026-12-23",
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "soft_shift"
+   ],
+   "chars": 4382,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "GB|ramsay health care uk|breast cancer clinical nurse specialist|chelmsford",
+   "posting_id": "gb-ramsay-healt-29d4d9c2f3",
+   "id": "gb-ramsay-healt-29d4d9c2f3",
+   "title": "Breast Cancer Clinical Nurse Specialist",
+   "employer": "Ramsay Health Care UK",
+   "city": "Chelmsford",
+   "url": "https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/Chelmsford/Breast-Cancer-Clinical-Nurse-Specialist_JR18259",
+   "posted": "2026-12-23",
+   "spec": "oncology",
+   "level": "specialist",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cl_oncology",
+    "soft_shift"
+   ],
+   "chars": 4397,
    "text_source": "advert body",
    "cv_indexable": true
   },

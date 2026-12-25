@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-25T01:47:57.435769Z",
+ "built_at": "2026-12-25T01:51:13.424449Z",
  "vocabulary_version": 1,
  "min_sample": 15,
  "countries": {
@@ -172,23 +172,23 @@
      }
     }
    },
-   "built_at": "2026-12-25T01:47:57.435769Z"
+   "built_at": "2026-12-25T01:51:13.424449Z"
   },
   "GB": {
    "total": 155,
-   "described": 152,
+   "described": 155,
    "source": "advert pages on the employers' own boards",
    "items": {
-    "reg_nmc_uk": 139,
-    "soft_shift": 58,
-    "cl_theatre": 17,
+    "reg_nmc_uk": 142,
+    "soft_shift": 60,
+    "cl_theatre": 18,
     "cert_iv": 38,
     "sk_medication": 38,
+    "cl_oncology": 16,
     "sk_wound": 30,
     "sk_triage": 19,
     "sk_emr": 1,
     "cert_infection": 11,
-    "cl_oncology": 15,
     "cert_ils": 2,
     "cl_ortho": 3,
     "edu_bsn": 1,
@@ -203,14 +203,14 @@
     "1": 2,
     "2": 7,
     "3": 1,
-    "unstated": 142
+    "unstated": 145
    },
    "specialties": {
     "general": {
-     "total": 114,
+     "total": 115,
      "items": {
-      "reg_nmc_uk": 105,
-      "soft_shift": 42,
+      "reg_nmc_uk": 106,
+      "soft_shift": 43,
       "sk_medication": 26,
       "cert_iv": 31,
       "sk_wound": 29,
@@ -226,10 +226,10 @@
      }
     },
     "theatre": {
-     "total": 17,
+     "total": 18,
      "items": {
-      "reg_nmc_uk": 15,
-      "cl_theatre": 17,
+      "reg_nmc_uk": 16,
+      "cl_theatre": 18,
       "soft_shift": 12,
       "cl_ortho": 3
      }
@@ -243,13 +243,13 @@
      }
     },
     "oncology": {
-     "total": 15,
+     "total": 16,
      "items": {
-      "reg_nmc_uk": 13,
+      "reg_nmc_uk": 14,
+      "cl_oncology": 16,
+      "soft_shift": 5,
       "cert_iv": 6,
-      "cl_oncology": 15,
       "sk_triage": 6,
-      "soft_shift": 4,
       "sk_medication": 7,
       "cert_infection": 1
      }
@@ -272,7 +272,7 @@
      }
     }
    },
-   "built_at": "2026-12-25T01:49:16.571326Z"
+   "built_at": "2026-12-25T01:52:34.985857Z"
   },
   "SA": {
    "total": 16,
@@ -323,7 +323,7 @@
      }
     }
    },
-   "built_at": "2026-12-25T01:49:42.938297Z"
+   "built_at": "2026-12-25T01:53:02.331032Z"
   }
  }
 }
