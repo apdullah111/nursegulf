@@ -154,7 +154,13 @@ for (const p of paths) {
     let buf = null;
     let loc = locs[0];
     for (const candidate of locs) {
-      buf = readBlob(refs[branch], candidate);
+      // READ FROM THE COMMIT THE RESOLVER FETCHED, NOT FROM THE NAME IT WAS GIVEN (25 December 2026). The
+      // resolver takes a branch name, fetches it and returns the commit; it does not promise a local ref
+      // with that name. This loop read `refs[branch]`, so with `--main main` it asked git for `main:path`
+      // and every path came back absent - 12 DISAGREE lines about files the branches all have. Reading the
+      // resolved commit is the same read the verdict already describes ("main (... at 59ce818, fetched this
+      // run)"), and it works for a branch name, a remote-tracking ref or a raw sha alike.
+      buf = readBlob((readRef[branch] || {}).commit || refs[branch], candidate);
       if (buf) { loc = candidate; break; }
     }
     found.push({ branch, loc, buf, stamp: buf ? stampOf(buf) : null });
