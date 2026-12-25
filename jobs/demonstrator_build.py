@@ -1190,11 +1190,24 @@ def _demo_cache_save(name, rows):
 
 
 def demo_sources(budget=None):
-    """Every source, each one cached, refreshed in order while the budget lasts."""
+    """Every source, each one cached, refreshed stalest-first while the budget lasts.
+
+    Order matters as much as the budget. Refreshing in a fixed order meant the boards at the end of
+    the list were never reached on a short run: five of them sat at 71.8 hours while the ones at the
+    top looked fresh every night, and the file said "carried", which reads as normal (owner,
+    2026-12-25). Sorting by cache age means the boards that lost last time are read first this time,
+    so every board is reached inside its own window without raising the budget.
+    """
     budget = DEMO_BUDGET if budget is None else budget
     t0 = time.time()
     rows, status = [], []
+    order = []
     for name, fn in DEMO_SOURCES:
+        _c = _demo_cache_load(name)
+        _age = ((time.time() - _c['at']) / 3600.0) if _c else 1e9
+        order.append((_age, name, fn))
+    order.sort(key=lambda x: (-x[0], x[1]))
+    for _age0, name, fn in order:
         cached = _demo_cache_load(name)
         age_h = ((time.time() - cached['at']) / 3600.0) if cached else None
         if cached and age_h is not None and age_h < DEMO_MAX_AGE_H:
@@ -1223,11 +1236,36 @@ def demo_sources(budget=None):
     print('sources: ' + '; '.join(
         f'{n}={s}({k} rows' + (f', {a}h old' if a is not None else '') + ')'
         for n, s, k, a in status), file=sys.stderr)
-    return rows
+    return rows, status
+
+
+def _board_report(status):
+    """Per-board age and state, and the boards this run could not see, in words.
+
+    The file has to be able to say "this board was not read" as plainly as it says "these are its
+    rows": a carried count that reads as normal is how five boards drifted for three days while the
+    page promised a daily rebuild (owner, 2026-12-25).
+    """
+    boards = []
+    stale = []
+    for name, state, count, age_h in status:
+        boards.append({'board': name, 'state': state, 'rows': count,
+                       'age_hours': age_h,
+                       'within_window': (age_h is not None and age_h <= DEMO_MAX_AGE_H)})
+        if state not in ('fetched', 'cached') or age_h is None or age_h > DEMO_MAX_AGE_H:
+            stale.append('%s (%s%s)' % (name, state,
+                                        '' if age_h is None else ', last read %.1fh ago' % age_h))
+    if stale:
+        sentence = ('These boards were not read in this run and their rows are the last ones we have: '
+                    + '; '.join(stale) + '.')
+    else:
+        sentence = None
+    return boards, sentence
 
 
 def main():
-    rows = demo_sources()
+    rows, _status = demo_sources()
+    _boards, _stale_sentence = _board_report(_status)
     changed = []
     # No row leaves this builder with an empty sector (owner, 2026-12-11): whatever reads the file
     # next may filter on it, and an empty value is indistinguishable from an unrecognised one.
@@ -1314,6 +1352,10 @@ def main():
                  'Arabic, often with no closing date published; where the page carries no date the row '
                  'carries none rather than an estimated one.'),
         'sources': _sources(rows),  # noqa: F821  (defined below main's helpers)
+        # Per-board sweep state, and a sentence naming any board this run could not read. Additive:
+        # 'sources' above stays the destination list the page builds its tabs from.
+        'boards': _boards,
+        'boards_not_swept': _stale_sentence,
         'sources_terms': [
             {
                 'source': 'United Arab Emirates University careers',
