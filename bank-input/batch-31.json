@@ -172,16 +172,16 @@
    "item_type": "case_study",
    "stem": "Which staffing plan uses this team best for the coming hour?",
    "options": [
-    "The assistive person takes the pre-procedure admission alone",
-    "The LPN takes the deteriorating client while the charge nurse does the admissions",
-    "All four nurses start the admissions first and see the deteriorating client afterwards",
-    "Charge nurse takes the deteriorating client and calls the provider, the experienced RN takes the cardiac admission, the LPN takes the stable postoperative and pre-procedure clients, and the assistive person supports vital signs and mobility"
+    "The assistive person starts the pre-procedure admission, the LPN and charge nurse work through the four admissions, and the deteriorating client is seen after them",
+    "The LPN takes the deteriorating client, the charge nurse takes the admissions, and the experienced RN is called once the LPN reports back on the ward about the concern",
+    "All four nurses start the admissions first, and the deteriorating client is seen by whoever finishes their admission first, with the provider called only then",
+    "The charge nurse takes the deteriorating client and calls the provider, the experienced RN takes the cardiac admission, and the LPN and assistive person take the stable clients"
    ],
    "explanation_correct": "The plan matches acuity to competence, keeps the charge nurse on the sickest client, escalates to the provider and uses the assistive person within their role. Starting with the admissions delays the emergency, the LPN cannot carry a client in shock, and an assistive person cannot complete an admission assessment.",
    "explanations_wrong": {
-    "0": "An assistive person cannot perform the assessment an admission requires.",
-    "1": "An LPN cannot carry a client in possible septic shock without RN assessment and judgement.",
-    "2": "Starting with the admissions leaves the deteriorating client without assessment during the minutes that matter."
+    "0": "An assistive person cannot complete the assessment an admission requires, and seeing the deteriorating client after four admissions delays the emergency.",
+    "1": "An LPN cannot carry a client in possible septic shock without RN assessment, and calling the experienced RN only after the LPN reports back delays the escalation.",
+    "2": "Starting with the admissions leaves the deteriorating client without assessment during the minutes that matter, and whoever finishes first is not an assignment decision."
    },
    "key_point": "Assign by acuity and competence, escalate in parallel.",
    "case_id": "nclex-case-059",
