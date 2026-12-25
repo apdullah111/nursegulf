@@ -2475,6 +2475,14 @@ def removal_ledger(new_rows, prev_rows):
         if dl and str(dl)[:10] < today: reasons.append('closing date passed (%s)' % str(dl)[:10])
         v=lh.get(r['url']) or {}
         if v.get('status') in (404,410): reasons.append('page gone (HTTP %s on %s)' % (v.get('status'), v.get('last_check')))
+        # A dead verdict that is not a 404/410 - a page that now redirects to the board's own
+        # "job not found" listing, for instance - used to leave the row with no reason at all, so
+        # emit refused to write and the whole generation stopped (2026-12-25). The link-health
+        # reading is a reason in its own right; name the verdict and the day it was first seen.
+        elif v.get('verdict')=='dead':
+            _dead=[x for x in (v.get('readings') or []) if x.get('verdict')=='dead']
+            reasons.append('link-health verdict: %s (dead since %s, last read %s)' % (
+                (_dead[-1].get('reason') if _dead else 'dead'), v.get('dead_since'), v.get('last_check')))
         # The posting-age cap is a reason in its own right (2026-12-15): a row the source still returns
         # but which is older than the window leaves because of our own rule, and the ledger must say so
         # rather than call it unexplained. Qatar had one such row and the build stopped on it.
