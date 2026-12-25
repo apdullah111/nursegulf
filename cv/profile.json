@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-24T11:29:54.167036Z",
+ "built_at": "2026-12-25T01:44:32.097397Z",
  "vocabulary_version": 1,
  "min_sample": 15,
  "countries": {
@@ -172,19 +172,19 @@
      }
     }
    },
-   "built_at": "2026-12-24T11:29:54.167036Z"
+   "built_at": "2026-12-25T01:44:32.097397Z"
   },
   "GB": {
-   "total": 156,
-   "described": 154,
+   "total": 155,
+   "described": 152,
    "source": "advert pages on the employers' own boards",
    "items": {
-    "reg_nmc_uk": 142,
-    "cl_theatre": 18,
+    "reg_nmc_uk": 139,
     "soft_shift": 58,
-    "cert_iv": 39,
-    "sk_medication": 39,
-    "sk_wound": 31,
+    "cl_theatre": 17,
+    "cert_iv": 38,
+    "sk_medication": 38,
+    "sk_wound": 30,
     "sk_triage": 19,
     "sk_emr": 1,
     "cert_infection": 11,
@@ -203,26 +203,17 @@
     "1": 2,
     "2": 7,
     "3": 1,
-    "unstated": 144
+    "unstated": 142
    },
    "specialties": {
-    "theatre": {
-     "total": 18,
-     "items": {
-      "reg_nmc_uk": 16,
-      "cl_theatre": 18,
-      "soft_shift": 12,
-      "cl_ortho": 3
-     }
-    },
     "general": {
-     "total": 115,
+     "total": 114,
      "items": {
-      "reg_nmc_uk": 107,
+      "reg_nmc_uk": 105,
       "soft_shift": 42,
-      "sk_medication": 27,
-      "cert_iv": 32,
-      "sk_wound": 30,
+      "sk_medication": 26,
+      "cert_iv": 31,
+      "sk_wound": 29,
       "sk_triage": 13,
       "sk_emr": 1,
       "cert_infection": 10,
@@ -232,6 +223,15 @@
       "edu_masters": 2,
       "edu_postbasic": 2,
       "sk_ventilator": 2
+     }
+    },
+    "theatre": {
+     "total": 17,
+     "items": {
+      "reg_nmc_uk": 15,
+      "cl_theatre": 17,
+      "soft_shift": 12,
+      "cl_ortho": 3
      }
     },
     "primary": {
@@ -272,7 +272,7 @@
      }
     }
    },
-   "built_at": "2026-12-24T11:31:13.118830Z"
+   "built_at": "2026-12-25T01:45:54.778403Z"
   },
   "SA": {
    "total": 16,
@@ -323,7 +323,7 @@
      }
     }
    },
-   "built_at": "2026-12-24T11:31:38.881005Z"
+   "built_at": "2026-12-25T01:46:23.207055Z"
   }
  }
 }
