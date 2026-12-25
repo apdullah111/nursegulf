@@ -1,0 +1,21 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
+const PORT=4985;
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';const send=(f)=>{try{r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');let buf=fs.readFileSync(f);if(f.endsWith('ng-auth.js'))buf=Buffer.from(buf.toString('utf8').replace('var GATE_EVERY_ACTION = true;','var GATE_EVERY_ACTION = false;'));r.end(buf);return true}catch{return false}};if(send(path.join('dist',u==='/'?'index.html':u)))return;if(u.endsWith('/')&&send(path.join('dist',u,'index.html')))return;if(send(path.join('dist','index.html')))return;r.statusCode=404;r.end('')}).listen(PORT);
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const pg=await b.newPage();
+await pg.setViewport({width:360,height:800,deviceScaleFactor:3,isMobile:true,hasTouch:true});
+await pg.goto(`http://localhost:${PORT}/nursegulf/sim/`,{waitUntil:'load',timeout:60000});
+await pg.waitForSelector('.sim-begin',{timeout:20000}); await wait(700);
+const bx=await pg.evaluate(()=>{const e=document.querySelector('.sim-begin');const r=e.getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};});
+await pg.mouse.click(bx.x,bx.y); await wait(900);
+// focus a tile with the keyboard-free path: click it (pointerdown starts a drag, so use focus)
+await pg.evaluate(()=>document.querySelector('.sim-item').focus());
+await wait(500);
+const card=await pg.$('.sim-card');
+if(card){ await pg.evaluate(()=>document.querySelector('.sim-card').scrollIntoView({block:'center'})); await wait(250); await card.screenshot({path:'/tmp/card-360.png'}); console.log('card shot'); } else console.log('no card');
+const head=await pg.evaluate(()=>{const h=document.querySelector('.sim-card-h'); return h? h.textContent.slice(0,60):null;});
+console.log('head', JSON.stringify(head));
+await b.close(); srv.close();

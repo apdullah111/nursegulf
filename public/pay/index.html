@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NurseGulf is free · NurseGulf</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<!--
+  NurseGulf - this page used to take payment. It does not any more.
+
+  The owner's decision, 10 December 2026: payment came off the site completely. There is no price,
+  no term, no trial, no transfer, no QR and no order to record. Everything is free and an account
+  is the only thing asked for.
+
+  The page is kept rather than deleted so that a link somebody saved, a browser suggestion or a
+  printed address does not land on a 404. It says what is true in one screen and offers the two
+  things a person can actually do: create an account, or sign in.
+-->
+<style>
+  :root {
+    --c-bg: #070d10;
+    --c-surface: rgba(220, 238, 242, .045);
+    --c-line: rgba(220, 238, 242, .10);
+    --c-ink: #dceef2;
+    --c-ink-2: #aac4c8;
+    --c-ink-3: #7f979b;
+    --c-accent: #139487;
+    --c-accent-bright: #2dd4bf;
+    --r-4: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(900px 420px at 50% -160px, rgba(45, 212, 191, .09), transparent 70%), var(--c-bg);
+    color: var(--c-ink);
+    font: 16px/1.6 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 40px 18px 64px; }
+  h1 { font: 800 30px/1.15 'Plus Jakarta Sans Variable', system-ui, sans-serif; letter-spacing: -.03em; margin: 0 0 12px; }
+  h2 { font: 800 19px/1.3 'Plus Jakarta Sans Variable', system-ui, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; }
+  .kicker { display: inline-block; margin: 0 0 10px; font: 700 11px/1 inherit; letter-spacing: .1em; text-transform: uppercase; color: var(--c-accent-bright); }
+  .lede { color: var(--c-ink-2); margin: 0 0 24px; }
+  .card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-4); padding: 20px; margin: 0 0 16px; }
+  p { margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 14px; padding-left: 20px; color: var(--c-ink-2); }
+  li { margin: 0 0 6px; }
+  .muted { color: var(--c-ink-3); font-size: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .btn {
+    display: inline-block; padding: 13px 22px; border-radius: 12px; border: 1px solid transparent;
+    font: 700 15px/1 inherit; text-decoration: none; cursor: pointer;
+    background: var(--c-accent-bright); color: #04100f;
+  }
+  .btn.ghost { background: transparent; border-color: var(--c-line); color: var(--c-ink); }
+  .foot { margin: 32px 0 0; color: var(--c-ink-3); font-size: 13px; }
+  a { color: var(--c-accent-bright); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="kicker">Everything is free</span>
+  <h1>NurseGulf no longer takes payment</h1>
+  <p class="lede">
+    Nothing on this site is sold. There is no price, no term, no trial and no transfer to send. Every
+    account opens everything: the question bank, the mocks, the documents, the Gulf Ready report on
+    any sitting you take.
+  </p>
+
+  <div class="card">
+    <h2>What an account gets you</h2>
+    <ul>
+      <li>the whole bank and every mock, with an explanation for each option</li>
+      <li>the Gulf Ready report on your own sitting, in full</li>
+      <li>your answers and progress kept with the account, so they follow you between devices</li>
+    </ul>
+    <p class="muted">An account is free and takes a minute. If you were sent an activation code, it is still yours and it is still recorded on your account, but it does not unlock anything extra now, because there is nothing held back.</p>
+    <div class="actions">
+      <button class="btn" type="button" data-auth-open="" onclick="openAccount('signup')">Create an account</button>
+      <button class="btn ghost" type="button" data-auth-open="" onclick="openAccount('signin')">Sign in</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>If you paid before</h2>
+    <p>Your account already has everything, like every other account, so there is nothing to renew and nothing to cancel. If you have a question about a payment you made, write to <a href="mailto:nursegulf.eg@gmail.com">nursegulf.eg@gmail.com</a> and a person will answer.</p>
+  </div>
+
+</div>
+
+<script src="../auth/vendor/supabase.js"></script>
+<script src="../auth/config.js"></script>
+<script>
+/* The account dialog is the site's own module, loaded here the way /redeem/ loads it: this page is
+   served on its own, so it cannot borrow the app shell's loader. The buttons work either way - if
+   the module never arrives, they fall back to the home page, where the same dialog lives. */
+(function () {
+  'use strict';
+  var B = location.pathname.replace(/pay\/.*$/, '');
+  function linkCss(href) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = href;
+    document.head.appendChild(l);
+  }
+  function load(src) {
+    return new Promise(function (done) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = s.onerror = function () { done(); };
+      document.head.appendChild(s);
+    });
+  }
+  linkCss(B + 'auth/ng-auth.css');
+  load(B + 'auth/ng-auth.js');
+
+  window.openAccount = function (view) {
+    var a = window.NurseGulfAuth;
+    if (a && a.open) { a.open(view); return; }
+    location.href = B;
+  };
+})();
+</script>
+</body>
+</html>

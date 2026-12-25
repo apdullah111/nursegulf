@@ -1,0 +1,231 @@
+# Accessibility numbers, measured rather than believed.
+#
+# scripts/a11y-check.mjs existed for days and had never produced a number, because it could not
+# start: it resolved axe-core under scripts/node_modules instead of the package's. The first real
+# sweep ran on 15 December 2026 over 248 sitemap URLs and is recorded in a11y/.
+#
+# It ran on a cron and on demand for a week and never ran once, for the same reason every other cron
+# in this repository never fires: the schedule trigger is not the path that works here. Every run
+# this repo has ever had is a push. So the sweep now hangs off the same trigger the rest of the repo
+# uses, and keeps the schedule as the backstop for a quiet night.
+#
+#   * push to source - a collector commit, a fix, or a touch of a11y.trigger. Its own commits under
+#     a11y/ are excluded, or the sweep's own output would start the next sweep.
+#   * workflow_dispatch - for a token holder who wants the numbers without a commit.
+#   * schedule, daily 04:17Z - kept, but no longer the only path, because it has never fired.
+#   * its own commits - a sweep that records new numbers pushes under a11y/ with this job's token,
+#     and a push made with that token starts no workflow at all. So the sweep dispatches
+#     `build and smoke` itself and holds the run to the commit it pushed: without it every sweep
+#     leaves source head with no run, and the publisher's CI gate keys on the head sha.
+#
+# Two slices, not one call. One sweep of 248 pages outlived a single runner call on 15 December, so
+# the work is split `--slice 0/2` and `--slice 1/2`, each writing its own page files, and a merge
+# step reads them back into one summary. That is why a11y/ carries part files as well as a whole.
+name: accessibility
+# THIS FILE IS MIRRORED, AND A ONE-SIDED EDIT IS A RED ON THE NEXT PUSH. check-workflow-mirror
+# refuses a tree whose copies of a workflow differ, because a push event runs the pushed ref's copy
+# and a schedule event runs the default branch's - so a guard added to one of them does not run from
+# the other. On 23 December the covering-run dispatch was added here alone; the red landed on the
+# push that followed, not on the change, and the publisher's CI gate then had no green head to key
+# on. Land a change here on source AND main in the same push, main first.
+on:
+  push:
+    branches: [source]
+    paths-ignore:
+      - 'a11y/**'
+  schedule:
+    - cron: '17 4 * * *'   # 04:17 UTC daily, off the hour so it does not compete with the sweeps
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'Base URL to audit'
+        required: false
+        default: 'https://nursegulf.pages.dev'
+      limit:
+        description: 'Audit only the first N URLs (0 = the whole sitemap)'
+        required: false
+        default: '0'
+concurrency:
+  group: a11y
+  cancel-in-progress: false
+jobs:
+  axe:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # to record the numbers in a11y/
+      # AND THE RIGHT TO COVER ITS OWN COMMIT. A push made with this job's token starts no
+      # workflow, so the sweep dispatches `build and smoke` for the sha it pushed
+      # (scripts/dispatch-smoke.mjs). That call needs actions:write, and without it every sweep
+      # since the dispatch landed has failed at "record the numbers" AFTER its push - leaving
+      # the numbers on source with no run covering them, which is the state the dispatch exists
+      # to prevent. feeds-refresh carries the same grant for the same reason.
+      actions: write
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: source
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: audit the served pages, slice 0 of 2
+        env:
+          BASE: ${{ github.event.inputs.base || 'https://nursegulf.pages.dev' }}
+        run: |
+          set -euo pipefail
+          node scripts/a11y-check.mjs --base "$BASE" --slice 0/2 --concurrency 8 --out a11y-out
+        continue-on-error: true   # the numbers are the point; a violation must not hide them
+      - name: audit the served pages, slice 1 of 2
+        env:
+          BASE: ${{ github.event.inputs.base || 'https://nursegulf.pages.dev' }}
+        run: |
+          set -euo pipefail
+          node scripts/a11y-check.mjs --base "$BASE" --slice 1/2 --concurrency 8 --out a11y-out
+        continue-on-error: true
+      - name: merge the two slices into one summary
+        env:
+          BASE: ${{ github.event.inputs.base || 'https://nursegulf.pages.dev' }}
+        run: |
+          set -euo pipefail
+          node scripts/a11y-check.mjs --base "$BASE" --merge --out a11y-out
+        continue-on-error: true
+      # THE HEAD-SIGNATURE CHECK LIVES IN THE DAILY WIDER PASS, not in a morning like 22 December.
+      # That day it was written because two hosts' /interview/ pages disagreed, and it found the defect
+      # on its first run - then caught its own fix's regression (/books/ losing its route stylesheet)
+      # minutes later. Neither would have been visible without comparing all 258 routes on both hosts,
+      # so it runs here, daily, beside the audit. It fails the run rather than warning: a page carrying
+      # a different set of stylesheets from its twin is a rendering difference, and a warning about one
+      # would be read as noise within a week.
+      - name: the head of every route, on both hosts
+        run: node scripts/check-head-signature.mjs
+      - name: record the numbers
+        env:
+          GH_TOKEN: ${{ github.token }}   # a push made with this token starts no workflow; the dispatch below is what covers the commit it pushes
+          AUDITED: ${{ github.sha }}      # the commit these numbers were taken on, recorded in the record itself
+        run: |
+          set -euo pipefail
+          # A STEP THAT FAILS INVISIBLY IS THE SAME DEFECT AS A CHECK THAT PASSES WITHOUT MEASURING.
+          # On 22 December this step exited 1 on a860f1ad3 after pushing the numbers AND the covering-run
+          # commit: every effect it exists to produce had happened, and nothing in the run page, the job
+          # page or the annotation said which line failed - the annotation is the whole of "Process
+          # completed with exit code 1". A rehearsal of this script at that commit with the two network
+          # calls stubbed exits 0, so the failure is in the real path and not in the logic. This trap
+          # makes the next failure name its own line and command, where an anonymous reader can see it.
+          trap 'rc=$?; echo "::error title=a11y record step failed::line $LINENO exited $rc: $BASH_COMMAND"; exit $rc' ERR
+          mkdir -p a11y
+          cp a11y-out/summary-0of2.json a11y/summary-part0of2.json
+          cp a11y-out/summary-1of2.json a11y/summary-part1of2.json
+          cp a11y-out/report-0of2.md a11y/report-part0of2.md
+          cp a11y-out/report-1of2.md a11y/report-part1of2.md
+          if [ -f a11y-out/summary.json ]; then cp a11y-out/summary.json a11y/summary.json; fi
+          if [ -f a11y-out/report.md ]; then cp a11y-out/report.md a11y/report.md; fi
+          # THE SWEEP COMMITS ONLY WHEN THE NUMBERS MOVED. Until 17 December 2026 it committed on
+          # every run, because the report carries the run's own timestamp - measured that day, two
+          # consecutive zero-violation runs whose a11y/summary.json was byte-identical and whose
+          # report.md differed only in "generated ...". That is ~50 commits a day of which ~50 carry
+          # no change, and every one is a bot commit on source born untested (a push with a workflow's
+          # own token creates no run), so the churn costs CI and attention both. The comparison below
+          # ignores the run's timestamp and nothing else: strip "generated": "<iso>" from the JSON and
+          # "generated <iso>" from the markdown, compare each file against HEAD's copy, and commit once
+          # if any of them differs. Nothing is written back when nothing changed, so the committed
+          # record keeps the instant its numbers last moved - which is the only instant it is about.
+          norm() { sed -E 's/("generated"[[:space:]]*:[[:space:]]*")[^"]*"/\1"/g; s/generated [0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z/generated -/g'; }
+          # CANONICAL, AND THE CLASSIFICATION LIVES IN ONE FILE. scripts/a11y-canon.mjs names every field
+          # that is a RENDERING of the numbers rather than a number - the run's timestamp, the top-N
+          # worstPages list whose membership is a tie-break, the note that restates a count - and keeps
+          # everything else. That file is the enumeration; this step just asks it, so the next field is
+          # added to a list rather than discovered by a live run committing when nothing moved.
+          canon() { node scripts/a11y-canon.mjs "$1"; }
+          # THE CONTROL, EVERY RUN: a page appearing or disappearing must change the canon whatever the
+          # counts, and a rendering-only difference must not. If either stops holding, this refuses to
+          # decide rather than committing on something it does not measure.
+          node scripts/a11y-canon.mjs --self-test
+          changed=0
+          for f in a11y/summary.json a11y/summary-part0of2.json a11y/summary-part1of2.json a11y/findings.json; do
+            [ -f "$f" ] || continue
+            if ! diff -q <(git show "HEAD:$f" 2>/dev/null | canon /dev/stdin) <(canon "$f") >/dev/null; then
+              echo "a11y: $f changed (numbers, not order)"
+              changed=1
+            fi
+          done
+          if [ "$changed" = 0 ]; then
+            # Put the committed bytes back so the run leaves the tree exactly as it found it: a
+            # workflow that ends with a dirty tree is one step away from the churn this removes.
+            git checkout HEAD -- a11y
+            echo "a11y: the numbers are unchanged - only the run's timestamp moved; nothing committed"
+            exit 0
+          fi
+          git config user.email deploy@nursegulf.invalid
+          git config user.name 'NurseGulf deploy lane'
+          # THE NUMBERS NAME THEIR TREE AND THEIR COVERING RUN, in words rather than by a missing
+          # field. On 22 December seven sweeps pushed numbers whose dispatch had been refused, and a
+          # reader - me - took "pagesAudited 258, pagesFailed 0" as checked when no run covered the
+          # commit it sat on. The record now says which commit it was taken on, and states plainly
+          # that nothing covered it unless the dispatch below starts a run; that line is rewritten
+          # with the run once one exists.
+          node -e 'const fs=require("fs");for(const f of ["a11y/summary.json","a11y/summary-part0of2.json","a11y/summary-part1of2.json"]){if(!fs.existsSync(f))continue;const j=JSON.parse(fs.readFileSync(f,"utf8"));j.audited_commit=process.env.AUDITED||null;j.covered_by_run="none recorded - this sweep pushes with the workflow token, so no run covers this commit unless the dispatch that follows starts one";fs.writeFileSync(f,JSON.stringify(j,null,2)+"\n")}'
+          git add a11y
+          git diff --cached --quiet && exit 0
+          git commit -m "a11y: the sweep's numbers"
+          # Other lanes commit to source while a sweep runs - the first CI run of this workflow lost
+          # its push to exactly that race and reported only "exit code 1". Rebase onto whatever
+          # landed and try again, five times, before calling it a failure.
+          pushed=""
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:source; then pushed=$(git rev-parse HEAD); break; fi
+            echo "a11y: push rejected (attempt $attempt), rebasing on source"
+            # THE RETRY NAMES ITS OWN FAILURE, AND NOT THE ABORT'S. On 22 December this loop failed
+            # at 14:12Z, 16:08Z and 19:43Z, and every run page carried one line - "line 73 exited 128:
+            # git rebase --abort" - because the abort ran on a rebase that had REFUSED TO START and so
+            # masked whatever the rebase itself said. Three reds on routine collector pushes, none of
+            # them readable, which is the same defect as a warning that cries wolf.
+            #   --deepen: the checkout is depth 1, so a new tip can arrive with no history in common
+            #   and a rebase needs a merge base.
+            #   rebase.autoStash: a dirty tree makes rebase refuse before it starts; the sweep's own
+            #   a11y-out/ files are the reason a tree here is ever dirty.
+            git fetch -q --deepen=50 origin source || git fetch -q origin source
+            if ! rebase_out=$(git -c rebase.autoStash=true rebase origin/source 2>&1); then
+              echo "::error title=a11y push retry failed::attempt $attempt could not rebase onto source: $rebase_out"
+              git rebase --abort 2>/dev/null || true
+              exit 1
+            fi
+          done
+          if [ -z "$pushed" ]; then
+            echo "a11y: could not push the numbers after 5 attempts"
+            exit 1
+          fi
+          # A PUSH MADE WITH THIS JOB'S OWN TOKEN STARTS NOTHING, so the sweep dispatches the build
+          # for the commit it pushed. scripts/dispatch-smoke.mjs is that rule, shared with the feed
+          # carries rather than written twice: it dispatches, waits for the run, names the commit it
+          # covers, and fails loudly when no run appears.
+          dispatch_out=$(node scripts/dispatch-smoke.mjs "$pushed") || exit 1
+          echo "$dispatch_out"
+          # The record is corrected only now, because only now is there a run to name. If the push
+          # below loses a race the step fails and the record keeps the honest "none recorded" line.
+          AUDITED="$pushed" COVERED="$dispatch_out" node -e 'const fs=require("fs");const line=(process.env.COVERED||"").split("\n").filter(Boolean).pop()||"dispatched";for(const f of ["a11y/summary.json","a11y/summary-part0of2.json","a11y/summary-part1of2.json"]){if(!fs.existsSync(f))continue;const j=JSON.parse(fs.readFileSync(f,"utf8"));j.covered_by_run="build and smoke dispatched for this commit: "+line;fs.writeFileSync(f,JSON.stringify(j,null,2)+"\n")}'
+          git add a11y
+          git -c user.email=deploy@nursegulf.invalid -c user.name='NurseGulf deploy lane' commit -q -m "a11y: the covering run for $pushed" || true
+          git push origin HEAD:source || echo "a11y: the covering-run line did not push; the record keeps its honest none-recorded line"
+          # THE COVERING-RUN COMMIT IS A PUSH TOO, AND IT WAS THE ONE PUSH NOTHING COVERED. It lands
+          # seconds after the numbers commit and it moves the head of source; the dispatch above names
+          # the NUMBERS commit, so the new head had no run at all. The publisher's CI gate keys on the
+          # head sha, and a head with no run is neither red nor green: it waits, then stops. On 23
+          # December that was f18fc4057 - zero runs, and the gate could not fall back to an identical
+          # tree either, because the near-miss trees differ in the collector-owned files every sweep
+          # rewrites (forms/manifest.json, forms/build.py, documents/manifest.json). So every a11y
+          # sweep left the next publish blocked. The covering commit is dispatched like any other
+          # automated push; the run it starts writes no files, so this cannot chain.
+          if cover_head=$(git rev-parse HEAD); then
+            if ! cover_out=$(node scripts/dispatch-smoke.mjs "$cover_head"); then
+              echo "::error title=a11y covering-run commit uncovered::no build and smoke run for $cover_head, so the next publish will refuse it; dispatch one by hand"
+            fi
+            [ -n "${cover_out:-}" ] && echo "$cover_out"
+          fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: a11y-results
+          path: a11y-out/
+          retention-days: 30

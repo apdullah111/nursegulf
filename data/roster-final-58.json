@@ -1,0 +1,219 @@
+{
+ "generated": "2026-12-10",
+ "basis": "the served interview bank on both hosts at 14:18 on 10 December, md5 063196aaf1c3: 69 hospital rows, 11 retired, 58 live. Supersedes data/roster-final-60.json, which kept two cards the served bank has retired.",
+ "authoritative_for": "the deploy lane, as the list of cards that should be live. The served bank is the authority for the retirement reasons; this file only states which ids stay on the wall.",
+ "frozen_total": 58,
+ "held_by_main": [],
+ "holds_note": "No holds remain. Main's 14:20 ruling on 10 December supersedes the 13:30 holds: al-salam and al-hussein are retired in the served bank with reasons quoting his own instruction, so neither is restored, and taiba-hospital and kuwait-hospital are live in their own right and need no hold to stay.",
+ "over_six": {
+  "Egypt": "7, within the cap now that al-salam and al-hussein are off"
+ },
+ "keep_by_country": {
+  "Bahrain": [
+   "american-mission-hospital",
+   "royal-bahrain-hospital",
+   "salmaniya-medical-complex"
+  ],
+  "Canada": [
+   "montreal-general-hospital",
+   "sickkids",
+   "sunnybrook-health-sciences-centre",
+   "the-ottawa-hospital",
+   "toronto-general-hospital",
+   "vancouver-general-hospital"
+  ],
+  "Egypt": [
+   "al-nas",
+   "baheya",
+   "cleopatra",
+   "dar-al-fouad",
+   "hospital-57357",
+   "magdi-yacoub",
+   "saudi-german"
+  ],
+  "England": [
+   "addenbrookes-hospital",
+   "guys-hospital",
+   "kings-college-hospital",
+   "royal-brompton-hospital",
+   "st-thomas-hospital",
+   "uclh"
+  ],
+  "Germany": [
+   "frankfurt-university-hospital",
+   "heidelberg-university-hospital",
+   "lmu-klinikum-munich",
+   "uke-hamburg",
+   "university-hospital-cologne"
+  ],
+  "Jordan": [
+   "istishari-hospital",
+   "king-hussein-cancer-center"
+  ],
+  "Kuwait": [
+   "al-seef-hospital",
+   "kuwait-hospital",
+   "royale-hayat-hospital",
+   "taiba-hospital"
+  ],
+  "Oman": [
+   "khoula-hospital",
+   "nizwa-hospital",
+   "royal-hospital"
+  ],
+  "Qatar": [
+   "sidra-doha"
+  ],
+  "Saudi Arabia": [
+   "dsfh-jeddah",
+   "johns-hopkins-aramco-healthcare",
+   "kamc-makkah",
+   "kamc-riyadh",
+   "kfshrc",
+   "king-fahad-medical-city"
+  ],
+  "Singapore": [
+   "changi-general-hospital",
+   "gleneagles-hospital",
+   "national-university-hospital-singapore",
+   "singapore-general-hospital"
+  ],
+  "United Arab Emirates": [
+   "cleveland-clinic-abu-dhabi",
+   "dubai-hospital",
+   "rashid-hospital",
+   "sheikh-khalifa-medical-city",
+   "ssmc-abu-dhabi"
+  ],
+  "United States": [
+   "brigham-and-womens-hospital",
+   "cleveland-clinic-ohio",
+   "massachusetts-general-hospital",
+   "mayo-clinic",
+   "md-anderson",
+   "stanford-hospital"
+  ]
+ },
+ "counts": 13,
+ "counts_by_country": {
+  "Bahrain": 3,
+  "Canada": 6,
+  "Egypt": 7,
+  "England": 6,
+  "Germany": 5,
+  "Jordan": 2,
+  "Kuwait": 4,
+  "Oman": 3,
+  "Qatar": 1,
+  "Saudi Arabia": 6,
+  "Singapore": 4,
+  "United Arab Emirates": 5,
+  "United States": 6
+ },
+ "country_lines_that_change_from_the_60": {
+  "Egypt": "9 to 7, because al-salam and al-hussein are retired in the served bank and neither is restored"
+ },
+ "no_country_emptied": "Every country that had a card keeps at least one. Qatar keeps one, sidra-doha.",
+ "retired": [
+  {
+   "id": "al-hussein",
+   "name": "Al-Hussein University Hospital",
+   "city": "Cairo",
+   "country": "Egypt",
+   "retired_reason": "Removed on his direct answer when asked whether to keep it: remove it, do not add it.",
+   "records_kept": true,
+   "note": "Off the wall. The record, photographs, gallery and credit rows stay in the bank and in data/directory, so a return is a roster change and not a rebuild."
+  },
+  {
+   "id": "al-salam",
+   "name": "Al Salam International Hospital",
+   "city": "Maadi, Cairo",
+   "country": "Egypt",
+   "retired_reason": "Removed by his instruction: Egypt is the seven he named by hand, and As-Salam Maadi is not among them.",
+   "records_kept": true,
+   "note": "Off the wall. The record, photographs, gallery and credit rows stay in the bank and in data/directory, so a return is a roster change and not a rebuild."
+  },
+  {
+   "id": "al-salam-international-hospital",
+   "name": "Al Salam International Hospital",
+   "city": "Bneid Al Gar",
+   "country": "Kuwait",
+   "retired_reason": "Off the wall at his instruction on 10 December 2026: the card carried no photograph, and his rule is that whatever stays must be complete, a real photograph and full data. The record, its photographs and its galleries stay here untouched, so setting this flag back to false and returning the id to data/roster-final.json brings the card back the moment a licensed photograph is found.",
+   "records_kept": true,
+   "note": "Off the wall. The record, photographs, gallery and credit rows stay in the bank and in data/directory, so a return is a roster change and not a rebuild."
+  },
+  {
+   "id": "al-wakra-hospital",
+   "name": "Al Wakra Hospital",
+   "city": "Al Wakrah",
+   "country": "Qatar",
+   "retired_reason": "Off the wall at his instruction on 10 December 2026: the card carried no photograph, and his rule is that whatever stays must be complete, a real photograph and full data. The record, its photographs and its galleries stay here untouched, so setting this flag back to false and returning the id to data/roster-final.json brings the card back the moment a licensed photograph is found.",
+   "records_kept": true,
+   "note": "Off the wall. The record, photographs, gallery and credit rows stay in the bank and in data/directory, so a return is a roster change and not a rebuild."
+  },
+  {
+   "id": "american-hospital-dubai",
+   "name": "American Hospital Dubai",
+   "city": "Dubai",
+   "country": "United Arab Emirates",
+   "retired_reason": "Off the wall at his instruction on 10 December 2026: the card carried no photograph, and his rule is that whatever stays must be complete, a real photograph and full data. The record, its photographs and its galleries stay here untouched, so setting this flag back to false and returning the id to data/roster-final.json brings the card back the moment a licensed photograph is found.",
+   "records_kept": true,
+   "note": "Off the wall. The record, photographs, gallery and credit rows stay in the bank and in data/directory, so a return is a roster change and not a rebuild."
+  },
+  {
+   "id": "aspetar-doha",
+   "name": "Aspetar Orthopaedic and Sports Medicine Hospital",
+   "city": "Doha",
+   "country": "Qatar",
+   "retired_reason": "Off the wall at his instruction on 10 December 2026: the card carried no photograph, and his rule is that whatever stays must be complete, a real photograph and full data. The record, its photographs and its galleries stay here untouched, so setting this flag back to false and returning the id to data/roster-final.json brings the card back the moment a licensed photograph is found.",
+   "records_kept": true,
+   "note": "Off the wall. The record, photographs, gallery and credit rows stay in the bank and in data/directory, so a return is a roster change and not a rebuild."
+  },
+  {
+   "id": "dusseldorf-university-hospital",
+   "name": "University Hospital Düsseldorf",
+   "city": "Düsseldorf",
+   "country": "Germany",
+   "retired_reason": "Off the wall at his instruction on 10 December 2026: the card carried no photograph, and his rule is that whatever stays must be complete, a real photograph and full data. The record, its photographs and its galleries stay here untouched, so setting this flag back to false and returning the id to data/roster-final.json brings the card back the moment a licensed photograph is found.",
+   "records_kept": true,
+   "note": "Off the wall. The record, photographs, gallery and credit rows stay in the bank and in data/directory, so a return is a roster change and not a rebuild."
+  },
+  {
+   "id": "ncccr-doha",
+   "name": "National Center for Cancer Care and Research",
+   "city": "Doha",
+   "country": "Qatar",
+   "retired_reason": "Off the wall at his instruction on 10 December 2026: the card carried no photograph, and his rule is that whatever stays must be complete, a real photograph and full data. The record, its photographs and its galleries stay here untouched, so setting this flag back to false and returning the id to data/roster-final.json brings the card back the moment a licensed photograph is found.",
+   "records_kept": true,
+   "note": "Off the wall. The record, photographs, gallery and credit rows stay in the bank and in data/directory, so a return is a roster change and not a rebuild."
+  },
+  {
+   "id": "sohar-hospital",
+   "name": "Sohar Hospital",
+   "city": "Sohar",
+   "country": "Oman",
+   "retired_reason": "Off the wall at his instruction on 10 December 2026: the card carried no photograph, and his rule is that whatever stays must be complete, a real photograph and full data. The record, its photographs and its galleries stay here untouched, so setting this flag back to false and returning the id to data/roster-final.json brings the card back the moment a licensed photograph is found.",
+   "records_kept": true,
+   "note": "Off the wall. The record, photographs, gallery and credit rows stay in the bank and in data/directory, so a return is a roster change and not a rebuild."
+  },
+  {
+   "id": "sultan-qaboos-hospital",
+   "name": "Sultan Qaboos Hospital",
+   "city": "Salalah",
+   "country": "Oman",
+   "retired_reason": "Off the wall at his instruction on 10 December 2026: the card carried no photograph, and his rule is that whatever stays must be complete, a real photograph and full data. The record, its photographs and its galleries stay here untouched, so setting this flag back to false and returning the id to data/roster-final.json brings the card back the moment a licensed photograph is found.",
+   "records_kept": true,
+   "note": "Off the wall. The record, photographs, gallery and credit rows stay in the bank and in data/directory, so a return is a roster change and not a rebuild."
+  },
+  {
+   "id": "tan-tock-seng-hospital",
+   "name": "Tan Tock Seng Hospital",
+   "city": "Singapore",
+   "country": "Singapore",
+   "retired_reason": "Off the wall at his instruction on 10 December 2026: the card carried no photograph, and his rule is that whatever stays must be complete, a real photograph and full data. The record, its photographs and its galleries stay here untouched, so setting this flag back to false and returning the id to data/roster-final.json brings the card back the moment a licensed photograph is found.",
+   "records_kept": true,
+   "note": "Off the wall. The record, photographs, gallery and credit rows stay in the bank and in data/directory, so a return is a roster change and not a rebuild."
+  }
+ ],
+ "note": "58 live cards, every one with a photograph of its own. Eleven retired rows stay in the bank with their reasons. Nothing here renames, reorders or substitutes anything; it states the live set as served and nothing more. Per country: Bahrain 3, Canada 6, Egypt 7, England 6, Germany 5, Jordan 2, Kuwait 4, Oman 3, Qatar 1, Saudi Arabia 6, Singapore 4, United Arab Emirates 5, United States 6."
+}

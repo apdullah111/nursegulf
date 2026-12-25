@@ -1,0 +1,139 @@
+name: discovery
+
+# ONCE A NIGHT, ON ITS OWN CLOCK.
+#
+# Discovery reads dated, online-first listings. They change by the day, not by the hour, so running it
+# on every publish and every five-hourly floor was fetch budget spent producing the same zero - main's
+# call on 21 December, and the right one.
+#
+# The two limits travel in the output itself, not in a message: a candidate is link-level until a
+# person has read it for being free, accredited, current, online and open; and a run that finds nothing
+# still reports what it read, so a quiet night is not a silence.
+#
+# CAVEAT, WRITTEN HERE BECAUSE IT BITES EVERY OTHER CRON IN THIS REPO: scheduled events here have
+# arrived twelve to sixteen hours late and one never fired at all. If this stops delivering, the floor
+# that dispatches it is a push to discovery.trigger, the same path feeds-refresh uses.
+on:
+  schedule:
+    - cron: '29 2 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'discovery.trigger'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: discovery
+  cancel-in-progress: false
+
+jobs:
+  # DISCOVERY. The three jobs above can only tell you that what the feeds already hold is still there:
+  # courses_refresh.py and events_recheck.py re-read the rows they are given and never append one. Until
+  # this job existed, the standing instruction to add new verified items was carried out by nobody, and
+  # "nothing new today" and "nobody looked" were the same silence.
+  #
+  # It writes state/discovery/candidates.json and NEVER a feed. One writer per feed, and nothing reaches
+  # a page without a person approving it: every candidate carries the page it was found on and the date
+  # it was seen, and every run records what it read, so a run that finds nothing still says where it
+  # looked. It costs one runner and the same fetch budget as its siblings; no token, no new service.
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        ref: main
+        fetch-depth: 0
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: the instrument's own red case, before it is trusted with the feeds
+      run: node scripts/discover-candidates-test.mjs
+    - name: sweep the dated, online-first listings this lane declared
+      run: |
+        set -uo pipefail
+        node scripts/discover-candidates.mjs --sources scripts/discovery-sources.json --out state/discovery/candidates.json --delay 150 || echo "::warning::the listing sweep reached no listing"
+    - name: look for courses and events that are not in the feeds yet
+      run: |
+        set -uo pipefail
+        # The feed sweep is the expensive half: it fetches every page the feeds point at. It is capped
+        # here so a nightly run stays inside the job's timeout, and the cap is visible in looked_at.
+        node scripts/discover-candidates.mjs --feed courses/index.json --section courses --out state/discovery/candidates.json --limit 60 --delay 150 || echo "::warning::the courses pass reached no page; the events pass still runs"
+        node scripts/discover-candidates.mjs --feed events/index.json --section events --out state/discovery/candidates.json --delay 150 || echo "::warning::the events pass reached no page"
+    - name: say what was found and what was looked at
+      run: |
+        python3 - <<'EOF'
+        import json, sys
+        d = json.load(open('state/discovery/candidates.json'))
+        lines = []
+        ls = d.get('listing_sweep')
+        if ls:
+            looked = ls.get('looked_at', {})
+            lines.append('listing sweep: %d candidate(s), %d of %d listing(s) read, %d failed'
+                         % (ls.get('counts', {}).get('candidates', 0), looked.get('pages_read', 0),
+                            looked.get('sources', 0), looked.get('pages_failed', 0)))
+            for c in ls.get('candidates', [])[:10]:
+                lines.append('   %s  <- %s  (%s)' % (c.get('title', '')[:70], c.get('url', ''), c.get('seen', '')))
+        for section, report in sorted(d.items()):
+            if section == 'listing_sweep':
+                continue
+            looked = report.get('looked_at', {})
+            found = report.get('counts', {}).get('candidates', 0)
+            lines.append('%s: %d candidate(s), %d page(s) read, %d failed, %d provider(s)'
+                         % (section, found, looked.get('pages_read', 0),
+                            looked.get('pages_failed', 0), len(looked.get('providers', []))))
+            for c in report.get('candidates', [])[:10]:
+                lines.append('   %s  <- %s  (%s)' % (c.get('title', '')[:70], c.get('url', ''), c.get('seen', '')))
+        text = '\n'.join(lines)
+        print(text)
+        open('/tmp/discovery-summary.txt', 'w').write(text + '\n')
+        if not lines:
+            sys.exit('the review file holds no section at all, so nothing was looked at')
+        EOF
+        cat /tmp/discovery-summary.txt >> "$GITHUB_STEP_SUMMARY"
+    - name: commit the review file when it changed
+      run: |
+        set -euo pipefail
+        git config user.name "nursegulf discovery bot"
+        git config user.email "discovery-bot@users.noreply.github.com"
+        git add state/discovery/candidates.json
+        if git diff --cached --quiet; then
+          echo "Nothing changed; the candidates file is identical to main's."
+          exit 0
+        fi
+        git commit -m "discovery: candidates for review, $(date -u +%Y-%m-%dT%H:%MZ)"
+        for attempt in 1 2 3; do
+          if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+            echo "Pushed on attempt $attempt."
+            exit 0
+          fi
+          echo "Attempt $attempt did not push; retrying."
+          sleep $((attempt * 10))
+        done
+        echo "::error::could not push the review file after three attempts." >&2
+        exit 1
+    - name: liveness stamp
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        created=""
+        for attempt in 1 2 3; do
+          created=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .created_at 2>/dev/null || true)
+          [ -n "$created" ] && break
+          echo "attempt $attempt to read this run's created_at failed; retrying"
+          sleep $((attempt * 5))
+        done
+        if [ -z "$created" ]; then
+          echo "::error::could not read this run's created_at, so no stamp was written. A stamp with the runner's clock would be a lie."
+          exit 1
+        fi
+        python3 scripts/liveness_stamp.py \
+          --job feeds-refresh.discover \
+          --timestamp "$created" \
+          --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+          --run-id "${{ github.run_id }}" --head-sha "${{ github.sha }}" \
+          --commit

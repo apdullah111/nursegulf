@@ -1,0 +1,30 @@
+import puppeteer from 'puppeteer-core';
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const DIR='dist';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';const send=(f)=>{try{const b=fs.readFileSync(f);r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');r.end(b);return true}catch{return false}};if(send(path.join(DIR,u==='/'?'index.html':u)))return;if(u.endsWith('/')&&send(path.join(DIR,u,'index.html')))return;if(send(path.join(DIR,'index.html')))return;r.statusCode=404;r.end('')}).listen(5092);
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const pg=await b.newPage(); await pg.setViewport({width:360,height:800,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+await pg.goto('http://127.0.0.1:5092/nursegulf/sim/',{waitUntil:'load'});
+await pg.waitForSelector('.sim-begin'); await (await pg.$('.sim-begin')).tap(); await wait(1300);
+const log=()=>pg.evaluate(()=>[...document.querySelectorAll('.l')].map(e=>e.textContent.replace(/\s+/g,' ').trim()));
+const state=()=>pg.evaluate(()=>({pumpA:document.querySelector('.sim-pump-name')?.textContent?.trim(), pumpRate:document.querySelector('.sim-pump-rate')?.textContent?.trim()||null, bayClass:document.querySelector('.sim-bay')?.className}));
+await (await pg.$('.sim-cabtab')).tap(); await wait(650);
+await pg.evaluate(()=>{const i=document.querySelector('input[aria-label="Search the cupboard"]'); const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; set.call(i,'cannula'); i.dispatchEvent(new Event('input',{bubbles:true}))}); await wait(600);
+// real taps, element handles, no synthetic click
+const cellBtn=await pg.evaluateHandle(()=>[...document.querySelectorAll('.sim-cell')].find(x=>/Peripheral cannula/i.test(x.textContent)).querySelector('.sim-give'));
+await cellBtn.tap(); await wait(800);
+const dEl=await pg.evaluateHandle(()=>[...document.querySelectorAll('.sim-dests button')].find(b=>/back of the hand/i.test(b.textContent)));
+await dEl.tap(); await wait(900);
+const diag=await pg.evaluate(()=>({says:[...document.querySelectorAll('.sim-say,.sim-says,[role="status"]')].map(e=>e.textContent.replace(/\s+/g,' ').trim()).slice(0,4), tail:document.body.innerText.split('\n').filter(l=>/cannula|Site|access|refus/i.test(l)).slice(0,6)}));
+console.log('AFTER TAP SITE', JSON.stringify({log:(await log()).slice(-3), state:await state(), diag}));
+// now the drug, by real tap too
+await pg.evaluate(()=>{[...document.querySelectorAll('.sim-cats button')].find(x=>/^Vasopressors/i.test(x.textContent.trim())).click()}); await wait(500);
+const drugBtn=await pg.evaluateHandle(()=>{const c=[...document.querySelectorAll('.sim-cell')].find(x=>/Noradrenaline/i.test(x.textContent)); return c.querySelector('.sim-give')});
+await drugBtn.tap(); await wait(800);
+const chA=await pg.evaluateHandle(()=>[...document.querySelectorAll('.sim-dests button')].find(b=>/Channel A/i.test(b.textContent)));
+await chA.tap(); await wait(900);
+console.log('AFTER TAP DRUG', JSON.stringify({log:(await log()).slice(-3), state:await state()}));
+await pg.screenshot({path:'/tmp/e2e3.png'});
+await b.close(); srv.close(); process.exit(0);

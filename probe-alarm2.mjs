@@ -1,0 +1,51 @@
+import puppeteer from 'puppeteer-core';
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
+const DIR='dist';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';const send=(f)=>{try{const b=fs.readFileSync(f);r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');r.end(b);return true}catch{return false}};if(send(path.join(DIR,u==='/'?'index.html':u)))return;if(u.endsWith('/')&&send(path.join(DIR,u,'index.html')))return;if(send(path.join(DIR,'index.html')))return;r.statusCode=404;r.end('')}).listen(4941);
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+for(const f of fs.readdirSync('dist/assets').filter(f=>f.startsWith('index-')&&f.endsWith('.js'))){const b=fs.readFileSync('dist/assets/'+f);console.log('ASSET',f,b.length,'sha256',crypto.createHash('sha256').update(b).digest('hex').slice(0,12))}
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const pg=await b.newPage(); await pg.setViewport({width:360,height:800,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+await pg.evaluateOnNewDocument(()=>{ window.__osc=[]; const AC=window.AudioContext||window.webkitAudioContext; const o=AC.prototype.createOscillator; AC.prototype.createOscillator=function(){const x=o.call(this);const s=x.start.bind(x);x.start=(w)=>{try{window.__osc.push({at:performance.now(),f:x.frequency.value})}catch{};return s(w)};return x}; });
+await pg.goto('http://127.0.0.1:4941/nursegulf/sim/',{waitUntil:'load'});
+await pg.waitForSelector('.sim-begin'); await (await pg.$('.sim-begin')).tap(); await wait(800);
+const snd = await pg.evaluate(()=>{const b=document.querySelector('.sim-soundbtn'); if(b) b.click(); return b?b.textContent.trim():'none'});
+console.log('SOUND', snd);
+const openCab = async()=>{ const t=await pg.evaluate(()=>document.querySelector('.sim-cabtab')?.className||''); if(!/open/.test(t)) await (await pg.$('.sim-cabtab')).tap(); await wait(700); };
+await openCab();
+const giveOn = async (cat,name)=>{ await pg.evaluate((c)=>{const t=[...document.querySelectorAll('.sim-cats button')].find(b=>new RegExp(c,'i').test(b.textContent)); if(t)t.click()},cat); await wait(500);
+  const ok=await pg.evaluate((n)=>{const c=[...document.querySelectorAll('.sim-cell')].find(x=>new RegExp(n,'i').test(x.textContent)); if(!c)return null; const g=c.querySelector('.sim-give'); if(g){g.click(); return 'give'} return 'nogive'},name); await wait(450);
+  const dest=await pg.evaluate((n)=>{const c=[...document.querySelectorAll('.sim-cell')].find(x=>new RegExp(n,'i').test(x.textContent)); const d=c?.querySelector('.sim-dest'); if(d){const t=d.textContent.trim(); d.click(); return t} return null},name); await wait(500);
+  console.log('  give',name,'->',ok,'->',dest); };
+await giveOn('Lines and access','cannula');
+await giveOn('Fluids','crystalloid|chloride|hartmann|ringer');
+await giveOn('Vasopressors','Noradrenaline');
+await openCab();
+const pump = await pg.evaluate(()=>{const p=document.querySelector('.sim-pump'); const go=p?.querySelector('.sim-pump-go'); const rate=p?.querySelector('.sim-pump-rate')?.textContent?.replace(/\s+/g,' ').trim(); const name=p?.querySelector('.sim-pump-name')?.textContent; if(!go) return {err:'no start button', pump:!!p}; const label=go.textContent.trim(); go.click(); return {name, rate, label}});
+await wait(700);
+const running = await pg.evaluate(()=>({led:!!document.querySelector('.sim-pump-led.on'), go:document.querySelector('.sim-pump-go')?.textContent.trim(), rate:document.querySelector('.sim-pump-rate')?.textContent.replace(/\s+/g,' ').trim()}));
+console.log('PUMP', JSON.stringify(pump), 'after start', JSON.stringify(running));
+await (await pg.$('.sim-cabtab')).tap(); await wait(600);
+const sp=await pg.evaluateHandle(()=>[...document.querySelectorAll('.sim-speed button')].find(b=>b.textContent.trim().startsWith('4')));
+if(sp.asElement()) await sp.asElement().tap();
+const sample=()=>pg.evaluate(()=>{const a=document.querySelector('.sim-alarms'); const pill=a?.querySelector('[class*=danger],[class*=warn],li,span'); const cls=pill?pill.className:''; return {map:+document.querySelector('.nm.map span')?.textContent, hr:+document.querySelector('.nm.hr span')?.textContent, al:(a?.textContent||'').trim().slice(0,40), tone:/danger/.test(cls)?'danger':/warn/.test(cls)?'warn':'none'}});
+const t0=Date.now(); const series=[];
+for(let i=0;i<22;i++){ const s=await sample(); s.ms=Date.now()-t0; series.push(s); if(s.map>=63) break; await wait(1000); }
+const riseAt = series.find(s=>s.map>=63);
+console.log('RISE series', series.map(s=>s.map).join(' '), '| crossed 63 at', riseAt?riseAt.ms:'never', 'ms | MAP at start', series[0].map);
+// hold in the band: sample 24 s, count tone changes and beeps
+const t1=Date.now(); const hold=[]; const osc0=(await pg.evaluate(()=>window.__osc.length));
+for(let i=0;i<24;i++){ const s=await sample(); s.ms=Date.now()-t1; hold.push(s); await wait(1000); }
+const tones=hold.map(s=>s.tone); let flips=0; for(let i=1;i<tones.length;i++) if(tones[i]!==tones[i-1]) flips++;
+const maps=hold.map(s=>s.map);
+const osc1=await pg.evaluate(()=>window.__osc.length);
+console.log('HOLD maps', maps.join(' '));
+console.log('HOLD min/max MAP', Math.min(...maps), Math.max(...maps), '| tones', tones.join(','), '| tone flips', flips);
+console.log('HOLD beeps in', Math.round((Date.now()-t1)/1000),'s:', osc1-osc0, '| 988Hz:', (await pg.evaluate(()=>window.__osc.filter(o=>Math.abs(o.f-988)<1).length)));
+console.log('HOLD alarms text samples', JSON.stringify([...new Set(hold.map(s=>s.al))]));
+const logLines=await pg.evaluate(()=>[...document.querySelectorAll('.sim-log li')].map(li=>li.textContent.replace(/\s+/g,' ').trim().slice(0,120)));
+console.log('LOG', JSON.stringify(logLines));
+await openCab(); await wait(400);
+await pg.screenshot({path:'/tmp/a1-alarm-clear.png'});
+await b.close(); srv.close(); process.exit(0);

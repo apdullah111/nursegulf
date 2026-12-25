@@ -1,0 +1,21 @@
+import puppeteer from 'puppeteer-core';
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const DIR='dist';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';const send=(f)=>{try{const b=fs.readFileSync(f);r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');r.end(b);return true}catch{return false}};if(send(path.join(DIR,u==='/'?'index.html':u)))return;if(u.endsWith('/')&&send(path.join(DIR,u,'index.html')))return;if(send(path.join(DIR,'index.html')))return;r.statusCode=404;r.end('')}).listen(5089);
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const pg=await b.newPage(); await pg.setViewport({width:360,height:800,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+await pg.goto('http://127.0.0.1:5089/nursegulf/sim/',{waitUntil:'load'});
+await pg.waitForSelector('.sim-begin'); await (await pg.$('.sim-begin')).tap(); await wait(1400);
+const geo=await pg.evaluate(()=>{const e=document.querySelector('.sim-examine'); const r=e.getBoundingClientRect(); const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  const at=document.elementFromPoint(cx,cy); const cs=getComputedStyle(e);
+  const chain=[]; let el=at; for(let i=0;i<4&&el;i++){chain.push(el.tagName+'.'+(el.className||'').toString().slice(0,24)+' z='+getComputedStyle(el).zIndex+' pos='+getComputedStyle(el).position); el=el.parentElement;}
+  return {chain, html:(at?.outerHTML||'').slice(0,90), cx:Math.round(cx), cy:Math.round(cy), topmost: at? at.tagName+'.'+(at.className||'').toString().slice(0,30):'none', isBtn: at===e||e.contains(at), touchAction:cs.touchAction, pointerEvents:cs.pointerEvents}});
+console.log('GEO', JSON.stringify(geo));
+await pg.touchscreen.tap(geo.cx, geo.cy); await wait(700);
+console.log('AFTER TOUCHSCREEN.TAP panel:', await pg.evaluate(()=>!!document.querySelector('.sim-exam')));
+await pg.evaluate(()=>document.querySelector('.sim-exam')?.querySelector('button')?.click()); await wait(400);
+await pg.mouse.click(geo.cx, geo.cy); await wait(600);
+console.log('AFTER MOUSE.CLICK panel:', await pg.evaluate(()=>!!document.querySelector('.sim-exam')));
+await b.close(); srv.close(); process.exit(0);

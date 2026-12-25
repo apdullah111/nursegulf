@@ -1,0 +1,10 @@
+{
+  "note": "The rank rule for new items: an item that first ships at or after first_gated_batch must put its key at rank 1 or 2 by option length, counting rank 1 as the SHORTEST option. Rank 3 and 4 are refused with the item id and its rank. The older bank is exempt by batch age, not by section: 70.00% of its four-distinct-length items sit at rank 3, and refusing them would block every build. `pending_repair` names any items already published with the tell, so a refusal can be read as known debt; its count is a ratchet that may only fall. It is empty as of 20 December 2026, when the six items from batch 139 were repaired into rank 2. Never add an id to it to pass a build.",
+  "frozen_at": "2026-12-20",
+  "first_gated_batch": 139,
+  "convention": "rank 1 = shortest of the four option lengths; rank = 1 + the number of options shorter than the keyed one",
+  "pending_repair": {
+    "count": 0,
+    "ids": []
+  }
+}

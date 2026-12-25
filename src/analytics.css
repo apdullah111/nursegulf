@@ -1,0 +1,214 @@
+/* ---------------------------------------------------------------- analytics
+   One section, one motion vocabulary. Cards assemble (form), a line of light crosses once
+   (travel), and everything then rests (settle). Only transform, opacity and SVG stroke move,
+   so the whole page stays inside the frame budget on a phone.
+
+   Every value this section uses is declared once, in the block below, and read from there.
+   When the design system branch lands, this block is the only thing that has to be pointed at
+   its tokens: nothing further down the file hard-codes a colour, radius, duration or face. */
+
+.ana{
+  /* surfaces */
+  --ana-surface:linear-gradient(180deg,rgba(220,238,242,.075),rgba(220,238,242,.035) 60%,rgba(220,238,242,.025));
+  --ana-surface-quiet:linear-gradient(180deg,rgba(220,238,242,.045),rgba(220,238,242,.02));
+  --ana-border:var(--line);
+  --ana-radius:22px;
+  --ana-radius-sm:18px;
+  --ana-pad:22px;
+  --ana-gap:16px;
+
+  /* ink */
+  --ana-ink:var(--ink);
+  --ana-ink-2:var(--ink-2);
+  --ana-ink-3:var(--ink-3);
+  --ana-strong:#e8f6f8;
+  --ana-strong-accent:#d8fff4;
+
+  /* accent + status */
+  --ana-accent:var(--teal-bright);
+  --ana-accent-deep:var(--teal-2);
+  --ana-mint:#9df0cd;
+  --ana-mint-pale:#bff5e6;
+  --ana-warn:var(--amber);
+  /* fire orange, for the score handle on the accuracy bars. Deliberately hotter than --ana-warn
+     (the amber #f5b761 that means "warning" on the weak-topic cards) and short of --ana-bad. */
+  --ana-ember:#ff7a2e;
+  --ana-warn-ink:#ffd9a3;
+  --ana-warn-ink-strong:#ffe6c0;
+  --ana-bad:var(--red);
+
+  /* type */
+  --ana-type-display:'Plus Jakarta Sans Variable','Inter Variable',sans-serif;
+  --ana-type-body:'Inter Variable',system-ui,sans-serif;
+
+  /* motion: one easing, three durations, and a stagger */
+  --ana-ease:cubic-bezier(.16,1,.3,1);
+  --ana-dur-reveal:760ms;
+  --ana-dur-count:900ms;
+  --ana-dur-ring:1150ms;
+  --ana-stagger:70ms;
+}
+.ana{max-width:1180px}
+.ana :where(h1,h2,h3){font-family:var(--ana-type-display)}
+.ana-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 22px;flex-wrap:wrap}
+.ana-eyebrow{margin:0 0 8px;font:600 var(--fs-micro) var(--ana-type-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ana-ink-3)}
+.ana-lede{margin:8px 0 0;color:var(--ana-ink-2);font-size:var(--fs-body);line-height:1.6;max-width:62ch}
+.ana-where{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:var(--fs-small);color:var(--ana-ink-3)}
+.ana-dot{width:6px;height:6px;border-radius:50%;background:var(--ana-accent);box-shadow:0 0 12px rgba(45,212,191,.85)}
+
+/* ---------- the grid */
+.ana-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--ana-gap)}
+
+/* ---------- card: form */
+.ana-card{position:relative;grid-column:span 6;overflow:hidden;padding:var(--ana-pad) var(--ana-pad) 20px;border-radius:var(--ana-radius);
+  background:var(--ana-surface);
+  border:1px solid var(--ana-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 24px 60px -44px rgba(0,0,0,.95)}
+.ana-card--wide{grid-column:span 12}
+.ana-card--readiness{grid-column:span 7;min-height:342px}
+.ana-card--momentum{grid-column:span 5;min-height:342px}
+.ana-card--quiet{background:var(--ana-surface-quiet)}
+.ana-card-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.ana-card-head .ana-eyebrow{margin:0}
+.ana-pill{font:500 var(--fs-meta) var(--ana-type-body);color:var(--ana-ink-2);border:1px solid var(--ana-border);background:rgba(220,238,242,.05);
+  /* the caption wraps rather than clipping: at phone width a long one ran past its pill and the
+     sentence was cut mid-word. One implementation, in the source, not a rebuild of a built asset. */
+  padding:4px 10px;border-radius:999px}
+.ana-pill b{color:var(--ink);font-weight:650}
+.ana-pill--teal{color:var(--ana-mint-pale);border-color:rgba(45,212,191,.34);background:rgba(45,212,191,.11)}
+.ana-pill--warn{color:#ffd9a3;border-color:rgba(245,183,97,.3);background:rgba(245,183,97,.1)}
+
+/* the reveal itself: 14px of rise, nothing else */
+.ana-rv{opacity:0;transform:translateY(14px)}
+.ana-rv.is-in{opacity:1;transform:none;transition:opacity calc(var(--ana-dur-reveal) - 140ms) var(--ana-ease),transform var(--ana-dur-reveal) var(--ana-ease)}
+
+/* one line of light, one direction, once */
+.ana-sweep{position:absolute;top:0;left:0;right:0;height:1px;overflow:hidden;pointer-events:none}
+.ana-sweep::after{content:'';position:absolute;top:0;left:0;height:1px;width:34%;transform:translateX(-120%);
+  background:linear-gradient(90deg,transparent,rgba(157,240,205,.85),transparent)}
+.is-in .ana-sweep::after{animation:anaSweep calc(var(--ana-dur-ring) + 120ms) var(--ana-ease) 240ms 1 both}
+@keyframes anaSweep{to{transform:translateX(360%)}}
+
+/* ---------- readiness */
+.ana-readiness{display:grid;grid-template-columns:236px minmax(0,1fr);gap:22px;align-items:center}
+.ana-gauge{position:relative;justify-self:center}
+.ana-gauge-svg{width:100%;height:100%;display:block;overflow:visible}
+.ana-gauge-track,.ana-gauge-fill{transform:rotate(-90deg);transform-origin:110px 110px}
+.ana-gauge-track{fill:none;stroke:rgba(220,238,242,.07);stroke-width:11}
+.ana-gauge-fill{fill:none;stroke:url(#anaGauge);stroke-width:11;stroke-linecap:round;
+  filter:drop-shadow(0 0 10px rgba(45,212,191,.4))}
+.ana-gauge-tick{stroke:rgba(220,238,242,.34);stroke-width:1.5;stroke-linecap:round}
+.ana-gauge-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.ana-gauge-value{font:700 44px/1 var(--ana-type-display);letter-spacing:-.03em}
+.ana-gauge-empty{font:600 var(--fs-small)/1.3 var(--ana-type-body);color:var(--ana-ink-2);max-width:120px}
+.ana-gauge-sub{font:600 var(--fs-micro) var(--ana-type-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ana-ink-3)}
+
+.ana-band{margin:0;font:650 var(--fs-sec)/1.25 var(--ana-type-display);letter-spacing:-.01em;color:var(--ana-strong-accent)}
+.ana-band-note{margin:5px 0 14px;font-size:var(--fs-small);color:var(--ana-ink-3)}
+.ana-band-track{position:relative;height:4px;border-radius:999px;background:rgba(220,238,242,.08);margin:0 0 20px;overflow:visible}
+.ana-band-track i{display:block;height:100%;border-radius:999px;transform-origin:left;transition:transform var(--ana-dur-count) var(--ana-ease) 180ms;
+  background:linear-gradient(90deg,var(--ana-accent-deep),var(--ana-accent) 65%,var(--ana-mint))}
+.ana-band-track u{position:absolute;top:-2px;width:1px;height:8px;background:rgba(220,238,242,.25)}
+.ana-cta{margin-top:4px}
+.ana-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.ana-stats dt{font:600 var(--fs-micro) var(--ana-type-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ana-ink-3)}
+.ana-stats dd{margin:3px 0 0;font:700 var(--fs-sec)/1.1 var(--ana-type-display);letter-spacing:-.01em}
+.ana-stats--row{margin-top:20px}
+.ana-of{color:var(--ana-ink-3);font-size:var(--fs-body);font-weight:600}
+.ana-foot{margin:14px 0 0;font-size:var(--fs-meta);line-height:1.55;color:var(--ana-ink-3);max-width:52ch}
+
+/* numbers never reflow while they count */
+.ana-num{position:relative;display:inline-block;font-variant-numeric:tabular-nums;text-align:left}
+.ana-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- momentum */
+.ana-spark{display:flex;align-items:flex-end;gap:5px;height:124px;padding:4px 0 0;border-bottom:1px solid var(--ana-border)}
+.ana-spark i{position:relative;flex:1;height:100%}
+.ana-spark u{position:absolute;left:0;right:0;bottom:0;height:100%;border-radius:3px 3px 1px 1px;transform-origin:bottom;
+  background:linear-gradient(180deg,rgba(157,240,205,.9),rgba(45,212,191,.34))}
+.ana-spark i.is-today u{background:linear-gradient(180deg,var(--ana-mint-pale),rgba(45,212,191,.55));box-shadow:0 0 14px -4px rgba(45,212,191,.8)}
+
+/* ---------- coverage */
+.ana-areas{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.ana-area-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.ana-area-name{font:600 var(--fs-body) var(--ana-type-body);color:var(--ana-strong)}
+.ana-area-nums{font-size:var(--fs-small);color:var(--ana-ink-3);white-space:nowrap}
+.ana-area-nums b{font:700 var(--fs-card) var(--ana-type-display);color:var(--ink);font-variant-numeric:tabular-nums}
+.ana-area-nums em{font-style:normal}
+.ana-none{font:600 var(--fs-small) var(--ana-type-body);color:var(--ana-ink-3);letter-spacing:.02em}
+.ana-area-note{margin:7px 0 0;font-size:var(--fs-meta);color:var(--ana-ink-3)}
+.ana-area.is-thin .ana-area-name{color:var(--ana-warn-ink-strong)}
+
+.ana-track{position:relative;height:8px;border-radius:999px;background:rgba(220,238,242,.07)}
+.ana-fill{position:absolute;inset:0;border-radius:999px;transform-origin:left;transform:scaleX(0)}
+.ana-mark{position:absolute;top:50%;width:3px;height:18px;margin-top:-9px;border-radius:2px;
+  background:var(--ana-ember);transform:translateX(-50%);pointer-events:none;
+  box-shadow:0 0 0 1px rgba(7,13,16,.6),0 0 8px rgba(255,122,46,.45)}
+.ana-fill.teal{background:linear-gradient(90deg,rgba(15,118,110,.9),var(--ana-accent) 72%,var(--ana-mint))}
+.ana-fill.amber{background:linear-gradient(90deg,rgba(122,82,22,.9),var(--ana-warn) 78%,#ffd9a3)}
+.ana-fill.red{background:linear-gradient(90deg,rgba(150,50,50,.85),var(--ana-bad) 80%,#fca5a5)}
+
+/* ---------- weak topics */
+.ana-weak{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.ana-weak li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.ana-weak-name{font-size:var(--fs-small);color:var(--ana-strong)}
+.ana-weak-num{font-size:var(--fs-meta);color:var(--ana-ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ana-weak .ana-track{grid-column:1/-1;height:3px;margin-top:2px}
+.ana-link{margin-top:16px;border:0;background:none;padding:0 0 2px;color:var(--ana-accent);font:600 var(--fs-small) var(--ana-type-body);
+  cursor:pointer;border-bottom:1px solid rgba(45,212,191,.35)}
+.ana-link:hover{color:var(--ana-mint)}
+.ana-link[disabled]{color:var(--ana-ink-3);border-color:var(--ana-border);cursor:not-allowed}
+
+/* ---------- mocks */
+.ana-mock-rows{display:grid;gap:2px}
+.ana-mock-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--ana-border);font-size:var(--fs-small);color:var(--ana-ink-2)}
+.ana-mock-row b{font:700 var(--fs-card) var(--ana-type-display);color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ---------- honesty */
+.ana-caveats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+.ana-caveats li{position:relative;padding-left:14px;font-size:var(--fs-small);line-height:1.6;color:var(--ana-ink-2)}
+.ana-caveats li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:rgba(45,212,191,.5)}
+.ana-caveats b{color:var(--ink);font-weight:600}
+.ana-loading{display:flex;align-items:center;justify-content:center;min-height:220px}
+.ana-quiet{margin:0;font-size:var(--fs-small);line-height:1.6;color:var(--ana-ink-3);max-width:44ch}
+
+/* ---------- the mistakes row that used to sit on this page */
+.ana-mist{margin:0 0 16px;padding:0;min-height:62px;background:rgba(245,183,97,.06);border-color:rgba(245,183,97,.22)}
+.ana-mist-btn{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.ana-mist-n{font:800 var(--fs-page) var(--ana-type-display);color:var(--ana-warn);font-variant-numeric:tabular-nums;min-width:3ch}
+.ana-mist-copy{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.ana-mist-copy b{font:600 var(--fs-small) var(--ana-type-body);color:var(--ink)}
+.ana-mist-copy span{font-size:var(--fs-small);color:var(--ana-ink-3)}
+.ana-mist-go{font:600 var(--fs-small) var(--ana-type-body);color:var(--ana-warn);white-space:nowrap}
+
+@media (max-width:1000px){
+  .ana-card--readiness,.ana-card--momentum{grid-column:span 12}
+  .ana-readiness{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .ana-readiness-side{width:100%;text-align:left}
+  .ana-foot{max-width:none}
+}
+@media (max-width:620px){
+  /* every card takes the full width: at 360 a half-width card is 152px, and the weak-topics row
+     cannot hold a topic name and its count in that, so the name painted over the number */
+  .ana-card{grid-column:span 12;padding:18px 16px 16px;border-radius:var(--ana-radius-sm)}
+  .ana-caveats{grid-template-columns:1fr}
+  .ana-stats dd{font-size:var(--fs-sec)}
+  .ana-gauge{width:190px !important;height:190px !important}
+  .ana-gauge-value{font-size:38px}
+  .ana-head{margin-bottom:16px}
+  .ana-mist-go{display:none}
+  /* the caption pill cannot sit beside the eyebrow on a phone: 251px of nowrap text in a
+     318px card was clipped mid-word. Let the head row wrap and the pill take its own line. */
+  .ana-card-head{flex-wrap:wrap;row-gap:8px}
+  .ana-pill{white-space:normal}
+}
+
+/* stillness: the final state, no motion at all */
+@media (prefers-reduced-motion: reduce){
+  .ana-rv{opacity:1 !important;transform:none !important;transition:none !important}
+  .ana-rv.is-in{transition:none !important}
+  .ana-sweep::after{animation:none !important;opacity:0 !important}
+  .ana-gauge-fill{transition:none !important}
+  .ana-band-track i{transition:none !important}
+  .ana-spark u{transition:none !important}
+  .ana-fill{transition:none !important}
+}

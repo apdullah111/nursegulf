@@ -1,0 +1,20 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
+const PORT=4999;
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';const send=(f)=>{try{r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');let buf=fs.readFileSync(f);if(f.endsWith('ng-auth.js'))buf=Buffer.from(buf.toString('utf8').replace('var GATE_EVERY_ACTION = true;','var GATE_EVERY_ACTION = false;'));r.end(buf);return true}catch{return false}};if(send(path.join('dist',u==='/'?'index.html':u)))return;if(u.endsWith('/')&&send(path.join('dist',u,'index.html')))return;if(send(path.join('dist','index.html')))return;r.statusCode=404;r.end('')}).listen(PORT);
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader']});
+const pg=await b.newPage(); await pg.setViewport({width:1280,height:900});
+await pg.goto(`http://localhost:${PORT}/nursegulf/sim/`,{waitUntil:'load'});
+await pg.waitForSelector('.sim-begin',{timeout:15000}); await wait(700);
+await pg.evaluate(()=>document.querySelector('.sim-begin')?.click()); await wait(1200);
+await pg.evaluate(()=>{const m=[...document.querySelectorAll('.sim-modal')].find(x=>/Before you begin/i.test(x.textContent)); m?.querySelector('button')?.click();});
+await wait(1400);
+console.log(JSON.stringify(await pg.evaluate(()=>{
+  const sh=document.querySelector('.sim-shelf'); const r=sh.getBoundingClientRect();
+  const cats=[...document.querySelectorAll('.sim-cats button')].map(e=>{const b=e.getBoundingClientRect(); return {t:e.textContent.trim().slice(0,10), right:Math.round(b.right), w:Math.round(b.width), sw:e.scrollWidth, cw:e.clientWidth};});
+  const items=[...document.querySelectorAll('.sim-items .sim-item')].map(e=>{const b=e.getBoundingClientRect(); return {right:Math.round(b.right)};});
+  return {shelfRight:Math.round(r.right), shelfW:Math.round(r.width), pad:getComputedStyle(sh).paddingRight, maxCatRight:Math.max(...cats.map(c=>c.right)), maxItemRight:Math.max(...items.map(i=>i.right)), clippedCats:cats.filter(c=>c.sw>c.cw), cats:cats.slice(0,3)};
+})));
+await b.close(); srv.close();

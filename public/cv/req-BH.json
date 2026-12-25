@@ -1,0 +1,92 @@
+{
+ "built_at": "2026-12-21T01:54:19.209382Z",
+ "country": "BH",
+ "source": "advert pages on the employers' own boards",
+ "full_text": true,
+ "note": "Requirement records for 4 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked. 4 postings are a small sample: this file describes those adverts, not a national standard, and it states no frequency for any requirement.",
+ "postings_with_items": 4,
+ "title_only": 0,
+ "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
+ "postings": [
+  {
+   "key": "BH|ibn al nafees hospital|staff nurses|",
+   "posting_id": "bh-ibn-al-nafee-8ab58442d8",
+   "id": "bh-ibn-al-nafee-8ab58442d8",
+   "title": "Staff Nurses",
+   "employer": "Ibn Al-Nafees Hospital",
+   "city": "",
+   "url": "https://www.ibnalnafees.com/careers",
+   "posted": null,
+   "spec": "general",
+   "level": "entry",
+   "years": 3,
+   "items": [
+    "cert_bls",
+    "edu_bsn",
+    "lang_english"
+   ],
+   "chars": 4377,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "BH|bahrain specialist hospital|urgent opening for registered nurse dialysis|",
+   "posting_id": "bh-bahrain-spec-74ccb5c977",
+   "id": "bh-bahrain-spec-74ccb5c977",
+   "title": "Urgent Opening For Registered Nurse (Dialysis)",
+   "employer": "Bahrain Specialist Hospital",
+   "city": "",
+   "url": "https://bahrainspecialisthospital.com/careers/urgent-opening-for-registered-nurse-dialysis",
+   "posted": null,
+   "spec": "renal",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_masters",
+    "cl_dialysis"
+   ],
+   "chars": 8779,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "BH|bahrain specialist hospital|registered nurse|",
+   "posting_id": "bh-bahrain-spec-b87c75e953",
+   "id": "bh-bahrain-spec-b87c75e953",
+   "title": "Registered Nurse",
+   "employer": "Bahrain Specialist Hospital",
+   "city": "",
+   "url": "https://bahrainspecialisthospital.com/careers/registered-nurse",
+   "posted": null,
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_masters"
+   ],
+   "chars": 8725,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "BH|bahrain specialist hospital|director of nursing arabic speaking|",
+   "posting_id": "bh-bahrain-spec-5590adf550",
+   "id": "bh-bahrain-spec-5590adf550",
+   "title": "Director of Nursing (Arabic speaking)",
+   "employer": "Bahrain Specialist Hospital",
+   "city": "",
+   "url": "https://bahrainspecialisthospital.com/careers/director-of-nursing-arabic-speaking",
+   "posted": null,
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "edu_masters",
+    "lang_arabic"
+   ],
+   "chars": 8743,
+   "text_source": "advert body",
+   "cv_indexable": true
+  }
+ ]
+}

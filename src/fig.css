@@ -1,0 +1,38 @@
+/* ==========================================================================
+   NurseGulf figures  ·  fig.css
+
+   The drawing rules live in figures.tsx. This file only places them.
+
+   The stroke takes the colour of whatever it sits in, so one figure works on a
+   card, on the page, and inside a tinted panel without a second copy. The wash
+   inside a figure is always the accent, whatever the stroke is.
+   ========================================================================== */
+
+.ui-fig {
+  display: block;
+  flex: none;
+  color: var(--c-accent-bright);
+  overflow: visible;
+}
+
+/* On a tinted or accented panel the figure steps back rather than competing
+   with the block it sits in. */
+.ui-empty--inline .ui-fig { color: var(--c-ink-2); }
+
+/* 360 is the design width: 88px is large enough to be the first thing read in
+   an empty section and small enough to leave the sentence above the fold. */
+.ui-empty-fig .ui-fig { width: 88px; height: 88px; }
+@media (min-width: 820px) {
+  .ui-empty-fig .ui-fig { width: 96px; height: 96px; }
+}
+
+/* Figures are static. The only motion in an empty state is the block itself
+   arriving, which is a transform and an opacity on one composited layer. */
+.ui-empty { animation: uiEmptyIn var(--dur-4) var(--ease-out) both; }
+@keyframes uiEmptyIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-empty { animation: none; }
+}

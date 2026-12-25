@@ -1,0 +1,18 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
+const PORT=4997;
+const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0].replace(/^\/nursegulf/,'')||'/';const send=(f)=>{try{r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');let buf=fs.readFileSync(f);if(f.endsWith('ng-auth.js'))buf=Buffer.from(buf.toString('utf8').replace('var GATE_EVERY_ACTION = true;','var GATE_EVERY_ACTION = false;'));r.end(buf);return true}catch{return false}};if(send(path.join('dist',u==='/'?'index.html':u)))return;if(u.endsWith('/')&&send(path.join('dist',u,'index.html')))return;if(send(path.join('dist','index.html')))return;r.statusCode=404;r.end('')}).listen(PORT);
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome-stable',args:['--no-sandbox','--enable-unsafe-swiftshader']});
+const pg=await b.newPage(); await pg.setViewport({width:1280,height:900});
+await pg.goto(`http://localhost:${PORT}/nursegulf/sim/`,{waitUntil:'load'});
+await pg.waitForSelector('.sim-begin',{timeout:15000}); await wait(700);
+await pg.evaluate(()=>document.querySelector('.sim-begin')?.click()); await wait(1200);
+await pg.evaluate(()=>{const m=[...document.querySelectorAll('.sim-modal')].find(x=>/Before you begin/i.test(x.textContent)); m?.querySelector('button')?.click();});
+await wait(1200);
+await pg.evaluate(()=>{const t=[...document.querySelectorAll('.sim-cats button')].find(x=>/Lines and access/i.test(x.textContent)); t.click();});
+await wait(600);
+console.log(JSON.stringify(await pg.evaluate(()=>[...document.querySelectorAll('.sim-items .sim-item')].map(e=>{const r=e.getBoundingClientRect(); return {t:e.textContent.trim().slice(0,22), x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)};}))));
+console.log(JSON.stringify(await pg.evaluate(()=>{const e=document.querySelector('.sim-items'); const r=e.getBoundingClientRect(); return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height), scrollH:e.scrollHeight};})));
+await b.close(); srv.close();

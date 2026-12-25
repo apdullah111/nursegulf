@@ -1,0 +1,34 @@
+<!--
+  NurseGulf - the password reset email. A CODE, not a link.
+
+  Owner's decision, 10 December 2026: the reset is a six-digit code the person types on the site,
+  then a new password twice. A link was rejected because the ordinary case is a phone: the site is
+  open in one browser and the mailbox in another, and a link that has to be opened in the same
+  browser the reset started in is where people get stuck.
+
+  Where it goes: Supabase -> Authentication -> Emails -> Templates -> "Reset password".
+    Subject:  Your NurseGulf reset code is {{ .Token }}
+    Body:     the fragment below, pasted as-is. This file IS what is in the dashboard; the comment
+              block is not pasted, everything after it is.
+
+  {{ .Token }} is the code. The "one hour" and "works once" sentences match the project as it
+  stands: Email OTP expiration 3600 seconds, Email OTP length 6 (read from the dashboard on
+  10 December 2026). Change the copy with the setting, not after it.
+
+  Nothing here says whether the address has an account, so the email cannot be used to find out
+  who is registered.
+-->
+<h2>Reset your password</h2>
+
+<p>We got a request to reset the password on your NurseGulf account.</p>
+
+<p style="font-size:14px;color:#6b7280;margin-bottom:4px;">Your code</p>
+<p style="font-size:32px;font-weight:700;letter-spacing:6px;color:#0f766e;margin-top:0;">{{ .Token }}</p>
+
+<p>Enter it on the NurseGulf page where you asked to reset, then choose a new password. The code works once and expires in one hour.</p>
+
+<div style="border-top:1px solid #e5e7eb;padding-top:14px;margin:20px 0 18px;">
+<p style="margin:0;font-size:15px;font-weight:600;">Team NurseGulf</p>
+</div>
+
+<p style="font-size:13px;color:#6b7280;">If you did not ask for this, ignore this email. Your password has not changed.</p>

@@ -1,0 +1,190 @@
+#!/usr/bin/env node
+// Has main moved under this build since it started?
+//
+// WHY THIS EXISTS. The publish pushes in two phases: phase one commits everything that is not HTML
+// (build-id.json, the asset chunks, and every non-HTML data file), phase two commits the pages after
+// the remaining gates. Its own comment says phase one is safe because "the pages still name the
+// previous build's chunks, which are still in the tree, so nothing a reader can load is broken by this
+// commit" - which is true for the entry chunk and FALSE for the data. On 24 December a CV gate refused
+// between the two phases, and github.io was left serving a page that loads the previous bundle beside a
+// bank/index.json declaring 1,663 gulf items while that bundle held 1,657. A candidate saw a count six
+// higher than the bank could serve.
+//
+// The deeper cause is the one the whole night kept producing: a build is a snapshot of main, and the
+// collectors do not stop while it runs. The build carries main's collector files at its start and
+// derives served files from them; if main's copy moves after that, the tree holds a generation that
+// main has already left, and the publish would ship it.
+//
+// So this compares the files the BUILD READS AND DERIVES FROM against main, by bytes, at publish time.
+// Equal means the tree is still the snapshot main holds and the publish can proceed. Different means
+// main moved after this build started: the derived files in the tree are one generation behind, and the
+// honest answer is a rebuild, not a push. It runs before phase one, so a refusal leaves the host
+// exactly as it was.
+//
+// What it deliberately does NOT check: the feeds the publish carries wholesale (courses, events,
+// scholarships). Those are collector-owned and the publish is supposed to take main's copy at publish
+// time; they are not inputs the build derived anything from.
+//
+// Usage: node scripts/check-publish-inputs.mjs --tree /downloads/pub --main <ref>
+//        node scripts/check-publish-inputs.mjs --self-test
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const sha = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 12);
+
+/* The inputs the build derives served files from. cv/req-*.json feeds cv/index.json, cv/sets.json and
+   cv/profile.json; jobs/index.json is the feed the CV gates measure the records against. Each is
+   collector-owned on main, so a later main means a later input than the build read. */
+const INPUTS = [
+  // The build tree keeps cv under public/; the deploy tree keeps it at the root. Try both, in this
+  // order, and use whichever the tree actually has - a path that is simply not there must not read as
+  // "nothing moved".
+  { tree: ['public/cv/req-*.json', 'cv/req-*.json'], main: 'cv/req-*.json' },
+  { tree: ['jobs/index.json', 'public/jobs/index.json'], main: 'jobs/index.json' },
+];
+
+function gitShow(ref, p, cwd) {
+  try {
+    return { buf: execFileSync('git', ['-C', cwd, 'show', `${ref}:${p}`], { maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }) };
+  } catch (e) {
+    const msg = String(e.message);
+    if (/does not exist|exists on disk, but not in|Path .* does not exist/i.test(msg)) return { absent: true };
+    return { error: msg.split('\n')[0] };
+  }
+}
+
+function expand(tree, pattern) {
+  const dir = path.dirname(pattern);
+  const base = path.basename(pattern);
+  const re = new RegExp('^' + base.replace(/[.]/g, '\\.').replace(/\*/g, '.*') + '$');
+  const d = path.join(tree, dir);
+  if (!fs.existsSync(d)) return [];
+  return fs.readdirSync(d).filter((f) => re.test(f)).sort().map((f) => `${dir}/${f}`);
+}
+
+function check({ tree, main }) {
+  const lines = [];
+  let moved = 0;
+  let unknown = 0;
+  const paths = INPUTS.flatMap(({ tree: candidates, main: m }) => {
+    for (const t of candidates) {
+      const mainPathOf = (f) => {
+        const hit = /^req-(.+)\.json$/.exec(path.basename(f));
+        return hit ? m.replace('*', hit[1]) : m;
+      };
+      const found = t.includes('*') ? expand(tree, t).map((f) => [f, mainPathOf(f)]) : (fs.existsSync(path.join(tree, t)) ? [[t, m]] : []);
+      if (found.length) return found;
+    }
+    return [];
+  });
+  if (!paths.length) {
+    return { bad: 1, lines: [`publish-inputs: FAIL no input files found under ${tree}, so nothing was compared`] };
+  }
+  for (const [p, mainPath] of paths) {
+    const mine = path.join(tree, p);
+    if (!fs.existsSync(mine)) {
+      lines.push(`publish-inputs: the tree has no ${p} - nothing to compare (not a staleness case)`);
+      continue;
+    }
+    const theirs = gitShow(main, mainPath, tree);
+    if (theirs.error) {
+      lines.push(`publish-inputs: FAIL cannot read ${main}:${mainPath}, so whether main moved cannot be answered`);
+      lines.push(`  ${theirs.error}`);
+      unknown++;
+      continue;
+    }
+    if (theirs.absent) {
+      lines.push(`publish-inputs: ${p} is not on ${main} as ${mainPath} - a new input this build is the first to carry`);
+      continue;
+    }
+    const a = sha(fs.readFileSync(mine));
+    const b = sha(theirs.buf);
+    if (a !== b) {
+      lines.push(`publish-inputs: MOVED ${p} - the build read ${a}, ${main} now holds ${b}`);
+      moved++;
+    }
+  }
+  if (moved || unknown) {
+    lines.push(`publish-inputs: FAIL ${moved} input(s) moved under this build and ${unknown} could not be read`);
+    lines.push('  main moved after this build started, so the files derived from these inputs are one generation behind.');
+    lines.push('  Rebuild from the current source and publish again. Nothing was committed and nothing was pushed.');
+    return { bad: 1, lines };
+  }
+  lines.push(`publish-inputs: ok ${paths.length} input(s) are the bytes ${main} holds - this tree is still the snapshot the build read`);
+  return { bad: 0, lines };
+}
+
+function selfTest() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'publish-inputs-'));
+  const out = [];
+  let failures = 0;
+  const check_ = (name, cond, detail) => {
+    out.push(`${cond ? 'PASS' : 'FAIL'} ${name}${detail ? ` ${detail}` : ''}`);
+    if (!cond) failures++;
+  };
+
+  /* A real repository, because --main must be a real ref and the comparison must be the real one. main's
+     copy of a CV record lives at cv/req-*.json; the build tree's lives at public/cv/req-*.json, which is
+     the whole reason the mapping exists. So the fixture commits main's paths and writes the tree's. */
+  const repo = path.join(dir, 'repo');
+  const g = (...a) => execFileSync('git', ['-C', repo, ...a], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const treeWrite = (rel, body) => {
+    fs.mkdirSync(path.dirname(path.join(repo, rel)), { recursive: true });
+    fs.writeFileSync(path.join(repo, rel), body);
+  };
+  fs.mkdirSync(path.join(repo, 'cv'), { recursive: true });
+  fs.mkdirSync(path.join(repo, 'jobs'), { recursive: true });
+  g('init', '-q');
+  g('config', 'user.email', 't@t');
+  g('config', 'user.name', 't');
+  fs.writeFileSync(path.join(repo, 'cv/req-AE.json'), '{"n":1}\n');
+  fs.writeFileSync(path.join(repo, 'jobs/index.json'), '{"n":1}\n');
+  g('add', '-A'); g('commit', '-qm', 'one');
+  g('tag', 'main-one');
+  fs.writeFileSync(path.join(repo, 'cv/req-AE.json'), '{"n":2}\n');
+  g('add', '-A'); g('commit', '-qm', 'two');
+  g('tag', 'main-two');
+
+  // The tree's copies, as a build would have them after reading main-one.
+  treeWrite('public/cv/req-AE.json', '{"n":1}\n');
+  treeWrite('jobs/index.json', '{"n":1}\n');
+
+  // 1. The tree still holds the bytes it read: passes.
+  const ok = check({ tree: repo, main: 'main-one' });
+  check_('a tree that still matches the ref it read passes', ok.bad === 0, ok.lines.join(' | '));
+
+  // 2. main moved after the build: refuses, naming the file and both hashes.
+  const movedRun = check({ tree: repo, main: 'main-two' });
+  const names = movedRun.lines.some((l) => l.includes('MOVED public/cv/req-AE.json')) &&
+                movedRun.lines.some((l) => l.includes(sha(Buffer.from('{"n":1}\n')))) &&
+                movedRun.lines.some((l) => l.includes(sha(Buffer.from('{"n":2}\n'))));
+  check_('an input main moved after the build is refused, naming both hashes', movedRun.bad > 0 && names, movedRun.lines.join(' | '));
+
+  // 3. A ref that cannot be read is a refusal, never a pass.
+  const blind = check({ tree: repo, main: 'no-such-ref' });
+  check_('an unreadable main refuses rather than passing', blind.bad > 0 && blind.lines.some((l) => l.includes('cannot read')), blind.lines.join(' | '));
+
+  // 4. An input main does not carry yet is a note, not a refusal - a new file cannot be stale.
+  treeWrite('public/cv/req-NEW.json', '{"n":9}\n');
+  const fresh = check({ tree: repo, main: 'main-one' });
+  check_('an input main does not carry yet is a note, not a refusal', fresh.bad === 0 && fresh.lines.some((l) => l.includes('not on main-one')), fresh.lines.join(' | '));
+
+  fs.rmSync(dir, { recursive: true, force: true });
+  for (const l of out) console.log(` ${l}`);
+  console.log(`self-test: ${failures ? 'FAIL' : 'PASS'}`);
+  return failures ? 1 : 0;
+}
+
+const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > -1 ? process.argv[i + 1] : d; };
+
+if (process.argv.includes('--self-test')) {
+  process.exit(selfTest());
+}
+const tree = arg('tree', '.');
+const main = arg('main', 'origin/main');
+const { bad, lines } = check({ tree, main });
+for (const l of lines) console.log(l);
+process.exit(bad ? 1 : 0);
