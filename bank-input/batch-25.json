@@ -122,10 +122,10 @@
    "item_type": "case_study",
    "stem": "An 82-year-old woman has become confused, with a temperature of 38.9 C, respiratory rate 26/min, blood pressure 88/52 mmHg and lactate 3.6 mmol/L. Which findings are the priority cues to report?",
    "options": [
-    "The haemoglobin of 11.4 g/dL",
+    "The haemoglobin of 11.4 g/dL taken on admission",
     "New confusion with hypotension and a raised lactate",
-    "The suprapubic pain and cloudy urine",
-    "The blood glucose of 268 mg/dL"
+    "The suprapubic pain and cloudy urine she reported yesterday",
+    "The blood glucose of 268 mg/dL from the admission screen"
    ],
    "explanation_correct": "New confusion in an older adult, a systolic pressure of 88 mmHg and a lactate of 3.6 mmol/L together meet sepsis criteria and show hypoperfusion, which is what must be escalated at once for fluids and antibiotics. The urinary findings and glucose are relevant but do not carry the same immediate threat.",
    "explanations_wrong": {
@@ -262,10 +262,10 @@
    "item_type": "case_study",
    "stem": "Twelve hours later the client is alert and orientated, blood pressure is 118/68 mmHg, lactate is 1.4 mmol/L and urine output is 45 mL/hour. Which evaluation is correct?",
    "options": [
-    "The client has recovered and antibiotics can be stopped",
-    "The fluid bolus should be repeated because the pressure is not yet normal",
+    "The client has recovered and the antibiotics can be stopped now that the pressure is normal",
+    "The fluid bolus should be repeated because the pressure is not yet normal for her age",
     "The resuscitation is working, and monitoring continues while antibiotics are completed",
-    "The lactate is irrelevant now that the pressure has improved"
+    "The lactate is irrelevant now that the pressure has improved with fluids"
    ],
    "explanation_correct": "Returning mentation, a normal pressure, a clearing lactate and adequate urine output show the perfusion goal has been met, so the plan continues with antibiotics and monitoring. Stopping antibiotics early risks relapse, a normal pressure does not call for another bolus, and lactate remains a useful marker of resolution.",
    "explanations_wrong": {
@@ -318,9 +318,9 @@
    "item_type": "case_study",
    "stem": "The client's haemoglobin has fallen from 13.0 to 8.4 g/dL, blood pressure is 96/58 mmHg and heart rate is 108/min. What is the most likely explanation?",
    "options": [
-    "Haemodilution from intravenous fluids alone",
-    "Iron deficiency that has developed overnight",
-    "A haemolytic transfusion reaction",
+    "Haemodilution from the intravenous fluids given overnight",
+    "Iron deficiency that has developed overnight on this admission",
+    "A haemolytic transfusion reaction to the second unit",
     "Ongoing gastrointestinal blood loss from over-anticoagulation"
    ],
    "explanation_correct": "A haemoglobin that falls by 4.6 g/dL with tachycardia and hypotension in a client with melaena and an INR of 6.2 is ongoing blood loss, which needs transfusion and reversal. Dilution from fluids cannot explain a fall of this size on its own, no transfusion has been given, and iron deficiency does not develop overnight.",
@@ -374,10 +374,10 @@
    "item_type": "case_study",
    "stem": "Which plan best manages this client right now?",
    "options": [
-    "Continue warfarin and give an antacid for the dark stools",
-    "Give the next warfarin dose and repeat the INR in 24 hours",
+    "Continue warfarin and give an antacid for the dark stools he reported",
+    "Give the next warfarin dose and repeat the INR in 24 hours as planned on the chart",
     "Hold warfarin, give vitamin K and transfuse as ordered, and monitor for further bleeding",
-    "Give protamine sulfate as the antidote to warfarin"
+    "Give protamine sulfate as the antidote to warfarin before any blood is given tonight"
    ],
    "explanation_correct": "Warfarin is held, vitamin K reverses it, blood products are given as ordered and the client is monitored for ongoing loss, with pressure support as needed. Continuing warfarin worsens the bleed, and protamine reverses heparin, not warfarin.",
    "explanations_wrong": {
@@ -402,9 +402,9 @@
    "item_type": "case_study",
    "stem": "Two hours after vitamin K and one unit of packed red cells the client reports feeling light-headed on sitting up, and the blood pressure falls from 112/70 to 88/54 mmHg. Which action does the nurse take?",
    "options": [
-    "Giving the next unit of blood without telling the provider",
-    "Assisting the client to walk to the bathroom",
-    "Recording the pressure and rechecking in an hour",
+    "Giving the next unit of blood without telling the provider first",
+    "Assisting the client to walk to the bathroom with the pump running",
+    "Recording the pressure and rechecking it in an hour before calling",
     "Laying the client flat, checking for ongoing bleeding and calling the provider"
    ],
    "explanation_correct": "A symptomatic drop in pressure after a bleed suggests continued loss or inadequate replacement, so the nurse lays the client flat, reassesses for bleeding and escalates. Walking a hypotensive client risks a fall, and any blood product needs an order and a check, not an independent decision.",
@@ -431,9 +431,9 @@
    "stem": "Two days later the bleeding has stopped, the INR is 2.4 and the haemoglobin is stable at 9.1 g/dL. Which evaluation is correct?",
    "options": [
     "The bleeding is controlled, and the plan should address why the INR rose and how to prevent it recurring",
-    "The client can restart the previous warfarin dose without review",
-    "The haemoglobin of 9.1 g/dL means the client is still actively bleeding",
-    "The INR of 2.4 shows the client is still over-anticoagulated and needs more vitamin K"
+    "The client can restart the previous warfarin dose without review of the INR or the bleeding",
+    "The haemoglobin of 9.1 g/dL means the client is still actively bleeding today and needs blood now",
+    "The INR of 2.4 shows the client is still over-anticoagulated and needs more vitamin K now"
    ],
    "explanation_correct": "A stable haemoglobin with an INR of 2.4 shows the bleed has stopped and anticoagulation is back in range, so the priority shifts to finding what pushed the INR up, such as a new drug, illness or dietary change, and preventing a repeat. Restarting the old dose without review ignores that cause, and further vitamin K would over-reverse the client.",
    "explanations_wrong": {
@@ -515,9 +515,9 @@
    "stem": "Which problem is the priority for this client?",
    "options": [
     "Inadequate perfusion from postpartum haemorrhage",
-    "Anxiety related to the new baby",
-    "Acute pain from uterine contractions",
-    "Risk of infection from the delivery"
+    "Anxiety related to the new baby and the feeding routine",
+    "Acute pain from uterine contractions after the delivery",
+    "Risk of infection from the delivery and the episiotomy"
    ],
    "explanation_correct": "Perfusion is failing, so restoring circulating volume and stopping the bleeding come first. Pain, infection risk and anxiety are all real but follow once the client is no longer in shock.",
    "explanations_wrong": {
@@ -542,9 +542,9 @@
    "item_type": "case_study",
    "stem": "Which actions should the nurse take first?",
    "options": [
-    "Place the client in a Trendelenburg position and give oral fluids",
-    "Give a prescribed analgesic and reassess in 30 minutes",
-    "Wait for the provider to arrive before starting any treatment",
+    "Place the client in a Trendelenburg position and give oral fluids by mouth",
+    "Give a prescribed analgesic and reassess the bleeding in 30 minutes",
+    "Wait for the provider to arrive before starting any treatment at all",
     "Massage the fundus, give the ordered uterotonic and start the ordered fluid bolus"
    ],
    "explanation_correct": "Fundal massage, the ordered uterotonic and volume replacement are the immediate steps that stop the bleeding and support perfusion while the provider is called. An analgesic does nothing for the bleeding, waiting wastes the minutes that matter, and oral fluids cannot restore volume in shock.",

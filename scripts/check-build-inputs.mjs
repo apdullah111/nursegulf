@@ -49,7 +49,7 @@ function git(args) {
 
 function readBlob(ref, p) {
   try {
-    return execFileSync('git', ['-C', repo, 'show', `${ref}:${p}`], { encoding: 'buffer', maxBuffer: 1 << 28 });
+    return execFileSync('git', ['-C', repo, 'show', `${ref}:${p}`], { encoding: 'buffer', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
   } catch {
     return null;
   }
@@ -73,13 +73,29 @@ try {
   process.exit(2);
 }
 
-// Where each branch keeps a path: source builds from the tree root, cf-root serves public/, main
-// serves the repo root. A carried path lands at `to` in the tree the build reads.
+// Where each branch keeps a path: source builds from the tree root, cf-root serves public/ and also
+// keeps a build input at the tree root, main serves the repo root. A carried path lands at `to` in the
+// tree the build reads.
+//
+// cf-root HAS TWO CANDIDATE PLACES, AND BOTH ARE REAL (25 December). The served copy of a feed lives
+// under public/ on that branch, which is why the mapping was written that way; but a BUILD INPUT the
+// collector writes for the build itself - documents/state.json, forms/log.jsonl - sits at the tree root,
+// because documents/build.py reads os.path.join(HERE, 'state.json') and HERE is the root's documents/.
+// The single public/ mapping read those four as absent from a branch that tracks all four, and reported
+// `present on source and absent from cf-root` about files cf-root has had committed all along. So a
+// path is looked for at the root and then under public/, and the location that answered is the one named.
+// MAIN SERVES FROM THE REPO ROOT, SO `public/X` ON MAIN IS `X` (25 December 2026). The same dual-layout
+// fact as cf-root's, in the other direction: a carried path's `to` names where the BUILD reads it, which
+// is `public/cv/profile.json` in a build tree, while main keeps that file at `cv/profile.json` because it
+// publishes its root. The single candidate read main as absent for a file main writes, and refused the
+// 13:52 publish with `DISAGREE public/cv/profile.json: absent from every branch (main ... at 94cd3c0)`
+// after the entry's branch list had been corrected to name main. Same fix, same reason: look for a path
+// where the branch actually keeps it, and name the location that answered.
 function locations(p) {
   return [
-    ['source', p],
-    ['main', p],
-    ['cf-root', 'public/' + p.replace(/^public\//, '')],
+    ['source', [p]],
+    ['main', [p, p.replace(/^public\//, '')]],
+    ['cf-root', [p, 'public/' + p.replace(/^public\//, '')]],
   ];
 }
 
@@ -90,30 +106,85 @@ if (!paths.length) {
   process.exit(2);
 }
 
+// I COULD NOT READ WHAT I COMPARE IS NOT THE SAME VERDICT AS THEY DIFFER (25 December).
+//
+// Until today this check resolved its three refs lazily, inside the loop, and a ref that does not exist
+// came back as an unreadable blob - the same null a branch that genuinely lacks the path returns. So a
+// mistyped ref printed `present on source and absent from cf-root` for paths nobody had read, and exited
+// 1: the same code and nearly the same words as a real disagreement. Pointed at a ref that does not
+// exist it produced four FAIL lines and `4 path(s) disagree` - a verdict about the branches, drawn from
+// a comparison that never happened. That is the hostparity exit-4 defect in a second place, so it is
+// fixed the same way: resolve every named ref FIRST, name the ones that cannot be read, and exit 2 with
+// NOT-RUN. Exit 1 is then reserved for a comparison that actually happened and found a difference.
+// FETCH BEFORE COMPARING, AND SAY WHICH COMMIT WAS READ (25 December 2026). On the 13:00 publish this
+// check refused with "scholarships/index.json: present on main and absent from source" while origin/source
+// in the same repository held the file - a stale remote-tracking ref, resolved successfully and compared
+// as if it were the branch. A ref that RESOLVES is not a ref that is CURRENT, and the difference is
+// invisible in the old message. So every ref is fetched here, best effort, and what was read is carried
+// into every verdict: the ref name and the commit it pointed at, plus whether the fetch happened.
+let remoteName = 'origin';
+try {
+  const names = git(['remote']).split('\n').map((x) => x.trim()).filter(Boolean);
+  if (names.length) remoteName = names[0];
+} catch { /* a repo with no remote still gets a verdict, it just cannot refresh */ }
+const readRef = {};
+for (const [branch, ref] of Object.entries(refs)) {
+  let fetched = false;
+  try {
+    git(['fetch', '-q', '--no-tags', remoteName, `+refs/heads/${branch}:${ref}`]);
+    fetched = true;
+  } catch { /* left as it was; the verdict below says so */ }
+  let commit = '';
+  try { commit = git(['rev-parse', '--verify', '--quiet', ref + '^{commit}']).trim(); } catch { commit = ''; }
+  readRef[branch] = { ref, commit, fetched };
+}
+const where = (branch) => {
+  const r = readRef[branch] || {};
+  return `${branch} (${r.ref || '?'} at ${(r.commit || 'unreadable').slice(0, 7)}${r.fetched ? '' : ', NOT refreshed'})`;
+};
+
+const unreadable = [];
+for (const [branch, ref] of Object.entries(refs)) {
+  try {
+    git(['rev-parse', '--verify', '--quiet', ref + '^{commit}']);
+  } catch {
+    unreadable.push(`${branch} (${ref})`);
+  }
+}
+if (unreadable.length) {
+  console.error(`build-inputs: NOT-RUN could not read ${unreadable.join(', ')}; nothing was compared, so this is not agreement and not a disagreement`);
+  process.exit(2);
+}
+
 const problems = [];
 let checked = 0;
 for (const p of paths) {
   const want = (entries.find((e) => e.to === p) || {}).branches || [];
   const found = [];
-  for (const [branch, loc] of locations(p)) {
+  for (const [branch, locs] of locations(p)) {
     if (!want.includes(branch)) continue;
-    const buf = readBlob(refs[branch], loc);
+    let buf = null;
+    let loc = locs[0];
+    for (const candidate of locs) {
+      buf = readBlob(refs[branch], candidate);
+      if (buf) { loc = candidate; break; }
+    }
     found.push({ branch, loc, buf, stamp: buf ? stampOf(buf) : null });
   }
   const have = found.filter((f) => f.buf);
   const missing = found.filter((f) => !f.buf);
   checked += 1;
   if (have.length === 0) {
-    problems.push(`${p}: absent from every branch (${found.map((f) => f.branch).join(', ')}) - the list names a path nothing has`);
+    problems.push(`${p}: absent from every branch (${found.map((f) => where(f.branch)).join(', ')}) - the list names a path nothing has`);
     continue;
   }
   if (missing.length && have.length) {
-    problems.push(`${p}: present on ${have.map((f) => f.branch).join(', ')} and absent from ${missing.map((f) => f.branch).join(', ')}`);
+    problems.push(`${p}: present on ${have.map((f) => where(f.branch)).join(', ')} and absent from ${missing.map((f) => where(f.branch)).join(', ')}`);
   }
 }
 
 if (problems.length) {
-  for (const p of problems) console.error(`build-inputs: FAIL ${p}`);
+  for (const p of problems) console.error(`build-inputs: DISAGREE ${p}`);
   console.error(`build-inputs: ${problems.length} path(s) disagree across branches`);
   process.exit(1);
 }

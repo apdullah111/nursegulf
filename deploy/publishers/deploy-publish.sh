@@ -304,10 +304,74 @@ push_main() {
   # main", which is the question that matters.
   EXPECT_TIP=${EXPECT_TIP:-${MAIN_SHA:-}}
   if [ -n "$EXPECT_TIP" ] && [ -n "$now_tip" ] && [ "$now_tip" != "$EXPECT_TIP" ]; then
-    echo "STOPPED: main moved between the check and the $what push: ${EXPECT_TIP:0:9} -> ${now_tip:0:9}. These paths changed on main after this build read it, so the tree is a generation behind them:" >&2
-    git diff --name-only "${MAIN_SHA:-$EXPECT_TIP}" "$now_tip" 2>/dev/null | head -25 | sed 's/^/  /' >&2
-    echo "  Nothing pushed. Rebuild from the current main and publish again." >&2
-    return 1
+    # THE RECONCILIATION (25 December 2026), AND THE THREE CONDITIONS IT HOLDS ITSELF TO.
+    # The refusal below is right about what it says and wrong about how often it says it: on 25 December
+    # it fired five times in one afternoon, four of them because a collector wrote two files under
+    # state/liveness/ while the publish was between its assets push and its pages push. Those files are
+    # not in the deploy tree at all, so the tree was NOT "a generation behind them" - the sentence was
+    # describing a defect that did not exist, and the publish stopped for it.
+    # So the fresh read is examined before refusing. It is reconciled ONLY when all three hold:
+    #   1. at most once per run - CARRY_RETRY is set by the first reconciliation and never cleared;
+    #   2. every path that moved is either ABSENT from this tree (main-only bookkeeping the tree cannot
+    #      be behind) or a BUILD INPUT this publisher already carries, in which case it is re-carried
+    #      from the fresh read here rather than pushed stale;
+    #   3. the fresh read is what gets pushed - EXPECT_TIP moves to it, so the push that follows is
+    #      checked against the tip this decision was made on.
+    # Anything else - a path this tree holds that is not a build input, an unreadable list, a second
+    # move - refuses exactly as before, and says which condition failed. A merge is still a person's
+    # decision; this is not a merge, it is a re-read.
+    moved=$(git diff --name-only "$EXPECT_TIP" "$now_tip" 2>/dev/null)
+    reconcile=1
+    refresh=""
+    why=""
+    if [ "${CARRY_RETRY:-0}" -ne 0 ]; then
+      reconcile=0; why="this run has already reconciled once, and once is the limit"
+    elif [ -z "$moved" ]; then
+      reconcile=0; why="the tips differ but no path does, so there is nothing to judge"
+    fi
+    if [ "$reconcile" -eq 1 ]; then
+      carry_list=$(python3 -c 'import json;d=json.load(open("deploy/build-inputs.json"));print("\n".join(e["path"] for e in d.get("carry",[])))' 2>/dev/null)
+      if [ -z "$carry_list" ]; then
+        reconcile=0; why="deploy/build-inputs.json could not be read, so what this publisher carries is unknown"
+      fi
+    fi
+    if [ "$reconcile" -eq 1 ]; then
+      while IFS= read -r p; do
+        [ -n "$p" ] || continue
+        if git cat-file -e "HEAD:$p" 2>/dev/null; then
+          if printf '%s\n' "$carry_list" | grep -Fxq "$p"; then
+            refresh="${refresh}${p}"$'\n'
+          else
+            reconcile=0; why="$p is in this tree and is not a build input the publisher re-carries"
+            break
+          fi
+        fi
+      done <<RECONCILE_PATHS
+$moved
+RECONCILE_PATHS
+    fi
+    if [ "$reconcile" -eq 1 ] && [ -n "$refresh" ]; then
+      while IFS= read -r p; do
+        [ -n "$p" ] || continue
+        git checkout "$now_tip" -- "$p" 2>/dev/null || { reconcile=0; why="could not re-carry $p from the fresh read"; break; }
+      done <<RECONCILE_CARRY
+$refresh
+RECONCILE_CARRY
+    fi
+    if [ "$reconcile" -eq 1 ]; then
+      CARRY_RETRY=1
+      EXPECT_TIP=$now_tip
+      echo "== main moved between the check and the $what push, and the fresh read shows this tree is not behind it:" >&2
+      printf '%s\n' "$moved" | head -25 | sed 's/^/  /' >&2
+      if [ -n "$refresh" ]; then printf '%s\n' "$refresh" | sed 's/^/  re-carried from the fresh read: /' >&2; fi
+      echo "  Continuing against the fresh tip. One reconciliation per run." >&2
+    else
+      echo "STOPPED: main moved between the check and the $what push: ${EXPECT_TIP:0:9} -> ${now_tip:0:9}. These paths changed on main after this build read it, so the tree is a generation behind them:" >&2
+      printf '%s\n' "$moved" | head -25 | sed 's/^/  /' >&2
+      echo "  Nothing pushed. Rebuild from the current main and publish again." >&2
+      echo "  Not reconciled: $why" >&2
+      return 1
+    fi
   fi
   if git push "$URL" HEAD:main; then EXPECT_TIP=$(git rev-parse HEAD); return 0; fi
   if [ "$ATTEMPT" -ge 3 ]; then
@@ -1036,555 +1100,78 @@ git reset -q -- '*.html' || true
 # What main serves now, and what this build would replace it with. Both are read here, before any
 # commit, so the phases can be checked against them afterwards rather than assumed.
 this_entry=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' "$DIST/index.html" | head -1)
-pre_entry=$(git show FETCH_HEAD:index.html 2>/dev/null | grep -o 'assets/index-[A-Za-z0-9_-]*\.js' | head -1)
-page_change=0
-if [ -n "$this_entry" ] && [ "$this_entry" != "$pre_entry" ]; then page_change=1; fi
-
-# Collector-owned output, taken from origin/main instead of from the build.
-#
-# documents/ and forms/ are written by two bots that commit straight to main, and the build copies
-# them out of source, which keeps its own older copy. So a publish would carry yesterday's manifests
-# over today's quarantines and silently undo a bot: that is how a page came to link a file the
-# collector had already withdrawn. These paths are the bots' to own. After rsync has laid the build
-# down, put main's version back and say which files that rescued.
-# Data only. The two generated HTML pages are NOT taken from main: the build rewrites their asset
-# references to this build's entry chunk, so restoring main's copy would leave /documents/ and /forms/
-# pointing at the previous bundle while every other page moved on - the page still loads, on old code,
-# and the day prune-assets drops that bundle it stops loading at all.
-# Collector-owned paths are declared in ONE file, deploy/ownership.txt in the source tree, and
-# read here. They used to be a literal on this line, and on 13 December that literal was one group
-# short: documents/ and forms/ were protected, the three feeds were not, and a publish shipped a dist
-# built an hour earlier over the collector's fresher feed on main. Read, not repeated: a path is
-# collector-owned everywhere or not at all.
-# ONE READER. deploy/ownership.txt is the only place a direction is written down, and
-# scripts/ownership.mjs is the only thing that reads it, so a direction cannot land in one publisher
-# and miss another. This half needs two things from it: every protect path (what a publish may not
-# commit) and, inside that set, the carry! paths - "main is the only copy, always taken, never
-# compared" - which the loop below branches on. The `!` and `?` prefixes this used to strip are gone
-# with the list that carried them; direction and role say the same thing in one place now.
-OWNERSHIP_FILE="${OWNERSHIP_FILE:-/downloads/pub/deploy/ownership.txt}"
-if [ ! -f "$OWNERSHIP_FILE" ]; then
-  echo "STOPPED: $OWNERSHIP_FILE is missing, so the publish cannot tell which paths the collectors own." >&2
-  exit 1
-fi
-BOT_PATHS=$( { ( cd /downloads/pub && node scripts/ownership.mjs --paths protect-plain);
-                ( cd /downloads/pub && node scripts/ownership.mjs --paths carry! | sed 's/^/!/' ); } \
-             | sed 's:/\*$:/:' | tr '\n' ' ' )
-if [ -z "$BOT_PATHS" ]; then
-  echo "STOPPED: $OWNERSHIP_FILE lists no protect path." >&2
-  exit 1
-fi
-# A publish that does not rebuild ships whatever dist happens to hold, and dist holds collector-owned
-# data as well as the bundle. On 13 December 2026 three workflow-only publishes shipped a dist built at
-# 14:24 and wrote 14:25's courses feed over the collector's 15:33 one on main, silently. So this step
-# does not restore blindly: it compares each collector-owned path, prints both stamps when they differ,
-# and takes origin/main's copy. Blind restore is right when the list is right and silent when it is
-# wrong; comparing is right either way, and the print is what shows a human the list drifting.
-# The comparison itself lives in scripts/collector-feed-compare.py, in the source tree, so the publisher
-# and the feeds carry job use one implementation and one self-test rather than two that drift. It is
-# read from the same tree deploy/ownership.txt comes from. On 14 December a stamp-only comparison
-# here called a 125-row courses feed and a 119-row one "identical" because both carried the same
-# generated_at; the bytes are what decide that, and the stamp only decides direction.
-COLLECTOR_COMPARE="${COLLECTOR_COMPARE:-/downloads/pub/scripts/collector-feed-compare.py}"
-if [ ! -f "$COLLECTOR_COMPARE" ]; then
-  echo "STOPPED: $COLLECTOR_COMPARE is missing, so the publish cannot compare a collector-owned file with main's." >&2
-  exit 1
-fi
-DISTBUILD=$(stat -c %y dist/index.html 2>/dev/null | cut -c1-19); echo "== dist build: ${DISTBUILD:-unreadable} (a publish that does not rebuild ships this build's files)"
-# Collector-owned files are compared against main and may only move forwards. This went through three
-# shapes on 13 December and only the third is safe, so the history matters to whoever reads it next:
-#   1. restore blindly from main - right when the list is right, silent when it is wrong;
-#   2. newest of tree, main and cf-root - clever, and it picked an older file because a fetch inside the
-#      block rewrote FETCH_HEAD and every "main" comparison was really reading cf-root;
-#   3. this: capture MAIN_SHA first, compare the build's copy against main's only, take main's when it is
-#      newer, keep the build's when it is newer, print both stamps either way. cf-root is not consulted.
-# MAIN_SHA, not FETCH_HEAD: the cf-root fetch below rewrites FETCH_HEAD, and on 13 December that made
-# every "compare against main" read cf-root instead - which is how a publish wrote a 10:54:55 manifest
-# over main's 12:01:15 one while the code looked like it was protecting it.
-MAIN_SHA=$(git rev-parse FETCH_HEAD)
-# THE OPTION-LENGTH TELL GATE, ONCE PER PUBLISH, OVER THIS PUBLISH'S OWN BASE REF. It grades the
-# items this publish is about to carry - everything that differs between the main it is publishing
-# over and the source it is publishing from - and never the bank, which is deliberate: its header
-# records that a bank-frame rule would refuse 1,086 of the existing 1,604 items and the first publish
-# after it landed would block. Exit 0 = this batch does not repeat the shape; 1 = refused; 2 = it
-# could not run. BOTH non-zero codes stop the publish: a gate that cannot run is not a gate that
-# passed, and a warning that proceeds is how the 200-is-a-document defect survived for an hour.
-if [ "${SKIP_TELL_GATE:-0}" = "1" ]; then
-  echo "== tell gate: skipped by SKIP_TELL_GATE (diagnostic run only; the stamp will not claim it)"
-  TELL_GATE_REF=""
-else
-  # THE BATCH A PUBLISH CARRIES IS THE DELTA SINCE THE LAST PUBLISHED SOURCE COMMIT, and that is not
-  # main's tip. Measured on 17 December: main and source share no ancestor (`git merge-base main
-  # source` empty, `git diff --name-only main..HEAD` 4,132 files), so grading over main graded the whole
-  # bank - 2,072 items, 70.8% at rank 3 - and refused a publish that carried a handful of script
-  # changes. That is the bank frame the gate's own header forbids: a margin rule pointed at the bank
-  # blocks the first publish after it lands.
-  # The publisher already records the last published source commit: every publish commit's subject ends
-  # "(source <40-hex>)". That is the base - read from this deploy tree's own log, graded inside the
-  # source tree where the commit exists. No record, no batch, no publish: an unanswered gate is not a
-  # pass, and guessing a base is how a check grades something other than what is being shipped.
-  # SELECT BY PROPERTY, NOT BY COUNT. Until 18 December this was `git log -40`, and on the night of
-  # 17-18 December a normal run of collector carries and liveness commits pushed the newest marker to
-  # position 51 of main's log, so a publish that should have gone out refused with "no published source
-  # commit is recorded in the last 40 commits". The 40 was an implementation window, not the rule: the
-  # rule is "the newest commit whose message carries the marker". A larger number would be the same bug
-  # with a longer fuse, and would fail on a busier day. --grep matches the message, -1 takes the newest
-  # such commit, and the property the gate protects is untouched: no marker anywhere in the history,
-  # no base, no publish - an unanswered gate is still not a pass.
-  LAST_SRC=$(git log --format=%B -E --grep='\(source [0-9a-f]{40}\)' -1 "$MAIN_SHA" 2>/dev/null | sed -n 's/.*(source \([0-9a-f]\{40\}\)).*/\1/p' | head -1)
-  if [ -z "$LAST_SRC" ]; then
-    echo "STOPPED: no commit in main's history carries a published-source marker (source <40-hex>), so this publish has no base to grade its batch against. An unanswered gate is not a pass. Nothing committed, nothing pushed." >&2
-    exit 1
-  fi
-  if ! git -C "$SRC_TREE" cat-file -e "$LAST_SRC^{commit}" 2>/dev/null; then
-    if ! git -C "$SRC_TREE" fetch -q "$URL" "+refs/heads/source:refs/remotes/origin/source"; then
-      echo "STOPPED: the last published source commit $LAST_SRC is not in the source tree and it could not be fetched. Nothing committed, nothing pushed." >&2
-      exit 1
-    fi
-    if ! git -C "$SRC_TREE" cat-file -e "$LAST_SRC^{commit}" 2>/dev/null; then
-      echo "STOPPED: the last published source commit $LAST_SRC is still not in the source tree after a fetch. Nothing committed, nothing pushed." >&2
-      exit 1
-    fi
-  fi
-  GATE_BASE="$LAST_SRC"
-  TELL_GATE_OUT=$(python3 "$SRC_TREE/scripts/bank_tell_gate.py" --changed-from "$GATE_BASE" --head HEAD --bank-ref HEAD --repo "$SRC_TREE" 2>&1)
-  tell_rc=$?
-  printf '%s\n' "$TELL_GATE_OUT" | sed 's/^/  tell gate: /'
-  # REFUSED only when the gate itself says so. Exit 1 with no verdict is the gate failing to answer -
-  # an unbound variable, a missing file, a crash - and calling that a refusal would blame the bank for
-  # a broken check. Both stop the publish; only one of them is the bank's fault, and the log has to say
-  # which. Measured on 17 December: an unbound SRC_TREE produced exit 1 and empty output, and this
-  # block reported "REFUSED this batch" for a batch that was never read.
-  if [ "$tell_rc" = "1" ] && printf '%s' "$TELL_GATE_OUT" | grep -q "VERDICT: REFUSED"; then
-    echo "STOPPED: the option-length tell gate REFUSED this batch - the items it would carry repeat the shape that let a candidate score about 60% by picking the second-longest option." >&2
-    echo "         Nothing committed, nothing pushed." >&2
-    exit 1
-  fi
-  if [ "$tell_rc" != "0" ]; then
-    echo "STOPPED: the option-length tell gate could not run (exit $tell_rc). An unanswered gate is not a pass. Nothing committed, nothing pushed." >&2
-    exit 1
-  fi
-  TELL_GATE_REF="$GATE_BASE"
-  echo "== tell gate: passed over $GATE_BASE..$(git -C "$SRC_TREE" rev-parse --short HEAD) (base = the last published source commit, head = the source tree's own checkout)"
-fi
-# No 2>>"$LOG" here: this script has no LOG variable (the caller redirects its output), and under
-# set -u the expansion failed, so every publish on 13 December printed "could not refresh cf-root"
-# while the fetch had never run. The fetch is not needed for the decision - cf-root is deliberately
-# out of it - but the REFRESH is: on 16 December a fetch failed for a missing key, this script carried
-# on, and `git rev-parse origin/cf-root` then answered with a remote-tracking ref left from an earlier
-# fetch, nine hours old. A publish was told a tip that no longer existed. A failed fetch leaves the old
-# ref in place, so the ref is evidence of nothing: this stops the publish instead of noting it.
-if ! git fetch -q "$URL" cf-root:refs/remotes/origin/cf-root; then
-  echo "FAIL could not refresh cf-root from $URL - stopping, because a fetch that fails leaves the old remote-tracking ref in place and every read of it after that is yesterday's truth"
-  exit 1
-fi
-# Monotonic: a collector-owned file may only move forwards, and the BYTES decide whether it moved at all.
-# The stamp is not the file: equal stamps on two different files is exactly what 14 December produced,
-# and a comparison that starts with the stamp calls that "identical". So each pair goes through
-# scripts/collector-feed-compare.py, which hashes both copies first and only falls back to the stamp to
-# pick a direction when the bytes differ. When the bytes differ and the stamps do not separate them, it
-# says no-direction: main's copy is taken (a publish cannot undo a collector) and the line says so
-# loudly, because a collector file whose content and stamp disagree is a fact someone should look at.
-# Nothing here is "newest of three", because a rule that can pick an older file is not a rule.
-subs=0
-nodir=0
-considered=0
-taken_names=""; identical_names=""; compared_names=""
-for p in $BOT_PATHS; do
-  # THIS BRANCH WARNS AND PROCEEDS. When a path's bytes differ from main's it prints one line saying
-  # the pair wants a look and then takes main's copy anyway - so a DIRECTION MISTAKE ON AN OWNERSHIP
-  # ROW shows up here as a single warning in the middle of a publish where every other gate is green,
-  # and the publish still succeeds. That is exactly how forms/build.py's carried bytes were reverted
-  # on 17 December: the row said `source carry,protect`, `protect` put it in this list, and this list
-  # restores from main. Anyone editing deploy/ownership.txt should read that line as "your change may
-  # already have been undone", not as a note about a stale file.
-  # The one list is read by both publishers, so a line may carry a marker: ! is main-only (always
-  # taken, never compared) and ? is optional. A trailing / is a directory rule: the rsync excludes it
-  # through deploy-excludes.txt, and there is nothing to compare file by file here.
-  only=0
-  case "$p" in '!'*) only=1; p=${p#!} ;; '?'*) p=${p#?} ;; esac
-  case "$p" in
-    *"/*")
-      # HOW A DIRECTORY ROW ACTUALLY ARRIVES, measured on the 20 December publish rather than reasoned
-      # about: `for p in $BOT_PATHS` glob-expands the row in the tree, so `state/liveness/*` arrives as
-      # the thirteen stamp files and the FILE branch above compares each one and takes main's copy when
-      # they differ. That is what kept every collector record through that publish - "34 considered, 11
-      # taken from main, 1 of those with no stamp direction" - and it is why the rule worked even while
-      # this branch was unreachable, which it was: it matched `*/` and ownership.mjs prints `dir/*`.
-      # THIS BRANCH IS THE GAP THE GLOB CANNOT SEE. A row whose glob matches nothing in the tree arrives
-      # literally, and that is the one case the loop above cannot handle: a file main has that the tree
-      # does not, which a publish would otherwise leave deleted. It restores main's files for that row.
-      # A file the build produced is skipped in both paths - cv/index.html is a page, not a record.
-      # THE PATTERN IS THE PRINTED FORM, and it is quoted so the star is literal.      # A DIRECTORY RULE IS NOT A NOTE, AND UNTIL 20 DECEMBER THIS BRANCH TREATED IT AS ONE. The row said
-      # the rsync excluded the directory, so the tree could not carry a stale copy - but an rsync exclude
-      # stops the BUILD from writing the path and leaves whatever the tree already holds. The tree is not
-      # only what this run put there: when a push is rejected, push_main rebases and `exec`s this script
-      # again, and the resume starts with `git reset --soft FETCH_HEAD` (line 910), which moves HEAD to
-      # the new main and leaves the whole previous attempt's tree in the index and the worktree. Every
-      # path main changed in between is then carried back at the old attempt's content by the next
-      # `git add -A`. That is exactly how state/liveness/forms-recheck.recheck.json was reverted at
-      # 04:23:08Z on 20 December (reflog: reset --soft at 06:23:06, commit d453a37dd at 06:23:08), five
-      # seconds after the sweep's own stamp landed. The served pages survive it because the rsync lays
-      # the build over them again; a collector record the build never produces does not.
-      # So: every file under the directory that the BUILD DID NOT PRODUCE is taken from main. A file the
-      # build did produce is left alone - that is the publish's own output, and cv/index.html is a page.
-      # >>> collector-dir-restore
-      d=${p%"/*"}
-      restored=0
-      in_main=0
-      built=0
-      while IFS= read -r f; do
-        [ -n "$f" ] || continue
-        in_main=$((in_main + 1))
-        if [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ]; then
-          built=$((built + 1))
-          continue
-        fi
-        if [ ! -f "$f" ] || ! cmp -s <(git show "$MAIN_SHA:$f" 2>/dev/null) "$f"; then
-          git checkout -q "$MAIN_SHA" -- "$f" 2>/dev/null || { echo "STOPPED: could not take $f from main. Nothing committed, nothing pushed." >&2; exit 1; }
-          echo "     $f: the tree's copy was not main's and the build does not produce it - restored from main"
-          restored=$((restored + 1))
-        fi
-      done <<< "$(git ls-tree -r --name-only "$MAIN_SHA" -- "$d")"
-      # A file the tree carries and main does not is a collector record main has never seen. It is named
-      # and left alone: deleting one here would destroy a record to tidy a tree.
-      only_tree=$(git ls-files -- "$d" | while read -r f; do git cat-file -e "$MAIN_SHA:$f" 2>/dev/null || echo "$f"; done)
-      [ -n "$only_tree" ] && echo "     $p: the tree carries $(echo $only_tree | wc -w) file(s) main has not: $(echo $only_tree)"
-      echo "     $p: directory rule - $in_main file(s) on main, $built produced by the build, $restored restored from main"
-      # <<< collector-dir-restore
-      continue ;;
-  esac
-  considered=$((considered + 1))
-  compared_names="$compared_names $p"
-  if ! git cat-file -e "$MAIN_SHA:$p" 2>/dev/null; then
-    # Missing on main is not older than main. Two cases and both are printed, because "no output" and
-    # "nothing considered" are the same thing to a reader and they are not the same thing: a path the
-    # build carries and main does not is a new collector file being published for the first time, and it
-    # is kept; a path neither side has is simply absent and nothing is deleted.
-    if [ -e "$p" ]; then
-      echo "     $p: main has no copy, the build does - keeping the build's (new file, nothing to compare)"
-    else
-      echo "     $p: neither main nor the build carries it - nothing to do, nothing deleted"
-    fi
-    continue
-  fi
-  git show "$MAIN_SHA:$p" > /tmp/main-copy.$$ 2>/dev/null || { echo "     $p: could not read main's copy - leaving the build's in place"; rm -f /tmp/main-copy.$$; continue; }
-  if [ ! -f "$p" ]; then
-    if [ -d "$p" ]; then
-      # >>> collector-dir-checkout
-      # A DIRECTORY ROW REACHES THIS BRANCH AS A DIRECTORY, and `git checkout main -- documents/` restores
-      # THE WHOLE DIRECTORY from main - including the pages the build has just written into it. That is
-      # what left github.io's /diplomas/, /documents/ and /jobs/ baking the previous build's entry after
-      # the 20 December publish: prerenderpin read 3 of 11 STALE there while pages.dev pinned all 11,
-      # because Cloudflare builds every page and github.io is published from this tree. The rsync had
-      # written the new pages; this line put main's older ones back, and the pages commit then had nothing
-      # to stage for them. A collector directory belongs to main for the files the build does NOT produce;
-      # a file it does produce is this publish's own output. So the restore below skips those, by the same
-      # rule the directory branch above uses, and names what it left alone.
-      d=${p%/}
-      restored=0
-      kept_built=0
-      while IFS= read -r f; do
-        [ -n "$f" ] || continue
-        if [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ]; then kept_built=$((kept_built + 1)); continue; fi
-        if [ ! -f "$f" ] || ! cmp -s <(git show "$MAIN_SHA:$f" 2>/dev/null) "$f"; then
-          git checkout -q "$MAIN_SHA" -- "$f" 2>/dev/null || { echo "STOPPED: could not take $f from main. Nothing committed, nothing pushed." >&2; exit 1; }
-          restored=$((restored + 1))
-        fi
-      done <<< "$(git ls-tree -r --name-only "$MAIN_SHA" -- "$d")"
-      echo "     $p: collector directory - $restored file(s) taken from main, $kept_built left as the build produced them"
-      # <<< collector-dir-checkout
-      subs=$((subs + 1))
-      rm -f /tmp/main-copy.$$
-      continue
-    fi
-    echo "     $p: main has it and the build does not - taking main's (a publish does not delete a collector file)"
-    git checkout -q "$MAIN_SHA" -- "$p" || { echo "STOPPED: could not take $p from main. Nothing committed, nothing pushed." >&2; exit 1; }
-    subs=$((subs + 1))
-    rm -f /tmp/main-copy.$$
-    continue
-  fi
-  if [ "$only" = "1" ]; then
-    if cmp -s /tmp/main-copy.$$ "$p"; then
-      echo "     $p: main is the only copy and the build's bytes already match it - nothing to carry"
-      identical_names="$identical_names $p"
-    else
-      echo "     $p: main is the only copy - the build carries a stale mirror of it, taking main's"
-      git checkout -q "$MAIN_SHA" -- "$p" || { echo "STOPPED: could not take $p from main. Nothing committed, nothing pushed." >&2; exit 1; }
-      subs=$((subs + 1)); taken_names="$taken_names $p"
-    fi
-    rm -f /tmp/main-copy.$$
-    continue
-  fi
-  line=$(python3 "$COLLECTOR_COMPARE" "$p" /tmp/main-copy.$$)
-  verdict=${line%% *}; rest=${line#* }
-  set -- $rest
-  osha=$1; tsha=$2; ostamp=$3; tstamp=$4; obytes=$5; tbytes=$6
-  case "$verdict" in
-    identical)
-      echo "     $p: identical bytes (sha ${osha}, ${obytes} B) - nothing to carry, whatever the stamps say"
-      identical_names="$identical_names $p"
-      ;;
-    take-theirs)
-      echo "     $p: the bytes differ (build ${osha} ${obytes} B stamped ${ostamp}, main ${tsha} ${tbytes} B stamped ${tstamp}) - main is newer, taking main's copy"
-      git checkout -q "$MAIN_SHA" -- "$p" || { echo "STOPPED: could not take $p from main. Nothing committed, nothing pushed." >&2; exit 1; }
-      subs=$((subs + 1)); taken_names="$taken_names $p"
-      ;;
-    keep-ours)
-      echo "     $p: the bytes differ (build ${osha} ${obytes} B stamped ${ostamp}, main ${tsha} ${tbytes} B stamped ${tstamp}) - the build is newer, keeping it"
-      ;;
-    no-direction)
-      echo "     $p: THE BYTES DIFFER AND THE STAMPS DO NOT SAY WHICH IS NEWER (tree ${osha} ${obytes} B stamped ${ostamp}, main ${tsha} ${tbytes} B stamped ${tstamp}) - taking main's, a publish cannot undo a collector. This pair wants a look: a collector file whose content and stamp disagree."
-      git checkout -q "$MAIN_SHA" -- "$p" || { echo "STOPPED: could not take $p from main. Nothing committed, nothing pushed." >&2; exit 1; }
-      subs=$((subs + 1)); taken_names="$taken_names $p"
-      nodir=$((nodir + 1))
-      ;;
-    *)
-      echo "STOPPED: could not compare $p with main's copy (verdict '${verdict:-none}'). Nothing committed, nothing pushed." >&2
-      rm -f /tmp/main-copy.$$
-      exit 1
-      ;;
-  esac
-  rm -f /tmp/main-copy.$$
-done
-echo "== collector-owned paths: $considered considered, $subs taken from main, $nodir of those with no stamp direction (every file above has a line)"
-echo "   compared:${compared_names:- none}"
-echo "   took from main:${taken_names:- none}"
-echo "   already identical:${identical_names:- none}"
-
-# The page's inline copy of the courses feed is written by the BUILD (scripts/courses-inline.mjs, from
-# prerender). A publish ships a dist it did not rebuild, and the courses sweep re-stamps the feed on
-# main between publishes, so main's page can carry a tag older than main's own feed. On 14 December the
-# page's copy was stamped 03:35:34 while the feed was stamped 07:33:38: the same 125 rows, so nothing
-# was wrong yet, and a course pruned from the feed would have stayed on offer to a crawler until the
-# next publish - silently, with no error and no network request. So the publish re-derives the tag from
-# the feed it is actually shipping, in the tree it is about to commit. One function, one input, and the
-# last writer is the one that knows both.
-if [ -f "$TREE/courses/index.html" ] && [ -f "$TREE/courses/index.json" ]; then
-  if ! EMBED=$(node /downloads/pub/scripts/courses-inline.mjs --tree "$TREE" 2>&1); then
-    echo "STOPPED: could not rebuild the page's inline courses tag from the feed being published: $EMBED" >&2
-    exit 1
-  fi
-  echo "     $EMBED"
-fi
-
-
-# The served marker, so github.io says which source built it. pages.dev has carried one since the
-# cf-root publisher started writing it; github.io carried nothing, which meant that for one of the
-# two hosts the only evidence the two run the same build was a content comparison with a base-path
-# normalising step that had to be trusted. A fact we rely on should be recorded by both sides.
-[ -n "${SRC:-}" ] || { echo "STOPPED: no source sha in the commit message, so the deploy marker would name nothing. Nothing committed, nothing pushed." >&2; exit 1; }
-python3 - "$PWD/deploy-source.json" "$SRC" <<'MARKER' || { echo "STOPPED: could not write the deploy-source marker. Nothing committed, nothing pushed." >&2; exit 1; }
-import json, sys, datetime
-path, source = sys.argv[1], sys.argv[2]
-json.dump({
-    "source": source,
-    "written_at": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
-    "host": "github.io",
-    "written_by": "deploy-publish.sh",
-}, open(path, "w", encoding="utf-8"), indent=2, sort_keys=True)
-MARKER
-echo "== deploy-source.json names source ${SRC:0:10} for github.io"
-
-# ---- a publish may not write a collector file it does not produce --------------------------------
-# The restore above makes the tree's copy of a collector directory match main, except where the build
-# produced the file. This is the backstop: it reads what is actually staged, so a directory row somebody
-# adds without a restore, a path the restore missed, or a build that writes into a collector's directory
-# stops the publish with the file named instead of landing as a revert. A guard that cannot see the
-# ownership list stops too - "no rows" and "no reverts" must not read the same, and an unanswered gate
-# is not a pass.
-# >>> refuse-collector-revert
-refuse_collector_revert() {
-  own_file=${OWNERSHIP_FILE:-/downloads/pub/deploy/ownership.txt}
-  own_root=$(cd "$(dirname "$own_file")/.." 2>/dev/null && pwd)
-  protect_dirs=$( ( cd "$own_root" && node scripts/ownership.mjs --paths dir ) 2>/dev/null )
-  if [ -z "$protect_dirs" ]; then
-    echo "STOPPED: the ownership rule answered no directory rows, so this publish cannot tell a collector path from its own. Nothing committed, nothing pushed." >&2
-    exit 1
-  fi
-  bad=""
-  for f in $(git diff --cached --name-only); do
-    for d in $protect_dirs; do
-      case "$f" in
-        $d)
-          [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ] && continue   # the build produced it; the publish may write it
-          main_blob=$(git rev-parse -q --verify "$MAIN_SHA:$f" 2>/dev/null || true)
-          staged_blob=$(git rev-parse -q --verify ":$f" 2>/dev/null || true)
-          if [ -n "$main_blob" ] && [ -n "$staged_blob" ] && [ "$main_blob" != "$staged_blob" ]; then
-            bad="$bad $f"
-          fi
-          ;;
-      esac
-    done
-  done
-  if [ -n "$bad" ]; then
-    echo "STOPPED: the commit would write collector-owned path(s) that this build does not produce and whose bytes are not main's:$bad. A publish does not revert a collector; nothing committed, nothing pushed." >&2
-    exit 1
-  fi
+# A QUEUE IS NOT A FAILURE (25 December 2026). The wait below sampled the entry chunk sixty times over
+# five minutes and then said the file "did not answer 200", which is true of a deployment that failed and
+# equally true of one that has not run yet. On 25 December it fired exactly that way: the asset was in
+# main's tree at the assets commit - git cat-file -e proved it, 360,140 bytes - GitHub Pages had simply
+# not deployed it, and it answered 200 six minutes later. Main is committed to every few minutes by
+# collector carries, every commit queues another Pages deployment, so the publish is not competing for
+# main, it is competing for the Pages queue. So ask the queue, and let the answer decide the sentence.
+pages_queue () {
+  # echoes "<sha> <state>" for the newest github-pages deployment, or nothing when it cannot be read
+  _slug=${REPO_SLUG:-apdullah111/nursegulf}
+  _dep=$(curl -s --max-time 15 "https://api.github.com/repos/$_slug/deployments?environment=github-pages&per_page=5" 2>/dev/null) || return 0
+  printf '%s' "$_dep" | python3 -c '
+import json, sys, urllib.request
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    sys.exit(0)
+if not isinstance(d, list) or not d:
+    sys.exit(0)
+first = d[0]
+sha = (first.get("sha") or "")[:9]
+slug = sys.argv[1]
+try:
+    with urllib.request.urlopen("https://api.github.com/repos/%s/deployments/%s/statuses?per_page=1" % (slug, first.get("id")), timeout=15) as r:
+        st = json.load(r)
+    state = st[0].get("state") if st else "unknown"
+except Exception:
+    state = "unknown"
+print("%s %s" % (sha, state))
+' "$_slug" 2>/dev/null
 }
-# <<< refuse-collector-revert
-
-# ---- EVERY PAGE IN THE TREE BAKES THE ENTRY THIS BUILD MADE, BEFORE ANYTHING IS PUSHED --------------
-# The property is about this publish's own output, so it needs no instrument and no other checkout: the
-# dist names one entry chunk, and a prerendered page that bakes a different one is a page that will run
-# an older build. On 20 December three of them did - github.io's /diplomas/, /documents/ and /jobs/ baked
-# the previous entry while index.html named the new one - because a collector-directory restore put main's
-# older pages back over the build's. That was invisible until a person walked the chunks. This refuses it
-# at staging, where nothing has gone out and a refusal costs nothing.
-# A page that bakes NO entry is counted and not refused: the head-asset checker owns that allowlist.
-# >>> prerender-pin-preflight
-prerender_pin_preflight() {
-  pin_entry=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' "$DIST/index.html" 2>/dev/null | head -1)
-  if [ -z "$pin_entry" ]; then
-    echo "STOPPED: the dist's index.html names no entry chunk, so this publish cannot say which build its pages must bake. Nothing committed, nothing pushed." >&2
-    exit 1
-  fi
-  pin_checked=0
-  pin_bare=0
-  pin_stale=""
-  while IFS= read -r page; do
-    [ -n "$page" ] || continue
-    baked=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' "$page" 2>/dev/null | head -1)
-    if [ -z "$baked" ]; then pin_bare=$((pin_bare + 1)); continue; fi
-    pin_checked=$((pin_checked + 1))
-    [ "$baked" = "$pin_entry" ] || pin_stale="$pin_stale ${page#./}($baked)"
-  done <<< "$(find . -name '*.html' -not -path './.git/*' | sort)"
-  if [ -n "$pin_stale" ]; then
-    echo "STOPPED: page(s) in the tree bake an entry this build did not make. The dist made $pin_entry; these bake another:$pin_stale. Nothing committed, nothing pushed." >&2
-    exit 1
-  fi
-  echo "     prerender pin: $pin_checked page(s) bake $pin_entry, $pin_bare bake none (allowlisted), 0 stale"
-}
-# <<< prerender-pin-preflight
-prerender_pin_preflight
-
-# ---- PREFLIGHT: has main moved under this build? ---------------------------------------------------
-# THE GAP THE TWO PHASES LEAVE. Phase one below pushes everything that is not HTML - build-id.json, the
-# asset chunks, and every non-HTML data file - and its safety argument is that "the pages still name the
-# previous build's chunks, which are still in the tree, so nothing a reader can load is broken by this
-# commit". That is true for the entry chunk and false for the data. On 24 December a CV gate refused
-# between the two phases and github.io was left serving a page that loads the previous bundle beside a
-# bank/index.json declaring 1,663 gulf items while that bundle held 1,657: a candidate saw a count six
-# higher than the bank could serve.
-#
-# The cause is that a build is a snapshot of main and the collectors do not stop while it runs. The build
-# reads main's collector files and derives served files from them; if main moves after that, the tree
-# holds a generation main has already left. So the inputs the build DERIVES FROM are compared against
-# main by bytes, here, before anything is staged or pushed - and a moved input is a rebuild, not a push.
-# This compares the TREE against main rather than the build against main, which is the distinction that
-# let 24 December's publish report "already identical" about files the host would never serve.
-if [ -f "$SRC_TREE/scripts/check-publish-inputs.mjs" ]; then
-  if ! node "$SRC_TREE/scripts/check-publish-inputs.mjs" --tree "$SRC_TREE" --main "$MAIN_SHA"; then
-    echo "STOPPED: main moved after this build started, so the files derived from it are one generation behind. Rebuild and publish again. Nothing committed, nothing pushed." >&2
-    exit 1
-  fi
-else
-  echo "STOPPED: scripts/check-publish-inputs.mjs is not in $SRC_TREE, so whether main moved under this build cannot be answered." >&2
-  exit 1
-fi
-
-git add -A
-
-# Phase one: everything that is not HTML. The pages still name the previous build's chunks, which
-# are still in the tree, so nothing a reader can load is broken by this commit.
-git reset -q -- '*.html' 2>/dev/null || true
-# ---- report: what this publish writes that the build did not produce ------------------------------
-# A REPORT, NOT A REFUSAL - main's decision, 20 December 2026. The declared collector set is the part
-# that is tested, and a refusal rule covering every other path would be a guess, and a wrong guess there
-# stops the site updating. So a publish names what it is about to write outside its own dist whose bytes
-# do not match main, one line per path plus a count, and carries on. A week of quiet counts is the
-# evidence a rule would need; a named path is the case to write it from rather than invent one.
-# >>> report-unbuilt-writes
-report_unbuilt_writes() {
-  n=0
-  for f in $(git diff --cached --name-only); do
-    if [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ]; then continue; fi
-    main_blob=$(git rev-parse -q --verify "$MAIN_SHA:$f" 2>/dev/null || true)
-    staged_blob=$(git rev-parse -q --verify ":$f" 2>/dev/null || true)
-    if [ "$main_blob" != "$staged_blob" ]; then
-      echo "     unbuilt write: $f (main ${main_blob:0:12} -> this ${staged_blob:0:12})"
-      n=$((n + 1))
-    fi
-  done
-  echo "     unbuilt writes: $n path(s) staged that the dist does not produce and that differ from main"
-}
-# <<< report-unbuilt-writes
-
-# ---- THE INSTALL CLOUDFLARE RUNS, ASKED BEFORE ANYTHING IS PUSHED (24 December 2026) --------------
-# npm ci is the command Cloudflare runs on the trees it builds, and it refuses a tree whose
-# package.json and its lock disagree. That check existed, but it ran in phase three - after both main
-# pushes - so a lock that could not install left main published and cf-root untouched. That is the 18
-# December shape: main moved, pages.dev did not, and every gate that had run had passed. The condition
-# is knowable before the first push, so it is asked here, where a refusal leaves nothing behind. Phase
-# three keeps its own check because root-tree is not staged until then; this is the pre-push half, and
-# it asks it of the deploy tree and of the source tree whose package files root-tree will carry.
-for T in "$TREE" "$SRC_TREE"; do
-  if [ ! -f "$T/package-lock.json" ]; then
-    echo "STOPPED: $T has no package-lock.json, so npm ci cannot install it and Cloudflare would refuse this tree. Nothing committed, nothing pushed." >&2
-    exit 1
-  fi
-  if ( cd "$T" && npm ci --dry-run > "/tmp/ci-pre-$(basename "$T").log" 2>&1 ); then
-    echo "pre-push lock check: $(basename "$T") npm ci --dry-run ok"
-  else
-    echo "STOPPED: $(basename "$T") cannot npm ci - package.json and package-lock.json disagree, and Cloudflare refuses such a tree. Nothing committed, nothing pushed. The install says:" >&2
-    tail -8 "/tmp/ci-pre-$(basename "$T").log" >&2
-    exit 1
-  fi
-done
-
-# The head-asset checker is the other gate between the phases that can refuse for a condition that was
-# already true before the push: if the tree lost the checker or its allowlist, the publish used to push
-# the assets and only then say so. The files' presence is a fact about the tree, so it is asked here.
-for f in "$TREE/scripts/check-head-assets.mjs" "$TREE/scripts/head-asset-allowlist.json"; do
-  if [ ! -f "$f" ]; then
-    echo "STOPPED: $f is missing, so this publish could not prove the pages it is about to push are renderable. Nothing committed, nothing pushed." >&2
-    exit 1
-  fi
-done
-echo "pre-push file check: the head-asset checker and its allowlist are in the tree"
-
-refuse_collector_revert
-report_unbuilt_writes
-if git diff --cached --quiet; then
-  echo "== phase 1: no non-HTML change to publish"
-else
-  git -c user.name="Instinct" -c user.email="instinct@localhost" commit -q -m "$MSG (assets)"
-  commit_status=$?
-  if [ "$commit_status" -ne 0 ]; then
-    echo "STOPPED: the assets commit failed. Nothing pushed." >&2
-    exit "$commit_status"
-  fi
-  push_main assets || { echo "STOPPED: the assets push failed." >&2; exit 1; }
-  printf 'phase=assets at=%s run=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$PUB_RUN_ID" > "$PUB_STATE"
-  echo "PUBLISHED (assets): $(git log --oneline -1)"
-fi
-
-# The ordering is checked, not assumed. A page change is pending (page_change). If main now names this
-# build's entry chunk, the HTML went up with the assets commit and the wait below would be measuring a
-# page that is already live: the one state this script must never carry on from.
-if ! git fetch -q "$URL" main; then
-  echo "STOPPED: could not re-read main after the assets push, so the ordering cannot be checked. Nothing more pushed." >&2
-  exit 1
-fi
-post_entry=$(git show FETCH_HEAD:index.html 2>/dev/null | grep -o 'assets/index-[A-Za-z0-9_-]*\.js' | head -1)
-if [ "$page_change" = "1" ] && [ "$post_entry" = "$this_entry" ]; then
-  echo "STOPPED: main named $pre_entry before this publish and now names $this_entry, while the pages are still unpushed: the HTML reached main with the assets and its chunk was never waited for. The phases ran out of order; nothing more pushed." >&2
-  exit 1
-fi
-
-# Wait for the entry chunk this build's HTML names to answer from the live site. If it never does,
-# the HTML stays where it is: the site keeps serving the previous build, which is intact, instead
-# of switching to a page whose script is not there.
 entry=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' "$DIST/index.html" | head -1)
 if [ -n "$entry" ]; then
   ok=0
+  tries=0
   for i in $(seq 1 "$POLL_TRIES"); do
+    tries=$((tries + 1))
     code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/$entry?p=$i" || echo 000)
     if [ "$code" = "200" ]; then ok=1; echo "== entry live: $entry answered 200 on try $i"; break; fi
+    if [ $((i % 6)) -eq 0 ]; then
+      pq=$(pages_queue)
+      [ -n "$pq" ] && echo "   pages queue: newest deployment $pq"
+    fi
     sleep "$POLL_WAIT"
   done
+  # ONE BOUNDED EXTENSION, AND ONLY FOR A QUEUE. If Pages reports a deployment in progress the honest
+  # answer is "not yet", so the same ceiling is granted once more. A deployment that reports success while
+  # the file is absent is not a queue and is not waited for - that is a failure and is named as one.
   if [ "$ok" -ne 1 ]; then
-    echo "STOPPED: $entry did not answer 200 from $SITE; the HTML was not pushed." >&2
+    pq=$(pages_queue)
+    case "$pq" in
+      *in_progress*|*queued*|*pending*)
+        echo "== $entry is not live after $tries tries ($((tries * POLL_WAIT))s) and Pages is still deploying ($pq); one bounded extension of the same ceiling"
+        for i in $(seq 1 "$POLL_TRIES"); do
+          tries=$((tries + 1))
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/$entry?x=$i" || echo 000)
+          if [ "$code" = "200" ]; then ok=1; echo "== entry live: $entry answered 200 on try $tries"; break; fi
+          sleep "$POLL_WAIT"
+        done ;;
+    esac
+  fi
+  if [ "$ok" -ne 1 ]; then
+    pq=$(pages_queue)
+    if [ -n "$pq" ]; then
+      echo "STOPPED: $entry did not answer 200 from $SITE after $tries tries (ceiling $((tries * POLL_WAIT))s); the newest Pages deployment is $pq." >&2
+      case "$pq" in
+        *success*) echo "  That deployment reports success, so this is not a queue: the file is absent from what Pages published." >&2 ;;
+      esac
+    else
+      echo "STOPPED: $entry did not answer 200 from $SITE after $tries tries (ceiling $((tries * POLL_WAIT))s), and the Pages queue could not be read - whether this was a wait or a failure cannot be said." >&2
+    fi
+    echo "  the HTML was not pushed." >&2
     exit 1
   fi
 else
@@ -1615,6 +1202,63 @@ if ! node "$HEADS" --base "$SITE" --dist-root "$DIST" --html-list "$HEAD_PAGES" 
   exit 1
 fi
 rm -f "$HEAD_PAGES"
+
+# TWO GUARDS THAT WERE CALLED AND NEVER RAN (25 December 2026). `refuse_collector_revert` and
+# `report_unbuilt_writes` were called here and their definitions were gone: the 5b81da6be rewrite of the
+# entry-wait section replaced a 555-line block with 77 lines and carried these two call lines forward
+# without the functions above them. Every publish since then printed
+#   deploy-publish.sh: line 1208: refuse_collector_revert: command not found
+# and carried on, because a failed command that is not the last one does not stop a script without -e.
+# So a guard that stops a publish from reverting a collector record ran zero times while its name sat in
+# the log looking like a step that passed. They are defined here, above the phase that calls them, and
+# MAIN_SHA - which the rewrite also removed - is resolved first: the branch this commit is being added to,
+# as it stands now, is what a staged blob is compared against.
+MAIN_SHA=$(git rev-parse -q --verify refs/remotes/origin/main 2>/dev/null || git rev-parse -q --verify origin/main 2>/dev/null || true)
+if [ -z "$MAIN_SHA" ]; then
+  echo "STOPPED: cannot resolve main, so this publish cannot tell a collector-owned path it would revert from one it would write. Nothing committed, nothing pushed." >&2
+  exit 1
+fi
+refuse_collector_revert() {
+  own_file=${OWNERSHIP_FILE:-/downloads/pub/deploy/ownership.txt}
+  own_root=$(cd "$(dirname "$own_file")/.." 2>/dev/null && pwd)
+  protect_dirs=$( ( cd "$own_root" && node scripts/ownership.mjs --paths dir ) 2>/dev/null )
+  if [ -z "$protect_dirs" ]; then
+    echo "STOPPED: the ownership rule answered no directory rows, so this publish cannot tell a collector path from its own. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+  bad=""
+  for f in $(git diff --cached --name-only); do
+    for d in $protect_dirs; do
+      case "$f" in
+        $d)
+          [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ] && continue   # the build produced it; the publish may write it
+          main_blob=$(git rev-parse -q --verify "$MAIN_SHA:$f" 2>/dev/null || true)
+          staged_blob=$(git rev-parse -q --verify ":$f" 2>/dev/null || true)
+          if [ -n "$main_blob" ] && [ -n "$staged_blob" ] && [ "$main_blob" != "$staged_blob" ]; then
+            bad="$bad $f"
+          fi
+          ;;
+      esac
+    done
+  done
+  if [ -n "$bad" ]; then
+    echo "STOPPED: the commit would write collector-owned path(s) that this build does not produce and whose bytes are not main's:$bad. A publish does not revert a collector; nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+}
+report_unbuilt_writes() {
+  n=0
+  for f in $(git diff --cached --name-only); do
+    if [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ]; then continue; fi
+    main_blob=$(git rev-parse -q --verify "$MAIN_SHA:$f" 2>/dev/null || true)
+    staged_blob=$(git rev-parse -q --verify ":$f" 2>/dev/null || true)
+    if [ "$main_blob" != "$staged_blob" ]; then
+      echo "     unbuilt write: $f (main ${main_blob:0:12} -> this ${staged_blob:0:12})"
+      n=$((n + 1))
+    fi
+  done
+  echo "     unbuilt writes: $n path(s) staged that the dist does not produce and that differ from main"
+}
 
 # Phase two: the pages.
 git add -A

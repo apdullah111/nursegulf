@@ -91,7 +91,7 @@
    "item_type": "matrix",
    "stem": "Four clients are waiting in an assessment unit. For each client, decide how soon the nurse should see them: immediately, within the hour, or at the next available slot.",
    "options": [
-    "A client with a dressing that needs changing today",
+    "A client with a dressing that needs changing today before the ward round",
     "A client with central chest pain and sweating that started 20 minutes ago",
     "A client asking for a repeat prescription for a knee support",
     "A client with a temperature of 38.4 C and a productive cough"
@@ -108,7 +108,7 @@
     ],
     "rows": [
      {
-      "text": "A client with a dressing that needs changing today",
+      "text": "A client with a dressing that needs changing today before the ward round",
       "correct_column": "Within the hour",
       "correct": 1
      },
@@ -199,7 +199,7 @@
    "options": [
     "A healing wound with a clean granulating base and no odour",
     "A pressure injury in a client who is eating very little",
-    "A dry, intact incision with the sutures in place",
+    "A dry, intact incision with the sutures still in place",
     "A surgical wound with spreading redness, warmth and purulent discharge"
    ],
    "correct_index": 3,
@@ -224,7 +224,7 @@
       "correct": 2
      },
      {
-      "text": "A dry, intact incision with the sutures in place",
+      "text": "A dry, intact incision with the sutures still in place",
       "correct_column": "Continue the current dressing plan",
       "correct": 1
      },

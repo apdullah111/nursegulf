@@ -27,9 +27,17 @@ const arg = (name, dflt) => {
 };
 const FILE = arg('file', 'deploy/ownership.txt');
 const REF = arg('ref', 'origin/main');
+// The commit the LOCAL side is judged against. Resolved once, never the working tree - see the proof
+// standard above the completeness section for the build tree that made this necessary.
+const TREE = arg('tree', 'HEAD');
 // The roles a publisher consumes. Kept here rather than discovered, so a role that no reader handles
 // fails the build instead of sitting in the file looking authoritative.
-const CONSUMED = new Set(['mirror', 'carry', 'protect']);
+// The roles a publisher consumes. Kept here rather than discovered, so a role that no reader handles
+// fails the build instead of sitting in the file looking authoritative.
+// `sync` joined on 25 December: it is what publish-cfroot.sh's sweep reads (`_own sync`) to decide which
+// directories the build tree receives, so a sync row nothing reads and a sweep with no rows are now the
+// same failure.
+const CONSUMED = new Set(['mirror', 'carry', 'protect', 'sync']);
 const DIRECTIONS = new Set(['main', 'source']);
 
 let bad = 0;
@@ -41,10 +49,15 @@ if (!fs.existsSync(FILE)) {
 }
 
 const rows = new Map();
+const whyAbove = new Map();
+let block = [];
 for (const raw of fs.readFileSync(FILE, 'utf8').split('\n')) {
   const line = raw.trim();
-  if (!line || line.startsWith('#')) continue;
+  if (!line) { block = []; continue; }
+  if (line.startsWith('#')) { block.push(line); continue; }
   const parts = line.split(/\s+/);
+  whyAbove.set(parts[0], block);
+  block = [];
   if (parts.length !== 3) { fail(`"${line}" is not path<TAB>direction<TAB>roles`); continue; }
   const [path, direction, roleText] = parts;
   if (!DIRECTIONS.has(direction)) {
@@ -65,6 +78,21 @@ for (const raw of fs.readFileSync(FILE, 'utf8').split('\n')) {
     fail(`${path}: declares both carry! (always taken) and carry? (taken when present)`);
   }
   rows.set(path, { direction, roles });
+}
+
+// A DIRECTORY ROW THE PUBLISH DOES NOT CARRY HAS TO SAY WHY, IN THE FILE, ABOVE ITSELF (25 December).
+// `jobs protect,dir` and `jobs carry?,protect,dir` read as the same three tokens to somebody who does
+// not already know that a collector writes the first and a publish moves bytes for the second, and that
+// difference is the whole reason the first exists. A missing carry is a decision, so it is written as
+// one: the comment block directly above the row must contain a `# why:` line. Checked rather than
+// trusted, because the next person to add a directory row will copy the nearest one.
+for (const [path, { roles }] of rows) {
+  if (!roles.includes('dir')) continue;
+  if (roles.some((r) => r.startsWith('carry'))) continue;
+  const above = whyAbove.get(path) || [];
+  if (!above.some((l) => /^#\s*why:/.test(l))) {
+    fail(`${path}: a directory row the publish does not carry, with no \`# why:\` line above it`);
+  }
 }
 
 const mirror = JSON.parse(fs.readFileSync('scripts/mirror-copies.json', 'utf8'));
@@ -105,6 +133,111 @@ for (const pair of mirror.pairs) {
 }
 if (derived) console.log(`ownership: ${derived} mirror row(s) derived from scripts/mirror-copies.json`);
 
+// EVERY TOP-LEVEL DIRECTORY THE CHAIN READS HAS A ROW (25 December).
+//
+// A file can be complete for the paths somebody remembered and silent about a whole directory the build
+// reads: tests/ was a directory the chain reads, synced by a literal list in the publisher and named in
+// no row here until 24 December, and src/ stood in the same position until today - the publisher's sweep
+// named it and nothing declared it. A directory nobody declares is a directory whose direction no reader
+// can answer, so the rule is derived from the two artifacts that actually read it:
+//   - package.json's build and build:site chains: every token with a path names a top-level directory
+//   - publish-cfroot.sh: every $PUB/<dir> it copies from, and every `for f in ...` entry
+// A directory named by either, with no row of its own or above it, fails here. When either artifact
+// cannot be read the check FAILS rather than passing: a gate that is green when its reader is missing is
+// worse than no gate, which is the lesson this file has already learned twice.
+const chainDirs = new Map();
+const noteDir = (dir, source) => {
+  if (!chainDirs.has(dir)) chainDirs.set(dir, new Set());
+  chainDirs.get(dir).add(source);
+};
+const topSeg = (tok) => {
+  const t = tok.replace(/^[-]+/, '').replace(/^[A-Za-z]+=/, '').replace(/^["']|["']$/g, '');
+  if (!t.includes('/') || t.includes('://')) return null;
+  const s = t.split('/')[0];
+  return /^[A-Za-z0-9._-]+$/.test(s) ? s : null;
+};
+// THE COMMIT IS ASKED, NOT THE DISK (25 December, after this check refused a real build).
+//
+// The first version of this section asked fs.existsSync and fs.statSync about the working tree in front of
+// it. In a fresh clone that passed 72 of 72; in the publisher's build tree the same commit failed 71 of 72
+// with `dist/ is read by publisher: $PUB/dist and has no row`, because a build tree HAS a dist/ and a fresh
+// clone does not. Same commit, two verdicts, and the difference was a directory the build itself produces.
+// So every existence question here is put to one named commit (TREE, default HEAD), resolved once, and the
+// verdict is a function of the commit and nothing else.
+//
+// THE LIST DESCRIBES WHAT THE CHAIN READS FROM THE REPOSITORY. Build output is out of scope by definition:
+// a directory the build writes is not a directory the repository holds, and adding a `dist` row to silence
+// this would be describing the build's output as an input. Such a directory is reported as build output and
+// left alone.
+//
+// PROOF STANDARD, written here so the next person does not repeat the miss: every proof of this file gets a
+// SECOND run in a tree that has just been built. A fresh clone is the one environment where a working-tree
+// bug cannot appear, so a green there is half a proof.
+const BUILD_OUTPUT = new Set(['dist', 'dist-ssr', 'node_modules', '.vite', 'coverage', '.cache', 'build', 'out']);
+const inTree = (p) => {
+  try { execFileSync('git', ['cat-file', '-e', `${TREE}:${p}`], { stdio: 'ignore' }); return true; } catch { return false; }
+};
+const typeInTree = (p) => {
+  try { return execFileSync('git', ['cat-file', '-t', `${TREE}:${p}`], { encoding: 'utf8' }).trim(); } catch { return null; }
+};
+const showInTree = (p) => {
+  try { return execFileSync('git', ['show', `${TREE}:${p}`], { encoding: 'utf8', maxBuffer: 1 << 28 }); } catch { return null; }
+};
+let chainRead = 0;
+if (typeInTree('package.json') !== 'blob') {
+  fail(`package.json is not in ${TREE}, so the directories the build chain reads cannot be derived`);
+} else {
+  const pkg = JSON.parse(showInTree('package.json'));
+  for (const key of ['build', 'build:site']) {
+    const chain = (pkg.scripts || {})[key];
+    if (!chain) continue;
+    chainRead++;
+    for (const tok of chain.split(/\s+/)) {
+      const s = topSeg(tok);
+      if (s) noteDir(s, `${key}: ${tok}`);
+    }
+  }
+  if (!chainRead) fail('package.json has neither a build nor a build:site chain, so nothing names what the build reads');
+}
+const PUBLISHER = 'deploy/publishers/publish-cfroot.sh';
+if (typeInTree(PUBLISHER) !== 'blob') {
+  fail(`${PUBLISHER} is not in ${TREE}, so the directories the publisher copies cannot be derived`);
+} else {
+  const pub = showInTree(PUBLISHER);
+  for (const m of pub.matchAll(/\$PUB\/([A-Za-z0-9._-]+)/g)) noteDir(m[1], `publisher: $PUB/${m[1]}`);
+  for (const m of pub.matchAll(/^for f in ([^;]+); do$/gm)) {
+    for (const tok of m[1].trim().split(/\s+/)) {
+      const s = topSeg(tok);
+      if (s) noteDir(s, `publisher: for f in ... ${tok}`);
+    }
+  }
+}
+let chainCovered = 0;
+let buildOutput = 0;
+for (const [dir, sources] of [...chainDirs].sort()) {
+  const named = [...sources].slice(0, 2).join(' and ');
+  const type = typeInTree(dir);
+  if (type !== 'tree') {
+    // TWO DIFFERENT FACTS, TWO DIFFERENT SENTENCES. A directory the build writes is a fact about the
+    // build and needs no row; a directory named as a repository read that the commit does not hold is a
+    // wrong row or a wrong tree, and somebody has to fix one of them.
+    if (BUILD_OUTPUT.has(dir) || type === null && BUILD_OUTPUT.has(dir)) {
+      buildOutput++;
+      continue;
+    }
+    if (type === 'blob') continue;   // a file the chain names is not a directory the tree receives
+    fail(`${dir}/ is named by ${named} and absent from ${TREE} - a repository read the commit does not hold. Fix the row or the tree; this is not build output.`);
+    continue;
+  }
+  const covered = [...rows.keys()].some((p) => p === dir || p.startsWith(dir + '/'));
+  if (!covered) {
+    fail(`${dir}/ is read by ${named} and has no row in ${FILE}`);
+    continue;
+  }
+  chainCovered++;
+}
+console.log(`ownership: ${chainCovered} director(ies) the chain reads, each with a row; ${buildOutput} named by the chain and produced by the build (out of scope, no row needed)`);
+
 // Existence on the declared side. The local tree is one side; the other is read through git, and when
 // that ref is not present the check says so rather than passing quietly - a skipped test that prints
 // nothing is how a guard stops being one.
@@ -116,10 +249,10 @@ const glob = (pattern) => pattern.includes('*');
 // A cf-root build tree is not a source checkout: it carries public/, src/, scripts/, docs/ and deploy/
 // but not .github/, so a source-direction path legitimately has no local copy there. Rather than fail
 // on the side that cannot hold it, the check says which side it is testing and counts what it skipped.
-const IS_SOURCE_TREE = fs.existsSync('.github/workflows');
+const IS_SOURCE_TREE = typeInTree('.github/workflows') === 'tree';
 let checkedRef = 0, checkedLocal = 0, skipped = 0;
 for (const [path, { direction }] of rows) {
-  const local = fs.existsSync(path.replace(/\*.*$/, '').replace(/\/$/, '') || '.');
+  const local = inTree(path.replace(/\*.*$/, '').replace(/\/$/, '') || '.');
   if (direction === 'source' && local) { checkedLocal++; continue; }
   // A source-direction path lives on the source branch. A cf-root build tree holds public/, src/,
   // scripts/, docs/ and deploy/ but not the source branch's workflows, so absence there is not a
@@ -180,6 +313,6 @@ if (!stillThere.length) {
 }
 
 console.log(`ownership: ${rows.size} path(s) - ${rows.size - bad} ok, ${bad} problem(s); `
-  + `existence checked against the working tree ${checkedLocal}, against ${REF} ${checkedRef}, `
+  + `existence checked against ${TREE} ${checkedLocal}, against ${REF} ${checkedRef}, `
   + `skipped ${skipped}${hasRef ? '' : ' (no ' + REF + ' here)'}`);
 process.exit(bad ? 1 : 0);
