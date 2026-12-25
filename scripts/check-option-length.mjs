@@ -49,13 +49,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { GAP_FLOOR, RATIO_FLOOR, SECTION_FLOOR, spread, judge, queueFor } from './option-length-rule.mjs';
+import { GAP_FLOOR, RATIO_FLOOR, SECTION_FLOOR, AGGREGATE_CEILING, AGGREGATE_MIN_POPULATION, spread, judge, queueFor, longestShare, aggregateVerdict } from './option-length-rule.mjs';
 import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const DIR = BANK_INPUT;
 const INDEX = path.join(BANK_SERVED, 'index.json');
 
 function arg(name, fallback) {
+  // `--name=value` as well as `--name value`: a flag a build passes in the equals form and the check
+  // then reads as its default is the quietest way to make a gate measure nothing.
+  const eq = process.argv.find((a) => a.startsWith(`--${name}=`));
+  if (eq !== undefined) return eq.slice(name.length + 3);
   const i = process.argv.indexOf(`--${name}`);
   if (i < 0) return fallback;
   const v = process.argv[i + 1];
@@ -79,6 +83,13 @@ const asNum = (name, fallback) => {
 const gapFloor = asNum('gap-floor', GAP_FLOOR);
 const ratioFloor = asNum('ratio-floor', RATIO_FLOOR);
 const sectionFloor = asNum('section-floor', SECTION_FLOOR);
+const aggregateCeiling = asNum('aggregate-ceiling', AGGREGATE_CEILING);
+const aggregateMinPopulation = asNum('aggregate-min-population', AGGREGATE_MIN_POPULATION);
+const aggregateMode = arg('aggregate', 'hard');
+if (!['hard', 'ratchet'].includes(aggregateMode)) {
+  console.error(`--aggregate must be hard or ratchet, got ${aggregateMode}`);
+  process.exit(1);
+}
 const baselinePath = arg('baseline', null);
 const floors = { gap: gapFloor, ratio: ratioFloor, section: sectionFloor };
 const headTree = git(['rev-parse', '--short', 'HEAD']) || 'no-git';
@@ -229,12 +240,37 @@ function selfTest(items) {
     if (got !== want) failed.push(`${name}: got ${got ? 'breach' : 'no breach'}`);
   }
 
+  // THE AGGREGATE LIMB IS FED BOTH SETS, which is the whole reason it exists. The population that
+  // must FAIL is the case studies of 25 Dec 2026: homogeneous options, so every item passes the
+  // per-item rule, with the key still the longest by a few characters. The population that must PASS
+  // is the bank's own shape, where the key is the longest at about chance. Before this limb both read
+  // green, and the second reading was reported as the first.
+  const csItem = planted(real, [fit(120, 'A'), fit(113, 'B'), fit(111, 'C'), fit(110, 'D')], 0);
+  if (judge(csItem.options, 0, { gapFloor, ratioFloor, itemType: 'mcq' }).fails) {
+    failed.push('aggregate self-test setup: the planted case-study item must pass the per-item rule, or the test proves nothing');
+  }
+  const csLens = spread(csItem.options).lens;
+  const csPop = Array.from({ length: 242 }, (_, i) => ({ lens: csLens, key: i % 100 < 56 ? 0 : 1 }));
+  const bankPop = Array.from({ length: 3030 }, (_, i) => ({ lens: [120, 20, 20, 20], key: i % 1000 < 215 ? 0 : 1 }));
+  const csVerdict = aggregateVerdict(longestShare(csPop), { ceiling: aggregateCeiling, minPopulation: aggregateMinPopulation });
+  const bankVerdict = aggregateVerdict(longestShare(bankPop), { ceiling: aggregateCeiling, minPopulation: aggregateMinPopulation });
+  if (!csVerdict.judges || !csVerdict.fails) failed.push(`aggregate self-test: a homogeneous population whose key is the longest in 56% of items must fail the aggregate (got ${JSON.stringify(csVerdict)})`);
+  if (!bankVerdict.judges || bankVerdict.fails) failed.push(`aggregate self-test: a population at 21.5% must pass the aggregate (got ${JSON.stringify(bankVerdict)})`);
+  // A small population reports and does not judge: one highlight item at 100% is not a tell.
+  const tiny = aggregateVerdict(longestShare([{ lens: [30, 40, 50, 60], key: 3 }]), { ceiling: aggregateCeiling, minPopulation: aggregateMinPopulation });
+  if (tiny.judges || tiny.fails || !tiny.over) failed.push(`aggregate self-test: an 8-item population over the ceiling must report and not judge (got ${JSON.stringify(tiny)})`);
+  // Ties: the verdict takes the worse of the two readings, so a tie cannot be the thing that hides a tell.
+  const tie = longestShare([{ lens: [120, 120, 20, 20], key: 0 }, { lens: [120, 120, 20, 20], key: 0 }]);
+  if (Math.abs(tie.random - 0.5) > 1e-9 || Math.abs(tie.earliest - 1) > 1e-9 || tie.worst !== 1) {
+    failed.push(`aggregate self-test: tie handling must report random 0.5 and earliest 1 and judge on 1 (got ${JSON.stringify(tie)})`);
+  }
+
   if (failed.length) {
     console.error('self-test failed:');
     for (const f of failed) console.error('  - ' + f);
     process.exit(1);
   }
-  return cases.length + 2 + 2;
+  return cases.length + 2 + 2 + 5;
 }
 
 /** Per-section counts. Items with no usable key or fewer than two options are counted separately. */
@@ -282,6 +318,36 @@ function tally(items) {
   return { rows, unkeyed, multiAnswerMcq, notFourOptions };
 }
 
+/**
+ * The aggregate populations: the whole bank, each track, each section and each item type, over the
+ * same items the per-item rule is applied to (four options, exactly one key). Each is measured for
+ * what a candidate scores by always picking the longest option, and judged against the ceiling.
+ */
+function aggregatePopulations(pop, { ceiling, minPopulation }) {
+  const groups = new Map();
+  const push = (key, lens, answer) => {
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({ lens, key: answer });
+  };
+  for (const it of pop) {
+    const opts = it.options || [];
+    const correct = correctOf(it);
+    if (!correct.length || correct.length > 1 || opts.length !== 4) continue;
+    const lens = spread(opts).lens;
+    push('bank|all', lens, correct[0]);
+    push(`track|${it.track || '?'}`, lens, correct[0]);
+    push(`section|${sectionOf(it)}`, lens, correct[0]);
+    push(`type|${typeOf(it)}`, lens, correct[0]);
+  }
+  const rank = (k) => (k === 'bank|all' ? 0 : k.startsWith('track|') ? 1 : k.startsWith('type|') ? 2 : 3);
+  return [...groups]
+    .map(([key, entries]) => {
+      const share = longestShare(entries);
+      return { key, share, verdict: aggregateVerdict(share, { ceiling, minPopulation }) };
+    })
+    .sort((a, b) => rank(a.key) - rank(b.key) || b.share.worst - a.share.worst);
+}
+
 const { files, items } = loadBank(DIR);
 const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
 
@@ -319,6 +385,7 @@ if (walkedMcq !== declaredMcq) {
 
 const tested = selfTest(items);
 const { rows, unkeyed, multiAnswerMcq, notFourOptions } = tally(items);
+
 
 // EVERY ITEM IS EITHER IN THE RULE'S POPULATION OR ACCOUNTED FOR OUTSIDE IT. The guards above
 // prove the walk reached every item index.json declares; this one proves the rule was applied to
@@ -380,6 +447,21 @@ if (totals.items + excluded !== declared) {
   );
   process.exit(1);
 }
+// THE AGGREGATE IS THE VERDICT AND THE PER-ITEM RULE IS THE DIAGNOSTIC. Both limbs run over the same
+// items, and this guard is what makes that true rather than assumed: the aggregate that a build is
+// failed on must be a number about the bank the per-item queue describes, not about a population the
+// aggregate quietly narrowed for itself.
+const aggRows = aggregatePopulations(items, { ceiling: aggregateCeiling, minPopulation: aggregateMinPopulation });
+const aggBank = aggRows.find((r) => r.key === 'bank|all');
+if (!aggBank || aggBank.share.n + aggBank.share.flat !== totals.items) {
+  console.error(
+    `GUARD FAILED: the aggregate limb scored ${aggBank ? aggBank.share.n : 0} items and set aside ${aggBank ? aggBank.share.flat : 0} ` +
+      `whose options are all the same length, which is ${aggBank ? aggBank.share.n + aggBank.share.flat : 0} of the ${totals.items} ` +
+      `the per-item rule was applied to. The two limbs must judge the same population, or the aggregate is a number about a different bank.`
+  );
+  process.exit(1);
+}
+
 lines.push(
   `${'population'.padEnd(28)} ${String(totals.items).padStart(5)} items  of ${declared} walked  ` +
     `${excluded} excluded (${unkeyed} no usable key or under two options, ${multiAnswerMcq} more than one correct answer, ${notFourOptions} not four options)`
@@ -396,6 +478,11 @@ if (baselinePath) {
       tree: arg('tree', 'unrecorded'),
       floors,
       sections: Object.fromEntries(order.map((k) => [k, { items: rows.get(k).items, failing: rows.get(k).failing }])),
+      // What a candidate scored by picking the longest option, per population, at the moment the
+      // baseline was written. In --aggregate=ratchet mode this is the number that may only go down.
+      aggregates: Object.fromEntries(
+        aggRows.map((r) => [r.key, { n: r.share.n, flat: r.share.flat, random: r.share.random, earliest: r.share.earliest }])
+      ),
     };
     fs.writeFileSync(baselinePath, JSON.stringify(out, null, 2) + '\n');
     if (!quiet) console.log(`baseline written: ${baselinePath} (${order.length} sections, ${totals.failing} failing)`);
@@ -443,6 +530,35 @@ if (baselinePath) {
   breaches.push(...debt);
 }
 
+// AGGREGATE BREACHES. Hard mode fails any judged population over the ceiling, always. Ratchet mode is
+// for a bank that is over the ceiling today and being worked down: a population fails only if it is
+// worse than the score recorded in the baseline, which the baseline may only ever be lowered from -
+// the same monotonic rule the per-item counts follow, and for the same reason.
+const aggBreaches = [];
+const aggDebt = [];
+const pct = (x) => `${(x * 100).toFixed(1)}%`;
+for (const { key, share, verdict } of aggRows) {
+  if (!verdict.over) continue;
+  const what = `${key}: picking the longest option scores ${pct(share.worst)} on ${share.n} items (ceiling ${pct(aggregateCeiling)}, chance ${pct(verdict.chance)})`;
+  if (!verdict.judges) {
+    aggDebt.push(`${what} - under ${aggregateMinPopulation} items, so reported and not judged`);
+    continue;
+  }
+  if (aggregateMode === 'hard') {
+    aggBreaches.push(what);
+    continue;
+  }
+  const was = baseline?.aggregates?.[key];
+  const recorded = Number.isFinite(was?.random) && Number.isFinite(was?.earliest) ? Math.max(was.random, was.earliest) : null;
+  if (recorded === null) {
+    aggBreaches.push(`${what}, and the baseline records no aggregate for this population, so nothing is ratcheted. Run --write-baseline to record it; from there it may only go down.`);
+  } else if (share.worst > recorded + 1e-9) {
+    aggBreaches.push(`${what}, up from ${pct(recorded)} in the baseline. The content pass may not make the cue easier.`);
+  } else {
+    aggDebt.push(`${what} - at or below the ${pct(recorded)} recorded in the baseline, so debt and not a failure`);
+  }
+}
+
 const report = {
   floors,
   tree: { head: headTree, bankUncommittedFiles: bankDirty },
@@ -454,6 +570,12 @@ const report = {
     return { key: k, items: r.items, failing: r.failing, blocked: r.blocked, restricted: r.restricted, noncommercialOnly: r.ncOnly, exempt: r.exempt, share: r.failing / r.items, changes: Math.max(0, r.failing - target) };
   }),
   breaches,
+  aggregate: { mode: aggregateMode, ceiling: aggregateCeiling, minPopulation: aggregateMinPopulation },
+  aggregates: Object.fromEntries(
+    aggRows.map((r) => [r.key, { n: r.share.n, random: r.share.random, earliest: r.share.earliest, judged: r.verdict.judges, fails: r.verdict.fails }])
+  ),
+  aggregateBreaches: aggBreaches,
+  aggregateDebt: aggDebt,
   debt: baseline ? debt : [],
   baselineHistory,
   selfTest: tested,
@@ -477,6 +599,18 @@ if (asJson) {
   }
 }
 
+if (!asJson && !quiet) {
+  console.log(`\nAGGREGATE - what a candidate scores by always picking the longest option (ceiling ${pct(aggregateCeiling)}, chance 25.0%, mode ${aggregateMode}):`);
+  for (const { key, share, verdict } of aggRows) {
+    const carried = aggregateMode === 'ratchet' && aggDebt.some((d) => d.startsWith(`${key}:`));
+    const tag = !verdict.judges ? `reported, not judged (n<${aggregateMinPopulation})` : verdict.fails ? (carried ? 'over ceiling, carried as debt' : 'FAIL') : 'ok';
+    console.log(
+      `  ${key.padEnd(34)} n=${String(share.n).padStart(5)}  ${pct(share.random).padStart(6)} random tie  ${pct(share.earliest).padStart(6)} earliest tie  ${share.flat ? `${share.flat} flat set aside  ` : ''}${tag}`
+    );
+  }
+  for (const d of aggDebt) console.log(`  debt: ${d}`);
+}
+
 if (baseline && debt.length) {
   console.log(`\n${debt.length} section(s) are over the ${(sectionFloor * 100).toFixed(1)}% limit and at or below their baseline: ${totals.queue} items of work, printed above. The baseline is a ratchet, not a pass: this build fails if any of them gets worse.`);
 }
@@ -486,8 +620,19 @@ if (breaches.length) {
   for (const b of breaches) console.error('  - ' + b);
   console.error('  The rule and the floors are in scripts/option-length-rule.mjs. Do not raise the section');
   console.error('  limit to get a build through: raising it is how a section stays answerable by length.');
-  process.exit(1);
 }
+if (aggBreaches.length) {
+  console.error(`\nAGGREGATE: ${aggBreaches.length} population(s) can be answered by picking the longest option:`);
+  for (const b of aggBreaches) console.error('  - ' + b);
+  console.error('  This is the verdict; the per-item queue above is the diagnostic that names which items to');
+  console.error('  look at. An item can pass that rule and still sit in a population that gives itself away,');
+  console.error('  which is what happened to the case studies on 25 Dec 2026: 0 failing items, 56.4% to a');
+  console.error('  candidate who read nothing. AGGREGATE_CEILING lives in scripts/option-length-rule.mjs and');
+  console.error('  is not to be raised to get a build through.');
+}
+if (breaches.length || aggBreaches.length) process.exit(1);
 if (!asJson && !quiet) console.log(baseline && debt.length
-  ? 'OK: no section carries the length cue above its recorded count.'
-  : '\nOK: no section carries the length cue above the limit.');
+  ? `OK: no section carries the length cue above its recorded count, and no population is over the aggregate ceiling beyond what the baseline records.${aggDebt.length ? ` ${aggDebt.length} population(s) are over the ceiling and carried as debt, printed above.` : ''}`
+  : aggDebt.length
+    ? `\nOK: no section carries the length cue above the limit. ${aggDebt.length} population(s) are over the aggregate ceiling and carried as debt, printed above: the build fails if any of them gets worse, not while it stays where it is.`
+    : '\nOK: no section carries the length cue above the limit, and no population can be answered by picking the longest option.');

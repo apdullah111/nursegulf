@@ -30,14 +30,14 @@ gone wrong.** This file is the inventory of the inputs, so the fourth one can be
 
 | Check | Reads | Believes it is | How it lies when the belief is false | Guard today |
 | --- | --- | --- | --- | --- |
-| `check-ownership.mjs` | `tree` + `ref` | `HEAD` is the commit under test; `origin/main` is current | Stale `origin/main` mislabels a path's direction; a working-tree stat gives two verdicts for one commit | Existence asked of `TREE:path` via `cat-file -e` (L178). No fetch - `origin/main` is whatever the clone last saw. |
-| `check-build-inputs.mjs` | `ref` | `origin/source` and `origin/main` are current | A stale ref resolves fine, so a file present on both is reported absent from one (25 Dec, live) | Refs resolved first, unreadable ones named, exit 2 NOT-RUN (L112-122). No fetch, and no age check: a ref that resolves is trusted. |
+| `check-ownership.mjs` | `tree` + `ref` | `HEAD` is the commit under test; `origin/main` was fetched by this run | A working-tree stat gives two verdicts for one commit | Existence asked of `TREE:path` via `cat-file -e`; the ref comes from `scripts/refs.mjs`, and the verdict line names the commit it read. |
+| `check-build-inputs.mjs` | `ref` | `origin/source`, `origin/main`, `origin/cf-root` were fetched by this run | A stale ref resolves fine, so a file present on both is reported absent from one - which is what happened on 25 Dec | Every ref fetched through `scripts/refs.mjs`; a failed fetch is NOT-RUN exit 2, and each verdict names the commit it read. |
 | `check-mirror-copies.mjs` | `ref` + `tree` | `origin/main`'s bytes for each mirrored path | Stale `origin/main` compares today's tree with an old main | Fetches `main` only when the ref is missing, then reads `FETCH_HEAD` (L47-57). A present-but-stale ref is used without a fetch. |
-| `check-mirror-time.mjs` | `ref` | `origin/main` / `origin/source` dates | Stale refs make a fresh mirror look old, or the reverse | None beyond reading the ref. No fetch. |
-| `check-path-set.mjs` | `ref` | `origin/main` / `origin/cf-root` exist and are current | An unreadable ref is reported as a note and the check continues (L116) | Prints the note; does not fail on it. |
+| `check-mirror-time.mjs` | `ref` | `origin/main` / `origin/source` were fetched by this run | Stale refs make a fresh mirror look old, or the reverse | Both sides fetched once before any comparison; a failed fetch is NOT-RUN exit 2. |
+| `check-path-set.mjs` | `ref` | `origin/main` / `origin/cf-root` were fetched by this run | A served comparison that cannot see the tree it compares to is a comparison of one thing | Both fetched up front; unreadable is NOT-RUN exit 2 rather than a note. |
 | `check-workflow-mirror.mjs` | `ref` | `HEAD` vs `FETCH_HEAD` | `FETCH_HEAD` is whatever was fetched last - possibly a different branch | Names the ref it compared (L49); no age or branch-identity check. |
 | `watch-deploy-drift.mjs` | `ref` | `FETCH_HEAD` is the cf-root tip | A stale `FETCH_HEAD` reports drift that is not there | Prints the tip and its commit date (L32-33). |
-| `bank_tell_gate.py` | `ref` | `--head` / `--bank-ref` default to `origin/source` | Same staleness as build-inputs | None; the defaults are trusted. |
+| `bank_tell_gate.py` | `ref` | `--head` / `--bank-ref` were fetched by this run | Same staleness as build-inputs | Resolves each ref through `node scripts/refs.mjs --resolve`; a failed fetch is NOT-RUN. |
 | `audit-served.mjs` | `copy` | the runtime copy at `/downloads/block/scripts/audit-served.mjs` is this file | The block copy is from 8 December; every rule added since is advisory on the publish path | The publisher prints both hashes and the date when they differ. |
 | `carry-before-build.py` | `copy` + `ref` | `/downloads/pub` is the build tree for `refs/remotes/origin/main` | A `pub` left behind by an earlier run is treated as this run's | Records the tree and HEAD in the cycle record; reads it back with both. |
 | `record-cycle-dirt.py` | `copy` | `/downloads/pub` at its own `HEAD` | A record for another tree or HEAD excuses someone else's change | Record names tree + HEAD, and `check-tree-clean.mjs` refuses a record made at a different HEAD (L71-83). This is the pattern the rest should copy. |
@@ -55,11 +55,13 @@ gone wrong.** This file is the inventory of the inputs, so the fourth one can be
 
 ## The rule this table implies
 
-**A check that cannot tell what it is looking at must say NOT-RUN, not a verdict.** `check-build-inputs`
-already does this for an *unreadable* ref (exit 2). What it does not do - and what nothing in the table
-does - is tell an unreadable ref from a **stale** one. That is the class fix: a shared resolver that
-fetches, returns the commit and its age, and refuses to compare against a ref older than the run. Three
-checks resolve a branch and assume it is current; fixing them one at a time leaves the fourth.
+**A check that cannot tell what it is looking at must say NOT-RUN, not a verdict.** The five ref readers
+now share `scripts/refs.mjs`: a ref is trusted only when THIS RUN fetched it, the fetched commit is named
+in every verdict, and a failed fetch is a refusal rather than a fall back to whatever ref was on disk.
+Proved by `node scripts/refs.mjs --self-test` (a stale local ref is refreshed; an unknown branch is
+refused) and by a stale-clone reproduction of the 25 December refusal: the old rule prints "present on
+main and absent from source" on a clone whose `origin/source` is behind, and the new rule fetches and
+agrees. The rule is not about age - a quiet repository has an old tip and that is fine.
 
 **A verdict about a copy must carry the copy's identity.** The good pattern already exists in
 `record-cycle-dirt.py` + `check-tree-clean.mjs`: the record names the tree and the HEAD it was made at,

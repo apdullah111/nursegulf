@@ -17,6 +17,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import { freshRef } from './refs.mjs';
 import { createHash } from 'node:crypto';
 
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };
@@ -41,6 +42,15 @@ for (const pair of pairs) {
 }
 if (!relevant.length) { console.log(`mirror-time: ok ${REV} touches no pinned path, nothing to compare`); process.exit(0); }
 
+// Both sides are fetched once, before any comparison, and a failed fetch is a refusal: a mirror
+// compared against a stale branch reports the wrong side as behind (scripts/refs.mjs).
+const sides = new Map();
+for (const name of ['origin/main', 'origin/source']) {
+  const r = freshRef(name);
+  if (!r.ok) { console.log(`mirror-time: NOT-RUN ${r.error}`); process.exit(2); }
+  sides.set(name, r);
+}
+
 let bad = 0;
 for (const { path, side } of relevant) {
   const ref = side === 'main' ? 'origin/main' : 'origin/source';
@@ -50,7 +60,7 @@ for (const { path, side } of relevant) {
   let mine;
   try { mine = git(['show', `${REV}:${path}`]); }
   catch { console.log(`mirror-time: ok ${path} is deleted in ${REV}`); continue; }
-  if (sha(mine) === sha(theirs)) console.log(`mirror-time: ok ${path} writes the same bytes ${ref} carries (${sha(mine).slice(0, 12)})`);
+  if (sha(mine) === sha(theirs)) console.log(`mirror-time: ok ${path} writes the same bytes ${ref} carries (${sha(mine).slice(0, 12)}; ${ref} at ${sides.get(ref).sha.slice(0, 7)}, fetched this run)`);
   else {
     console.log(`mirror-time: FAIL ${path} is pinned to ${side} but this commit writes different bytes`);
     console.log(`  ${REV}        sha256 ${sha(mine)}`);

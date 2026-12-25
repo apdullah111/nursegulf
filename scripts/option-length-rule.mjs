@@ -72,6 +72,29 @@ export const SPAN_TYPES = new Set(['highlight']);
 /** The share of a section's items that may carry the cue before the section is a defect. */
 export const SECTION_FLOOR = 0.4;
 
+/**
+ * The share of a population a candidate scores by always picking the longest option, above which the
+ * population is a defect. Judgement, see the header.
+ *
+ * This is the rule's verdict and the per-item test above is its diagnostic, because on 25 Dec 2026
+ * the per-item test was green while the cue was wide open. Measured on the bytes the site actually
+ * serves that day: the case studies read 0 of 242 failing the per-item rule and 56.4% to a candidate
+ * who ignores the question and picks the longest option, against 25% chance. Those items pass because
+ * the rule fails only an item whose options are inhomogeneous AND whose key is the unique longest,
+ * and those 242 are now homogeneous with the key still the longest, by about 7 characters.
+ * Homogeneous and unbiased are not the same property, and the per-item rule measures the first.
+ *
+ * 0.30 is chance plus five points. It has to pass the bank as it stands (21.5% on the served bytes,
+ * worst section 25.7%) and fail the case studies (56.4%), and it does both.
+ */
+export const AGGREGATE_CEILING = 0.3;
+
+/**
+ * The population size below which the aggregate is reported and not judged. An eight-item matrix set
+ * at 43.8% and a single highlight item at 100% are noise, not a tell; the case studies at 242 are not.
+ */
+export const AGGREGATE_MIN_POPULATION = 30;
+
 /** Character lengths and their spread for a set of options. Empty options count as 0 characters. */
 export function spread(options) {
   const lens = (options || []).map((o) => String(o ?? '').trim().length);
@@ -104,6 +127,59 @@ export function judge(options, key, { gapFloor = GAP_FLOOR, ratioFloor = RATIO_F
   }
   if (homogeneous(options, { gapFloor, ratioFloor })) return { fails: false, reason: 'homogeneous', spread: s };
   return { fails: true, reason: 'cue', spread: s };
+}
+
+/**
+ * What a candidate scores on a population by always picking the longest option.
+ *
+ * `entries` are `{ lens, key }` pairs: `lens` the per-option character length, `key` the index of the
+ * single correct option. Ties are why this returns three numbers rather than one. When several options
+ * share the longest length, "pick the longest" is not a single strategy, so both readings are
+ * measured - `random` breaks the tie at random among the longest (a blind pick scores 1/n of a hit on
+ * such an item) and `earliest` takes the first of them, which is what a reader scanning left to right
+ * does. The verdict uses whichever is worse, so the choice of tie rule can never be the thing that
+ * hides a tell.
+ *
+ * Items whose four options are all the same length are counted in `flat` and left out of the score.
+ * There is no longest option to pick on such an item, so the strategy does not apply, and counting it
+ * as a hit would measure which position the key sits in rather than how long it is: on 25 Dec 2026,
+ * 16 of the 62 cloze items were flat, and including them read the earliest-tie figure at 32.3% where
+ * the length cue itself is 28.3%. Position is a real tell, but it is a different one and it has its
+ * own check (check-option-positions.mjs); folding it in here would make this number unfixable by
+ * editing option lengths.
+ */
+export function longestShare(entries) {
+  let n = 0;
+  let flat = 0;
+  let random = 0;
+  let earliest = 0;
+  for (const { lens, key } of entries) {
+    if (!Array.isArray(lens) || !lens.length || !Number.isInteger(key)) continue;
+    const longest = Math.max(...lens);
+    const tied = lens.map((len, i) => (len === longest ? i : -1)).filter((i) => i >= 0);
+    if (tied.length === lens.length) { flat += 1; continue; }
+    n += 1;
+    if (!tied.includes(key)) continue;
+    random += 1 / tied.length;
+    if (tied[0] === key) earliest += 1;
+  }
+  if (!n) return { n: 0, flat, random: 0, earliest: 0, worst: 0 };
+  const r = random / n;
+  const e = earliest / n;
+  return { n, flat, random: r, earliest: e, worst: Math.max(r, e) };
+}
+
+/**
+ * The aggregate verdict for a population, from its `longestShare` and the chance rate for its option
+ * count. A population under AGGREGATE_MIN_POPULATION is not judged either way, and says so: `over`
+ * still reports what it measured, `judges` is false, so a small population can never fail a build on
+ * its own but also cannot pass one silently.
+ */
+export function aggregateVerdict(share, { ceiling = AGGREGATE_CEILING, minPopulation = AGGREGATE_MIN_POPULATION, chance = 0.25 } = {}) {
+  if (!share || !share.n) return { judges: false, fails: false, over: false, reason: 'empty', chance };
+  const over = share.worst > ceiling;
+  if (share.n < minPopulation) return { judges: false, fails: false, over, reason: 'population-too-small', chance };
+  return { judges: true, fails: over, over, reason: over ? 'over-ceiling' : 'inside-ceiling', chance };
 }
 
 /** Items that must change to bring a section of `items` at `failing` down to `floor`. */

@@ -51,6 +51,7 @@ import argparse
 import collections
 import json
 import os
+import shutil
 import subprocess
 import sys
 
@@ -162,6 +163,21 @@ def tell_fields_changed(before, after):
     return False
 
 
+def fresh_ref(ref, repo):
+    """Fetch `ref` and return its sha, or print NOT-RUN and return None."""
+    node = shutil.which('node')
+    if not node:
+        print('NOT-RUN: node is not on PATH, so %s could not be fetched and nothing was compared' % ref)
+        return None
+    here = os.path.dirname(os.path.abspath(__file__))
+    proc = subprocess.run([node, os.path.join(here, 'refs.mjs'), '--resolve', ref],
+                          cwd=repo, capture_output=True, text=True)
+    if proc.returncode != 0:
+        print('NOT-RUN: %s' % (proc.stderr.strip() or 'could not fetch %s' % ref))
+        return None
+    return proc.stdout.strip()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--batch', help='a batch file the publish is about to carry')
@@ -171,6 +187,16 @@ def main():
     ap.add_argument('--repo', default='/tmp/guardian')
     ap.add_argument('--quiet-measurement', action='store_true')
     args = ap.parse_args()
+
+    # A REF IS TRUSTED ONLY WHEN THIS RUN FETCHED IT (scripts/refs.mjs, 25 December 2026). Resolving
+    # origin/source with rev-parse answers "does it resolve", not "is it current": on 25 December a
+    # stale ref made another check refuse a publish over a file the branch held. The same fetch is
+    # used here, and a failed fetch is NOT-RUN rather than a comparison against whatever was on disk.
+    for name in ('head', 'bank_ref'):
+        resolved = fresh_ref(getattr(args, name), args.repo)
+        if resolved is None:
+            return 2
+        setattr(args, name, resolved)
 
     carried, source = [], ''
     # Defined here, not only in the --changed-from branch: a --batch run that reaches the rank limit used to

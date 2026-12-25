@@ -1260,6 +1260,19 @@ report_unbuilt_writes() {
   echo "     unbuilt writes: $n path(s) staged that the dist does not produce and that differ from main"
 }
 
+# A PHASE WHOSE GUARD IS MISSING MUST STOP THE PUBLISH, NOT NARRATE IT (25 December 2026). The two calls
+# below ran for weeks with no definitions behind them: bash printed `command not found`, the script carried
+# on because a failed command that is not the last one does not stop a script without -e, and the log line
+# looked like a step that passed. So the functions are checked for existence before the phase that needs
+# them. `declare -F` answers "is this a function right now", which is the question; a comment saying the
+# guard runs is not.
+for _guard in refuse_collector_revert report_unbuilt_writes; do
+  if ! declare -F "$_guard" >/dev/null; then
+    echo "STOPPED: the publish calls $_guard and no such function exists, so this phase would run with its guard absent. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+done
+
 # Phase two: the pages.
 git add -A
 refuse_collector_revert
