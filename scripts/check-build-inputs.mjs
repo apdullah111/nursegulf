@@ -84,10 +84,17 @@ try {
 // The single public/ mapping read those four as absent from a branch that tracks all four, and reported
 // `present on source and absent from cf-root` about files cf-root has had committed all along. So a
 // path is looked for at the root and then under public/, and the location that answered is the one named.
+// MAIN SERVES FROM THE REPO ROOT, SO `public/X` ON MAIN IS `X` (25 December 2026). The same dual-layout
+// fact as cf-root's, in the other direction: a carried path's `to` names where the BUILD reads it, which
+// is `public/cv/profile.json` in a build tree, while main keeps that file at `cv/profile.json` because it
+// publishes its root. The single candidate read main as absent for a file main writes, and refused the
+// 13:52 publish with `DISAGREE public/cv/profile.json: absent from every branch (main ... at 94cd3c0)`
+// after the entry's branch list had been corrected to name main. Same fix, same reason: look for a path
+// where the branch actually keeps it, and name the location that answered.
 function locations(p) {
   return [
     ['source', [p]],
-    ['main', [p]],
+    ['main', [p, p.replace(/^public\//, '')]],
     ['cf-root', [p, 'public/' + p.replace(/^public\//, '')]],
   ];
 }
