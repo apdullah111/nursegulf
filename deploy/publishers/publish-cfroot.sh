@@ -392,7 +392,8 @@ if ! git -C "$RT" fetch -q git@github.com:apdullah111/nursegulf.git +refs/heads/
 fi
 _bi=0
 node "$RT/scripts/check-build-inputs.mjs" --repo "$RT" \
-  --source refs/remotes/origin/source --main refs/remotes/nursegulf-publish/main --cf-root FETCH_HEAD \
+  --source refs/remotes/origin/source --main refs/remotes/origin/main \
+  --cf-root refs/remotes/origin/cf-root \
   >> "$LOG" 2>&1 || _bi=$?
 case "$_bi" in
   0) echo "build inputs: every carried path is present on the branches that must have it" ;;
