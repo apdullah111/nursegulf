@@ -256,9 +256,9 @@
    "item_type": "case_study",
    "stem": "A heparin infusion has been running for three hours at twice the intended concentration. Which cues show the client is affected?",
    "options": [
-    "A platelet count of 180,000/mm3",
-    "A heart rate of 104/min",
-    "A haemoglobin of 11.2 g/dL",
+    "A platelet count of 180,000/mm3 this morning",
+    "A heart rate of 104/min with a normal rhythm",
+    "A haemoglobin of 11.2 g/dL from today's sample",
     "New gum bleeding and bruising with an aPTT above 200 seconds"
    ],
    "explanation_correct": "Bleeding from the gums, bruising at the site and a markedly raised aPTT show the overdose is producing a bleeding effect. The tachycardia is non-specific, the haemoglobin is still normal, and the platelet count is normal, so none of those is the cue that shows harm.",
@@ -284,10 +284,10 @@
    "item_type": "case_study",
    "stem": "The pump rate was set correctly but the bag was twice the intended concentration. What does this show about how the error happened?",
    "options": [
-    "The protocol dose was wrong for the client's weight",
-    "The client's weight was recorded incorrectly",
+    "The protocol dose was wrong for the client's weight and age",
+    "The client's weight was recorded incorrectly on the chart",
     "The error came from preparation and checking, not from the pump programming",
-    "The pump was programmed incorrectly"
+    "The pump was programmed incorrectly by the nurse at the bedside"
    ],
    "explanation_correct": "A correct pump rate with a double-strength bag means the failure was in preparation and in the missing independent check of a high-alert drug, which is exactly where the safeguard should be. The programming, the protocol dose and the recorded weight were all correct.",
    "explanations_wrong": {
@@ -340,10 +340,10 @@
    "item_type": "case_study",
    "stem": "Which actions should the nurse take now?",
    "options": [
-    "Give vitamin K as the antidote for the heparin",
+    "Give vitamin K as the antidote for the heparin and repeat the aPTT in an hour without stopping the infusion",
     "Stop the infusion, give the ordered protamine, monitor for bleeding hourly and repeat the aPTT as ordered",
-    "Reduce the rate by half and continue the infusion as before",
-    "Wait for the next scheduled aPTT before changing anything at all"
+    "Reduce the rate by half and continue the infusion as before while waiting for the aPTT",
+    "Wait for the next scheduled aPTT before changing anything at all about the infusion rate"
    ],
    "explanation_correct": "Stopping the infusion, giving protamine to reverse heparin, monitoring for bleeding and repeating the aPTT are the response to this overdose. Halving the rate continues the overdose, vitamin K reverses warfarin, and waiting allows further bleeding.",
    "explanations_wrong": {
@@ -368,9 +368,9 @@
    "item_type": "case_study",
    "stem": "The aPTT falls to 90 seconds and the gum bleeding stops. The colleague who prepared the bag says she is frightened of being blamed. Which action does the nurse take?",
    "options": [
-    "Agreeing to keep the event between the two of them",
-    "Deciding no report is needed because the client recovered",
-    "Blaming the colleague in the handover report",
+    "Agreeing to keep the event between the two of them and not report it to anyone at all on the unit that shift",
+    "Deciding no report is needed because the client recovered fully from the extra dose and needed no treatment",
+    "Blaming the colleague in the handover report instead of reporting the event through the incident system",
     "Reporting the event through the incident system and taking part in the review of how high-alert infusions are checked"
    ],
    "explanation_correct": "Reporting and joining the review is what prevents a repeat, and a just review looks at the preparation and checking system rather than punishing one person. Hiding the event, blaming in handover or skipping the report because the client recovered all leave the same trap in place.",
@@ -396,9 +396,9 @@
    "item_type": "case_study",
    "stem": "Two weeks later the unit requires an independent double check of every heparin bag against the prescription before it is hung. Which evaluation is correct?",
    "options": [
-    "The change should be applied only to new staff",
-    "The change is unnecessary because the nurse was experienced",
-    "The change guarantees no further errors so no monitoring is needed",
+    "The change should be applied only to new staff and not to those already on the unit",
+    "The change is unnecessary because the nurse was experienced with this infusion before",
+    "The change guarantees no further errors so no monitoring of the change is needed at all",
     "The process change addresses the cause, and its effect should be tracked over the next months"
    ],
    "explanation_correct": "An independent double check targets exactly the step that failed, and tracking its effect shows whether it works. No process guarantees safety, experience did not prevent this error, and applying it only to new staff misses the point.",
