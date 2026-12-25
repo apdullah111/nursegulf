@@ -200,7 +200,7 @@ for d in "${SYNC_DIRS[@]}"; do
   while IFS= read -r _line; do [ -n "$_line" ] && _ex+=("$_line"); done < <(excludes_for "$d")
   rsync -a "${_ex[@]}" "$PUB/$d/" "$RT/$d/" >> "$LOG" 2>&1 || { echo "STOPPED: rsync $d failed" >&2; exit 1; }
 done
-done# The HTML entry is a template carrying %BASE_URL% placeholders AND the inline boot script that decides
+# The HTML entry is a template carrying %BASE_URL% placeholders AND the inline boot script that decides
 # whether the intro splash shows. Until 16 December this publish never copied it, so cf-root kept its own
 # copy from 10 December: the bundle updated on every publish and the HTML did not, which is why an
 # HTML-resident fix could be live on github.io and absent from pages.dev while both stamped the same

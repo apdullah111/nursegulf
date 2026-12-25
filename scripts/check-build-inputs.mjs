@@ -109,6 +109,33 @@ if (!paths.length) {
 // a comparison that never happened. That is the hostparity exit-4 defect in a second place, so it is
 // fixed the same way: resolve every named ref FIRST, name the ones that cannot be read, and exit 2 with
 // NOT-RUN. Exit 1 is then reserved for a comparison that actually happened and found a difference.
+// FETCH BEFORE COMPARING, AND SAY WHICH COMMIT WAS READ (25 December 2026). On the 13:00 publish this
+// check refused with "scholarships/index.json: present on main and absent from source" while origin/source
+// in the same repository held the file - a stale remote-tracking ref, resolved successfully and compared
+// as if it were the branch. A ref that RESOLVES is not a ref that is CURRENT, and the difference is
+// invisible in the old message. So every ref is fetched here, best effort, and what was read is carried
+// into every verdict: the ref name and the commit it pointed at, plus whether the fetch happened.
+let remoteName = 'origin';
+try {
+  const names = git(['remote']).split('\n').map((x) => x.trim()).filter(Boolean);
+  if (names.length) remoteName = names[0];
+} catch { /* a repo with no remote still gets a verdict, it just cannot refresh */ }
+const readRef = {};
+for (const [branch, ref] of Object.entries(refs)) {
+  let fetched = false;
+  try {
+    git(['fetch', '-q', '--no-tags', remoteName, `+refs/heads/${branch}:${ref}`]);
+    fetched = true;
+  } catch { /* left as it was; the verdict below says so */ }
+  let commit = '';
+  try { commit = git(['rev-parse', '--verify', '--quiet', ref + '^{commit}']).trim(); } catch { commit = ''; }
+  readRef[branch] = { ref, commit, fetched };
+}
+const where = (branch) => {
+  const r = readRef[branch] || {};
+  return `${branch} (${r.ref || '?'} at ${(r.commit || 'unreadable').slice(0, 7)}${r.fetched ? '' : ', NOT refreshed'})`;
+};
+
 const unreadable = [];
 for (const [branch, ref] of Object.entries(refs)) {
   try {
@@ -141,11 +168,11 @@ for (const p of paths) {
   const missing = found.filter((f) => !f.buf);
   checked += 1;
   if (have.length === 0) {
-    problems.push(`${p}: absent from every branch (${found.map((f) => f.branch).join(', ')}) - the list names a path nothing has`);
+    problems.push(`${p}: absent from every branch (${found.map((f) => where(f.branch)).join(', ')}) - the list names a path nothing has`);
     continue;
   }
   if (missing.length && have.length) {
-    problems.push(`${p}: present on ${have.map((f) => f.branch).join(', ')} and absent from ${missing.map((f) => f.branch).join(', ')}`);
+    problems.push(`${p}: present on ${have.map((f) => where(f.branch)).join(', ')} and absent from ${missing.map((f) => where(f.branch)).join(', ')}`);
   }
 }
 

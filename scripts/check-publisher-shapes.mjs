@@ -87,8 +87,29 @@ if (!syncRows.length) {
 // is the shape a bad edit makes, and the publisher has printed command-not-found and then reported
 // PUBLISH COMPLETE because of one. Asked for on 25 December after the patch that carries this check was
 // already cut, so its absence there is expected rather than an oversight.
+// SHAPE 4 ONLY LOOKS AT SHELL, NOT AT WHAT THE SHELL WRITES (25 December 2026). These publishers carry
+// Python and JavaScript inside heredocs, where `else:`, `}, open(path, "w")` and `done` at the start of a
+// line are the embedded language's own syntax. Linting them as shell flags correct code, and a lint that
+// cries wolf is how a check gets switched off - the same lesson as `do` being a prefix of `done`. So the
+// heredoc bodies are blanked first, keeping the line numbers so a finding still points at the file.
+const shellOnly = (text) => {
+  const out = [];
+  let delim = null;
+  for (const line of text.split('\n')) {
+    if (delim) {
+      const t = line.trim();
+      if (t === delim || t === `${delim})` || t === `${delim};`) delim = null;
+      out.push('');
+      continue;
+    }
+    out.push(line);
+    const m = line.match(/<<-?\s*'?"?([A-Za-z_][A-Za-z0-9_]*)'?"?/);
+    if (m) delim = m[1];
+  }
+  return out.join('\n');
+};
 const KEYWORDS = new Set(['done', 'fi', 'esac', 'else', 'then', 'do', '}']);
-const glued = cf.split('\n')
+const glued = shellOnly(cf).split('\n')
   .map((line, i) => ({ line, n: i + 1 }))
   // The FIRST WORD of the line, and only when it starts with a keyword but is not one. A regex on the
   // line alone cannot do this: `do` is a prefix of `done`, so `^(do)[^\s]` matches `done < <(...)` and
@@ -97,14 +118,25 @@ const glued = cf.split('\n')
   .filter(({ line }) => {
     const w = line.trim().split(/\s+/)[0] || '';
     if (!w || KEYWORDS.has(w)) return false;
-    // The defect is a keyword run into a WORD: `donethen`, `fielse`, `dodone`. `done# comment` is
-    // ordinary shell and `done < <(...)` is the loop this file is built on, so only a following letter
-    // or underscore counts.
+    // WHAT COUNTS AS GLUED (25 December 2026). The first version of this lint required a following
+    // LETTER or underscore, on the reasoning that `done# comment` is ordinary shell. It is not: `done`
+    // must be followed by whitespace or a word terminator, and `done#` makes bash look for a command
+    // called `done#`. The shipped publisher carried exactly that line - `done# The HTML entry is a
+    // template...` - printed "line 203: done#: command not found" into the publish log and walked on,
+    // and this lint reported 4 shapes holding over it. A test built to catch a defect that cannot see
+    // the defect is the same failure as a check that never runs.
+    // The rule is now the shell's own: a keyword ends at whitespace, at end of line, or at one of the
+    // characters that terminate a word in shell grammar - ; & | ( ) < > . Anything else, a letter, a
+    // digit, # or a comma, runs it into a different word and is refused.
     const kw = ['esac', 'done', 'else', 'then', 'fi', 'do', '}']
       .sort((a, b) => b.length - a.length)
       .find((k) => w.startsWith(k));
     if (!kw || w.length === kw.length) return false;
-    return /[A-Za-z_]/.test(w[kw.length]);
+    // `}` is the one keyword that legitimately appears inside the embedded Python these publishers
+    // carry, where `}, open(path, "w"), indent=1)` starts a line and is not shell at all. So `}` keeps
+    // the narrower test - a letter, digit or # after it - and the shell keywords get the full rule.
+    if (kw === '}') return /[A-Za-z0-9_#]/.test(w[1]);
+    return !/[;&|()<>]/.test(w[kw.length]);
   });
 if (glued.length) {
   fail(`publish-cfroot.sh has a shell keyword run into the next word at line(s) ${glued.map((g) => g.n).join(', ')}: ${glued[0].line.slice(0, 60)}`);
