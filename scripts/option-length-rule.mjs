@@ -28,6 +28,24 @@
  * a 32-character gap is visible without measuring anything. With no gap floor the queue on
  * `9e7a8598` is 1,045 items; at 20 characters it is 1,092.
  *
+ * WHAT THE RULE DOES NOT APPLY TO, and why (added 25 Dec 2026, after the case-study queue emptied
+ * and 12 items were left that could not be fixed without damaging them). The test applied to each
+ * was: could a candidate who knows nothing pick the answer by looking at it? Two forms answered no.
+ *
+ *   - Label options. When every option is at most LABEL_MAX characters, the options are labels or
+ *     values rather than sentences, and a difference of a few characters is the label's length, not
+ *     the writer's padding. "The level of consciousness" against "The pupil size" is a 12-character
+ *     gap and a 1.86 ratio, and a candidate learns nothing from it: four-word answers are not
+ *     systematically right. Lengthening a label to satisfy the floor produces "The pupil size on
+ *     both sides", which is padding, which is the defect the rule exists to remove.
+ *   - Verbatim spans. A highlight item's options are spans quoted out of its own stem. Their lengths
+ *     belong to the vignette, not to the item's authoring, and editing one would change which fact
+ *     is being offered rather than how it is written.
+ *
+ * Neither exemption is a concession: both are the rule's own logic, that length is only a cue where
+ * length is a choice. Everything else, including cloze and matrix items whose options are phrases or
+ * clauses, stays inside the rule - the format does not decide this, the information does.
+ *
  * SECTION_FLOOR 0.40 is the collection limit, not a per-item one. A section is a defect when more
  * than 40% of its items carry the cue, because a candidate samples sections and 40% is well above
  * the rate at which the strategy pays across a whole session.
@@ -38,6 +56,18 @@ export const GAP_FLOOR = 20;
 
 /** The longest-over-shortest ratio at or below which options are the same form. Judgement. */
 export const RATIO_FLOOR = 1.5;
+
+/**
+ * The longest option length, in characters, at which the options are labels or values rather than
+ * sentences. Above this the rule applies whatever the format. Judgement, see the header.
+ */
+export const LABEL_MAX = 30;
+
+/**
+ * Item types whose options are verbatim spans of their own stem, so option length is the source
+ * text's and not an authoring choice. Judgement, see the header.
+ */
+export const SPAN_TYPES = new Set(['highlight']);
 
 /** The share of a section's items that may carry the cue before the section is a defect. */
 export const SECTION_FLOOR = 0.4;
@@ -61,10 +91,12 @@ export function homogeneous(options, { gapFloor = GAP_FLOOR, ratioFloor = RATIO_
  * The rule, in one place. `key` is the index of the single correct option.
  * Returns why an item does or does not count, so a queue can be explained item by item.
  */
-export function judge(options, key, { gapFloor = GAP_FLOOR, ratioFloor = RATIO_FLOOR } = {}) {
+export function judge(options, key, { gapFloor = GAP_FLOOR, ratioFloor = RATIO_FLOOR, itemType = 'mcq' } = {}) {
   const s = spread(options);
   const keyLen = s.lens[key];
   if (!Number.isInteger(key) || keyLen === undefined) return { fails: false, reason: 'no-key', spread: s };
+  if (SPAN_TYPES.has(itemType)) return { fails: false, reason: 'verbatim-spans', spread: s };
+  if (s.longest <= LABEL_MAX) return { fails: false, reason: 'label-options', spread: s };
   const longestIndices = s.lens.map((n, i) => (n === s.longest ? i : -1)).filter((i) => i >= 0);
   const keyIsUniqueLongest = longestIndices.length === 1 && longestIndices[0] === key;
   if (!keyIsUniqueLongest) {

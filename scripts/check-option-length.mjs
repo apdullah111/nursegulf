@@ -202,8 +202,19 @@ function selfTest(items) {
   ];
   const failed = [];
   for (const [name, options, key, want] of cases) {
-    const got = judge(options, key, { gapFloor, ratioFloor }).fails;
+    const got = judge(options, key, { gapFloor, ratioFloor, itemType: typeOf(real) }).fails;
     if (got !== want) failed.push(`${name}: expected ${want ? 'fails' : 'passes'}, got ${got ? 'fails' : 'passes'}`);
+  }
+
+  // The two exempt forms must not fire. A label item's options are all short, and a highlight item's
+  // options are spans of its own stem; both would be flagged by a rule that read length as a cue
+  // wherever it appears, which is the mistake this exemption exists to stop.
+  for (const [name, options, key, itemType, wantReason] of [
+    ['label options must not fire', ['The pupil size', 'The blood pressure', 'The temperature', 'The level of consciousness'], 3, 'mcq', 'label-options'],
+    ['verbatim spans must not fire', [fit(22, 'A'), fit(26, 'B'), fit(68, 'C'), fit(18, 'D')], 2, 'highlight', 'verbatim-spans'],
+  ]) {
+    const got = judge(options, key, { gapFloor, ratioFloor, itemType });
+    if (got.fails || got.reason !== wantReason) failed.push(`${name}: expected ${wantReason}, got ${got.fails ? 'fails' : got.reason}`);
   }
 
   // The section floor, on a population rather than a single item: 45 of 100 must breach, 39 must not.
@@ -223,7 +234,7 @@ function selfTest(items) {
     for (const f of failed) console.error('  - ' + f);
     process.exit(1);
   }
-  return cases.length + 2;
+  return cases.length + 2 + 2;
 }
 
 /** Per-section counts. Items with no usable key or fewer than two options are counted separately. */
@@ -261,11 +272,11 @@ function tally(items) {
     const lic = licenceOf(it);
     if (lic.restricted) row.restricted += 1;
     if (lic.restricted && !lic.blocked) row.ncOnly += 1;
-    const verdict = judge(opts, correct[0], { gapFloor, ratioFloor });
+    const verdict = judge(opts, correct[0], { gapFloor, ratioFloor, itemType: typeOf(it) });
     if (verdict.fails) {
       row.failing += 1;
       if (lic.blocked) row.blocked += 1;
-    } else if (verdict.reason === 'homogeneous') row.exempt += 1;
+    } else if (verdict.reason === 'homogeneous' || verdict.reason === 'label-options' || verdict.reason === 'verbatim-spans') row.exempt += 1;
     else row.notLongest += 1;
   }
   return { rows, unkeyed, multiAnswerMcq, notFourOptions };
