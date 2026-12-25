@@ -304,10 +304,74 @@ push_main() {
   # main", which is the question that matters.
   EXPECT_TIP=${EXPECT_TIP:-${MAIN_SHA:-}}
   if [ -n "$EXPECT_TIP" ] && [ -n "$now_tip" ] && [ "$now_tip" != "$EXPECT_TIP" ]; then
-    echo "STOPPED: main moved between the check and the $what push: ${EXPECT_TIP:0:9} -> ${now_tip:0:9}. These paths changed on main after this build read it, so the tree is a generation behind them:" >&2
-    git diff --name-only "${MAIN_SHA:-$EXPECT_TIP}" "$now_tip" 2>/dev/null | head -25 | sed 's/^/  /' >&2
-    echo "  Nothing pushed. Rebuild from the current main and publish again." >&2
-    return 1
+    # THE RECONCILIATION (25 December 2026), AND THE THREE CONDITIONS IT HOLDS ITSELF TO.
+    # The refusal below is right about what it says and wrong about how often it says it: on 25 December
+    # it fired five times in one afternoon, four of them because a collector wrote two files under
+    # state/liveness/ while the publish was between its assets push and its pages push. Those files are
+    # not in the deploy tree at all, so the tree was NOT "a generation behind them" - the sentence was
+    # describing a defect that did not exist, and the publish stopped for it.
+    # So the fresh read is examined before refusing. It is reconciled ONLY when all three hold:
+    #   1. at most once per run - CARRY_RETRY is set by the first reconciliation and never cleared;
+    #   2. every path that moved is either ABSENT from this tree (main-only bookkeeping the tree cannot
+    #      be behind) or a BUILD INPUT this publisher already carries, in which case it is re-carried
+    #      from the fresh read here rather than pushed stale;
+    #   3. the fresh read is what gets pushed - EXPECT_TIP moves to it, so the push that follows is
+    #      checked against the tip this decision was made on.
+    # Anything else - a path this tree holds that is not a build input, an unreadable list, a second
+    # move - refuses exactly as before, and says which condition failed. A merge is still a person's
+    # decision; this is not a merge, it is a re-read.
+    moved=$(git diff --name-only "$EXPECT_TIP" "$now_tip" 2>/dev/null)
+    reconcile=1
+    refresh=""
+    why=""
+    if [ "${CARRY_RETRY:-0}" -ne 0 ]; then
+      reconcile=0; why="this run has already reconciled once, and once is the limit"
+    elif [ -z "$moved" ]; then
+      reconcile=0; why="the tips differ but no path does, so there is nothing to judge"
+    fi
+    if [ "$reconcile" -eq 1 ]; then
+      carry_list=$(python3 -c 'import json;d=json.load(open("deploy/build-inputs.json"));print("\n".join(e["path"] for e in d.get("carry",[])))' 2>/dev/null)
+      if [ -z "$carry_list" ]; then
+        reconcile=0; why="deploy/build-inputs.json could not be read, so what this publisher carries is unknown"
+      fi
+    fi
+    if [ "$reconcile" -eq 1 ]; then
+      while IFS= read -r p; do
+        [ -n "$p" ] || continue
+        if git cat-file -e "HEAD:$p" 2>/dev/null; then
+          if printf '%s\n' "$carry_list" | grep -Fxq "$p"; then
+            refresh="${refresh}${p}"$'\n'
+          else
+            reconcile=0; why="$p is in this tree and is not a build input the publisher re-carries"
+            break
+          fi
+        fi
+      done <<RECONCILE_PATHS
+$moved
+RECONCILE_PATHS
+    fi
+    if [ "$reconcile" -eq 1 ] && [ -n "$refresh" ]; then
+      while IFS= read -r p; do
+        [ -n "$p" ] || continue
+        git checkout "$now_tip" -- "$p" 2>/dev/null || { reconcile=0; why="could not re-carry $p from the fresh read"; break; }
+      done <<RECONCILE_CARRY
+$refresh
+RECONCILE_CARRY
+    fi
+    if [ "$reconcile" -eq 1 ]; then
+      CARRY_RETRY=1
+      EXPECT_TIP=$now_tip
+      echo "== main moved between the check and the $what push, and the fresh read shows this tree is not behind it:" >&2
+      printf '%s\n' "$moved" | head -25 | sed 's/^/  /' >&2
+      if [ -n "$refresh" ]; then printf '%s\n' "$refresh" | sed 's/^/  re-carried from the fresh read: /' >&2; fi
+      echo "  Continuing against the fresh tip. One reconciliation per run." >&2
+    else
+      echo "STOPPED: main moved between the check and the $what push: ${EXPECT_TIP:0:9} -> ${now_tip:0:9}. These paths changed on main after this build read it, so the tree is a generation behind them:" >&2
+      printf '%s\n' "$moved" | head -25 | sed 's/^/  /' >&2
+      echo "  Nothing pushed. Rebuild from the current main and publish again." >&2
+      echo "  Not reconciled: $why" >&2
+      return 1
+    fi
   fi
   if git push "$URL" HEAD:main; then EXPECT_TIP=$(git rev-parse HEAD); return 0; fi
   if [ "$ATTEMPT" -ge 3 ]; then
