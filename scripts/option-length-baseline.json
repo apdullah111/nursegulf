@@ -1,6 +1,6 @@
 {
-  "written_at": "2026-12-24T14:56:42.030Z",
-  "tree": "c7c56d55",
+  "written_at": "2026-12-25T12:26:52.583Z",
+  "tree": "dfc23be",
   "floors": {
     "gap": 20,
     "ratio": 1.5,
@@ -9,55 +9,183 @@
   "sections": {
     "gulf|adult": {
       "items": 574,
-      "failing": 21
+      "failing": 0
     },
     "gulf|maternal_child": {
       "items": 479,
-      "failing": 15
+      "failing": 0
     },
     "gulf|fundamentals": {
       "items": 318,
-      "failing": 5
+      "failing": 0
     },
     "gulf|management": {
       "items": 155,
-      "failing": 1
+      "failing": 0
     },
     "gulf|community_health": {
-      "items": 42,
+      "items": 48,
+      "failing": 0
+    },
+    "nclex|physiological_adaptation": {
+      "items": 227,
+      "failing": 0
+    },
+    "nclex|pharm": {
+      "items": 242,
+      "failing": 0
+    },
+    "nclex|safety_infection_control": {
+      "items": 177,
+      "failing": 0
+    },
+    "nclex|management_of_care": {
+      "items": 248,
+      "failing": 0
+    },
+    "nclex|health_promotion": {
+      "items": 124,
+      "failing": 0
+    },
+    "nclex|psychosocial": {
+      "items": 123,
+      "failing": 0
+    },
+    "nclex|basic_care": {
+      "items": 137,
       "failing": 0
     },
     "nclex|risk_potential": {
       "items": 178,
-      "failing": 23
+      "failing": 0
+    }
+  },
+  "aggregates": {
+    "bank|all": {
+      "n": 3007,
+      "flat": 23,
+      "random": 0.21444407493625986,
+      "earliest": 0.2101762554040572
     },
-    "nclex|safety_infection_control": {
-      "items": 177,
-      "failing": 21
+    "track|nclex": {
+      "n": 1450,
+      "flat": 6,
+      "random": 0.22689655172413797,
+      "earliest": 0.22206896551724137
     },
-    "nclex|psychosocial": {
-      "items": 123,
-      "failing": 13
+    "track|gulf": {
+      "n": 1557,
+      "flat": 17,
+      "random": 0.20284735602654677,
+      "earliest": 0.19910083493898523
     },
-    "nclex|physiological_adaptation": {
-      "items": 227,
-      "failing": 18
+    "type|highlight": {
+      "n": 1,
+      "flat": 0,
+      "random": 1,
+      "earliest": 1
     },
-    "nclex|pharm": {
-      "items": 242,
-      "failing": 19
+    "type|case_study": {
+      "n": 242,
+      "flat": 0,
+      "random": 0.5640495867768595,
+      "earliest": 0.5702479338842975
     },
-    "nclex|management_of_care": {
-      "items": 248,
-      "failing": 13
+    "type|matrix": {
+      "n": 8,
+      "flat": 0,
+      "random": 0.4375,
+      "earliest": 0.5
     },
-    "nclex|health_promotion": {
-      "items": 124,
-      "failing": 5
+    "type|cloze": {
+      "n": 46,
+      "flat": 16,
+      "random": 0.2717391304347826,
+      "earliest": 0.2826086956521739
     },
-    "nclex|basic_care": {
-      "items": 137,
-      "failing": 5
+    "type|mcq": {
+      "n": 2710,
+      "flat": 7,
+      "random": 0.18130381303813037,
+      "earliest": 0.17564575645756458
+    },
+    "section|nclex|management_of_care": {
+      "n": 248,
+      "flat": 0,
+      "random": 0.25739247311827956,
+      "earliest": 0.25
+    },
+    "section|gulf|fundamentals": {
+      "n": 309,
+      "flat": 9,
+      "random": 0.24865156418554477,
+      "earliest": 0.23948220064724918
+    },
+    "section|nclex|health_promotion": {
+      "n": 124,
+      "flat": 0,
+      "random": 0.24596774193548387,
+      "earliest": 0.23387096774193547
+    },
+    "section|gulf|management": {
+      "n": 155,
+      "flat": 0,
+      "random": 0.23225806451612904,
+      "earliest": 0.23870967741935484
+    },
+    "section|nclex|pharm": {
+      "n": 238,
+      "flat": 4,
+      "random": 0.2254901960784314,
+      "earliest": 0.23529411764705882
+    },
+    "section|nclex|basic_care": {
+      "n": 136,
+      "flat": 1,
+      "random": 0.22794117647058823,
+      "earliest": 0.20588235294117646
+    },
+    "section|gulf|adult": {
+      "n": 569,
+      "flat": 5,
+      "random": 0.21909783245459868,
+      "earliest": 0.21968365553602812
+    },
+    "section|nclex|psychosocial": {
+      "n": 123,
+      "flat": 0,
+      "random": 0.21138211382113822,
+      "earliest": 0.21951219512195122
+    },
+    "section|nclex|physiological_adaptation": {
+      "n": 226,
+      "flat": 1,
+      "random": 0.21460176991150443,
+      "earliest": 0.2168141592920354
+    },
+    "section|nclex|risk_potential": {
+      "n": 178,
+      "flat": 0,
+      "random": 0.21348314606741572,
+      "earliest": 0.19101123595505617
+    },
+    "section|nclex|safety_infection_control": {
+      "n": 177,
+      "flat": 0,
+      "random": 0.211864406779661,
+      "earliest": 0.20903954802259886
+    },
+    "section|gulf|maternal_child": {
+      "n": 476,
+      "flat": 3,
+      "random": 0.15616246498599443,
+      "earliest": 0.14705882352941177
+    },
+    "section|gulf|community_health": {
+      "n": 48,
+      "flat": 0,
+      "random": 0.08333333333333333,
+      "earliest": 0.08333333333333333
     }
   }
 }
