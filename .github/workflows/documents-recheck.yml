@@ -40,7 +40,8 @@ on:
 
 permissions:
   contents: write
-  actions: read     # to read this run's own created_at: the stamp's time is the provider's, not the runner's
+  actions: write    # to read this run's own created_at, and to dispatch smoke for the commit a carry pushes:
+                    # a push made with this token starts no workflow, so the dispatch is what covers the tip
 
 concurrency:
   group: documents-recheck
@@ -339,7 +340,16 @@ jobs:
             if git diff --cached --quiet; then echo "$branch: already carries this sweep"; cd "$here"; return 0; fi
             git commit -q -m "documents: carry the sweep the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
             for attempt in 1 2 3; do
-              if git push origin "HEAD:$branch"; then echo "$branch carried: $(git rev-parse --short HEAD) (attempt $attempt)"; cd "$here"; return 0; fi
+              if git push origin "HEAD:$branch"; then echo "$branch carried: $(git rev-parse --short HEAD) (attempt $attempt)";
+                # A PUSH MADE WITH THE DEFAULT ACTIONS TOKEN STARTS NO WORKFLOW (scripts/dispatch-smoke.mjs).
+                # Without this line the source tip this carry just created sits with no CI verdict at all,
+                # and the publisher refuses to publish it: on 24 December the forms carry pushed ad09f03dd
+                # at 23:28:35Z, its check-runs were total_count 0, and the site could not be published until
+                # an unrelated smoke run happened to cover a later tip. Only source needs it - a cf-root push
+                # creates no source tip. A failed dispatch fails the step on purpose: a carry that cannot
+                # announce itself is exactly the defect this closes, and a silent pass would restore it.
+                if [ "$branch" = "source" ]; then node scripts/dispatch-smoke.mjs "$(git rev-parse HEAD)" || { echo "::error::carried $(git rev-parse --short HEAD) but could not dispatch smoke for it"; cd "$here"; return 1; }; fi
+                cd "$here"; return 0; fi
               echo "$branch attempt $attempt rejected; re-fetching and rebasing"
               git fetch -q origin "$branch" && git rebase "origin/$branch" || { echo "::error::rebase onto $branch failed"; cd "$here"; return 1; }
               sleep $((attempt * 3))
