@@ -379,9 +379,20 @@ fi
 # not tell those two apart - it resolved its refs lazily and reported an unreadable branch as
 # "present on source and absent from cf-root" - so this wiring depends on the fix in that file.
 echo "== build inputs: do the three branches agree?"
+# --source WAS HEAD, AND THAT IS THE WHOLE DEFECT (25 December 2026). This tree is the cf-root checkout:
+# its HEAD is a cf-root commit, and the root-level collector feeds that live on source are not in it. So
+# the check compared the cf-root tree against main and cf-root, called that tree "source", and refused
+# every publish with "scholarships/index.json: present on main and absent from source" for a file that
+# source has had since 20 December. An instrument naming a branch it never read - the same sentence as
+# this morning's ownership check and the stale-ref one, in a third place. Source is fetched here and
+# named by its ref; if it cannot be fetched, the check refuses rather than comparing something else.
+if ! git -C "$RT" fetch -q git@github.com:apdullah111/nursegulf.git +refs/heads/source:refs/remotes/origin/source >> "$LOG" 2>&1; then
+  echo "STOPPED: could not fetch source into the cf-root tree, so the build inputs cannot be compared against the branch they come from. Nothing was carried, built or committed." >&2
+  exit 1
+fi
 _bi=0
 node "$RT/scripts/check-build-inputs.mjs" --repo "$RT" \
-  --source HEAD --main refs/remotes/nursegulf-publish/main --cf-root FETCH_HEAD \
+  --source refs/remotes/origin/source --main refs/remotes/nursegulf-publish/main --cf-root FETCH_HEAD \
   >> "$LOG" 2>&1 || _bi=$?
 case "$_bi" in
   0) echo "build inputs: every carried path is present on the branches that must have it" ;;
