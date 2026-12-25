@@ -339,22 +339,7 @@ jobs:
             if git diff --cached --quiet; then echo "$branch: already carries this sweep"; cd "$here"; return 0; fi
             git commit -q -m "documents: carry the sweep the site serves (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
             for attempt in 1 2 3; do
-              if git push origin "HEAD:$branch"; then
-                echo "$branch carried: $(git rev-parse --short HEAD) (attempt $attempt)"
-                # A SOURCE TIP MUST CARRY A CI VERDICT (25 December 2026). The push above uses the job
-                # token, and a push made with that token starts no workflow, so the tip it leaves has no
-                # run at all: four carries between 23:28Z and 00:40Z on 24-25 December left source heads
-                # with total_count 0, and the publisher stopped at its CI gate each time - correctly, a
-                # commit nothing has checked is neither red nor green. scripts/dispatch-smoke.mjs was
-                # written for exactly this and says so in its own header; this workflow never called it.
-                # Source only: the publisher keys on the source head, and cf-root is built by Cloudflare.
-                if [ "$branch" = "source" ]; then
-                  node scripts/dispatch-smoke.mjs "$(git rev-parse HEAD)" || {
-                    echo "::error::carried to source but could not dispatch smoke - the tip is uncovered and the next publish will stop at the CI gate"
-                    cd "$here"; return 1; }
-                fi
-                cd "$here"; return 0
-              fi
+              if git push origin "HEAD:$branch"; then echo "$branch carried: $(git rev-parse --short HEAD) (attempt $attempt)"; cd "$here"; return 0; fi
               echo "$branch attempt $attempt rejected; re-fetching and rebasing"
               git fetch -q origin "$branch" && git rebase "origin/$branch" || { echo "::error::rebase onto $branch failed"; cd "$here"; return 1; }
               sleep $((attempt * 3))
