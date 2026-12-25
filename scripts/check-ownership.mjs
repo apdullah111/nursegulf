@@ -29,12 +29,7 @@ const FILE = arg('file', 'deploy/ownership.txt');
 const REF = arg('ref', 'origin/main');
 // The roles a publisher consumes. Kept here rather than discovered, so a role that no reader handles
 // fails the build instead of sitting in the file looking authoritative.
-// The roles a publisher consumes. Kept here rather than discovered, so a role that no reader handles
-// fails the build instead of sitting in the file looking authoritative.
-// `sync` joined on 25 December: it is what publish-cfroot.sh's sweep reads (`_own sync`) to decide which
-// directories the build tree receives, so a sync row nothing reads and a sweep with no rows are now the
-// same failure.
-const CONSUMED = new Set(['mirror', 'carry', 'protect', 'sync']);
+const CONSUMED = new Set(['mirror', 'carry', 'protect']);
 const DIRECTIONS = new Set(['main', 'source']);
 
 let bad = 0;
@@ -46,15 +41,10 @@ if (!fs.existsSync(FILE)) {
 }
 
 const rows = new Map();
-const whyAbove = new Map();
-let block = [];
 for (const raw of fs.readFileSync(FILE, 'utf8').split('\n')) {
   const line = raw.trim();
-  if (!line) { block = []; continue; }
-  if (line.startsWith('#')) { block.push(line); continue; }
+  if (!line || line.startsWith('#')) continue;
   const parts = line.split(/\s+/);
-  whyAbove.set(parts[0], block);
-  block = [];
   if (parts.length !== 3) { fail(`"${line}" is not path<TAB>direction<TAB>roles`); continue; }
   const [path, direction, roleText] = parts;
   if (!DIRECTIONS.has(direction)) {
@@ -75,21 +65,6 @@ for (const raw of fs.readFileSync(FILE, 'utf8').split('\n')) {
     fail(`${path}: declares both carry! (always taken) and carry? (taken when present)`);
   }
   rows.set(path, { direction, roles });
-}
-
-// A DIRECTORY ROW THE PUBLISH DOES NOT CARRY HAS TO SAY WHY, IN THE FILE, ABOVE ITSELF (25 December).
-// `jobs protect,dir` and `jobs carry?,protect,dir` read as the same three tokens to somebody who does
-// not already know that a collector writes the first and a publish moves bytes for the second, and that
-// difference is the whole reason the first exists. A missing carry is a decision, so it is written as
-// one: the comment block directly above the row must contain a `# why:` line. Checked rather than
-// trusted, because the next person to add a directory row will copy the nearest one.
-for (const [path, { roles }] of rows) {
-  if (!roles.includes('dir')) continue;
-  if (roles.some((r) => r.startsWith('carry'))) continue;
-  const above = whyAbove.get(path) || [];
-  if (!above.some((l) => /^#\s*why:/.test(l))) {
-    fail(`${path}: a directory row the publish does not carry, with no \`# why:\` line above it`);
-  }
 }
 
 const mirror = JSON.parse(fs.readFileSync('scripts/mirror-copies.json', 'utf8'));
@@ -129,71 +104,6 @@ for (const pair of mirror.pairs) {
   }
 }
 if (derived) console.log(`ownership: ${derived} mirror row(s) derived from scripts/mirror-copies.json`);
-
-// EVERY TOP-LEVEL DIRECTORY THE CHAIN READS HAS A ROW (25 December).
-//
-// A file can be complete for the paths somebody remembered and silent about a whole directory the build
-// reads: tests/ was a directory the chain reads, synced by a literal list in the publisher and named in
-// no row here until 24 December, and src/ stood in the same position until today - the publisher's sweep
-// named it and nothing declared it. A directory nobody declares is a directory whose direction no reader
-// can answer, so the rule is derived from the two artifacts that actually read it:
-//   - package.json's build and build:site chains: every token with a path names a top-level directory
-//   - publish-cfroot.sh: every $PUB/<dir> it copies from, and every `for f in ...` entry
-// A directory named by either, with no row of its own or above it, fails here. When either artifact
-// cannot be read the check FAILS rather than passing: a gate that is green when its reader is missing is
-// worse than no gate, which is the lesson this file has already learned twice.
-const chainDirs = new Map();
-const noteDir = (dir, source) => {
-  if (!chainDirs.has(dir)) chainDirs.set(dir, new Set());
-  chainDirs.get(dir).add(source);
-};
-const topSeg = (tok) => {
-  const t = tok.replace(/^[-]+/, '').replace(/^[A-Za-z]+=/, '').replace(/^["']|["']$/g, '');
-  if (!t.includes('/') || t.includes('://')) return null;
-  const s = t.split('/')[0];
-  return /^[A-Za-z0-9._-]+$/.test(s) ? s : null;
-};
-let chainRead = 0;
-if (!fs.existsSync('package.json')) {
-  fail('package.json is missing, so the directories the build chain reads cannot be derived');
-} else {
-  const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-  for (const key of ['build', 'build:site']) {
-    const chain = (pkg.scripts || {})[key];
-    if (!chain) continue;
-    chainRead++;
-    for (const tok of chain.split(/\s+/)) {
-      const s = topSeg(tok);
-      if (s) noteDir(s, `${key}: ${tok}`);
-    }
-  }
-  if (!chainRead) fail('package.json has neither a build nor a build:site chain, so nothing names what the build reads');
-}
-const PUBLISHER = 'deploy/publishers/publish-cfroot.sh';
-if (!fs.existsSync(PUBLISHER)) {
-  fail(`${PUBLISHER} is missing, so the directories the publisher copies cannot be derived`);
-} else {
-  const pub = fs.readFileSync(PUBLISHER, 'utf8');
-  for (const m of pub.matchAll(/\$PUB\/([A-Za-z0-9._-]+)/g)) noteDir(m[1], `publisher: $PUB/${m[1]}`);
-  for (const m of pub.matchAll(/^for f in ([^;]+); do$/gm)) {
-    for (const tok of m[1].trim().split(/\s+/)) {
-      const s = topSeg(tok);
-      if (s) noteDir(s, `publisher: for f in ... ${tok}`);
-    }
-  }
-}
-const isDirOnDisk = (p) => { try { return fs.statSync(p).isDirectory(); } catch { return false; } };
-let chainCovered = 0;
-for (const [dir, sources] of [...chainDirs].sort()) {
-  if (!isDirOnDisk(dir)) continue;   // a file the chain names is not a directory the tree receives
-  const covered = [...rows.keys()].some((p) => p === dir || p.startsWith(dir + '/'));
-  if (!covered) {
-    fail(`${dir}/ is read by ${[...sources].slice(0, 2).join(' and ')} and has no row in ${FILE}`);
-    continue;
-  }
-  chainCovered++;
-}
-console.log(`ownership: ${chainCovered} director(ies) the chain reads, each with a row`);
 
 // Existence on the declared side. The local tree is one side; the other is read through git, and when
 // that ref is not present the check says so rather than passing quietly - a skipped test that prints

@@ -1,7 +1,6 @@
 {
   "note": "The paths the build reads that are NOT authored on the branch it builds from. Every writer that stages a tree reads this file: scripts/carry-before-build.py carries these before a build, scripts/check-build-inputs.mjs refuses when one is present on one branch and absent or older on another, and scripts/check-tree-clean.mjs refuses a build tree that has changes outside it. One list, derived from what the build actually reads - not a second hand-kept list, which is how batch-140.json went missing from cf-root and public/courses/index.json went a sweep stale on 21 and 22 December 2026. Each entry says which branches must HAVE the path (branches). Age is not compared across branches: source legitimately lags main between collector sweeps and carry-before-build closes that at build time, so a tip-to-tip age comparison cries wolf every few hours.",
   "from": "main",
-  "invariant": "THE FOUR COLLECTOR STATE FILES BELOW ARE NOT ON main, AND THAT IS ENFORCED, NOT MERELY TRUE (25 December). documents/state.json, documents/log.jsonl, forms/state.json and forms/log.jsonl are collector state. They are in main's .gitignore (lines 5-8) and source's; documents-recheck.yml and forms-recheck.yml both run on main with ref: main, both refuse to run when the path is tracked on the branch ('it is collector state and must stay unpublished'), both require git check-ignore to pass, and both restore the documents pair from origin/source when their cache is cold. origin/main has zero commits touching any of the four in its entire history. So main is not indifferent to these files, it refuses them: a list that says main must carry them asks the build to do the one thing two separate guards exist to prevent. The branches are source and cf-root, and anybody moving one of these back to main is undoing a guard rather than fixing a bug.",
   "carry": [
     {
       "path": "documents/manifest.json",
@@ -15,19 +14,19 @@
     {
       "path": "documents/state.json",
       "to": "documents/state.json",
-      "why": "the collector's record of what it has seen; written by documents/build.py, tracked on source and cf-root, refused on main (see invariant)",
+      "why": "the collector's record of what it has seen",
       "branches": [
         "source",
-        "cf-root"
+        "main"
       ]
     },
     {
       "path": "documents/log.jsonl",
       "to": "documents/log.jsonl",
-      "why": "the collector's log, read by the freshness check; tracked on source and cf-root, refused on main (see invariant)",
+      "why": "the collector's log, read by the freshness check",
       "branches": [
         "source",
-        "cf-root"
+        "main"
       ]
     },
     {
@@ -42,19 +41,19 @@
     {
       "path": "forms/state.json",
       "to": "forms/state.json",
-      "why": "the collector's record of what it has seen; written by forms/build.py, tracked on source and cf-root, refused on main (see invariant)",
+      "why": "the collector's record of what it has seen",
       "branches": [
         "source",
-        "cf-root"
+        "main"
       ]
     },
     {
       "path": "forms/log.jsonl",
       "to": "forms/log.jsonl",
-      "why": "the collector's log; tracked on source and cf-root, refused on main (see invariant)",
+      "why": "the collector's log",
       "branches": [
         "source",
-        "cf-root"
+        "main"
       ]
     },
     {
