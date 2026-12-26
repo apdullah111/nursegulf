@@ -514,6 +514,20 @@ fi
 # A rejected push means main moved under the publish. Rebase and restart the whole script rather
 # than retrying the push alone: a rebase changes the tree the gates just approved, so the build and
 # every check have to run again on what will actually be pushed. Three attempts, then stop loudly.
+# ---- THE LEDGER LEARNS EACH PHASE AS IT LANDS (26 December 2026) --------------------------------
+# The publish writes its ledger rows in the completion block, so a run killed after its work has landed
+# leaves main carrying a publish with no record of it - twice today. A row per phase, written when the
+# push succeeds, costs one line per phase and means a killed run still says what it put on main.
+# It is deliberately non-fatal: a record that can stop a deploy is worse than a missing row.
+ledger_phase() {
+  local phase=$1 commit=$2
+  local out=${LEDGER_PHASES:-/downloads/.ledger-publish-phases.jsonl}
+  printf '{"at":"%s","phase":"%s","source":"%s","commit":"%s","subject":"%s"}\n' \
+    "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$phase" "${SRC:-}" "$commit" \
+    "$(git log -1 --format=%s "$commit" 2>/dev/null | sed 's/"/\\"/g' | cut -c1-120)" >> "$out" 2>/dev/null || true
+  echo "ledger: recorded the $phase phase as $commit" >&2
+}
+
 push_main() {
   what=$1
   # THE TIP CHECK, AND WHY IT EXISTS (24 December 2026). Everything above compares this tree against
@@ -1479,6 +1493,7 @@ else
     exit 1
   fi
   push_main assets || { echo "STOPPED: the assets push failed." >&2; report_half_published in-run || true; exit 1; }
+  ledger_phase assets "$(git rev-parse HEAD)"
 fi
 
 # What main serves now, and what this build would replace it with. Both are read here, before any
@@ -1609,6 +1624,7 @@ else
     exit "$commit_status"
   fi
   push_main pages || { echo "STOPPED: the pages push failed." >&2; report_half_published in-run || true; exit 1; }
+  ledger_phase pages "$(git rev-parse HEAD)"
   # <<< github-io-build-commit
   # pages.dev's build-id names the cf-root commit Cloudflare built; github.io's named nothing, so the
   # host Abdullah shares could not say which build it serves. That stopped being a record nicety on
