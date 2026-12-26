@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T03:39:47+02:00",
+ "generated_at": "2026-12-26T04:52:22+02:00",
  "courses": [
   {
    "id": "unmc-npqic-obstetric-hemorrhage-beyond-atony",
@@ -4915,12 +4915,12 @@
  ],
  "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit.",
  "verification": {
-  "at": "2026-12-26T03:39:47+02:00",
+  "at": "2026-12-26T04:52:22+02:00",
   "rows": 117,
-  "ok": 103,
+  "ok": 100,
   "blocked": 14,
   "gone": 0,
-  "unreachable": 0,
+  "unreachable": 3,
   "login_wall": 0,
   "note": "ok means the source URL answered. It does not mean the contact hours or the certificate wording were re-read; a row's own last_checked carries that date. login_wall means the URL redirected to an authentication host on a row that declares account_required true: counted and named, never silent."
  },
@@ -5047,7 +5047,7 @@
   ]
  },
  "recheck": {
-  "at": "2026-12-26T03:39:47+02:00",
+  "at": "2026-12-26T04:52:22+02:00",
   "checked": 8,
   "advanced": [],
   "kept": [
@@ -5140,6 +5140,27 @@
     "url": "https://www.medscape.org/viewarticle/mitral-regurgitation-update-applying-latest-data-real-world-2026a100191l",
     "status": 302,
     "location": "login.medscape.com"
+   }
+  ]
+ },
+ "needs_review": {
+  "at": "2026-12-26T04:52:22+02:00",
+  "gone": [],
+  "unreachable": [
+   {
+    "id": "aacn-picu-hospital-acquired-conditions-rounding",
+    "url": "https://www.aacn.org/education/ce-activities/c2623/reducing-hospitalacquired-conditions-in-the-pediatric-intensive-care-unit-with-a-highrisk-rounding-process",
+    "status": null
+   },
+   {
+    "id": "aacn-heart-vision-cardiac-diagnostic-imaging",
+    "url": "https://www.aacn.org/education/ce-activities/nti25278/heart-vision-demystifying-cardiac-diagnostic-imaging",
+    "status": null
+   },
+   {
+    "id": "aacn-workplace-violence-overlooked-topics",
+    "url": "https://www.aacn.org/education/ce-activities/acc26s1/five-topics-overlooked-in-workplace-violence-discussions-in-health-care-setting",
+    "status": null
    }
   ]
  }
