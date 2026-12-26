@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T15:19:14+02:00",
+ "generated_at": "2026-12-26T15:37:33+02:00",
  "courses": [
   {
    "id": "unmc-npqic-obstetric-hemorrhage-beyond-atony",
@@ -4915,12 +4915,12 @@
  ],
  "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit.",
  "verification": {
-  "at": "2026-12-26T15:19:14+02:00",
+  "at": "2026-12-26T15:37:33+02:00",
   "rows": 117,
-  "ok": 103,
+  "ok": 95,
   "blocked": 14,
   "gone": 0,
-  "unreachable": 0,
+  "unreachable": 8,
   "login_wall": 0,
   "note": "ok means the source URL answered. It does not mean the contact hours or the certificate wording were re-read; a row's own last_checked carries that date. login_wall means the URL redirected to an authentication host on a row that declares account_required true: counted and named, never silent."
  },
@@ -5047,7 +5047,7 @@
   ]
  },
  "recheck": {
-  "at": "2026-12-26T15:19:14+02:00",
+  "at": "2026-12-26T15:37:33+02:00",
   "checked": 8,
   "advanced": [],
   "kept": [
@@ -5140,6 +5140,52 @@
     "url": "https://www.medscape.org/viewarticle/mitral-regurgitation-update-applying-latest-data-real-world-2026a100191l",
     "status": 302,
     "location": "login.medscape.com"
+   }
+  ]
+ },
+ "needs_review": {
+  "at": "2026-12-26T15:37:33+02:00",
+  "gone": [],
+  "unreachable": [
+   {
+    "id": "awhonn-cdcf-congenital-cytomegalovirus",
+    "url": "https://me.awhonn.org/product/cdcf-emerging-threats-congenital-cytomegalovirus-cmv",
+    "status": null
+   },
+   {
+    "id": "awhonn-cdcf-hepatitis-c-across-the-lifespan",
+    "url": "https://me.awhonn.org/product/cdcf-emerging-threats-hepatitis-c-virus-across-the-lifespan",
+    "status": null
+   },
+   {
+    "id": "awhonn-cdcf-community-health-assessments",
+    "url": "https://me.awhonn.org/product/cdcf-emerging-threats-why-community-health-assessments-matter",
+    "status": null
+   },
+   {
+    "id": "awhonn-cdcf-syphilis",
+    "url": "https://me.awhonn.org/product/cdcf-emerging-threats-syphilis-forgotten-threat-resurging-disease",
+    "status": null
+   },
+   {
+    "id": "awhonn-perinatal-hiv-updates",
+    "url": "https://me.awhonn.org/product/perinatal-hiv-updates-on-management-webinar",
+    "status": null
+   },
+   {
+    "id": "awhonn-pqic-share-understanding",
+    "url": "https://me.awhonn.org/product/perinatal-quality-improvement-chat-series-share-understanding-webinar",
+    "status": null
+   },
+   {
+    "id": "awhonn-pqic-aligning-the-team",
+    "url": "https://me.awhonn.org/product/perinatal-quality-improvement-chat-series-aligning-the-team-webinar",
+    "status": null
+   },
+   {
+    "id": "awhonn-work-accommodations-pregnancy",
+    "url": "https://me.awhonn.org/product/the-nurses-role-in-supporting-patients-with-work-accommodations-for-pregnancy",
+    "status": null
    }
   ]
  }
