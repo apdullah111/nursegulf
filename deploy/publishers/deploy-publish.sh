@@ -1420,6 +1420,32 @@ case "$CV_RC" in
   *) echo "WARNING: the CV index check could not run (exit $CV_RC). The publish continues; this is the GATE failing, not the site." >&2 ;;
 esac
 
+# ---- THE INPUTS THIS BUILD DERIVED FROM MUST STILL BE THE BYTES MAIN HOLDS ---------------------------
+# The build is a snapshot of main taken at its start and the collectors do not stop while it runs, so a
+# main that moves mid-build leaves the tree holding a generation main has already left. On 24 December a
+# gate refused between the two push phases and a host was left serving the previous bundle beside a
+# bank/index.json one generation newer - a candidate saw a count six higher than the bank could serve.
+# check-publish-inputs.mjs compares the files the build reads and derives from (cv/req-*.json,
+# jobs/index.json) against main, by bytes, HERE, before the commit. Equal means the tree is still the
+# snapshot main holds; different means rebuild, not push. It existed and nothing called it, which is the
+# shape this repository keeps paying for: a check that exists and does not run is indistinguishable from
+# a check that passes.
+# EXIT 2 IS A REFUSAL TOO. The script exits 2 when it cannot identify the copy it was pointed at, and a
+# tree that cannot say what commit it is is not a comparison against whatever happens to be in the
+# directory. So every non-zero refuses, before the commit and before the push.
+if [ ! -f "$SRC_TREE/scripts/check-publish-inputs.mjs" ]; then
+  echo "STOPPED: scripts/check-publish-inputs.mjs is not in $SRC_TREE, so the build's inputs cannot be checked. Nothing committed, nothing pushed." >&2
+  exit 10
+fi
+INPUTS_MAIN=refs/remotes/pubcheck/main
+git -C "$TREE" rev-parse --verify -q "$INPUTS_MAIN" >/dev/null 2>&1 || INPUTS_MAIN=origin/main
+node "$SRC_TREE/scripts/check-publish-inputs.mjs" --tree "$TREE" --main "$INPUTS_MAIN"
+INPUTS_RC=$?
+if [ "$INPUTS_RC" -ne 0 ]; then
+  echo "STOPPED: the inputs this build derived from have moved on main since the build started (exit $INPUTS_RC). Rebuild from the current source and publish again. Nothing committed, nothing pushed." >&2
+  exit 10
+fi
+
 # ---- THE CV PROFILE'S OWN ARITHMETIC: one generation per country, or it does not ship ---------------
 # cv/profile.json carried two halves written on two clocks: a header (total, described, items) from a
 # crawler nobody ran, last 10 December, and a breakdown (years, specialties) rewritten by every build
