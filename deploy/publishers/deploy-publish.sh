@@ -183,6 +183,15 @@ except Exception:
   fi
   if [ "$entry" = "$html_entry" ]; then return 1; fi
   assets=$(git log --format='%h %s' -n 12 "$tip" 2>/dev/null | grep -F '(assets)' | head -1)
+  # WHOSE STATE IS IT? A two-phase publish is SUPPOSED to sit with its assets up and its pages commit
+  # still to come - that is the design, not a fault. Printing HALF-PUBLISHED for it would make the word
+  # mean "a publish is running" and the one that matters would be skimmed within a week (main, 26 Dec).
+  # So the label carries the difference: $1 = in-run from this publish's own failure paths (where its
+  # assets push has landed by definition), or the assets commit's subject naming this run's source.
+  if [ "${1:-}" = "in-run" ] || { [ -n "${SRC:-}" ] && printf '%s' "$assets" | grep -q "source ${SRC:0:10}"; }; then
+    echo "IN PROGRESS: this run's assets are pushed (${assets}) and its pages commit follows. Not a half-published state." >&2
+    return 1
+  fi
   echo "HALF-PUBLISHED: main at ${tip:0:9} is serving a build-id that names $entry while its index.html names ${html_entry:-no entry asset at all}" >&2
   [ -n "$assets" ] && echo "  the assets commit with no pages commit on top of it: $assets" >&2
   echo "  The next publish resolves this by pushing the missing pages commit; nothing is lost, and the old" >&2
@@ -220,6 +229,17 @@ if [ "${1:-}" = "--self-test-half-published" ]; then
     echo "FAIL: the pages commit did not clear the half-published state"; _st_fail=1
   else
     echo "ok    pushing the missing pages commit clears it"
+  fi
+  # The same shape, produced by THIS run: it must read as progress, not as a fault. Not a pipeline -
+  # with pipefail a report that returns 1 makes the pipeline 1 even when grep matched.
+  printf '{"entry_name":"assets/index-ccc.js"}\n' > build-id.json
+  git add -A >/dev/null; git commit -qm "batch (source abc1234567) (assets)"; git push -q origin HEAD:main
+  SRC=abc1234567deadbeef
+  _hp_out=$(report_half_published in-run 2>&1 || true)
+  if printf '%s' "$_hp_out" | grep -q "IN PROGRESS"; then
+    echo "ok    this run's own assets push reads as in progress, not as half-published"
+  else
+    echo "FAIL: this run's own assets push was not recognised as its own: $_hp_out"; _st_fail=1
   fi
   cd / && rm -rf "$_tmp"
   [ "$_st_fail" -eq 0 ] && echo "half-published self-test: PASS" || echo "half-published self-test: FAIL"
@@ -1449,7 +1469,7 @@ else
     echo "STOPPED: the assets commit failed. Nothing pushed." >&2
     exit 1
   fi
-  push_main assets || { echo "STOPPED: the assets push failed." >&2; report_half_published || true; exit 1; }
+  push_main assets || { echo "STOPPED: the assets push failed." >&2; report_half_published in-run || true; exit 1; }
 fi
 
 # What main serves now, and what this build would replace it with. Both are read here, before any
@@ -1579,7 +1599,7 @@ else
     echo "STOPPED: the pages commit failed. Nothing pushed." >&2
     exit "$commit_status"
   fi
-  push_main pages || { echo "STOPPED: the pages push failed." >&2; report_half_published || true; exit 1; }
+  push_main pages || { echo "STOPPED: the pages push failed." >&2; report_half_published in-run || true; exit 1; }
   # <<< github-io-build-commit
   # pages.dev's build-id names the cf-root commit Cloudflare built; github.io's named nothing, so the
   # host Abdullah shares could not say which build it serves. That stopped being a record nicety on
