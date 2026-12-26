@@ -106,6 +106,55 @@ if [ "${1:-}" = "--self-test-carry-list" ]; then
   [ "$_st_fail" -eq 0 ] && echo "carry-list self-test: PASS" || echo "carry-list self-test: FAIL"
   exit "$_st_fail"
 fi
+
+# ---- WHAT A MOVED PATH DECIDES (26 December 2026) ----------------------------------------------
+# The reconciliation refuses when a moved path is "in this tree". That wording was too wide: the
+# deploy tree is reset to main, so it carries main's copies of state/liveness/*.json - stamps three
+# lanes write every half hour and this publisher never touches. Three of them landing between the
+# entry wait and the pages push was enough to refuse a publish that had nothing to do with them.
+# The question that decides it is not "is it in this tree" but "did THIS PUBLISH change it":
+#   absent   - main has a path this tree does not carry: nothing to be behind about.
+#   refresh  - a build input the publisher re-carries, or a path this tree has not changed relative
+#              to the main this build read. Take main's copy; the publish never meant to overwrite it.
+#   refuse   - a path this tree holds AND changed. That is the real conflict, and a rebase would
+#              paper over it, so it still stops.
+# The comparison is against the main this build READ, not the current tip: comparing against a tip
+# that is moving would let a stamp landing mid-check make the test true for everything.
+reconcile_path_decision() {
+  local p=$1 base=$2
+  if ! git cat-file -e "HEAD:$p" 2>/dev/null; then printf 'absent'; return 0; fi
+  if [ -n "${carry_list:-}" ] && printf '%s\n' "$carry_list" | grep -Fxq "$p"; then printf 'refresh'; return 0; fi
+  if [ -n "$base" ] && git rev-parse -q --verify "$base^{commit}" >/dev/null 2>&1 \
+     && git diff --quiet "$base" -- "$p" 2>/dev/null; then printf 'refresh'; return 0; fi
+  printf 'refuse'
+}
+
+# Both ways, pinned together, because a change that makes one of these true can quietly make the
+# other false: a moved-but-unmodified path must reconcile, and a moved-and-modified path must refuse.
+if [ "${1:-}" = "--self-test-reconcile" ]; then
+  _st_fail=0
+  _tmp=$(mktemp -d); cd "$_tmp" || exit 1
+  git init -q .; git config user.email t@t; git config user.name t
+  printf 'one\n' > untouched.json; printf 'one\n' > changed.json; printf 'gone\n' > notinmain.json
+  git add -A >/dev/null; git commit -qm base
+  base=$(git rev-parse HEAD)
+  git rm -q notinmain.json; printf 'main moved\n' > changed.json; git add -A >/dev/null; git commit -qm "a lane moved two paths"
+  printf 'this publish changed it\n' > changed.json      # the tree changed this one itself
+  carry_list=""
+  d_untouched=$(reconcile_path_decision untouched.json "$base")
+  d_changed=$(reconcile_path_decision changed.json "$base")
+  d_absent=$(reconcile_path_decision notinmain.json "$base")
+  [ "$d_untouched" = refresh ] && echo "ok    a moved path this tree has not changed reconciles and is refreshed" || { echo "FAIL: untouched moved path gave '$d_untouched', wanted refresh"; _st_fail=1; }
+  [ "$d_changed" = refuse ] && echo "ok    a moved path this tree HAS changed still refuses" || { echo "FAIL: changed moved path gave '$d_changed', wanted refuse"; _st_fail=1; }
+  [ "$d_absent" = absent ] && echo "ok    a path main has and this tree does not is not a reason to refuse" || { echo "FAIL: absent path gave '$d_absent', wanted absent"; _st_fail=1; }
+  # and the pair must stay pinned: the same path, same base, different tree state, different verdict
+  printf 'one\n' > changed.json
+  d_reverted=$(reconcile_path_decision changed.json "$base")
+  [ "$d_reverted" = refresh ] || { echo "FAIL: reverting the tree change did not flip the verdict back to refresh (got '$d_reverted')"; _st_fail=1; }
+  cd / && rm -rf "$_tmp"
+  [ "$_st_fail" -eq 0 ] && echo "reconcile self-test: PASS" || echo "reconcile self-test: FAIL"
+  exit "$_st_fail"
+fi
 DIST=${1:?dist dir}; TREE=${2:?tree dir}; MSG=${3:?commit message}
 
 # THE SOURCE TREE, resolved once at the top and used by both the carry block below and the tell gate
@@ -438,14 +487,13 @@ push_main() {
     if [ "$reconcile" -eq 1 ]; then
       while IFS= read -r p; do
         [ -n "$p" ] || continue
-        if git cat-file -e "HEAD:$p" 2>/dev/null; then
-          if printf '%s\n' "$carry_list" | grep -Fxq "$p"; then
-            refresh="${refresh}${p}"$'\n'
-          else
-            reconcile=0; why="$p is in this tree and is not a build input the publisher re-carries"
-            break
-          fi
-        fi
+        case "$(reconcile_path_decision "$p" "${MAIN_SHA:-}")" in
+          absent)  ;;
+          refresh) refresh="${refresh}${p}"$'\n' ;;
+          *) reconcile=0
+             why="$p is in this tree, this publish changed it, and it is not a build input the publisher re-carries"
+             break ;;
+        esac
       done <<RECONCILE_PATHS
 $moved
 RECONCILE_PATHS
@@ -463,7 +511,10 @@ RECONCILE_CARRY
       EXPECT_TIP=$now_tip
       echo "== main moved between the check and the $what push; RECONCILED - the fresh read shows this tree is not behind it:" >&2
       printf '%s\n' "$moved" | head -25 | sed 's/^/  /' >&2
-      if [ -n "$refresh" ]; then printf '%s\n' "$refresh" | sed 's/^/  re-carried from the fresh read: /' >&2; fi
+      if [ -n "$refresh" ]; then
+        printf '%s\n' "$refresh" | sed 's/^/  refresh: /' >&2
+        echo "  every line above was taken from the fresh main; this publish had not changed it, so taking it loses nothing" >&2
+      fi
       echo "  Continuing against the fresh tip. Carry list read from ${CARRY_LIST_SOURCE:-an unnamed path}. One reconciliation per run." >&2
     else
       echo "STOPPED: main moved between the check and the $what push: ${EXPECT_TIP:0:9} -> ${now_tip:0:9}. These paths changed on main after this build read it, so the tree is a generation behind them:" >&2
