@@ -422,6 +422,14 @@ grep -E '^  |^carry:' "$LOG" | tail -20
 # prerendered /documents/ from it, printing a sweep time the served manifest contradicted.
 # Take main's copy, newest-wins, and refuse rather than guess when either side is missing or when the
 # tree somehow holds a NEWER copy than main - that is not a state a publish can resolve.
+# THE REF HAS TO BE FRESH HERE (27 December 2026). This compares the tree's manifest against main's,
+# and main is written by collectors every few minutes; on 27 December the deploy publisher had just
+# carried main's probe_at 20:29:54 into the tree while this ref still held 14:55:02, so the comparison
+# refused a tree that was only newer than a stale read. Read main again before asking the question.
+if ! git -C "$PUB" fetch -q git@github.com:apdullah111/nursegulf.git +main:refs/remotes/nursegulf-publish/main >> "$LOG" 2>&1; then
+  echo "STOPPED: could not read main, so this tree's documents manifest cannot be compared against it." >&2
+  exit 1
+fi
 if ! git -C "$PUB" show refs/remotes/nursegulf-publish/main:documents/manifest.json > /tmp/cfroot-docs-manifest.$$ 2>>"$LOG"; then
   echo "STOPPED: could not read main's documents/manifest.json, so this build would prerender /documents/ from whatever the tree happens to hold." >&2
   exit 1
