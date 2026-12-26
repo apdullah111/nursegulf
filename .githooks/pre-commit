@@ -1,0 +1,8 @@
+#!/bin/sh
+# REFUSE A COMMIT THAT REPLACES THE TREE (26 December 2026).
+# On 25 December a disconnected shallow clone staged all 5,336 files as new, landed them as root
+# commits, and a later revert deleted the whole tree. Nothing refused either. This hook asks the one
+# question that would have: does this commit add or delete most of a tree that already has history.
+# Installed by scripts/install-git-hooks.sh; bypass deliberately with --no-verify, never habitually.
+root=$(git rev-parse --show-toplevel) || exit 1
+exec node "$root/scripts/check-commit-shape.mjs" --staged
