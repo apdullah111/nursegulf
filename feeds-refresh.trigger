@@ -1,3 +1,3 @@
 # Dispatch signal for feeds-refresh.yml. The publish rewrites the line below on every deploy;
 # the workflow reads none of it and only watches this path.
-dispatched 2026-12-26T06:32:22+02:00 by publish 458e91e00
+dispatched 2026-12-26T09:49:45+02:00 by publish 7718e075c
