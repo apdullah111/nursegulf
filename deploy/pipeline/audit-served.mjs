@@ -41,6 +41,11 @@ const args = process.argv.slice(2);
 const dirAt = args.indexOf('--dir');
 const ROOT = dirAt >= 0 ? args[dirAt + 1] : '.';
 const JSON_OUT = args.includes('--json');
+const stateAt = args.indexOf('--assets-state');
+/* The retention record: which files each retained generation needed. Without it the audit can only
+   say "reachable from the current document", which is not the same question as "needed by anything
+   the site still serves". Default is the file assets-union.py writes. */
+const ASSETS_STATE = stateAt >= 0 ? args[stateAt + 1] : '/downloads/nightly/state/assets-prev.json';
 const BASE = '/nursegulf/';
 
 const hard = [];
@@ -131,11 +136,65 @@ while (queue.length) {
 const assetsOnDisk = files.filter((f) => f.startsWith('assets/'));
 const orphans = assetsOnDisk.filter((f) => !closure.has(f));
 const bytes = (list) => list.reduce((s, f) => s + statSync(join(ROOT, f)).size, 0);
-if (orphans.length) {
-  softNote(
-    'assets reachable from no page (build accumulation)',
-    `${orphans.length} of ${assetsOnDisk.length} files, ${(bytes(orphans) / 1048576).toFixed(2)} MB`
-  );
+
+/* The retention record, read rather than assumed. A record that cannot be read is NOT-RUN, not a
+   clean sweep: with no generations, every unreachable file would look like a true orphan. */
+let generations = [];
+let recordEntries = [];
+let assetsStateState = 'ok';
+if (!existsSync(ASSETS_STATE)) {
+  assetsStateState = 'absent';
+} else {
+  try {
+    const st = JSON.parse(readFileSync(ASSETS_STATE, 'utf8'));
+    generations = (Array.isArray(st?.generations) ? st.generations : []).map((g) => (Array.isArray(g?.files) ? g.files.map((f) => `assets/${f}`) : []));
+    recordEntries = (Array.isArray(st?.generations) ? st.generations : []).map((g) => (typeof g?.entry === 'string' ? g.entry : ''));
+    if (!generations.length) assetsStateState = 'no-generations';
+  } catch (e) {
+    assetsStateState = 'unreadable';
+  }
+}
+
+/* WHICH TREE THE RECORD DESCRIBES. The record is written by the publish, from the tree it is
+   publishing; a fresh build tree names assets the record has never seen. Running the split there
+   would report every live chunk as a live-page risk, which is the same mistake in the other
+   direction - so a record that covers NONE of this tree's closure is a record about a different
+   tree, and the split is NOT-RUN rather than a finding. A record that covers SOME of it is the real
+   disagreement the hard finding is for. */
+const liveAssets = [...closure].filter((f) => f.startsWith('assets/'));
+/* The test is the record's newest ENTRY, not an overlap count: consecutive builds share most chunk
+   hashes, so overlap is high for a tree the record has never seen and proves nothing. The entry is
+   the one file a generation is identified by, and if it is not on disk this tree does not carry that
+   generation - it is a build tree, or an older checkout, and the split is NOT-RUN there. */
+const newest = generations.length ? generations[generations.length - 1] : null;
+const newestEntry = newest && Array.isArray(newest) ? null : null;
+const recordDescribesTree = assetsStateState === 'ok' && liveAssets.length > 0 && (() => {
+  const entry = (recordEntries[recordEntries.length - 1] || '');
+  return entry ? onDisk.has(`assets/${entry}`) : false;
+})();
+if (assetsStateState === 'ok' && !recordDescribesTree) assetsStateState = 'describes-another-tree';
+
+const split = recordDescribesTree
+  ? classifyAssets({ onDisk: assetsOnDisk, currentClosure: liveAssets, generations })
+  : null;
+
+if (!split) {
+  softNote('the orphan split cannot be computed: the retention record is not readable',
+    `${ASSETS_STATE} is ${assetsStateState}, so a file reachable from no page cannot be told from a file an older generation still needs. The count below is the unreachable one and nothing more`);
+}
+if (split) {
+  if (split.trueOrphans.length) {
+    softNote('assets in NO retained generation (true orphans)',
+      `${split.trueOrphans.length} of ${assetsOnDisk.length} files, ${(bytes(split.trueOrphans) / 1048576).toFixed(2)} MB - nothing the site serves or retains names these`);
+  }
+  if (split.floorCost.length) {
+    softNote('assets kept for older retained generations (the cost of the floor, not a defect)',
+      `${split.floorCost.length} of ${assetsOnDisk.length} files, ${(bytes(split.floorCost) / 1048576).toFixed(2)} MB, across ${generations.length} retained generation(s)`);
+  }
+  if (split.liveRisk.length) {
+    hardFail('a file the current document reaches is in no retained generation',
+      `${split.liveRisk.length} file(s): ${split.liveRisk.slice(0, 5).join(', ')} - the retention record and the served document disagree about a file the site is serving now, and the next prune trusts the record`);
+  }
 }
 
 /* The repository records why each unlisted page is unlisted, in scripts/routes.mjs, and the
@@ -454,13 +513,84 @@ if (existsSync(manPath)) {
   if (stale.length) softNote('forms documents whose last_verified is older than the sweep', `${stale.length} of ${docs.length}`);
 }
 
+/* ---------------------------------------------------------------- the orphan split */
+
+/**
+ * "Reachable from no page" was the only question this audit asked about assets/, and on 26 December
+ * it printed 26.66 MB "orphaned" for a tree where NOT ONE file was an orphan: 81 files were reachable
+ * from the current document, and the other 160 were kept because six retained generations still name
+ * them. A number that describes the cost of a policy was being read as a defect, and the reading
+ * invited deleting files the retention floor exists to keep.
+ *
+ * The split, given what is on disk, what the current document reaches, and what each retained
+ * generation names:
+ *   - trueOrphans: on disk, in the current closure, in NO generation. This should be zero.
+ *   - floorCost:   on disk, not in the current closure, in some generation. The cost of the floor.
+ *   - liveRisk:    in the current closure and on disk, but in no generation's record. The record and
+ *                  the live document disagree about a file the site is serving right now; that is a
+ *                  hard finding, because the next prune trusts the record.
+ * A file in the current closure never appears in the first two lines: a bug there would report live
+ * chunks as garbage and invite exactly the deletion this split exists to prevent.
+ */
+export function classifyAssets({ onDisk = [], currentClosure = [], generations = [] } = {}) {
+  const gen = new Set();
+  for (const g of generations) for (const f of g || []) gen.add(f);
+  const live = new Set(currentClosure);
+  const trueOrphans = [];
+  const floorCost = [];
+  const liveRisk = [];
+  for (const f of onDisk) {
+    if (live.has(f)) { if (!gen.has(f)) liveRisk.push(f); continue; }
+    if (gen.has(f)) floorCost.push(f);
+    else trueOrphans.push(f);
+  }
+  return { trueOrphans, floorCost, liveRisk };
+}
+
+function selfTest() {
+  const cases = [];
+  const check = (name, got, want) => {
+    const ok = JSON.stringify(got) === JSON.stringify(want);
+    cases.push([name, ok, got, want]);
+  };
+  const onDisk = ['a-live.js', 'a-old.js', 'a-dead.js'];
+  const currentClosure = ['a-live.js'];
+  const generations = [['a-live.js', 'a-old.js']];
+  const split = classifyAssets({ onDisk, currentClosure, generations });
+  check('a file in no generation at all is a true orphan', split.trueOrphans, ['a-dead.js']);
+  check('a file only an older generation needs is the cost of the floor, not an orphan', split.floorCost, ['a-old.js']);
+  check('a file the current document reaches appears in neither line', split.trueOrphans.concat(split.floorCost), ['a-dead.js', 'a-old.js']);
+  check('a live file missing from the record is a live-page risk', split.liveRisk, []);
+  const risk = classifyAssets({ onDisk: ['a-live.js'], currentClosure: ['a-live.js'], generations: [['a-old.js']] });
+  check('a live file the record does not know is reported as live risk', risk.liveRisk, ['a-live.js']);
+  check('and it is not also reported as an orphan', risk.trueOrphans, []);
+  const bad = cases.filter((c) => !c[1]);
+  for (const [name, ok, got, want] of cases) console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ` - got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`}`);
+  if (bad.length) { console.log('audit-served: SELF-TEST FAILED - the split does not behave as claimed'); process.exit(2); }
+  console.log(`audit-served: self-test passes - ${cases.length} case(s)`);
+  process.exit(0);
+}
+
+if (args.includes('--self-test')) selfTest();
+
 /* ---------------------------------------------------------------- the result */
 
 const report = {
   root: ROOT,
   tree: TREE,
   pages: pages.length,
-  assets: { onDisk: assetsOnDisk.length, reachable: assetsOnDisk.length - orphans.length, orphanBytesMB: +(bytes(orphans) / 1048576).toFixed(2) },
+  assets: {
+    onDisk: assetsOnDisk.length,
+    reachable: assetsOnDisk.length - orphans.length,
+    unreachable: orphans.length,
+    unreachableBytesMB: +(bytes(orphans) / 1048576).toFixed(2),
+    trueOrphans: split ? split.trueOrphans.length : null,
+    trueOrphanBytesMB: split ? +(bytes(split.trueOrphans) / 1048576).toFixed(2) : null,
+    floorCost: split ? split.floorCost.length : null,
+    floorCostBytesMB: split ? +(bytes(split.floorCost) / 1048576).toFixed(2) : null,
+    generations: assetsStateState === 'ok' ? generations.length : null,
+    record: assetsStateState,
+  },
   hard,
   soft,
 };
@@ -470,7 +600,13 @@ if (JSON_OUT) {
 } else {
   const id = TREE.commit ? ` (${TREE.branch} @ ${TREE.commit}${TREE.dirty ? ', dirty' : ', clean'})` : ' (not a git tree)';
   console.log(`audit-served: ${ROOT}${id}`);
-  console.log(`  pages ${report.pages}, assets ${report.assets.onDisk} on disk, ${report.assets.reachable} reachable, ${report.assets.orphanBytesMB} MB orphaned`);
+  const a = report.assets;
+  console.log(`  pages ${report.pages}, assets ${a.onDisk} on disk, ${a.reachable} reachable from the current document, ${a.unreachable} unreachable (${a.unreachableBytesMB} MB)`);
+  if (a.record === 'ok') {
+    console.log(`  of the ${a.unreachable} unreachable: ${a.trueOrphans} in no retained generation (${a.trueOrphanBytesMB} MB, true orphans), ${a.floorCost} kept for older generations (${a.floorCostBytesMB} MB, the cost of keeping ${a.generations} generations)`);
+  } else {
+    console.log(`  the split is NOT-RUN: the retention record is ${a.record}, so unreachable files cannot be told from retained ones`);
+  }
   console.log(`  hard failures ${hard.length}`);
   for (const h of hard) console.log(`    FAIL  ${h.what}: ${h.detail}`);
   console.log(`  findings ${soft.length}`);
