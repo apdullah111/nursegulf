@@ -49,6 +49,10 @@ export type TeachingDoc = {
   paidSurfaceForbidden: boolean;
   note: string;
   count: number | null;
+  /** boards the collector could not sweep on the run that wrote this file, or null when it did not
+   *  say. null is not "nothing was missed": a file that does not report the sweep cannot be read as
+   *  a clean one, and the page says so rather than letting an empty list speak for it. */
+  boardsNotSwept: string[] | null;
   jobs: TeachingRow[];
 };
 
@@ -85,6 +89,20 @@ export const byApplyBy = (a: TeachingRow, b: TeachingRow) => {
   if (tb === null) return -1;
   return ta - tb || a.title.localeCompare(b.title);
 };
+
+/** The boards a feed says it could not sweep: names, or objects that carry one. null when unsaid. */
+export function boardsNotSweptOf(raw: any): string[] | null {
+  const v = raw?.boards_not_swept;
+  if (v === null || v === undefined) return null;
+  if (typeof v === 'string') return v.trim() ? [v.trim()] : [];
+  if (!Array.isArray(v)) return null;
+  const out: string[] = [];
+  for (const x of v) {
+    const name = typeof x === 'string' ? x.trim() : str(x?.board) || str(x?.source) || str(x?.name) || str(x?.host);
+    if (name) out.push(name);
+  }
+  return out;
+}
 
 export function normaliseTeaching(raw: any): { doc: TeachingDoc; skipped: number } {
   let skipped = 0;
@@ -138,6 +156,7 @@ export function normaliseTeaching(raw: any): { doc: TeachingDoc; skipped: number
       licence: str(raw?.licence),
       attribution: str(raw?.attribution),
       paidSurfaceForbidden: raw?.paid_surface_forbidden === true,
+      boardsNotSwept: boardsNotSweptOf(raw),
       note: str(raw?.note),
       count,
       jobs: rows.sort(byApplyBy),

@@ -395,6 +395,19 @@ function TeachingTrack({
   const stamp = doc.generatedAt ? fmtStamp(doc.generatedAt) : '';
   const age = doc.generatedAt ? feedAgeHours(doc.generatedAt) : null;
 
+  /* WHAT THE FILE DOES NOT SAY (26 December 2026). A track whose collector could not sweep its boards
+     renders an empty list, and an empty list reads as "there is no post". The feed carries the answer
+     in boards_not_swept, and until now nothing read it: null when the file does not report the sweep,
+     a list of board names when it reports boards it could not read. Both states get a sentence; a
+     reported clean sweep gets none, because that is the one case where the list speaks for itself. */
+  const notSwept = doc.boardsNotSwept;
+  const sweepNote =
+    notSwept === null
+      ? 'The file for this track does not say which boards were read, so an empty list here is not evidence that there is no post.'
+      : notSwept.length
+        ? `Not swept on the last run: ${notSwept.join(', ')}. Only the boards that were read are listed.`
+        : '';
+
   /* The file is rebuilt daily and its earliest apply-by date is the day after it was built, so a
      list that has stopped being rebuilt is not current. The page keeps the date it was built and
      says so instead of presenting old posts as open. */
@@ -444,7 +457,16 @@ function TeachingTrack({
       )}
 
       {open.length === 0 && doc.jobs.length === 0 && (
-        <Empty kind="list" title={emptyTitle} body={emptyBody} />
+        <Empty kind="list" title={emptyTitle} body={sweepNote || emptyBody} />
+      )}
+
+      {/* rows to show, and the file still says something was not read: the rows stand, and the
+          sentence sits above them rather than being hidden because the list is not empty */}
+      {open.length > 0 && sweepNote && (
+        <p className="jobs-warn">
+          <IconAlertTriangle size={15} stroke={2} />
+          {sweepNote}
+        </p>
       )}
 
       {open.length === 0 && doc.jobs.length > 0 && (
