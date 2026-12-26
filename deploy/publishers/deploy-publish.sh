@@ -439,6 +439,19 @@ push_main() {
     return 1
   fi
   now_tip=$(git rev-parse FETCH_HEAD 2>/dev/null)
+  # BELT AND BRACES: if main already carries a commit THIS RUN made, the baseline is stale rather than
+  # main having moved under us. That is the restart case - the run pushed, was rejected later, restarted,
+  # and resumed comparing against the tip from before its own push. Move the baseline past our own work
+  # rather than refusing our own output; a foreign path in the same range is still judged below.
+  if [ -n "${EXPECT_TIP:-}" ] && [ -n "$now_tip" ] && [ "$now_tip" != "$EXPECT_TIP" ] && [ -n "${SRC:-}" ]; then
+    own=$(git log --format=%H --grep="source ${SRC:0:10}" "$EXPECT_TIP..$now_tip" 2>/dev/null | head -1)
+    if [ -n "$own" ]; then
+      echo "== main already carries a commit this run made: $(git log -1 --format='%h %s' "$own")" >&2
+      echo "   so the baseline was stale, not main moved; comparing against that commit instead" >&2
+      EXPECT_TIP=$own
+      moved=$(git diff --name-only "$EXPECT_TIP" "$now_tip" 2>/dev/null)
+    fi
+  fi
   # WHAT THIS COMPARES AGAINST, AND THE BUG THE FIRST CONTROL CAUGHT (24 December 2026). The first
   # version compared the tip with MAIN_SHA - the tip read before the carry - at every push. On a
   # two-phase publish that is wrong by construction: the assets push moves main itself, so the pages
@@ -512,7 +525,7 @@ RECONCILE_CARRY
       echo "== main moved between the check and the $what push; RECONCILED - the fresh read shows this tree is not behind it:" >&2
       printf '%s\n' "$moved" | head -25 | sed 's/^/  /' >&2
       if [ -n "$refresh" ]; then
-        printf '%s\n' "$refresh" | sed 's/^/  refresh: /' >&2
+        printf '%s\n' "$refresh" | grep -v '^$' | sed 's/^/  refresh: /' >&2
         echo "  every line above was taken from the fresh main; this publish had not changed it, so taking it loses nothing" >&2
       fi
       echo "  Continuing against the fresh tip. Carry list read from ${CARRY_LIST_SOURCE:-an unnamed path}. One reconciliation per run." >&2
@@ -524,7 +537,9 @@ RECONCILE_CARRY
       return 1
     fi
   fi
-  if git push "$URL" HEAD:main; then EXPECT_TIP=$(git rev-parse HEAD); return 0; fi
+  # After a successful push this run IS main's tip: both baselines move to it, so nothing that follows
+  # compares against a main that already contains what this run just wrote.
+  if git push "$URL" HEAD:main; then EXPECT_TIP=$(git rev-parse HEAD); MAIN_SHA=$EXPECT_TIP; return 0; fi
   if [ "$ATTEMPT" -ge 3 ]; then
     echo "STOPPED: the $what push was rejected on attempt $ATTEMPT of 3 and main keeps moving." >&2
     git log --oneline -3 >&2
@@ -1269,7 +1284,17 @@ echo "== deploy-source.json now names $SRC"
 # the log looking like a step that passed. They are defined here, above the phase that calls them, and
 # MAIN_SHA - which the rewrite also removed - is resolved first: the branch this commit is being added to,
 # as it stands now, is what a staged blob is compared against.
-MAIN_SHA=$(git rev-parse -q --verify refs/remotes/origin/main 2>/dev/null || git rev-parse -q --verify origin/main 2>/dev/null || true)
+# WHERE MAIN IS READ FROM, AND WHY NOT THE TRACKING REF (26 December 2026). refs/remotes/origin/main is
+# only as fresh as the last fetch, and this run's own push does not update it. On 26 December that made a
+# restarted run compare against the tip from BEFORE its own assets push, so it saw .vite/manifest.json and
+# twenty-five assets/*.js files "changed on main by someone else" and refused - correctly, given what it was
+# told, but what it was told was its own output. Ask the remote, and fall back to the local ref only when
+# the remote cannot be reached.
+MAIN_SHA=$(git ls-remote "$URL" refs/heads/main 2>/dev/null | awk '{print $1}')
+if [ -z "$MAIN_SHA" ]; then
+  MAIN_SHA=$(git rev-parse -q --verify refs/remotes/origin/main 2>/dev/null || git rev-parse -q --verify origin/main 2>/dev/null || true)
+  [ -n "$MAIN_SHA" ] && echo "== main read from the local tracking ref: the remote did not answer, so this baseline is as fresh as the last fetch" >&2
+fi
 if [ -z "$MAIN_SHA" ]; then
   echo "STOPPED: cannot resolve main, so this publish cannot tell a collector-owned path it would revert from one it would write. Nothing committed, nothing pushed." >&2
   exit 1
