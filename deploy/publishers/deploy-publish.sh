@@ -630,6 +630,15 @@ RECONCILE_CARRY
   fi
   # After a successful push this run IS main's tip: both baselines move to it, so nothing that follows
   # compares against a main that already contains what this run just wrote.
+  # A REBASE IN PROGRESS MEANS HEAD IS A REPLAY MID-WAY (26 December 2026). A push issued while one was
+  # paused put the rebase's onto-commit on the wire; that time it was a no-op because the tip happened to
+  # match, which is luck rather than safety. One directory test turns "I will remember to check" into a
+  # stop, and a stop is worth more than a memory under time pressure.
+  _gitdir=$(git rev-parse --git-dir 2>/dev/null)
+  if [ -d "$_gitdir/rebase-merge" ] || [ -d "$_gitdir/rebase-apply" ]; then
+    echo "STOPPED: a rebase is in progress in this tree, so HEAD is a replay part-way through and not the commit this publish means to push. Nothing pushed." >&2
+    return 1
+  fi
   if git push "$URL" HEAD:main; then EXPECT_TIP=$(git rev-parse HEAD); MAIN_SHA=$EXPECT_TIP; return 0; fi
   if [ "$ATTEMPT" -ge 3 ]; then
     echo "STOPPED: the $what push was rejected on attempt $ATTEMPT of 3 and main keeps moving." >&2
