@@ -1662,12 +1662,14 @@ done
 # So the collector's paths are re-read from main HERE, after the rsync and before anything is staged,
 # which is the only point where the tree's copy can be made to be main's copy rather than the build's.
 _carry_ref=${MAIN_SHA:-refs/remotes/pubcheck/main}
-if ! bash /downloads/carry-collector-owned.sh "$PWD" "$_carry_ref" >> "$LOG" 2>&1; then
-  echo "STOPPED: the collector-owned carry before the assets commit could not resolve a required path, so this commit could revert a collector; see $LOG" >&2
+_carry_out=$(bash /downloads/carry-collector-owned.sh "$PWD" "$_carry_ref" 2>&1)
+_carry_rc=$?
+printf '%s\n' "$_carry_out" | grep -E '^carry:|^  [a-z]' | tail -10
+if [ "$_carry_rc" -ne 0 ]; then
+  echo "STOPPED: the collector-owned carry before the assets commit could not resolve a required path, so this commit could revert a collector." >&2
+  printf '%s\n' "$_carry_out" | tail -5 >&2
   exit 1
 fi
-grep -E '^carry:' "$LOG" | tail -1
-grep -E '^  [a-z].*: ' "$LOG" | tail -8
 
 git add -A
 git reset -q -- '*.html' || true
