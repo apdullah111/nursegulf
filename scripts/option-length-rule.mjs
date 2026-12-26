@@ -90,6 +90,29 @@ export const SECTION_FLOOR = 0.4;
 export const AGGREGATE_CEILING = 0.3;
 
 /**
+ * The share of a population whose key is the SECOND-longest option, above which the population is a
+ * defect. Added 26 Dec 2026, and it exists because AGGREGATE_CEILING above is structurally blind to
+ * this cue: it measures what a candidate scores by picking the longest option, and when the key is
+ * second-longest the longest option is a distractor, so the reading comes out low and the population
+ * passes. Measured that day on a bank the gate called ok: the longest-pick score was 17.7% while the
+ * key was the second-longest option in 58.7% of the judged population, 65.7% on the nclex track. A
+ * fixed rule that answers six items in ten is a cue, not a nuisance, and no gate was looking at it.
+ *
+ * 0.40 is chance plus fifteen points. It is the looser of the two targets set for the pass that
+ * follows (bank 35%, nclex 40%), because the judgement is per population and nclex is the worse of
+ * the two tracks; the bank figure is printed alongside so the stricter number is visible on every
+ * build rather than recorded in a message.
+ *
+ * Rank is measured only on items whose four options have four distinct lengths. A tie makes "the
+ * second-longest" ambiguous, and resolving it in the writer's favour is how a tell gets hidden, so
+ * tied items are counted and reported rather than judged.
+ */
+export const SECOND_CEILING = 0.4;
+
+/** The bank-wide second-longest share the pass is aiming at, printed beside the ceiling. */
+export const SECOND_TARGET_BANK = 0.35;
+
+/**
  * The population size below which the aggregate is reported and not judged. An eight-item matrix set
  * at 43.8% and a single highlight item at 100% are noise, not a tell; the case studies at 242 are not.
  */
@@ -185,4 +208,41 @@ export function aggregateVerdict(share, { ceiling = AGGREGATE_CEILING, minPopula
 /** Items that must change to bring a section of `items` at `failing` down to `floor`. */
 export function queueFor(items, failing, floor = SECTION_FLOOR) {
   return Math.max(0, failing - Math.floor(floor * items));
+}
+
+/**
+ * The rank of the key among its options, over a population: how often the key is the longest option,
+ * the second-longest, the third and the shortest. This is the reading AGGREGATE_CEILING cannot give,
+ * because a population can pass that ceiling with the key second-longest in most of its items.
+ *
+ * Items whose four options are all the same length (`flat`) and items with a tie anywhere in the
+ * lengths (`tied`) are counted and left out of the shares, for the reason SECOND_CEILING gives.
+ */
+export function rankShare(entries) {
+  const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  let n = 0;
+  let flat = 0;
+  let tied = 0;
+  for (const { lens, key } of entries || []) {
+    if (!Array.isArray(lens) || !lens.length || !Number.isInteger(key)) continue;
+    const distinct = new Set(lens);
+    if (distinct.size === 1) { flat += 1; continue; }
+    if (distinct.size !== lens.length) { tied += 1; continue; }
+    n += 1;
+    counts[1 + lens.filter((x) => x < lens[key]).length] += 1;
+  }
+  if (!n) return { n: 0, flat, tied, share: { longest: 0, second: 0, third: 0, shortest: 0 }, second: 0, chance: 0.25 };
+  const share = { longest: counts[4] / n, second: counts[3] / n, third: counts[2] / n, shortest: counts[1] / n };
+  return { n, flat, tied, counts, share, second: share.second, chance: 0.25 };
+}
+
+/**
+ * The verdict on a population's second-longest share. Same shape as `aggregateVerdict`, so the two
+ * limbs report and fail in the same way and a small population is reported rather than judged.
+ */
+export function secondVerdict(rank, { ceiling = SECOND_CEILING, minPopulation = AGGREGATE_MIN_POPULATION } = {}) {
+  if (!rank || !rank.n) return { judges: false, fails: false, over: false, reason: 'empty', chance: 0.25 };
+  const over = rank.second > ceiling;
+  if (rank.n < minPopulation) return { judges: false, fails: false, over, reason: 'population-too-small', chance: 0.25 };
+  return { judges: true, fails: over, over, reason: over ? 'over-ceiling' : 'inside-ceiling', chance: 0.25 };
 }
