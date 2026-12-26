@@ -11,7 +11,7 @@
  * enforces that both ways round: a served page that is in neither place fails the build.
  */
 import fs from 'fs';
-import { SITEMAP_ROUTES } from './routes.mjs';
+import { SITEMAP_ROUTES, EXCLUDED_FROM_SITEMAP } from './routes.mjs';
 import { SITE_URL } from './site.mjs';
 import { writeText } from './write-guard.mjs';
 
@@ -36,4 +36,10 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
 fs.mkdirSync('public', { recursive: true });
 writeText('public/sitemap.xml', xml);
 writeText('public/robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${BASE}sitemap.xml\n`);
-console.log(`sitemap: ${all.length} url(s) written from scripts/routes.mjs`);
+
+/* The exclusions are an OUTPUT, not a private decision. The served-tree audit runs on the deployed
+   tree, which has no scripts/ and cannot read routes.mjs, so on 26 December it judged every unlisted
+   page a fault and named eleven pages that each have a written reason in routes.mjs. Writing the list
+   beside the sitemap lets that audit read the repository's answer instead of inventing its own. */
+writeText('public/sitemap-excluded.json', JSON.stringify(
+  Object.entries(EXCLUDED_FROM_SITEMAP).map(([path, reason]) => ({ path, reason })), null, 1) + '\n');console.log(`sitemap: ${all.length} url(s) written from scripts/routes.mjs`);

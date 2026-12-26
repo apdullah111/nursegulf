@@ -1,0 +1,54 @@
+[
+ {
+  "path": "practice/all",
+  "reason": "Alias of /practice/: all is the default section id, so it is the same screen and canonicalises to /practice/. Served so a direct GET answers with the app instead of the host 404."
+ },
+ {
+  "path": "study",
+  "reason": "Alias of /learn/. The router pushes learn and /study/ canonicalises to it, so there is no separate content and no separate entry."
+ },
+ {
+  "path": "learn/maternal-child",
+  "reason": "Alias page for the hyphenated spelling of /learn/maternal_child/. The section chip reads \"Maternal-child\" and the route id is maternal_child, so a reader who types what the chip says gets the host 404. The page is a redirect stub - canonical to the real section, noindex, meta refresh - so it is deliberately not in the sitemap; Cloudflare Pages answers the same path with the 301 in public/_redirects instead."
+ },
+ {
+  "path": "mistakes",
+  "reason": "Noindex state page: the items this visitor missed."
+ },
+ {
+  "path": "progress",
+  "reason": "Noindex state page: this visitor's own analytics."
+ },
+ {
+  "path": "privacy.html",
+  "reason": "A static file, not a route: linked from every footer, and the content gate measures 0 characters of its own text, so the sitemap refuses it until the page carries real text of its own."
+ },
+ {
+  "path": "google85fec6de9fe1ed19.html",
+  "reason": "Search Console verification file, not a page."
+ },
+ {
+  "path": "404.html",
+  "reason": "The GitHub Pages not-found document, which must never be indexed."
+ },
+ {
+  "path": "redeem",
+  "reason": "Noindex state page: the address the activation letter names, so a code can be entered from a link. Its content is the account dialog."
+ },
+ {
+  "path": "admin",
+  "reason": "The owner activation-code desk. Noindex, disallowed in robots.txt, not linked from the site, and refused by the database to anyone but the owner."
+ },
+ {
+  "path": "pay",
+  "reason": "The free page: what used to be the transfer page now says nothing is sold and an account opens everything. Noindex on purpose - it is reached from a saved link or the account, not from a search result."
+ },
+ {
+  "path": "results",
+  "reason": "Noindex state page: the score and review for the attempt this visitor just finished, rendered from the record in their own browser. Served so a direct GET answers with the app instead of the host 404 - it used to be the only route reached by finishing an exam and the only one with no page - and unlisted because there is nothing here for anyone but the person who sat it."
+ },
+ {
+  "path": "privacy",
+  "reason": "The trailing-slash form of the static privacy note: the same page as privacy.html, served so a reader who types /privacy/ lands on the note instead of the 404 the mirror would answer. The canonical points at /privacy, which stays the linked form."
+ }
+]
