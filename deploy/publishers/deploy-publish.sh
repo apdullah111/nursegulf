@@ -8,6 +8,11 @@
 # them only goes up once the new entry chunk answers 200 from the live URL. Old HTML keeps working
 # through the window because the tree retains the previous build's assets.
 #
+# 26 December 2026: the assets phase was missing from the code for a day while this header and the waits
+# below still described it, so any build whose chunks changed waited for files that only that phase could
+# push, and no code change could ship. A build with data-only changes passed on the first try and read as
+# health. If you move the waits, move the push with them.
+#
 # usage: deploy-publish.sh <dist-dir> <tree-dir> <commit-message>
 set -uo pipefail
 DIST=${1:?dist dir}; TREE=${2:?tree dir}; MSG=${3:?commit message}
@@ -1097,6 +1102,99 @@ fi
 git reset -q --soft FETCH_HEAD || { echo "STOPPED: could not unwind the tree onto main; nothing committed." >&2; exit 1; }
 git reset -q -- '*.html' || true
 
+# TWO GUARDS THAT WERE CALLED AND NEVER RAN (25 December 2026). `refuse_collector_revert` and
+# `report_unbuilt_writes` were called here and their definitions were gone: the 5b81da6be rewrite of the
+# entry-wait section replaced a 555-line block with 77 lines and carried these two call lines forward
+# without the functions above them. Every publish since then printed
+#   deploy-publish.sh: line 1208: refuse_collector_revert: command not found
+# and carried on, because a failed command that is not the last one does not stop a script without -e.
+# So a guard that stops a publish from reverting a collector record ran zero times while its name sat in
+# the log looking like a step that passed. They are defined here, above the phase that calls them, and
+# MAIN_SHA - which the rewrite also removed - is resolved first: the branch this commit is being added to,
+# as it stands now, is what a staged blob is compared against.
+MAIN_SHA=$(git rev-parse -q --verify refs/remotes/origin/main 2>/dev/null || git rev-parse -q --verify origin/main 2>/dev/null || true)
+if [ -z "$MAIN_SHA" ]; then
+  echo "STOPPED: cannot resolve main, so this publish cannot tell a collector-owned path it would revert from one it would write. Nothing committed, nothing pushed." >&2
+  exit 1
+fi
+refuse_collector_revert() {
+  own_file=${OWNERSHIP_FILE:-/downloads/pub/deploy/ownership.txt}
+  own_root=$(cd "$(dirname "$own_file")/.." 2>/dev/null && pwd)
+  protect_dirs=$( ( cd "$own_root" && node scripts/ownership.mjs --paths dir ) 2>/dev/null )
+  if [ -z "$protect_dirs" ]; then
+    echo "STOPPED: the ownership rule answered no directory rows, so this publish cannot tell a collector path from its own. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+  bad=""
+  for f in $(git diff --cached --name-only); do
+    for d in $protect_dirs; do
+      case "$f" in
+        $d)
+          [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ] && continue   # the build produced it; the publish may write it
+          main_blob=$(git rev-parse -q --verify "$MAIN_SHA:$f" 2>/dev/null || true)
+          staged_blob=$(git rev-parse -q --verify ":$f" 2>/dev/null || true)
+          if [ -n "$main_blob" ] && [ -n "$staged_blob" ] && [ "$main_blob" != "$staged_blob" ]; then
+            bad="$bad $f"
+          fi
+          ;;
+      esac
+    done
+  done
+  if [ -n "$bad" ]; then
+    echo "STOPPED: the commit would write collector-owned path(s) that this build does not produce and whose bytes are not main's:$bad. A publish does not revert a collector; nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+}
+report_unbuilt_writes() {
+  n=0
+  for f in $(git diff --cached --name-only); do
+    if [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ]; then continue; fi
+    main_blob=$(git rev-parse -q --verify "$MAIN_SHA:$f" 2>/dev/null || true)
+    staged_blob=$(git rev-parse -q --verify ":$f" 2>/dev/null || true)
+    if [ "$main_blob" != "$staged_blob" ]; then
+      echo "     unbuilt write: $f (main ${main_blob:0:12} -> this ${staged_blob:0:12})"
+      n=$((n + 1))
+    fi
+  done
+  echo "     unbuilt writes: $n path(s) staged that the dist does not produce and that differ from main"
+}
+
+# A PHASE WHOSE GUARD IS MISSING MUST STOP THE PUBLISH, NOT NARRATE IT (25 December 2026). The two calls
+# below ran for weeks with no definitions behind them: bash printed `command not found`, the script carried
+# on because a failed command that is not the last one does not stop a script without -e, and the log line
+# looked like a step that passed. So the functions are checked for existence before the phase that needs
+# them. `declare -F` answers "is this a function right now", which is the question; a comment saying the
+# guard runs is not.
+for _guard in refuse_collector_revert report_unbuilt_writes; do
+  if ! declare -F "$_guard" >/dev/null; then
+    echo "STOPPED: the publish calls $_guard and no such function exists, so this phase would run with its guard absent. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
+done
+
+# ---- THE ASSETS GO UP FIRST, AND THE WAITS BELOW DEPEND ON IT -------------------------------------
+# 26 December 2026: the entry wait and the head-asset wait both read the live site, and the only push in
+# this script came after them. A build whose JS chunks changed therefore waited for files that could only
+# arrive through the push it was waiting to make, and no code change could ship at all. It stayed
+# invisible for a day because every build in that window carried data-only changes, so the chunks it
+# named were already being served: both of 26 December's successes passed the wait on try 1, against the
+# entry the site was already serving. The 25 December rewrite removed this phase and left its waits
+# behind. The waits are right; they need the push they describe to exist.
+git add -A
+git reset -q -- '*.html' || true
+if git diff --cached --quiet; then
+  echo "== phase one: no asset change to push"
+else
+  refuse_collector_revert
+  report_unbuilt_writes
+  git -c user.name="Instinct" -c user.email="instinct@localhost" commit -q -m "$MSG (assets)"
+  if [ $? -ne 0 ]; then
+    echo "STOPPED: the assets commit failed. Nothing pushed." >&2
+    exit 1
+  fi
+  push_main assets || { echo "STOPPED: the assets push failed." >&2; exit 1; }
+fi
+
 # What main serves now, and what this build would replace it with. Both are read here, before any
 # commit, so the phases can be checked against them afterwards rather than assumed.
 this_entry=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' "$DIST/index.html" | head -1)
@@ -1203,75 +1301,6 @@ if ! node "$HEADS" --base "$SITE" --dist-root "$DIST" --html-list "$HEAD_PAGES" 
 fi
 rm -f "$HEAD_PAGES"
 
-# TWO GUARDS THAT WERE CALLED AND NEVER RAN (25 December 2026). `refuse_collector_revert` and
-# `report_unbuilt_writes` were called here and their definitions were gone: the 5b81da6be rewrite of the
-# entry-wait section replaced a 555-line block with 77 lines and carried these two call lines forward
-# without the functions above them. Every publish since then printed
-#   deploy-publish.sh: line 1208: refuse_collector_revert: command not found
-# and carried on, because a failed command that is not the last one does not stop a script without -e.
-# So a guard that stops a publish from reverting a collector record ran zero times while its name sat in
-# the log looking like a step that passed. They are defined here, above the phase that calls them, and
-# MAIN_SHA - which the rewrite also removed - is resolved first: the branch this commit is being added to,
-# as it stands now, is what a staged blob is compared against.
-MAIN_SHA=$(git rev-parse -q --verify refs/remotes/origin/main 2>/dev/null || git rev-parse -q --verify origin/main 2>/dev/null || true)
-if [ -z "$MAIN_SHA" ]; then
-  echo "STOPPED: cannot resolve main, so this publish cannot tell a collector-owned path it would revert from one it would write. Nothing committed, nothing pushed." >&2
-  exit 1
-fi
-refuse_collector_revert() {
-  own_file=${OWNERSHIP_FILE:-/downloads/pub/deploy/ownership.txt}
-  own_root=$(cd "$(dirname "$own_file")/.." 2>/dev/null && pwd)
-  protect_dirs=$( ( cd "$own_root" && node scripts/ownership.mjs --paths dir ) 2>/dev/null )
-  if [ -z "$protect_dirs" ]; then
-    echo "STOPPED: the ownership rule answered no directory rows, so this publish cannot tell a collector path from its own. Nothing committed, nothing pushed." >&2
-    exit 1
-  fi
-  bad=""
-  for f in $(git diff --cached --name-only); do
-    for d in $protect_dirs; do
-      case "$f" in
-        $d)
-          [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ] && continue   # the build produced it; the publish may write it
-          main_blob=$(git rev-parse -q --verify "$MAIN_SHA:$f" 2>/dev/null || true)
-          staged_blob=$(git rev-parse -q --verify ":$f" 2>/dev/null || true)
-          if [ -n "$main_blob" ] && [ -n "$staged_blob" ] && [ "$main_blob" != "$staged_blob" ]; then
-            bad="$bad $f"
-          fi
-          ;;
-      esac
-    done
-  done
-  if [ -n "$bad" ]; then
-    echo "STOPPED: the commit would write collector-owned path(s) that this build does not produce and whose bytes are not main's:$bad. A publish does not revert a collector; nothing committed, nothing pushed." >&2
-    exit 1
-  fi
-}
-report_unbuilt_writes() {
-  n=0
-  for f in $(git diff --cached --name-only); do
-    if [ -n "${DIST:-}" ] && [ -f "$DIST/$f" ]; then continue; fi
-    main_blob=$(git rev-parse -q --verify "$MAIN_SHA:$f" 2>/dev/null || true)
-    staged_blob=$(git rev-parse -q --verify ":$f" 2>/dev/null || true)
-    if [ "$main_blob" != "$staged_blob" ]; then
-      echo "     unbuilt write: $f (main ${main_blob:0:12} -> this ${staged_blob:0:12})"
-      n=$((n + 1))
-    fi
-  done
-  echo "     unbuilt writes: $n path(s) staged that the dist does not produce and that differ from main"
-}
-
-# A PHASE WHOSE GUARD IS MISSING MUST STOP THE PUBLISH, NOT NARRATE IT (25 December 2026). The two calls
-# below ran for weeks with no definitions behind them: bash printed `command not found`, the script carried
-# on because a failed command that is not the last one does not stop a script without -e, and the log line
-# looked like a step that passed. So the functions are checked for existence before the phase that needs
-# them. `declare -F` answers "is this a function right now", which is the question; a comment saying the
-# guard runs is not.
-for _guard in refuse_collector_revert report_unbuilt_writes; do
-  if ! declare -F "$_guard" >/dev/null; then
-    echo "STOPPED: the publish calls $_guard and no such function exists, so this phase would run with its guard absent. Nothing committed, nothing pushed." >&2
-    exit 1
-  fi
-done
 
 # Phase two: the pages.
 git add -A
