@@ -118,6 +118,7 @@ export const EXCLUDED_FROM_SITEMAP = {
   admin: 'The owner activation-code desk. Noindex, disallowed in robots.txt, not linked from the site, and refused by the database to anyone but the owner.',
   pay: 'The free page: what used to be the transfer page now says nothing is sold and an account opens everything. Noindex on purpose - it is reached from a saved link or the account, not from a search result.',
   results: 'Noindex state page: the score and review for the attempt this visitor just finished, rendered from the record in their own browser. Served so a direct GET answers with the app instead of the host 404 - it used to be the only route reached by finishing an exam and the only one with no page - and unlisted because there is nothing here for anyone but the person who sat it.',
+  privacy: 'The trailing-slash form of the static privacy note: the same page as privacy.html, served so a reader who types /privacy/ lands on the note instead of the 404 the mirror would answer. The canonical points at /privacy, which stays the linked form.',
 };
 
 /**
@@ -209,13 +210,6 @@ export const APP_ROUTES_WITH_CONTENT = [
   { id: 'sim', path: 'sim', priority: '0.6', changefreq: 'monthly' },
   { id: 'books', path: 'books', priority: '0.6', changefreq: 'monthly' },
   { id: 'credits', path: 'credits', priority: '0.3', changefreq: 'yearly' },
-  /* /privacy/ is listed from 26 December 2026, and privacy.html stays out. The static file's
-     canonical points at /privacy, so /privacy is the form search engines are told is real - and it
-     was the one page in the site that was indexable, canonical to itself and in no sitemap, which is
-     a page a reader reaches from every footer while nothing ever tells a crawler it exists. It
-     carries 3,746 characters of its own text, so the content gate is satisfied rather than waived;
-     privacy.html remains in EXCLUDED_FROM_SITEMAP as the alias. */
-  { id: 'privacy', path: 'privacy', priority: '0.3', changefreq: 'yearly' },
   /* /diplomas/ is deliberately not listed. Its feed has never been published, so the page states
      one fact - there are none yet - and the sitemap gate measured it at 112 characters of its own
      text, under the 149 floor. Listing it would advertise a section with nothing behind it, which
