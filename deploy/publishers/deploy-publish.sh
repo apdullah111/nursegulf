@@ -15,6 +15,97 @@
 #
 # usage: deploy-publish.sh <dist-dir> <tree-dir> <commit-message>
 set -uo pipefail
+
+# ---- WHERE THE CARRY LIST IS READ FROM (26 December 2026) --------------------------------------
+# The reconciliation below asks one question before it lets a publish continue past a moved main:
+# is every path that moved either absent from this tree or a build input this publisher re-carries?
+# It answers that from deploy/build-inputs.json. Until today it read that file OUT OF THE DEPLOY
+# TREE, which tracks main - and main does not carry the file at all; it exists on source and in the
+# build tree. So the read failed every time, the reconciliation could not run, and the refusal that
+# followed said "these paths changed on main ... the tree is a generation behind them", which reads
+# as a verdict about the tree when the truth was a missing file. That is how one state/liveness
+# stamp written by an unrelated lane became three stopped publishes and a github.io mirror whose
+# build-id ran a generation ahead of its HTML.
+# The judgement is unchanged. Only the input is now read from a place that has it, and both outcomes
+# say which one they are: a reconciliation names the list it used, a refusal names every path it
+# tried and says the list could not be read.
+# These are set by resolve_carry_list and read by its caller. It sets them rather than printing,
+# because a caller using $(...) would run it in a subshell and lose them - which is exactly the class
+# of bug this whole block exists to stop repeating.
+CARRY_LIST_VALUE=""
+CARRY_LIST_SOURCE=""
+CARRY_LIST_TRIED=""
+_CARRY_OUT=""
+
+_carry_paths() {
+  python3 -c 'import json,sys
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    sys.exit(1)
+print("\n".join(e["path"] for e in d.get("carry", []) if e.get("path")))'
+}
+
+carry_list_from() {
+  local spec=$1 list=""
+  case "$spec" in
+    *:*) list=$(git show "$spec" 2>/dev/null | _carry_paths 2>/dev/null) || list="" ;;
+    *)   [ -f "$spec" ] && list=$(_carry_paths < "$spec" 2>/dev/null) ;;
+  esac
+  if [ -n "$list" ]; then _CARRY_OUT=$list; return 0; fi
+  return 1
+}
+
+# $1 = the build tree (SRC_TREE), $2 = the repo URL.
+# Sets CARRY_LIST_VALUE and CARRY_LIST_SOURCE on success; CARRY_LIST_TRIED always.
+resolve_carry_list() {
+  local src_tree=$1 url=$2 spec
+  CARRY_LIST_VALUE=""; CARRY_LIST_SOURCE=""; CARRY_LIST_TRIED=""
+  for spec in "$src_tree/deploy/build-inputs.json" "deploy/build-inputs.json"; do
+    CARRY_LIST_TRIED="${CARRY_LIST_TRIED} ${spec}"
+    if carry_list_from "$spec"; then CARRY_LIST_VALUE=$_CARRY_OUT; CARRY_LIST_SOURCE=$spec; return 0; fi
+  done
+  # Last resort: the file as source carries it. Fetched into its own ref, never FETCH_HEAD, because
+  # the push path owns FETCH_HEAD and this must not move it.
+  spec="refs/remotes/pubcheck/source:deploy/build-inputs.json"
+  CARRY_LIST_TRIED="${CARRY_LIST_TRIED} ${spec}"
+  if git fetch -q "$url" "source:refs/remotes/pubcheck/source" 2>/dev/null; then
+    if carry_list_from "$spec"; then CARRY_LIST_VALUE=$_CARRY_OUT; CARRY_LIST_SOURCE=$spec; return 0; fi
+  fi
+  return 1
+}
+
+# A SELF-TEST FOR THE READ, because the failure this fixes was silent: the file was missing and the
+# refusal blamed the tree. Run it with: deploy-publish.sh --self-test-carry-list
+if [ "${1:-}" = "--self-test-carry-list" ]; then
+  _st_fail=0
+  _tmp=$(mktemp -d)
+  # Run from inside the temp tree, so the cwd-relative fallback cannot find a file either.
+  cd "$_tmp" || exit 1
+  if resolve_carry_list "$_tmp" "git@invalid:no/repo.git" >/dev/null 2>&1; then
+    echo "FAIL: a tree with no deploy/build-inputs.json resolved a carry list"
+    _st_fail=1
+  else
+    echo "ok    a tree with no build-inputs.json resolves nothing, so the refusal says the list could not be read"
+    case "$CARRY_LIST_TRIED" in
+      *build-inputs.json*) echo "ok    and the refusal can name what it tried:$CARRY_LIST_TRIED" ;;
+      *) echo "FAIL: the refusal could not name a single path it tried"; _st_fail=1 ;;
+    esac
+  fi
+  mkdir -p "$_tmp/deploy"
+  printf '{"carry":[{"path":"bank-input/a.json"},{"path":"cv/b.json"}]}' > "$_tmp/deploy/build-inputs.json"
+  if resolve_carry_list "$_tmp" "git@invalid:no/repo.git" \
+     && [ "$CARRY_LIST_VALUE" = "$(printf 'bank-input/a.json\ncv/b.json')" ] \
+     && [ "$CARRY_LIST_SOURCE" = "$_tmp/deploy/build-inputs.json" ]; then
+    echo "ok    a tree that has one is read, and the reconciliation names it: $CARRY_LIST_SOURCE"
+  else
+    echo "FAIL: the read gave source '$CARRY_LIST_SOURCE' and list '$CARRY_LIST_VALUE'"
+    _st_fail=1
+  fi
+  cd / && rm -rf "$_tmp"
+  [ "$_st_fail" -eq 0 ] && echo "carry-list self-test: PASS" || echo "carry-list self-test: FAIL"
+  exit "$_st_fail"
+fi
 DIST=${1:?dist dir}; TREE=${2:?tree dir}; MSG=${3:?commit message}
 
 # THE SOURCE TREE, resolved once at the top and used by both the carry block below and the tell gate
@@ -335,9 +426,13 @@ push_main() {
       reconcile=0; why="the tips differ but no path does, so there is nothing to judge"
     fi
     if [ "$reconcile" -eq 1 ]; then
-      carry_list=$(python3 -c 'import json;d=json.load(open("deploy/build-inputs.json"));print("\n".join(e["path"] for e in d.get("carry",[])))' 2>/dev/null)
-      if [ -z "$carry_list" ]; then
-        reconcile=0; why="deploy/build-inputs.json could not be read, so what this publisher carries is unknown"
+      # Read from a tree that HAS it (see resolve_carry_list at the top of this file). The judgement
+      # below is untouched: a moved path this tree holds and does not re-carry still refuses.
+      if resolve_carry_list "$SRC_TREE" "$URL" 2>/dev/null; then
+        carry_list=$CARRY_LIST_VALUE
+      else
+        carry_list=""
+        reconcile=0; why="could not read the carry list - tried${CARRY_LIST_TRIED} - so what this publisher carries is unknown"
       fi
     fi
     if [ "$reconcile" -eq 1 ]; then
@@ -366,10 +461,10 @@ RECONCILE_CARRY
     if [ "$reconcile" -eq 1 ]; then
       CARRY_RETRY=1
       EXPECT_TIP=$now_tip
-      echo "== main moved between the check and the $what push, and the fresh read shows this tree is not behind it:" >&2
+      echo "== main moved between the check and the $what push; RECONCILED - the fresh read shows this tree is not behind it:" >&2
       printf '%s\n' "$moved" | head -25 | sed 's/^/  /' >&2
       if [ -n "$refresh" ]; then printf '%s\n' "$refresh" | sed 's/^/  re-carried from the fresh read: /' >&2; fi
-      echo "  Continuing against the fresh tip. One reconciliation per run." >&2
+      echo "  Continuing against the fresh tip. Carry list read from ${CARRY_LIST_SOURCE:-an unnamed path}. One reconciliation per run." >&2
     else
       echo "STOPPED: main moved between the check and the $what push: ${EXPECT_TIP:0:9} -> ${now_tip:0:9}. These paths changed on main after this build read it, so the tree is a generation behind them:" >&2
       printf '%s\n' "$moved" | head -25 | sed 's/^/  /' >&2
