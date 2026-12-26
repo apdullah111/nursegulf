@@ -8,6 +8,22 @@
 # them only goes up once the new entry chunk answers 200 from the live URL. Old HTML keeps working
 # through the window because the tree retains the previous build's assets.
 #
+# WHAT THIS PUBLISHER LEARNED ON 26 DECEMBER 2026, written here because the lessons are about this file:
+#   * A moved main is reconciled, not refused, when every moved path is one this tree did not change. The
+#     carry list is read from the build tree, then the deploy tree, then source - never only from the
+#     deploy tree, which tracks main and does not carry it.
+#   * Main is read from the REMOTE (git ls-remote), and both baselines move to the tip this run pushed.
+#     A restarted run that compares against the tip from before its own push refuses its own output.
+#   * A push is refused while a rebase is in progress: HEAD is then a replay part-way through, and a push
+#     from that state once went out because the rebase paused with its output suppressed.
+#   * A half-published main is named with both entry names and the assets commit - IN PROGRESS when this
+#     run created it, HALF-PUBLISHED when it did not - before a publish and after a failed push.
+#   * The ledger records each phase when it lands, not in the completion block, so a killed run still
+#     says what it put on main.
+#   * Self-tests assert on CAPTURED output, never through a pipeline: under pipefail a command that
+#     returns 1 makes the pipeline 1 even when grep matched, which produced two false failures in one
+#     morning (this file's carry-list resolver and its half-published test).
+#
 # 26 December 2026: the assets phase was missing from the code for a day while this header and the waits
 # below still described it, so any build whose chunks changed waited for files that only that phase could
 # push, and no code change could ship. A build with data-only changes passed on the first try and read as
@@ -1343,11 +1359,20 @@ if ! node "$SRC_TREE/scripts/cv/check-profile-generations.mjs" --self-test > /tm
   echo "STOPPED: the CV profile gate failed its own control, so its verdict is not evidence. Nothing committed, nothing pushed." >&2
   exit 10
 fi
-node "$SRC_TREE/scripts/cv/check-profile-generations.mjs" --dir "$TREE/cv" --feed "$TREE/jobs/index.json"
+# THE REFUSAL CARRIES THE TIMESTAMPS, not only the verdict (26 December 2026). On 26 December this gate
+# stopped two publishes and the sentence said the file "is not one generation" without saying which
+# generations - so the reader had to scroll up to the check's own lines to learn that AE, GB and SA each
+# had a header from 08:20 and records from 11:00. A refusal that names the two moments is a refusal
+# someone can act on; one that names a category is not.
+PROFILE_OUT=$(node "$SRC_TREE/scripts/cv/check-profile-generations.mjs" --dir "$TREE/cv" --feed "$TREE/jobs/index.json" 2>&1)
 PROFILE_RC=$?
+[ -n "$PROFILE_OUT" ] && printf '%s\n' "$PROFILE_OUT" >&2
 case "$PROFILE_RC" in
   0) : ;;
-  1) echo "STOPPED: cv/profile.json in this tree is not one generation, or its numbers are not the ones its records produce. Nothing committed, nothing pushed." >&2
+  1) echo "STOPPED: cv/profile.json in this tree is not one generation, or its numbers are not the ones its records produce. The generations it found, per country:" >&2
+     printf '%s\n' "$PROFILE_OUT" | grep -E "header|generation|breakdown" | sed 's/^/  /' >&2
+     echo "  Nothing committed, nothing pushed. The file's header and its records must come from one moment;" >&2
+     echo "  regenerating it on main is the fix, and reverting the commit that split them is the honest fallback." >&2
      exit 10 ;;
   *) echo "WARNING: the CV profile check could not run (exit $PROFILE_RC). The publish continues; this is the GATE failing, not the site." >&2 ;;
 esac
