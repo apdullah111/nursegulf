@@ -1972,15 +1972,46 @@ NOTES={'SA':WAFNOTE or 'KFSHRC nursing postings listed (its page shows an apply-
  'EG':'Egypt MOH site did not resolve; no reachable official nursing feed found yet.'}
 
 
-LEVEL_ENTRY=re.compile(r'\b(staff nurse|registered nurse|\brn\b|\blpn\b|\bcna\b|nurse|practice nurse|community nurse|newly.?qualified|new grad|nursing assistant|healthcare assistant|midwi)', re.I)
-LEVEL_ADV=re.compile(r'(charge nurse|head nurse|sister|clinical nurse specialist|nurse practitioner|nurse educator|nurse manager|team lead|senior nurse|icu|intensive care|theatre|operating room|\ber\b|a&e|emergency|renal|dialysis|oncology|paediatric|pediatric|nicu|cardiac|critical care)', re.I)
-LEVEL_SPEC=re.compile(r'(director of nursing|chief nurse|nursing director|director|manager|consultant|head of)', re.I)
+LEVEL_ENTRY=re.compile(r'\b(intern|internship|new grad(uate)?|newly.?qualified|trainee|entry level|graduate nurse|student)\b', re.I)
+LEVEL_ADV=re.compile(r'\b(senior|charge nurse|sister|nurse practitioner|clinical nurse specialist|nurse educator|team lead|lead nurse|specialist nurse|matron)\b', re.I)
+LEVEL_SPEC=re.compile(r'\b(director|chief|head of|head nurse|nursing director|chief nurse|consultant|manager)\b', re.I)
+
+# The salary estimate keeps the broad specialty patterns it has always used: a band is an estimate
+# and is flagged as one, so a cardiac post falling in the advanced band is a different claim from
+# calling the post advanced. Tightening these too would have moved 1,009 salary estimates, which is
+# not what this correction is for (owner, 2026-12-26).
+LEVEL_ENTRY_B=re.compile(r'\b(staff nurse|registered nurse|\brn\b|\blpn\b|\bcna\b|nurse|practice nurse|community nurse|newly.?qualified|new grad|nursing assistant|healthcare assistant|midwi)', re.I)
+LEVEL_ADV_B=re.compile(r'(charge nurse|head nurse|sister|clinical nurse specialist|nurse practitioner|nurse educator|nurse manager|team lead|senior nurse|icu|intensive care|theatre|operating room|\ber\b|a&e|emergency|renal|dialysis|oncology|paediatric|pediatric|nicu|cardiac|critical care)', re.I)
+LEVEL_SPEC_B=re.compile(r'(director of nursing|chief nurse|nursing director|director|manager|consultant|head of)', re.I)
+
 
 def level_of(title):
+    """The level a title actually states, or None when it states none.
+
+    This used to label by specialty and default the rest to 'specialist': 'icu', 'oncology' and
+    'cardiac' made a post 'advanced', a bare 'nurse' made it 'entry', and anything unmatched was
+    called 'specialist' with nothing behind it. A 'STAFF NURSE I' at a hospital asking two years and
+    a degree was published as an entry post, which is a claim the title does not make (owner,
+    2026-12-26).
+
+    Now a level is set only when the title carries a marker that settles it, and the honest value
+    for the rest is none. Salary bands keep their own derivation below (level_band) so this
+    correction changes what the feed claims, not what it estimates.
+    """
     t=title or ''
     if LEVEL_SPEC.search(t): return 'specialist'
     if LEVEL_ADV.search(t): return 'advanced'
     if LEVEL_ENTRY.search(t): return 'entry'
+    return None
+
+
+def level_band(title):
+    """The band the salary estimate uses. Unchanged in behaviour: a band is an estimate and is
+    flagged as one, while level_of is a claim about the post and must not be invented."""
+    t=title or ''
+    if LEVEL_SPEC_B.search(t): return 'specialist'
+    if LEVEL_ADV_B.search(t): return 'advanced'
+    if LEVEL_ENTRY_B.search(t): return 'entry'
     return 'specialist'
 
 PERIODS=[('hour',('per hour','/hour','hourly','an hour','p.h')),('month',('per month','/month','monthly','a month','p.m')),('year',('per annum','per year','/year','annually','a year','p.a'))]
@@ -2672,11 +2703,11 @@ def emit(rows,probe=False):
         stated={}
         for r in rows:
             sal=r.get('salary')
-            if sal: stated.setdefault((r['country'],level_of(r.get('title'))),[]).append(sal)
+            if sal: stated.setdefault((r['country'],level_band(r.get('title'))),[]).append(sal)
         def salary_for(r):
             sal=r.get('salary')
             if sal: return sal
-            lvl=level_of(r.get('title'))
+            lvl=level_band(r.get('title'))
             occ=occupation_of(r.get('title'))
             if r['country']=='US':
                 u=US_OCC.get(occ)
@@ -2790,7 +2821,7 @@ def emit(rows,probe=False):
             if r['country']!='US': continue
             sal=r.get('salary')
             if not sal: continue
-            occ=occupation_of(r['title']); lvl=level_of(r['title'])
+            occ=occupation_of(r['title']); lvl=level_band(r['title'])
             rn_med=US_OCC['RN']['advanced'][0]
             if occ in ('NA','LPN','LEAD','OTHER') and (sal.get('max') or 0)>rn_med and occ!='LEAD':
                 viol.append(('above-RN-median',occ,lvl,r['title'][:60],sal))
