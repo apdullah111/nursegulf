@@ -1313,6 +1313,19 @@ for f in /downloads/nightly/check-hosts-agree.sh /downloads/nightly/deploy-rsync
   fi
 done
 
+# THE LIVE PATTERN LIST AND THE COMMITTED ONE ARE THE SAME FILE, AND NOTHING COMPARED THEM (26 December
+# 2026). The loop above records deploy-excludes.txt as live-only machinery, but it has a committed copy
+# at deploy/pipeline/deploy-excludes.txt, and on 26 December the two had drifted: the live list carried a
+# cv/req-*.json rule the committed copy had never heard of, so a pipeline rebuilt from source would have
+# started carrying the build's own cv requirement sets over the ones the rebuild workflow writes. Two
+# files that are supposed to be one file, with no reader that would notice - the collector-state shape.
+# Runs before the rsync, so the refusal costs nothing, and exit 2 (a list that cannot be read) stops too:
+# a missing file is not agreement.
+if ! node "${SRC_TREE:-/downloads/pub}/scripts/check-excludes-agree.mjs"; then
+  echo "STOPPED: the live pattern list and the committed one disagree, or one of them cannot be read. Nothing committed, nothing pushed." >&2
+  exit 1
+fi
+
 bash /downloads/nightly/deploy-rsync.sh "$DIST" "$TREE"
 status=$?
 if [ "$status" -ne 0 ]; then
