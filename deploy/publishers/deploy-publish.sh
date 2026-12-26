@@ -1582,7 +1582,22 @@ refuse_collector_revert() {
     exit 1
   fi
   bad=""
+  # THE DIST PRODUCING A FILE IS NOT PERMISSION TO WRITE IT. The exemption below is right for a page the
+  # build renders and wrong for anything a collector owns, and documents/manifest.json is both: the build
+  # emits a copy, so it was exempt, and that is exactly how a publish reverted the collector for as long
+  # as this has been true. These paths are never exempt.
+  never_exempt=" documents/manifest.json "
   for f in $(git diff --cached --name-only); do
+    case "$never_exempt" in
+      *" $f "*)
+        main_blob=$(git rev-parse -q --verify "$MAIN_SHA:$f" 2>/dev/null || true)
+        staged_blob=$(git rev-parse -q --verify ":$f" 2>/dev/null || true)
+        if [ -n "$main_blob" ] && [ -n "$staged_blob" ] && [ "$main_blob" != "$staged_blob" ]; then
+          bad="$bad $f"
+        fi
+        continue
+        ;;
+    esac
     for d in $protect_dirs; do
       case "$f" in
         $d)
@@ -1636,6 +1651,24 @@ done
 # named were already being served: both of 26 December's successes passed the wait on try 1, against the
 # entry the site was already serving. The 25 December rewrite removed this phase and left its waits
 # behind. The waits are right; they need the push they describe to exist.
+# ---- A COLLECTOR'S FILE IS NOT THE BUILD'S TO WRITE (27 December 2026) ----------------------------
+# The rsync above lays the build over this tree, and the build's copy of a collector-owned path is a
+# BUILD-TIME SNAPSHOT: dist/documents/manifest.json carries the probe_at main had when the build ran.
+# The carry before the build takes main's copy, and the rsync then puts the older one back - so every
+# publish's assets commit wrote a five-hour-old manifest over the documents collector's current one.
+# Main's own history shows it plainly: the collector wrote probe_at 20:29:54 at 20:29:55 on 26 December
+# and the next assets commit at 22:30 put 14:55:02 back. refuse_collector_revert cannot see it, because
+# that guard exempts any path the dist produces and the dist produces this one.
+# So the collector's paths are re-read from main HERE, after the rsync and before anything is staged,
+# which is the only point where the tree's copy can be made to be main's copy rather than the build's.
+_carry_ref=${MAIN_SHA:-refs/remotes/pubcheck/main}
+if ! bash /downloads/carry-collector-owned.sh "$PWD" "$_carry_ref" >> "$LOG" 2>&1; then
+  echo "STOPPED: the collector-owned carry before the assets commit could not resolve a required path, so this commit could revert a collector; see $LOG" >&2
+  exit 1
+fi
+grep -E '^carry:' "$LOG" | tail -1
+grep -E '^  [a-z].*: ' "$LOG" | tail -8
+
 git add -A
 git reset -q -- '*.html' || true
 if git diff --cached --quiet; then
