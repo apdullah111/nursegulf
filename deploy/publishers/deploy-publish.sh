@@ -155,6 +155,77 @@ if [ "${1:-}" = "--self-test-reconcile" ]; then
   [ "$_st_fail" -eq 0 ] && echo "reconcile self-test: PASS" || echo "reconcile self-test: FAIL"
   exit "$_st_fail"
 fi
+
+# ---- IS MAIN HALF-PUBLISHED? (26 December 2026) ------------------------------------------------
+# The two-phase publish pushes assets, then waits for the entry to answer, then pushes the HTML that
+# names it. When the second push is refused, main keeps the assets commit with no pages commit on top:
+# build-id.json names one entry asset and index.html names the previous generation's. That state cost
+# two hours of github.io skew on 26 December before a guardian instrument found it by hand, so the
+# publisher now looks for it itself - before a publish, and again after any refused or failed one - and
+# names the pair rather than leaving it to be discovered. "Rare" is not the same as "detected".
+# Returns 0 when main IS half-published, 1 when it is whole, 2 when it could not be read.
+report_half_published() {
+  local tip entry html_entry assets
+  if ! git fetch -q "$URL" main 2>/dev/null; then
+    echo "HALF-PUBLISHED: could not re-read main, so whether it is half-published cannot be answered. Nothing claimed." >&2
+    return 2
+  fi
+  tip=$(git rev-parse FETCH_HEAD 2>/dev/null) || return 2
+  entry=$(git show "$tip:build-id.json" 2>/dev/null | python3 -c 'import json,sys
+try:
+    print(json.load(sys.stdin).get("entry_name",""))
+except Exception:
+    print("")' 2>/dev/null)
+  html_entry=$(git show "$tip:index.html" 2>/dev/null | grep -oE 'assets/index-[A-Za-z0-9_-]+\.js' | head -1)
+  if [ -z "$entry" ]; then
+    echo "HALF-PUBLISHED: main at ${tip:0:9} carries no build-id.json entry to compare with its HTML, so this cannot be answered. Nothing claimed." >&2
+    return 2
+  fi
+  if [ "$entry" = "$html_entry" ]; then return 1; fi
+  assets=$(git log --format='%h %s' -n 12 "$tip" 2>/dev/null | grep -F '(assets)' | head -1)
+  echo "HALF-PUBLISHED: main at ${tip:0:9} is serving a build-id that names $entry while its index.html names ${html_entry:-no entry asset at all}" >&2
+  [ -n "$assets" ] && echo "  the assets commit with no pages commit on top of it: $assets" >&2
+  echo "  The next publish resolves this by pushing the missing pages commit; nothing is lost, and the old" >&2
+  echo "  assets stay in the tree so old HTML keeps working until then." >&2
+  return 0
+}
+
+# Both answers, on a scratch repo with a real remote, because a detector that has only ever said "whole"
+# is indistinguishable from one that cannot see. The mismatched pair is the shape 26 December produced.
+if [ "${1:-}" = "--self-test-half-published" ]; then
+  _st_fail=0
+  _tmp=$(mktemp -d); _remote="$_tmp/remote.git"; _work="$_tmp/work"
+  git init -q --bare "$_remote"
+  git init -q "$_work"; cd "$_work" || exit 1
+  git config user.email t@t; git config user.name t
+  printf '{"entry_name":"assets/index-aaa.js"}\n' > build-id.json
+  printf '<script type="module" src="/nursegulf/assets/index-aaa.js"></script>\n' > index.html
+  git add -A >/dev/null; git commit -qm whole; git remote add origin "$_remote"; git push -q origin HEAD:main
+  URL="$_remote"
+  if report_half_published >/dev/null 2>&1; then
+    echo "FAIL: a whole main was reported half-published"; _st_fail=1
+  else
+    echo "ok    a whole main is not reported as half-published"
+  fi
+  printf '{"entry_name":"assets/index-bbb.js"}\n' > build-id.json
+  git add -A >/dev/null; git commit -qm "assets only"; git push -q origin HEAD:main
+  if report_half_published >/dev/null 2>&1; then
+    echo "ok    an assets commit with no pages commit on top is reported half-published"
+  else
+    echo "FAIL: the half-published state was not detected"; _st_fail=1
+  fi
+  printf '<script type="module" src="/nursegulf/assets/index-bbb.js"></script>\n' > index.html
+  git add -A >/dev/null; git commit -qm pages; git push -q origin HEAD:main
+  if report_half_published >/dev/null 2>&1; then
+    echo "FAIL: the pages commit did not clear the half-published state"; _st_fail=1
+  else
+    echo "ok    pushing the missing pages commit clears it"
+  fi
+  cd / && rm -rf "$_tmp"
+  [ "$_st_fail" -eq 0 ] && echo "half-published self-test: PASS" || echo "half-published self-test: FAIL"
+  exit "$_st_fail"
+fi
+
 DIST=${1:?dist dir}; TREE=${2:?tree dir}; MSG=${3:?commit message}
 
 # THE SOURCE TREE, resolved once at the top and used by both the carry block below and the tell gate
@@ -1295,6 +1366,10 @@ if [ -z "$MAIN_SHA" ]; then
   MAIN_SHA=$(git rev-parse -q --verify refs/remotes/origin/main 2>/dev/null || git rev-parse -q --verify origin/main 2>/dev/null || true)
   [ -n "$MAIN_SHA" ] && echo "== main read from the local tracking ref: the remote did not answer, so this baseline is as fresh as the last fetch" >&2
 fi
+# BEFORE ANYTHING ELSE: is main already half-published? A run that publishes on top of a known
+# half-state without saying so leaves the reader-facing symptom for someone else to find, which is how
+# the 26 December skew survived two hours. This reports and continues - resolving it IS the publish.
+report_half_published || true
 if [ -z "$MAIN_SHA" ]; then
   echo "STOPPED: cannot resolve main, so this publish cannot tell a collector-owned path it would revert from one it would write. Nothing committed, nothing pushed." >&2
   exit 1
@@ -1374,7 +1449,7 @@ else
     echo "STOPPED: the assets commit failed. Nothing pushed." >&2
     exit 1
   fi
-  push_main assets || { echo "STOPPED: the assets push failed." >&2; exit 1; }
+  push_main assets || { echo "STOPPED: the assets push failed." >&2; report_half_published || true; exit 1; }
 fi
 
 # What main serves now, and what this build would replace it with. Both are read here, before any
@@ -1504,7 +1579,7 @@ else
     echo "STOPPED: the pages commit failed. Nothing pushed." >&2
     exit "$commit_status"
   fi
-  push_main pages || { echo "STOPPED: the pages push failed." >&2; exit 1; }
+  push_main pages || { echo "STOPPED: the pages push failed." >&2; report_half_published || true; exit 1; }
   # <<< github-io-build-commit
   # pages.dev's build-id names the cf-root commit Cloudflare built; github.io's named nothing, so the
   # host Abdullah shares could not say which build it serves. That stopped being a record nicety on
