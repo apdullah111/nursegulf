@@ -32,8 +32,9 @@
      node scripts/audit-served.mjs --dir /path/to/main-checkout
      node scripts/audit-served.mjs --dir . --json
 */
-import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join, extname, dirname } from 'node:path';
+import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 
 const args = process.argv.slice(2);
@@ -281,7 +282,46 @@ for (const f of files) {
 
 /* The forms page's dates are its product: every document it shows must still have its
    mirrored file, and the manifest must be dated from a real probe, not from an emit. */
-const manPath = join(ROOT, 'forms/manifest.json');
+/* THE COLLECTOR'S TWO FILES ARE NOT IN THIS TREE, AND THAT IS THE DESIGN (26 December 2026).
+   forms/manifest.json and forms/state.json are collector state: both are gitignored on main and
+   both are refused there by two separate guards, because main is what github.io serves and these are
+   working records, not pages. The manifest is carried to cf-root's public/forms/ and the state to
+   cf-root's forms/ (deploy/build-inputs.json names both, branches source and cf-root). This audit
+   runs on the deployed tree, so it fetches them from the side that carries them. Before this the
+   manifest was simply absent here and the whole per-document family reported "DID NOT RUN" on every
+   publish - a check that could not look, reporting itself as a pass.
+   A failed fetch is a refusal: the audit needs to see these files, and "could not look" is not a
+   verdict. The state is read from cf-root's ROOT path, never from public/: it is carried so the audit
+   and the build can read it, not so a reader can. */
+const fetchFromCfRoot = (rel, servePath) => {
+  const routes = [
+    ['origin/cf-root in this tree', () => execFileSync('git', ['-C', ROOT, 'show', `origin/cf-root:${rel}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })],
+    ['https://raw.githubusercontent.com/apdullah111/nursegulf/cf-root', () => execFileSync('curl', ['-fsS', '--max-time', '20', `https://raw.githubusercontent.com/apdullah111/nursegulf/cf-root/${rel}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })],
+    ['https://nursegulf.pages.dev', () => execFileSync('curl', ['-fsS', '--max-time', '20', `https://nursegulf.pages.dev/${servePath}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })],
+  ];
+  const tried = [];
+  for (const [from, run] of routes) {
+    try {
+      const text = run();
+      JSON.parse(text);
+      const tmp = join(os.tmpdir(), `audit-${rel.replace(/[^a-z0-9]+/gi, '-')}-${process.pid}.json`);
+      writeFileSync(tmp, text);
+      return { path: tmp, from, tried };
+    } catch (e) { tried.push(from); }
+  }
+  return { path: null, from: '', tried };
+};
+
+let manPath = join(ROOT, 'forms/manifest.json');
+let manFrom = existsSync(manPath) ? 'this tree' : '';
+if (!manFrom) {
+  const r = fetchFromCfRoot('public/forms/manifest.json', 'forms/manifest.json');
+  if (r.path) { manPath = r.path; manFrom = r.from; }
+  else {
+    hardFail('the forms manifest could not be read from the side that carries it, so the per-document mirror checks could not run',
+      `tried ${r.tried.join('; ')} and this tree has none. A check that could not look is not a pass.`);
+  }
+}
 if (!existsSync(manPath)) {
   /* A CHECK THAT DID NOT RUN IS NOT A CHECK THAT PASSED. The manifest is the sweep's diff base and
      lives in the actions cache now, so a cold cache means this tree has none - and until 22 December
@@ -294,7 +334,16 @@ if (!existsSync(manPath)) {
 }
 if (existsSync(manPath)) {
   const man = JSON.parse(readFileSync(manPath, 'utf8'));
-  const statePath = join(ROOT, 'forms/state.json');
+  let statePath = join(ROOT, 'forms/state.json');
+  let stateFrom = existsSync(statePath) ? 'this tree' : '';
+  if (!stateFrom) {
+    const r = fetchFromCfRoot('forms/state.json', 'forms/state.json');
+    if (r.path) { statePath = r.path; stateFrom = r.from; }
+    else {
+      hardFail('the forms state could not be read from the side that carries it, so the manifest cannot be dated',
+        `tried ${r.tried.join('; ')} and this tree has none. A check that could not look is not a pass.`);
+    }
+  }
   const state = existsSync(statePath) ? JSON.parse(readFileSync(statePath, 'utf8')) : { documents: {} };
   const docs = man.documents || [];
   /* The page is what a candidate clicks, so the page is what decides whether this deploy goes
