@@ -15,14 +15,57 @@
  *   node scripts/check-bank-fields.mjs                 check
  *   node scripts/check-bank-fields.mjs --record        re-record the baseline after a deliberate change
  *   node scripts/check-bank-fields.mjs --bank <path> --base <path>    check some other pair of files
+ *   node scripts/check-bank-fields.mjs --self-test     prove the check can fail
  */
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 const bankPath = opt('--bank', 'public/interview/bank.json');
 const basePath = opt('--base', 'scripts/bank-fields-baseline.json');
 const record = args.includes('--record');
+
+// THE SELF-TEST (main, 26 December 2026). A gate that cannot be made to fail is not a test, so this
+// plants each defect the check exists for and requires the check to name it: a collection that lost a
+// field, a collection that is gone from the bank, and a control that must pass. It runs the real CLI
+// against real files in a temp directory rather than calling a helper, because the failure it has to
+// prove is the one a caller sees - the exit code and the sentence.
+function selfTest() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bank-fields-'));
+  const base = path.join(dir, 'baseline.json');
+  fs.writeFileSync(base, JSON.stringify({ a: ['finding', 'id', 'title'] }, null, 1));
+  const write = (name, collections) => {
+    const p = path.join(dir, name);
+    fs.writeFileSync(p, JSON.stringify({ collections }, null, 1));
+    return p;
+  };
+  const run = (bankPath) => spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--bank', bankPath, '--base', base], { encoding: 'utf8' });
+  const cases = [
+    ['a lost field fails and names it', write('lost.json', [{ id: 'a', title: 't' }]), 1, 'a: lost finding'],
+    ['a collection gone fails and names it', write('gone.json', [{ id: 'b', x: 1 }]), 1, 'a: the collection is gone'],
+    ['a gained field and a new collection pass', write('gained.json', [{ id: 'a', finding: 1, title: 't', notes: 2 }, { id: 'b', x: 1 }]), 0, '0 lost'],
+  ];
+  const bad = [];
+  for (const [name, p, wantCode, wantText] of cases) {
+    const r = run(p);
+    const out = (r.stdout || '') + (r.stderr || '');
+    if (r.status !== wantCode) bad.push(`${name}: expected exit ${wantCode}, got ${r.status} - ${out.trim().split('\n')[0]}`);
+    else if (!out.includes(wantText)) bad.push(`${name}: expected "${wantText}" in the output, got "${out.trim().split('\n')[0]}"`);
+  }
+  fs.rmSync(dir, { recursive: true, force: true });
+  if (bad.length) {
+    console.error('bank-fields: SELF-TEST FAILED - the check does not do what it claims');
+    for (const b of bad) console.error('  ' + b);
+    process.exit(2);
+  }
+  console.log(`bank-fields: self-test passes - ${cases.length} case(s), a planted field loss, a planted lost collection and a control`);
+  process.exit(0);
+}
+if (args.includes('--self-test')) selfTest();
 
 const read = (p, what) => {
   try {
