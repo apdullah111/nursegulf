@@ -530,6 +530,15 @@ if (baselinePath) {
       aggregates: Object.fromEntries(
         aggRows.map((r) => [r.key, { n: r.share.n, flat: r.share.flat, random: r.share.random, earliest: r.share.earliest }])
       ),
+      // REVIEW OF f8c567611: every rank is recorded, not only the second-longest. The verdict below
+      // judges the worst of the four, and a ratchet that records one rank cannot fail a rise in
+      // another - which is how the tell moved from first place to second in the first place.
+      ranks: Object.fromEntries(
+        aggRows.map((r) => {
+          const [name, worst] = worstRankOf(r.rank);
+          return [r.key, { n: r.rank.n, tied: r.rank.tied, tiedKeyLongest: r.rank.tiedKeyLongest, share: r.rank.share, worst, worstRank: name }];
+        })
+      ),
     };
     fs.writeFileSync(baselinePath, JSON.stringify(out, null, 2) + '\n');
     if (!quiet) console.log(`baseline written: ${baselinePath} (${order.length} sections, ${totals.failing} failing)`);
@@ -602,6 +611,18 @@ if (baselinePath) {
 const aggBreaches = [];
 const aggDebt = [];
 const pct = (x) => `${(x * 100).toFixed(1)}%`;
+// REVIEW OF f8c567611. That commit judges ONE rank, the second-longest, and prints the other three.
+// A population can pass it with the key third in half its items, and one does: on 26 Dec 2026
+// gulf|community_health reads second 10.4%, third 50.0%, shortest 31.3% - the line says "ok" while a
+// candidate who always takes the third-longest answers half that section. That is the same blindness
+// the commit was written to fix, one rank further down, so the verdict is the worst of the four ranks
+// and the ratchet records all four. The second-longest line stays, because it is the cue that was
+// missed and a reader should see it named.
+const RANK_NAMES = ['longest', 'second', 'third', 'shortest'];
+const worstRankOf = (rank) => {
+  const entries = RANK_NAMES.map((name) => [name, rank.share[name]]);
+  return entries.reduce((a, b) => (b[1] > a[1] ? b : a));
+};
 for (const { key, share, verdict } of aggRows) {
   if (!verdict.over) continue;
   const what = `${key}: picking the longest option scores ${pct(share.worst)} on ${share.n} items (ceiling ${pct(aggregateCeiling)}, chance ${pct(verdict.chance)})`;
@@ -649,6 +670,32 @@ for (const { key, rank, second } of aggRows) {
     aggBreaches.push(`${what}, up from ${pct(recorded)} in the baseline. The content pass may not make the cue easier.`);
   } else {
     aggDebt.push(`${what} - at or below the ${pct(recorded)} recorded in the baseline, so debt and not a failure`);
+  }
+}
+
+// EVERY RANK, NOT ONLY THE SECOND. See the note on worstRankOf: a population that is fine on
+// second-longest can be answerable one rank further down, and the section that does it today is named
+// there. Same treatment as the limb above - hard mode fails a population over the ceiling, ratchet
+// mode fails one that rose above the recorded distribution - so a batch cannot pass by moving mass
+// from second to third, which is precisely how mass moved from first to second.
+for (const { key, rank, second } of aggRows) {
+  if (!rank.n || !second.judges) continue;
+  const [name, worst] = worstRankOf(rank);
+  if (worst <= secondCeiling) continue;
+  const what = `${key}: the key is the ${name} option in ${pct(worst)} of ${rank.n} items with four different lengths (longest ${pct(rank.share.longest)}, second ${pct(rank.share.second)}, third ${pct(rank.share.third)}, shortest ${pct(rank.share.shortest)}; ceiling ${pct(secondCeiling)}, chance 25.0%)`;
+  if (aggregateMode === 'hard') {
+    aggBreaches.push(what);
+    continue;
+  }
+  const rec = baseline?.ranks?.[key];
+  if (!rec || !Number.isFinite(rec.worst)) {
+    aggDebt.push(`${what} - the baseline records no rank distribution for this population, so it is carried as debt until the next --write-baseline records it`);
+    continue;
+  }
+  if (worst > rec.worst + 1e-9) {
+    aggBreaches.push(`${what}, up from ${pct(rec.worst)} at rank ${rec.worstRank} in the baseline. The content pass may not move mass into a rank, whatever it does to the one it was measuring.`);
+  } else {
+    aggDebt.push(`${what} - at or below the ${pct(rec.worst)} recorded in the baseline, so debt and not a failure`);
   }
 }
 
@@ -712,7 +759,7 @@ if (!asJson && !quiet) {
     const carriedSecond = aggregateMode === 'ratchet' && aggDebt.some((d) => d.startsWith(`${key}:`));
     const tag = !second.judges ? `reported, not judged (n<${aggregateMinPopulation})` : second.fails ? (carriedSecond ? 'over ceiling, carried as debt' : 'FAIL') : 'ok';
     console.log(
-      `  ${key.padEnd(34)} n=${String(rank.n).padStart(5)}  longest ${pct(rank.share.longest).padStart(6)}  second ${pct(rank.share.second).padStart(6)}  third ${pct(rank.share.third).padStart(6)}  shortest ${pct(rank.share.shortest).padStart(6)}  ${rank.tied ? `${rank.tied} tied set aside  ` : ''}${tag}`
+      `  ${key.padEnd(34)} n=${String(rank.n).padStart(5)}  longest ${pct(rank.share.longest).padStart(6)}  second ${pct(rank.share.second).padStart(6)}  third ${pct(rank.share.third).padStart(6)}  shortest ${pct(rank.share.shortest).padStart(6)}  ${rank.tied ? `${rank.tied} tied set aside (${rank.tiedKey} with the key tied, ${pct(rank.tiedKeyLongest / rank.tiedKey)} of those in the longest-tied group)  ` : ''}${tag}`
     );
   }
   for (const d of aggDebt) console.log(`  debt: ${d}`);
@@ -740,6 +787,15 @@ if (!asJson && !quiet) {
     const share = (x) => `${((100 * x) / (n || 1)).toFixed(1)}%`;
     console.log(`\nSPREAD - characters in the longest option minus the shortest, options as served with leading and trailing whitespace stripped, over every four-option single-key item (n=${n}):`);
     console.log(`  spread >= 16  ${ge16} (${share(ge16)})   spread > 7  ${gt7} (${share(gt7)})`);
+  }
+
+  // The worst rank, where it is not the second-longest: without this line a population that reads ok
+  // on second-longest and 50% on third looks clean on the only line a reader scans.
+  for (const { key, rank, second } of aggRows) {
+    if (!rank.n || !second.judges) continue;
+    const [name, worst] = worstRankOf(rank);
+    if (name === 'second' || worst <= secondCeiling) continue;
+    console.log(`  ${key.padEnd(34)} worst rank is ${name} at ${pct(worst)} - over the ceiling, and the second-longest column above does not show it`);
   }
 }
 
@@ -774,7 +830,7 @@ if (ratchetUnenforced) {
   process.exit(RATCHET_NOT_ENFORCED);
 }
 if (!asJson && !quiet) console.log(baseline && debt.length
-  ? `OK: no section carries the length cue above its recorded count, and no population is over the aggregate ceiling beyond what the baseline records.${aggDebt.length ? ` ${aggDebt.length} population(s) are over the ceiling and carried as debt, printed above.` : ''}`
+  ? `OK: no section carries the length cue above its recorded count, and no population is over the length-rank ceiling beyond what the baseline records. That is a statement about the worst of the four ranks and about the baseline, not about the longest-pick statistic, which on its own was blind to a key sitting one rank down and read low while the bank was 58% second-longest.${aggDebt.length ? ` ${aggDebt.length} population(s) are over the ceiling and carried as debt, printed above.` : ''}`
   : aggDebt.length
-    ? `\nOK: no section carries the length cue above the limit. ${aggDebt.length} population(s) are over the aggregate ceiling and carried as debt, printed above: the build fails if any of them gets worse, not while it stays where it is.`
-    : '\nOK: no section carries the length cue above the limit, and no population can be answered by picking the longest option.');
+    ? `\nOK: no section carries the length cue above the limit. ${aggDebt.length} population(s) are over the length-rank ceiling and carried as debt, printed above: the build fails if any of them gets worse, not while it stays where it is. This is not a statement that the bank is clean of length cues.`
+    : '\nOK: no section carries the length cue above the limit, and no population can be answered by always picking the same length rank - the longest, the second, the third or the shortest.');
