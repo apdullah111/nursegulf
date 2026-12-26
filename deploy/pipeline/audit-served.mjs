@@ -137,6 +137,22 @@ if (orphans.length) {
   );
 }
 
+/* The repository records why each unlisted page is unlisted, in scripts/routes.mjs, and the
+   sitemap step writes that list beside the sitemap as public/sitemap-excluded.json. Read it: this
+   audit runs on the deployed tree, which has no scripts/, and without the list it can only guess -
+   which is how it spent weeks calling eleven deliberately-unlisted pages a fault. */
+const exclPath = join(ROOT, 'sitemap-excluded.json');
+let excluded = null;
+if (!existsSync(exclPath)) {
+  hardFail('the tree does not say which pages are excluded from the sitemap, so an unlisted page cannot be judged',
+    `${exclPath} is absent. A page that is unlisted and unjudged is not a pass.`);
+} else {
+  try { excluded = new Map(JSON.parse(readFileSync(exclPath, 'utf8')).map((e) => [e.path, e.reason])); }
+  catch (e) { hardFail('sitemap-excluded.json could not be parsed, so an unlisted page cannot be judged', String(e)); }
+}
+
+const noCanonNoindex = [], noCanonRecorded = [];
+
 /* ------------------------------------------------------------------- canonicals */
 
 const titles = new Map();
@@ -154,14 +170,26 @@ for (const p of pages) {
     /* Two pages sharing a title is only a defect if neither says which is canonical. */
     const canon = (h) => (h.match(/<link rel="canonical" href="([^"]+)"/) || [, ''])[1];
     if (canon(html) === canon(read(other))) softNote('two pages share a title and a canonical', `${p} and ${other}: "${title}"`);
-    else softNote('two pages share a title', `${p} and ${other}: "${title}"`);
+    else hardFail('two pages share a title and point at different canonicals, so one title is claimed by two pages', `${p} and ${other}: "${title}"`);
   } else titles.set(title, p);
 
   if (p === '404.html') continue;
   const canon = (html.match(/<link rel="canonical" href="([^"]+)"/) || [, ''])[1];
   /* A standalone page (the privacy note) is reachable on its own and has no twin; a
      missing canonical there is a gap to close, not a lie. */
-  if (!canon) { softNote('page has no canonical', p); continue; }
+  if (!canon) {
+    /* A MISSING CANONICAL IS A FAULT ONLY WHERE IT COSTS SOMETHING. A page that says noindex is not
+       competing with anything, and a file the sitemap's exclusion list records (the Search Console
+       verification file, the 404 document) is not a page at all. Everything else that is indexable
+       and names no canonical form can be indexed under two addresses, which is the one thing in this
+       family that actively misleads a search engine. */
+    const noidx = /<meta[^>]+name=["']robots["'][^>]*noindex/i.test(html);
+    const key = p.endsWith('/index.html') ? p.slice(0, -'/index.html'.length) : p;
+    if (noidx) { noCanonNoindex.push(p); continue; }
+    if (excluded && excluded.has(key)) { noCanonRecorded.push(p); continue; }
+    hardFail('page is indexable, names no canonical, and nothing records why', p);
+    continue;
+  }
   const own = canon.replace(/^https?:\/\/[^/]+/, '');
   const expected = BASE + (urlOf(p) === '/' ? '' : urlOf(p).slice(1));
   if (own !== expected) {
@@ -208,19 +236,6 @@ else {
      What IS a fault is an indexable page, canonical to itself, that no sitemap names: a reader can
      reach it and no search engine is ever told it exists. That set is empty today, so it can stop a
      publish without stopping the site. */
-  /* The repository records why each unlisted page is unlisted, in scripts/routes.mjs, and the
-     sitemap step writes that list beside the sitemap as public/sitemap-excluded.json. Read it: this
-     audit runs on the deployed tree, which has no scripts/, and without the list it can only guess -
-     which is how it spent weeks calling eleven deliberately-unlisted pages a fault. */
-  const exclPath = join(ROOT, 'sitemap-excluded.json');
-  let excluded = null;
-  if (!existsSync(exclPath)) {
-    hardFail('the tree does not say which pages are excluded from the sitemap, so an unlisted page cannot be judged',
-      `${exclPath} is absent. A page that is unlisted and unjudged is not a pass.`);
-  } else {
-    try { excluded = new Map(JSON.parse(readFileSync(exclPath, 'utf8')).map((e) => [e.path, e.reason])); }
-    catch (e) { hardFail('sitemap-excluded.json could not be parsed, so an unlisted page cannot be judged', String(e)); }
-  }
   const pageFile = (p) => (p === '/' ? 'index.html' : p.endsWith('.html') ? p : join(p, 'index.html'));
   const genuine = [], byNoindex = [], byAlias = [], unreadable = [];
   for (const p of unlisted) {
