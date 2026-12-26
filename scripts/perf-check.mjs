@@ -33,6 +33,14 @@
  * anything before the handoff will not move it. Report the handoff and what paints behind it; do not
  * buy a number by weakening the intro.
  *
+ * TWO LOADS, ONE INSTRUMENT EACH (26 December 2026). The timed pass used to carry CSS rule-usage
+ * tracking on the same page it timed, and on /credits/ that cost 2,435 ms of splash time by itself:
+ * 7,556 ms with coverage against 5,121 ms without, same binary, same profile, minutes apart. A harness
+ * that slows the page while timing it reports a browser no reader has used. Timings now come from a
+ * plain load; the rule-usage figures come from a SECOND load of the same URL whose timings are thrown
+ * away. The coverage pass is kept, not dropped: a measurement removed to make a number look better is
+ * worse than an inflated one.
+ *
  * Usage: node perf-check.mjs <url> [<url> ...]
  *
  * For each URL it reports: LCP, long tasks (count, total, worst), DCL and load, the splash's lifetime
@@ -53,7 +61,8 @@ const browser = await puppeteer.launch({
 });
 
 const results = [];
-for (const url of urls) {
+
+async function timedPass(url) {
   const page = await browser.newPage();
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await page.setUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1');
@@ -65,9 +74,6 @@ for (const url of urls) {
     offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8,
   });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  await cdp.send('DOM.enable');
-  await cdp.send('CSS.enable');
-  await cdp.send('CSS.startRuleUsageTracking');
 
   await page.evaluateOnNewDocument(() => {
     window.__perf = { lcp: 0, lcpEl: '', lcpPage: 0, lcpPageEl: '', lcpEntries: 0, fcp: null, longTasks: [], splashSeen: null, splashGone: null, readable: null };
@@ -142,6 +148,29 @@ for (const url of urls) {
     };
   });
 
+  await page.close();
+  return facts;
+}
+
+/* The coverage pass: the same URL, a second load, rule-usage tracking on, and no timing reported from
+   it. It answers one question - how much of the parsed CSS the page actually used - and its cost must
+   never reach the numbers above. */
+async function coveragePass(url) {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await page.setUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1');
+  const cdp = await page.target().createCDPSession();
+  await cdp.send('Network.enable');
+  await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+  await cdp.send('Network.emulateNetworkConditions', {
+    offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8,
+  });
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await cdp.send('DOM.enable');
+  await cdp.send('CSS.enable');
+  await cdp.send('CSS.startRuleUsageTracking');
+  await page.goto(url, { waitUntil: 'load', timeout: 60000 }).catch((e) => console.error('coverage goto', url, e.message));
+  await new Promise((r) => setTimeout(r, 3000));
   const coverage = await cdp.send('CSS.stopRuleUsageTracking').catch(() => null);
   let cssUsed = null, cssTotal = null;
   if (coverage && coverage.ruleUsage) {
@@ -157,8 +186,15 @@ for (const url of urls) {
     for (const v of byStyle.values()) { used += v.used; total += v.total; }
     cssUsed = used; cssTotal = total;
   }
-  results.push({ url, elapsed: Date.now() - started, ...facts, cssUsedBytes: cssUsed, cssTotalBytes: cssTotal });
   await page.close();
+  return { cssUsedBytes: cssUsed, cssTotalBytes: cssTotal };
+}
+
+for (const url of urls) {
+  const started = Date.now();
+  const facts = await timedPass(url);
+  const cov = await coveragePass(url);
+  results.push({ url, elapsed: Date.now() - started, ...facts, ...cov });
 }
 await browser.close();
 
@@ -183,15 +219,19 @@ for (const r of results) {
       : `first-contentful-paint did happen (${r.fcp} ms) but no largest-contentful-paint candidate was ever emitted`;
     console.log(`  LCP NOT-RUN - no largest-contentful-paint entry was recorded at all: ${why}. Neither the page-only nor the splash-inclusive reading exists for this run.`);
   } else {
+    /* AN ENTRY WITH NO ELEMENT IS A PARTIAL READING (26 December 2026). On /credits/ the entry existed
+       at 4,356 ms and carried no element at all, which printed as "(none)" beside a normal-looking
+       number. Say what it is: the time is real, the element behind it is not identified. */
+    const who = (s) => s || 'entry present, element not identified';
     const pageOnly = r.lcpPage > 0
-      ? `LCP page-only ${r.lcpPage} ms (${r.lcpPageEl || 'none'})`
-      : `LCP page-only not applicable - the splash element ${r.lcpEl || '(none)'} was the largest paint from first paint at ${r.lcp} ms, so no page-level candidate ever beat it`;
-    console.log(`  ${pageOnly}   splash-inclusive ${r.lcp} ms (${r.lcpEl || 'none'})`);
+      ? `LCP page-only ${r.lcpPage} ms (${who(r.lcpPageEl)})`
+      : `LCP page-only not applicable - the splash element ${who(r.lcpEl)} was the largest paint from first paint at ${r.lcp} ms, so no page-level candidate ever beat it`;
+    console.log(`  ${pageOnly}   splash-inclusive ${r.lcp} ms (${who(r.lcpEl)})`);
   }
   console.log(`  DCL ${r.dcl} ms   load ${r.load} ms`);
   console.log(`  splash: ${splash}; page content present at ${r.readable === null ? 'not seen' : r.readable + ' ms'}`);
   console.log(`  long tasks: ${lt.length}${lt.length ? `, total ${lt.reduce((a, b) => a + b, 0)} ms, worst ${Math.max(...lt)} ms` : ''}`);
   console.log(`  requests ${r.requests}, transfer ${(r.bytes / 1024).toFixed(0)} KB  [js ${(r.js.bytes / 1024).toFixed(0)} KB in ${r.js.n}, css ${(r.cssBytes / 1024).toFixed(1)} KB in ${r.cssFiles.length}, images ${(r.img.bytes / 1024).toFixed(0)} KB in ${r.img.n}, fonts ${(r.font.bytes / 1024).toFixed(0)} KB in ${r.font.n}]`);
   if (r.cssFiles.length) console.log(`  css files: ${r.cssFiles.map((c) => `${c.name} ${(c.bytes / 1024).toFixed(1)} KB`).join(', ')}`);
-  if (r.cssTotalBytes) console.log(`  css used ${(r.cssUsedBytes / 1024).toFixed(1)} KB of ${(r.cssTotalBytes / 1024).toFixed(1)} KB parsed (${Math.round((r.cssUsedBytes / r.cssTotalBytes) * 100)}%)`);
+  if (r.cssTotalBytes) console.log(`  css used ${(r.cssUsedBytes / 1024).toFixed(1)} KB of ${(r.cssTotalBytes / 1024).toFixed(1)} KB parsed (${Math.round((r.cssUsedBytes / r.cssTotalBytes) * 100)}%) [coverage pass: second load, its timings discarded]`);
 }
