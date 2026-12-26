@@ -1661,14 +1661,20 @@ done
 # that guard exempts any path the dist produces and the dist produces this one.
 # So the collector's paths are re-read from main HERE, after the rsync and before anything is staged,
 # which is the only point where the tree's copy can be made to be main's copy rather than the build's.
-_carry_ref=${MAIN_SHA:-refs/remotes/pubcheck/main}
-_carry_out=$(bash /downloads/carry-collector-owned.sh "$PWD" "$_carry_ref" 2>&1)
-_carry_rc=$?
-printf '%s\n' "$_carry_out" | grep -E '^carry:|^  [a-z]' | tail -10
-if [ "$_carry_rc" -ne 0 ]; then
-  echo "STOPPED: the collector-owned carry before the assets commit could not resolve a required path, so this commit could revert a collector." >&2
-  printf '%s\n' "$_carry_out" | tail -5 >&2
-  exit 1
+# THE ONE PATH THIS PUBLISH CAN REVERT TODAY. documents/manifest.json is collector-owned AND produced by
+# the build, so the rsync lays the build's copy over main's and the assets commit would push it back - the
+# collector's probe_at goes backwards on every publish. Take main's copy here, after the rsync and before
+# anything is staged. The full collector carry runs before the build; it cannot run again at this point
+# (it refuses cv/sets.json on a tree that already tracks main), so this is the narrow repair, and the
+# never-exempt list in refuse_collector_revert is the belt that catches any path this misses.
+if [ -n "${MAIN_SHA:-}" ] && git cat-file -e "$MAIN_SHA:documents/manifest.json" 2>/dev/null; then
+  git show "$MAIN_SHA:documents/manifest.json" > /tmp/collector-manifest.$$ 2>/dev/null
+  if cmp -s /tmp/collector-manifest.$$ documents/manifest.json; then
+    rm -f /tmp/collector-manifest.$$
+  else
+    mv /tmp/collector-manifest.$$ documents/manifest.json
+    echo "== documents/manifest.json: took main's copy before the assets commit (the build's copy is a snapshot)"
+  fi
 fi
 
 git add -A
