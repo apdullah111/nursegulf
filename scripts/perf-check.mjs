@@ -123,7 +123,24 @@ async function timedPass(url) {
     }, skipAt);
   }
   await nav;
-  await new Promise((r) => setTimeout(r, 3000));   // let LCP settle and late work land
+  /* THE SETTLE IS A WINDOW, NOT A CLOCK (26 December 2026). A fixed 3,000 ms after load read the LCP
+     buffer at about 6,150 ms on /credits/ and found no entry, so the instrument printed NOT-RUN - while
+     that page's one entry has a startTime of 2,704 ms. A start time and a DELIVERY time are different
+     things: entries are queued and handed to the observer when the browser next gets a frame, and under
+     4x CPU throttle that lagged the read. So the wait now ends when an entry has actually been
+     delivered (floor 3,000 ms) or at a hard cap (12,000 ms), and the lag at which the first entry was
+     seen is reported beside the number. A NOT-RUN now means "none within the cap", not "none yet". */
+  const SETTLE_FLOOR = Number(process.env.SETTLE_FLOOR_MS || 3000);
+  const SETTLE_CAP = Number(process.env.SETTLE_CAP_MS || 12000);
+  let lcpSeenAt = null;
+  for (;;) {
+    await new Promise((r) => setTimeout(r, 250));
+    const waited = Date.now() - started;
+    const n = await page.evaluate(() => (window.__perf ? window.__perf.lcpEntries : 0)).catch(() => 0);
+    if (n > 0 && lcpSeenAt === null) lcpSeenAt = waited;
+    if (lcpSeenAt !== null && waited >= SETTLE_FLOOR) break;
+    if (waited >= SETTLE_CAP) break;
+  }
 
   const facts = await page.evaluate(() => {
     const nav = performance.getEntriesByType('navigation')[0] || {};
@@ -149,7 +166,7 @@ async function timedPass(url) {
   });
 
   await page.close();
-  return facts;
+  return { ...facts, lcpSeenAt, settleCapMs: SETTLE_CAP };
 }
 
 /* The coverage pass: the same URL, a second load, rule-usage tracking on, and no timing reported from
@@ -217,7 +234,7 @@ for (const r of results) {
     const why = r.fcp === null
       ? 'the browser produced no first-contentful-paint either, so nothing contentful was painted in this run'
       : `first-contentful-paint did happen (${r.fcp} ms) but no largest-contentful-paint candidate was ever emitted`;
-    console.log(`  LCP NOT-RUN - no largest-contentful-paint entry was recorded at all: ${why}. Neither the page-only nor the splash-inclusive reading exists for this run.`);
+    console.log(`  LCP NOT-RUN - no largest-contentful-paint entry was recorded within the ${r.settleCapMs || 12000} ms observation window: ${why}. Neither the page-only nor the splash-inclusive reading exists for this run.`);
   } else {
     /* AN ENTRY WITH NO ELEMENT IS A PARTIAL READING (26 December 2026). On /credits/ the entry existed
        at 4,356 ms and carried no element at all, which printed as "(none)" beside a normal-looking
@@ -226,7 +243,7 @@ for (const r of results) {
     const pageOnly = r.lcpPage > 0
       ? `LCP page-only ${r.lcpPage} ms (${who(r.lcpPageEl)})`
       : `LCP page-only not applicable - the splash element ${who(r.lcpEl)} was the largest paint from first paint at ${r.lcp} ms, so no page-level candidate ever beat it`;
-    console.log(`  ${pageOnly}   splash-inclusive ${r.lcp} ms (${who(r.lcpEl)})`);
+    console.log(`  ${pageOnly}   splash-inclusive ${r.lcp} ms (${who(r.lcpEl)})${r.lcpSeenAt !== null ? `   [first entry delivered at ${r.lcpSeenAt} ms]` : ''}`);
   }
   console.log(`  DCL ${r.dcl} ms   load ${r.load} ms`);
   console.log(`  splash: ${splash}; page content present at ${r.readable === null ? 'not seen' : r.readable + ' ms'}`);
