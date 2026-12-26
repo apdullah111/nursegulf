@@ -31,6 +31,18 @@ import crypto from 'node:crypto';
 
 const BASE = process.env.WEIGHT_BASE || 'https://apdullah111.github.io/nursegulf';
 const BASELINE = 'scripts/page-weight-baseline.json';
+
+const UNREACHABLE = 'unreachable';
+const WRONG_DOCUMENT = 'wrong-document';
+
+/* TWO DIFFERENT NON-VERDICTS, TWO DIFFERENT CODES. main, 26 December 2026: "an instrument that cannot
+   read what it measures is indistinguishable, in a log, from a site that is down". Until today both
+   cases exited 2, so a host that was merely serving a build other than the one build-id.json declared
+   - which is what github.io did for two hours this morning - read in the log exactly like a host that
+   did not answer. The classes are now separate: 2 means the document could not be reached, 5 means it
+   was reached and is not the page this build produced. Neither is a pass, and the first line names
+   the class so a grep can tell them apart without reading the sentence. */
+const REFUSAL_EXIT = { [UNREACHABLE]: 2, [WRONG_DOCUMENT]: 5 };
 const DIST = process.env.WEIGHT_DIST || 'dist';
 const CAP_KB = 300;
 const DRIFT = 1.10;
@@ -93,23 +105,35 @@ function selfTest() {
      that named nothing. These assert the refusal, not a number. */
   const noAssets = documentRefusal({ status: 200, headers: { get: () => 'text/html; charset=utf-8' } },
     '<!doctype html><html><head><title>NurseGulf</title></head><body>' + 'x'.repeat(400) + '</body></html>', 'assets/index-abc.js');
-  if (!noAssets || !/does not name|names no script/.test(noAssets)) {
+  if (!noAssets || noAssets.cls !== 'wrong-document' || REFUSAL_EXIT[noAssets.cls] !== 5) {
     console.log('FAIL: a document naming no assets was not refused: ' + noAssets);
     bad++;
   } else {
-    console.log('ok    a document naming no assets is refused: ' + noAssets.slice(0, 90));
+    console.log('ok    a document naming no assets is refused as wrong-document, exit 5: ' + noAssets.why.slice(0, 80));
   }
   const errPage = documentRefusal({ status: 503, headers: { get: () => 'text/html' } }, '<html><body>Service Unavailable</body></html>', 'assets/index-abc.js');
-  if (!errPage || !/HTTP 503/.test(errPage)) {
+  if (!errPage || errPage.cls !== 'unreachable' || REFUSAL_EXIT[errPage.cls] !== 2 || !/HTTP 503/.test(errPage.why)) {
     console.log('FAIL: a 503 was not refused as unmeasurable');
     bad++;
   } else {
-    console.log('ok    a 503 is refused as unmeasurable: ' + errPage);
+    console.log('ok    a 503 is refused as unreachable, exit 2: ' + errPage.why);
+  }
+  // The skew that produced this morning's constant exit 2: a page that answers 200 with real HTML and
+  // names a DIFFERENT entry from the one the build declares. It must be wrong-document, must name the
+  // entry it actually carries, and must not be mistaken for an unreachable host.
+  const skewed = documentRefusal({ status: 200, headers: { get: () => 'text/html; charset=utf-8' } },
+    '<!doctype html><html><head><script type="module" src="/nursegulf/assets/index-old111.js"></script></head><body>' + 'z'.repeat(400) + '</body></html>', 'assets/index-new222.js');
+  const skewGood = skewed && skewed.cls === 'wrong-document' && /names assets\/index-old111\.js/.test(skewed.why);
+  if (!skewGood) {
+    console.log('FAIL: a page naming the previous entry was not refused as wrong-document naming it');
+    bad++;
+  } else {
+    console.log('ok    a page naming the previous entry is wrong-document and names it: ' + skewed.why.slice(0, 90));
   }
   const goodDoc = documentRefusal({ status: 200, headers: { get: () => 'text/html; charset=utf-8' } },
     '<!doctype html><html><head><script type="module" crossorigin src="/nursegulf/assets/index-abc.js"></script></head><body>' + 'y'.repeat(400) + '</body></html>', 'assets/index-abc.js');
   if (goodDoc !== null) {
-    console.log('FAIL: a good document was refused: ' + goodDoc);
+    console.log('FAIL: a good document was refused: ' + JSON.stringify(goodDoc));
     bad++;
   } else {
     console.log('ok    control: a good document passes');
@@ -127,13 +151,20 @@ if (process.argv.includes('--self-test')) process.exit(selfTest());
    run that never saw the page is the same class as a size taken from a content-length header. The
    document must answer 200 with an HTML content type AND name the entry asset build-id.json declares;
    anything else exits 2 - could not measure - and never 0. */
+
 function documentRefusal(res, body, entryName) {
-  if (!res || res.status !== 200) return `the page answered HTTP ${res ? res.status : 'nothing'}`;
+  if (!res || res.status !== 200) return { cls: UNREACHABLE, why: `the page answered HTTP ${res ? res.status : 'nothing'}` };
   const ct = (res.headers && res.headers.get && res.headers.get('content-type')) || '';
-  if (!/text\/html/i.test(ct)) return `the page answered with content-type "${ct || 'none'}", which is not HTML`;
-  if (!body || body.length < 200) return `the page body was ${body ? body.length : 0} bytes, which is not the site`;
-  if (entryName && !body.includes(entryName)) return `the page does not name ${entryName}, the entry asset build-id.json declares - so this is not the page this build produced`;
-  if (!/<script[^>]+src=/.test(body)) return 'the page names no script at all, so there is nothing to weigh';
+  if (!/text\/html/i.test(ct)) return { cls: UNREACHABLE, why: `the page answered with content-type "${ct || 'none'}", which is not HTML` };
+  if (!body || body.length < 200) return { cls: UNREACHABLE, why: `the page body was ${body ? body.length : 0} bytes, which is not the site` };
+  if (entryName && !body.includes(entryName)) {
+    // Name what the page DOES carry: the difference between "the host is mid-publish" and "this is a
+    // different page" is the entry the page names, and printing it is what made this morning's skew
+    // diagnosable in one line instead of an hour.
+    const named = (body.match(/assets\/index-[A-Za-z0-9_-]+\.js/g) || [])[0] || 'no entry asset';
+    return { cls: WRONG_DOCUMENT, why: `the page names ${named}, not ${entryName}, the entry asset build-id.json declares - so this is not the page this build produced` };
+  }
+  if (!/<script[^>]+src=/.test(body)) return { cls: WRONG_DOCUMENT, why: 'the page names no script at all, so there is nothing to weigh' };
   return null;
 }
 
@@ -146,10 +177,13 @@ try {
 } catch { /* the refusal below still fires when the page names no script */ }
 const docProblem = documentRefusal(docRes, html, declaredEntry);
 if (docProblem) {
-  console.error('page-weight: COULD NOT MEASURE - ' + docProblem);
-  console.error('  Exit 2, not a pass: a document that is not the site cannot be weighed, and a zero here');
-  console.error(`  would read as a perfect score. Re-run when the host answers, or read ${BASE}/ yourself.`);
-  process.exit(2);
+  const code = REFUSAL_EXIT[docProblem.cls] || 2;
+  console.error(`page-weight: COULD NOT MEASURE [${docProblem.cls}] - ` + docProblem.why);
+  console.error(`  Exit ${code}, not a pass: a document that is not the site cannot be weighed, and a zero here`);
+  console.error(`  would read as a perfect score. ${docProblem.cls === UNREACHABLE
+    ? 'Re-run when the host answers, or read ' + BASE + '/ yourself.'
+    : 'The host answered: it is serving a page that is not the build its own build-id.json declares.'}`);
+  process.exit(code);
 }
 const urls = new Set();
 for (const m of html.matchAll(/<script[^>]+src="([^"]+)"/g)) urls.add(m[1]);
