@@ -123,6 +123,87 @@ if [ "${1:-}" = "--self-test-carry-list" ]; then
   exit "$_st_fail"
 fi
 
+# ---- THE AUDIT THAT GATES A PUBLISH MUST BE THE TREE'S OWN AUDIT -------------------------------
+# On 26 December this comparison was a WARN. The gate ran /downloads/block's copy, taken 11 December,
+# and printed both hashes and the sentence "Rules added to the tree since that block copy was taken do
+# not gate this publish" - then published. Fifteen days of audit rules were advisory, and the warning
+# that said so scrolled past in a log that ended in PUBLISHED. A warning that a check did not run is
+# the same shape as the check being absent.
+#
+# So the comparison refuses. The block still holds the file, so the gate is not the copy the deploy
+# could have edited a minute earlier; what changed is that the block must BE the tree's copy, and the
+# refresh is a deliberate act recorded in the block's own history (26 December: source 8a6448986,
+# hand edit carried forward). A drift in either direction - rules added to the tree, rules the tree
+# dropped - stops the publish before anything is built.
+#
+# Proved both ways: deploy-publish.sh --self-test-audit-drift
+audit_gate_matches_tree() {
+  local gate=$1 tree=$2 gate_sha tree_sha
+  if [ ! -f "$gate" ]; then
+    echo "STOPPED: the publish audit is missing: $gate does not exist, so nothing would check the served tree." >&2
+    echo "         Install it from the commit being deployed before publishing." >&2
+    return 1
+  fi
+  if [ -z "$tree" ] || [ ! -f "$tree" ]; then
+    echo "STOPPED: there is no audit-served.mjs in the tree being deployed (looked at deploy/pipeline/ and scripts/), so the gate's rules cannot be compared with the rules this publish would apply." >&2
+    return 1
+  fi
+  gate_sha=$(sha256sum "$gate" | cut -d' ' -f1)
+  tree_sha=$(sha256sum "$tree" | cut -d' ' -f1)
+  if [ "$gate_sha" != "$tree_sha" ]; then
+    echo "STOPPED: the audit that gates this publish is not the copy in the tree being deployed." >&2
+    echo "  gate  $gate" >&2
+    echo "        ${gate_sha:0:12} dated $(date -r "$gate" -u +%Y-%m-%dT%H:%M:%SZ 2>/dev/null)" >&2
+    echo "  tree  $tree" >&2
+    echo "        ${tree_sha:0:12} dated $(date -r "$tree" -u +%Y-%m-%dT%H:%M:%SZ 2>/dev/null)" >&2
+    echo "  Rules added to the tree since the gate's copy was taken would not gate this publish, and rules" >&2
+    echo "  the tree dropped would gate it anyway. Refresh the gate from the commit being deployed, prove" >&2
+    echo "  it on this tree, and publish again. Nothing built, nothing committed, nothing pushed." >&2
+    return 1
+  fi
+  echo "== audit: the gate runs the tree's own copy (${tree_sha:0:12}), byte-identical to the block's"
+  return 0
+}
+
+if [ "${1:-}" = "--self-test-audit-drift" ]; then
+  _st_fail=0
+  _tmp=$(mktemp -d)
+  mkdir -p "$_tmp/gate" "$_tmp/tree"
+  printf 'rule A\nrule B\n' > "$_tmp/gate/audit-served.mjs"
+  cp "$_tmp/gate/audit-served.mjs" "$_tmp/tree/audit-served.mjs"
+  _out=$(audit_gate_matches_tree "$_tmp/gate/audit-served.mjs" "$_tmp/tree/audit-served.mjs" 2>&1); _rc=$?
+  if [ "$_rc" -eq 0 ] && printf '%s' "$_out" | grep -q "byte-identical"; then
+    echo "ok    identical copies gate normally: $(printf '%s' "$_out" | tail -1)"
+  else
+    echo "FAIL: identical copies did not gate (exit $_rc): $_out"; _st_fail=1
+  fi
+  printf 'rule A\nrule B\nrule C added since\n' > "$_tmp/tree/audit-served.mjs"
+  _out=$(audit_gate_matches_tree "$_tmp/gate/audit-served.mjs" "$_tmp/tree/audit-served.mjs" 2>&1); _rc=$?
+  if [ "$_rc" -ne 0 ] && printf '%s' "$_out" | grep -q "STOPPED: the audit that gates this publish is not the copy in the tree being deployed" \
+     && printf '%s' "$_out" | grep -q "$(sha256sum "$_tmp/gate/audit-served.mjs" | cut -c1-12)" \
+     && printf '%s' "$_out" | grep -q "$(sha256sum "$_tmp/tree/audit-served.mjs" | cut -c1-12)"; then
+    echo "ok    a gate one rule behind refuses and names both versions"
+  else
+    echo "FAIL: a stale gate did not refuse with both hashes (exit $_rc): $_out"; _st_fail=1
+  fi
+  printf 'rule A\n' > "$_tmp/tree/audit-served.mjs"
+  _out=$(audit_gate_matches_tree "$_tmp/gate/audit-served.mjs" "$_tmp/tree/audit-served.mjs" 2>&1); _rc=$?
+  if [ "$_rc" -ne 0 ] && printf '%s' "$_out" | grep -q "the tree dropped would gate it anyway"; then
+    echo "ok    a gate carrying a rule the tree dropped refuses too"
+  else
+    echo "FAIL: a gate ahead of the tree did not refuse (exit $_rc): $_out"; _st_fail=1
+  fi
+  _out=$(audit_gate_matches_tree "$_tmp/gate/nothing.mjs" "$_tmp/tree/audit-served.mjs" 2>&1); _rc=$?
+  [ "$_rc" -ne 0 ] && printf '%s' "$_out" | grep -q "the publish audit is missing" \
+    && echo "ok    a missing gate refuses" || { echo "FAIL: a missing gate passed (exit $_rc): $_out"; _st_fail=1; }
+  _out=$(audit_gate_matches_tree "$_tmp/gate/audit-served.mjs" "" 2>&1); _rc=$?
+  [ "$_rc" -ne 0 ] && printf '%s' "$_out" | grep -q "no audit-served.mjs in the tree being deployed" \
+    && echo "ok    a tree with no audit refuses" || { echo "FAIL: a tree with no audit passed (exit $_rc): $_out"; _st_fail=1; }
+  rm -rf "$_tmp"
+  [ "$_st_fail" -eq 0 ] && echo "audit-drift self-test: PASS" || echo "audit-drift self-test: FAIL"
+  exit "$_st_fail"
+fi
+
 # ---- WHAT A MOVED PATH DECIDES (26 December 2026) ----------------------------------------------
 # The reconciliation refuses when a moved path is "in this tree". That wording was too wide: the
 # deploy tree is reset to main, so it carries main's copies of state/liveness/*.json - stamps three
@@ -788,19 +869,8 @@ TREE_AUDIT=""
 for candidate in "$(dirname "$DIST")/scripts/audit-served.mjs" "$TREE/deploy/pipeline/audit-served.mjs" "$TREE/scripts/audit-served.mjs"; do
   [ -f "$candidate" ] && { TREE_AUDIT=$candidate; break; }
 done
-if [ ! -f "$BLOCK_AUDIT" ]; then
-  echo "WARN the publish audit the gate runs is missing: $BLOCK_AUDIT does not exist, so nothing checked the served tree"
-elif [ -z "$TREE_AUDIT" ]; then
-  echo "WARN cannot compare the publish audit: no audit-served.mjs in $TREE at deploy/pipeline/ or scripts/, so there is nothing to compare the gate's copy against"
-else
-  block_sha=$(sha256sum "$BLOCK_AUDIT" | cut -d' ' -f1)
-  tree_sha=$(sha256sum "$TREE_AUDIT" | cut -d' ' -f1)
-  if [ "$block_sha" != "$tree_sha" ]; then
-    echo "WARN the audit that gates this publish is not the copy in the tree being deployed:"
-    echo "       $BLOCK_AUDIT ${block_sha:0:12} dated $(date -r "$BLOCK_AUDIT" -u +%Y-%m-%dT%H:%M:%SZ 2>/dev/null)"
-    echo "       $TREE_AUDIT ${tree_sha:0:12}"
-    echo "     Rules added to the tree since that block copy was taken do not gate this publish."
-  fi
+if ! audit_gate_matches_tree "$BLOCK_AUDIT" "$TREE_AUDIT"; then
+  exit 1
 fi
 
 for i in $(seq 1 "$CI_TRIES"); do
