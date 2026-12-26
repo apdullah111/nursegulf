@@ -29,7 +29,7 @@
         "scripts/audit-served.mjs",
         "deploy/pipeline/audit-served.mjs"
       ],
-      "sha256": "66ad0aa694e53442a3c24fee94ec9351a5f5bf6ef4727d51b5fbb90cc5de1d23",
+      "sha256": "dcd96db55859f28316542ab4387ce647435e14e1ea17d3c9fafbffd71ea0f2e4",
       "authoritative": "source",
       "authoritative_why": "scripts/ is where the runtime copy at /downloads/block/scripts/audit-served.mjs is refreshed from, and the path CI would run; deploy/pipeline/ is the repo record of the publish pipeline, which its README says is not the runtime. The pair drifted twice in five days - the clean-URL mapping reached only the deploy copy on 11 December, the probe_source chain only the scripts copy on 13 December - so neither copy was safe to copy over the other, and the gate that runs publishes was reading a third copy all along. Edit both copies and this hash in one commit."
     },

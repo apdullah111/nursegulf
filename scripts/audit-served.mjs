@@ -385,6 +385,42 @@ if (existsSync(manPath)) {
      quietly, and the loud failure sat in a branch most manifests never reach. Read it once here and
      fail when it is absent, whatever the manifest says about its own date. */
   const mirrors = docs.map((d) => state.documents[d.url] && state.documents[d.url].last_mirror).filter(Boolean).sort();
+  /* A STATE THAT NEVER MOVES IS NOT A COLLECTOR THAT NEVER RUNS, AND UNTIL 26 DECEMBER NOTHING COULD
+     TELL THEM APART. forms/state.json is written only when a sweep changes something, so a quiet
+     fortnight and a broken carry look identical in the file. They do not look identical next to the
+     collector's own liveness stamp: state/liveness/forms-floor.json records collector_last_success,
+     and if a sweep has succeeded SINCE the state was written while the state has not moved, the
+     pipeline is broken rather than idle. That was the state of the world this morning - the stamp
+     said 10:29 that day, the tree's state said 22 December - and it took reading both to see it.
+     Two conditions, two sentences: a collector that is past its own cadence is idle or stalled and a
+     state that has not moved says nothing about it; only a collector that is on time and ahead of the
+     state accuses the state. */
+  const livenessPath = join(ROOT, 'state/liveness/forms-floor.json');
+  const emitAt = state.last_emit || '';
+  if (!existsSync(livenessPath)) {
+    softNote('forms state cannot be judged against the collector: the liveness stamp is not in this tree',
+      `${livenessPath} is absent, so a state that has not moved cannot be told from a collector that has not run`);
+  } else {
+    let live = null;
+    try { live = JSON.parse(readFileSync(livenessPath, 'utf8')); }
+    catch (e) { softNote('forms state cannot be judged against the collector: its liveness stamp could not be parsed', String(e)); }
+    if (live) {
+      const success = live.collector_last_success || live.last_success || '';
+      const cadence = Number(live.cadence_minutes || 300);
+      const retry = Number(live.retry_minutes || 30);
+      const ageMin = success ? Math.round((Date.now() - Date.parse(success)) / 60000) : null;
+      if (!success) {
+        softNote('forms state cannot be judged against the collector: its liveness stamp names no success',
+          `${livenessPath} carries no collector_last_success or last_success`);
+      } else if (ageMin !== null && ageMin > cadence + retry) {
+        softNote('the forms collector is past its own cadence, so a state that has not moved says nothing about it',
+          `collector_last_success ${success}, ${ageMin}m old against a ${cadence}m cadence with ${retry}m of retry`);
+      } else if (emitAt && Date.parse(success) > Date.parse(emitAt) + 60000) {
+        softNote('the forms collector succeeded after this state was written and the state did not move',
+          `collector_last_success ${success}, state last_emit ${emitAt}; the sweep is running and what it writes is not reaching the branch`);
+      }
+    }
+  }
   if (docs.length && !mirrors.length) {
     hardFail('forms manifest cannot be dated: forms/state.json carries no last_mirror stamp',
       `${docs.length} document(s) in the manifest, ${Object.keys(state.documents || {}).length} in state`
