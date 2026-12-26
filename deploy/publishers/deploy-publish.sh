@@ -1102,6 +1102,17 @@ fi
 git reset -q --soft FETCH_HEAD || { echo "STOPPED: could not unwind the tree onto main; nothing committed." >&2; exit 1; }
 git reset -q -- '*.html' || true
 
+# THE MARKER THE FINAL GATE READS MUST BE THIS PUBLISH'S (26 December 2026). check-hosts-agree.sh takes
+# EXPECT_SOURCE from deploy-source.json, and a publish that does not rewrite that marker makes the gate
+# compare both hosts against a fixed past value: on 26 December two publishes ended "both trees were
+# pushed but the two hosts do not serve the same site" while both hosts named the source just carried,
+# because the marker still said 70c7715cb7 from the previous day. A false STOPPED is worse than no check,
+# because it teaches the next reader to ignore the one line that should mean something. Written here,
+# before any commit, so it ships with this publish and the gate reads this publish's source.
+printf '{\n  "host": "github.io",\n  "source": "%s",\n  "written_at": "%s",\n  "written_by": "deploy-publish.sh"\n}\n' \
+  "$SRC" "$(date -u +%Y-%m-%dT%H:%M:%S+00:00)" > deploy-source.json
+echo "== deploy-source.json now names $SRC"
+
 # TWO GUARDS THAT WERE CALLED AND NEVER RAN (25 December 2026). `refuse_collector_revert` and
 # `report_unbuilt_writes` were called here and their definitions were gone: the 5b81da6be rewrite of the
 # entry-wait section replaced a 555-line block with 77 lines and carried these two call lines forward
