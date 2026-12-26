@@ -674,6 +674,31 @@ if (!asJson && !quiet) {
     );
   }
   for (const d of aggDebt) console.log(`  debt: ${d}`);
+
+  // THE SPREAD, AND ITS DEFINITION PRINTED IN THE OUTPUT (26 December 2026). Two lanes measured "the
+  // band" on the same tree for a morning and produced 1,760 and 2,571 - not because either was wrong
+  // about the arithmetic, but because one was measuring spread above 7 and the other spread of 16 or
+  // more, and neither number said which. A figure whose definition has to be asked for is a figure that
+  // will be misread, so the definition goes in the output beside the numbers it defines: characters in
+  // the longest option minus the shortest, options exactly as served with leading and trailing
+  // whitespace stripped, over every four-option single-key item - the same population the rank table
+  // above uses.
+  {
+    let n = 0, ge16 = 0, gt7 = 0;
+    for (const it of items) {
+      const opts = it.options || [];
+      const correct = correctOf(it);
+      if (!correct.length || correct.length > 1 || opts.length !== 4) continue;
+      const lens = opts.map((o) => String(o).trim().length);
+      const sp = Math.max(...lens) - Math.min(...lens);
+      n += 1;
+      if (sp >= 16) ge16 += 1;
+      if (sp > 7) gt7 += 1;
+    }
+    const share = (x) => `${((100 * x) / (n || 1)).toFixed(1)}%`;
+    console.log(`\nSPREAD - characters in the longest option minus the shortest, options as served with leading and trailing whitespace stripped, over every four-option single-key item (n=${n}):`);
+    console.log(`  spread >= 16  ${ge16} (${share(ge16)})   spread > 7  ${gt7} (${share(gt7)})`);
+  }
 }
 
 if (baseline && debt.length) {
