@@ -1446,6 +1446,28 @@ if [ "$INPUTS_RC" -ne 0 ]; then
   exit 10
 fi
 
+# ---- THE COPIES OF A PINNED FILE MUST STILL AGREE, AT THE DOOR EVERY LANE PUBLISHES THROUGH ---------
+# check-mirror-copies runs fourth in build:site, and push-source.sh runs it before it pushes - but both
+# of those guard ONE door. The a11y lane pushes to source by its own route, so a commit that drifts a pin
+# can reach source without either of them seeing it, and the first thing that notices is a red build.
+# This runs the same check at publish time, against the tree being published, so every lane is covered at
+# the moment that matters rather than only the lane whose door has a guard.
+# It is checked against SRC_TREE, not TREE: the deploy tree carries the served artefact and only a
+# handful of scripts, and the copies this check compares live in the tree that BUILDS.
+if [ ! -f "$SRC_TREE/scripts/check-mirror-copies.mjs" ]; then
+  echo "STOPPED: scripts/check-mirror-copies.mjs is not in $SRC_TREE, so the pinned copies cannot be compared. Nothing committed, nothing pushed." >&2
+  exit 11
+fi
+# CWD MATTERS: the script reads scripts/mirror-copies.json relative to the working directory, so a gate
+# run from anywhere else reports "cannot read the pin file" - a refusal caused by the caller, not by the
+# tree. Run it from the tree it is checking.
+( cd "$SRC_TREE" && node scripts/check-mirror-copies.mjs --tree "$SRC_TREE" )
+MIRROR_RC=$?
+if [ "$MIRROR_RC" -ne 0 ]; then
+  echo "STOPPED: the copies of a pinned file disagree in the tree being published (exit $MIRROR_RC). Fix the pin in the same commit as the file, or publish a tree whose pins agree. Nothing committed, nothing pushed." >&2
+  exit 11
+fi
+
 # ---- THE CV PROFILE'S OWN ARITHMETIC: one generation per country, or it does not ship ---------------
 # cv/profile.json carried two halves written on two clocks: a header (total, described, items) from a
 # crawler nobody ran, last 10 December, and a breakdown (years, specialties) rewritten by every build
