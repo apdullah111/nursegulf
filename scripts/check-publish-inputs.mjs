@@ -30,6 +30,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import { copyIdentity, describeCopy } from './copy-id.mjs';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -185,6 +186,16 @@ if (process.argv.includes('--self-test')) {
 }
 const tree = arg('tree', '.');
 const main = arg('main', 'origin/main');
+// A COPY THAT CANNOT SAY WHAT COMMIT IT IS IS NOT A COPY OF ANYTHING IN PARTICULAR
+// (scripts/copy-id.mjs, 25 December 2026). The publish tree is named by its own HEAD, printed with the
+// verdict, and a tree that cannot be identified is a refusal rather than a comparison against whatever
+// happens to be in that directory.
+const copy = copyIdentity(tree);
+if (!copy.ok) {
+  console.error(`publish-inputs: NOT-RUN ${copy.error}; nothing was compared`);
+  process.exit(2);
+}
 const { bad, lines } = check({ tree, main });
+lines.unshift(`publish-inputs: reading ${describeCopy(copy)}`);
 for (const l of lines) console.log(l);
 process.exit(bad ? 1 : 0);

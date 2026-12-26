@@ -38,6 +38,14 @@
 //                   pass to lower the ratchet, and drop --baseline from build:site when the queue
 //                   reaches zero so the floor becomes the gate.
 //
+// EXIT CODES. 0 pass; 1 a refusal (a section, a population or the ratchet); 4 NOT-RUN - the run was
+// asked for a ratchet and could not enforce one, so it compared nothing that a ratchet would compare.
+// 4 exists because of 26 December 2026: handed the wrong baseline file the check exited 0 and printed
+// "baseline history not compared: no-revision-under-these-floors. The ratchet is unenforced until the
+// file is committed" as a sentence inside a green run, and green is what gets skimmed. An unenforced
+// ratchet is the same class as a record that could not be read: it is not a pass, and it must not
+// print like one.
+
 // A ratchet that can be turned the other way is not a ratchet. The baseline is a JSON file in the
 // repo, so the way to defeat it is to raise a section's recorded count and turn a red build green.
 // This check therefore reads every committed revision of the baseline out of git and takes, per
@@ -92,6 +100,10 @@ if (!['hard', 'ratchet'].includes(aggregateMode)) {
   process.exit(1);
 }
 const baselinePath = arg('baseline', null);
+// The path the gate expects, printed wherever a ratchet cannot be enforced so the next person does
+// not have to go and find it.
+const EXPECTED_BASELINE = 'scripts/option-length-baseline.json';
+const RATCHET_NOT_ENFORCED = 4;
 const floors = { gap: gapFloor, ratio: ratioFloor, section: sectionFloor };
 const headTree = git(['rev-parse', '--short', 'HEAD']) || 'no-git';
 const bankDirty = (() => {
@@ -495,7 +507,18 @@ lines.push(
 // pass works through it, and a section that has been cleaned is not allowed to come back.
 let baseline = null;
 let baselineHistory = { state: baselinePath ? 'unread' : 'no-baseline', revisions: 0 };
+let ratchetUnenforced = null;
 if (baselinePath) {
+  // A RATCHET WITH NO FILE IS NOT A CLEAN BUILD (main, 26 December 2026). The read below used to be
+  // the first thing that happened, so a path that did not exist threw, and a path that existed but was
+  // another check's baseline fell through to the history comparison and printed a sentence inside a
+  // green run. Both are NOT-RUN: the run asked for a ratchet and enforced nothing.
+  if (!fs.existsSync(baselinePath)) {
+    console.error(`OPTION LENGTH: NOT-RUN - there is no baseline at ${baselinePath}, so the ratchet compared nothing.`);
+    console.error(`  The gate expects ${EXPECTED_BASELINE}. Exit ${RATCHET_NOT_ENFORCED}, not a pass: with no file nothing is ratcheted,`);
+    console.error('  and a build that got worse would print exactly what a build that did not get worse prints.');
+    process.exit(RATCHET_NOT_ENFORCED);
+  }
   if (writeBaseline) {
     const out = {
       written_at: new Date().toISOString(),
@@ -507,11 +530,37 @@ if (baselinePath) {
       aggregates: Object.fromEntries(
         aggRows.map((r) => [r.key, { n: r.share.n, flat: r.share.flat, random: r.share.random, earliest: r.share.earliest }])
       ),
+      // REVIEW OF f8c567611: every rank is recorded, not only the second-longest. The verdict below
+      // judges the worst of the four, and a ratchet that records one rank cannot fail a rise in
+      // another - which is how the tell moved from first place to second in the first place.
+      ranks: Object.fromEntries(
+        aggRows.map((r) => {
+          const [name, worst] = worstRankOf(r.rank);
+          return [r.key, { n: r.rank.n, tied: r.rank.tied, tiedKeyLongest: r.rank.tiedKeyLongest, share: r.rank.share, worst, worstRank: name }];
+        })
+      ),
     };
     fs.writeFileSync(baselinePath, JSON.stringify(out, null, 2) + '\n');
     if (!quiet) console.log(`baseline written: ${baselinePath} (${order.length} sections, ${totals.failing} failing)`);
   }
   baseline = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));
+
+  // IS THIS EVEN AN OPTION-LENGTH BASELINE? The floors guard below only fires when the file carries a
+  // floors object, so a file with no floors at all - scripts/bank-fields-baseline.json, the hospital-
+  // fields baseline, handed in by mistake - passed every guard and printed a green line saying the
+  // ratchet was unenforced. A file that cannot be recognised as this check's baseline is NOT-RUN, and
+  // the message names the file it was given and the one it expects.
+  const shape = [];
+  if (!baseline || typeof baseline !== 'object' || Array.isArray(baseline)) shape.push('it is not a JSON object');
+  else {
+    if (!baseline.floors || typeof baseline.floors !== 'object') shape.push('it carries no floors, so it is not an option-length baseline');
+    if (!baseline.sections || typeof baseline.sections !== 'object') shape.push('it carries no sections');
+  }
+  if (shape.length) {
+    console.error(`OPTION LENGTH: NOT-RUN - ${baselinePath} is not a baseline this check can ratchet against: ${shape.join('; ')}.`);
+    console.error(`  The gate expects ${EXPECTED_BASELINE}. Exit ${RATCHET_NOT_ENFORCED}, not a pass.`);
+    process.exit(RATCHET_NOT_ENFORCED);
+  }
 
   // The ratchet is monotonic: no section's recorded count may ever go up, committed or not.
   const history = committedMinimum(baselinePath);
@@ -538,8 +587,9 @@ if (baselinePath) {
         breaches.push(`${k}: dropped from the baseline, which recorded ${floor.failing} items with the cue at ${floor.sha}. A section cannot be removed from the ratchet by deleting its line.`);
       }
     }
-  } else if (!quiet) {
-    console.log(`  baseline history not compared: ${history.state}. The ratchet is unenforced until the file is committed.`);
+  } else {
+    // Recorded, not printed as a sentence inside a green run: the verdict below turns it into exit 4.
+    ratchetUnenforced = history.state;
   }
 
   for (const d of debt) {
@@ -561,6 +611,18 @@ if (baselinePath) {
 const aggBreaches = [];
 const aggDebt = [];
 const pct = (x) => `${(x * 100).toFixed(1)}%`;
+// REVIEW OF f8c567611. That commit judges ONE rank, the second-longest, and prints the other three.
+// A population can pass it with the key third in half its items, and one does: on 26 Dec 2026
+// gulf|community_health reads second 10.4%, third 50.0%, shortest 31.3% - the line says "ok" while a
+// candidate who always takes the third-longest answers half that section. That is the same blindness
+// the commit was written to fix, one rank further down, so the verdict is the worst of the four ranks
+// and the ratchet records all four. The second-longest line stays, because it is the cue that was
+// missed and a reader should see it named.
+const RANK_NAMES = ['longest', 'second', 'third', 'shortest'];
+const worstRankOf = (rank) => {
+  const entries = RANK_NAMES.map((name) => [name, rank.share[name]]);
+  return entries.reduce((a, b) => (b[1] > a[1] ? b : a));
+};
 for (const { key, share, verdict } of aggRows) {
   if (!verdict.over) continue;
   const what = `${key}: picking the longest option scores ${pct(share.worst)} on ${share.n} items (ceiling ${pct(aggregateCeiling)}, chance ${pct(verdict.chance)})`;
@@ -611,6 +673,32 @@ for (const { key, rank, second } of aggRows) {
   }
 }
 
+// EVERY RANK, NOT ONLY THE SECOND. See the note on worstRankOf: a population that is fine on
+// second-longest can be answerable one rank further down, and the section that does it today is named
+// there. Same treatment as the limb above - hard mode fails a population over the ceiling, ratchet
+// mode fails one that rose above the recorded distribution - so a batch cannot pass by moving mass
+// from second to third, which is precisely how mass moved from first to second.
+for (const { key, rank, second } of aggRows) {
+  if (!rank.n || !second.judges) continue;
+  const [name, worst] = worstRankOf(rank);
+  if (worst <= secondCeiling) continue;
+  const what = `${key}: the key is the ${name} option in ${pct(worst)} of ${rank.n} items with four different lengths (longest ${pct(rank.share.longest)}, second ${pct(rank.share.second)}, third ${pct(rank.share.third)}, shortest ${pct(rank.share.shortest)}; ceiling ${pct(secondCeiling)}, chance 25.0%)`;
+  if (aggregateMode === 'hard') {
+    aggBreaches.push(what);
+    continue;
+  }
+  const rec = baseline?.ranks?.[key];
+  if (!rec || !Number.isFinite(rec.worst)) {
+    aggDebt.push(`${what} - the baseline records no rank distribution for this population, so it is carried as debt until the next --write-baseline records it`);
+    continue;
+  }
+  if (worst > rec.worst + 1e-9) {
+    aggBreaches.push(`${what}, up from ${pct(rec.worst)} at rank ${rec.worstRank} in the baseline. The content pass may not move mass into a rank, whatever it does to the one it was measuring.`);
+  } else {
+    aggDebt.push(`${what} - at or below the ${pct(rec.worst)} recorded in the baseline, so debt and not a failure`);
+  }
+}
+
 const report = {
   floors,
   tree: { head: headTree, bankUncommittedFiles: bankDirty },
@@ -631,6 +719,7 @@ const report = {
   aggregateDebt: aggDebt,
   debt: baseline ? debt : [],
   baselineHistory,
+  ratchetUnenforced,
   selfTest: tested,
 };
 
@@ -670,7 +759,7 @@ if (!asJson && !quiet) {
     const carriedSecond = aggregateMode === 'ratchet' && aggDebt.some((d) => d.startsWith(`${key}:`));
     const tag = !second.judges ? `reported, not judged (n<${aggregateMinPopulation})` : second.fails ? (carriedSecond ? 'over ceiling, carried as debt' : 'FAIL') : 'ok';
     console.log(
-      `  ${key.padEnd(34)} n=${String(rank.n).padStart(5)}  longest ${pct(rank.share.longest).padStart(6)}  second ${pct(rank.share.second).padStart(6)}  third ${pct(rank.share.third).padStart(6)}  shortest ${pct(rank.share.shortest).padStart(6)}  ${rank.tied ? `${rank.tied} tied set aside  ` : ''}${tag}`
+      `  ${key.padEnd(34)} n=${String(rank.n).padStart(5)}  longest ${pct(rank.share.longest).padStart(6)}  second ${pct(rank.share.second).padStart(6)}  third ${pct(rank.share.third).padStart(6)}  shortest ${pct(rank.share.shortest).padStart(6)}  ${rank.tied ? `${rank.tied} tied set aside (${rank.tiedKey} with the key tied, ${pct(rank.tiedKeyLongest / rank.tiedKey)} of those in the longest-tied group)  ` : ''}${tag}`
     );
   }
   for (const d of aggDebt) console.log(`  debt: ${d}`);
@@ -699,6 +788,15 @@ if (!asJson && !quiet) {
     console.log(`\nSPREAD - characters in the longest option minus the shortest, options as served with leading and trailing whitespace stripped, over every four-option single-key item (n=${n}):`);
     console.log(`  spread >= 16  ${ge16} (${share(ge16)})   spread > 7  ${gt7} (${share(gt7)})`);
   }
+
+  // The worst rank, where it is not the second-longest: without this line a population that reads ok
+  // on second-longest and 50% on third looks clean on the only line a reader scans.
+  for (const { key, rank, second } of aggRows) {
+    if (!rank.n || !second.judges) continue;
+    const [name, worst] = worstRankOf(rank);
+    if (name === 'second' || worst <= secondCeiling) continue;
+    console.log(`  ${key.padEnd(34)} worst rank is ${name} at ${pct(worst)} - over the ceiling, and the second-longest column above does not show it`);
+  }
 }
 
 if (baseline && debt.length) {
@@ -722,8 +820,17 @@ if (aggBreaches.length) {
   console.error('  scripts/option-length-rule.mjs and are not to be raised to get a build through.');
 }
 if (breaches.length || aggBreaches.length) process.exit(1);
+// NOT-RUN OUTRANKS GREEN AND IS OUTRANKED BY A BREACH. If something was refused above, the build is
+// red for a reason worth reading; if nothing was refused and the ratchet did not run, the run is a
+// non-verdict and says so with its own code rather than printing OK.
+if (ratchetUnenforced) {
+  console.error(`\nOPTION LENGTH: NOT-RUN - the ratchet was asked for and is not enforced (${ratchetUnenforced}).`);
+  console.error(`  Baseline read: ${baselinePath}. The gate expects ${EXPECTED_BASELINE}, committed, with floors matching this run.`);
+  console.error(`  Exit ${RATCHET_NOT_ENFORCED}, not a pass: nothing was ratcheted, so a build that got worse would print what a build that did not get worse prints.`);
+  process.exit(RATCHET_NOT_ENFORCED);
+}
 if (!asJson && !quiet) console.log(baseline && debt.length
-  ? `OK: no section carries the length cue above its recorded count, and no population is over the aggregate ceiling beyond what the baseline records.${aggDebt.length ? ` ${aggDebt.length} population(s) are over the ceiling and carried as debt, printed above.` : ''}`
+  ? `OK: no section carries the length cue above its recorded count, and no population is over the length-rank ceiling beyond what the baseline records. That is a statement about the worst of the four ranks and about the baseline, not about the longest-pick statistic, which on its own was blind to a key sitting one rank down and read low while the bank was 58% second-longest.${aggDebt.length ? ` ${aggDebt.length} population(s) are over the ceiling and carried as debt, printed above.` : ''}`
   : aggDebt.length
-    ? `\nOK: no section carries the length cue above the limit. ${aggDebt.length} population(s) are over the aggregate ceiling and carried as debt, printed above: the build fails if any of them gets worse, not while it stays where it is.`
-    : '\nOK: no section carries the length cue above the limit, and no population can be answered by picking the longest option.');
+    ? `\nOK: no section carries the length cue above the limit. ${aggDebt.length} population(s) are over the length-rank ceiling and carried as debt, printed above: the build fails if any of them gets worse, not while it stays where it is. This is not a statement that the bank is clean of length cues.`
+    : '\nOK: no section carries the length cue above the limit, and no population can be answered by always picking the same length rank - the longest, the second, the third or the shortest.');

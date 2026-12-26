@@ -17,7 +17,13 @@
    ========================================================================== */
 
 import { CREDITS_LEDGER, CARD_CREDITS } from './generated/credits-ledger';
-import BANK from './generated/interview-bank.json';
+// THE ROWS, NOT THE BANK. Until 26 Dec 2026 this imported ./generated/interview-bank.json - 2.08 MB -
+// and called citedDocuments() at module scope, so every visitor to this page downloaded and parsed
+// the whole interview bank to render a table of 531 rows. The credits chunk measured 2,155,177 bytes
+// decoded on the served bytes that day and the route's largest paint was 4,120 ms against 3,500 ms for
+// every other route. scripts/credits-cited.mjs writes citedDocuments()'s output at build time, from the
+// same reader the prerender uses, so the page and the served HTML still cannot disagree.
+import CITED_ROWS from './generated/credits-cited.json';
 
 type Entry = {
   what: string;
@@ -111,8 +117,8 @@ const hostOf = (url?: string | null): string =>
    arrives with a new set appears here without a second edit. */
 /* One reader, shared with scripts/prerender.mjs, so the rows in the served HTML and the rows React
    renders cannot drift apart. */
-import { citedDocuments, hostNoteFor } from '../scripts/credits-sources.mjs';
-const CITED = citedDocuments(BANK) as { label: string; url: string; licence: string; sets: string[] }[];
+import { hostNoteFor } from '../scripts/credits-sources.mjs';
+const CITED = CITED_ROWS as { label: string; url: string; licence: string; sets: string[] }[];
 
 import note from './credits-note.json';
 import { PracticeSources } from './practiceCredit';

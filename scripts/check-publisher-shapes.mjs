@@ -20,9 +20,80 @@
  */
 import fs from 'node:fs';
 
+// THE SELF-TEST (main, 26 December 2026). This gate decides whether a publish is allowed to run, and
+// nothing had ever made it refuse. Each shape is planted in a copy of the real files and the CLI is run
+// against that copy, so what is asserted is the exit code and the sentence an operator sees. A shape that
+// cannot be planted is a FAILURE of the self-test, not a pass: a test that cannot build its fault cannot
+// see the fault.
+if (process.argv.includes('--self-test')) {
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const { spawnSync } = await import('node:child_process');
+  const { fileURLToPath } = await import('node:url');
+  const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const cases = [];
+  const build = () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pub-shapes-'));
+    fs.mkdirSync(path.join(root, 'deploy'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
+    fs.cpSync(path.join(repo, 'deploy', 'publishers'), path.join(root, 'deploy', 'publishers'), { recursive: true });
+    fs.copyFileSync(path.join(repo, 'scripts', 'check-ownership.mjs'), path.join(root, 'scripts', 'check-ownership.mjs'));
+    fs.copyFileSync(path.join(repo, 'deploy', 'ownership.txt'), path.join(root, 'deploy', 'ownership.txt'));
+    return root;
+  };
+  const edit = (root, rel, fn) => {
+    const p = path.join(root, rel);
+    const before = fs.readFileSync(p, 'utf8');
+    const after = fn(before);
+    if (after === before) throw new Error(`could not plant a fault in ${rel}: the text it edits is not there`);
+    fs.writeFileSync(p, after);
+  };
+  const run = (root) => {
+    const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--root', root], { encoding: 'utf8' });
+    return { code: r.status, out: `${r.stdout || ''}${r.stderr || ''}` };
+  };
+  const expect = (name, mutate, wantCode, wantText) => {
+    const root = build();
+    try {
+      if (mutate) mutate(root);
+      const r = run(root);
+      const line = r.out.trim().split('\n').filter(Boolean).pop() || '';
+      if (r.code !== wantCode) cases.push(`${name}: expected exit ${wantCode}, got ${r.code} - ${line.slice(0, 120)}`);
+      else if (!r.out.includes(wantText)) cases.push(`${name}: expected "${wantText}", got "${line.slice(0, 120)}"`);
+    } catch (e) {
+      cases.push(`${name}: ${e.message}`);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  };
+  const CF = 'deploy/publishers/publish-cfroot.sh';
+  expect('a tree that holds all four shapes passes', null, 0, '4 shape(s) hold');
+  expect('a carry loop that strips a path component is refused',
+    (root) => edit(root, CF, (t) => t.replace('  COLLECTOR_MAIN_ONLY+=("$_p")', '  _p=${_p%/*}\n  COLLECTOR_MAIN_ONLY+=("$_p")')), 1, 'strips the last path component');
+  expect('a carry loop that carries a directory row is refused',
+    (root) => edit(root, CF, (t) => t.replace(`case "$_p" in *'/*') continue ;; esac`, `case "$_p" in *'/*') : ;; esac`)), 1, 'does not skip a directory row');
+  expect('a sync set read from a literal list is refused',
+    (root) => edit(root, CF, (t) => t.replace('_own sync', 'for d in public src scripts docs deploy tests; do')), 1, 'does not read its sync set');
+  expect('a shell keyword glued to the next word is refused',
+    (root) => edit(root, CF, (t) => t.replace("done < <(_own 'carry!')", "done < <(_own 'carry!')\ndonethen echo glued")), 1, 'shell keyword run into the next word');
+  expect('an ownership manifest with no deploy sync row is refused',
+    (root) => edit(root, 'deploy/ownership.txt', (t) => t.split('\n').filter((l) => !/^deploy\s+source\s+sync\s*$/.test(l)).join('\n')), 1, 'no sync row for deploy/');
+  if (cases.length) {
+    console.error('check-publisher-shapes: SELF-TEST FAILED - the gate does not refuse what it claims to');
+    for (const c of cases) console.error('  ' + c);
+    process.exit(2);
+  }
+  console.log('check-publisher-shapes: self-test passes - 6 case(s), five planted shapes and a control');
+  process.exit(0);
+}
+
+const root = (() => {
+  const i = process.argv.indexOf('--root');
+  return i > 0 ? process.argv[i + 1] : '.';
+})();
 const dir = (() => {
   const i = process.argv.indexOf('--dir');
-  return i > 0 ? process.argv[i + 1] : 'deploy/publishers';
+  return i > 0 ? process.argv[i + 1] : `${root}/deploy/publishers`;
 })();
 
 let bad = 0;
@@ -47,7 +118,7 @@ if (!carryLoop) {
 }
 
 // 2. source-direction paths resolve on the source side
-const co = fs.readFileSync('scripts/check-ownership.mjs', 'utf8');
+const co = fs.readFileSync(`${root}/scripts/check-ownership.mjs`, 'utf8');
 if (!/origin\/source|nursegulf-publish\/source/.test(co)) {
   fail("check-ownership.mjs does not resolve a source-direction path against a source ref");
 }
@@ -69,7 +140,7 @@ if (!/_own sync/.test(cf)) {
 if (/for d in public src scripts docs deploy tests; do/.test(cf)) {
   fail('publish-cfroot.sh still carries the literal sweep list');
 }
-const own = fs.readFileSync('deploy/ownership.txt', 'utf8');
+const own = fs.readFileSync(`${root}/deploy/ownership.txt`, 'utf8');
 const syncRows = own.split('\n')
   .map((l) => l.trim())
   .filter((l) => l && !l.startsWith('#'))

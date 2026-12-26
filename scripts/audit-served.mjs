@@ -32,10 +32,12 @@
      node scripts/audit-served.mjs --dir /path/to/main-checkout
      node scripts/audit-served.mjs --dir . --json
 */
-import { readFileSync, writeFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync, readdirSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { join, extname, dirname } from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const dirAt = args.indexOf('--dir');
@@ -564,9 +566,30 @@ function selfTest() {
   const risk = classifyAssets({ onDisk: ['a-live.js'], currentClosure: ['a-live.js'], generations: [['a-old.js']] });
   check('a live file the record does not know is reported as live risk', risk.liveRisk, ['a-live.js']);
   check('and it is not also reported as an orphan', risk.trueOrphans, []);
+
+  // THE CANONICAL RULES, PLANTED (main, 26 December 2026). The canonical family landed today and this
+  // audit is the gate that reads it, so the rules it enforces need a case that makes them fail. The
+  // fixture is a temp dist tree with one page of each fault, and the audit is run as a caller runs it:
+  // the verdicts are read from its output, not from a helper that could drift from the loop.
+  const dir = mkdtempSync(join(os.tmpdir(), 'audit-canon-'));
+  const page = (rel, html) => {
+    const p = join(dir, rel === '.' ? '' : rel, 'index.html');
+    mkdirSync(dirname(p), { recursive: true });
+    writeFileSync(p, html);
+  };
+  page('.', '<html><head><title>Home</title><link rel="canonical" href="/nursegulf/" /></head><body>home</body></html>');
+  page('alias', '<html><head><title>Home</title><link rel="canonical" href="/nursegulf/alias/" /></head><body>a</body></html>');
+  page('bare', '<html><head><title>Bare</title></head><body>b</body></html>');
+  page('dangling', '<html><head><title>Dangling</title><link rel="canonical" href="/nursegulf/nothing/" /></head><body>d</body></html>');
+  const run = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--dir', dir], { encoding: 'utf8' });
+  const out = (run.stdout || '') + (run.stderr || '');
+  rmSync(dir, { recursive: true, force: true });
+  check('an indexable page with no canonical is a hard failure', out.includes('page is indexable, names no canonical'), true);
+  check('a canonical pointing at nothing served is a hard failure', out.includes('canonical points at nothing that is served'), true);
+  check('two pages sharing a title with different canonicals is a hard failure', out.includes('two pages share a title and point at different canonicals'), true);
   const bad = cases.filter((c) => !c[1]);
   for (const [name, ok, got, want] of cases) console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ` - got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`}`);
-  if (bad.length) { console.log('audit-served: SELF-TEST FAILED - the split does not behave as claimed'); process.exit(2); }
+  if (bad.length) { console.log('audit-served: SELF-TEST FAILED - the check does not behave as claimed'); process.exit(2); }
   console.log(`audit-served: self-test passes - ${cases.length} case(s)`);
   process.exit(0);
 }
