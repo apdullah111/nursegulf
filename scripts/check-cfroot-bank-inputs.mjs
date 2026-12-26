@@ -15,6 +15,7 @@
 //        exit 0 every input present and identical, 1 a missing or different input, 2 usage
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import { copyIdentity, describeCopy } from './copy-id.mjs';
 import path from 'node:path';
 
 const args = process.argv.slice(2);
@@ -23,6 +24,13 @@ const tree = get('--tree');
 const ref = get('--ref');
 if (!tree || !ref) { console.error('usage: check-cfroot-bank-inputs.mjs --tree <tree> --ref <ref>'); process.exit(2); }
 
+// The tree being compared is named by its own HEAD (scripts/copy-id.mjs, 25 December 2026), so a copy
+// left behind by an earlier run cannot pass for this one.
+const copy = copyIdentity(tree);
+if (!copy.ok) {
+  console.error(`check-cfroot-bank-inputs: NOT-RUN ${copy.error}; nothing was compared`);
+  process.exit(2);
+}
 const dir = path.join(tree, 'bank-input');
 if (!fs.existsSync(dir)) { console.error(`check-cfroot-bank-inputs: no ${dir} to compare`); process.exit(2); }
 
@@ -53,4 +61,4 @@ if (missing.length || different.length) {
   console.error('  The bank on that branch was built from fewer or older inputs than this tree, so the two hosts would serve different counts.');
   process.exit(1);
 }
-console.log(`check-cfroot-bank-inputs: ${files.length} bank input(s) present and identical on ${ref}`);
+console.log(`check-cfroot-bank-inputs: ${files.length} bank input(s) present and identical on ${ref} (${describeCopy(copy)})`);
