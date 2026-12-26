@@ -60,3 +60,26 @@ The correct-answer explanation is longer than the mean wrong-option reason in 2,
 them are more than three times as long as their option. A student only sees these after answering, so
 it is not a guessing cue, but it does show which explanation the writer cared about. Worth knowing
 for whoever writes the next thousand items.
+
+## Where this ended, and why it ended there
+
+The pass that closed this tell ran in batches of twenty from 26 December 2026, worst
+key-advantage first. Measured on the tree at tip 3ea04954a: the case-study aggregate fell from
+56.4% random tie / 57.0% earliest tie to 9.9% / 10.3% against a 30% ceiling, and unique-longest
+case studies fell from 131 to 18. Item type `mcq` now reads 18.1% / 17.6%, below the 25% chance
+baseline, so a candidate who picks the longest is no better than a guess on that population.
+
+It stopped at eighteen on purpose, and the reason is that the remaining gap is smaller than the
+noise a rewrite would introduce. In all eighteen the key is only one or two characters longer than
+its longest distractor and every option is already a complete statement, so the only available
+change is padding. A cosmetic edit that moves a number is worse than a measured, named remainder:
+those eighteen are left alone deliberately, not missed.
+
+Four shapes remain outside this rule because it only judges four-option single-answer items: 264
+`sata`, 15 `bowtie`, and most of the 35 `matrix` and 57 `highlight` items. Measured at the same tip,
+none of them carries an exploitable length tell. A guesser who picks the longest options scores
+66.0% on `sata` against 61.1% for random selection at the same count, 54.8% on `highlight` against
+49.0%, 51.1% on `bowtie` against 66.7%, and a fixed-column guesser scores 47.2% on `matrix` rows
+against roughly 46% chance. What those formats do hand over is structural: `sata` says how many to
+select, `bowtie` gives two per bucket of three, `highlight` gives three of six. That is the format
+speaking, not the item, and it is not fixable by editing options.

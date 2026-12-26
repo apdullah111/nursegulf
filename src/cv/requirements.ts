@@ -180,7 +180,7 @@ export const SA_REQUIREMENTS: Requirement[] = [
     label: 'Name written once, in full, in the header',
     severity: 'minor',
     test: (p) => Boolean(p.identity.name) && p.identity.nameConsistent,
-    missing: () => ['the full name at the top of the CV in the same form as the passport, with no shortened version'],
+    missing: () => ['the full name once, at the top of the CV, written in full with no shortened version'],
     where: 'Header',
     citation: 'Prometric admits a candidate only when the scheduling permit and the passport match exactly; DataFlow treats a name mismatch as a discrepancy.',
     why: 'A name mismatch is a documented DataFlow discrepancy, and at the test centre it means no admission.',
