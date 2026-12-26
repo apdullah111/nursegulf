@@ -1582,7 +1582,22 @@ refuse_collector_revert() {
     exit 1
   fi
   bad=""
+  # THE DIST PRODUCING A FILE IS NOT PERMISSION TO WRITE IT. The exemption below is right for a page the
+  # build renders and wrong for anything a collector owns, and documents/manifest.json is both: the build
+  # emits a copy, so it was exempt, and that is exactly how a publish reverted the collector for as long
+  # as this has been true. These paths are never exempt.
+  never_exempt=" documents/manifest.json "
   for f in $(git diff --cached --name-only); do
+    case "$never_exempt" in
+      *" $f "*)
+        main_blob=$(git rev-parse -q --verify "$MAIN_SHA:$f" 2>/dev/null || true)
+        staged_blob=$(git rev-parse -q --verify ":$f" 2>/dev/null || true)
+        if [ -n "$main_blob" ] && [ -n "$staged_blob" ] && [ "$main_blob" != "$staged_blob" ]; then
+          bad="$bad $f"
+        fi
+        continue
+        ;;
+    esac
     for d in $protect_dirs; do
       case "$f" in
         $d)
@@ -1636,6 +1651,32 @@ done
 # named were already being served: both of 26 December's successes passed the wait on try 1, against the
 # entry the site was already serving. The 25 December rewrite removed this phase and left its waits
 # behind. The waits are right; they need the push they describe to exist.
+# ---- A COLLECTOR'S FILE IS NOT THE BUILD'S TO WRITE (27 December 2026) ----------------------------
+# The rsync above lays the build over this tree, and the build's copy of a collector-owned path is a
+# BUILD-TIME SNAPSHOT: dist/documents/manifest.json carries the probe_at main had when the build ran.
+# The carry before the build takes main's copy, and the rsync then puts the older one back - so every
+# publish's assets commit wrote a five-hour-old manifest over the documents collector's current one.
+# Main's own history shows it plainly: the collector wrote probe_at 20:29:54 at 20:29:55 on 26 December
+# and the next assets commit at 22:30 put 14:55:02 back. refuse_collector_revert cannot see it, because
+# that guard exempts any path the dist produces and the dist produces this one.
+# So the collector's paths are re-read from main HERE, after the rsync and before anything is staged,
+# which is the only point where the tree's copy can be made to be main's copy rather than the build's.
+# THE ONE PATH THIS PUBLISH CAN REVERT TODAY. documents/manifest.json is collector-owned AND produced by
+# the build, so the rsync lays the build's copy over main's and the assets commit would push it back - the
+# collector's probe_at goes backwards on every publish. Take main's copy here, after the rsync and before
+# anything is staged. The full collector carry runs before the build; it cannot run again at this point
+# (it refuses cv/sets.json on a tree that already tracks main), so this is the narrow repair, and the
+# never-exempt list in refuse_collector_revert is the belt that catches any path this misses.
+if [ -n "${MAIN_SHA:-}" ] && git cat-file -e "$MAIN_SHA:documents/manifest.json" 2>/dev/null; then
+  git show "$MAIN_SHA:documents/manifest.json" > /tmp/collector-manifest.$$ 2>/dev/null
+  if cmp -s /tmp/collector-manifest.$$ documents/manifest.json; then
+    rm -f /tmp/collector-manifest.$$
+  else
+    mv /tmp/collector-manifest.$$ documents/manifest.json
+    echo "== documents/manifest.json: took main's copy before the assets commit (the build's copy is a snapshot)"
+  fi
+fi
+
 git add -A
 git reset -q -- '*.html' || true
 if git diff --cached --quiet; then
@@ -1767,7 +1808,15 @@ if git diff --cached --quiet; then
   # Nothing to stage while the pages still differ from main's means the page change went out somewhere
   # else - the assets commit, or an earlier attempt. That is the out-of-order state, and it must be
   # loud rather than a line that reads like a quiet publish.
-  if [ "$page_change" = "1" ]; then
+  # page_change was read here and assigned NOWHERE in this script, so under set -u this branch was
+  # fatal: any publish whose pages phase staged nothing died with "page_change: unbound variable"
+  # instead of printing either message below. The condition it was meant to test is the one in the
+  # comment above it - the tree's pages still differ from main's while nothing is staged for them.
+  # The ref has to be FRESH here: this phase runs after the assets commit was pushed, so the local
+  # origin/main is one behind the server and a stale comparison reported "pages differ from main" over
+  # the commit the run itself had just pushed. Read main again before asking the question.
+  git fetch -q origin main 2>/dev/null || true
+  if ! git diff --quiet origin/main HEAD -- . ; then
     echo "STOPPED: the pages differ from main's but nothing is staged for them, so the page change reached main by another path. Nothing more pushed." >&2
     exit 1
   fi
