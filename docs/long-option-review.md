@@ -83,3 +83,16 @@ none of them carries an exploitable length tell. A guesser who picks the longest
 against roughly 46% chance. What those formats do hand over is structural: `sata` says how many to
 select, `bowtie` gives two per bucket of three, `highlight` gives three of six. That is the format
 speaking, not the item, and it is not fixable by editing options.
+
+## Equalise pass: nclex track, batch one (26 Dec 2026)
+
+The pass that follows the second-longest cue works from the rank the key sits at, not from the
+ratio above, and equalises the four option lengths toward each other instead of pushing a distractor
+past the key. Batch one, twenty items, all from the 16-20 character spread band.
+
+Named as cannot-equalise, with the four lengths as they stood and why no edit improves it:
+
+- nclex-0649 (batch-26, pharm), option lengths 81 / 70 / 61 / 75, key at 75. Two distractors would
+  have to sit above 75 for the key to stop being the second-longest, and the 61-character one can
+  only reach that by padding; shortening the key below 70 drops "with the new potassium", which is
+  the finding that makes it correct. Left as it stands.
