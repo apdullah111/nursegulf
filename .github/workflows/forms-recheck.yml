@@ -426,6 +426,19 @@ jobs:
               if [ -f forms/log.jsonl ]; then
                 rsync -a forms/log.jsonl "/tmp/carry-$branch/forms/log.jsonl"
               fi
+              # THE STATE GOES TOO, AND IT IS THE ONE FILE WHOSE STALENESS HID A DEFECT (26 December).
+              # forms/state.json is tracked on cf-root and gitignored on source and main, and until
+              # today nothing carried it: the copy on cf-root was from 22 December and the copy on
+              # source from 19 December while the collector succeeded at 10:29 that morning. So the
+              # audit, which reads this file to date the manifest, was reading a frozen snapshot and
+              # could not tell "nothing has changed" from "nothing has run".
+              # cf-root only. main is what github.io serves and what the publisher pushes to, and a
+              # frequent committer there is contention for no gain - the audit reads cf-root.
+              # The `git diff --cached --quiet` guard below already means an unchanged sweep commits
+              # nothing, so this adds a commit only when the state actually moved.
+              if [ -f forms/state.json ]; then
+                rsync -a forms/state.json "/tmp/carry-$branch/forms/state.json"
+              fi
             fi
             local here; here=$(pwd)
             cd "/tmp/carry-$branch" || return 1
