@@ -8,6 +8,22 @@
 # them only goes up once the new entry chunk answers 200 from the live URL. Old HTML keeps working
 # through the window because the tree retains the previous build's assets.
 #
+# WHAT THIS PUBLISHER LEARNED ON 26 DECEMBER 2026, written here because the lessons are about this file:
+#   * A moved main is reconciled, not refused, when every moved path is one this tree did not change. The
+#     carry list is read from the build tree, then the deploy tree, then source - never only from the
+#     deploy tree, which tracks main and does not carry it.
+#   * Main is read from the REMOTE (git ls-remote), and both baselines move to the tip this run pushed.
+#     A restarted run that compares against the tip from before its own push refuses its own output.
+#   * A push is refused while a rebase is in progress: HEAD is then a replay part-way through, and a push
+#     from that state once went out because the rebase paused with its output suppressed.
+#   * A half-published main is named with both entry names and the assets commit - IN PROGRESS when this
+#     run created it, HALF-PUBLISHED when it did not - before a publish and after a failed push.
+#   * The ledger records each phase when it lands, not in the completion block, so a killed run still
+#     says what it put on main.
+#   * Self-tests assert on CAPTURED output, never through a pipeline: under pipefail a command that
+#     returns 1 makes the pipeline 1 even when grep matched, which produced two false failures in one
+#     morning (this file's carry-list resolver and its half-published test).
+#
 # 26 December 2026: the assets phase was missing from the code for a day while this header and the waits
 # below still described it, so any build whose chunks changed waited for files that only that phase could
 # push, and no code change could ship. A build with data-only changes passed on the first try and read as
@@ -183,6 +199,15 @@ except Exception:
   fi
   if [ "$entry" = "$html_entry" ]; then return 1; fi
   assets=$(git log --format='%h %s' -n 12 "$tip" 2>/dev/null | grep -F '(assets)' | head -1)
+  # WHOSE STATE IS IT? A two-phase publish is SUPPOSED to sit with its assets up and its pages commit
+  # still to come - that is the design, not a fault. Printing HALF-PUBLISHED for it would make the word
+  # mean "a publish is running" and the one that matters would be skimmed within a week (main, 26 Dec).
+  # So the label carries the difference: $1 = in-run from this publish's own failure paths (where its
+  # assets push has landed by definition), or the assets commit's subject naming this run's source.
+  if [ "${1:-}" = "in-run" ] || { [ -n "${SRC:-}" ] && printf '%s' "$assets" | grep -q "source ${SRC:0:10}"; }; then
+    echo "IN PROGRESS: this run's assets are pushed (${assets}) and its pages commit follows. Not a half-published state." >&2
+    return 1
+  fi
   echo "HALF-PUBLISHED: main at ${tip:0:9} is serving a build-id that names $entry while its index.html names ${html_entry:-no entry asset at all}" >&2
   [ -n "$assets" ] && echo "  the assets commit with no pages commit on top of it: $assets" >&2
   echo "  The next publish resolves this by pushing the missing pages commit; nothing is lost, and the old" >&2
@@ -220,6 +245,17 @@ if [ "${1:-}" = "--self-test-half-published" ]; then
     echo "FAIL: the pages commit did not clear the half-published state"; _st_fail=1
   else
     echo "ok    pushing the missing pages commit clears it"
+  fi
+  # The same shape, produced by THIS run: it must read as progress, not as a fault. Not a pipeline -
+  # with pipefail a report that returns 1 makes the pipeline 1 even when grep matched.
+  printf '{"entry_name":"assets/index-ccc.js"}\n' > build-id.json
+  git add -A >/dev/null; git commit -qm "batch (source abc1234567) (assets)"; git push -q origin HEAD:main
+  SRC=abc1234567deadbeef
+  _hp_out=$(report_half_published in-run 2>&1 || true)
+  if printf '%s' "$_hp_out" | grep -q "IN PROGRESS"; then
+    echo "ok    this run's own assets push reads as in progress, not as half-published"
+  else
+    echo "FAIL: this run's own assets push was not recognised as its own: $_hp_out"; _st_fail=1
   fi
   cd / && rm -rf "$_tmp"
   [ "$_st_fail" -eq 0 ] && echo "half-published self-test: PASS" || echo "half-published self-test: FAIL"
@@ -494,6 +530,20 @@ fi
 # A rejected push means main moved under the publish. Rebase and restart the whole script rather
 # than retrying the push alone: a rebase changes the tree the gates just approved, so the build and
 # every check have to run again on what will actually be pushed. Three attempts, then stop loudly.
+# ---- THE LEDGER LEARNS EACH PHASE AS IT LANDS (26 December 2026) --------------------------------
+# The publish writes its ledger rows in the completion block, so a run killed after its work has landed
+# leaves main carrying a publish with no record of it - twice today. A row per phase, written when the
+# push succeeds, costs one line per phase and means a killed run still says what it put on main.
+# It is deliberately non-fatal: a record that can stop a deploy is worse than a missing row.
+ledger_phase() {
+  local phase=$1 commit=$2
+  local out=${LEDGER_PHASES:-/downloads/.ledger-publish-phases.jsonl}
+  printf '{"at":"%s","phase":"%s","source":"%s","commit":"%s","subject":"%s"}\n' \
+    "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$phase" "${SRC:-}" "$commit" \
+    "$(git log -1 --format=%s "$commit" 2>/dev/null | sed 's/"/\\"/g' | cut -c1-120)" >> "$out" 2>/dev/null || true
+  echo "ledger: recorded the $phase phase as $commit" >&2
+}
+
 push_main() {
   what=$1
   # THE TIP CHECK, AND WHY IT EXISTS (24 December 2026). Everything above compares this tree against
@@ -610,6 +660,15 @@ RECONCILE_CARRY
   fi
   # After a successful push this run IS main's tip: both baselines move to it, so nothing that follows
   # compares against a main that already contains what this run just wrote.
+  # A REBASE IN PROGRESS MEANS HEAD IS A REPLAY MID-WAY (26 December 2026). A push issued while one was
+  # paused put the rebase's onto-commit on the wire; that time it was a no-op because the tip happened to
+  # match, which is luck rather than safety. One directory test turns "I will remember to check" into a
+  # stop, and a stop is worth more than a memory under time pressure.
+  _gitdir=$(git rev-parse --git-dir 2>/dev/null)
+  if [ -d "$_gitdir/rebase-merge" ] || [ -d "$_gitdir/rebase-apply" ]; then
+    echo "STOPPED: a rebase is in progress in this tree, so HEAD is a replay part-way through and not the commit this publish means to push. Nothing pushed." >&2
+    return 1
+  fi
   if git push "$URL" HEAD:main; then EXPECT_TIP=$(git rev-parse HEAD); MAIN_SHA=$EXPECT_TIP; return 0; fi
   if [ "$ATTEMPT" -ge 3 ]; then
     echo "STOPPED: the $what push was rejected on attempt $ATTEMPT of 3 and main keeps moving." >&2
@@ -1300,11 +1359,20 @@ if ! node "$SRC_TREE/scripts/cv/check-profile-generations.mjs" --self-test > /tm
   echo "STOPPED: the CV profile gate failed its own control, so its verdict is not evidence. Nothing committed, nothing pushed." >&2
   exit 10
 fi
-node "$SRC_TREE/scripts/cv/check-profile-generations.mjs" --dir "$TREE/cv" --feed "$TREE/jobs/index.json"
+# THE REFUSAL CARRIES THE TIMESTAMPS, not only the verdict (26 December 2026). On 26 December this gate
+# stopped two publishes and the sentence said the file "is not one generation" without saying which
+# generations - so the reader had to scroll up to the check's own lines to learn that AE, GB and SA each
+# had a header from 08:20 and records from 11:00. A refusal that names the two moments is a refusal
+# someone can act on; one that names a category is not.
+PROFILE_OUT=$(node "$SRC_TREE/scripts/cv/check-profile-generations.mjs" --dir "$TREE/cv" --feed "$TREE/jobs/index.json" 2>&1)
 PROFILE_RC=$?
+[ -n "$PROFILE_OUT" ] && printf '%s\n' "$PROFILE_OUT" >&2
 case "$PROFILE_RC" in
   0) : ;;
-  1) echo "STOPPED: cv/profile.json in this tree is not one generation, or its numbers are not the ones its records produce. Nothing committed, nothing pushed." >&2
+  1) echo "STOPPED: cv/profile.json in this tree is not one generation, or its numbers are not the ones its records produce. The generations it found, per country:" >&2
+     printf '%s\n' "$PROFILE_OUT" | grep -E "header|generation|breakdown" | sed 's/^/  /' >&2
+     echo "  Nothing committed, nothing pushed. The file's header and its records must come from one moment;" >&2
+     echo "  regenerating it on main is the fix, and reverting the commit that split them is the honest fallback." >&2
      exit 10 ;;
   *) echo "WARNING: the CV profile check could not run (exit $PROFILE_RC). The publish continues; this is the GATE failing, not the site." >&2 ;;
 esac
@@ -1449,7 +1517,8 @@ else
     echo "STOPPED: the assets commit failed. Nothing pushed." >&2
     exit 1
   fi
-  push_main assets || { echo "STOPPED: the assets push failed." >&2; report_half_published || true; exit 1; }
+  push_main assets || { echo "STOPPED: the assets push failed." >&2; report_half_published in-run || true; exit 1; }
+  ledger_phase assets "$(git rev-parse HEAD)"
 fi
 
 # What main serves now, and what this build would replace it with. Both are read here, before any
@@ -1579,7 +1648,8 @@ else
     echo "STOPPED: the pages commit failed. Nothing pushed." >&2
     exit "$commit_status"
   fi
-  push_main pages || { echo "STOPPED: the pages push failed." >&2; report_half_published || true; exit 1; }
+  push_main pages || { echo "STOPPED: the pages push failed." >&2; report_half_published in-run || true; exit 1; }
+  ledger_phase pages "$(git rev-parse HEAD)"
   # <<< github-io-build-commit
   # pages.dev's build-id names the cf-root commit Cloudflare built; github.io's named nothing, so the
   # host Abdullah shares could not say which build it serves. That stopped being a record nicety on
