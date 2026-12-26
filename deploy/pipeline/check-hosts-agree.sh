@@ -180,6 +180,18 @@ for i in $(seq 1 "$ATTEMPTS"); do
           exit 2
         fi
         if [ "$REF_SHA" = "$EXPECT_SOURCE" ] && [ "$CF_SHA" = "$EXPECT_SOURCE" ]; then
+          # EVERY PAGE, NOT FIVE (26 December 2026). The comparisons above sample five routes plus the
+          # feeds and three named files, which misses the page nobody would catch: one whose
+          # reader-visible text differs while the feeds and named files match. A board measured "0 of
+          # 258 pages byte-identical" and was right about the bytes and wrong about the site - two hosts
+          # building one source never match byte for byte, because each build hashes its own chunk names
+          # into the markup, and the text always can. This reads all 258 from the sitemap. It refuses
+          # when a page does not answer on both hosts: a page that could not be fetched is not a page
+          # that agrees.
+          if [ "${TEXT_SWEEP:-1}" = "1" ] && ! node /downloads/nightly/check-hosts-text.mjs --ref "$REF" --cf "$CF"; then
+            echo "STOPPED: the two hosts do not read the same page for page, or a page could not be read on both. This is the comparison the sampled routes cannot make." >&2
+            exit 1
+          fi
           echo "hosts agree: both serve source ${EXPECT_SOURCE} (github.io build_commit ${REF_COMMIT}, pages.dev build_commit ${CF_COMMIT}); $(printf '%s\n' "$REF_TABLE" | wc -l | tr -d ' ') comparison(s) matched; pages.dev caught up after ${waited}s"
           exit 0
         fi

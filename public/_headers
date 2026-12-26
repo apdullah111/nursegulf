@@ -17,3 +17,20 @@
 # *.pages.dev host because it is not a zone in the account. So they revalidate like every other page.
 /interview/*
   Cache-Control: public, max-age=0, must-revalidate
+
+# SECURITY HEADERS THE HOST DOES NOT ADD FOR US (26 December 2026). Measured on the served response,
+# not on this file: github.io sent only strict-transport-security, pages.dev sent only
+# referrer-policy and x-content-type-options - both Cloudflare defaults, not this file. Nothing here
+# is a rewrite of the caching rules above; they come first for that reason.
+#
+# What is deliberately NOT here: a script-restricting Content-Security-Policy. The served home page
+# carries eight script tags including inline boot code, so a policy strict enough to be worth having
+# needs hashes for each of them, and a wrong one takes sign-in and the intro down. That is a change
+# with its own measurement, not a header added in passing. The CSP line below restricts framing only,
+# which is the one directive that cannot break a script.
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: frame-ancestors 'self'
