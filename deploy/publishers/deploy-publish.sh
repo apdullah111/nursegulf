@@ -1771,6 +1771,10 @@ if git diff --cached --quiet; then
   # fatal: any publish whose pages phase staged nothing died with "page_change: unbound variable"
   # instead of printing either message below. The condition it was meant to test is the one in the
   # comment above it - the tree's pages still differ from main's while nothing is staged for them.
+  # The ref has to be FRESH here: this phase runs after the assets commit was pushed, so the local
+  # origin/main is one behind the server and a stale comparison reported "pages differ from main" over
+  # the commit the run itself had just pushed. Read main again before asking the question.
+  git fetch -q origin main 2>/dev/null || true
   if ! git diff --quiet origin/main HEAD -- . ; then
     echo "STOPPED: the pages differ from main's but nothing is staged for them, so the page change reached main by another path. Nothing more pushed." >&2
     exit 1
