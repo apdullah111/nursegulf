@@ -43,6 +43,20 @@ function git(repo, args) {
  * Never returns a ref this run did not fetch; never falls back.
  */
 export function freshRef(name, { repo = process.cwd(), remote = 'origin', depth = 1 } = {}) {
+  /* FETCH_HEAD IS NOT A BRANCH (26 December 2026). It is whatever the last fetch happened to write.
+     On 25 December a gate was invoked with `--cf-root FETCH_HEAD`, the resolver derived the branch
+     "FETCH_HEAD" from it and asked the remote for a branch by that name. That clone also carried a
+     local refs/heads/FETCH_HEAD, so the mistake looked like a real ref to anyone reading the log; it
+     refused NOT-RUN, the right verdict reached by luck. Refuse the name itself, and say what to use.
+     The sentence about a local branch is only true where one exists, so it is checked, not asserted:
+     a refusal that describes a state the tree is not in is the same defect as a check that measures
+     the wrong thing. */
+  if (/^(?:refs\/(?:heads\/|remotes\/[^/]+\/)?)?FETCH_HEAD$/.test(String(name).trim())) {
+    let localBranch = false;
+    try { git(repo, ['rev-parse', '--verify', '--quiet', 'refs/heads/FETCH_HEAD']); localBranch = true; } catch { localBranch = false; }
+    return { ok: false, ref: 'FETCH_HEAD', branch: 'FETCH_HEAD',
+      error: `FETCH_HEAD is not a branch: it is whatever the last fetch happened to write${localBranch ? ', and this tree also carries a local branch by that name, so a check that asks for it compares against nothing it chose' : ', so a check that asks for it compares against nothing it chose'}. Name the branch you mean - source, main or cf-root - or its tracking ref refs/remotes/origin/<branch>.` };
+  }
   const branch = branchOf(name);
   const ref = `refs/remotes/${remote}/${branch}`;
   try {
@@ -77,6 +91,16 @@ export function freshRefs(names, opts = {}) {
 }
 
 function selfTest() {
+  /* FETCH_HEAD is refused by name, before any fetch, and the refusal says what to use instead. */
+  {
+    const r = freshRef('FETCH_HEAD', { repo: process.cwd() });
+    if (!r.ok && /FETCH_HEAD is not a branch/.test(r.error) && /source, main or cf-root/.test(r.error)) {
+      console.log('ok    a bare FETCH_HEAD is refused, and the refusal names the branches to use');
+    } else {
+      console.log(`FAIL  FETCH_HEAD was not refused as a name: ${JSON.stringify(r)}`);
+      process.exitCode = 1;
+    }
+  }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'refs-selftest-'));
   const remote = path.join(dir, 'remote.git');
   const work = path.join(dir, 'work');
@@ -116,6 +140,16 @@ function selfTest() {
       if (!describe(r).includes(r.sha.slice(0, 7))) problems.push('describe() does not name the commit');
     }
 
+    /* The FETCH_HEAD refusal describes the tree it is looking at, and nothing more: the sentence about
+       a local branch by that name appears only where one exists. */
+    const noBranch = freshRef('FETCH_HEAD', { repo: clone });
+    if (noBranch.ok) problems.push('freshRef accepted FETCH_HEAD');
+    else if (/carries a local branch/.test(noBranch.error)) problems.push('the FETCH_HEAD refusal claims a local branch in a clone that has none');
+    run(clone, ['branch', 'FETCH_HEAD', secondSha]);
+    const withBranch = freshRef('FETCH_HEAD', { repo: clone });
+    if (withBranch.ok) problems.push('freshRef accepted FETCH_HEAD when a local branch of that name exists');
+    else if (!/carries a local branch/.test(withBranch.error)) problems.push('the FETCH_HEAD refusal does not mention the local branch that is actually there');
+
     const bad = freshRef('origin/does-not-exist', { repo: clone });
     if (bad.ok) problems.push('freshRef accepted a branch that does not exist on the remote');
     else if (!/could not fetch/.test(bad.error)) problems.push(`freshRef's refusal does not say what failed: ${bad.error}`);
@@ -126,7 +160,7 @@ function selfTest() {
     for (const p of problems) console.error('refs: SELF-TEST FAILED - ' + p);
     return 1;
   }
-  console.log('refs: self-test passes - a stale local ref is refreshed, the fetched sha is the remote tip, and an unknown branch is refused');
+  console.log('refs: self-test passes - a stale local ref is refreshed, the fetched sha is the remote tip, an unknown branch is refused, and the FETCH_HEAD refusal describes the tree it is looking at');
   return 0;
 }
 

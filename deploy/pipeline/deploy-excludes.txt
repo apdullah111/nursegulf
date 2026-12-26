@@ -17,6 +17,12 @@ jobs/countries/
 jobs/desc/**
 scholarships/*.json
 diplomas/*.json
+# The CV requirement sets belong to the rebuild workflow, which commits them to main. A publish
+# carries its own build of public/cv/req-*.json over them, and that is what kept the stamps at
+# yesterday's 03:34 all day while the workflow's 17:26 run went green: main's file was replaced at
+# 23:04 by a publish. Pattern, not directory: cv/sets.json and cv/profile.json are written by the
+# build itself and must keep shipping. 12 Dec.
+cv/req-*.json
 
 # events/ was on this list until 11 Dec, on the theory that its collector owned it. It does not:
 # the collector wrote main and the publish was forbidden to, so the two hosts drifted (pages.dev
@@ -37,3 +43,21 @@ forms/files/**
 
 # The watcher's own workflow lives on main and is not built from source.
 .github/**
+
+
+# The Vite build manifest is a map for the build, not an asset for the site. The prerenderer reads
+# dist/.vite/manifest.json to find a route's chunk and emit its modulepreload; nothing served fetches
+# it, and it carries a new hash on every build. Shipping it made every publish rewrite a file whose
+# only reader runs before the copy, and on 26 December a restarted run read its own write back as
+# another lane's change to main and refused the publish. Excluded from the copy and still produced:
+# manifest: true stays in vite.config.ts, because the cure for shipping a build map is to stop
+# shipping it, not to stop building it.
+.vite/**
+.vite/
+# BOTH HOSTS DO NOT GET THIS, AND THAT IS SETTLED (26 December 2026). github.io serves main's root, so
+# deleting .vite/manifest.json there made it 404 and the site kept loading: the page's own scripts are
+# untouched, /nursegulf/assets/index-*.js returned 200 and id="root" was in the markup. pages.dev still
+# answers 200 for it and should be left alone: Cloudflare builds cf-root itself and serves the dist it
+# produces, so that copy is Cloudflare's own build output, not something this tree ships. Removing it
+# there is a project-settings change on a host we do not touch for a file that is not sensitive - it
+# names chunks that are already public. Do not delete it again on the strength of the asymmetry.

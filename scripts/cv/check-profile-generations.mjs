@@ -47,6 +47,34 @@ const arg = (n, d) => {
   return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : d;
 };
 
+/**
+ * The two stamps are compared as INSTANTS, not as strings (26 December 2026). A file that states one
+ * generation can spell that instant two ways - a trailing Z or +00:00, six fractional digits or three -
+ * and the string comparison this replaced reported "the header comes from one generation and the
+ * breakdown from another" for a file that was never split, then skipped the country entirely, so the
+ * false verdict was the whole verdict. Reproduced on a copy of main's cv: one req file's built_at
+ * rewritten from ...732348Z to ...732348+00:00, same instant, refused as mixed.
+ *
+ * A real split still refuses: two instants that differ by any amount fail the comparison, and the
+ * message prints both stamps as written so a reader can tell a formatting difference from a gap.
+ */
+function parseStamp(v) {
+  const t = Date.parse(String(v));
+  return Number.isFinite(t) ? t : null;
+}
+
+function sameInstant(a, b) {
+  if (a === b) return true;
+  const ta = parseStamp(a);
+  const tb = parseStamp(b);
+  if (ta !== null && tb !== null) return ta === tb;
+  return false;
+}
+
+function formsDiffer(a, b) {
+  return a !== b;
+}
+
 /** Every way the file can disagree with the files behind it. Empty means clean. */
 export function faults(profile, counts, dir, readJson, exists) {
   const out = [];
@@ -68,8 +96,8 @@ export function faults(profile, counts, dir, readJson, exists) {
       out.push(`${cc}: req-${cc}.json states no generation, so the header's ${headerGen} cannot be checked against it`);
       continue;
     }
-    if (headerGen !== recordsGen) {
-      out.push(`${cc}: the header comes from one generation and the breakdown from another - header ${headerGen}, records ${recordsGen}`);
+    if (!sameInstant(headerGen, recordsGen)) {
+      out.push(`${cc}: the header comes from one generation and the breakdown from another - header ${headerGen}, records ${recordsGen}${formsDiffer(headerGen, recordsGen) ? ' (two different instants written in the forms shown)' : ''}`);
       continue;
     }
     generations.push(headerGen);
@@ -90,8 +118,11 @@ export function faults(profile, counts, dir, readJson, exists) {
       if (a !== b) out.push(`${r.cc}: ${field} is ${a} in the file and ${b} from the records (generation ${want.built_at})`);
     }
   }
-  const oldest = generations.slice().sort()[0];
-  if (oldest && profile.built_at !== oldest) {
+  /* Also on instants, for the same reason as the per-country comparison: the oldest generation and
+     the file stamp are two writings of a time, and sorting them as strings also picks the wrong one
+     when the forms differ (Z sorts before +). */
+  const oldest = generations.slice().sort((a, b) => (parseStamp(a) ?? 0) - (parseStamp(b) ?? 0))[0];
+  if (oldest && !sameInstant(profile.built_at, oldest)) {
     out.push(`the file stamp is ${profile.built_at || 'absent'} and the oldest generation it carries is ${oldest}`);
   }
   return out;
@@ -206,6 +237,13 @@ function selfTest() {
   write(JSON.parse(JSON.stringify({ ...clean, built_at: GEN_A })));
   execFileSync(process.execPath, [DERIVE, '--dir', tmp, '--feed', feedPath], { encoding: 'utf8' });
   expect('the clean file passes again', 0, ['one generation per country'], run());
+  /* The same instant, written the other way. Before the comparison was made on instants this was the
+     false alarm: one writer stamped ...Z and the other ...+00:00, and the country was reported as a
+     split. The case is here so a future edit cannot quietly restore the string comparison. */
+  const form = read();
+  form.countries.ZZ.built_at = GEN_A.replace(/Z$/, '+00:00');
+  write(form);
+  expect('the same instant in a different form is not a split, and the country still passes', 0, ['one generation per country'], run());
 
   fs.rmSync(tmp, { recursive: true, force: true });
   for (const c of cases) console.log(`${c.ok ? 'PASS' : 'FAIL'} ${c.name} (exit ${c.code})`);
