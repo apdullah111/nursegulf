@@ -1,0 +1,1 @@
+import{j as r}from"./react-vendor-BriE5KIz.js";import{P as p,p as s,a as e}from"./pathways-DnlAU90X.js";import{aw as i}from"./index-uZI5ciiE.js";import"./documents-BmzVrck4.js";import"./IconMapPin-BUx3uXtr.js";function h({arg:t,go:a}){if(!t)return r.jsx(p,{go:a});const o=s(t);return o?r.jsx(e,{page:o,go:a}):r.jsx(i,{path:"pathway/"+t,go:a})}export{h as default};
