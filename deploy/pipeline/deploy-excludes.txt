@@ -54,3 +54,10 @@ forms/files/**
 # shipping it, not to stop building it.
 .vite/**
 .vite/
+# BOTH HOSTS DO NOT GET THIS, AND THAT IS SETTLED (26 December 2026). github.io serves main's root, so
+# deleting .vite/manifest.json there made it 404 and the site kept loading: the page's own scripts are
+# untouched, /nursegulf/assets/index-*.js returned 200 and id="root" was in the markup. pages.dev still
+# answers 200 for it and should be left alone: Cloudflare builds cf-root itself and serves the dist it
+# produces, so that copy is Cloudflare's own build output, not something this tree ships. Removing it
+# there is a project-settings change on a host we do not touch for a file that is not sensitive - it
+# names chunks that are already public. Do not delete it again on the strength of the asymmetry.
