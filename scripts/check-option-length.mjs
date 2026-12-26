@@ -49,7 +49,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { GAP_FLOOR, RATIO_FLOOR, SECTION_FLOOR, AGGREGATE_CEILING, AGGREGATE_MIN_POPULATION, spread, judge, queueFor, longestShare, aggregateVerdict } from './option-length-rule.mjs';
+import { GAP_FLOOR, RATIO_FLOOR, SECTION_FLOOR, AGGREGATE_CEILING, AGGREGATE_MIN_POPULATION, SECOND_CEILING, SECOND_TARGET_BANK, spread, judge, queueFor, longestShare, aggregateVerdict, rankShare, secondVerdict } from './option-length-rule.mjs';
 import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const DIR = BANK_INPUT;
@@ -86,6 +86,7 @@ const sectionFloor = asNum('section-floor', SECTION_FLOOR);
 const aggregateCeiling = asNum('aggregate-ceiling', AGGREGATE_CEILING);
 const aggregateMinPopulation = asNum('aggregate-min-population', AGGREGATE_MIN_POPULATION);
 const aggregateMode = arg('aggregate', 'hard');
+const secondCeiling = asNum('second-ceiling', SECOND_CEILING);
 if (!['hard', 'ratchet'].includes(aggregateMode)) {
   console.error(`--aggregate must be hard or ratchet, got ${aggregateMode}`);
   process.exit(1);
@@ -264,6 +265,20 @@ function selfTest(items) {
   if (Math.abs(tie.random - 0.5) > 1e-9 || Math.abs(tie.earliest - 1) > 1e-9 || tie.worst !== 1) {
     failed.push(`aggregate self-test: tie handling must report random 0.5 and earliest 1 and judge on 1 (got ${JSON.stringify(tie)})`);
   }
+  // THE SECOND-LONGEST LIMB. A population whose key is second-longest in 60% of items must fail, one at
+  // chance must pass, and a tie must be set aside rather than resolved in the writer's favour. Without
+  // these three, the limb can be deleted and every build stays green - which is how the blind spot
+  // lasted as long as it did.
+  const secondPop = Array.from({ length: 300 }, (_, i) => ({ lens: i % 100 < 60 ? [120, 110, 40, 30] : [40, 120, 30, 110], key: i % 100 < 60 ? 1 : 0 }));
+  const secondBad = secondVerdict(rankShare(secondPop), { ceiling: secondCeiling, minPopulation: aggregateMinPopulation });
+  if (!secondBad.judges || !secondBad.fails) failed.push(`second-longest self-test: a population with the key second-longest in 60% of items must fail (got ${JSON.stringify(secondBad)})`);
+  const secondChancePop = Array.from({ length: 300 }, (_, i) => ({ lens: [40, 110, 120, 30], key: i % 4 }));
+  const secondOk = secondVerdict(rankShare(secondChancePop), { ceiling: secondCeiling, minPopulation: aggregateMinPopulation });
+  if (!secondOk.judges || secondOk.fails) failed.push(`second-longest self-test: a population with the key at each rank a quarter of the time must pass (got ${JSON.stringify(secondOk)})`);
+  const secondTied = rankShare([{ lens: [120, 120, 40, 30], key: 1 }, { lens: [120, 110, 40, 30], key: 1 }]);
+  if (secondTied.n !== 1 || secondTied.tied !== 1 || Math.abs(secondTied.second - 1) > 1e-9) {
+    failed.push(`second-longest self-test: a tie must be counted and set aside, leaving only the unambiguous item judged (got ${JSON.stringify(secondTied)})`);
+  }
 
   if (failed.length) {
     console.error('self-test failed:');
@@ -323,7 +338,7 @@ function tally(items) {
  * same items the per-item rule is applied to (four options, exactly one key). Each is measured for
  * what a candidate scores by always picking the longest option, and judged against the ceiling.
  */
-function aggregatePopulations(pop, { ceiling, minPopulation }) {
+function aggregatePopulations(pop, { ceiling, minPopulation, secondCeiling }) {
   const groups = new Map();
   const push = (key, lens, answer) => {
     if (!groups.has(key)) groups.set(key, []);
@@ -343,7 +358,16 @@ function aggregatePopulations(pop, { ceiling, minPopulation }) {
   return [...groups]
     .map(([key, entries]) => {
       const share = longestShare(entries);
-      return { key, share, verdict: aggregateVerdict(share, { ceiling, minPopulation }) };
+      // The second limb: the longest-pick score above cannot see a key that sits one rank down, so
+      // every population carries its full rank distribution and its second-longest share as well.
+      const rank = rankShare(entries);
+      return {
+        key,
+        share,
+        verdict: aggregateVerdict(share, { ceiling, minPopulation }),
+        rank,
+        second: secondVerdict(rank, { ceiling: secondCeiling, minPopulation }),
+      };
     })
     .sort((a, b) => rank(a.key) - rank(b.key) || b.share.worst - a.share.worst);
 }
@@ -451,7 +475,7 @@ if (totals.items + excluded !== declared) {
 // items, and this guard is what makes that true rather than assumed: the aggregate that a build is
 // failed on must be a number about the bank the per-item queue describes, not about a population the
 // aggregate quietly narrowed for itself.
-const aggRows = aggregatePopulations(items, { ceiling: aggregateCeiling, minPopulation: aggregateMinPopulation });
+const aggRows = aggregatePopulations(items, { ceiling: aggregateCeiling, minPopulation: aggregateMinPopulation, secondCeiling });
 const aggBank = aggRows.find((r) => r.key === 'bank|all');
 if (!aggBank || aggBank.share.n + aggBank.share.flat !== totals.items) {
   console.error(
@@ -559,6 +583,34 @@ for (const { key, share, verdict } of aggRows) {
   }
 }
 
+// THE SECOND-LONGEST LIMB. Same treatment as the longest limb above, for the same reason: a
+// population that passes the longest-pick ceiling can still be answerable by a fixed rule one rank
+// down, which is exactly what the bank did on 26 Dec 2026. A baseline written before this limb existed
+// records no second-longest figure, so in ratchet mode a missing record is debt and not a breach -
+// otherwise the gate would fail every build on the day it learned to look, which is how a gate gets
+// switched off rather than fixed. The first --write-baseline after this lands records it.
+for (const { key, rank, second } of aggRows) {
+  if (!second.over) continue;
+  const what = `${key}: the key is the second-longest option in ${pct(rank.second)} of ${rank.n} items (ceiling ${pct(secondCeiling)}, chance ${pct(rank.chance)})`;
+  if (!second.judges) {
+    aggDebt.push(`${what} - under ${aggregateMinPopulation} items, so reported and not judged`);
+    continue;
+  }
+  if (aggregateMode === 'hard') {
+    aggBreaches.push(what);
+    continue;
+  }
+  const was = baseline?.aggregates?.[key];
+  const recorded = Number.isFinite(was?.second) ? was.second : null;
+  if (recorded === null) {
+    aggDebt.push(`${what} - the baseline records no second-longest figure for this population, so it is carried as debt until the next --write-baseline records it`);
+  } else if (rank.second > recorded + 1e-9) {
+    aggBreaches.push(`${what}, up from ${pct(recorded)} in the baseline. The content pass may not make the cue easier.`);
+  } else {
+    aggDebt.push(`${what} - at or below the ${pct(recorded)} recorded in the baseline, so debt and not a failure`);
+  }
+}
+
 const report = {
   floors,
   tree: { head: headTree, bankUncommittedFiles: bankDirty },
@@ -571,8 +623,9 @@ const report = {
   }),
   breaches,
   aggregate: { mode: aggregateMode, ceiling: aggregateCeiling, minPopulation: aggregateMinPopulation },
+  secondCeiling,
   aggregates: Object.fromEntries(
-    aggRows.map((r) => [r.key, { n: r.share.n, random: r.share.random, earliest: r.share.earliest, judged: r.verdict.judges, fails: r.verdict.fails }])
+    aggRows.map((r) => [r.key, { n: r.share.n, random: r.share.random, earliest: r.share.earliest, judged: r.verdict.judges, fails: r.verdict.fails, secondN: r.rank.n, second: r.rank.second, secondTied: r.rank.tied, secondJudged: r.second.judges, secondFails: r.second.fails }])
   ),
   aggregateBreaches: aggBreaches,
   aggregateDebt: aggDebt,
@@ -608,6 +661,18 @@ if (!asJson && !quiet) {
       `  ${key.padEnd(34)} n=${String(share.n).padStart(5)}  ${pct(share.random).padStart(6)} random tie  ${pct(share.earliest).padStart(6)} earliest tie  ${share.flat ? `${share.flat} flat set aside  ` : ''}${tag}`
     );
   }
+  // The rank distribution, which is the reading the longest-pick score cannot give: a population can
+  // pass the ceiling above with its key second-longest in most items, and this table is where that
+  // shows. Rank 1 is the shortest option.
+  console.log(`\nKEY RANK BY LENGTH - where the key sits among its four options (ceiling ${pct(secondCeiling)} on second-longest, bank target ${pct(SECOND_TARGET_BANK)}, chance 25.0% per rank):`);
+  for (const { key, rank, second } of aggRows) {
+    if (!rank.n) continue;
+    const carriedSecond = aggregateMode === 'ratchet' && aggDebt.some((d) => d.startsWith(`${key}:`));
+    const tag = !second.judges ? `reported, not judged (n<${aggregateMinPopulation})` : second.fails ? (carriedSecond ? 'over ceiling, carried as debt' : 'FAIL') : 'ok';
+    console.log(
+      `  ${key.padEnd(34)} n=${String(rank.n).padStart(5)}  longest ${pct(rank.share.longest).padStart(6)}  second ${pct(rank.share.second).padStart(6)}  third ${pct(rank.share.third).padStart(6)}  shortest ${pct(rank.share.shortest).padStart(6)}  ${rank.tied ? `${rank.tied} tied set aside  ` : ''}${tag}`
+    );
+  }
   for (const d of aggDebt) console.log(`  debt: ${d}`);
 }
 
@@ -622,13 +687,14 @@ if (breaches.length) {
   console.error('  limit to get a build through: raising it is how a section stays answerable by length.');
 }
 if (aggBreaches.length) {
-  console.error(`\nAGGREGATE: ${aggBreaches.length} population(s) can be answered by picking the longest option:`);
+  console.error(`\nAGGREGATE: ${aggBreaches.length} population(s) can be answered by picking an option by its length:`);
   for (const b of aggBreaches) console.error('  - ' + b);
   console.error('  This is the verdict; the per-item queue above is the diagnostic that names which items to');
   console.error('  look at. An item can pass that rule and still sit in a population that gives itself away,');
   console.error('  which is what happened to the case studies on 25 Dec 2026: 0 failing items, 56.4% to a');
-  console.error('  candidate who read nothing. AGGREGATE_CEILING lives in scripts/option-length-rule.mjs and');
-  console.error('  is not to be raised to get a build through.');
+  console.error('  candidate who read nothing, either by always picking the longest option or by always');
+  console.error('  picking the second-longest. AGGREGATE_CEILING and SECOND_CEILING live in');
+  console.error('  scripts/option-length-rule.mjs and are not to be raised to get a build through.');
 }
 if (breaches.length || aggBreaches.length) process.exit(1);
 if (!asJson && !quiet) console.log(baseline && debt.length
