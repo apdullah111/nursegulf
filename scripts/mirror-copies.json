@@ -306,7 +306,7 @@
       "paths": [
         "scripts/prerender.mjs"
       ],
-      "sha256": "7b2eddd008d4dd1ff8eedc72d3a51832204c1e723753437a7453913ff3bdba3c",
+      "sha256": "a9243bfffd2db4bf547073e27d1d7905c34b9056bc6ff10259c7769b3396b6be",
       "authoritative": "source",
       "authoritative_why": "it runs in BOTH builds - source's build:site and the chain Cloudflare runs on cf-root - so the two copies must be one program. It resolves the site base through scripts/host-base.mjs rather than carrying a literal, which is what let the two branches hold the same bytes."
     },
