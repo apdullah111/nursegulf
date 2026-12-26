@@ -70,9 +70,10 @@ for (const url of urls) {
   await cdp.send('CSS.startRuleUsageTracking');
 
   await page.evaluateOnNewDocument(() => {
-    window.__perf = { lcp: 0, lcpEl: '', lcpPage: 0, lcpPageEl: '', longTasks: [], splashSeen: null, splashGone: null, readable: null };
+    window.__perf = { lcp: 0, lcpEl: '', lcpPage: 0, lcpPageEl: '', lcpEntries: 0, fcp: null, longTasks: [], splashSeen: null, splashGone: null, readable: null };
     new PerformanceObserver((l) => {
       for (const e of l.getEntries()) {
+        window.__perf.lcpEntries++;
         const el = e.element;
         const label = (el && (el.tagName + (el.className ? '.' + String(el.className).split(' ')[0] : ''))) || e.url || '';
         if (e.startTime > window.__perf.lcp) { window.__perf.lcp = e.startTime; window.__perf.lcpEl = label; }
@@ -83,6 +84,11 @@ for (const url of urls) {
     new PerformanceObserver((l) => {
       for (const e of l.getEntries()) window.__perf.longTasks.push(Math.round(e.duration));
     }).observe({ type: 'longtask', buffered: true });
+    /* Whether a contentful paint happened at all, so a run with no LCP entry can say WHY it has none
+       (nothing painted vs painted but no candidate emitted) instead of just printing zero. */
+    new PerformanceObserver((l) => {
+      for (const e of l.getEntries()) if (e.name === 'first-contentful-paint') window.__perf.fcp = Math.round(e.startTime);
+    }).observe({ type: 'paint', buffered: true });
     const t0 = performance.now();
     /* The overlay is not in the prerendered HTML - ng-intro.js inserts it - so "absent" means nothing
        until it has first been present. Record both, and only call it gone after it has been seen. */
@@ -125,7 +131,7 @@ for (const url of urls) {
     const font = res.filter((r) => /\.(woff2?|ttf|otf)$/.test(r.name));
     const sum = (a) => a.reduce((n, r) => n + r.bytes, 0);
     return {
-      lcp: Math.round(window.__perf.lcp), lcpEl: window.__perf.lcpEl,
+      lcp: Math.round(window.__perf.lcp), lcpEl: window.__perf.lcpEl, lcpEntries: window.__perf.lcpEntries, fcp: window.__perf.fcp,
       lcpPage: Math.round(window.__perf.lcpPage), lcpPageEl: window.__perf.lcpPageEl,
       longTasks: window.__perf.longTasks, splashSeen: window.__perf.splashSeen, splashGone: window.__perf.splashGone, readable: window.__perf.readable,
       dcl: Math.round(nav.domContentLoadedEventEnd || 0), load: Math.round(nav.loadEventEnd || 0),
@@ -165,10 +171,23 @@ for (const r of results) {
      ever beats it - which means the page-only column emits nothing at all and used to print "0 ms".
      That reads like a perfect score and is the opposite: it is a measurement that was never taken.
      When there is no page-level entry, say what did happen and why there is no column value. */
-  const pageOnly = r.lcpPage > 0
-    ? `LCP page-only ${r.lcpPage} ms (${r.lcpPageEl || 'none'})`
-    : `LCP page-only not applicable - the splash element ${r.lcpEl || '(none)'} was the largest paint from first paint at ${r.lcp} ms, so no page-level candidate ever beat it`;
-  console.log(`  ${pageOnly}   splash-inclusive ${r.lcp} ms (${r.lcpEl || 'none'})`);
+  /* NOT-RUN IS A READING OF ITS OWN (26 December 2026). The two branches below used to be the whole
+     story, so a run in which the observer recorded NO entry at all printed "splash-inclusive 0 ms",
+     which reads as a perfect score. It is not a score: it is a measurement that was never taken - on
+     /credits/ a capture reported no entry at all while a probe on the same page in the same period
+     recorded one at 6,208 ms. The entry COUNT is now carried with the number, and a zero count refuses
+     to print a number, because a column that cannot tell "zero" from "never seen" cannot be quoted. */
+  if (!r.lcpEntries) {
+    const why = r.fcp === null
+      ? 'the browser produced no first-contentful-paint either, so nothing contentful was painted in this run'
+      : `first-contentful-paint did happen (${r.fcp} ms) but no largest-contentful-paint candidate was ever emitted`;
+    console.log(`  LCP NOT-RUN - no largest-contentful-paint entry was recorded at all: ${why}. Neither the page-only nor the splash-inclusive reading exists for this run.`);
+  } else {
+    const pageOnly = r.lcpPage > 0
+      ? `LCP page-only ${r.lcpPage} ms (${r.lcpPageEl || 'none'})`
+      : `LCP page-only not applicable - the splash element ${r.lcpEl || '(none)'} was the largest paint from first paint at ${r.lcp} ms, so no page-level candidate ever beat it`;
+    console.log(`  ${pageOnly}   splash-inclusive ${r.lcp} ms (${r.lcpEl || 'none'})`);
+  }
   console.log(`  DCL ${r.dcl} ms   load ${r.load} ms`);
   console.log(`  splash: ${splash}; page content present at ${r.readable === null ? 'not seen' : r.readable + ' ms'}`);
   console.log(`  long tasks: ${lt.length}${lt.length ? `, total ${lt.reduce((a, b) => a + b, 0)} ms, worst ${Math.max(...lt)} ms` : ''}`);
