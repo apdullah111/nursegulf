@@ -1767,7 +1767,11 @@ if git diff --cached --quiet; then
   # Nothing to stage while the pages still differ from main's means the page change went out somewhere
   # else - the assets commit, or an earlier attempt. That is the out-of-order state, and it must be
   # loud rather than a line that reads like a quiet publish.
-  if [ "$page_change" = "1" ]; then
+  # page_change was read here and assigned NOWHERE in this script, so under set -u this branch was
+  # fatal: any publish whose pages phase staged nothing died with "page_change: unbound variable"
+  # instead of printing either message below. The condition it was meant to test is the one in the
+  # comment above it - the tree's pages still differ from main's while nothing is staged for them.
+  if ! git diff --quiet origin/main HEAD -- . ; then
     echo "STOPPED: the pages differ from main's but nothing is staged for them, so the page change reached main by another path. Nothing more pushed." >&2
     exit 1
   fi
