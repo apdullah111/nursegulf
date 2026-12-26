@@ -208,13 +208,27 @@ else {
      What IS a fault is an indexable page, canonical to itself, that no sitemap names: a reader can
      reach it and no search engine is ever told it exists. That set is empty today, so it can stop a
      publish without stopping the site. */
+  /* The repository records why each unlisted page is unlisted, in scripts/routes.mjs, and the
+     sitemap step writes that list beside the sitemap as public/sitemap-excluded.json. Read it: this
+     audit runs on the deployed tree, which has no scripts/, and without the list it can only guess -
+     which is how it spent weeks calling eleven deliberately-unlisted pages a fault. */
+  const exclPath = join(ROOT, 'sitemap-excluded.json');
+  let excluded = null;
+  if (!existsSync(exclPath)) {
+    hardFail('the tree does not say which pages are excluded from the sitemap, so an unlisted page cannot be judged',
+      `${exclPath} is absent. A page that is unlisted and unjudged is not a pass.`);
+  } else {
+    try { excluded = new Map(JSON.parse(readFileSync(exclPath, 'utf8')).map((e) => [e.path, e.reason])); }
+    catch (e) { hardFail('sitemap-excluded.json could not be parsed, so an unlisted page cannot be judged', String(e)); }
+  }
   const pageFile = (p) => (p === '/' ? 'index.html' : p.endsWith('.html') ? p : join(p, 'index.html'));
   const genuine = [], byNoindex = [], byAlias = [], unreadable = [];
   for (const p of unlisted) {
     let html = '';
     try { html = readFileSync(join(ROOT, pageFile(p)), 'utf8'); }
     catch (e) { unreadable.push(p); continue; }
-    if (/<meta[^>]+name=["']robots["'][^>]*noindex/i.test(html)) { byNoindex.push(p); continue; }
+    const key = p.replace(/^\//, '');
+    if (excluded && excluded.has(key)) { byNoindex.push(p); continue; }
     const m = html.match(/<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
     const cPath = m ? (m[1].replace(/^https?:\/\/[^/]+/, '').replace(BASE.slice(0, -1), '').replace(/\/$/, '') || '/') : '';
     if (cPath && cPath !== p) { byAlias.push(p); continue; }
