@@ -33,6 +33,14 @@
  * anything before the handoff will not move it. Report the handoff and what paints behind it; do not
  * buy a number by weakening the intro.
  *
+ * TWO LOADS, ONE INSTRUMENT EACH (26 December 2026). The timed pass used to carry CSS rule-usage
+ * tracking on the same page it timed, and on /credits/ that cost 2,435 ms of splash time by itself:
+ * 7,556 ms with coverage against 5,121 ms without, same binary, same profile, minutes apart. A harness
+ * that slows the page while timing it reports a browser no reader has used. Timings now come from a
+ * plain load; the rule-usage figures come from a SECOND load of the same URL whose timings are thrown
+ * away. The coverage pass is kept, not dropped: a measurement removed to make a number look better is
+ * worse than an inflated one.
+ *
  * Usage: node perf-check.mjs <url> [<url> ...]
  *
  * For each URL it reports: LCP, long tasks (count, total, worst), DCL and load, the splash's lifetime
@@ -53,7 +61,8 @@ const browser = await puppeteer.launch({
 });
 
 const results = [];
-for (const url of urls) {
+
+async function timedPass(url) {
   const page = await browser.newPage();
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await page.setUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1');
@@ -65,14 +74,12 @@ for (const url of urls) {
     offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8,
   });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  await cdp.send('DOM.enable');
-  await cdp.send('CSS.enable');
-  await cdp.send('CSS.startRuleUsageTracking');
 
   await page.evaluateOnNewDocument(() => {
-    window.__perf = { lcp: 0, lcpEl: '', lcpPage: 0, lcpPageEl: '', longTasks: [], splashSeen: null, splashGone: null, readable: null };
+    window.__perf = { lcp: 0, lcpEl: '', lcpPage: 0, lcpPageEl: '', lcpEntries: 0, fcp: null, longTasks: [], splashSeen: null, splashGone: null, readable: null };
     new PerformanceObserver((l) => {
       for (const e of l.getEntries()) {
+        window.__perf.lcpEntries++;
         const el = e.element;
         const label = (el && (el.tagName + (el.className ? '.' + String(el.className).split(' ')[0] : ''))) || e.url || '';
         if (e.startTime > window.__perf.lcp) { window.__perf.lcp = e.startTime; window.__perf.lcpEl = label; }
@@ -83,6 +90,11 @@ for (const url of urls) {
     new PerformanceObserver((l) => {
       for (const e of l.getEntries()) window.__perf.longTasks.push(Math.round(e.duration));
     }).observe({ type: 'longtask', buffered: true });
+    /* Whether a contentful paint happened at all, so a run with no LCP entry can say WHY it has none
+       (nothing painted vs painted but no candidate emitted) instead of just printing zero. */
+    new PerformanceObserver((l) => {
+      for (const e of l.getEntries()) if (e.name === 'first-contentful-paint') window.__perf.fcp = Math.round(e.startTime);
+    }).observe({ type: 'paint', buffered: true });
     const t0 = performance.now();
     /* The overlay is not in the prerendered HTML - ng-intro.js inserts it - so "absent" means nothing
        until it has first been present. Record both, and only call it gone after it has been seen. */
@@ -111,7 +123,24 @@ for (const url of urls) {
     }, skipAt);
   }
   await nav;
-  await new Promise((r) => setTimeout(r, 3000));   // let LCP settle and late work land
+  /* THE SETTLE IS A WINDOW, NOT A CLOCK (26 December 2026). A fixed 3,000 ms after load read the LCP
+     buffer at about 6,150 ms on /credits/ and found no entry, so the instrument printed NOT-RUN - while
+     that page's one entry has a startTime of 2,704 ms. A start time and a DELIVERY time are different
+     things: entries are queued and handed to the observer when the browser next gets a frame, and under
+     4x CPU throttle that lagged the read. So the wait now ends when an entry has actually been
+     delivered (floor 3,000 ms) or at a hard cap (12,000 ms), and the lag at which the first entry was
+     seen is reported beside the number. A NOT-RUN now means "none within the cap", not "none yet". */
+  const SETTLE_FLOOR = Number(process.env.SETTLE_FLOOR_MS || 3000);
+  const SETTLE_CAP = Number(process.env.SETTLE_CAP_MS || 12000);
+  let lcpSeenAt = null;
+  for (;;) {
+    await new Promise((r) => setTimeout(r, 250));
+    const waited = Date.now() - started;
+    const n = await page.evaluate(() => (window.__perf ? window.__perf.lcpEntries : 0)).catch(() => 0);
+    if (n > 0 && lcpSeenAt === null) lcpSeenAt = waited;
+    if (lcpSeenAt !== null && waited >= SETTLE_FLOOR) break;
+    if (waited >= SETTLE_CAP) break;
+  }
 
   const facts = await page.evaluate(() => {
     const nav = performance.getEntriesByType('navigation')[0] || {};
@@ -125,7 +154,7 @@ for (const url of urls) {
     const font = res.filter((r) => /\.(woff2?|ttf|otf)$/.test(r.name));
     const sum = (a) => a.reduce((n, r) => n + r.bytes, 0);
     return {
-      lcp: Math.round(window.__perf.lcp), lcpEl: window.__perf.lcpEl,
+      lcp: Math.round(window.__perf.lcp), lcpEl: window.__perf.lcpEl, lcpEntries: window.__perf.lcpEntries, fcp: window.__perf.fcp,
       lcpPage: Math.round(window.__perf.lcpPage), lcpPageEl: window.__perf.lcpPageEl,
       longTasks: window.__perf.longTasks, splashSeen: window.__perf.splashSeen, splashGone: window.__perf.splashGone, readable: window.__perf.readable,
       dcl: Math.round(nav.domContentLoadedEventEnd || 0), load: Math.round(nav.loadEventEnd || 0),
@@ -136,6 +165,29 @@ for (const url of urls) {
     };
   });
 
+  await page.close();
+  return { ...facts, lcpSeenAt, settleCapMs: SETTLE_CAP };
+}
+
+/* The coverage pass: the same URL, a second load, rule-usage tracking on, and no timing reported from
+   it. It answers one question - how much of the parsed CSS the page actually used - and its cost must
+   never reach the numbers above. */
+async function coveragePass(url) {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await page.setUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1');
+  const cdp = await page.target().createCDPSession();
+  await cdp.send('Network.enable');
+  await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+  await cdp.send('Network.emulateNetworkConditions', {
+    offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8,
+  });
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await cdp.send('DOM.enable');
+  await cdp.send('CSS.enable');
+  await cdp.send('CSS.startRuleUsageTracking');
+  await page.goto(url, { waitUntil: 'load', timeout: 60000 }).catch((e) => console.error('coverage goto', url, e.message));
+  await new Promise((r) => setTimeout(r, 3000));
   const coverage = await cdp.send('CSS.stopRuleUsageTracking').catch(() => null);
   let cssUsed = null, cssTotal = null;
   if (coverage && coverage.ruleUsage) {
@@ -151,8 +203,15 @@ for (const url of urls) {
     for (const v of byStyle.values()) { used += v.used; total += v.total; }
     cssUsed = used; cssTotal = total;
   }
-  results.push({ url, elapsed: Date.now() - started, ...facts, cssUsedBytes: cssUsed, cssTotalBytes: cssTotal });
   await page.close();
+  return { cssUsedBytes: cssUsed, cssTotalBytes: cssTotal };
+}
+
+for (const url of urls) {
+  const started = Date.now();
+  const facts = await timedPass(url);
+  const cov = await coveragePass(url);
+  results.push({ url, elapsed: Date.now() - started, ...facts, ...cov });
 }
 await browser.close();
 
@@ -165,14 +224,31 @@ for (const r of results) {
      ever beats it - which means the page-only column emits nothing at all and used to print "0 ms".
      That reads like a perfect score and is the opposite: it is a measurement that was never taken.
      When there is no page-level entry, say what did happen and why there is no column value. */
-  const pageOnly = r.lcpPage > 0
-    ? `LCP page-only ${r.lcpPage} ms (${r.lcpPageEl || 'none'})`
-    : `LCP page-only not applicable - the splash element ${r.lcpEl || '(none)'} was the largest paint from first paint at ${r.lcp} ms, so no page-level candidate ever beat it`;
-  console.log(`  ${pageOnly}   splash-inclusive ${r.lcp} ms (${r.lcpEl || 'none'})`);
+  /* NOT-RUN IS A READING OF ITS OWN (26 December 2026). The two branches below used to be the whole
+     story, so a run in which the observer recorded NO entry at all printed "splash-inclusive 0 ms",
+     which reads as a perfect score. It is not a score: it is a measurement that was never taken - on
+     /credits/ a capture reported no entry at all while a probe on the same page in the same period
+     recorded one at 6,208 ms. The entry COUNT is now carried with the number, and a zero count refuses
+     to print a number, because a column that cannot tell "zero" from "never seen" cannot be quoted. */
+  if (!r.lcpEntries) {
+    const why = r.fcp === null
+      ? 'the browser produced no first-contentful-paint either, so nothing contentful was painted in this run'
+      : `first-contentful-paint did happen (${r.fcp} ms) but no largest-contentful-paint candidate was ever emitted`;
+    console.log(`  LCP NOT-RUN - no largest-contentful-paint entry was recorded within the ${r.settleCapMs || 12000} ms observation window: ${why}. Neither the page-only nor the splash-inclusive reading exists for this run.`);
+  } else {
+    /* AN ENTRY WITH NO ELEMENT IS A PARTIAL READING (26 December 2026). On /credits/ the entry existed
+       at 4,356 ms and carried no element at all, which printed as "(none)" beside a normal-looking
+       number. Say what it is: the time is real, the element behind it is not identified. */
+    const who = (s) => s || 'entry present, element not identified';
+    const pageOnly = r.lcpPage > 0
+      ? `LCP page-only ${r.lcpPage} ms (${who(r.lcpPageEl)})`
+      : `LCP page-only not applicable - the splash element ${who(r.lcpEl)} was the largest paint from first paint at ${r.lcp} ms, so no page-level candidate ever beat it`;
+    console.log(`  ${pageOnly}   splash-inclusive ${r.lcp} ms (${who(r.lcpEl)})${r.lcpSeenAt !== null ? `   [first entry delivered at ${r.lcpSeenAt} ms]` : ''}`);
+  }
   console.log(`  DCL ${r.dcl} ms   load ${r.load} ms`);
   console.log(`  splash: ${splash}; page content present at ${r.readable === null ? 'not seen' : r.readable + ' ms'}`);
   console.log(`  long tasks: ${lt.length}${lt.length ? `, total ${lt.reduce((a, b) => a + b, 0)} ms, worst ${Math.max(...lt)} ms` : ''}`);
   console.log(`  requests ${r.requests}, transfer ${(r.bytes / 1024).toFixed(0)} KB  [js ${(r.js.bytes / 1024).toFixed(0)} KB in ${r.js.n}, css ${(r.cssBytes / 1024).toFixed(1)} KB in ${r.cssFiles.length}, images ${(r.img.bytes / 1024).toFixed(0)} KB in ${r.img.n}, fonts ${(r.font.bytes / 1024).toFixed(0)} KB in ${r.font.n}]`);
   if (r.cssFiles.length) console.log(`  css files: ${r.cssFiles.map((c) => `${c.name} ${(c.bytes / 1024).toFixed(1)} KB`).join(', ')}`);
-  if (r.cssTotalBytes) console.log(`  css used ${(r.cssUsedBytes / 1024).toFixed(1)} KB of ${(r.cssTotalBytes / 1024).toFixed(1)} KB parsed (${Math.round((r.cssUsedBytes / r.cssTotalBytes) * 100)}%)`);
+  if (r.cssTotalBytes) console.log(`  css used ${(r.cssUsedBytes / 1024).toFixed(1)} KB of ${(r.cssTotalBytes / 1024).toFixed(1)} KB parsed (${Math.round((r.cssUsedBytes / r.cssTotalBytes) * 100)}%) [coverage pass: second load, its timings discarded]`);
 }
