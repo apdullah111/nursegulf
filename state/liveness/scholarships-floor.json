@@ -1,12 +1,12 @@
 {
  "job": "scholarships-floor",
  "phase": "decided",
- "checked_at": "2026-12-26T02:03:15Z",
- "last_success": "2026-12-26T02:03:15Z",
+ "checked_at": "2026-12-26T02:27:48Z",
+ "last_success": "2026-12-26T02:27:48Z",
  "decision": "inside-cadence",
  "probe_note": "",
  "blind": false,
- "age_minutes": 23,
+ "age_minutes": 48,
  "window_minutes": 600,
  "retry_minutes": 240,
  "basis": "state/liveness/feeds-refresh.refresh-scholarships.json last_success (the field the feed's LATE bound is stated in)",
@@ -24,6 +24,6 @@
  },
  "dispatched": false,
  "started_by": "none",
- "run_id": "51881229750",
- "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/51881229750"
+ "run_id": "51883918303",
+ "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/51883918303"
 }
