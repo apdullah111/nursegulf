@@ -38,6 +38,14 @@
 //                   pass to lower the ratchet, and drop --baseline from build:site when the queue
 //                   reaches zero so the floor becomes the gate.
 //
+// EXIT CODES. 0 pass; 1 a refusal (a section, a population or the ratchet); 4 NOT-RUN - the run was
+// asked for a ratchet and could not enforce one, so it compared nothing that a ratchet would compare.
+// 4 exists because of 26 December 2026: handed the wrong baseline file the check exited 0 and printed
+// "baseline history not compared: no-revision-under-these-floors. The ratchet is unenforced until the
+// file is committed" as a sentence inside a green run, and green is what gets skimmed. An unenforced
+// ratchet is the same class as a record that could not be read: it is not a pass, and it must not
+// print like one.
+
 // A ratchet that can be turned the other way is not a ratchet. The baseline is a JSON file in the
 // repo, so the way to defeat it is to raise a section's recorded count and turn a red build green.
 // This check therefore reads every committed revision of the baseline out of git and takes, per
@@ -92,6 +100,10 @@ if (!['hard', 'ratchet'].includes(aggregateMode)) {
   process.exit(1);
 }
 const baselinePath = arg('baseline', null);
+// The path the gate expects, printed wherever a ratchet cannot be enforced so the next person does
+// not have to go and find it.
+const EXPECTED_BASELINE = 'scripts/option-length-baseline.json';
+const RATCHET_NOT_ENFORCED = 4;
 const floors = { gap: gapFloor, ratio: ratioFloor, section: sectionFloor };
 const headTree = git(['rev-parse', '--short', 'HEAD']) || 'no-git';
 const bankDirty = (() => {
@@ -495,7 +507,18 @@ lines.push(
 // pass works through it, and a section that has been cleaned is not allowed to come back.
 let baseline = null;
 let baselineHistory = { state: baselinePath ? 'unread' : 'no-baseline', revisions: 0 };
+let ratchetUnenforced = null;
 if (baselinePath) {
+  // A RATCHET WITH NO FILE IS NOT A CLEAN BUILD (main, 26 December 2026). The read below used to be
+  // the first thing that happened, so a path that did not exist threw, and a path that existed but was
+  // another check's baseline fell through to the history comparison and printed a sentence inside a
+  // green run. Both are NOT-RUN: the run asked for a ratchet and enforced nothing.
+  if (!fs.existsSync(baselinePath)) {
+    console.error(`OPTION LENGTH: NOT-RUN - there is no baseline at ${baselinePath}, so the ratchet compared nothing.`);
+    console.error(`  The gate expects ${EXPECTED_BASELINE}. Exit ${RATCHET_NOT_ENFORCED}, not a pass: with no file nothing is ratcheted,`);
+    console.error('  and a build that got worse would print exactly what a build that did not get worse prints.');
+    process.exit(RATCHET_NOT_ENFORCED);
+  }
   if (writeBaseline) {
     const out = {
       written_at: new Date().toISOString(),
@@ -512,6 +535,23 @@ if (baselinePath) {
     if (!quiet) console.log(`baseline written: ${baselinePath} (${order.length} sections, ${totals.failing} failing)`);
   }
   baseline = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));
+
+  // IS THIS EVEN AN OPTION-LENGTH BASELINE? The floors guard below only fires when the file carries a
+  // floors object, so a file with no floors at all - scripts/bank-fields-baseline.json, the hospital-
+  // fields baseline, handed in by mistake - passed every guard and printed a green line saying the
+  // ratchet was unenforced. A file that cannot be recognised as this check's baseline is NOT-RUN, and
+  // the message names the file it was given and the one it expects.
+  const shape = [];
+  if (!baseline || typeof baseline !== 'object' || Array.isArray(baseline)) shape.push('it is not a JSON object');
+  else {
+    if (!baseline.floors || typeof baseline.floors !== 'object') shape.push('it carries no floors, so it is not an option-length baseline');
+    if (!baseline.sections || typeof baseline.sections !== 'object') shape.push('it carries no sections');
+  }
+  if (shape.length) {
+    console.error(`OPTION LENGTH: NOT-RUN - ${baselinePath} is not a baseline this check can ratchet against: ${shape.join('; ')}.`);
+    console.error(`  The gate expects ${EXPECTED_BASELINE}. Exit ${RATCHET_NOT_ENFORCED}, not a pass.`);
+    process.exit(RATCHET_NOT_ENFORCED);
+  }
 
   // The ratchet is monotonic: no section's recorded count may ever go up, committed or not.
   const history = committedMinimum(baselinePath);
@@ -538,8 +578,9 @@ if (baselinePath) {
         breaches.push(`${k}: dropped from the baseline, which recorded ${floor.failing} items with the cue at ${floor.sha}. A section cannot be removed from the ratchet by deleting its line.`);
       }
     }
-  } else if (!quiet) {
-    console.log(`  baseline history not compared: ${history.state}. The ratchet is unenforced until the file is committed.`);
+  } else {
+    // Recorded, not printed as a sentence inside a green run: the verdict below turns it into exit 4.
+    ratchetUnenforced = history.state;
   }
 
   for (const d of debt) {
@@ -631,6 +672,7 @@ const report = {
   aggregateDebt: aggDebt,
   debt: baseline ? debt : [],
   baselineHistory,
+  ratchetUnenforced,
   selfTest: tested,
 };
 
@@ -722,6 +764,15 @@ if (aggBreaches.length) {
   console.error('  scripts/option-length-rule.mjs and are not to be raised to get a build through.');
 }
 if (breaches.length || aggBreaches.length) process.exit(1);
+// NOT-RUN OUTRANKS GREEN AND IS OUTRANKED BY A BREACH. If something was refused above, the build is
+// red for a reason worth reading; if nothing was refused and the ratchet did not run, the run is a
+// non-verdict and says so with its own code rather than printing OK.
+if (ratchetUnenforced) {
+  console.error(`\nOPTION LENGTH: NOT-RUN - the ratchet was asked for and is not enforced (${ratchetUnenforced}).`);
+  console.error(`  Baseline read: ${baselinePath}. The gate expects ${EXPECTED_BASELINE}, committed, with floors matching this run.`);
+  console.error(`  Exit ${RATCHET_NOT_ENFORCED}, not a pass: nothing was ratcheted, so a build that got worse would print what a build that did not get worse prints.`);
+  process.exit(RATCHET_NOT_ENFORCED);
+}
 if (!asJson && !quiet) console.log(baseline && debt.length
   ? `OK: no section carries the length cue above its recorded count, and no population is over the aggregate ceiling beyond what the baseline records.${aggDebt.length ? ` ${aggDebt.length} population(s) are over the ceiling and carried as debt, printed above.` : ''}`
   : aggDebt.length
