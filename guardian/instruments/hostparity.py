@@ -221,7 +221,9 @@ def stamp_against_record(stamp, read_record, tolerance_min=2):
     The guard that keeps this check able to fail: a page ahead by more than the cadence (300 minutes)
     is no longer plausible bookkeeping lag - it is a page naming a sweep the record will never carry,
     which is the fabrication this check exists to catch - and it fails, naming both.
-    A re-read that cannot happen is not agreement: no repo or an unreadable record fails and says so.
+    A re-read that cannot happen is not agreement, and it is not a disagreement either: with no repo
+    or an unreadable record this returns None, the row prints n/a, the run exits 3 and the verdict line
+    names what it could not read.
     """
     sm = stamp_minutes(stamp)
     if sm is None:
@@ -229,7 +231,12 @@ def stamp_against_record(stamp, read_record, tolerance_min=2):
     last, written = read_record()
     t = _record_minutes(last) if last else None
     if t is None:
-        return False, 'no readable liveness last_success to check it against (%s)' % (written or 'absent')
+        # NOT-RUN, NOT A DISAGREEMENT. "I could not read the record" and "the page disagrees with the
+        # record" are two different facts, and until 26 December 2026 this returned False for both, so
+        # a box with no clone printed the same exit 1 and the same sentence as a real finding. A gate
+        # that is red for a reason unrelated to its subject is one everyone learns to read past, and
+        # then the day it is red for real nobody looks. None means the check has no verdict here.
+        return None, 'cannot read the liveness record to check it against (%s)' % (written or 'absent')
     d = sm - t
     if abs(d) <= tolerance_min:
         return True, 'agrees with the liveness record (%s)' % last
@@ -1003,7 +1010,8 @@ def self_test():
         ('page ahead past the ahead bound after a re-read', page, reads(rec(400), rec(400)), False,
          'past the 300-minute bound'),
         ('page behind the record by 180 minutes', st(200), reads(rec(20)), False, 'behind the record by 180 minutes'),
-        ('no record to check against', page, reads(None), False, 'no readable liveness'),
+        ('no record to check against -> NOT-RUN, not a disagreement', page, reads(None), None,
+         'cannot read the liveness record'),
     ]
     for name, pg, read, want_ok, want_text in record_cases:
         ok, line = stamp_against_record(pg, read)
@@ -1011,6 +1019,33 @@ def self_test():
         if not good:
             bad += 1
         print('  %-4s %-52s ok=%s %s' % ('PASS' if good else 'FAIL', name, ok, line[:100]))
+    # ---- THE ABSENT REPO, PLANTED. The defect this fixes is invisible whenever the clone is present,
+    # which is why it survived every run on 24 December: with no repo, liveness() returns
+    # (None, 'no repo to read state/liveness from'), the old code appended that to lv_bad exactly like
+    # a disagreement, and the run exited 1 with the same sentence as a real finding. So the test takes
+    # the repo away and requires the whole path to say NOT-RUN - and the control above still requires
+    # a real disagreement to come back False.
+    global REPO
+    saved_repo = REPO
+    try:
+        REPO = None
+        last, written = liveness('documents-recheck')
+        ok, line = stamp_against_record(page, lambda refetch=False: liveness('documents-recheck'))
+        good = (last is None and 'no repo' in (written or '')
+                and ok is None and 'cannot read the liveness record' in line)
+        if not good:
+            bad += 1
+        print('  %-4s %-52s ok=%s %s'
+              % ('PASS' if good else 'FAIL', 'absent repo -> NOT-RUN, never a disagreement',
+                 ok, line[:80]))
+        fetch = refresh_main()
+        good = 'no repo' in (fetch or '')
+        if not good:
+            bad += 1
+        print('  %-4s %-52s %s'
+              % ('PASS' if good else 'FAIL', 'absent repo -> the fetch says so too', fetch))
+    finally:
+        REPO = saved_repo
     # ---- THE LAG CLASSIFICATION. The benign case must not print the failure word, and the same
     # numbers after a publish must not print the benign one. The unreadable case keeps the red,
     # because a lag nobody could classify must not inherit LAG.
@@ -1072,6 +1107,7 @@ if __name__ == '__main__':
     # only proves they were built from the same tree. A stamp can name a sweep that never ran, and
     # only the record can settle that.
     lv_bad = []
+    lv_notrun = []
     lag_bad = []
     print('  each stamp against the liveness record, the only independent record that a collector ran:')
     for key, label in STAMP_KEYS:
@@ -1098,6 +1134,11 @@ if __name__ == '__main__':
             print('    %-10s %-12s %s %s' % (host, label, tag, line))
             if ok is False:
                 lv_bad.append('%s %s: %s' % (host, label, line))
+            elif ok is None and 'cannot read the liveness record' in line:
+                # Only the instrument's own blindness is NOT-RUN. A page that carries no sweep stamp
+                # is a fact about the page, not about this check's ability to read, and it stays the
+                # n/a row it always was rather than turning every run red until the stamp returns.
+                lv_notrun.append('%s %s: %s' % (host, label, line))
     if lag_bad:
         print('  stamp-versus-liveness: %d page(s) LAG behind the record with no publish since it was'
               ' written - exit 4 unless something else is red' % len(lag_bad))
@@ -1118,6 +1159,16 @@ if __name__ == '__main__':
         if SUMMARY.get('line'):
             SUMMARY['line'] += '; %d stamp(s) disagree with the liveness record (%s)' % (
                 len(lv_bad), '; '.join(lv_bad))
+    if lv_notrun:
+        print('  stamp-versus-liveness: NOT-RUN for %d stamp(s) - this check could not read what it'
+              ' compares, so it has no verdict on them' % len(lv_notrun))
+        for n in lv_notrun:
+            print('    NOT-RUN %s' % n)
+        if code == 0:
+            code = 3
+        if SUMMARY.get('line'):
+            SUMMARY['line'] += '; liveness NOT-RUN for %d stamp(s), could not read: %s' % (
+                len(lv_notrun), '; '.join(lv_notrun))
     if SUMMARY.get('line'):
         print('  ' + SUMMARY['line'])
     print('  exit %d' % code)
