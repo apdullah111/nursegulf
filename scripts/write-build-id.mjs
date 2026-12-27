@@ -32,6 +32,8 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
+import { BANK_INPUT } from './bank-dir.mjs';
+import { bankDigest } from './bank-digest.mjs';
 
 const dist = resolve(process.argv[2] || 'dist');
 const indexPath = resolve(dist, 'index.html');
@@ -84,6 +86,15 @@ const stamp = {
   entry_name: entry,
   entry_sha256,
 };
+// THE BANK THIS BUILD SHIPPED, recorded with the rest of the generation so a gate can ask "is this the
+// bank we published?" instead of "is this the figure a person accepted?". scripts/check-option-length
+// reads it back out of this file on main and enforces its tied cap and shrink rule only when the bank
+// has moved since. Written by the same run that produces the bytes, for the same reason as source_sha:
+// the record must not depend on a process surviving the deploy.
+// OMITTED, NOT EMPTY, when the tree holds no batch files - the same rule as build_commit below. An
+// absent key is a fact; an empty string is a claim that has to be special-cased by every reader.
+const digest = bankDigest(BANK_INPUT);
+if (digest) stamp.bank_digest = digest;
 // THE KEY IS OMITTED WHEN THERE IS NO BUILD COMMIT, NOT SET TO AN EMPTY STRING. An empty string is a
 // VALUE: every reader that compares it - the publisher's verification, the guardian's fifth comparison -
 // compares it against something and gets a mismatch it then has to special-case, and the guardian read
@@ -91,4 +102,4 @@ const stamp = {
 // github.io's build runs in Actions, where CF_PAGES_COMMIT_SHA does not exist, so this is its normal case.
 if (build_commit) stamp.build_commit = build_commit;
 writeFileSync(resolve(dist, 'build-id.json'), JSON.stringify(stamp) + '\n');
-console.log(`write-build-id: ${entry} ${entry_sha256.slice(0, 12)} source ${source_sha.slice(0, 9)} build ${build_commit ? build_commit.slice(0, 9) : '(local)'}`);
+console.log(`write-build-id: ${entry} ${entry_sha256.slice(0, 12)} source ${source_sha.slice(0, 9)} build ${build_commit ? build_commit.slice(0, 9) : '(local)'} bank ${digest || '(none)'}`);
