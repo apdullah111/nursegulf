@@ -26,6 +26,8 @@ const REF = arg('ref', 'https://apdullah111.github.io/nursegulf');
 const CF = arg('cf', 'https://nursegulf.pages.dev');
 const LIMIT = Number(arg('limit', '0'));
 const CONC = Number(arg('concurrency', '8'));
+// One retry, after a pause, before a page is called unreadable - see the note at the pool below.
+const RETRY_MS = Number(arg('retry-ms', '2500'));
 
 export function readerText(html) {
   return html
@@ -65,10 +67,24 @@ async function main() {
   if (!paths.length) { console.error('hosts-text: CANNOT RUN - the sitemap named no pages'); return 2; }
   if (LIMIT > 0) paths = paths.slice(0, LIMIT);
 
+  /* A PAGE THAT DID NOT ANSWER IS NOT A PAGE THAT DISAGREES (27 December 2026). On the 14:08 publish
+     github.io answered 503 for /drugs/amphotericin-b while pages.dev answered 200, and the caller read
+     the resulting exit 2 as "the two hosts do not serve the same site" and stopped the publish after
+     both pushes. A minute later the page answered 200 on both hosts, 17,862 bytes each. We did not know
+     whether the hosts agreed about that page; we knew we could not look, and those are different
+     statements. So a non-200 is retried once after a pause before it is called unreadable. */
   const results = await pool(paths, CONC, async (p) => {
-    const cb = `?cb=${Date.now()}${Math.random().toString(36).slice(2, 7)}`;
-    const a = fetchText(REF + p + cb);
-    const b = fetchText(CF + p + cb);
+    const read = () => {
+      const cb = `?cb=${Date.now()}${Math.random().toString(36).slice(2, 7)}`;
+      const a = fetchText(REF + p + cb);
+      const b = fetchText(CF + p + cb);
+      return { a, b };
+    };
+    let { a, b } = read();
+    if (a.status !== 200 || b.status !== 200) {
+      await new Promise((r) => setTimeout(r, RETRY_MS));
+      ({ a, b } = read());
+    }
     if (a.status !== 200 || b.status !== 200) return { p, state: 'unreadable', a: a.status, b: b.status };
     return { p, state: readerText(a.body) === readerText(b.body) ? 'same' : 'differs' };
   });
@@ -76,8 +92,9 @@ async function main() {
   const differs = results.filter((r) => r.state === 'differs');
   const unreadable = results.filter((r) => r.state === 'unreadable');
   if (unreadable.length) {
-    console.error(`hosts-text: CANNOT COMPARE - ${unreadable.length} of ${results.length} pages did not answer 200 on both hosts:`);
+    console.error(`hosts-text: CANNOT COMPARE - ${unreadable.length} of ${results.length} pages did not answer 200 on both hosts, after one retry each:`);
     for (const u of unreadable.slice(0, 10)) console.error(`  ${u.p} github.io ${u.a}, pages.dev ${u.b}`);
+    console.error('  exit 2: this is the check failing to SEE, not the hosts disagreeing. Nothing here says the page is wrong.');
     return 2;
   }
   if (differs.length) {

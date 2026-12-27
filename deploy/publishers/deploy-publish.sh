@@ -1979,7 +1979,14 @@ else
     # built by Cloudflare after the push, and twice on 11 Dec a publish reported success while the
     # two hosts were on different builds. So the last thing a publish does is read what a reader
     # receives on both, with a bounded wait for the Cloudflare build.
-    if ! bash /downloads/nightly/check-hosts-agree.sh; then
+    bash /downloads/nightly/check-hosts-agree.sh; HOSTS_RC=$?
+    if [ "$HOSTS_RC" -eq 4 ]; then
+      # COULD NOT COMPARE IS NOT A DISAGREEMENT (27 December 2026). The gate answers 4 when a page did not
+      # answer on both hosts after a retry: it read the sampled routes, they agreed, and one page was
+      # simply not there to read. That is the instrument failing to see, so it warns; only a real
+      # difference (exit 1) or a gate that could not answer at all (2, 3) stops the publish.
+      echo "WARNING: the hosts gate could not compare every page (exit 4) - a page did not answer on both hosts after a retry. Both trees are pushed and the sampled routes agreed; this is the check failing to see, not the hosts disagreeing." >&2
+    elif [ "$HOSTS_RC" -ne 0 ]; then
       echo "STOPPED: both trees were pushed but the two hosts do not serve the same site; the table above says which file and what each host said." >&2
       exit 1
     fi
