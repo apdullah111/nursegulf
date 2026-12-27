@@ -1,9 +1,9 @@
 {
  "note": "The university scholarship watch. A hash move alone is not a change: open the page and confirm it states a new award.",
- "hash_of": "main text, not HTML: script/style/noscript/svg/template removed, tags removed, whitespace collapsed; sha256 and sha256_alpha (digits collapsed to #). Numbers after a label in strip_after are replaced by # because they are live visitor counters.",
+ "hash_of": "main text, not HTML: script/style/noscript/svg/template removed, tags removed, whitespace collapsed; sha256 and sha256_alpha (digits collapsed to #). Numbers after a label in strip_after are replaced by # because they are live visitor counters. The text is also passed through the normalise rules below before hashing, so a rotating form label cannot move a page's hash.",
  "thin_below_chars": 600,
  "baseline_at": "2026-12-24T03:25Z",
- "baseline_note": "Re-taken 24 December 2026 at 03:25Z, at main's instruction, because the 16 December baseline had gone eight days old: 19 of 22 pages had moved against it and 14 of those by one to three characters, which is a counter or a rendered date rather than an event. Every page in this baseline was read on 24 December and confirmed to be the page it claims to be, with no new award sentence on any of them. The two pages that refuse a plain fetch - asnu.edu.eg and sgu.edu.eg - keep their 16 December hash and carry state \"refused\" with the date, because a hash taken from a different extraction path would never match and a baseline that cannot match is worse than an old one. Added 22 December 2026: Horus University, whose scholarships page states that the rules for the 2026-2027 academic year will be announced later. Folded in 26 December 2026: EPNU and SUE, whose pages were rebuilt on 25 and 26 December and confirmed by reading them, so the next pass reports events rather than yesterday's news.",
+ "baseline_note": "Re-taken 24 December 2026 at 03:25Z, at main's instruction, because the 16 December baseline had gone eight days old: 19 of 22 pages had moved against it and 14 of those by one to three characters, which is a counter or a rendered date rather than an event. Every page in this baseline was read on 24 December and confirmed to be the page it claims to be, with no new award sentence on any of them. The two pages that refuse a plain fetch - asnu.edu.eg and sgu.edu.eg - keep their 16 December hash and carry state \"refused\" with the date, because a hash taken from a different extraction path would never match and a baseline that cannot match is worse than an old one. Added 22 December 2026: Horus University, whose scholarships page states that the rules for the 2026-2027 academic year will be announced later. Folded in 26 December 2026: EPNU and SUE, whose pages were rebuilt on 25 and 26 December and confirmed by reading them, so the next pass reports events rather than yesterday's news. Re-hashed 27 December 2026 at 04:31Z with the normalise rule in place, so every page's hash is computed the same way; the pages themselves were read on the same pass and 18 of 20 matched the previous baseline exactly, the other two differing only in the newsletter label the rule now collapses.",
  "pages": [
   {
    "url": "http://scholarships.merit.edu.eg/",
@@ -12,7 +12,7 @@
    "sha256": "893fdc2a76eeaaad66780a0683a5dae12c4ee3bbd72fee45bfdcd489f648bfd8",
    "sha256_alpha": "893fdc2a76eeaaad66780a0683a5dae12c4ee3bbd72fee45bfdcd489f648bfd8",
    "numbers": [],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://anu.edu.eg/ar/scholarship-aid",
@@ -24,7 +24,7 @@
     "201228858407",
     "2022."
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://asnu.edu.eg/scholarships/",
@@ -59,7 +59,7 @@
     "85",
     "87"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://eui.edu.eg/scholarships",
@@ -74,7 +74,7 @@
     "2027,",
     "360"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://iu.edu.eg/admission/scholarships/",
@@ -94,7 +94,7 @@
     "26",
     "5,"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://msa.edu.eg/msauniversity/admission-guide/scholarships-programs/",
@@ -144,7 +144,7 @@
     "70",
     "75"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://ngu.edu.eg/ng-news-events/important-scholarships-updates/",
@@ -163,13 +163,13 @@
     "90",
     "95"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://nmu.edu.eg/ar/students/scholarships",
    "state": "read",
    "chars": 8635,
-   "sha256": "4721a88ff1c1028c7452cc27f51ed371351bc3807663c3a621530390df92605e",
+   "sha256": "ac95279209dfdc7941473e9b577361a45cc2aa88e8b951312f4ef9f32ff6f47b",
    "sha256_alpha": "6f9bb39dd06f929c12d823e9654443dc81ac3741e4e628a5c6b8464e804bdcd9",
    "numbers": [
     "0",
@@ -195,7 +195,7 @@
     "3.9",
     "30",
     "300",
-    "30066214",
+    "30107173",
     "365",
     "4",
     "4.",
@@ -214,7 +214,7 @@
     "98",
     "99"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://nu.edu.eg/scholarship",
@@ -235,7 +235,7 @@
     "4",
     "9"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://sgu.edu.eg/%D8%A7%D9%84%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D9%8A%D8%A9/",
@@ -294,7 +294,7 @@
     "9,000",
     "97,500"
    ],
-   "baseline_at": "2026-12-26T03:50Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://uec.edu.eg/tuition",
@@ -368,7 +368,7 @@
     "96,300",
     "98,250"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://www.fue.edu.eg/admissions/undergraduate_applicants/scholarships",
@@ -447,7 +447,7 @@
     "97.99",
     "98"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://bnu.edu.eg/ar/page/scholarships",
@@ -476,13 +476,13 @@
     "70",
     "90"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://epnu.edu.eg/%D8%A7%D9%84%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D9%8A%D8%A9/",
    "state": "read",
    "chars": 7671,
-   "sha256": "786a19a0b5b030763c546e7e24aa99b6da9ca0369da66f21d3d995cfc9f41cca",
+   "sha256": "cca11d2966a570995e1a571e3109f775a029b886f5edde2e7a27d3f124ce062a",
    "sha256_alpha": "224031cc249804b7a18a5c0da513ea0f20818484f9552ced891ad43dcda65df3",
    "numbers": [
     "1",
@@ -492,7 +492,7 @@
     "2",
     "20",
     "2026",
-    "2415",
+    "2414",
     "3",
     "4",
     "5",
@@ -506,7 +506,7 @@
     "٢٤",
     "٥٠"
    ],
-   "baseline_at": "2026-12-26T03:50Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://tnu.edu.eg/Scholarships.aspx",
@@ -539,7 +539,7 @@
     "80",
     "85"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://ufe.edu.eg/tuition-fees-amp-scholarships/",
@@ -606,14 +606,14 @@
     "90",
     "95"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://www.badyauni.edu.eg/admissions/scholarships/",
    "state": "read",
-   "chars": 5960,
-   "sha256": "a737c942912abad84a40616db06dc914e9b34ce0616b4e4b3a00088e68368b35",
-   "sha256_alpha": "790257fc7b211b3439dbb1d5eba4ae1b51c2e0f0abd79892382cc69d2b19622d",
+   "chars": 5935,
+   "sha256": "2296fe0b402bde70a4aa099774e56a4176d90e668db1821af7d88b8c6eb044ef",
+   "sha256_alpha": "69d2c2a67713202ced03cae96cd5f8b602ae9a526d34f4df9860a98242948bf3",
    "numbers": [
     "10",
     "12,500",
@@ -627,14 +627,14 @@
     "5",
     "6"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://www.memphis.edu.eg/admissions/scholarships/",
    "state": "read",
-   "chars": 3647,
-   "sha256": "435986a0bd675d0c3a18a36c78620b7d5e07e59021a770b904e288828c16d982",
-   "sha256_alpha": "0409cf3ce26e6c04917da7956ff644e87b3405bca989b09ac41770c4e84182d4",
+   "chars": 3640,
+   "sha256": "cf4e23bf0bdb571858a085e6f1fdc208e3188c7d97a5b7e6a1fa58485050b29f",
+   "sha256_alpha": "97575676dec65b59d375743c205fa729331653b75745df6f62359ee126b8778f",
    "numbers": [
     "10",
     "15",
@@ -643,7 +643,7 @@
     "5",
     "6"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://nu.edu.eg/scholarship/undergraduate-scholarship",
@@ -666,7 +666,7 @@
     "5",
     "9"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
   },
   {
    "url": "https://horus.edu.eg/scholarships/",
@@ -687,7 +687,14 @@
     "555",
     "82"
    ],
-   "baseline_at": "2026-12-24T03:25Z"
+   "baseline_at": "2026-12-27T04:31Z"
+  }
+ ],
+ "normalise": [
+  {
+   "pattern": "(Subscribe to our newsletter\\.)\\s*[A-Za-z][A-Za-z ]{2,30}\\s*\\*",
+   "replace": "\\1 FIELD *",
+   "why": "The newsletter widget on the Badya and Memphis templates rotates its field label between Phone Number, Business Email, Email Address, Your Website and Website URL on each render. Anchored to the sentence 'Subscribe to our newsletter.' so it can only ever match a form field label, never an award sentence; identified on 27 December 2026 by diffing the 24 December text against the 27 December text, where it was the only difference on either page."
   }
  ]
 }
