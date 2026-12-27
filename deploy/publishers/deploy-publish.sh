@@ -1691,6 +1691,41 @@ if [ -n "${MAIN_SHA:-}" ] && git cat-file -e "$MAIN_SHA:documents/manifest.json"
   fi
 fi
 
+# THE CV GROUP, THE SAME SHAPE AND ONE GENERATION (27 December 2026). cv/sets.json and cv/profile.json are
+# collector-owned on main and produced by the build, so the rsync lays the build's copies over main's
+# exactly as it does for the manifest above. They are also DERIVED FROM EACH OTHER - the profile's counts
+# describe the requirement records the sets index lists - so the two describe one generation and a tree
+# holding one from main and one from the build is describing two moments in one page. That is what stopped
+# the 13:13 publish: the build ran at 11:06-11:09Z, the collector wrote main at 11:11-11:13Z, the carry
+# took main's newer sets.json, the profile stayed the build's, and check-profile-generations refused with
+# a header from 01:47Z beside records from 11:11Z. It named both dates, which is why the cause was
+# findable at all.
+# SO: BOTH OR NEITHER. If either copy differs from main's, both are taken; if either cannot be read, the
+# tree is left alone and the gate decides whether it may ship. Two files derived from each other are not
+# two decisions.
+if [ -n "${MAIN_SHA:-}" ] \
+   && git cat-file -e "$MAIN_SHA:cv/sets.json" 2>/dev/null \
+   && git cat-file -e "$MAIN_SHA:cv/profile.json" 2>/dev/null; then
+  cv_ok=1
+  git show "$MAIN_SHA:cv/sets.json"    > /tmp/collector-cv-sets.$$    2>/dev/null || cv_ok=0
+  git show "$MAIN_SHA:cv/profile.json" > /tmp/collector-cv-profile.$$ 2>/dev/null || cv_ok=0
+  if [ "$cv_ok" = "1" ]; then
+    cv_differ=0
+    cmp -s /tmp/collector-cv-sets.$$    cv/sets.json    || cv_differ=1
+    cmp -s /tmp/collector-cv-profile.$$ cv/profile.json || cv_differ=1
+    if [ "$cv_differ" = "1" ]; then
+      cp /tmp/collector-cv-sets.$$    cv/sets.json
+      cp /tmp/collector-cv-profile.$$ cv/profile.json
+      echo "== cv: took main's copies of the generation unit - cv/sets.json and cv/profile.json together - before the assets commit"
+    fi
+  else
+    echo "WARNING: main carries the cv group but one copy could not be read, so the tree's copies were left alone; check-profile-generations decides whether they may ship." >&2
+  fi
+  rm -f /tmp/collector-cv-sets.$$ /tmp/collector-cv-profile.$$
+elif [ -n "${MAIN_SHA:-}" ]; then
+  echo "WARNING: main does not carry both cv/sets.json and cv/profile.json, so the cv group was left as the build wrote it; check-profile-generations decides whether it may ship." >&2
+fi
+
 git add -A
 git reset -q -- '*.html' || true
 if git diff --cached --quiet; then
