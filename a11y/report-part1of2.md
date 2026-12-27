@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-27T09:59:07.495Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2026-12-27T10:37:14.941Z
 
 Pages audited: **129** (failed to load: 0)
 
@@ -23,10 +23,10 @@ Pages audited: **129** (failed to load: 0)
 - **https://nursegulf.pages.dev/interview/al-seef-hospital/** — score 0 — 
 - **https://nursegulf.pages.dev/pathways/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/kuwait-hospital/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/cleopatra/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/magdi-yacoub/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/kfshrc/** — score 0 — 
+- **https://nursegulf.pages.dev/interview/cleopatra/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/saudi-german/** — score 0 — 
+- **https://nursegulf.pages.dev/interview/kfshrc/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/royal-hospital/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/cleveland-clinic-abu-dhabi/** — score 0 — 
