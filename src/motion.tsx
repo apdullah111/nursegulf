@@ -133,7 +133,7 @@ export function useReveal(key: string) {
        was holding with it. So the scan runs on a decaying schedule for the first few seconds (the
        page is settling, and this is a querySelectorAll over a few dozen nodes) and the mutation
        observer watches the body, which no render replaces. */
-    const timers = [0, 120, 400, 900, 1800, 3000].map((ms) => window.setTimeout(scan, ms));
+    const timers = [900, 1800, 3000].map((ms) => window.setTimeout(scan, ms));
     let queued = 0;
     const mo = new MutationObserver(() => {
       if (queued) return;
