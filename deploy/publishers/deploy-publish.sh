@@ -2202,8 +2202,12 @@ report_route_pins
 #      the site, so it is a warning and does not fail the run - the same rule as every other gate here
 #      that cannot see: a check that could not look must never read as a pass or as a fault.
 HOSTS_FAILED=""
-if [ -f "$TREE/scripts/check-host-agreement.mjs" ]; then
-  HOSTS_OUT=$(node "$TREE/scripts/check-host-agreement.mjs" --repo "$TREE" 2>&1); HOSTS_RC=$?
+# THE DEPLOY TREE CARRIES ONLY A HANDFUL OF SCRIPTS; the ones a publish runs live in the tree that
+# BUILDS, which is why every other gate here reads "$SRC_TREE/scripts/...". This one read $TREE on its
+# first run and printed "not in the tree, so the hosts were not asked" - a warning where the check was
+# supposed to be doing its job (27 December 2026).
+if [ -f "$SRC_TREE/scripts/check-host-agreement.mjs" ]; then
+  HOSTS_OUT=$(node "$SRC_TREE/scripts/check-host-agreement.mjs" --repo "$TREE" 2>&1); HOSTS_RC=$?
   printf '%s\n' "$HOSTS_OUT"
   case "$HOSTS_RC" in
     0) : ;;
@@ -2212,7 +2216,7 @@ if [ -f "$TREE/scripts/check-host-agreement.mjs" ]; then
        HOSTS_FAILED=1 ;;
   esac
 else
-  echo "WARNING: scripts/check-host-agreement.mjs is not in the tree, so the hosts were not asked." >&2
+  echo "WARNING: scripts/check-host-agreement.mjs is not in $SRC_TREE, so the hosts were not asked." >&2
 fi
 MAIN_TIP=$(git -C "$TREE" ls-remote "$URL" refs/heads/main 2>/dev/null | cut -c1-9)
 CF_TIP=$(git -C /downloads/root-tree ls-remote "$URL" refs/heads/cf-root 2>/dev/null | cut -c1-9)
