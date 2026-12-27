@@ -122,6 +122,51 @@ function findAsset(dist, url) {
   return fs.existsSync(byName) ? byName : null;
 }
 
+/* ---- THE /credits/ SCOPE, AND WHY IT EXISTS ------------------------------------------------
+ * Same-session A/B on 27 December 2026 - two sessions, three runs a side, alternating, a fresh browser
+ * per run, the only difference being these two links removed from the served HTML:
+ *   session 1: 5,296 ms with the preloads (spread 72) against 4,572 without (spread 268) - delta 724
+ *   session 2: 5,140 ms with the preloads (spread 48) against 3,944 without (spread 296) - delta 1,196
+ * Both deltas exceed the larger spread in their own session, the direction repeats, and the
+ * largest-paint element changed with the variant (P.ui-lede with the preloads, P without): two fonts
+ * competing for a 1.6 Mbps link with this route's script. So the shell keeps its preloads for every
+ * route prerendered from it, and this one route gives them up - a subscription page that pays about a
+ * second so other routes can save a round trip is not a trade worth keeping.
+ *
+ * Scope ONLY what was measured. The other routes are still being A/B'd on the board's instrument, and
+ * this mode exists so the scope can be widened or withdrawn on numbers rather than on argument.
+ * Exit 0 stripped or nothing to strip, 3 could not run or could not finish the job. */
+const stripIdx = process.argv.indexOf('--strip');
+if (stripIdx > -1) {
+  const target = process.argv[stripIdx + 1];
+  if (!target) {
+    console.error('preload-fonts: --strip needs a file');
+    process.exit(3);
+  }
+  let page;
+  try {
+    page = fs.readFileSync(target, 'utf8');
+  } catch (e) {
+    console.error(`preload-fonts: NOT-RUN - cannot read ${target}: ${e.message}`);
+    process.exit(3);
+  }
+  const pattern = /[ \t]*<link[^>]*rel="preload"[^>]*as="font"[^>]*>[ \t]*\r?\n?/g;
+  const found = (page.match(pattern) || []).length;
+  const out = page.replace(pattern, '');
+  const left = (out.match(/as="font"/g) || []).length;
+  if (left !== 0) {
+    console.error(`preload-fonts: NOT-RUN - ${target} still names ${left} font preload(s) after the strip`);
+    process.exit(3);
+  }
+  if (!found) {
+    console.log(`preload-fonts: ${target} carried no font preload to strip`);
+    process.exit(0);
+  }
+  fs.writeFileSync(target, out);
+  console.log(`preload-fonts: stripped ${found} font preload(s) from ${target} (see the note above)`);
+  process.exit(0);
+}
+
 const distArg = (() => {
   const i = process.argv.indexOf('--dist');
   return i > -1 ? process.argv[i + 1] : 'dist';
