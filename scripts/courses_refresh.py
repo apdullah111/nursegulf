@@ -14,9 +14,17 @@ What this job does, and what it deliberately does not do:
   feed ends up looking fresh while nothing behind it was checked.
 * A host that refuses an automated request (403, 406, 429) has not told us the
   course is gone. Those rows keep their state.
-* A page that answers 404 or 410 is flagged for review, never deleted: a
-  provider moving a URL is not the same as a course ending, and silently
-  dropping a row changes what a nurse is offered.
+* A page that answers 404 or 410 is a settled fact: the host answered and said the
+  page is not there. The row leaves the feed and is written to the feed's `retired`
+  list with the reason, the code and the date of its last successful check - it is
+  never silently dropped, and it is never deleted from the record.
+* A row that could not be READ at all - a timeout, a reset, a broken TLS handshake, a
+  server that answers 5xx - is retired only after RETIRE_AFTER_UNREADABLE consecutive
+  sweeps could not read it, and that number is 3: two failures is a bad afternoon, three
+  is a pattern. Until then the row stays in the feed and in needs_review, so a gate can
+  see it. A host that REFUSES an automated request (403, 406, 429, 451) never counts
+  toward retirement at all: a 403 is a statement about the client, not about the course,
+  and nothing may be retired on one without a real browser reading the page first.
 * A sweep that reaches almost nothing writes nothing and fails, so a bad
   network day cannot look like a fresh feed.
 * A LOGIN WALL ON A ROW THAT ALREADY SAYS AN ACCOUNT IS REQUIRED IS NOT A FAULT
@@ -65,6 +73,9 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/122.0 Safari/537.36")
 BLOCKED = {403, 406, 429, 451}
 GONE = {404, 410}
+# How many consecutive sweeps must fail to READ a row before it is retired. Stated here,
+# not in a comment, because it is the rule: 3. A refusal (403/406/429/451) never counts.
+RETIRE_AFTER_UNREADABLE = 3
 # Where a login wall sends a reader. Narrow on purpose: the host has to BE an
 # authentication host, not merely contain the word, and the response has to be a
 # redirect - a 200 that happens to render a login form is not this shape and is
@@ -361,6 +372,61 @@ def recheck_oldest(feed, n, today, timeout, delay, dry):
     return {"at": None, "checked": len(picked), "advanced": advanced, "kept": kept}
 
 
+def retirement_decision(row, state, today):
+    """(decision, kind, streak) for one row after one sweep.
+
+    The whole retirement rule, in one testable place:
+      * "gone" - the host answered 404/410, so the page is not there: retire now, kind "gone".
+      * "unreachable" - the row could not be READ (timeout, reset, TLS failure, 5xx): count it,
+        and retire on the RETIRE_AFTER_UNREADABLE-th consecutive sweep, kind "unreadable".
+      * "blocked" - the host refused the client (403/406/429/451): never counts, never retires.
+      * anything that answered (ok, login_wall) resets the count.
+    """
+    if state == "gone":
+        return "retire", "gone", 0
+    if state == "unreachable":
+        streak = int(row.get("unreadable_streak") or 0) + 1
+        if streak >= RETIRE_AFTER_UNREADABLE:
+            return "retire", "unreadable", streak
+        return "keep", None, streak
+    return "keep", None, 0
+
+
+def self_test_retire():
+    """Both planted cases, because a rule that cannot be shown not to fire early is not a rule."""
+    fails = 0
+
+    def check(desc, got, want):
+        nonlocal fails
+        if got != want:
+            print("FAIL %s: got %r, wanted %r" % (desc, got, want))
+            fails += 1
+        else:
+            print("ok   %s" % desc)
+
+    row = {}
+    for i in (1, 2):
+        decision, kind, streak = retirement_decision(row, "unreachable", "2026-12-27")
+        row["unreadable_streak"] = streak
+        check("unreadable sweep %d keeps the row" % i, decision, "keep")
+    decision, kind, streak = retirement_decision(row, "unreachable", "2026-12-27")
+    check("the third consecutive unreadable sweep retires it", (decision, kind),
+          ("retire", "unreadable"))
+    check("a 404 retires on the first sweep",
+          retirement_decision({}, "gone", "2026-12-27")[:2], ("retire", "gone"))
+    row = {}
+    for _ in range(6):
+        decision, kind, streak = retirement_decision(row, "blocked", "2026-12-27")
+        row["unreadable_streak"] = streak
+    check("a 403 never retires a row, however many sweeps", decision, "keep")
+    check("an answer resets the streak",
+          retirement_decision({"unreadable_streak": 2}, "ok", "2026-12-27")[2], 0)
+    check("a login wall on a declared account resets the streak",
+          retirement_decision({"unreadable_streak": 2}, "login_wall", "2026-12-27")[2], 0)
+    print("retire self-test: %s" % ("PASS" if not fails else "FAIL"))
+    return 0 if not fails else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", default="courses/index.json")
@@ -368,11 +434,15 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="only probe the first N rows (testing)")
     ap.add_argument("--delay", type=float, default=0.3, help="seconds between requests")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--self-test-retire", action="store_true",
+                    help="run the retirement rule's planted cases and exit; no network")
     ap.add_argument("--filter-only", action="store_true",
                     help="apply the English-only rule to the feed and write it; no network")
     ap.add_argument("--recheck-oldest", type=int, default=8,
                     help="re-read the N rows with the oldest last_checked (0 disables)")
     args = ap.parse_args()
+    if args.self_test_retire:
+        return self_test_retire()
 
     feed = json.load(open(args.file, encoding="utf-8"))
     now = datetime.now(ZoneInfo("Africa/Cairo")).replace(microsecond=0).isoformat()
@@ -402,7 +472,7 @@ def main():
         rows = rows[: args.limit]
 
     counts = {"ok": 0, "blocked": 0, "gone": 0, "unreachable": 0, "login_wall": 0}
-    gone, unreachable, login_walled = [], [], []
+    gone, unreachable, login_walled, retired_rows = [], [], [], []
     today = datetime.now(ZoneInfo("Africa/Cairo")).strftime("%Y-%m-%d")
     for row in rows:
         state, code, location = probe(row["url"], args.timeout)
@@ -411,6 +481,25 @@ def main():
             # this is the finding the exemption exists to keep visible.
             state = "unreachable"
         counts[state] += 1
+        decision, kind, streak = retirement_decision(row, state, today)
+        row["unreadable_streak"] = streak
+        if decision == "retire":
+            # The reason and the last successful check go ON the record before the row leaves, so
+            # anyone reading it later sees why it went rather than a row that quietly vanished.
+            retired_rows.append({
+                "id": row["id"],
+                "title": row.get("title"),
+                "url": row["url"],
+                "kind": kind,
+                "reason": ("the page answered %s and is no longer there" % code if kind == "gone"
+                           else "%d consecutive sweeps could not read it (last answer: %s)"
+                                % (streak, code if code is not None else "no answer at all")),
+                "last_checked": row.get("last_checked"),
+                "last_code": code,
+                "retired_at": today,
+            })
+            print(f"{'retired':12s} {kind:10s} {row['id']}")
+            continue
         if state == "gone":
             gone.append({"id": row["id"], "url": row["url"], "status": code})
         elif state == "unreachable":
@@ -426,6 +515,13 @@ def main():
             row["link_checked"] = today
         print(f"{state:12s} {str(code or ''):>4s}  {row['id']}")
         time.sleep(args.delay)
+
+    if retired_rows:
+        feed["retired"] = (feed.get("retired") or []) + retired_rows
+        retired_ids = {r["id"] for r in retired_rows}
+        feed["courses"] = [r for r in feed["courses"] if r["id"] not in retired_ids]
+        print("retired %d row(s) from the feed: %s"
+              % (len(retired_ids), ", ".join(sorted(retired_ids))))
 
     # The bounded re-read of the oldest rows, before anything is written, so the dates it moves
     # land in the same commit as the link answers. It never fails the sweep: a page that cannot be
@@ -449,6 +545,7 @@ def main():
         "gone": counts["gone"],
         "unreachable": counts["unreachable"],
         "login_wall": counts["login_wall"],
+        "retired": len(retired_rows),
         "note": ("ok means the source URL answered. It does not mean the contact hours or the "
                  "certificate wording were re-read; a row's own last_checked carries that date. "
                  "login_wall means the URL redirected to an authentication host on a row that "
