@@ -188,9 +188,22 @@ for i in $(seq 1 "$ATTEMPTS"); do
           # into the markup, and the text always can. This reads all 258 from the sitemap. It refuses
           # when a page does not answer on both hosts: a page that could not be fetched is not a page
           # that agrees.
-          if [ "${TEXT_SWEEP:-1}" = "1" ] && ! node /downloads/nightly/check-hosts-text.mjs --ref "$REF" --cf "$CF"; then
-            echo "STOPPED: the two hosts do not read the same page for page, or a page could not be read on both. This is the comparison the sampled routes cannot make." >&2
-            exit 1
+          # A CHECK THAT COULD NOT LOOK MUST NOT READ AS A FAULT (27 December 2026). This used to collapse
+          # every non-zero from the text sweep into exit 1, so the publisher printed "the two hosts do not
+          # serve the same site" over a single transient 503 from github.io. The sweep already tells the
+          # two apart - 1 means it read both and they differ, 2 means it could not read a page at all -
+          # so the codes are carried through here: 4 is "could not compare", 1 is a disagreement.
+          if [ "${TEXT_SWEEP:-1}" = "1" ]; then
+            node /downloads/nightly/check-hosts-text.mjs --ref "$REF" --cf "$CF"
+            TEXT_RC=$?
+            if [ "$TEXT_RC" -eq 2 ]; then
+              echo "CANNOT COMPARE (text sweep): a page did not answer on both hosts after a retry, so the sweep proved nothing either way. The sampled routes above did agree, and this is the CHECK failing to see rather than the hosts disagreeing." >&2
+              exit 4
+            fi
+            if [ "$TEXT_RC" -ne 0 ]; then
+              echo "STOPPED: the two hosts read differently on at least one page. This is the comparison the sampled routes cannot make." >&2
+              exit 1
+            fi
           fi
           echo "hosts agree: both serve source ${EXPECT_SOURCE} (github.io build_commit ${REF_COMMIT}, pages.dev build_commit ${CF_COMMIT}); $(printf '%s\n' "$REF_TABLE" | wc -l | tr -d ' ') comparison(s) matched; pages.dev caught up after ${waited}s"
           exit 0
