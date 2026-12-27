@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* A new item may not enter the bank until someone has read its why against its own keyed option.
+/* A new item may not enter the bank until someone has read its why against the options it marks correct.
  *
  * The check itself is clinical: it asks whether the item's `why` argues for the option the key
  * marks, which is the class myf-08 belonged to - a key pointing at one option while the why
@@ -20,9 +20,14 @@
  * nothing reads: an item could enter the bank with no check at all and this gate would still report
  * a clean count. So a name it does not recognise fails here, named, rather than passing unseen.
  *
- * Verdicts: "argues" means the why argues for the keyed option; "question" means it did not, and
+ * Verdicts: "argues" means the why argues for the options the item marks correct; "question" means it did not, and
  * the item went to the clinical reviewer instead of being changed. A "question" entry is a
  * recorded state, not a pass, and it is deliberately allowed here because the alternative - a
+ *
+ * The rule first read "the keyed option", singular, when only four-option single-key items were
+ * in scope. Sata, highlight and case_study items key a set, so it now reads "the options the item
+ * marks correct". For a single-key item the two are the same requirement: nothing about which
+ * entries are required has changed.
  * writer who changes a key to make the record tidy - is the worse failure.
  *
  * usage: check-why-key-ledger.mjs [bank-dir] [ledger-path]
@@ -73,7 +78,7 @@ if (unchecked.length) {
   console.error(`FAIL: ${unchecked.length} item(s) entered the bank without the why-argues-for-the-key check:`);
   for (const u of unchecked.slice(0, 40)) console.error('  ' + u);
   if (unchecked.length > 40) console.error(`  ... and ${unchecked.length - 40} more`);
-  console.error('Read each item\'s why against its keyed option, then record it in docs/why-key-ledger.json as');
+  console.error('Read each item\'s why against the options it marks correct, then record it in docs/why-key-ledger.json as');
   console.error('{at, by, verdict: "argues" | "question"}. If the why does not settle the key, the item goes to the');
   console.error('clinical reviewer as a question - it is not fixed by moving the key.');
   process.exit(1);
