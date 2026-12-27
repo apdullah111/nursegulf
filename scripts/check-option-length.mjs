@@ -57,7 +57,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { GAP_FLOOR, RATIO_FLOOR, SECTION_FLOOR, AGGREGATE_CEILING, AGGREGATE_MIN_POPULATION, SECOND_CEILING, SECOND_TARGET_BANK, spread, judge, queueFor, longestShare, aggregateVerdict, rankShare, secondVerdict } from './option-length-rule.mjs';
+import crypto from 'node:crypto';
+import { GAP_FLOOR, RATIO_FLOOR, SECTION_FLOOR, AGGREGATE_CEILING, AGGREGATE_MIN_POPULATION, SECOND_CEILING, SECOND_TARGET_BANK, TIED_CEILING, spread, judge, queueFor, longestShare, aggregateVerdict, rankShare, secondVerdict, tiedVerdict } from './option-length-rule.mjs';
 import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
 
 const DIR = BANK_INPUT;
@@ -95,6 +96,7 @@ const aggregateCeiling = asNum('aggregate-ceiling', AGGREGATE_CEILING);
 const aggregateMinPopulation = asNum('aggregate-min-population', AGGREGATE_MIN_POPULATION);
 const aggregateMode = arg('aggregate', 'hard');
 const secondCeiling = asNum('second-ceiling', SECOND_CEILING);
+const tiedCeiling = asNum('tied-ceiling', TIED_CEILING);
 if (!['hard', 'ratchet'].includes(aggregateMode)) {
   console.error(`--aggregate must be hard or ratchet, got ${aggregateMode}`);
   process.exit(1);
@@ -156,11 +158,17 @@ function committedMinimum(baselinePath) {
 function loadBank(dir) {
   const files = fs.readdirSync(dir).filter((f) => /^batch-.*\.json$/.test(f)).sort();
   const items = [];
+  // THE BANK'S OWN FINGERPRINT, so a verdict can be inherited rather than re-litigated on every
+  // publish. Over the file names and their bytes, in name order: a batch added, removed or edited
+  // changes it, and a feed carry does not.
+  const h = crypto.createHash('sha256');
   for (const f of files) {
-    const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    const raw = fs.readFileSync(path.join(dir, f));
+    h.update(f); h.update('\0'); h.update(raw); h.update('\0');
+    const data = JSON.parse(raw.toString('utf8'));
     for (const it of data.items || []) items.push(it);
   }
-  return { files, items };
+  return { files, items, digest: h.digest('hex').slice(0, 16) };
 }
 
 const typeOf = (it) => it.itemType || it.item_type || 'mcq';
@@ -292,12 +300,49 @@ function selfTest(items) {
     failed.push(`second-longest self-test: a tie must be counted and set aside, leaving only the unambiguous item judged (got ${JSON.stringify(secondTied)})`);
   }
 
+  // THE SHRINK CASE, proved red before the rule that uses it lands. 40 four-option items is a
+  // population big enough to judge; 35 of them tied leaves 5 judged, and until 27 December 2026 that
+  // came back "reported, not judged" - a section passing by having its items removed.
+  const shrunk = Array.from({ length: 40 }, (_, i) => ({ lens: i < 35 ? [120, 120, 40, 30] : [120, 110, 40, 30], key: 1 }));
+  const shrunkVerdict = secondVerdict(rankShare(shrunk), { ceiling: secondCeiling, minPopulation: aggregateMinPopulation });
+  if (!shrunkVerdict.judges || !shrunkVerdict.fails || shrunkVerdict.reason !== 'judged-population-below-floor') {
+    failed.push(`shrink self-test: a 40-item population with 35 tied and 5 judged must FAIL as a shrunk population (got ${JSON.stringify(shrunkVerdict)})`);
+  }
+  // A genuinely small section is a different fact and must not be turned red by this: 20 items, all
+  // unambiguous, is under the floor whatever anyone does to it.
+  const small = Array.from({ length: 20 }, (_, i) => ({ lens: [120, 110, 40, 30], key: i % 4 }));
+  const smallVerdict = secondVerdict(rankShare(small), { ceiling: secondCeiling, minPopulation: aggregateMinPopulation });
+  if (smallVerdict.judges || smallVerdict.fails || smallVerdict.reason !== 'population-too-small') {
+    failed.push(`shrink self-test: a 20-item section must report rather than fail, because there is nothing there to judge (got ${JSON.stringify(smallVerdict)})`);
+  }
+  // The tied cap, both ways: 16 of 40 tied is 40% against the 25% ceiling and must fail; 4 of 40 is
+  // 10% and must pass.
+  const tiedOver = rankShare(Array.from({ length: 40 }, (_, i) => ({ lens: i < 16 ? [120, 120, 40, 30] : [120, 110, 40, 30], key: 1 })));
+  const tiedOverVerdict = tiedVerdict(tiedOver, { ceiling: tiedCeiling });
+  if (!tiedOverVerdict.judges || !tiedOverVerdict.fails || Math.abs(tiedOverVerdict.share - 0.4) > 1e-9) {
+    failed.push(`tied-cap self-test: 16 of 40 tied is 40% against a ${tiedCeiling} ceiling and must FAIL (got ${JSON.stringify(tiedOverVerdict)})`);
+  }
+  // THE SCOPE, both ways. A changed bank enforces; an unchanged one carries; a bank with no recorded
+  // digest yet carries and says so, so the first publish after this lands is not stopped by a state it
+  // inherited.
+  const scChanged = limbScope({ bankChanged: true, digestRecorded: true, digest: 'abc' });
+  if (!scChanged.enforce) failed.push(`scope self-test: a changed bank must enforce (got ${JSON.stringify(scChanged)})`);
+  const scSame = limbScope({ bankChanged: false, digestRecorded: true, digest: 'abc' });
+  if (scSame.enforce) failed.push(`scope self-test: an unchanged bank must carry the verdict rather than fail (got ${JSON.stringify(scSame)})`);
+  const scFresh = limbScope({ bankChanged: true, digestRecorded: false, digest: 'abc' });
+  if (scFresh.enforce || !/no bank digest/.test(scFresh.why)) failed.push(`scope self-test: a bank with no recorded digest must carry and say why, not stop the first publish (got ${JSON.stringify(scFresh)})`);
+  const tiedUnder = rankShare(Array.from({ length: 40 }, (_, i) => ({ lens: i < 4 ? [120, 120, 40, 30] : [120, 110, 40, 30], key: 1 })));
+  const tiedUnderVerdict = tiedVerdict(tiedUnder, { ceiling: tiedCeiling });
+  if (!tiedUnderVerdict.judges || tiedUnderVerdict.fails) {
+    failed.push(`tied-cap self-test: 4 of 40 tied is 10% and must pass (got ${JSON.stringify(tiedUnderVerdict)})`);
+  }
+
   if (failed.length) {
     console.error('self-test failed:');
     for (const f of failed) console.error('  - ' + f);
     process.exit(1);
   }
-  return cases.length + 2 + 2 + 5;
+  return cases.length + 2 + 2 + 5 + 4 + 3;
 }
 
 /** Per-section counts. Items with no usable key or fewer than two options are counted separately. */
@@ -379,12 +424,15 @@ function aggregatePopulations(pop, { ceiling, minPopulation, secondCeiling }) {
         verdict: aggregateVerdict(share, { ceiling, minPopulation }),
         rank,
         second: secondVerdict(rank, { ceiling: secondCeiling, minPopulation }),
+        // The share of this population the rank limbs cannot see at all, because a tie removes an item
+        // from them. Absolute rather than ratcheted - see tiedVerdict.
+        tied: tiedVerdict(rank, { ceiling: tiedCeiling }),
       };
     })
     .sort((a, b) => rank(a.key) - rank(b.key) || b.share.worst - a.share.worst);
 }
 
-const { files, items } = loadBank(DIR);
+const { files, items, digest: bankDigest } = loadBank(DIR);
 const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
 
 const declared = index?.summary?.items;
@@ -523,6 +571,9 @@ if (baselinePath) {
     const out = {
       written_at: new Date().toISOString(),
       tree: arg('tree', 'unrecorded'),
+      // The bank these figures were accepted on. A later run whose bank is byte-identical inherits the
+      // verdict instead of stopping a publish that changed nothing.
+      bankDigest: bankDigest,
       floors,
       sections: Object.fromEntries(order.map((k) => [k, { items: rows.get(k).items, failing: rows.get(k).failing }])),
       // What a candidate scored by picking the longest option, per population, at the moment the
@@ -536,7 +587,7 @@ if (baselinePath) {
       ranks: Object.fromEntries(
         aggRows.map((r) => {
           const [name, worst] = worstRankOf(r.rank);
-          return [r.key, { n: r.rank.n, tied: r.rank.tied, tiedKeyLongest: r.rank.tiedKeyLongest, share: r.rank.share, worst, worstRank: name }];
+          return [r.key, { n: r.rank.n, tied: r.rank.tied, tiedShare: r.tied.share, tiedCeiling: r.tied.ceiling, tiedFails: r.tied.fails, tiedKeyLongest: r.rank.tiedKeyLongest, share: r.rank.share, worst, worstRank: name }];
         })
       ),
     };
@@ -699,6 +750,45 @@ for (const { key, rank, second } of aggRows) {
   }
 }
 
+// SCOPE: THE GATE FIRES ON A BANK CHANGE, NOT ON EVERY PUBLISH (main, 27 December 2026). A gate that
+// stops the site for a state it inherited is a gate that gets switched off within a week - the bank is
+// red today, the pass may stop tomorrow, and the job feeds still have to publish. So the tied cap and
+// the shrink rule are enforced when the bank has changed since the recorded generation, and carried
+// with the verdict printed in full when it has not. Shrinking IS a bank change, so the hole this patch
+// closes stays closed: a batch that equalises options cannot ship.
+function limbScope({ bankChanged, digestRecorded, digest }) {
+  // Order matters: with no recorded digest there is nothing to compare against, and the honest answer
+  // is that the verdict is carried and the record is missing - not that the bank changed, which would
+  // stop the first publish after this lands.
+  if (!digestRecorded) return { enforce: false, why: `no bank digest is recorded in the baseline yet (${digest}), so this verdict is carried and the next --write-baseline records the digest that makes it enforceable` };
+  if (bankChanged) return { enforce: true, why: `the bank changed since the recorded generation (${digest})` };
+  return { enforce: false, why: `the bank is byte-identical to the recorded generation (${digest}), so this verdict is inherited and does not stop a publish` };
+}
+const baselineDigest = baseline?.bankDigest || null;
+const scope = limbScope({ bankChanged: !baselineDigest || baselineDigest !== bankDigest, digestRecorded: Boolean(baselineDigest), digest: bankDigest });
+if (!quiet) console.log(`\nTIED SHARE AND SHRINK SCOPE: ${scope.enforce ? 'ENFORCED' : 'CARRIED'} - ${scope.why}`);
+
+// THE TIED SHARE, AND THE SHRUNK POPULATION. Both are absolute: they fail on the day they land rather
+// than waiting for a baseline, because neither is a trend. A section whose options are equalised until
+// the cue leaves the judged set is not a section that improved, and a gate that reported it as green
+// is how 45% came to look like progress this afternoon.
+// TYPE POPULATIONS ARE PRINTED AND NOT CAPPED, and the judgement is worth naming: an item's type fixes
+// its option shape. Cloze options are single words and matrix options are labels, so 29 of 62 cloze
+// items and 4 of 8 matrix items are tied by construction and no content pass can untie them. A
+// permanent red for something nobody can fix is how a gate gets switched off, which is the lesson of
+// today. Sections, tracks and the bank are the populations the pass actually works, and they are capped.
+const tiedCapped = (key) => !key.startsWith('type|');
+for (const { key, rank, tied } of aggRows) {
+  if (!tiedCapped(key)) continue;
+  if (!tied.judges || !tied.fails) continue;
+  (scope.enforce ? aggBreaches : aggDebt).push(`${key}: ${rank.tied} of ${tied.four} four-option items are tied, ${pct(tied.share)} against a ${pct(tiedCeiling)} ceiling - a tie leaves the rank judgement entirely, so this population is being scored on the ${rank.n} items left over. Ties are not silent either: a key inside the longest-tied group is answerable by picking among the longest.`);
+}
+for (const { key, rank, second } of aggRows) {
+  if (!tiedCapped(key)) continue;
+  if (second.reason !== 'judged-population-below-floor') continue;
+  (scope.enforce ? aggBreaches : aggDebt).push(`${key}: only ${rank.n} of ${second.four} four-option items can be judged, under the ${aggregateMinPopulation}-item floor, so this population cannot be scored - and it may not pass by having its items removed from the judgement. ${rank.tied} are set aside as tied and ${rank.flat} as flat.`);
+}
+
 const report = {
   floors,
   tree: { head: headTree, bankUncommittedFiles: bankDirty },
@@ -713,7 +803,7 @@ const report = {
   aggregate: { mode: aggregateMode, ceiling: aggregateCeiling, minPopulation: aggregateMinPopulation },
   secondCeiling,
   aggregates: Object.fromEntries(
-    aggRows.map((r) => [r.key, { n: r.share.n, random: r.share.random, earliest: r.share.earliest, judged: r.verdict.judges, fails: r.verdict.fails, secondN: r.rank.n, second: r.rank.second, secondTied: r.rank.tied, secondJudged: r.second.judges, secondFails: r.second.fails }])
+    aggRows.map((r) => [r.key, { n: r.share.n, random: r.share.random, earliest: r.share.earliest, judged: r.verdict.judges, fails: r.verdict.fails, secondN: r.rank.n, second: r.rank.second, secondTied: r.rank.tied, secondJudged: r.second.judges, secondFails: r.second.fails, tiedShare: r.tied.share, tiedFails: r.tied.fails }])
   ),
   aggregateBreaches: aggBreaches,
   aggregateDebt: aggDebt,
@@ -754,12 +844,12 @@ if (!asJson && !quiet) {
   // pass the ceiling above with its key second-longest in most items, and this table is where that
   // shows. Rank 1 is the shortest option.
   console.log(`\nKEY RANK BY LENGTH - where the key sits among its four options (ceiling ${pct(secondCeiling)} on second-longest, bank target ${pct(SECOND_TARGET_BANK)}, chance 25.0% per rank):`);
-  for (const { key, rank, second } of aggRows) {
-    if (!rank.n) continue;
+  for (const { key, rank, second, tied } of aggRows) {
+    if (!rank.n && !tied.four) continue;
     const carriedSecond = aggregateMode === 'ratchet' && aggDebt.some((d) => d.startsWith(`${key}:`));
     const tag = !second.judges ? `reported, not judged (n<${aggregateMinPopulation})` : second.fails ? (carriedSecond ? 'over ceiling, carried as debt' : 'FAIL') : 'ok';
     console.log(
-      `  ${key.padEnd(34)} n=${String(rank.n).padStart(5)}  longest ${pct(rank.share.longest).padStart(6)}  second ${pct(rank.share.second).padStart(6)}  third ${pct(rank.share.third).padStart(6)}  shortest ${pct(rank.share.shortest).padStart(6)}  ${rank.tied ? `${rank.tied} tied set aside (${rank.tiedKey} with the key tied, ${pct(rank.tiedKeyLongest / rank.tiedKey)} of those in the longest-tied group)  ` : ''}${tag}`
+      `  ${key.padEnd(34)} n=${String(rank.n).padStart(5)}  longest ${pct(rank.share.longest).padStart(6)}  second ${pct(rank.share.second).padStart(6)}  third ${pct(rank.share.third).padStart(6)}  shortest ${pct(rank.share.shortest).padStart(6)}  ties ${pct(tied.share).padStart(6)} of ${String(tied.four).padStart(5)} (cap ${pct(tiedCeiling)})${tied.fails ? ' OVER' : ''}  ${rank.tied ? `${rank.tiedKey} tied with the key, ${pct(rank.tiedKeyLongest / rank.tiedKey)} of those in the longest-tied group  ` : ''}${tag}`
     );
   }
   for (const d of aggDebt) console.log(`  debt: ${d}`);

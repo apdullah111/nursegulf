@@ -118,6 +118,25 @@ export const SECOND_TARGET_BANK = 0.35;
  */
 export const AGGREGATE_MIN_POPULATION = 30;
 
+/**
+ * The ceiling on the share of a population set aside as tied, added 27 December 2026.
+ *
+ * WHY THIS EXISTS. The rank limbs judge only items whose four lengths are all different: rankShare
+ * sets every tied item aside, so an item can be removed from the judgement by making two options the
+ * same length. That makes the second-longest ceiling passable by the method rather than by the work -
+ * equalise options, the judged population shrinks, and the share that remains is computed over
+ * whatever is left. It is the same defect as a check that reads a field nobody writes: green because
+ * it is not looking.
+ *
+ * AND A TIE IS NOT SILENT. On 26 December 2026, 209 of the 330 tied items had their key in the
+ * longest-tied group - 63.3%, against 50% for a two-way tie at the top - so a reader can still gain on
+ * a tied item by picking among the longest. A tied item is therefore roughly as exploitable as a
+ * second-longest one, which is why the cap is the same 25% as chance rather than something looser:
+ * once a quarter of a population is outside the judgement, the remaining three quarters cannot be
+ * said to represent it.
+ */
+export const TIED_CEILING = 0.25;
+
 /** Character lengths and their spread for a set of options. Empty options count as 0 characters. */
 export function spread(options) {
   const lens = (options || []).map((o) => String(o ?? '').trim().length);
@@ -255,8 +274,34 @@ export function rankShare(entries) {
  * limbs report and fail in the same way and a small population is reported rather than judged.
  */
 export function secondVerdict(rank, { ceiling = SECOND_CEILING, minPopulation = AGGREGATE_MIN_POPULATION } = {}) {
-  if (!rank || !rank.n) return { judges: false, fails: false, over: false, reason: 'empty', chance: 0.25 };
+  const n = rank ? rank.n : 0;
+  const four = rank ? n + (rank.tied || 0) + (rank.flat || 0) : 0;
+  if (!four) return { judges: false, fails: false, over: false, reason: 'empty', chance: 0.25, n, four };
   const over = rank.second > ceiling;
-  if (rank.n < minPopulation) return { judges: false, fails: false, over, reason: 'population-too-small', chance: 0.25 };
-  return { judges: true, fails: over, over, reason: over ? 'over-ceiling' : 'inside-ceiling', chance: 0.25 };
+  if (n < minPopulation) {
+    // A POPULATION TOO SMALL AND A POPULATION SHRUNK BELOW THE FLOOR ARE NOT THE SAME FACT, and until
+    // 27 December 2026 both came back `judges: false, fails: false` - reported, never failed. That is
+    // the hole: a section can pass by having its judged items removed, and the gate says "reported"
+    // while the cue is untouched. So a population big enough to judge (four >= the floor) whose judged
+    // count has fallen under it now FAILS. A genuinely small section - one whose whole four-option
+    // population is under the floor - still reports rather than judges, because there is nothing there
+    // to judge and a permanent red for being small teaches people to ignore red.
+    if (four >= minPopulation) {
+      return { judges: true, fails: true, over, reason: 'judged-population-below-floor', chance: 0.25, n, four };
+    }
+    return { judges: false, fails: false, over, reason: 'population-too-small', chance: 0.25, n, four };
+  }
+  return { judges: true, fails: over, over, reason: over ? 'over-ceiling' : 'inside-ceiling', chance: 0.25, n, four };
+}
+
+/**
+ * The verdict on how much of a population has been set aside as tied. Absolute, not ratcheted: the
+ * share of a section that escapes judgement is a property of the section, not a trend, so it fails
+ * whenever it is over the ceiling rather than only when it has risen since a baseline was written.
+ */
+export function tiedVerdict(rank, { ceiling = TIED_CEILING } = {}) {
+  const four = rank ? (rank.n || 0) + (rank.tied || 0) + (rank.flat || 0) : 0;
+  if (!four) return { judges: false, fails: false, share: 0, ceiling, reason: 'empty' };
+  const share = (rank.tied || 0) / four;
+  return { judges: true, fails: share > ceiling, share, ceiling, four, reason: share > ceiling ? 'ties-over-ceiling' : 'ties-inside-ceiling' };
 }
