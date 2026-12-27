@@ -2182,6 +2182,31 @@ report_route_pins() {
 }
 # <<< report-route-pins
 report_route_pins
+
+# ---- THE TWO HOSTS, ASKED BY THE STANDALONE CHECK (27 December 2026) ---------------------------
+# The publisher already prints its own "hosts agree" line. This runs the guardian's standalone check as
+# well, at the end, so a publish finishes by answering the question with an instrument anyone can run by
+# hand afterwards - and so the exit codes do the talking rather than a reading of two lines by eye.
+#   0  AGREES, or BEHIND: a lag with a number is not a disagreement, and pages.dev can trail a Cloudflare
+#      deploy by minutes after a correct publish
+#   1  DIFFERS or FORKED: the hosts do not serve the same site. Everything has been pushed by this point,
+#      so the publish did what it said; the SITE is what needs attention, and this run ends non-zero.
+#   3  NOT-RUN: a host or an ancestry could not be read. That is THIS PUBLISH's instrument failing, not
+#      the site, so it is a warning and does not fail the run - the same rule as every other gate here
+#      that cannot see: a check that could not look must never read as a pass or as a fault.
+HOSTS_FAILED=""
+if [ -f "$TREE/scripts/check-host-agreement.mjs" ]; then
+  HOSTS_OUT=$(node "$TREE/scripts/check-host-agreement.mjs" --repo "$TREE" 2>&1); HOSTS_RC=$?
+  printf '%s\n' "$HOSTS_OUT"
+  case "$HOSTS_RC" in
+    0) : ;;
+    3) echo "WARNING: check-host-agreement could not read a host (exit 3). That is this publish's instrument failing, not the site, and it is not a statement that the hosts agree." >&2 ;;
+    *) echo "FAILED: check-host-agreement says the two hosts do not serve the same site (exit $HOSTS_RC). Everything was pushed; the site is what needs attention." >&2
+       HOSTS_FAILED=1 ;;
+  esac
+else
+  echo "WARNING: scripts/check-host-agreement.mjs is not in the tree, so the hosts were not asked." >&2
+fi
 MAIN_TIP=$(git -C "$TREE" ls-remote "$URL" refs/heads/main 2>/dev/null | cut -c1-9)
 CF_TIP=$(git -C /downloads/root-tree ls-remote "$URL" refs/heads/cf-root 2>/dev/null | cut -c1-9)
 echo "PUBLISH COMPLETE: source ${SRC:-unknown} - main ${MAIN_TIP:-UNKNOWN}, cf-root ${CF_TIP:-UNKNOWN}"
@@ -2206,3 +2231,5 @@ else
 fi
 # >>> ledger-publish-rows
 rm -f "$PUB_STATE"
+# A disagreement between the hosts outlives the publish, so the publish's exit code carries it.
+if [ -n "${HOSTS_FAILED:-}" ]; then exit 1; fi
