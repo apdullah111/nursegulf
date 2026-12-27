@@ -57,9 +57,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import crypto from 'node:crypto';
 import { GAP_FLOOR, RATIO_FLOOR, SECTION_FLOOR, AGGREGATE_CEILING, AGGREGATE_MIN_POPULATION, SECOND_CEILING, SECOND_TARGET_BANK, TIED_CEILING, spread, judge, queueFor, longestShare, aggregateVerdict, rankShare, secondVerdict, tiedVerdict } from './option-length-rule.mjs';
 import { BANK_INPUT, BANK_SERVED, batchNames } from './bank-dir.mjs';
+import { bankDigest as bankDigestOf } from './bank-digest.mjs';
 
 const DIR = BANK_INPUT;
 const INDEX = path.join(BANK_SERVED, 'index.json');
@@ -158,17 +158,14 @@ function committedMinimum(baselinePath) {
 function loadBank(dir) {
   const files = fs.readdirSync(dir).filter((f) => /^batch-.*\.json$/.test(f)).sort();
   const items = [];
-  // THE BANK'S OWN FINGERPRINT, so a verdict can be inherited rather than re-litigated on every
-  // publish. Over the file names and their bytes, in name order: a batch added, removed or edited
-  // changes it, and a feed carry does not.
-  const h = crypto.createHash('sha256');
   for (const f of files) {
-    const raw = fs.readFileSync(path.join(dir, f));
-    h.update(f); h.update('\0'); h.update(raw); h.update('\0');
-    const data = JSON.parse(raw.toString('utf8'));
+    const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
     for (const it of data.items || []) items.push(it);
   }
-  return { files, items, digest: h.digest('hex').slice(0, 16) };
+  // THE BANK'S OWN FINGERPRINT, so a verdict can be inherited rather than re-litigated on every
+  // publish. Computed by scripts/bank-digest.mjs, which is also what writes it into the published
+  // build-id.json: one definition, because two that drift read exactly like a bank that changed.
+  return { files, items, digest: bankDigestOf(dir) };
 }
 
 const typeOf = (it) => it.itemType || it.item_type || 'mcq';
@@ -760,13 +757,41 @@ function limbScope({ bankChanged, digestRecorded, digest }) {
   // Order matters: with no recorded digest there is nothing to compare against, and the honest answer
   // is that the verdict is carried and the record is missing - not that the bank changed, which would
   // stop the first publish after this lands.
-  if (!digestRecorded) return { enforce: false, why: `no bank digest is recorded in the baseline yet (${digest}), so this verdict is carried and the next --write-baseline records the digest that makes it enforceable` };
+  if (!digestRecorded) return { enforce: false, why: `no bank digest is recorded yet (${digest}) - neither the published generation nor the baseline names one, so this verdict is carried and the first publish that writes the record makes it enforceable` };
   if (bankChanged) return { enforce: true, why: `the bank changed since the recorded generation (${digest})` };
   return { enforce: false, why: `the bank is byte-identical to the recorded generation (${digest}), so this verdict is inherited and does not stop a publish` };
 }
+
+// WHAT WAS ACTUALLY PUBLISHED, read from the generation record that sits beside the site's own stamp:
+// main's build-id.json, written by the build that produced the bytes github.io serves. That is a
+// different fact from "a baseline someone accepted" - the baseline records figures a person agreed to,
+// the record names the bank that shipped - and main's instruction on 27 December was to compare against
+// the second. A readable record whose digest matches means the bank did not move; a record naming a
+// different digest means it did; no record at all is carried and says so, rather than stopping the site
+// on a state it inherited.
+function publishedGeneration() {
+  try {
+    const raw = execFileSync('git', ['show', 'origin/main:build-id.json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const rec = JSON.parse(raw);
+    if (rec && typeof rec.bank_digest === 'string' && /^[0-9a-f]{16}$/.test(rec.bank_digest)) {
+      const src = typeof rec.source_sha === 'string' && rec.source_sha ? `, source ${rec.source_sha.slice(0, 9)}` : '';
+      return { digest: rec.bank_digest, from: `the published generation (origin/main build-id.json${src})` };
+    }
+    return { digest: null, from: 'the published generation (origin/main build-id.json), which names no bank digest yet' };
+  } catch {
+    return { digest: null, from: 'no published generation is readable at origin/main:build-id.json' };
+  }
+}
+const published = publishedGeneration();
 const baselineDigest = baseline?.bankDigest || null;
-const scope = limbScope({ bankChanged: !baselineDigest || baselineDigest !== bankDigest, digestRecorded: Boolean(baselineDigest), digest: bankDigest });
-if (!quiet) console.log(`\nTIED SHARE AND SHRINK SCOPE: ${scope.enforce ? 'ENFORCED' : 'CARRIED'} - ${scope.why}`);
+const recordedDigest = published.digest || baselineDigest;
+const recordedFrom = published.digest
+  ? published.from
+  : baselineDigest
+    ? 'the baseline (scripts/option-length-baseline.json), because the published generation names none'
+    : published.from;
+const scope = limbScope({ bankChanged: !recordedDigest || recordedDigest !== bankDigest, digestRecorded: Boolean(recordedDigest), digest: bankDigest });
+if (!quiet) console.log(`\nTIED SHARE AND SHRINK SCOPE: ${scope.enforce ? 'ENFORCED' : 'CARRIED'} - ${scope.why} [record read: ${recordedFrom}]`);
 
 // THE TIED SHARE, AND THE SHRUNK POPULATION. Both are absolute: they fail on the day they land rather
 // than waiting for a baseline, because neither is a trend. A section whose options are equalised until
