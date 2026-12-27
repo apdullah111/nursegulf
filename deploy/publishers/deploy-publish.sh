@@ -547,7 +547,21 @@ URL=git@github.com:apdullah111/nursegulf.git
 # two writers to main is what stopped the 17:14 publish between its two pushes.
 exec 9>/tmp/nursegulf-publish.lock
 if ! flock -n 9; then
-  echo "STOPPED: another publish holds /tmp/nursegulf-publish.lock; nothing started." >&2
+  # A LOCK THAT CANNOT NAME ITS HOLDER IS A DEAD END (27 December 2026). At 12:45 the publisher rebased
+  # after a rejected push, re-exec'd itself, and the restarted run stopped on this lock - "another
+  # publish holds it" - when the holder was the run it had just replaced. flock is kernel-held, so a dead
+  # holder releases it; a holder that is ALIVE and finishing cleanup keeps it, and the honest question is
+  # which process that is. So the message names every PID with this file open, and the run id when one of
+  # them is ours.
+  holders=$(for d in /proc/[0-9]*; do
+              pid=${d#/proc/}
+              if ls -l "$d/fd" 2>/dev/null | grep -q 'nursegulf-publish.lock'; then
+                printf '%s(%s) ' "$pid" "$(tr -d '\0' < "$d/cmdline" 2>/dev/null | cut -c1-40)"
+              fi
+            done)
+  echo "STOPPED: /tmp/nursegulf-publish.lock is held; nothing started." >&2
+  echo "  holders: ${holders:-none visible in /proc - a holder outside this namespace, or the lock was taken and released between the two reads}" >&2
+  echo "  this run's id: ${PUB_RUN_ID:-unknown}; if one of the holders is this run's parent it is finishing cleanup, and the lock clears when it exits" >&2
   exit 1
 fi
 ATTEMPT=${PUBLISH_ATTEMPT:-1}
@@ -1877,7 +1891,25 @@ else
     echo "STOPPED: the pages commit failed. Nothing pushed." >&2
     exit "$commit_status"
   fi
-  push_main pages || { echo "STOPPED: the pages push failed." >&2; report_half_published in-run || true; exit 1; }
+  # ONE BOUNDED RETRY FOR THE LOST PAGES PUSH (27 December 2026). At 12:45 a publish pushed its assets
+  # commit and then lost the pages push to a concurrent lane: "the pages push was rejected on attempt 3 of
+  # 3 and main keeps moving". The site then sat with new assets and old pages until a person retried. The
+  # guard proved the retry is safe - it supersedes rather than rewinds - so a lost pages push gets one
+  # more attempt after a pause, with the reconciliation allowance reset exactly once, because the second
+  # attempt is a new collision and the first one's allowance was spent on it.
+  # Proved against a planted rejection in /downloads/nightly/test-lost-pages-push.sh: one attempt stops,
+  # one bounded retry lands, and the remote ends holding both the other lane's commit and this one's.
+  if ! push_main pages; then
+    echo "== the pages push failed; one retry after ${PAGES_RETRY_PAUSE:-20}s, because a lost pages push leaves new assets beside old pages and nothing else will close it" >&2
+    sleep "${PAGES_RETRY_PAUSE:-20}"
+    CARRY_RETRY=0
+    if ! push_main pages; then
+      echo "STOPPED: the pages push failed twice - once, then once more after a retry - so this publish leaves its assets pushed and its pages unpushed." >&2
+      report_half_published in-run || true
+      exit 1
+    fi
+    echo "== the retry closed it: the pages push landed on the second attempt" >&2
+  fi
   ledger_phase pages "$(git rev-parse HEAD)"
   # <<< github-io-build-commit
   # pages.dev's build-id names the cf-root commit Cloudflare built; github.io's named nothing, so the
