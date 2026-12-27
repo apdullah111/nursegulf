@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T01:59:56Z",
+ "generated_at": "2026-12-27T01:45:50Z",
  "track": "demonstrator",
  "country_order": [
   "US",
@@ -110,77 +110,77 @@
  ],
  "boards": [
   {
-   "board": "egypt",
-   "state": "fetched",
-   "rows": 1,
-   "age_hours": 0.0,
-   "within_window": true
-  },
-  {
-   "board": "united_states",
-   "state": "fetched",
-   "rows": 5,
-   "age_hours": 0.0,
-   "within_window": true
-  },
-  {
    "board": "ireland",
-   "state": "cached",
+   "state": "fetched",
    "rows": 3,
-   "age_hours": 13.0,
+   "age_hours": 0.0,
    "within_window": true
   },
   {
    "board": "canada",
-   "state": "cached",
+   "state": "fetched",
    "rows": 6,
-   "age_hours": 13.0,
+   "age_hours": 0.0,
    "within_window": true
   },
   {
    "board": "australia",
-   "state": "cached",
+   "state": "fetched",
    "rows": 2,
-   "age_hours": 13.0,
+   "age_hours": 0.0,
    "within_window": true
   },
   {
    "board": "germany_teaching",
-   "state": "cached",
+   "state": "fetched",
    "rows": 4,
-   "age_hours": 13.0,
+   "age_hours": 0.0,
    "within_window": true
   },
   {
    "board": "britain",
-   "state": "cached",
+   "state": "fetched",
    "rows": 3,
-   "age_hours": 13.0,
+   "age_hours": 0.0,
    "within_window": true
   },
   {
    "board": "britain_boards",
-   "state": "cached",
+   "state": "fetched",
    "rows": 1,
    "age_hours": 0.0,
    "within_window": true
   },
   {
    "board": "squ",
-   "state": "cached",
+   "state": "carried",
    "rows": 10,
-   "age_hours": 0.0,
-   "within_window": true
+   "age_hours": 23.8,
+   "within_window": false
   },
   {
    "board": "dmu",
-   "state": "cached",
+   "state": "carried",
    "rows": 0,
-   "age_hours": 0.0,
-   "within_window": true
+   "age_hours": 23.8,
+   "within_window": false
+  },
+  {
+   "board": "egypt",
+   "state": "carried",
+   "rows": 1,
+   "age_hours": 23.8,
+   "within_window": false
+  },
+  {
+   "board": "united_states",
+   "state": "carried",
+   "rows": 5,
+   "age_hours": 23.8,
+   "within_window": false
   }
  ],
- "boards_not_swept": null,
+ "boards_not_swept": "These boards were not read in this run and their rows are the last ones we have: squ (carried, last read 23.8h ago); dmu (carried, last read 23.8h ago); egypt (carried, last read 23.8h ago); united_states (carried, last read 23.8h ago).",
  "sources_terms": [
   {
    "source": "United Arab Emirates University careers",
@@ -590,7 +590,7 @@
    "city": "Southern Queensland Rural Health - Charleville",
    "country": "AU",
    "url": "https://uq.wd3.myworkdayjobs.com/en-US/uqcareers/job/Southern-Queensland-Rural-Health---Charleville/Clinical-Educator--Nurse-or-Nurse-Midwife-_R-71158-1",
-   "posted": "2026-11-25",
+   "posted": "2026-11-27",
    "deadline": null,
    "source": "University of Queensland careers",
    "sector": "Faculty",
