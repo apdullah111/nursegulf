@@ -261,13 +261,26 @@ fi
 # publisher now looks for it itself - before a publish, and again after any refused or failed one - and
 # names the pair rather than leaving it to be discovered. "Rare" is not the same as "detected".
 # Returns 0 when main IS half-published, 1 when it is whole, 2 when it could not be read.
+# FETCH_HEAD IS NOT A VARIABLE THIS PROGRAM OWNS. It is one file that every `git fetch` in the process
+# rewrites - including a fetch inside a helper called between the fetch we meant and the read we make -
+# so `git rev-parse FETCH_HEAD` can name a commit nobody chose. That is how a comparison ends up
+# against a ref that is not the one it names. So main is fetched in exactly one place, the sha it
+# returned is recorded there, and every later read uses the recorded sha. Decided 27 December 2026.
+# Line 88 fetches into its own refspec (refs/remotes/pubcheck/source) and was already correct.
+MAIN_TIP=
+fetch_main() {                      # the only place in this program that reads FETCH_HEAD
+  git fetch -q "$URL" main || return 1
+  MAIN_TIP=$(git rev-parse FETCH_HEAD) || return 1
+  return 0
+}
+
 report_half_published() {
   local tip entry html_entry assets
-  if ! git fetch -q "$URL" main 2>/dev/null; then
+  if ! fetch_main 2>/dev/null; then
     echo "HALF-PUBLISHED: could not re-read main, so whether it is half-published cannot be answered. Nothing claimed." >&2
     return 2
   fi
-  tip=$(git rev-parse FETCH_HEAD 2>/dev/null) || return 2
+  tip=$(git rev-parse "$MAIN_TIP" 2>/dev/null) || return 2
   entry=$(git show "$tip:build-id.json" 2>/dev/null | python3 -c 'import json,sys
 try:
     print(json.load(sys.stdin).get("entry_name",""))
@@ -529,6 +542,7 @@ fi
 trap '[ -f "$PUB_STATE" ] && printf "phase=aborted at=%s source=%s run=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" "$PUB_RUN_ID" > "$PUB_STATE"' EXIT
 URL=git@github.com:apdullah111/nursegulf.git
 
+
 # One publish at a time. A second invocation exits with a clear line rather than racing the first:
 # two writers to main is what stopped the 17:14 publish between its two pushes.
 exec 9>/tmp/nursegulf-publish.lock
@@ -636,11 +650,11 @@ push_main() {
   # So the tip is re-read here, immediately before the push, and a moved main is refused by name. The
   # rejection path below STAYS: a push can be rejected for reasons other than main moving, and rebuilding
   # from scratch is still the right answer then. This pre-empts it, it does not replace it.
-  if ! git fetch -q "$URL" main; then
+  if ! fetch_main; then
     echo "STOPPED: could not re-read main before the $what push, so whether main moved cannot be answered. Nothing pushed." >&2
     return 1
   fi
-  now_tip=$(git rev-parse FETCH_HEAD 2>/dev/null)
+  now_tip=$(git rev-parse "$MAIN_TIP" 2>/dev/null)
   # BELT AND BRACES: if main already carries a commit THIS RUN made, the baseline is stale rather than
   # main having moved under us. That is the restart case - the run pushed, was rejected later, restarted,
   # and resumed comparing against the tip from before its own push. Move the baseline past our own work
@@ -757,7 +771,7 @@ RECONCILE_CARRY
     return 1
   fi
   echo "== the $what push was rejected; attempt $ATTEMPT of 3. Rebasing on origin/main and restarting so the gates re-run." >&2
-  git fetch -q "$URL" main || { echo "STOPPED: could not fetch main after a rejected $what push." >&2; return 1; }
+  fetch_main || { echo "STOPPED: could not fetch main after a rejected $what push." >&2; return 1; }
   # THE RETRY HAS TO WORK FROM THE STATE IT FIRES IN. An assets push is rejected after the pages phase
   # has already written files into this tree, so a bare rebase refuses with "You have unstaged changes"
   # and the retry stops on a state its own failure created. On 23 December that cost a publish a whole
@@ -770,7 +784,7 @@ RECONCILE_CARRY
     git status --porcelain | grep -v '^??' | head -5 >&2
     return 1
   fi
-  git rebase FETCH_HEAD || { echo "STOPPED: could not rebase the deploy tree onto main; nothing pushed." >&2; return 1; }
+  git rebase "$MAIN_TIP" || { echo "STOPPED: could not rebase the deploy tree onto main; nothing pushed." >&2; return 1; }
   exec 9>&-
   # The run id is what lets the restarted process recognise its own record and resume instead of
   # refusing itself. Without it this exec was a dead end for any publish whose push was rejected.
@@ -1116,9 +1130,9 @@ fi
   # the real deploy tree on 17 December: forms/build.py was staged (`M ` in status), plain
   # `git checkout -- forms/build.py` left it staged, `git checkout HEAD -- forms/build.py` cleared it.
   for p in $CARRIED_SCRIPTS; do git checkout HEAD -- "$p" 2>/dev/null || true; done
-  git fetch -q "$URL" main || { echo "STOPPED: could not fetch main. Nothing committed, nothing pushed." >&2; exit 1; }
-  behind=$(git rev-list --count HEAD..FETCH_HEAD 2>/dev/null || echo 0)
-  ahead=$(git rev-list --count FETCH_HEAD..HEAD 2>/dev/null || echo 0)
+  fetch_main || { echo "STOPPED: could not fetch main. Nothing committed, nothing pushed." >&2; exit 1; }
+  behind=$(git rev-list --count HEAD.."$MAIN_TIP" 2>/dev/null || echo 0)
+  ahead=$(git rev-list --count "$MAIN_TIP"..HEAD 2>/dev/null || echo 0)
   # WHAT "RECONCILE THE TREE" MEANS, so the next run does not have to guess (decided 24 December 2026).
   # The commit that puts this tree ahead is this publisher's own un-pushed output: machine-generated,
   # reproducible from the dist by running again, and never seen by anyone else. Setting it aside is
@@ -1135,7 +1149,7 @@ fi
     exit 1
   fi
   if [ "$behind" -gt 0 ]; then
-    if ! git merge --ff-only -q FETCH_HEAD; then
+    if ! git merge --ff-only -q "$MAIN_TIP"; then
       echo "STOPPED: could not fast-forward the deploy tree to origin/main. Nothing committed, nothing pushed." >&2
       exit 1
     fi
@@ -1517,20 +1531,20 @@ cd "$TREE" || exit 1
 # then found nothing to publish. It ended correct only because the two happened to finish in the
 # right order. So the tree is unwound onto main here, before anything is committed: whatever a
 # previous attempt left on the branch cannot ride along with the assets.
-if ! git fetch -q "$URL" main; then
+if ! fetch_main; then
   echo "STOPPED: could not fetch main before the phases; nothing committed, nothing pushed." >&2
   exit 1
 fi
-if ! git diff --quiet FETCH_HEAD -- '*.html'; then
+if ! git diff --quiet "$MAIN_TIP" -- '*.html'; then
   # The HTML always differs from main's on a build that stamps its feeds, so the interesting case is
   # the branch, not the working tree: commits already sitting on it are what a previous attempt left
   # behind, and those are what used to ride along inside the assets push.
-  carried=$(git rev-list --count FETCH_HEAD..HEAD 2>/dev/null || echo 0)
+  carried=$(git rev-list --count "$MAIN_TIP"..HEAD 2>/dev/null || echo 0)
   if [ "$carried" != "0" ]; then
     echo "== the tree carried $carried commit(s) that are not on main (a previous attempt's); unwinding onto main so the assets commit cannot carry HTML"
   fi
 fi
-git reset -q --soft FETCH_HEAD || { echo "STOPPED: could not unwind the tree onto main; nothing committed." >&2; exit 1; }
+git reset -q --soft "$MAIN_TIP" || { echo "STOPPED: could not unwind the tree onto main; nothing committed." >&2; exit 1; }
 git reset -q -- '*.html' || true
 
 # THE MARKER THE FINAL GATE READS MUST BE THIS PUBLISH'S (26 December 2026). check-hosts-agree.sh takes
@@ -1983,7 +1997,7 @@ fi
 if git diff --cached --quiet; then
   warn dispatch-nothing-staged "nothing was staged for the dispatch, so no commit was made and nothing was pushed"
 elif git commit -q -m "$MSG (dispatch)" \
-   && { git push "$URL" HEAD:main || { git fetch -q "$URL" main && git rebase FETCH_HEAD && git push "$URL" HEAD:main; }; }; then
+   && { git push "$URL" HEAD:main || { fetch_main && git rebase "$MAIN_TIP" && git push "$URL" HEAD:main; }; }; then
   dispatch_ok=1
   echo "== dispatched feeds-refresh.yml from $(git rev-parse --short HEAD)"
 else
