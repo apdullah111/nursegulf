@@ -120,7 +120,7 @@
       "paths": [
         "scripts/dispatch-documents-floor.sh"
       ],
-      "sha256": "c115085b55bb5a070185e907183cf42a2ff5c204aee33cd73965ae6fbd537c27",
+      "sha256": "5ca4501d18d963c20fe76c80673dea3237b52451130cd8437649c2a9f01e443d",
       "authoritative": "main",
       "authoritative_why": "same shape as the forms floor: floors.yml runs main's copy, source carries a copy at the same path, and nothing compared them until 15 December. Re-pinned 21 December 2026: commit a42163c06 changed this script and left the pin on the old bytes, so the next build refused with the copies themselves in agreement - source and main both hold 1da6ac2c6e1e. The pin follows the bytes both copies carry; nothing was edited in the script to make this pass."
     },
@@ -270,7 +270,7 @@
       "paths": [
         "scripts/dispatch-forms-floor.sh"
       ],
-      "sha256": "c69f0f90a494b8c60d386109ecc5037d6706c6ec3ddbd6e6e9664d92b99b18dc",
+      "sha256": "ef793e92ace9cbe18dd69feaf9125948387c9e28f690f82e80f6b7786772d463",
       "authoritative": "main",
       "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
     },
