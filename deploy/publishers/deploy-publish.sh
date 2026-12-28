@@ -539,7 +539,7 @@ except Exception:
 fi
 # The trap writes only while the record still exists: the completion block removes it, and a trap that
 # recreated it on the way out would block every publish after a successful one.
-trap '[ -f "$PUB_STATE" ] && printf "phase=aborted at=%s source=%s run=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" "$PUB_RUN_ID" > "$PUB_STATE"' EXIT
+trap '[ -f "$PUB_STATE" ] && printf "phase=aborted at=%s source=%s run=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" "$PUB_RUN_ID" > "$PUB_STATE"; [ -n "${LOCK_REF:-}" ] && [ -f "$TREE/scripts/publish-lock-ref.sh" ] && bash "$TREE/scripts/publish-lock-ref.sh" clear "$URL" "$LOCK_REF" >/dev/null 2>&1' EXIT
 URL=git@github.com:apdullah111/nursegulf.git
 
 
@@ -563,6 +563,15 @@ if ! flock -n 9; then
   echo "  holders: ${holders:-none visible in /proc - a holder outside this namespace, or the lock was taken and released between the two reads}" >&2
   echo "  this run's id: ${PUB_RUN_ID:-unknown}; if one of the holders is this run's parent it is finishing cleanup, and the lock clears when it exits" >&2
   exit 1
+fi
+# THE LOCK OTHER SANDBOXES CAN SEE (main, 28 December 2026). /tmp/nursegulf-publish.lock is invisible
+# outside this box, and the pushes that diverged main twice today came from lanes in their own
+# sandboxes. This ref is the same lock written where any lane can read it. Best effort in every
+# direction: a lock that can stop a publish is worse than a missing lock, and a lane that cannot read
+# it falls back to the file.
+LOCK_REF=refs/locks/publish
+if [ -f "$TREE/scripts/publish-lock-ref.sh" ]; then
+  bash "$TREE/scripts/publish-lock-ref.sh" take "$URL" "$LOCK_REF" || true
 fi
 ATTEMPT=${PUBLISH_ATTEMPT:-1}
 
@@ -2273,6 +2282,9 @@ else
   echo "WARN the ledger publish row was not attempted: script missing, or the source or cf-root sha unreadable" >&2
 fi
 # >>> ledger-publish-rows
+if [ -n "${LOCK_REF:-}" ] && [ -f "$TREE/scripts/publish-lock-ref.sh" ]; then
+  bash "$TREE/scripts/publish-lock-ref.sh" clear "$URL" "$LOCK_REF" || true
+fi
 rm -f "$PUB_STATE"
 # A disagreement between the hosts outlives the publish, so the publish's exit code carries it.
 if [ -n "${HOSTS_FAILED:-}" ]; then exit 1; fi

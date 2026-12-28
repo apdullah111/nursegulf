@@ -19,10 +19,10 @@
 #      at or past its staleness bound does not wait at all: a stale jobs or courses feed is
 #      reader-facing, and two hosts a generation apart for ten minutes is not.
 #
-# The lock read here is the publisher's own local file, /tmp/nursegulf-publish.lock. That is what a
-# lane sharing this box can see. A lock visible to a lane in another sandbox needs a ref in the repo
-# (refs/publish-lock written by the publisher), which is the next step and is NOT implemented here -
-# this script takes --lock-file so that change needs no edit to the callers.
+# Two sources, and the newest live one wins: --lock-file for a lane on the publisher's own box, and
+# --lock-ref <remote> <ref> for a lane in another sandbox, where the lock is a ref in the repository
+# written by the publisher (scripts/publish-lock-ref.sh). The ref's age is its commit date, so a
+# publish that dies without clearing it leaves a lock that goes stale on the same --max-age.
 #
 #   bash scripts/publish-lock-hold.sh --lock-file /tmp/nursegulf-publish.lock \
 #        --max-wait 180 --max-age 720 --data-age 900 --data-bound 300 --record /tmp/floor-hold.json
@@ -31,6 +31,8 @@
 set -u
 
 lock_file=/tmp/nursegulf-publish.lock
+lock_remote=""
+lock_refname=""
 max_wait=180      # seconds the carry will wait before going anyway
 max_age=720       # a lock older than this is stale: nobody is holding it
 data_age=""
@@ -41,6 +43,7 @@ poll=2
 while [ $# -gt 0 ]; do
   case "$1" in
     --lock-file) lock_file=${2:-}; shift 2;;
+    --lock-ref)  lock_remote=${2:-}; lock_refname=${3:-}; shift 3;;
     --max-wait)  max_wait=${2:-180}; shift 2;;
     --max-age)   max_age=${2:-720}; shift 2;;
     --data-age)  data_age=${2:-}; shift 2;;
@@ -60,6 +63,17 @@ lock_src=""
 if [ -n "$lock_file" ] && [ -e "$lock_file" ]; then
   m=$(stat -c %Y "$lock_file" 2>/dev/null || echo 0)
   if [ "$m" -gt 0 ]; then lock_age=$(( now - m )); lock_src="file:$lock_file"; fi
+fi
+
+# The ref lock: a lane in another sandbox cannot see this box's /tmp, and those are the pushes that
+# actually collided. Read its age through the same script the publisher writes it with.
+if [ -n "$lock_remote" ] && [ -n "$lock_refname" ]; then
+  ref_age=$(bash "$(dirname "$0")/publish-lock-ref.sh" age "$lock_remote" "$lock_refname" 2>/dev/null | head -1)
+  if [ -n "$ref_age" ] && [ "$ref_age" -ge 0 ] 2>/dev/null; then
+    if [ -z "$lock_age" ] || [ "$ref_age" -lt "$lock_age" ]; then
+      lock_age=$ref_age; lock_src="ref:$lock_refname"
+    fi
+  fi
 fi
 
 if [ -z "$lock_age" ]; then
