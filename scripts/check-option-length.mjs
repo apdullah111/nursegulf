@@ -972,8 +972,13 @@ if (aggBreaches.length) {
 // fails here on a guard (a population that does not add up) or on the self-test, and it fails on
 // correctness in the checks named at the top of this file.
 if (!asJson && !quiet) {
-  const over = breaches.length + aggBreaches.length;
-  console.log(`\nDISTRIBUTION VERDICT: ${breaches.length} section(s) over the limit and ${aggBreaches.length} population(s) over a ceiling, reported and not blocking (main, 28 December 2026). A build fails on the guards above, on the rule self-test, and on the correctness checks - not on this table.`);
+  // The count is of sections whose share is over the floor, not of `breaches`: under the baseline
+  // ratchet a section over the floor but at or below its recorded count is carried as debt and never
+  // reaches `breaches`, so counting breaches here printed 0 while the table above printed sections at
+  // 37% against a 25% limit. A verdict line that contradicts the table under it is worse than none.
+  const sectionsOver = report.sections.filter((r) => r.share > sectionFloor).length;
+  const over = sectionsOver + aggBreaches.length;
+  console.log(`\nDISTRIBUTION VERDICT: ${sectionsOver} section(s) over the ${pct(sectionFloor)} limit and ${aggBreaches.length} population(s) over a ceiling, reported and not blocking (main, 28 December 2026). A build fails on the guards above, on the rule self-test, and on the correctness checks - not on this table.`);
   if (over && distributionBlocks) {
     console.error(`OPTION LENGTH: ${over} distribution breach(es) would block if distributionBlocks were true. It is false by the recorded decision, so this build does not fail for them.`);
   }
