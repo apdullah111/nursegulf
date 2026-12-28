@@ -9,6 +9,29 @@ record, not the runtime. The next step is to make the scripts run from a checkou
 there is one copy rather than two, and that move has to be done in one go, because a half-switched
 pipeline is worse than an unsaved one.
 
+## Before every publish: install the live cache from here
+
+    bash deploy/pipeline/install-live-cache.sh
+
+That copies the publisher, check-hosts-agree, the ledger scripts and the five floor/lock scripts from
+this repository onto the box that runs them, and prints `installed` or `identical` for each. Run it
+before a publish, because it is what makes THIS copy the one that runs: a hand-edit on the box is
+replaced at the next publish rather than quietly becoming the version nobody can review. Proved
+28 December 2026 by appending a marker line to the live dispatch-feeds-floor.sh (sha e2c7e4e7), running
+the installer, and finding the marker gone and the file's sha equal to the repository's (8d6c155e).
+
+## The publish lock, and what a stopped publish leaves behind
+
+The publisher holds `/tmp/nursegulf-publish.lock` (a file, for anything on the same box) and writes
+`refs/locks/publish` in the repository (for every lane in its own sandbox). Floor scripts wait on it
+through `scripts/publish-lock-hold.sh` before pushing to main, so a floor carry cannot land inside a
+publish's read-write-check window - that collision diverged main twice on 28 December.
+
+A publish that stops leaves NOTHING behind: the clear of `refs/locks/publish` is in the EXIT trap as
+well as on the success path, so a stopped, killed or refused publish removes its own lock. If one is
+ever found in the repository anyway, it is bounded - a lock older than the wait's `--max-age` (720s) is
+treated as nobody's and every lane carries straight through it.
+
 ## What runs a publish
 
     bash /downloads/pubrun.sh <log> "<subject>"
