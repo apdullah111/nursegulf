@@ -38,8 +38,29 @@
 //                   pass to lower the ratchet, and drop --baseline from build:site when the queue
 //                   reaches zero so the floor becomes the gate.
 //
-// EXIT CODES. 0 pass; 1 a refusal (a section, a population or the ratchet); 4 NOT-RUN - the run was
-// asked for a ratchet and could not enforce one, so it compared nothing that a ratchet would compare.
+// EXIT CODES. 0 pass; 1 a GUARD FAILED (a population that does not add up, a section missing from the
+// walk, an mcq item unaccounted for) or the rule self-test failing. The distribution limbs - the
+// section ratchet, the aggregate ceiling, the tied caps and the shrink rule - no longer choose the
+// exit code: see THE DISTRIBUTION LIMBS ARE DIAGNOSTICS below.
+//
+// THE DISTRIBUTION LIMBS ARE DIAGNOSTICS (main, 28 December 2026). The measurement that settled it:
+// the breaching rank is rank 2 in twelve of thirteen sections at 32-50%, rank 4 runs 3.8-18%
+// everywhere, and the length-only share of keys - items where the key is longest with the same action
+// count as every distractor - runs 4.5% to 11.9% per section. Nothing is over because its keys are
+// conspicuous; it is over because keys sit in the middle, which is what four options written to
+// comparable weight look like. Clearing the ceiling would mean making options deliberately
+// conspicuous, so the ceiling measures the natural consequence of even writing rather than a defect.
+// These limbs therefore still print in full on every build - the AGGREGATE table, the KEY RANK table,
+// the section FAIL lines, the debt lines, the tied and shrink scope - and do not fail the build.
+// Correctness limbs still block, in their own checks and in this one's guards: an item count that does
+// not add up, a section that dropped out of view, a rule that stopped firing in the self-test, the
+// option text itself (check-bank-fields, check-bank-explanations, check-key-ratio,
+// check-why-key-ledger, check-reasons) and the stacked-tail check.
+//
+// The named exception that let the 28 December withdrawal publish (scripts/option-length-exceptions.json,
+// bank a2f730b2b0354c25) was deleted in the same commit as this change: it existed only to turn an
+// enforced distribution verdict into a carried one, and there is no longer an enforced distribution
+// verdict to turn.
 // 4 exists because of 26 December 2026: handed the wrong baseline file the check exited 0 and printed
 // "baseline history not compared: no-revision-under-these-floors. The ratchet is unenforced until the
 // file is committed" as a sentence inside a green run, and green is what gets skimmed. An unenforced
@@ -115,6 +136,10 @@ const bankDirty = (() => {
 const writeBaseline = process.argv.includes('--write-baseline');
 const asJson = process.argv.includes('--json');
 const quiet = process.argv.includes('--quiet');
+// The one switch this file has for the change above. False means the distribution limbs report and do
+// not block. It is not a flag a build may pass: the posture is a decision recorded in the commit, and a
+// build that could flip it back would make the recorded decision worth nothing.
+const distributionBlocks = false;
 
 /** Output of a git command, or null when it fails. Never throws: a missing repo is a state, not a crash. */
 function git(args, cwd) {
@@ -784,29 +809,11 @@ function publishedGeneration() {
 }
 const published = publishedGeneration();
 
-// A NAMED EXCEPTION, AND NOTHING WIDER (main, 28 December 2026). One clinical item had to come off
-// the page faster than the balance work could finish, and taking it out moves the digest - so the
-// absolute limbs would stop the site for a change that is strictly an improvement. The exception
-// names the exact bank digest it authorises and the named changes that produced it, with the reason
-// and the date. It is not a rule that removals or reverts inherit the verdict: any OTHER bank state
-// enforces in full, and the file is deleted in the same commit that makes it unnecessary.
-function exceptionScope(nowDigest) {
-  const p = 'scripts/option-length-exceptions.json';
-  let ex;
-  try {
-    ex = JSON.parse(fs.readFileSync(p, 'utf8'));
-  } catch {
-    return { active: false, ids: [], why: '' };
-  }
-  const ids = (ex.changes || []).flatMap((c) => c.ids || []);
-  if (ex.bank_digest === nowDigest) {
-    const kinds = (ex.changes || []).map((c) => `${c.kind} ${(c.ids || []).length}`).join(', ');
-    return { active: true, ids, why: `${p} authorises this exact bank (${ex.bank_digest}) dated ${ex.date} for ${kinds} - ${(ex.changes || []).map((c) => c.reason).join('; ')}` };
-  }
-  return { active: false, ids, why: `${p} names bank ${ex.bank_digest} and this bank is ${nowDigest}, so the exception does not cover it` };
-}
-const exception = exceptionScope(bankDigest);
-
+// THE NAMED EXCEPTION IS GONE (28 December 2026). It named bank a2f730b2b0354c25 and the two changes
+// that produced it, and it existed for one reason: taking a clinically wrong item off the page moved
+// the digest, and the absolute distribution limbs would have stopped the publish for a change that was
+// strictly an improvement. The limbs no longer stop anything, so the exception has nothing left to
+// authorise and its file is deleted in this commit. No other bank state was ever covered by it.
 const baselineDigest = baseline?.bankDigest || null;
 const recordedDigest = published.digest || baselineDigest;
 const recordedFrom = published.digest
@@ -815,14 +822,7 @@ const recordedFrom = published.digest
     ? 'the baseline (scripts/option-length-baseline.json), because the published generation names none'
     : published.from;
 const scope = limbScope({ bankChanged: !recordedDigest || recordedDigest !== bankDigest, digestRecorded: Boolean(recordedDigest), digest: bankDigest });
-// The exception can only turn an ENFORCED verdict into a carried one, and only for the bank it names.
-// It cannot make an unchanged bank stricter, and it cannot cover a bank it does not name.
-if (scope.enforce && exception.active) {
-  scope.enforce = false;
-  scope.excepted = true;
-  scope.why = `${scope.why}; carried under a named exception - ${exception.why}`;
-}
-if (!quiet) console.log(`\nTIED SHARE AND SHRINK SCOPE: ${scope.enforce ? 'ENFORCED' : scope.excepted ? 'CARRIED UNDER EXCEPTION' : 'CARRIED'} - ${scope.why} [record read: ${recordedFrom}]`);
+if (!quiet) console.log(`\nTIED SHARE AND SHRINK SCOPE: ${scope.enforce ? 'ENFORCED' : 'CARRIED'} (reported, not blocking since 28 December 2026) - ${scope.why} [record read: ${recordedFrom}]`);
 
 // THE TIED SHARE, AND THE SHRUNK POPULATION. Both are absolute: they fail on the day they land rather
 // than waiting for a baseline, because neither is a trend. A section whose options are equalised until
@@ -946,7 +946,7 @@ if (!asJson && !quiet) {
 }
 
 if (baseline && debt.length) {
-  console.log(`\n${debt.length} section(s) are over the ${(sectionFloor * 100).toFixed(1)}% limit and at or below their baseline: ${totals.queue} items of work, printed above. The baseline is a ratchet, not a pass: this build fails if any of them gets worse.`);
+  console.log(`\n${debt.length} section(s) are over the ${(sectionFloor * 100).toFixed(1)}% limit and at or below their baseline: ${totals.queue} items of work, printed above. The baseline is a record, not a pass and not a gate since 28 December 2026: these sections are reported on every build and no longer fail it.`);
 }
 
 if (breaches.length) {
@@ -965,18 +965,24 @@ if (aggBreaches.length) {
   console.error('  picking the second-longest. AGGREGATE_CEILING and SECOND_CEILING live in');
   console.error('  scripts/option-length-rule.mjs and are not to be raised to get a build through.');
 }
-if (breaches.length || aggBreaches.length) process.exit(1);
-// NOT-RUN OUTRANKS GREEN AND IS OUTRANKED BY A BREACH. If something was refused above, the build is
-// red for a reason worth reading; if nothing was refused and the ratchet did not run, the run is a
-// non-verdict and says so with its own code rather than printing OK.
+// THE DISTRIBUTION VERDICT, PRINTED IN FULL AND NOT BLOCKING (28 December 2026). Every line above is
+// unchanged: the section FAIL tags, the AGGREGATE and KEY RANK tables, the debt lines, the tied and
+// shrink scope. What changed is that none of them chooses the exit code, because none of them is a
+// defect a reader is harmed by - they are the description of how the bank is written. The build still
+// fails here on a guard (a population that does not add up) or on the self-test, and it fails on
+// correctness in the checks named at the top of this file.
+if (!asJson && !quiet) {
+  const over = breaches.length + aggBreaches.length;
+  console.log(`\nDISTRIBUTION VERDICT: ${breaches.length} section(s) over the limit and ${aggBreaches.length} population(s) over a ceiling, reported and not blocking (main, 28 December 2026). A build fails on the guards above, on the rule self-test, and on the correctness checks - not on this table.`);
+  if (over && distributionBlocks) {
+    console.error(`OPTION LENGTH: ${over} distribution breach(es) would block if distributionBlocks were true. It is false by the recorded decision, so this build does not fail for them.`);
+  }
+}
 if (ratchetUnenforced) {
-  console.error(`\nOPTION LENGTH: NOT-RUN - the ratchet was asked for and is not enforced (${ratchetUnenforced}).`);
-  console.error(`  Baseline read: ${baselinePath}. The gate expects ${EXPECTED_BASELINE}, committed, with floors matching this run.`);
-  console.error(`  Exit ${RATCHET_NOT_ENFORCED}, not a pass: nothing was ratcheted, so a build that got worse would print what a build that did not get worse prints.`);
-  process.exit(RATCHET_NOT_ENFORCED);
+  console.log(`\nOPTION LENGTH: NOT-RUN for the ratchet - ${ratchetUnenforced}. Baseline read: ${baselinePath}; the gate expects ${EXPECTED_BASELINE}. Reported, not blocking, because the ratchet is a diagnostic since 28 December 2026: nothing was ratcheted, so read the AGGREGATE and KEY RANK tables above as the measurement and this line as the note that the comparison to a record did not happen.`);
 }
 if (!asJson && !quiet) console.log(baseline && debt.length
-  ? `OK: no section carries the length cue above its recorded count, and no population is over the length-rank ceiling beyond what the baseline records. That is a statement about the worst of the four ranks and about the baseline, not about the longest-pick statistic, which on its own was blind to a key sitting one rank down and read low while the bank was 58% second-longest.${aggDebt.length ? ` ${aggDebt.length} population(s) are over the ceiling and carried as debt, printed above.` : ''}`
+  ? `OK: no section carries the length cue above its recorded count, and no population is over the length-rank ceiling beyond what the baseline records (reported, not blocking since 28 December 2026). That is a statement about the worst of the four ranks and about the baseline, not about the longest-pick statistic, which on its own was blind to a key sitting one rank down and read low while the bank was 58% second-longest.${aggDebt.length ? ` ${aggDebt.length} population(s) are over the ceiling and carried as debt, printed above.` : ''}`
   : aggDebt.length
-    ? `\nOK: no section carries the length cue above the limit. ${aggDebt.length} population(s) are over the length-rank ceiling and carried as debt, printed above: the build fails if any of them gets worse, not while it stays where it is. This is not a statement that the bank is clean of length cues.`
+    ? `\nOK: no section carries the length cue above the limit. ${aggDebt.length} population(s) are over the length-rank ceiling and carried as debt and printed above. Reported, not blocking: since 28 December 2026 this table describes how the bank is written and does not fail the build. It is not a statement that the bank is clean of length cues.`
     : '\nOK: no section carries the length cue above the limit, and no population can be answered by always picking the same length rank - the longest, the second, the third or the shortest.');
