@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T01:45:50Z",
+ "generated_at": "2026-12-28T01:37:45Z",
  "track": "demonstrator",
  "country_order": [
   "US",
@@ -110,77 +110,77 @@
  ],
  "boards": [
   {
-   "board": "ireland",
-   "state": "fetched",
-   "rows": 3,
-   "age_hours": 0.0,
-   "within_window": true
-  },
-  {
-   "board": "canada",
-   "state": "fetched",
-   "rows": 6,
-   "age_hours": 0.0,
-   "within_window": true
-  },
-  {
-   "board": "australia",
-   "state": "fetched",
-   "rows": 2,
-   "age_hours": 0.0,
-   "within_window": true
-  },
-  {
-   "board": "germany_teaching",
-   "state": "fetched",
-   "rows": 4,
-   "age_hours": 0.0,
-   "within_window": true
-  },
-  {
-   "board": "britain",
-   "state": "fetched",
-   "rows": 3,
-   "age_hours": 0.0,
-   "within_window": true
-  },
-  {
-   "board": "britain_boards",
-   "state": "fetched",
-   "rows": 1,
-   "age_hours": 0.0,
-   "within_window": true
-  },
-  {
    "board": "squ",
-   "state": "carried",
+   "state": "fetched",
    "rows": 10,
-   "age_hours": 23.8,
-   "within_window": false
+   "age_hours": 0.0,
+   "within_window": true
   },
   {
    "board": "dmu",
-   "state": "carried",
+   "state": "fetched",
    "rows": 0,
-   "age_hours": 23.8,
-   "within_window": false
+   "age_hours": 0.0,
+   "within_window": true
   },
   {
    "board": "egypt",
-   "state": "carried",
+   "state": "fetched",
    "rows": 1,
-   "age_hours": 23.8,
-   "within_window": false
+   "age_hours": 0.0,
+   "within_window": true
   },
   {
    "board": "united_states",
    "state": "carried",
    "rows": 5,
-   "age_hours": 23.8,
+   "age_hours": 47.6,
+   "within_window": false
+  },
+  {
+   "board": "ireland",
+   "state": "carried",
+   "rows": 3,
+   "age_hours": 23.9,
+   "within_window": false
+  },
+  {
+   "board": "canada",
+   "state": "carried",
+   "rows": 6,
+   "age_hours": 23.9,
+   "within_window": false
+  },
+  {
+   "board": "australia",
+   "state": "carried",
+   "rows": 2,
+   "age_hours": 23.9,
+   "within_window": false
+  },
+  {
+   "board": "germany_teaching",
+   "state": "carried",
+   "rows": 4,
+   "age_hours": 23.9,
+   "within_window": false
+  },
+  {
+   "board": "britain",
+   "state": "carried",
+   "rows": 3,
+   "age_hours": 23.9,
+   "within_window": false
+  },
+  {
+   "board": "britain_boards",
+   "state": "carried",
+   "rows": 1,
+   "age_hours": 23.9,
    "within_window": false
   }
  ],
- "boards_not_swept": "These boards were not read in this run and their rows are the last ones we have: squ (carried, last read 23.8h ago); dmu (carried, last read 23.8h ago); egypt (carried, last read 23.8h ago); united_states (carried, last read 23.8h ago).",
+ "boards_not_swept": "These boards were not read in this run and their rows are the last ones we have: united_states (carried, last read 47.6h ago); ireland (carried, last read 23.9h ago); canada (carried, last read 23.9h ago); australia (carried, last read 23.9h ago); germany_teaching (carried, last read 23.9h ago); britain (carried, last read 23.9h ago); britain_boards (carried, last read 23.9h ago).",
  "sources_terms": [
   {
    "source": "United Arab Emirates University careers",
