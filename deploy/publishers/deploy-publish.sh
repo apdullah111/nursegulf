@@ -356,6 +356,221 @@ if [ "${1:-}" = "--self-test-half-published" ]; then
   exit "$_st_fail"
 fi
 
+# ---- THE GUARDED CARRY: source's bytes onto main, with a record that makes an overwrite safe --------
+# (main, 28 December 2026). Seven scripts run from main - two publish-lock helpers and five dispatch
+# floors - and until today the deploy lane committed main's copies by hand, twice in one morning,
+# because a lane without a GitHub credential cannot land its own wiring. The carry below closes that,
+# and the record closes the hole a plain carry opens: a carry that overwrites whatever it finds turns a
+# person's emergency fix on main into a silent revert, which is the same divergence class as a moved
+# tree. So the carry keeps the bytes it last wrote for each path, and refuses to replace a main copy
+# that has moved away from that record. Source moves forward, main follows; a main-side edit is a
+# person's decision to reconcile, not a publish's to overwrite.
+#
+# The list is CLOSED on purpose. scripts/ holds 187 files on source and 15 on main; carrying the
+# directory would add ~172 source-only build tools to the served tree, where nothing runs them, and
+# their drift would then be invisible. These seven are the scripts a scheduled workflow or a wake
+# actually executes from main.
+GUARDED_CARRY="scripts/publish-lock-hold.sh scripts/publish-lock-ref.sh scripts/dispatch-documents-floor.sh scripts/dispatch-forms-floor.sh scripts/dispatch-feeds-floor.sh scripts/dispatch-liveness-floor.sh scripts/dispatch-scholarships-floor.sh"
+CARRY_RECORD=deploy/pipeline/carry-record.json
+
+# The bytes this carry last wrote for one path: sha256, or empty when it has no record of writing it.
+_record_sha() {
+  python3 - "$1" "$2" 2>/dev/null <<'PY' || true
+import json, sys
+try:
+    d = json.load(open(sys.argv[1]))
+except Exception:
+    sys.exit(0)
+print((d.get("paths") or {}).get(sys.argv[2], ""))
+PY
+}
+
+# guarded_carry_run <tree> <src_tree> <record_file> <paths...>
+#   tree       a checkout of main (the deploy tree)
+#   src_tree   a checkout that has refs/remotes/origin/source
+# Prints one line per path. Returns 0 when every path was carried or already equal, 3 when it refused,
+# 4 when source does not have a path, 5 when a copy could not be written.
+# A refusal happens before anything is written, so it leaves nothing behind; the record is written only
+# on success, and the caller commits it in the same commit as the bytes it describes.
+guarded_carry_run() {
+  local tree=$1 src=$2 rec_file=$3
+  shift 3
+  local p main_sha src_sha rec_sha refusals="" carried=0
+  local rec_path="$tree/$rec_file"
+  local -a plan=()
+  for p in "$@"; do
+    # cat-file first: a `git show` that fails writes nothing, and sha256sum of nothing is the hash of
+    # an empty string - which would read as "an empty file on main" instead of "no such file on main",
+    # the exact confusion that made the first draft of this guard treat a missing path as an edit.
+    if git -C "$tree" cat-file -e "HEAD:$p" 2>/dev/null; then
+      main_sha=$(git -C "$tree" show "HEAD:$p" | sha256sum | cut -d' ' -f1)
+    else
+      main_sha=""
+    fi
+    if git -C "$src" cat-file -e "refs/remotes/origin/source:$p" 2>/dev/null; then
+      src_sha=$(git -C "$src" show "refs/remotes/origin/source:$p" | sha256sum | cut -d' ' -f1)
+    else
+      src_sha=""
+    fi
+    if [ -z "$src_sha" ]; then
+      echo "STOPPED: source has no $p, so the carry has nothing to bring." >&2
+      return 4
+    fi
+    if [ "$main_sha" = "$src_sha" ]; then
+      echo "guarded-carry: $p already equals source (${src_sha:0:12}); nothing to write"
+      plan+=("$p")
+      continue
+    fi
+    if [ -z "$main_sha" ]; then
+      echo "guarded-carry: $p is not on main; creating it from source (${src_sha:0:12})"
+      plan+=("$p")
+      carried=$((carried + 1))
+      continue
+    fi
+    rec_sha=$(_record_sha "$rec_path" "$p")
+    if [ -n "$rec_sha" ] && [ "$main_sha" = "$rec_sha" ]; then
+      echo "guarded-carry: $p main ${main_sha:0:12} -> source ${src_sha:0:12} (main holds the bytes this carry last wrote)"
+      plan+=("$p")
+      carried=$((carried + 1))
+      continue
+    fi
+    refusals="${refusals}     $p  main ${main_sha:0:12}  carry's record ${rec_sha:-none}  source ${src_sha:0:12}
+"
+  done
+  if [ -n "$refusals" ]; then
+    echo "STOPPED: main's copy of a script this carry brings has changed since the carry last wrote it." >&2
+    printf '%s' "$refusals" >&2
+    echo "         A main-side edit is a person's decision to reconcile, not a publish's to overwrite." >&2
+    echo "         Nothing written, nothing committed, nothing pushed." >&2
+    return 3
+  fi
+  for p in "${plan[@]}"; do
+    if ! git -C "$src" show "refs/remotes/origin/source:$p" > "$tree/$p.carried.$$" 2>/dev/null; then
+      echo "STOPPED: could not write the copy of $p out of origin/source - check the deploy tree's permissions and free space." >&2
+      rm -f "$tree/$p.carried.$$"
+      return 5
+    fi
+    if ! cp "$tree/$p.carried.$$" "$tree/$p"; then
+      echo "STOPPED: could not place $p in the deploy tree - check its permissions." >&2
+      rm -f "$tree/$p.carried.$$"
+      return 5
+    fi
+    rm -f "$tree/$p.carried.$$"
+    if [ "$(sha256sum "$tree/$p" | cut -d' ' -f1)" != "$(git -C "$src" show "refs/remotes/origin/source:$p" 2>/dev/null | sha256sum | cut -d' ' -f1)" ]; then
+      echo "STOPPED: $p in the deploy tree does not equal origin/source's bytes after the copy." >&2
+      return 5
+    fi
+  done
+  mkdir -p "$tree/$(dirname "$rec_file")" 2>/dev/null
+  {
+    printf '{\n'
+    printf '  "note": "The sha256 this carry last wrote to main for each guarded script path, recorded in the same commit as the bytes it describes. A publish refuses to replace a main copy that differs from its entry here, because a main-side edit is a person'"'"'s decision to reconcile. Seeded on 28 December 2026 with main'"'"'s bytes at the moment the carry was introduced, so the first run could replace the three dispatch scripts that had already drifted.",\n'
+    printf '  "paths": {\n'
+    local first=1
+    for p in "$@"; do
+      src_sha=$(git -C "$src" show "refs/remotes/origin/source:$p" 2>/dev/null | sha256sum | cut -d' ' -f1)
+      [ "$first" -eq 1 ] || printf ',\n'
+      first=0
+      printf '    "%s": "%s"' "$p" "$src_sha"
+    done
+    printf '\n  }\n}\n'
+  } > "$rec_path"
+  echo "guarded-carry: record written to $rec_file ($carried written, $(($# - carried)) already equal)"
+  return 0
+}
+
+# A SELF-TEST FOR THE CARRY, because the failure it prevents is silent: a hand edit on main reverted by
+# a publish looks exactly like a clean publish. It drives the function the publish calls, against
+# scratch repositories, in all five states. Run it with: deploy-publish.sh --self-test-guarded-carry
+if [ "${1:-}" = "--self-test-guarded-carry" ]; then
+  _st_fail=0
+  _tmp=$(mktemp -d)
+  mkdir -p "$_tmp/tree" "$_tmp/src"
+  git init -q "$_tmp/tree" && git init -q "$_tmp/src" || exit 1
+  _gc_seed() {
+    mkdir -p "$(dirname "$1/$2")"
+    printf '%s\n' "$3" > "$1/$2"
+    git -C "$1" add -A >/dev/null 2>&1
+    git -C "$1" -c user.name=t -c user.email=t@t commit -qm seed >/dev/null 2>&1
+  }
+  for p in $GUARDED_CARRY; do
+    _gc_seed "$_tmp/src" "$p" "v1 $p"
+    _gc_seed "$_tmp/tree" "$p" "v1 $p"
+  done
+  git -C "$_tmp/src" update-ref refs/remotes/origin/source HEAD
+
+  # 1. main already holds source's bytes: nothing is written, and it says so per path.
+  _out=$(cd "$_tmp/tree" && guarded_carry_run "$_tmp/tree" "$_tmp/src" "$CARRY_RECORD" $GUARDED_CARRY 2>&1); _rc=$?
+  if [ "$_rc" -eq 0 ] && [ "$(printf '%s\n' "$_out" | grep -c 'already equals source')" -eq 7 ]; then
+    echo "ok    seven paths already equal source: nothing written, every path named"
+  else
+    echo "FAIL: the all-equal case returned $_rc: $_out"; _st_fail=1
+  fi
+  _rec_sha_before=$(sha256sum "$_tmp/tree/$CARRY_RECORD" | cut -d' ' -f1)
+
+  # 2. a path main does not have is created, and the record names source's bytes for it.
+  _p=scripts/dispatch-feeds-floor.sh
+  git -C "$_tmp/tree" rm -q "$_p"
+  git -C "$_tmp/tree" -c user.name=t -c user.email=t@t commit -qm "drop one" >/dev/null 2>&1
+  _out=$(guarded_carry_run "$_tmp/tree" "$_tmp/src" "$CARRY_RECORD" $GUARDED_CARRY 2>&1); _rc=$?
+  if [ "$_rc" -eq 0 ] && printf '%s' "$_out" | grep -q "is not on main; creating it from source" \
+     && [ "$(sha256sum "$_tmp/tree/$_p" | cut -d' ' -f1)" = "$(sha256sum "$_tmp/src/$_p" | cut -d' ' -f1)" ]; then
+    echo "ok    a path main lacks is created from source, with the bytes source has"
+  else
+    echo "FAIL: the create case returned $_rc: $_out"; _st_fail=1
+  fi
+  git -C "$_tmp/tree" add -A >/dev/null 2>&1
+  git -C "$_tmp/tree" -c user.name=t -c user.email=t@t commit -qm "record + created" >/dev/null 2>&1
+
+  # 3. source moves forward and main holds the bytes the record names: the carry replaces them.
+  _gc_seed "$_tmp/src" "$_p" "v2 $_p"
+  git -C "$_tmp/src" update-ref refs/remotes/origin/source HEAD
+  _out=$(guarded_carry_run "$_tmp/tree" "$_tmp/src" "$CARRY_RECORD" $GUARDED_CARRY 2>&1); _rc=$?
+  if [ "$_rc" -eq 0 ] && printf '%s' "$_out" | grep -q "main [0-9a-f]\{12\} -> source" \
+     && [ "$(cat "$_tmp/tree/$_p")" = "v2 $_p" ] \
+     && grep -q "$(sha256sum "$_tmp/src/$_p" | cut -d' ' -f1)" "$_tmp/tree/$CARRY_RECORD"; then
+    echo "ok    a moved source replaces main's copy and the record moves with the bytes"
+  else
+    echo "FAIL: the carry case returned $_rc: $_out"; _st_fail=1
+  fi
+  git -C "$_tmp/tree" add -A >/dev/null 2>&1
+  git -C "$_tmp/tree" -c user.name=t -c user.email=t@t commit -qm "carried" >/dev/null 2>&1
+
+  # 4. THE CASE THIS EXISTS FOR: a person edits main's copy. The carry refuses, writes nothing, and
+  #    leaves the record untouched - so the edit survives and the next publish says why it stopped.
+  printf 'a fix made on main\n' > "$_tmp/tree/$_p"
+  git -C "$_tmp/tree" add -A >/dev/null 2>&1
+  git -C "$_tmp/tree" -c user.name=t -c user.email=t@t commit -qm "a person's fix on main" >/dev/null 2>&1
+  _gc_seed "$_tmp/src" "$_p" "v3 $_p"
+  git -C "$_tmp/src" update-ref refs/remotes/origin/source HEAD
+  _rec_before=$(sha256sum "$_tmp/tree/$CARRY_RECORD" | cut -d' ' -f1)
+  _out=$(guarded_carry_run "$_tmp/tree" "$_tmp/src" "$CARRY_RECORD" $GUARDED_CARRY 2>&1); _rc=$?
+  if [ "$_rc" -eq 3 ] && printf '%s' "$_out" | grep -q "has changed since the carry last wrote it" \
+     && [ "$(cat "$_tmp/tree/$_p")" = "a fix made on main" ] \
+     && [ "$(sha256sum "$_tmp/tree/$CARRY_RECORD" | cut -d' ' -f1)" = "$_rec_before" ]; then
+    echo "ok    a main-side edit refuses the carry: the file keeps the edit and the record is untouched"
+  else
+    echo "FAIL: the refusal case returned $_rc: $_out"; _st_fail=1
+  fi
+
+  # 5. A path with no record of ever being carried is NOT permission to overwrite it: an empty record
+  #    and a main copy that differs from source is a refusal too, because nobody wrote that copy here.
+  printf '{"paths":{}}\n' > "$_tmp/tree/$CARRY_RECORD"
+  git -C "$_tmp/tree" add -A >/dev/null 2>&1
+  git -C "$_tmp/tree" -c user.name=t -c user.email=t@t commit -qm "record cleared" >/dev/null 2>&1
+  _out=$(guarded_carry_run "$_tmp/tree" "$_tmp/src" "$CARRY_RECORD" $GUARDED_CARRY 2>&1); _rc=$?
+  if [ "$_rc" -eq 3 ] && printf '%s' "$_out" | grep -q "carry's record none"; then
+    echo "ok    no record of a prior write refuses rather than overwrites, and names the missing record"
+  else
+    echo "FAIL: the no-record case returned $_rc: $_out"; _st_fail=1
+  fi
+
+  cd / && rm -rf "$_tmp"
+  [ "$_st_fail" -eq 0 ] && echo "guarded-carry self-test: PASS" || echo "guarded-carry self-test: FAIL"
+  exit "$_st_fail"
+fi
+
+
 DIST=${1:?dist dir}; TREE=${2:?tree dir}; MSG=${3:?commit message}
 
 # THE SOURCE TREE, resolved once at the top and used by both the carry block below and the tell gate
@@ -539,7 +754,7 @@ except Exception:
 fi
 # The trap writes only while the record still exists: the completion block removes it, and a trap that
 # recreated it on the way out would block every publish after a successful one.
-trap '[ -f "$PUB_STATE" ] && printf "phase=aborted at=%s source=%s run=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" "$PUB_RUN_ID" > "$PUB_STATE"' EXIT
+trap '[ -f "$PUB_STATE" ] && printf "phase=aborted at=%s source=%s run=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" "$PUB_RUN_ID" > "$PUB_STATE"; [ -n "${LOCK_REF:-}" ] && [ -f "$TREE/scripts/publish-lock-ref.sh" ] && bash "$TREE/scripts/publish-lock-ref.sh" clear "$URL" "$LOCK_REF" >/dev/null 2>&1' EXIT
 URL=git@github.com:apdullah111/nursegulf.git
 
 
@@ -563,6 +778,15 @@ if ! flock -n 9; then
   echo "  holders: ${holders:-none visible in /proc - a holder outside this namespace, or the lock was taken and released between the two reads}" >&2
   echo "  this run's id: ${PUB_RUN_ID:-unknown}; if one of the holders is this run's parent it is finishing cleanup, and the lock clears when it exits" >&2
   exit 1
+fi
+# THE LOCK OTHER SANDBOXES CAN SEE (main, 28 December 2026). /tmp/nursegulf-publish.lock is invisible
+# outside this box, and the pushes that diverged main twice today came from lanes in their own
+# sandboxes. This ref is the same lock written where any lane can read it. Best effort in every
+# direction: a lock that can stop a publish is worse than a missing lock, and a lane that cannot read
+# it falls back to the file.
+LOCK_REF=refs/locks/publish
+if [ -f "$TREE/scripts/publish-lock-ref.sh" ]; then
+  bash "$TREE/scripts/publish-lock-ref.sh" take "$URL" "$LOCK_REF" || true
 fi
 ATTEMPT=${PUBLISH_ATTEMPT:-1}
 
@@ -1124,7 +1348,9 @@ fi
   #                           own build-id names, against main as it stands, before this publish writes
   #                           anything - so a hand edit on main is refused rather than overwritten;
   #                       (3) proved with the hand-edited-pin control before it is trusted.
-  CARRIED_SCRIPTS="scripts/liveness_stamp.py forms/build.py forms/RUNBOOK.md scripts/dispatch-forms-floor.sh scripts/mirror-copies.json"
+  # scripts/dispatch-forms-floor.sh left this list on 28 December 2026 and joined GUARDED_CARRY, where
+  # main's copy is refused rather than replaced when it has moved. It is carried once, by one rule.
+  CARRIED_SCRIPTS="scripts/liveness_stamp.py forms/build.py forms/RUNBOOK.md scripts/mirror-copies.json"
   SRC_TREE=$(cd "$(dirname "$DIST")" && pwd)
   # AN EXPLICIT REFSPEC, because `git fetch <url> source` updates FETCH_HEAD and nothing else -
   # origin/source stays at whatever the tree last fetched, and the copy below reads origin/source.
@@ -1169,6 +1395,14 @@ fi
     fi
     echo "== deploy tree was $behind commit(s) behind main; fast-forwarded to $(git log --oneline -1)"
   fi
+  # THE GUARDED CARRY RUNS BEFORE ANY WRITE IN THIS BLOCK, so a refusal leaves nothing behind: no
+  # record, no copy, no commit, nothing pushed. It is a separate list from CARRIED_SCRIPTS because its
+  # rule is different - the collector-owned files above are taken from source unconditionally, and these
+  # seven are refused when main's copy has moved away from the bytes this carry last wrote there.
+  if ! guarded_carry_run "$PWD" "$SRC_TREE" "$CARRY_RECORD" $GUARDED_CARRY; then
+    echo "STOPPED: the guarded carry refused or could not write. Nothing committed, nothing pushed." >&2
+    exit 1
+  fi
   # The copy, the assertion, then the commit - in that order, always. A commit before the assertion
   # gives a wrong file a commit that looks legitimate and leaves the check reporting on history rather
   # than gating a write. The commit is conditional because the copy runs every publish and the file
@@ -1210,9 +1444,9 @@ fi
     fi
     echo "== carried $p from origin/source ($got)"
   done
-  git add $CARRIED_SCRIPTS
+  git add $CARRIED_SCRIPTS $GUARDED_CARRY "$CARRY_RECORD"
   if ! git diff --cached --quiet; then
-    if ! git -c user.name="Instinct" -c user.email="instinct@localhost" commit -q -m "scripts: carry $(echo $CARRIED_SCRIPTS | tr ' ' ',') from the source tree"; then
+    if ! git -c user.name="Instinct" -c user.email="instinct@localhost" commit -q -m "scripts: carry $(echo $CARRIED_SCRIPTS $GUARDED_CARRY | tr ' ' ',') and the carry record from the source tree"; then
       echo "STOPPED: could not commit the carried scripts in the deploy tree. Nothing pushed." >&2
       exit 1
     fi
@@ -2273,6 +2507,9 @@ else
   echo "WARN the ledger publish row was not attempted: script missing, or the source or cf-root sha unreadable" >&2
 fi
 # >>> ledger-publish-rows
+if [ -n "${LOCK_REF:-}" ] && [ -f "$TREE/scripts/publish-lock-ref.sh" ]; then
+  bash "$TREE/scripts/publish-lock-ref.sh" clear "$URL" "$LOCK_REF" || true
+fi
 rm -f "$PUB_STATE"
 # A disagreement between the hosts outlives the publish, so the publish's exit code carries it.
 if [ -n "${HOSTS_FAILED:-}" ]; then exit 1; fi

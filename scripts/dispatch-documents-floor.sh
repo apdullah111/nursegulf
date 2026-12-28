@@ -145,6 +145,31 @@ MODE=${1:-check}
 
 push_main() {
   for attempt in 1 2 3; do
+    # Wait out a live publish before pushing. A push to main inside the publisher's read-write-recheck
+    # window makes the tree "1 behind, 1 ahead" and its divergence guard stops the publish, which is
+    # how the two hosts ended a generation apart twice on 28 December. The helper never fails, never
+    # drops the carry, and carries at once when the probe is already past this floor's own window: a
+    # stale documents page is reader-facing, ten minutes of host skew is not. The ref is the lock a
+    # lane in another sandbox can see; the local file still works for a lane on the publisher's box.
+    # WHERE THE HELPER IS, RESOLVED PROPERLY (28 December 2026). Both floors re-exec their body out of
+  # origin/main into a temp file, so $0 is that temp path and dirname $0 is /tmp - where the helper is
+  # not. The guard then failed and the hold silently did nothing, which is the same class as the gap
+  # that put the helpers on main in the first place. So the candidates are tried in order and, if none
+  # is found, it SAYS SO: an absent guard must never look like a satisfied one.
+  HOLD_HELPER=""
+  for _c in "${PUBLISH_LOCK_HELPER:-}" "$(dirname "$0")/publish-lock-hold.sh" "${REPO:-}/scripts/publish-lock-hold.sh"; do
+    [ -n "$_c" ] && [ -f "$_c" ] && { HOLD_HELPER="$_c"; break; }
+  done
+  if [ -n "$HOLD_HELPER" ]; then
+    bash "$HOLD_HELPER" \
+      --lock-file "${PUBLISH_LOCK:-/tmp/nursegulf-publish.lock}" \
+      --lock-ref "${PUBLISH_LOCK_REMOTE:-git@github.com:apdullah111/nursegulf.git}" "${PUBLISH_LOCK_REF:-refs/locks/publish}" \
+      --max-wait "${HOLD_MAX_WAIT:-180}" --max-age "${HOLD_MAX_AGE:-720}" \
+      --data-age "${HOLD_DATA_AGE:-$(( ${age_min:-0} * 60 ))}" --data-bound "${HOLD_DATA_BOUND:-$(( ${WINDOW_MIN:-300} * 60 ))}" \
+      --record "${HOLD_RECORD:-/tmp/floor-publish-hold.json}" || true
+  else
+    echo "WARN publish-lock-hold.sh not found in $(dirname "$0") or ${REPO:-<no REPO>}/scripts - pushing without waiting out a publish" >&2
+  fi
     if git push -q "$REMOTE" HEAD:main; then return 0; fi
     echo "push rejected (attempt $attempt), rebasing on main"
     git fetch -q origin main || return 1
