@@ -1,8 +1,8 @@
 {
- "note": "The university scholarship watch. A hash move alone is not a change: open the page and confirm it states a new award.",
- "hash_of": "main text, not HTML: script/style/noscript/svg/template removed, tags removed, whitespace collapsed; sha256 and sha256_alpha (digits collapsed to #). Numbers after a label in strip_after are replaced by # because they are live visitor counters. The text is also passed through the normalise rules below before hashing, so a rotating form label cannot move a page's hash.",
+ "note": "The university scholarship watch. A hash move alone is not a change: open the page and confirm it states a new award. 2026-12-28: normalise gains the Subscribe button label, the EPNU news-ticker mask and the loading placeholder; drop[] added for Future University's duplicated stylesheet; all 20 hashable pages re-baselined once under the merged rules. asnu.edu.eg and sgu.edu.eg stay unhashable by plain fetch and are read in a browser: asnu's static HTML carries an 'open, 9 days left' banner drawn from a stale timestamp while the render says the window closed on 30 November 2026, so asnu must never be judged by a fetcher.",
+ "hash_of": "main text, not HTML: script/style/noscript/svg/template removed, tags removed, whitespace collapsed; sha256 and sha256_alpha (digits collapsed to #). Numbers after a label in strip_after are replaced by # because they are live visitor counters. The text is also passed through the normalise rules below before hashing, so a rotating form label cannot move a page's hash. The text is passed through the normalise rules below before hashing, so a rotating form label cannot move a page's hash; drop[] removes per-host defect elements before the text is taken.",
  "thin_below_chars": 600,
- "baseline_at": "2026-12-24T03:25Z",
+ "baseline_at": "2026-12-28T04:33Z",
  "baseline_note": "Re-taken 24 December 2026 at 03:25Z, at main's instruction, because the 16 December baseline had gone eight days old: 19 of 22 pages had moved against it and 14 of those by one to three characters, which is a counter or a rendered date rather than an event. Every page in this baseline was read on 24 December and confirmed to be the page it claims to be, with no new award sentence on any of them. The two pages that refuse a plain fetch - asnu.edu.eg and sgu.edu.eg - keep their 16 December hash and carry state \"refused\" with the date, because a hash taken from a different extraction path would never match and a baseline that cannot match is worse than an old one. Added 22 December 2026: Horus University, whose scholarships page states that the rules for the 2026-2027 academic year will be announced later. Folded in 26 December 2026: EPNU and SUE, whose pages were rebuilt on 25 and 26 December and confirmed by reading them, so the next pass reports events rather than yesterday's news. Re-hashed 27 December 2026 at 04:31Z with the normalise rule in place, so every page's hash is computed the same way; the pages themselves were read on the same pass and 18 of 20 matched the previous baseline exactly, the other two differing only in the newsletter label the rule now collapses.",
  "pages": [
   {
@@ -12,35 +12,35 @@
    "sha256": "893fdc2a76eeaaad66780a0683a5dae12c4ee3bbd72fee45bfdcd489f648bfd8",
    "sha256_alpha": "893fdc2a76eeaaad66780a0683a5dae12c4ee3bbd72fee45bfdcd489f648bfd8",
    "numbers": [],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://anu.edu.eg/ar/scholarship-aid",
    "state": "read",
    "chars": 1189,
    "sha256": "b4dc6aa1b2748e030aba25a419303e7bd25913d325e8d8e922b4e94cfe9c6dd2",
-   "sha256_alpha": "a046cd6097fa868fa67e4095d3a15c7f6c28c5bb1fb4e3c9da1901a50d0accef",
+   "sha256_alpha": "8862796b8a567965f3331427937ec192279b7717fee6b1ba1ba479da94ce0f61",
    "numbers": [
     "201228858407",
     "2022."
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://asnu.edu.eg/scholarships/",
    "state": "refused",
    "chars": 348,
    "status": 200,
-   "last_failed_at": "2026-12-13",
-   "reason": "only 348 characters of text: content drawn by script",
-   "note": "plain fetch refused on 2026-12-24 (URLError); hash left at the 2026-12-16 baseline, read another way instead"
+   "note": "plain fetch refused on 2026-12-24 (URLError); hash left at the 2026-12-16 baseline, read another way instead Read in a rendering browser on 2026-12-28: the portal says the application window is closed - it ended Monday 30 November 2026 - and shows a closed button, while the static HTML still carries an \"open, 9 days left\" banner drawn from a stale timestamp, so this page must never be judged by a fetcher.",
+   "baseline_at": null,
+   "read_another_way": "browser 2026-12-28"
   },
   {
    "url": "https://buc.edu.eg/admission/scholarships/",
    "state": "read",
    "chars": 5951,
    "sha256": "c27923f64a7eedba4f739bdb084169c4c006bd0201cc1814c667cc56b727f78b",
-   "sha256_alpha": "8a9cf5cd6d79c9a5661ab5716956e8fbe7b1b5cfcc9cbbbe73f402e470b011a6",
+   "sha256_alpha": "c6618e1ab0953e012f4d6c21a5d593865b896307faf779c70c111fcdd45445a0",
    "numbers": [
     "1",
     "10",
@@ -59,14 +59,14 @@
     "85",
     "87"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://eui.edu.eg/scholarships",
    "state": "read",
    "chars": 2127,
    "sha256": "0b8a75af0037e996e49dddb46fa4214db3dd120a7188ea3495beae0194a089f6",
-   "sha256_alpha": "ffe69d876e10d6a201abd68605a0aaef2c6bada784f29fa9ccf41890053d8515",
+   "sha256_alpha": "7b9c963aa172f18afb8bb2396c54b70f1f2c359219550de90a55e82fd958b394",
    "numbers": [
     "15702",
     "2026",
@@ -74,14 +74,14 @@
     "2027,",
     "360"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://iu.edu.eg/admission/scholarships/",
    "state": "read",
    "chars": 4012,
    "sha256": "a86b90b7e45a9dd95f0020275aa1ffa459382cdba32da682c8adcd0b98eb5901",
-   "sha256_alpha": "9fd43be67e94212a113b3576000d983b58ec815b88ff49e1608b2732e91f9733",
+   "sha256_alpha": "32bb1e8d609e920eae1ae30348f637075dc57bee6fc7bbeac6369f2c227d7c5a",
    "numbers": [
     "04",
     "10",
@@ -94,14 +94,14 @@
     "26",
     "5,"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://msa.edu.eg/msauniversity/admission-guide/scholarships-programs/",
    "state": "read",
    "chars": 18138,
    "sha256": "78b2f87d837005ab9d3231b3ea11a586d55338ba22df118de071ad5af0efbd6b",
-   "sha256_alpha": "632a1906c7074186faeafbaebd62f0be593092f217356dd816015cf649e83304",
+   "sha256_alpha": "b0e69056d60577d36c686fb517882f5866933dabb037ccc83d54a8b4b6ee6077",
    "numbers": [
     "00",
     "002",
@@ -144,14 +144,14 @@
     "70",
     "75"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://ngu.edu.eg/ng-news-events/important-scholarships-updates/",
    "state": "read",
    "chars": 2419,
    "sha256": "4787833c596287a86c725b407034abbf80d1a824daec24e419def18d1613019d",
-   "sha256_alpha": "c9326b58b9af64deb61b80f5a005daca00a614c275a9d7de787e37047f20355e",
+   "sha256_alpha": "c1da3e4d18d1be0257a9a214f962572bdfd14ac6abe88096ff47323e575ec131",
    "numbers": [
     "1.",
     "2.",
@@ -163,14 +163,14 @@
     "90",
     "95"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://nmu.edu.eg/ar/students/scholarships",
    "state": "read",
    "chars": 8635,
-   "sha256": "ac95279209dfdc7941473e9b577361a45cc2aa88e8b951312f4ef9f32ff6f47b",
-   "sha256_alpha": "6f9bb39dd06f929c12d823e9654443dc81ac3741e4e628a5c6b8464e804bdcd9",
+   "sha256": "e679e127c2ed6232a6cfbf85d7e8fae90c68e1f905022a6297c1040c631ae88d",
+   "sha256_alpha": "df580f3fc1fa7e7884ab1d0219a8312ca4555c344d572d68052b699a874410be",
    "numbers": [
     "0",
     "01070004148",
@@ -214,14 +214,14 @@
     "98",
     "99"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://nu.edu.eg/scholarship",
    "state": "read",
    "chars": 3337,
    "sha256": "c8557ad8ca2328ce2777c60b1b641fe029b7eff467fefed2afa3b70fd84fbceb",
-   "sha256_alpha": "01b06b5787724cfc3cead87bec938d18a0e08be3c4b42a994636c3bb0fb4cef4",
+   "sha256_alpha": "f41fea16a2c4534363abc886c2209cf056a87c3807331b5acec99af5fb1c58bf",
    "numbers": [
     "00",
     "16453",
@@ -235,7 +235,7 @@
     "4",
     "9"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://sgu.edu.eg/%D8%A7%D9%84%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D9%8A%D8%A9/",
@@ -256,14 +256,16 @@
     "8211"
    ],
    "read_at": "2026-12-13",
-   "note": "plain fetch refused on 2026-12-24 (URLError); hash left at the 2026-12-16 baseline, read another way instead"
+   "note": "plain fetch refused on 2026-12-24 (URLError); hash left at the 2026-12-16 baseline, read another way instead Read in a rendering browser on 2026-12-28: conditions only (academic excellence, government-school graduate, Egyptian parents, martyrs and injured first in line, a 15-day window from the announcement, one application only), no dates and no percentages, so there is nothing to hash against yet.",
+   "baseline_at": null,
+   "read_another_way": "browser 2026-12-28"
   },
   {
    "url": "https://sue.edu.eg/ar/scholarships/",
    "state": "read",
    "chars": 9322,
    "sha256": "051ecc2585a3b28cca31aafa29690fed21845672c645c8ca59362d5fb5ee764d",
-   "sha256_alpha": "8d35d126d6235ccc268003ebb1ce5ddd198835fc03287f80516da605be860f12",
+   "sha256_alpha": "df6b2ca1e446dcb7aae74c5668fed10616128c1895dbf4a8010fb3219a03e9c6",
    "numbers": [
     "1,500",
     "1.",
@@ -294,14 +296,14 @@
     "9,000",
     "97,500"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://uec.edu.eg/tuition",
    "state": "read",
    "chars": 3859,
    "sha256": "c37e8afe32fee39a023e6dfa3eb1003171083d2192bd959464089bc3ef718e90",
-   "sha256_alpha": "e6195faf1621507f0400d15675a7646d95221aa7f14a6dbb35db4e40f965f460",
+   "sha256_alpha": "3e389dd018c6afd4e8b56b82f206109defd8e03c76e65e02bf2021b8918e2c4c",
    "numbers": [
     "1",
     "10",
@@ -368,14 +370,14 @@
     "96,300",
     "98,250"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://www.fue.edu.eg/admissions/undergraduate_applicants/scholarships",
    "state": "read",
-   "chars": 13421,
-   "sha256": "0500ccf25f73685c0b3efb18ab68def15dcc372f297236d5950ce713bca07a67",
-   "sha256_alpha": "fb5f236179c1cb8d4266d19f445e67fc16ab6638b0797685e863dc4f29f1873c",
+   "chars": 8712,
+   "sha256": "c8f6c315703b0f22ca004b812a6b5574fab6156b015318318d3ebee15322dac6",
+   "sha256_alpha": "dd36af7bc522f6cd0c45c9a5902d857b1e2b5d12c7d14af9970d72d388f3589b",
    "numbers": [
     "01",
     "02",
@@ -447,14 +449,14 @@
     "97.99",
     "98"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://bnu.edu.eg/ar/page/scholarships",
    "state": "read",
    "chars": 3384,
    "sha256": "2aff23abbb049d1f47e07d933ad250677eea2e303ffa2fbd44cc5dca41769983",
-   "sha256_alpha": "5773ad63c811b9b3cc3273a1a51a4d7cff6a7fc7291a342ebee5c24ec6915957",
+   "sha256_alpha": "2ab7ce024484e52611eacb3c1bd5b8e62134fdad98181af0d83e4971cd64ade3",
    "numbers": [
     "06",
     "1",
@@ -476,14 +478,14 @@
     "70",
     "90"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://epnu.edu.eg/%D8%A7%D9%84%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D9%8A%D8%A9/",
    "state": "read",
-   "chars": 7671,
-   "sha256": "cca11d2966a570995e1a571e3109f775a029b886f5edde2e7a27d3f124ce062a",
-   "sha256_alpha": "224031cc249804b7a18a5c0da513ea0f20818484f9552ced891ad43dcda65df3",
+   "chars": 5196,
+   "sha256": "74ea59ecb5e60ee0f245f917416fbd8f28e46bd2de63bca5f167c7f05babaedb",
+   "sha256_alpha": "6f7ef4425db289f050767b12afbe0b7e87d930fd764a6952c9b7e2897664b32f",
    "numbers": [
     "1",
     "10",
@@ -506,14 +508,14 @@
     "٢٤",
     "٥٠"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://tnu.edu.eg/Scholarships.aspx",
    "state": "read",
    "chars": 6336,
    "sha256": "989271e7a525c026a33c9b3c740d100a10373a1aa6e894ec9675a101abef701d",
-   "sha256_alpha": "edc8ed7b0e78a888338fd4c46b1441b39fb6a7d15d87b252157cae13fb710bde",
+   "sha256_alpha": "1361c8e0f192ccb43b45b84c0458394b589a87d3dee410848ed135ddaf69e632",
    "numbers": [
     "040",
     "1",
@@ -539,14 +541,14 @@
     "80",
     "85"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://ufe.edu.eg/tuition-fees-amp-scholarships/",
    "state": "read",
    "chars": 8792,
    "sha256": "687fbfdc6d8db15f8e45082a14592b90f560c464679501e0a1a044002f0bb4eb",
-   "sha256_alpha": "419bff54ac16a553e74fde61f47d18d5e79a86f21fdabe2866432edbee2c7df9",
+   "sha256_alpha": "4331df9c407bbca4f5575302034e8608ffe72a83eab2d840bb2eee881f8e6ecb",
    "numbers": [
     "0",
     "01",
@@ -606,14 +608,14 @@
     "90",
     "95"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://www.badyauni.edu.eg/admissions/scholarships/",
    "state": "read",
    "chars": 5935,
    "sha256": "2296fe0b402bde70a4aa099774e56a4176d90e668db1821af7d88b8c6eb044ef",
-   "sha256_alpha": "69d2c2a67713202ced03cae96cd5f8b602ae9a526d34f4df9860a98242948bf3",
+   "sha256_alpha": "3cd197fd067e3e3635bdb3595c05f3c3253c936b4a1c940ff071af650d993791",
    "numbers": [
     "10",
     "12,500",
@@ -627,14 +629,14 @@
     "5",
     "6"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://www.memphis.edu.eg/admissions/scholarships/",
    "state": "read",
    "chars": 3640,
    "sha256": "cf4e23bf0bdb571858a085e6f1fdc208e3188c7d97a5b7e6a1fa58485050b29f",
-   "sha256_alpha": "97575676dec65b59d375743c205fa729331653b75745df6f62359ee126b8778f",
+   "sha256_alpha": "472d4c0b6bae0af230ccd78c5040cd6626fe81e5d576fdfd120496a9a43b6462",
    "numbers": [
     "10",
     "15",
@@ -643,14 +645,14 @@
     "5",
     "6"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://nu.edu.eg/scholarship/undergraduate-scholarship",
    "state": "read",
    "chars": 5051,
    "sha256": "9ed3d9d62b81afb564f85d3d93c2b257daa1c91a04e230b0f904ef658994d814",
-   "sha256_alpha": "74b4918cccbc319cd03a10f8c7e47eeb6f0806dfdff95c19f1c90661b459604e",
+   "sha256_alpha": "1422082a824ce97a258dfea0688b0c3b9678767a93a713c382b9daee7e558e16",
    "numbers": [
     "00",
     "1",
@@ -666,14 +668,14 @@
     "5",
     "9"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   },
   {
    "url": "https://horus.edu.eg/scholarships/",
    "state": "read",
    "chars": 12828,
    "sha256": "9ef157e6020ab6774a98a63e7461f2997985d2826ece4a065d728edaf735323a",
-   "sha256_alpha": "0cabb16e6effcbf86862ce8ff0efa4e2b6668d462522bccf0b5edce63313fa42",
+   "sha256_alpha": "b6e1d5680cd30ade295df0010f8d7bb181a6fd2f54389c07643084198c018324",
    "numbers": [
     "01144455582",
     "2",
@@ -687,7 +689,7 @@
     "555",
     "82"
    ],
-   "baseline_at": "2026-12-27T04:31Z"
+   "baseline_at": "2026-12-28T04:33Z"
   }
  ],
  "normalise": [
@@ -695,6 +697,28 @@
    "pattern": "(Subscribe to our newsletter\\.)\\s*[A-Za-z][A-Za-z ]{2,30}\\s*\\*",
    "replace": "\\1 FIELD *",
    "why": "The newsletter widget on the Badya and Memphis templates rotates its field label between Phone Number, Business Email, Email Address, Your Website and Website URL on each render. Anchored to the sentence 'Subscribe to our newsletter.' so it can only ever match a form field label, never an award sentence; identified on 27 December 2026 by diffing the 24 December text against the 27 December text, where it was the only difference on either page."
+  },
+  {
+   "pattern": "(Subscribe to our newsletter\\. FIELD \\*) Subscribe\\b",
+   "replace": "\\1",
+   "why": "The same widget draws its Subscribe button label as text after the field label on some renders, which is a different element from the rotating label the rule above handles and moves the hash by ten characters on its own. Applied after that rule so it can only ever match the button label, never an award sentence. Identified on 28 December 2026 by diffing the 27 December text against the 28 December text, where it was the whole of that day's move on Badya."
+  },
+  {
+   "pattern": "آخر الأخبار.*?كل الأخبار",
+   "replace": "آخر الأخبار NEWS-TICKER كل الأخبار",
+   "why": "East Port Said's page prints its latest-news ticker twice, ten dated headlines between the 'آخر الأخبار' heading and the 'كل الأخبار' link. The headlines change whenever the university posts news - the 28 December move was a 27 December Mind Space Day item replacing a 15 December one - and a headline is not an award sentence. Bounded at both ends by those two literal labels, so the mask cannot reach the award section above it or the contact block below it. What this deliberately does not see: a scholarship announced only as a news headline. The page's own award section is unmasked and still moves."
+  },
+  {
+   "pattern": "جارٍ تحميل الصفحة…",
+   "replace": "",
+   "why": "A script-drawn loading placeholder that is present in the HTML on some renders and absent on others. It carries no information and no date."
+  }
+ ],
+ "drop": [
+  {
+   "url_contains": "fue.edu.eg",
+   "pattern": "<span[^>]*itemprop=\"articleBody\"[^>]*>.*?</span>",
+   "why": "Future University's template now duplicates the ad block's stylesheet and its inline script as text inside a <span itemprop=\"articleBody\"> element, so a text hash counts 24,057 characters of CSS and JavaScript that no reader sees twice. The element is dropped before stripping, on this host only, declared here rather than buried in the script. Every percentage on the page sits outside that span and still moves the hash."
   }
  ]
 }
