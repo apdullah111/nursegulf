@@ -27,6 +27,11 @@ on:
 
 permissions:
   contents: write
+  # The stamp step asks the API when THIS run was created, and a token scoped to contents only
+  # answers 403 there - which reads as "no timestamp", which fails the step, which leaves the
+  # previous stamp standing and the floor firing again every thirty minutes. Read access on
+  # actions is what that call needs and nothing more.
+  actions: read
 
 jobs:
   check:
@@ -82,8 +87,14 @@ jobs:
             sleep $((attempt * 5))
           done
           if [ -z "$created" ]; then
-            echo "::error::could not read this run's created_at, so no stamp was written."
-            exit 1
+            # A STAMP THAT CANNOT BE WRITTEN IS WORSE THAN A STAMP FROM THE RUNNER'S CLOCK. The
+            # provider's created_at is preferred because it is the provider's own record; when it
+            # cannot be read the job still ran and still succeeded, and refusing to record that is
+            # how this messenger went quiet for twenty hours on 28 December 2026 - the check passed,
+            # the stamp step failed, last_success never moved, and the floor read stale every half
+            # hour and fired again. So the clock is the fallback and the reason is printed.
+            echo "::warning::could not read this run's created_at from the API; stamping with the runner's clock instead"
+            created=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           fi
           python3 scripts/liveness_stamp.py \
             --job liveness-check \
