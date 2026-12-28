@@ -405,6 +405,50 @@ fi
 # window is in flight by definition. This sits after every writer of `decision` and immediately before
 # the act gate, so nothing below can overwrite it.
 TRIG_MIN=${TRIG_MIN:-20}
+# ---- A MESSENGER THAT KEEPS DYING IN THE SAME STEP IS NOT DISPATCHED INTO AGAIN -----------------
+# 28 December 2026. The 10:17Z run passed its check - rc 0, no job had crossed - and failed its stamp
+# step. last_success never moved, so twenty minutes later this floor read stale and fired again, and
+# would have gone on firing every thirty minutes into a step that could not succeed. That is a loop
+# that keeps itself alive, so the floor now looks at the last three completed runs of the workflow it
+# is about to start: three failures at the SAME step is a broken messenger rather than a stale check,
+# and dispatching into it again only produces another red run and another unchanged stamp.
+# WHAT IT CANNOT DO: stop the check being run. A person pushing liveness.trigger still starts it, the
+# workflow's own cron still starts it, and LIVENESS_FLOOR_FORCE=1 makes this floor dispatch anyway.
+# The hold is printed with the step name and the run ids, so the next person knows what to fix.
+_failed_step_of_run() {
+  curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/runs/$1/jobs" 2>/dev/null \
+    | jq -r '[.jobs[].steps[]? | select(.conclusion=="failure") | .name][0] // ""' 2>/dev/null
+}
+messenger_broken() {
+  [ "${LIVENESS_FLOOR_FORCE:-0}" = "1" ] && return 1
+  local steps=${LIVENESS_FLOOR_FAILED_STEPS:-} runs ids id first other
+  local -a list=()
+  if [ -z "$steps" ]; then
+    runs=$(curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/$WORKFLOW/runs?per_page=6&status=completed" 2>/dev/null) || return 1
+    [ -n "$runs" ] || return 1
+    ids=$(printf '%s' "$runs" | jq -r '.workflow_runs[:3][] | select(.conclusion=="failure") | .id' 2>/dev/null)
+    [ "$(printf '%s\n' "$ids" | grep -c .)" -eq 3 ] || return 1
+    for id in $ids; do list+=("$(_failed_step_of_run "$id")"); done
+  else
+    IFS='|' read -r -a list <<< "$steps"
+  fi
+  [ "${#list[@]}" -eq 3 ] || return 1
+  first=${list[0]}
+  [ -n "$first" ] || return 1
+  for other in "${list[@]}"; do
+    [ "$other" = "$first" ] || return 1
+  done
+  MESSENGER_STEP=$first
+  MESSENGER_RUNS=${ids:-$steps}
+  return 0
+}
+
+if [ "$dispatch" = "true" ] && [ "${blind:-false}" != "true" ] && messenger_broken; then
+  decision=messenger-broken
+  dispatch=false
+  echo "note the last three completed runs of $WORKFLOW all failed at the step \"$MESSENGER_STEP\" ($(printf '%s' "$MESSENGER_RUNS" | tr '\n' ' ')), so this floor is not dispatching into it again - the check itself is not stale, the thing that records it is broken. Fix the step, or set LIVENESS_FLOOR_FORCE=1 to dispatch anyway, or push $TRIGGER by hand."
+fi
+
 if [ "$dispatch" = "true" ] && [ "${blind:-false}" != "true" ]; then
   if trig_ct=$(git -C "$REPO" log -1 --format=%ct -- liveness.trigger 2>/dev/null) && [ -n "$trig_ct" ]; then
     trig_age=$(( ( $(date -u +%s) - trig_ct ) / 60 ))
