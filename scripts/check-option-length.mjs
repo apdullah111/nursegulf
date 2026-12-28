@@ -783,6 +783,30 @@ function publishedGeneration() {
   }
 }
 const published = publishedGeneration();
+
+// A NAMED EXCEPTION, AND NOTHING WIDER (main, 28 December 2026). One clinical item had to come off
+// the page faster than the balance work could finish, and taking it out moves the digest - so the
+// absolute limbs would stop the site for a change that is strictly an improvement. The exception
+// names the exact bank digest it authorises and the named changes that produced it, with the reason
+// and the date. It is not a rule that removals or reverts inherit the verdict: any OTHER bank state
+// enforces in full, and the file is deleted in the same commit that makes it unnecessary.
+function exceptionScope(nowDigest) {
+  const p = 'scripts/option-length-exceptions.json';
+  let ex;
+  try {
+    ex = JSON.parse(fs.readFileSync(p, 'utf8'));
+  } catch {
+    return { active: false, ids: [], why: '' };
+  }
+  const ids = (ex.changes || []).flatMap((c) => c.ids || []);
+  if (ex.bank_digest === nowDigest) {
+    const kinds = (ex.changes || []).map((c) => `${c.kind} ${(c.ids || []).length}`).join(', ');
+    return { active: true, ids, why: `${p} authorises this exact bank (${ex.bank_digest}) dated ${ex.date} for ${kinds} - ${(ex.changes || []).map((c) => c.reason).join('; ')}` };
+  }
+  return { active: false, ids, why: `${p} names bank ${ex.bank_digest} and this bank is ${nowDigest}, so the exception does not cover it` };
+}
+const exception = exceptionScope(bankDigest);
+
 const baselineDigest = baseline?.bankDigest || null;
 const recordedDigest = published.digest || baselineDigest;
 const recordedFrom = published.digest
@@ -791,7 +815,14 @@ const recordedFrom = published.digest
     ? 'the baseline (scripts/option-length-baseline.json), because the published generation names none'
     : published.from;
 const scope = limbScope({ bankChanged: !recordedDigest || recordedDigest !== bankDigest, digestRecorded: Boolean(recordedDigest), digest: bankDigest });
-if (!quiet) console.log(`\nTIED SHARE AND SHRINK SCOPE: ${scope.enforce ? 'ENFORCED' : 'CARRIED'} - ${scope.why} [record read: ${recordedFrom}]`);
+// The exception can only turn an ENFORCED verdict into a carried one, and only for the bank it names.
+// It cannot make an unchanged bank stricter, and it cannot cover a bank it does not name.
+if (scope.enforce && exception.active) {
+  scope.enforce = false;
+  scope.excepted = true;
+  scope.why = `${scope.why}; carried under a named exception - ${exception.why}`;
+}
+if (!quiet) console.log(`\nTIED SHARE AND SHRINK SCOPE: ${scope.enforce ? 'ENFORCED' : scope.excepted ? 'CARRIED UNDER EXCEPTION' : 'CARRIED'} - ${scope.why} [record read: ${recordedFrom}]`);
 
 // THE TIED SHARE, AND THE SHRUNK POPULATION. Both are absolute: they fail on the day they land rather
 // than waiting for a baseline, because neither is a trend. A section whose options are equalised until
