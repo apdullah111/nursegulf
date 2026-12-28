@@ -1,0 +1,12 @@
+{
+  "note": "The sha256 this carry last wrote to main for each guarded script path, recorded in the same commit as the bytes it describes. A publish refuses to replace a main copy that differs from its entry here, because a main-side edit is a person's decision to reconcile. Seeded on 28 December 2026 with main's bytes at the moment the carry was introduced, so the first run could replace the three dispatch scripts that had already drifted.",
+  "paths": {
+    "scripts/publish-lock-hold.sh": "cb8503e90d4863544c7fb7b4aee4c3f2e51d7b0f576f29a8f249abc324541b13",
+    "scripts/publish-lock-ref.sh": "6ea34de3c681f6ea38c39a347f678529a81f5987eeebc67d6000e2125415ea1e",
+    "scripts/dispatch-documents-floor.sh": "5ca4501d18d963c20fe76c80673dea3237b52451130cd8437649c2a9f01e443d",
+    "scripts/dispatch-forms-floor.sh": "ef793e92ace9cbe18dd69feaf9125948387c9e28f690f82e80f6b7786772d463",
+    "scripts/dispatch-feeds-floor.sh": "3193463d97e4b22f546a0332c13226a71634f780da27b873ad530ff38eb115c3",
+    "scripts/dispatch-liveness-floor.sh": "863562f1e021f55698ac091324630074dc1a1feb6f4b403ce78eb9b1949524ef",
+    "scripts/dispatch-scholarships-floor.sh": "8bc5216e9222793fd519fa531b587e62aa167c795a1790f88b245b9a53be2941"
+  }
+}
