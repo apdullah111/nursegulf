@@ -161,6 +161,20 @@ MODE=${1:-check}
 
 push_main() {
   for attempt in 1 2 3; do
+    # Wait out a live publish before pushing. A push to main inside the publisher's read-write-recheck
+    # window makes the tree "1 behind, 1 ahead" and its divergence guard stops the publish, which is
+    # how the two hosts ended a generation apart twice on 28 December. The helper never fails, never
+    # drops the carry, and carries at once when the record is already past this floor's own window.
+    # The ref is the lock a lane in another sandbox can see; the local file still works on the
+    # publisher's box. Same call as the feeds, liveness and scholarships floors.
+    if [ -f "$(dirname "$0")/publish-lock-hold.sh" ]; then
+      bash "$(dirname "$0")/publish-lock-hold.sh" \
+        --lock-file "${PUBLISH_LOCK:-/tmp/nursegulf-publish.lock}" \
+        --lock-ref "${PUBLISH_LOCK_REMOTE:-git@github.com:apdullah111/nursegulf.git}" "${PUBLISH_LOCK_REF:-refs/locks/publish}" \
+        --max-wait "${HOLD_MAX_WAIT:-180}" --max-age "${HOLD_MAX_AGE:-720}" \
+        --data-age "${HOLD_DATA_AGE:-$(( ${age_min:-0} * 60 ))}" --data-bound "${HOLD_DATA_BOUND:-$(( ${CADENCE_MIN:-240} * 60 ))}" \
+        --record "${HOLD_RECORD:-/tmp/forms-floor-hold.json}" || true
+    fi
     if git push -q "$REMOTE" HEAD:main; then return 0; fi
     echo "push rejected (attempt $attempt), rebasing on main"
     git fetch -q origin main || return 1
