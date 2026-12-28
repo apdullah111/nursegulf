@@ -38,17 +38,13 @@ const STACKED = [
 /* Ruled on by hand 28 December 2026, tail carries meaning: leave. */
 const ALLOW = new Set(['gulf-0302#2', 'nclex-0366#3']);
 
-/* PENDING REPAIR, not allowed: these 15 still carry a tail, but deleting it alone takes the item's
- * key-to-distractor ratio outside the 1.00 +/- 0.15 band that scripts/check-key-ratio.mjs enforces,
- * because their distractors already sit at the band's edge. They need the distractor raised as well,
- * which is a content edit and not a deletion. Listed here so the build can run; delete an id from
- * this list the day its repair lands, and never add one. */
-const PENDING = new Set([
-  'gulf-0680#0', 'gulf-0766#2', 'gulf-1240#2', 'nclex-0123#0', 'nclex-0236#1',
-  'nclex-0812#0', 'nclex-0813#3', 'nclex-0897#2', 'nclex-0909#1', 'nclex-1265#0',
-  'nclex-1431#0', 'nclex-1540#2', 'nclex-1720#0', 'nclex-1727#0', 'nclex-1737#3',
-]);
-
+/* NAMED EXCEPTIONS, ruled by the reviewer on 28 December 2026 and not to be forced: nclex-1713
+ * (compartment cloze), nclex-1467 (the key is a three-part bundle), nclex-1474 (numeric oxygen
+ * calculation), nclex-1640 (needs 13 characters that all add words rather than content). None of
+ * them carries a stacked tail any more; they are listed so that a future edit does not quietly
+ * "fix" them by the same logic that would have padded them. */
+const EXCEPTIONS = new Set(['nclex-1713', 'nclex-1467', 'nclex-1474', 'nclex-1640']);
+const PENDING = new Set([]);
 const args = process.argv.slice(2);
 const json = args.includes('--json');
 const files = fs.readdirSync(BANK_INPUT).filter((f) => /^batch-\d+\.json$/.test(f)).sort();

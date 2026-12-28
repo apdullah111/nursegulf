@@ -314,19 +314,6 @@ echo "age_minutes: $age_min (window $WINDOW_MIN)"
 echo "runs_in_flight: $inflight"
 echo "attempts_since_success: $attempts"
 [ -n "$prev_id" ] && echo "last_attempt: $prev_id $prev_created status=$prev_status conclusion=$prev_conclusion (${prev_age}m old)"
-echo "decision: $decision"
-# WHAT THIS RUN IS ABOUT TO DO, BEFORE IT DOES IT (23 December 2026). The line above says what the
-# floor concluded; it does not say whether this run will act on it, so a reader who greps for
-# "decision" cannot tell a read from a dispatch - which is how this floor came to dispatch twice in
-# one minute on 23 December, on a second run made only to read the first one's output. The intent is
-# printed here, before any side effect, and DRY_RUN=1 decides without starting anything.
-if [ "${dispatch:-false}" = "true" ]; then
-  if [ "${DRY_RUN:-0}" = "1" ]; then
-    echo "would act: this run would start liveness.yml - DRY_RUN=1, so nothing was started"
-  else
-    echo "acting: this run will start liveness.yml - DRY_RUN=1 decides without starting anything"
-  fi
-fi
 [ -n "${probe_note:-}" ] && echo "note: $probe_note"
 # WHERE AN IN-FLIGHT HOLD IS RECORDED, and why it is not on main. main's ruling, 21 December 2026: the
 # no-stamp-while-running rule exists because a push can reject a collector's own run, and that risk is
@@ -405,6 +392,50 @@ fi
 # window is in flight by definition. This sits after every writer of `decision` and immediately before
 # the act gate, so nothing below can overwrite it.
 TRIG_MIN=${TRIG_MIN:-20}
+# ---- A MESSENGER THAT KEEPS DYING IN THE SAME STEP IS NOT DISPATCHED INTO AGAIN -----------------
+# 28 December 2026. The 10:17Z run passed its check - rc 0, no job had crossed - and failed its stamp
+# step. last_success never moved, so twenty minutes later this floor read stale and fired again, and
+# would have gone on firing every thirty minutes into a step that could not succeed. That is a loop
+# that keeps itself alive, so the floor now looks at the last three completed runs of the workflow it
+# is about to start: three failures at the SAME step is a broken messenger rather than a stale check,
+# and dispatching into it again only produces another red run and another unchanged stamp.
+# WHAT IT CANNOT DO: stop the check being run. A person pushing liveness.trigger still starts it, the
+# workflow's own cron still starts it, and LIVENESS_FLOOR_FORCE=1 makes this floor dispatch anyway.
+# The hold is printed with the step name and the run ids, so the next person knows what to fix.
+_failed_step_of_run() {
+  curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/runs/$1/jobs" 2>/dev/null \
+    | jq -r '[.jobs[].steps[]? | select(.conclusion=="failure") | .name][0] // ""' 2>/dev/null
+}
+messenger_broken() {
+  [ "${LIVENESS_FLOOR_FORCE:-0}" = "1" ] && return 1
+  local steps=${LIVENESS_FLOOR_FAILED_STEPS:-} runs ids id first other
+  local -a list=()
+  if [ -z "$steps" ]; then
+    runs=$(curl -sS --max-time 20 ${auth_hdr[@]+"${auth_hdr[@]}"} "$API/actions/workflows/$WORKFLOW/runs?per_page=6&status=completed" 2>/dev/null) || return 1
+    [ -n "$runs" ] || return 1
+    ids=$(printf '%s' "$runs" | jq -r '.workflow_runs[:3][] | select(.conclusion=="failure") | .id' 2>/dev/null)
+    [ "$(printf '%s\n' "$ids" | grep -c .)" -eq 3 ] || return 1
+    for id in $ids; do list+=("$(_failed_step_of_run "$id")"); done
+  else
+    IFS='|' read -r -a list <<< "$steps"
+  fi
+  [ "${#list[@]}" -eq 3 ] || return 1
+  first=${list[0]}
+  [ -n "$first" ] || return 1
+  for other in "${list[@]}"; do
+    [ "$other" = "$first" ] || return 1
+  done
+  MESSENGER_STEP=$first
+  MESSENGER_RUNS=${ids:-$steps}
+  return 0
+}
+
+if [ "$dispatch" = "true" ] && [ "${blind:-false}" != "true" ] && messenger_broken; then
+  decision=messenger-broken
+  dispatch=false
+  echo "note the last three completed runs of $WORKFLOW all failed at the step \"$MESSENGER_STEP\" ($(printf '%s' "$MESSENGER_RUNS" | tr '\n' ' ')), so this floor is not dispatching into it again - the check itself is not stale, the thing that records it is broken. Fix the step, or set LIVENESS_FLOOR_FORCE=1 to dispatch anyway, or push $TRIGGER by hand."
+fi
+
 if [ "$dispatch" = "true" ] && [ "${blind:-false}" != "true" ]; then
   if trig_ct=$(git -C "$REPO" log -1 --format=%ct -- liveness.trigger 2>/dev/null) && [ -n "$trig_ct" ]; then
     trig_age=$(( ( $(date -u +%s) - trig_ct ) / 60 ))
@@ -418,6 +449,27 @@ if [ "$dispatch" = "true" ] && [ "${blind:-false}" != "true" ]; then
     dispatch=false
     echo "note the push time of liveness.trigger could not be read in $REPO, so this run will not act on a guess"
   fi
+fi
+# THE VERDICT IS PRINTED LAST, AFTER EVERY BLOCK THAT CAN CHANGE IT (28 December 2026). These two lines
+# used to sit above the in-flight and messenger guards, so a run that held said "decision:
+# stale-unattempted" and "would act" and then explained underneath why it did neither. A reader under
+# pressure takes the first line they see; a verdict that contradicts the note below it is the same
+# defect as a table that disagrees with its own total. So the decision and the intent are printed here,
+# immediately before the only block that acts, and nothing below can revise them.
+echo "decision: $decision"
+# WHAT THIS RUN IS ABOUT TO DO, BEFORE IT DOES IT (23 December 2026). The line above says what the
+# floor concluded; it does not say whether this run will act on it, so a reader who greps for
+# "decision" cannot tell a read from a dispatch - which is how this floor came to dispatch twice in
+# one minute on 23 December, on a second run made only to read the first one's output. The intent is
+# printed here, before any side effect, and DRY_RUN=1 decides without starting anything.
+if [ "${dispatch:-false}" = "true" ]; then
+  if [ "${DRY_RUN:-0}" = "1" ]; then
+    echo "would act: this run would start liveness.yml - DRY_RUN=1, so nothing was started"
+  else
+    echo "acting: this run will start liveness.yml - DRY_RUN=1 decides without starting anything"
+  fi
+else
+  echo "not acting: $decision - nothing is dispatched and $TRIGGER is left as it is"
 fi
 # ---- ACTS ----------------------------------------------------------------------------------------
 started_by=none
