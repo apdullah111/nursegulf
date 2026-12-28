@@ -59,6 +59,12 @@ def iso(d):
     return d.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
+def _last_line(text):
+    """The last non-empty line of a git command's stderr, so a failure message says something."""
+    lines = [ln for ln in (text or '').strip().splitlines() if ln.strip()]
+    return lines[-1].strip() if lines else ''
+
+
 def git(root, *args, check=True):
     return subprocess.run(['git', '-C', root] + list(args),
                           capture_output=True, text=True, check=check)
@@ -209,17 +215,26 @@ def main():
 
     # The stamp must land. A green job whose push failed leaves the previous stamp standing, which
     # reads as a dead job - true enough, but only if the run is red so somebody looks.
+    # THE RETRY SAYS WHY IT RETRIED (28 December 2026). Until today it printed "attempt N did not
+    # push" and nothing else, so the one log line the next person gets names neither the failing
+    # command nor its error - and the run that exposed it failed three times in a row with that
+    # sentence as the whole evidence. The last line of stderr from the command that failed goes in.
     for attempt in (1, 2, 3):
         pull = git(root, 'pull', '--rebase', '--autostash', args.push_url, 'main', check=False)
+        why = ''
         if pull.returncode == 0:
             push = git(root, 'push', args.push_url, 'HEAD:main', check=False)
             if push.returncode == 0:
                 print('liveness-stamp: pushed on attempt %d' % attempt)
                 return
+            why = _last_line(push.stderr) or 'push failed with no output'
         else:
             git(root, 'rebase', '--abort', check=False)
-        print('liveness-stamp: attempt %d did not push; retrying' % attempt, file=sys.stderr)
-        git(root, 'fetch', args.push_url, 'main', check=False)
+            why = _last_line(pull.stderr) or 'pull --rebase failed with no output'
+        print('liveness-stamp: attempt %d did not push (%s); retrying' % (attempt, why), file=sys.stderr)
+        # A shallow checkout (actions/checkout fetch-depth 1) has no base to rebase onto, so the
+        # next attempt needs ancestry before it can do anything. Deepening is cheap and idempotent.
+        git(root, 'fetch', '--deepen=50', args.push_url, 'main', check=False)
     die('the stamp did not reach main after three attempts; the job is red on purpose')
 
 
