@@ -41,21 +41,66 @@ const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 const MANIFEST = 'scripts/mirror-copies.json';
 const PIN_FILE = MANIFEST;
 
+/**
+ * WHICH MAIN THIS GATE READ, AND WHEN (28 December 2026).
+ *
+ * Until today main was refreshed only when origin/main was MISSING from the checkout. A clone that had
+ * fetched one branch and not the other therefore compared this tree's pins against a stale main and
+ * refused with a real-looking "main's copy is not the bytes the pin records" - twice in one day on the
+ * deploy lane, each time costing a refused push and a re-fetch. A comparison whose two sides were read
+ * at different times is the defect this repository keeps paying for, and the fix belongs in the
+ * instrument rather than in the habit of the person running it.
+ *
+ * So the read is refreshed on every run, the ref that was actually read is recorded with the commit it
+ * resolved to and that commit's date, and the summary prints all of it. A refresh that fails is not
+ * silence: it is a WARN naming the reason and the ref it fell back to.
+ */
+let MAIN_READ = null;
+
+function resolveMainRead(git) {
+  if (MAIN_READ) return MAIN_READ;
+  let fetched = false;
+  let warn = '';
+  try {
+    git(['fetch', '--no-tags', '--depth=1', 'origin', 'main']);
+    fetched = true;
+  } catch (e) {
+    warn = String(e.message).split('\n')[0] || 'git fetch failed';
+  }
+  const resolve = (r) => {
+    try { return git(['rev-parse', '--verify', '--quiet', r]).toString().trim(); } catch { return ''; }
+  };
+  let ref = fetched ? 'FETCH_HEAD' : 'origin/main';
+  let sha = fetched ? resolve('FETCH_HEAD') : '';
+  if (!sha) { ref = 'origin/main'; sha = resolve('origin/main'); }
+  let committed = '';
+  if (sha) {
+    try { committed = git(['show', '-s', '--format=%cI', sha]).toString().trim(); } catch { committed = ''; }
+  }
+  MAIN_READ = { ref, sha, committed, fetched, warn };
+  return MAIN_READ;
+}
+
+/** One line saying which main this run read and when. Empty when main was not read. */
+export function mainReadSummary() {
+  if (!MAIN_READ) return '';
+  const { ref, sha, committed, fetched, warn } = MAIN_READ;
+  if (!sha) return `mirror-copies: WARN main could not be read at all (${warn || 'no ref'}) - every pair that names main is unchecked`;
+  const when = committed ? ` committed ${committed}` : ' commit date unreadable';
+  if (!fetched) {
+    return `mirror-copies: WARN main was read from ${ref} at ${sha.slice(0, 12)}${when}, and it COULD NOT BE REFRESHED (${warn}) - a stale ref compares two reads taken at different times, so weigh the pairs below that name main accordingly`;
+  }
+  return `mirror-copies: main read from ${ref} at ${sha.slice(0, 12)}${when}, refreshed for this run`;
+}
+
 /** origin/main's bytes for one path: {buf}, or {absent:true}, or {error}. Never a guess. */
 function gitMainReader(p) {
   const git = (args) => execFileSync('git', args, { maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
-  let ref = 'origin/main';
-  try {
-    git(['rev-parse', '--verify', '--quiet', ref]);
-  } catch {
-    // CI checks out one branch: main's ref may simply not exist yet. Fetch it before deciding.
-    try {
-      git(['fetch', '--no-tags', '--depth=1', 'origin', 'main']);
-      ref = 'FETCH_HEAD';
-    } catch (e) {
-      return { error: `origin/main is not in this checkout and fetching it failed: ${String(e.message).split('\n')[0]}` };
-    }
+  const read = resolveMainRead(git);
+  if (!read.sha) {
+    return { error: `origin/main could not be read and refreshing it failed: ${read.warn || 'no ref resolved'}` };
   }
+  const ref = read.sha;
   try {
     return { buf: git(['show', `${ref}:${p}`]) };
   } catch (e) {
@@ -365,6 +410,11 @@ export function run({ manifest = MANIFEST, root = '.', mainReader = gitMainReade
        edited on source: those copies differ per branch by design, so the pins describe the tree that
        BUILDS, and main is read only for the pairs that name it as authoritative. */
     say(`mirror-copies: ${pairs.length} pair(s) agree; the pins describe the tree that BUILDS, and main was read only for pairs marked authoritative main`);
+  }
+  // WHERE THE READ IS REPORTED: after the pairs, because that is the first moment the answer exists.
+  if (useMainCheck) {
+    const m = mainReadSummary();
+    if (m) say(m);
   }
   return { bad, lines };
 }
