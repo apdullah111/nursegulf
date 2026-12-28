@@ -123,6 +123,19 @@ fi
 MODE=${1:-check}
 
 push_main() {
+  # WAIT OUT A PUBLISH BEFORE WRITING TO MAIN (main, 28 December 2026). A floor push that lands inside
+  # a publish's read-write-check window diverges main and the publisher stops rather than merging; that
+  # happened twice today. This waits while a publish is live - by the ref the publisher writes, which
+  # any sandbox can read - never drops the carry, ignores a stale lock, and lets a feed already past
+  # its own staleness bound go first. scripts/publish-lock-hold.sh carries the rules.
+  if [ -f "$(dirname "$0")/publish-lock-hold.sh" ]; then
+    bash "$(dirname "$0")/publish-lock-hold.sh" \
+      --lock-file "${PUBLISH_LOCK:-/tmp/nursegulf-publish.lock}" \
+      --lock-ref "${PUBLISH_LOCK_REMOTE:-git@github.com:apdullah111/nursegulf.git}" "${PUBLISH_LOCK_REF:-refs/locks/publish}" \
+      --max-wait "${HOLD_MAX_WAIT:-180}" --max-age "${HOLD_MAX_AGE:-720}" \
+      ${HOLD_DATA_AGE:+--data-age "$HOLD_DATA_AGE"} ${HOLD_DATA_BOUND:+--data-bound "$HOLD_DATA_BOUND"} \
+      --record "${HOLD_RECORD:-/tmp/floor-publish-hold.json}" || true
+  fi
   for attempt in 1 2 3; do
     if git push -q "$REMOTE" HEAD:main; then return 0; fi
     echo "push rejected (attempt $attempt), rebasing on main"

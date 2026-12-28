@@ -120,9 +120,9 @@
       "paths": [
         "scripts/dispatch-documents-floor.sh"
       ],
-      "sha256": "c2cf163a7ca899ad1f58a99ae1e748ff69de18665be5e987c6f0b6f03d1950ce",
-      "authoritative": "main",
-      "authoritative_why": "same shape as the forms floor: floors.yml runs main's copy, source carries a copy at the same path, and nothing compared them until 15 December. Re-pinned 21 December 2026: commit a42163c06 changed this script and left the pin on the old bytes, so the next build refused with the copies themselves in agreement - source and main both hold 1da6ac2c6e1e. The pin follows the bytes both copies carry; nothing was edited in the script to make this pass."
+      "sha256": "5ca4501d18d963c20fe76c80673dea3237b52451130cd8437649c2a9f01e443d",
+      "authoritative": "source",
+      "authoritative_why": "Flipped to source on 28 December 2026, with the publisher's guarded carry. Until today the publish did not carry scripts/ at all, so main was the only writer of this file and the pin recorded that. The publisher now carries it from source on every publish and REFUSES to replace a main copy that has moved since the last carry, so source is the side that moves and main follows by a recorded route rather than by hand. The sha does not change with the flip: both copies hold these bytes today."
     },
     {
       "name": "the dependency lock",
@@ -270,9 +270,9 @@
       "paths": [
         "scripts/dispatch-forms-floor.sh"
       ],
-      "sha256": "8a895c1852bae5e4b5d15ecebbfc7860cf1eb43e09e808b01cf482058d3dd077",
-      "authoritative": "main",
-      "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
+      "sha256": "ef793e92ace9cbe18dd69feaf9125948387c9e28f690f82e80f6b7786772d463",
+      "authoritative": "source",
+      "authoritative_why": "Flipped to source on 28 December 2026, with the publisher's guarded carry. The derived set still names this file - floors.yml runs it from main's checkout - but the direction of travel is now source to main by the publisher's carry, which keeps a record of the bytes it last wrote and refuses to replace a main copy that has moved away from it. A main-side edit is refused and reported, not silently reverted. The sha does not change with the flip: both copies hold these bytes today."
     },
     {
       "name": "the forms graph",

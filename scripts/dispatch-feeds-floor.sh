@@ -83,6 +83,14 @@ if ! git -c user.name="Instinct" -c user.email="instinct@localhost" commit -q -m
   echo "FAIL commit"; exit 1
 fi
 for attempt in 1 2 3; do
+  if [ -f "$(dirname "$0")/publish-lock-hold.sh" ]; then
+    bash "$(dirname "$0")/publish-lock-hold.sh" \
+      --lock-file "${PUBLISH_LOCK:-/tmp/nursegulf-publish.lock}" \
+      --lock-ref "${PUBLISH_LOCK_REMOTE:-git@github.com:apdullah111/nursegulf.git}" "${PUBLISH_LOCK_REF:-refs/locks/publish}" \
+      --max-wait "${HOLD_MAX_WAIT:-180}" --max-age "${HOLD_MAX_AGE:-720}" \
+      ${HOLD_DATA_AGE:+--data-age "$HOLD_DATA_AGE"} ${HOLD_DATA_BOUND:+--data-bound "$HOLD_DATA_BOUND"} \
+      --record "${HOLD_RECORD:-/tmp/floor-publish-hold.json}" || true
+  fi
   if git push -q "$REMOTE" HEAD:main; then break; fi
   echo "push rejected (attempt $attempt), rebasing on main"
   git fetch -q origin main && git rebase -q origin/main || { echo "FAIL rebase after rejection"; exit 1; }
