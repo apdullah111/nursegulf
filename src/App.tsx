@@ -349,6 +349,19 @@ function SignInEntry({ where, onDone }: { where?: 'sheet'; onDone?: () => void }
   return <button className="signin-link" data-auth-open="" onClick={open}>Sign in</button>;
 }
 
+/* THE HERO LEAD-IN WAITS FOR THE ACCOUNT LAYER (main, 28 December 2026). The hero used to render
+   "Already have an account?" with the link beside it, and the link is drawn by SignInEntry, which
+   draws nothing until the account layer can answer - so a first load showed a question with nothing
+   after it, and a signed-in reader was asked whether they had an account. The line is the first
+   thing a visitor reads, so it is not shown at all until the account layer says the reader is
+   signed out. Nothing is loaded earlier for it: useAuth already arms the bundle, and this only
+   decides whether the sentence exists yet. */
+function SignInLead() {
+  const phase = useAuth().phase;
+  if (phase !== 'out') return null;
+  return <p className="hero-signin">Already have an account? <SignInEntry /></p>;
+}
+
 /** Signed in, the More sheet says who is signed in and offers the way out. The account chip on the
     page already does this, but it is a small floating avatar on a phone and a person looking for
     "sign out" looks in the menu, not at a circle. Nothing here changes behaviour: the same sign-out
@@ -1645,8 +1658,11 @@ export function Home({ bank, track, setTrack, go, counts, store }: any) {
             <button className="btn s" data-gate="" onClick={() => go('mock')}>Take a mock exam</button>
           </div>
           {/* quiet, under the call to action rather than beside it: the person who needs this is
-              returning, not shopping, and it must not compete with the thing the page asks for */}
-          <p className="hero-signin">Already have an account? <SignInEntry /></p>
+              returning, not shopping, and it must not compete with the thing the page asks for.
+              SignInLead draws the whole sentence or nothing, so a first paint never shows a
+              question with no link after it and a signed-in reader is never asked if they have an
+              account. */}
+          <SignInLead />
         </div>
         {/* the count belongs under the heart: it gives the left column a composition of its own
             instead of one small object floating in a void */}
