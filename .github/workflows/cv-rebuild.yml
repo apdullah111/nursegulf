@@ -250,6 +250,52 @@ jobs:
           echo "Could not push after three attempts." >&2
           exit 1
 
+      - name: carry the generation to cf-root, never rolling a host backwards
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          # cf-root is what Cloudflare builds pages.dev from, and until 29 December 2026 only a publish
+          # wrote cv there - so between a rebuild and the next publish the two hosts served two
+          # generations, and the build's fresh sets.json stamp hid the lag. This carries the generation
+          # the rebuild just wrote, under the same never-older rule the feeds use: a host that already
+          # holds a newer generation is never rolled backwards.
+          git fetch -q origin cf-root:refs/remotes/origin/cf-root
+          ours=$(python3 scripts/cv/generation-stamp.py tree cv)
+          if ! theirs=$(python3 scripts/cv/generation-stamp.py ref refs/remotes/origin/cf-root public/cv/); then
+            echo "::error::cf-root's cv generation could not be read, so nothing is pushed there"
+            exit 1
+          fi
+          echo "main carries ${ours}; cf-root carries ${theirs}"
+          if [[ "${theirs}" > "${ours}" ]]; then
+            echo "::notice::cf-root already carries a newer cv generation (${theirs} > ${ours}); this rebuild is not pushed there"
+            echo "### cv carry: cf-root is newer (${theirs} > ${ours}); nothing pushed" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          rm -rf /tmp/cvcf
+          git worktree add --detach /tmp/cvcf refs/remotes/origin/cf-root
+          mkdir -p /tmp/cvcf/public/cv
+          cp cv/req-*.json cv/sets.json cv/profile.json /tmp/cvcf/public/cv/
+          cd /tmp/cvcf
+          git config user.name "nursegulf cv bot"
+          git config user.email "cv-bot@users.noreply.github.com"
+          git add -- public/cv
+          if git diff --cached --quiet; then
+            echo "cf-root already carries this generation."
+            exit 0
+          fi
+          git commit -q -m "cv: carry the generation the rebuild wrote (main $(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD))"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:cf-root; then
+              echo "### cv carry: pushed to cf-root on attempt ${attempt} (${ours})" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "carry: attempt ${attempt} rejected; re-reading cf-root"
+            git fetch -q origin cf-root:refs/remotes/origin/cf-root
+            git rebase origin/cf-root || { echo "carry: could not rebase onto cf-root"; exit 1; }
+          done
+          echo "::error::cf-root kept moving after 3 attempts; the generation is on main and the next publish carries it"
+          exit 1
+
       - name: say the new stamps, so the run record carries the proof
         run: |
           python3 - <<'EOF'
