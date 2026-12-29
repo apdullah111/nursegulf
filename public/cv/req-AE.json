@@ -1,13 +1,39 @@
 {
- "built_at": "2026-12-28T13:09:56.161300Z",
+ "built_at": "2026-12-29T01:54:44.468525Z",
  "country": "AE",
  "source": "advert pages on the employers' own boards",
  "full_text": true,
- "note": "Requirement records for 109 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
- "postings_with_items": 109,
+ "note": "Requirement records for 110 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
+ "postings_with_items": 110,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
+  {
+   "key": "AE|nmc healthcare|registered nurse|dubai",
+   "posting_id": "ae-nmc-healthca-da4706b616",
+   "id": "ae-nmc-healthca-da4706b616",
+   "title": "Registered Nurse",
+   "employer": "NMC Healthcare",
+   "city": "Dubai",
+   "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13361",
+   "posted": "2026-12-28",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_bls"
+   ],
+   "chars": 2020,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "ae-nmc-healthca-3751bf88c5",
+     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11814",
+     "posted": "2026-07-22"
+    }
+   ]
+  },
   {
    "key": "AE|nmc healthcare|registered nurse er|abu dhabi",
    "posting_id": "ae-nmc-healthca-22960d8c6d",
@@ -1579,7 +1605,14 @@
    ],
    "chars": 2020,
    "text_source": "advert body",
-   "cv_indexable": true
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "ae-nmc-healthca-da4706b616",
+     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13361",
+     "posted": "2026-12-28"
+    }
+   ]
   },
   {
    "key": "AE|sheikh shakhbout medical city|staff nurse tower b4 cardiac intensive care unit cicu|abu dhabi",
