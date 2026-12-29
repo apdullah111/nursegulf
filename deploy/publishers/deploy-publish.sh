@@ -774,10 +774,26 @@ if ! flock -n 9; then
                 printf '%s(%s) ' "$pid" "$(tr -d '\0' < "$d/cmdline" 2>/dev/null | cut -c1-40)"
               fi
             done)
-  echo "STOPPED: /tmp/nursegulf-publish.lock is held; nothing started." >&2
-  echo "  holders: ${holders:-none visible in /proc - a holder outside this namespace, or the lock was taken and released between the two reads}" >&2
-  echo "  this run's id: ${PUB_RUN_ID:-unknown}; if one of the holders is this run's parent it is finishing cleanup, and the lock clears when it exits" >&2
-  exit 1
+  own_pid=${PUB_RUN_ID##*-}
+  self_holder=
+  if [ -n "${PUB_RUN_ID:-}" ] && [ -n "$own_pid" ]; then
+    case " $holders " in
+      *" $own_pid("*) self_holder=$own_pid ;;
+    esac
+  fi
+  if [ -n "$self_holder" ]; then
+    # 29 December 2026: a rejected push makes this publisher rebase and restart itself. The restarted
+    # run then found this lock held by the parent it had just replaced and STOPPED, which turned a
+    # recoverable rejection into an abort - main took the build, cf-root did not, and the two hosts sat
+    # on different generations until a person closed it by hand. A holder whose pid is this run's own
+    # run id is THIS run, not a second publisher, so the honest answer is to continue and name it.
+    echo "== the publish lock is held by this run's own parent (pid ${self_holder}, run ${PUB_RUN_ID}); that is the run this one replaced, not a second publisher - continuing"
+  else
+    echo "STOPPED: /tmp/nursegulf-publish.lock is held; nothing started." >&2
+    echo "  holders: ${holders:-none visible in /proc - a holder outside this namespace, or the lock was taken and released between the two reads}" >&2
+    echo "  this run's id: ${PUB_RUN_ID:-unknown}; none of the holders is this run, so the lock belongs to another publisher" >&2
+    exit 1
+  fi
 fi
 # THE LOCK OTHER SANDBOXES CAN SEE (main, 28 December 2026). /tmp/nursegulf-publish.lock is invisible
 # outside this box, and the pushes that diverged main twice today came from lanes in their own
