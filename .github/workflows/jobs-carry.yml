@@ -165,6 +165,7 @@ jobs:
           git worktree remove --force /tmp/cfc
           if [ "$changed_main" -gt 0 ]; then
             git add jobs/countries
+            bash scripts/publish-lock-hold.sh --lock-ref origin refs/locks/publish --max-wait 180 --max-age 720 --poll 10
             git commit -q -m "jobs: carry the country files cf-root holds, which the index already describes"
             for attempt in 1 2 3; do
               git fetch -q origin main
