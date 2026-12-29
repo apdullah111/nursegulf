@@ -14,9 +14,9 @@
       "pages": 0
     },
     "moderate": {
-      "violations": 2,
-      "nodes": 2,
-      "pages": 1
+      "violations": 0,
+      "nodes": 0,
+      "pages": 0
     },
     "minor": {
       "violations": 0,
@@ -24,64 +24,8 @@
       "pages": 0
     }
   },
-  "rules": [
-    {
-      "id": "landmark-one-main",
-      "impact": "moderate",
-      "help": "Document should have one main landmark",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
-      "tags": [
-        "cat.semantics",
-        "best-practice"
-      ],
-      "pages": 1,
-      "nodes": 1,
-      "sampleTargets": [
-        {
-          "url": "https://nursegulf.pages.dev/learn/basic_care/",
-          "target": [
-            "html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "page-has-heading-one",
-      "impact": "moderate",
-      "help": "Page should contain a level-one heading",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI",
-      "tags": [
-        "cat.semantics",
-        "best-practice"
-      ],
-      "pages": 1,
-      "nodes": 1,
-      "sampleTargets": [
-        {
-          "url": "https://nursegulf.pages.dev/learn/basic_care/",
-          "target": [
-            "html"
-          ]
-        }
-      ]
-    }
-  ],
+  "rules": [],
   "worstPages": [
-    {
-      "url": "https://nursegulf.pages.dev/learn/basic_care/",
-      "score": 4,
-      "counts": {
-        "moderate": 2
-      },
-      "rules": [
-        "landmark-one-main(1)",
-        "page-has-heading-one(1)"
-      ],
-      "title": "Basic Care and Comfort: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 0,
-      "status": 200
-    },
     {
       "url": "https://nursegulf.pages.dev/about/",
       "score": 0,
@@ -321,24 +265,19 @@
       "lang": "en",
       "h1Count": 1,
       "status": 200
+    },
+    {
+      "url": "https://nursegulf.pages.dev/drugs/atracurium",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Atracurium: 0.4 to 0.5 mg/kg and the block you must measure · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
     }
   ],
   "pages": [
-    {
-      "url": "https://nursegulf.pages.dev/learn/basic_care/",
-      "score": 4,
-      "counts": {
-        "moderate": 2
-      },
-      "rules": [
-        "landmark-one-main(1)",
-        "page-has-heading-one(1)"
-      ],
-      "title": "Basic Care and Comfort: the section, its weights and its items · NurseGulf",
-      "lang": "en",
-      "h1Count": 0,
-      "status": 200
-    },
     {
       "url": "https://nursegulf.pages.dev/about/",
       "score": 0,
@@ -2500,6 +2439,16 @@
       "status": 200
     },
     {
+      "url": "https://nursegulf.pages.dev/learn/basic_care/",
+      "score": 0,
+      "counts": {},
+      "rules": [],
+      "title": "Basic Care and Comfort: the section, its weights and its items · NurseGulf",
+      "lang": "en",
+      "h1Count": 1,
+      "status": 200
+    },
+    {
       "url": "https://nursegulf.pages.dev/learn/fundamentals/",
       "score": 0,
       "counts": {},
@@ -2914,14 +2863,10 @@
     "missingTitle": [],
     "missingLang": [],
     "badLang": [],
-    "noH1": [
-      "https://nursegulf.pages.dev/learn/basic_care/"
-    ],
+    "noH1": [],
     "multiH1": [],
-    "noMain": [
-      "https://nursegulf.pages.dev/learn/basic_care/"
-    ]
+    "noMain": []
   },
-  "audited_commit": "e045444151ff669b4f0c87721bfe063457c5f899",
-  "covered_by_run": "build and smoke dispatched for this commit: dispatch-smoke: build and smoke run 52521718311 covers 5330d1886353bbc335b33e13c4f03bb9ed1ea0ad (queued)"
+  "audited_commit": "9338d03143d49ca133f2657519145d850a618703",
+  "covered_by_run": "none recorded - this sweep pushes with the workflow token, so no run covers this commit unless the dispatch that follows starts one"
 }
