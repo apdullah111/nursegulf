@@ -278,6 +278,17 @@ export function applyRouteMeta(route: { name: string; arg?: string }) {
   const link = document.querySelector('link[rel="canonical"]');
   if (route.name === 'notfound') {
     if (link) link.remove();
+  } else if (route.name === 'home') {
+    /* THE HOME PAGE KEEPS THE CANONICAL THE DOCUMENT ALREADY DECLARES, WHICH IS THE SITE ROOT.
+       This branch used to run for home too, and it wrote https://nursegulf.pages.dev/home/ - a URL
+       that 404s and serves noindex. The cause is a fallthrough, not a typo: appPathMeta('home')
+       finds the home entry in scripts/route-meta.json, that entry carries a title and a description
+       and no canonical, so `app.canonical || route.name + ...` fell through to the route NAME and
+       the builder appended it to the origin. Every load of the home page rewrote the served
+       canonical to /home/ the moment the app mounted, and Google recorded it on 29 December 2026 at
+       07:54 - the served HTML was right the whole time, which is why reading the bytes with curl
+       could never show it. Home is the root: there is no path to append, and the prerendered
+       document is the authority on it. */
   } else {
     const app = appPathMeta(route.arg ? route.name + '/' + route.arg : route.name);
     if (app && typeof location !== 'undefined') {
