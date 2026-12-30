@@ -1715,12 +1715,56 @@ if [ ! -f "$SRC_TREE/scripts/check-publish-inputs.mjs" ]; then
   echo "STOPPED: scripts/check-publish-inputs.mjs is not in $SRC_TREE, so the build's inputs cannot be checked. Nothing committed, nothing pushed." >&2
   exit 10
 fi
-INPUTS_MAIN=refs/remotes/pubcheck/main
-git -C "$TREE" rev-parse --verify -q "$INPUTS_MAIN" >/dev/null 2>&1 || INPUTS_MAIN=origin/main
-node "$SRC_TREE/scripts/check-publish-inputs.mjs" --tree "$TREE" --main "$INPUTS_MAIN"
+# THE REF THIS READS MUST BE ONE THIS RUN FETCHED, IN THE TREE THAT READS IT (30 December 2026).
+# It was refs/remotes/pubcheck/main: existence-checked in $TREE, read in $SRC_TREE. The publish fetches
+# main into $TREE at the branch check above, so $SRC_TREE's copy of that ref is whatever an earlier run
+# left there. On 30 December it was eight hours old, this gate compared a fresh build against main as it
+# stood at 02:33, printed "main now holds" three hashes main had long left, and refused a good publish
+# twice - and the remedy it printed, rebuild, could not help, because the ref was stale, not the build.
+# So: fetch here, into a ref only this run uses, and pass the COMMIT rather than a name.
+INPUTS_RUN="refs/remotes/pubcheck/run-$$-$(date +%s)/main"
+INPUTS_MAIN=""
+if git -C "$SRC_TREE" fetch -q "$PUB_URL" "+refs/heads/main:$INPUTS_RUN" 2>/dev/null; then
+  INPUTS_MAIN=$(git -C "$SRC_TREE" rev-parse --verify -q "$INPUTS_RUN^{commit}" || true)
+fi
+if [ -z "$INPUTS_MAIN" ]; then
+  echo "STOPPED: main could not be fetched into $SRC_TREE, so what this build derived from cannot be compared with what main holds. Nothing committed, nothing pushed." >&2
+  exit 10
+fi
+INPUTS_WHEN=$(git -C "$SRC_TREE" log -1 --format=%cI "$INPUTS_MAIN" 2>/dev/null || true)
+INPUTS_AGE=$(( ( $(date +%s) - $(git -C "$SRC_TREE" log -1 --format=%ct "$INPUTS_MAIN" 2>/dev/null || echo 0) ) / 60 ))
+echo "publish-inputs: main read at $INPUTS_MAIN (committed $INPUTS_WHEN, ${INPUTS_AGE}m before this check)"
+# A main this old is not a main a publish should be checked against: the fetch answered, but with
+# something no collector has touched in a day. That is a fault to name, not a comparison to run.
+if [ "$INPUTS_AGE" -gt 1440 ]; then
+  echo "STOPPED: the main this run fetched is ${INPUTS_AGE} minutes old (committed $INPUTS_WHEN), so it is not a main to check a build against. Nothing committed, nothing pushed." >&2
+  exit 10
+fi
+# THE TREE IS THE ONE THE BUILD READ, NOT THE DEPLOY TREE (30 December 2026). --tree was "$TREE" here,
+# and the deploy tree's copies of these inputs are refreshed from main during the publish itself, so both
+# sides of the comparison were main-now: the build's own copy was on neither side. On 30 December a jobs
+# sweep landed at 01:54:43Z between the two halves of a publish, this gate printed "ok ... this tree is
+# still the snapshot the build read", and the hosts ended up stating 2,825 and 2,824 postings on /cv/.
+# $SRC_TREE is the tree the build ran in and its copies are not touched after the build.
+node "$SRC_TREE/scripts/check-publish-inputs.mjs" --tree "$SRC_TREE" --main "$INPUTS_MAIN"
 INPUTS_RC=$?
+git -C "$SRC_TREE" update-ref -d "$INPUTS_RUN" 2>/dev/null || true
 if [ "$INPUTS_RC" -ne 0 ]; then
-  echo "STOPPED: the inputs this build derived from have moved on main since the build started (exit $INPUTS_RC). Rebuild from the current source and publish again. Nothing committed, nothing pushed." >&2
+  echo "STOPPED: the inputs this build derived from have moved on main since the build started (exit $INPUTS_RC). Rebuild from the current source and publish again." >&2
+  # WHICH PHASE STOPPED DECIDES WHETHER ANYTHING IS ALREADY ON MAIN. This gate runs inside push_main,
+  # which is called for the assets phase first and the pages phase after it. On 30 December the pages
+  # phase stopped here and the message said "nothing committed, nothing pushed" - while main already
+  # carried this run's assets commit (2714469017f) and github.io's build-id named a bundle its pages did
+  # not load. A stop message that is wrong about that sends the next person looking in the wrong place.
+  case "$what" in
+    assets) echo "         Nothing has been pushed: this was the assets phase, the first one." >&2 ;;
+    *)      echo "         THE ASSETS PHASE OF THIS RUN MAY ALREADY BE ON MAIN: this is the $what phase, which runs after it. Read main's newest commit before rebuilding." >&2
+            # AND IT LEAVES A LIE UNTIL THE NEXT PUBLISH: the assets phase writes build-id.json, so a stop
+            # here leaves github.io's stamp naming a bundle its pages do not load (30 December 2026: stamp
+            # entry_sha256 023fffd0d85c, pages still naming index-CD0MDQwY.js). Nothing is broken - both
+            # chunks answer - but the stamp is not evidence of what is served until a publish completes. ;;
+            ;;
+  esac
   exit 10
 fi
 

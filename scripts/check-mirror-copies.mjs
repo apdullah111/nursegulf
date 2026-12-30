@@ -170,10 +170,18 @@ function gitIsAncestor(shaStr) {
  * divergence between the two copies is invisible to every other gate. scripts/courses_refresh.py ran
  * on main for weeks without the owner's English-only rule that way, and the first symptom was a patch
  * that would not apply. Returns {paths} or {error} - an unreadable main is an error, never an empty set.
+ * A tree with no .github/workflows at all is the one case that returns an empty set: nothing there can
+ * execute a main-checked-out script (cf-root, 30 December 2026).
  */
 function deriveMainExecuted({ root = '.', mainReader }) {
   const dir = path.join(root, '.github/workflows');
-  if (!fs.existsSync(dir)) return { error: 'this tree has no .github/workflows, so the derived set cannot be read' };
+  /* A TREE WITH NO .github/workflows DERIVES AN EMPTY SET, NOT AN ERROR. cf-root carries no workflow
+     file on purpose - Cloudflare builds it and GitHub never runs CI there - and on 30 December 2026
+     the cf-root leg of a publish died here because the directory was absent. A tree with no workflow
+     file executes no script from a main checkout, so there is nothing to pin and nothing to refuse.
+     A directory that EXISTS and cannot be read is still an error: readdirSync throws for it, and that
+     throw is not caught here. */
+  if (!fs.existsSync(dir)) return { paths: [] };
   const found = new Set();
   for (const f of fs.readdirSync(dir)) {
     if (!/\.ya?ml$/.test(f)) continue;
@@ -522,6 +530,16 @@ function selfTest() {
   const derMain = mk('main-derived', { 'scripts/watched.sh': A, 'scripts/mirror-copies.json': JSON.stringify({ pairs: [] }) });
   const der = run({ manifest: 'scripts/mirror-copies.json', root: derTree, mainReader: dirMainReader(derMain) });
   check('a main-executed script with no entry is refused by the derived set', der.bad > 0 && der.lines.some((l) => l.includes('MISSING  scripts/watched.sh')), der.bad > 0 ? '' : der.lines.join(' | '));
+
+  // 8. A TREE WITH NO .github/workflows: an empty derived set, and a pass rather than a crash.
+  // cf-root carries no workflow file, and the cf-root leg of a publish died on that on 30 December 2026.
+  const bareTree = mk('tree-no-workflows', {
+    'scripts/watched.sh': A,
+    'scripts/mirror-copies.json': JSON.stringify({ pairs: [] }),
+  });
+  const bareMain = mk('main-no-workflows', { 'scripts/watched.sh': A, 'scripts/mirror-copies.json': JSON.stringify({ pairs: [] }) });
+  const bare = run({ manifest: 'scripts/mirror-copies.json', root: bareTree, mainReader: dirMainReader(bareMain) });
+  check('a tree with no .github/workflows derives an empty set and passes', bare.bad === 0 && bare.lines.some((l) => l.includes('0 path(s) derived from the workflows')), bare.bad > 0 ? bare.lines.join(' | ') : '');
 
   fs.rmSync(dir, { recursive: true, force: true });
   for (const line of out) console.log(` ${line}`);
