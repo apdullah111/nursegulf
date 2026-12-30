@@ -180,7 +180,6 @@ push_main() {
     bash "$HOLD_HELPER" \
       --lock-file "${PUBLISH_LOCK:-/tmp/nursegulf-publish.lock}" \
       --lock-ref "${PUBLISH_LOCK_REMOTE:-git@github.com:apdullah111/nursegulf.git}" "${PUBLISH_LOCK_REF:-refs/locks/publish}" \
-      --max-wait "${HOLD_MAX_WAIT:-180}" \
       --data-age "${HOLD_DATA_AGE:-$(( ${age_min:-0} * 60 ))}" --data-bound "${HOLD_DATA_BOUND:-$(( ${WINDOW_MIN:-300} * 60 ))}" \
       --record "${HOLD_RECORD:-/tmp/floor-publish-hold.json}" || true
   else

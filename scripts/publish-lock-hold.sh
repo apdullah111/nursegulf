@@ -25,7 +25,7 @@
 # publish that dies without clearing it leaves a lock that goes stale on the same --max-age.
 #
 #   bash scripts/publish-lock-hold.sh --lock-file /tmp/nursegulf-publish.lock \
-#        --max-wait 180 --data-age 900 --data-bound 300 --record /tmp/floor-hold.json
+#        --data-age 900 --data-bound 300 --record /tmp/floor-hold.json
 #
 # Exit 0 always: this is a wait, not a gate. A publish lock must never be able to stop a feed.
 set -u
@@ -33,7 +33,13 @@ set -u
 lock_file=/tmp/nursegulf-publish.lock
 lock_remote=""
 lock_refname=""
-max_wait=180      # seconds the carry will wait before going anyway
+max_wait=900      # seconds a held carry waits for a live lock before going anyway
+# THE WAIT IS A BOUND, NOT A GIVE-UP (30 December 2026, main). It was 180, which meant a floor that
+# arrived nine minutes into a ten-minute publish waited three and then carried - the exact collision
+# this file exists to prevent, and raising max_age alone would have made the lock honest while the
+# wait still gave up. 900 covers the slowest publish measured (630s) with a third again in hand; the
+# cost is a floor delayed up to fifteen minutes on a rare collision, against a shortest cadence of
+# four hours. Callers no longer pass --max-wait: this is the only place the number lives.
 max_age=1800      # a lock older than this is stale: nobody is holding it
 # THE NUMBER LIVES HERE, ONCE (30 December 2026, main). It was 720, and five dispatch scripts and
 # eight workflow steps each passed their own copy of it, so the bound was written in nine places and
@@ -62,6 +68,7 @@ done
 
 now=$(date +%s)
 say() { echo "publish-lock-hold: $*"; }
+say "bounds: max_age=${max_age}s max_wait=${max_wait}s"
 
 # The live lock, as "<seconds old>" or empty. Two sources, newest wins.
 lock_age=""

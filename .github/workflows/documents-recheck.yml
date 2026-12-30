@@ -266,7 +266,7 @@ jobs:
             echo "Nothing staged under documents/; not committing."
             exit 0
           fi
-          bash scripts/publish-lock-hold.sh --lock-ref origin refs/locks/publish --max-wait 180 --poll 10
+          bash scripts/publish-lock-hold.sh --lock-ref origin refs/locks/publish --poll 10
           if ! commit_out=$(git commit -F /tmp/msg.txt 2>&1); then
             echo "::error::could not commit the sweep"
             printf '%s\n' "$commit_out" | tail -n 6 | while IFS= read -r line; do echo "::error::git commit: $line"; done

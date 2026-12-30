@@ -197,7 +197,11 @@ package-lock.json                      source  mirror
 scripts/check-keys-present.mjs         source  mirror
 scripts/dispatch-smoke.mjs             source  mirror
 scripts/site.mjs                      source  mirror
-scripts/dispatch-documents-floor.sh     main    mirror
+# FLIPPED TO SOURCE 30 December 2026, because two records disagreed: this row said main while
+# scripts/mirror-copies.json says source, flipped there on 28 December with the publisher's
+# guarded carry. The publisher follows the pin, so the row was the thing that was wrong - and a
+# row a person reads first and the publisher ignores is worse than either answer.
+scripts/dispatch-documents-floor.sh     source  mirror
 forms/RUNBOOK.md                        source  carry
 scripts/dispatch-forms-floor.sh         source  carry
 scripts/events_recheck.py             	main	mirror

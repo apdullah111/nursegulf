@@ -132,7 +132,6 @@ push_main() {
     bash "$(dirname "$0")/publish-lock-hold.sh" \
       --lock-file "${PUBLISH_LOCK:-/tmp/nursegulf-publish.lock}" \
       --lock-ref "${PUBLISH_LOCK_REMOTE:-git@github.com:apdullah111/nursegulf.git}" "${PUBLISH_LOCK_REF:-refs/locks/publish}" \
-      --max-wait "${HOLD_MAX_WAIT:-180}" \
       ${HOLD_DATA_AGE:+--data-age "$HOLD_DATA_AGE"} ${HOLD_DATA_BOUND:+--data-bound "$HOLD_DATA_BOUND"} \
       --record "${HOLD_RECORD:-/tmp/floor-publish-hold.json}" || true
   fi
