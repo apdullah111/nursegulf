@@ -5,7 +5,7 @@
     "gulf": {
       "adult": 613,
       "maternal_child": 508,
-      "fundamentals": 343,
+      "fundamentals": 348,
       "management": 161,
       "community_health": 48
     },
@@ -660,7 +660,7 @@
         "catheter_care": 2,
         "bowel_care": 2,
         "intravenous_therapy": 1,
-        "pain_assessment": 1,
+        "pain_assessment": 6,
         "oxygen_therapy": 2,
         "enteral_feeding": 1,
         "elimination": 1,
@@ -2249,7 +2249,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1512,
+      "mcq": 1517,
       "sata": 71,
       "cloze": 18,
       "highlight": 18,
@@ -2267,19 +2267,19 @@
     }
   },
   "totals": {
-    "gulf": 1673,
+    "gulf": 1678,
     "nclex": 1723,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3396,
+    "items": 3401,
     "cases": 43,
     "files": 26,
     "counted_from": "src/generated/bank (26 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1633,
+    "gulf": 1638,
     "nclex": 1513
   },
   "casesByTrack": {
