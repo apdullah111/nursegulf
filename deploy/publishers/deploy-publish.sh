@@ -1758,7 +1758,12 @@ if [ "$INPUTS_RC" -ne 0 ]; then
   # not load. A stop message that is wrong about that sends the next person looking in the wrong place.
   case "$what" in
     assets) echo "         Nothing has been pushed: this was the assets phase, the first one." >&2 ;;
-    *)      echo "         THE ASSETS PHASE OF THIS RUN MAY ALREADY BE ON MAIN: this is the $what phase, which runs after it. Read main's newest commit before rebuilding." >&2 ;;
+    *)      echo "         THE ASSETS PHASE OF THIS RUN MAY ALREADY BE ON MAIN: this is the $what phase, which runs after it. Read main's newest commit before rebuilding." >&2
+            # AND IT LEAVES A LIE UNTIL THE NEXT PUBLISH: the assets phase writes build-id.json, so a stop
+            # here leaves github.io's stamp naming a bundle its pages do not load (30 December 2026: stamp
+            # entry_sha256 023fffd0d85c, pages still naming index-CD0MDQwY.js). Nothing is broken - both
+            # chunks answer - but the stamp is not evidence of what is served until a publish completes. ;;
+            ;;
   esac
   exit 10
 fi
