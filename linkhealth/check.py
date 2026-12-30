@@ -84,7 +84,19 @@ WAF_HOSTS = {'jobs.lifepointhealth.net', 'jobs.chs.net'}
 # delisted one. Those rows read UNKNOWN and stay: a blind spot is reported, never guessed at.
 SPA_HOSTS = {'www.mycareersfuture.gov.sg', 'whoacademy.org'}
 
-ALIVE, DEAD, FLAG, UNKNOWN = 'alive', 'dead', 'flag', 'unknown'
+ALIVE, DEAD, FLAG, UNKNOWN, UNVERIFIABLE = 'alive', 'dead', 'flag', 'unknown', 'unverifiable'
+
+# UNVERIFIABLE is not UNKNOWN. UNKNOWN says this reading got nowhere and the next pass should try
+# again. UNVERIFIABLE says this host answers every URL with an app shell and nothing in the checker
+# can read it, so trying again tomorrow costs the same and learns the same nothing. Rows on such a
+# host are set aside by name and counted on their own line, never inside "unknown", where a third
+# of the feed would read like work in progress (owner, 2026-12-30). They are re-tried every
+# UNVERIFIABLE_RETEST_DAYS in case the host changes. A host belongs here only after a record
+# adapter has been looked for and does not cover it: on 2026-12-30 the Oracle Cloud boards were on
+# this list for an afternoon and came off it the same day, because their own requisition list does
+# answer the liveness question (see ORACLE_CE_URL below).
+UNVERIFIABLE_HOSTS = set()
+UNVERIFIABLE_RETEST_DAYS = 14
 
 # Hard failures. Only these count as a strike against a record.
 # A 404 or 410 is the site saying the page is gone. A 5xx is the site failing to answer, which is
@@ -792,9 +804,102 @@ def mcf_open_set():
     return out
 
 
+# --- Oracle Cloud CandidateExperience boards --------------------------------------
+# Measured 2026-12-30: these boards answer every job URL with an app shell. The page returns 200
+# and carries no title, so a fetch-based reading is UNKNOWN forever - 83 of 83 re-reads in one
+# daytime pass came back 200-and-unreadable, and 583 served rows sat on six such hosts. The
+# board's own requisition list answers in JSON and is the same record build.py builds the rows
+# from, so liveness is read from the record instead of the page.
+#
+# The list is read WITHOUT the nurse keyword on purpose. With the keyword filter a post whose
+# title was rewritten drops out of the list while the posting is still open, and absence would be
+# read as a closure. Verified on that exact row 2026-12-30: "Junior Staff Nurse - Aster Medcity
+# Kochi" is absent from its board's nurse-keyword list and present in the full list, still open.
+ORACLE_CE_URL = re.compile(
+    r'^https?://(?P<host>[^/]*\.oraclecloud\.com)/hcmUI/CandidateExperience/[^/]+/sites/'
+    r'(?P<site>[^/]+)/job/(?P<id>\d+)', re.I)
+ORACLE_CE_CAP = 6000          # a host bigger than this is not read in full, and says so
+_ORACLE_CACHE = {}
+_ORACLE_LOCK = threading.Lock()
+
+
+def oracle_ce_list(host, site):
+    """The board's own requisition list, read in full, once per process run.
+
+    One list read per host replaces one page fetch per row: 583 rows on six hosts cost about
+    thirty small JSON requests instead of 583 app shells that cannot be read anyway.
+    """
+    key = (host, site)
+    with _ORACLE_LOCK:
+        if key in _ORACLE_CACHE:
+            return _ORACLE_CACHE[key]
+    ids, end, total, err, off = {}, {}, None, None, 0
+    ended_short = False
+    while off < ORACLE_CE_CAP:
+        finder = f'findReqs;siteNumber={site},limit=200,offset={off}'
+        url = (f'https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions'
+               f'?onlyData=true&expand=requisitionList&finder={urllib.parse.quote(finder)}')
+        res = fetch(url)
+        if res.error or res.status != 200 or not res.body:
+            err = res.error or f'HTTP {res.status}'
+            break
+        try:
+            data = json.loads(res.body)
+        except Exception as e:
+            err = f'{type(e).__name__}: {e}'
+            break
+        item = (data.get('items') or [{}])[0]
+        if total is None:
+            total = item.get('TotalJobsCount')
+        page = item.get('requisitionList') or []
+        for r in page:
+            rid = str(r.get('Id'))
+            ids[rid] = r.get('Title') or ''
+            end[rid] = (r.get('PostingEndDate') or '')[:10] or None
+        if len(page) < 200:
+            ended_short = True
+            break
+        off += 200
+    out = {'ids': ids, 'end': end, 'total': total, 'error': err,
+           'complete': bool(not err and ended_short)}
+    with _ORACLE_LOCK:
+        _ORACLE_CACHE[key] = out
+    return out
+
+
+def oracle_ce_verdict(rec):
+    """A verdict from the board's own requisition list, or None if this URL is not one."""
+    m = ORACLE_CE_URL.match(rec.get('url') or '')
+    if not m:
+        return None
+    L = oracle_ce_list(m.group('host').lower(), m.group('site'))
+    rid = m.group('id')
+    if L['error']:
+        # The adapter failed. That is a checker error: no strikes, no removals.
+        return Verdict(UNKNOWN, 'adapter_error', None, rec['url'],
+                       f'Oracle requisition list: {L["error"]}')
+    if not L['complete']:
+        # A list that did not end cannot prove an absence.
+        return Verdict(UNKNOWN, 'adapter_incomplete', None, rec['url'],
+                       f'list read {len(L["ids"])} ids of {L["total"]} and did not end')
+    if rid not in L['ids']:
+        return Verdict(DEAD, 'source_delisted', None, rec['url'],
+                       "absent from the board's own requisition list")
+    ends = L['end'].get(rid)
+    today = datetime.date.today().isoformat()
+    if ends and ends < today:
+        return Verdict(DEAD, 'source_closed', None, rec['url'],
+                       f'board posting end date {ends}')
+    return Verdict(ALIVE, 'source_listed', None, rec['url'],
+                   "listed on the board's requisition list" + (f', ends {ends}' if ends else ''))
+
+
 def adapter_verdict(rec):
     """A verdict from the source's own list, or None when no adapter owns this host."""
     host = host_of(rec['url'])
+    ov = oracle_ce_verdict(rec)
+    if ov is not None:
+        return ov
     if host in SPA_HOSTS and 'mycareersfuture' in host:
         data = mcf_open_set()
         if data['error']:
@@ -822,6 +927,9 @@ def check_record(feed, rec):
         av = adapter_verdict(rec)
         if av is not None:
             return av
+        if host_of(rec['url']) in UNVERIFIABLE_HOSTS:
+            return Verdict(UNVERIFIABLE, 'unparseable_by_fetch', None, rec['url'],
+                           'host answers with an app shell and no adapter covers it')
         res = fetch(rec['url'])
         v = classify(feed, rec, res)
         if v.kind == ALIVE and res.body:
@@ -865,6 +973,24 @@ def collect(feed, jobs_file=None):
 
 def key_of(rec):
     return f"{rec['feed']}:{rec['id']}"
+
+
+def parked_row(rec, st, today):
+    """Is this row already known to be unreadable by fetch, on a host with no adapter?
+
+    Re-reading it every pass spends the budget on a question the page cannot answer and leaves
+    the result inside "unknown", where it reads like work in progress. Set aside by name and
+    counted on its own line; re-tried after UNVERIFIABLE_RETEST_DAYS in case the host changes.
+    """
+    e = (st.get('records') or {}).get(key_of(rec)) or {}
+    if e.get('verdict') != UNVERIFIABLE or e.get('url') != rec.get('url'):
+        return False
+    try:
+        return (datetime.date.fromisoformat(today)
+                - datetime.date.fromisoformat(e.get('last_check') or '')).days \
+            < UNVERIFIABLE_RETEST_DAYS
+    except Exception:
+        return False
 
 
 def ordered(recs, st, today):
@@ -994,12 +1120,17 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
     if only_strikes:
         # The second reading a strike needs: only the records already carrying one.
         todo = [r for r in todo if int((st['records'].get(key_of(r)) or {}).get('strikes') or 0)]
+
+    parked = [r for r in todo if parked_row(r, st, today)]
+    if parked:
+        todo = [r for r in todo if not parked_row(r, st, today)]
     summary = {'checked': 0, 'alive': 0, 'dead': 0, 'removed': 0, 'flagged': 0,
-               'unknown': 0, 'strikes': 0, 'unchecked': 0, 'by_feed': {}, 'errors': 0,
+               'unknown': 0, 'unverifiable': 0, 'unverifiable_skipped': len(parked),
+               'strikes': 0, 'unchecked': 0, 'by_feed': {}, 'errors': 0,
                'removals': [], 'flags': [], 'confirmed_alive': 0}
     for f in feeds:
         summary['by_feed'][f] = {'checked': 0, 'alive': 0, 'dead': 0, 'removed': 0,
-                                 'flagged': 0, 'unknown': 0}
+                                 'flagged': 0, 'unknown': 0, 'unverifiable': 0}
     t0 = time.time()
     results = []
     # A host that answers 429 is throttling us, not closing its posts. Once one 429 comes back
@@ -1153,6 +1284,15 @@ def sweep(feeds, budget=900.0, jobs_file=None, dry_run=False, force=False,
                 prune_jobs_files([k])
             else:
                 prune_static_feed(rec['feed'], [k])
+        elif v.kind == UNVERIFIABLE:
+            # The host answers with an app shell and no adapter covers it. Nothing here is a
+            # reading and nothing here is evidence a vacancy closed: no strike, no reset, and a
+            # state of its own so the count is visible instead of hiding inside "unknown".
+            e['unverifiable_since'] = e.get('unverifiable_since') or today
+            e.pop('unknown_since', None)
+            summary['unverifiable'] += 1
+            bf['unverifiable'] += 1
+            st['records'][k] = e
         else:
             # UNKNOWN: the checker could not read the page. No strike, no reset, no
             # removal. This is the branch that keeps a WAF block from deleting a course.
@@ -1248,8 +1388,9 @@ def print_report():
               f"{rep.get('budget')}s, feeds {','.join(rep.get('feeds') or [])})")
         print(f"checked {rep['checked']} | alive {rep['alive']} | dead {rep['dead']} | "
               f"removed {rep['removed']} | flagged {rep['flagged']} | unknown "
-              f"{rep['unknown']} | first-strike {rep['strikes']} | not reached "
-              f"{rep['unchecked']}")
+              f"{rep['unknown']} | unverifiable {rep.get('unverifiable', 0)} "
+              f"(+{rep.get('unverifiable_skipped', 0)} set aside) | first-strike "
+              f"{rep['strikes']} | not reached {rep['unchecked']}")
         for f, b in (rep.get('by_feed') or {}).items():
             print(f"  {f:12s} checked {b['checked']:5d} alive {b['alive']:5d} "
                   f"dead {b['dead']:4d} removed {b['removed']:4d} "

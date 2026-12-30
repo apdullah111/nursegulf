@@ -2234,7 +2234,9 @@ def liveness(budget=None,workers=10):
     except Exception: pass
     s=lh.sweep(['jobs'],budget=float(budget or os.environ.get('LIVE_BUDGET','1800')),jobs_file=jf)
     print(f"liveness: checked {s['checked']} dead {s['dead']} removed {s['removed']} "
-          f"flagged {s['flagged']} unknown {s['unknown']} not_reached {s['unchecked']} "
+          f"flagged {s['flagged']} unknown {s['unknown']} "
+          f"unverifiable {s.get('unverifiable',0)} set_aside {s.get('unverifiable_skipped',0)} "
+          f"not_reached {s['unchecked']} "
           f"coverage {s['checked']}/{_total}",file=sys.stderr)
     return lh.state()['records']
 

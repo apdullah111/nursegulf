@@ -517,5 +517,66 @@ class TestPoliteness(Base):
         self.assertEqual((v.kind, v.reason), ('unknown', 'robots_disallowed'))
 
 
+class TestUnverifiable(Base):
+    """A host that answers with an app shell must not hide inside "unknown" forever.
+
+    Measured 2026-12-30: 83 of 83 re-reads of the Oracle Cloud job boards came back 200 and
+    unreadable, and 583 served rows sat on six of those hosts. Two behaviours are proved here:
+    a row on such a host gets its own state, and it is set aside instead of re-read every pass.
+    """
+
+    def test_shell_host_is_its_own_state(self):
+        Handler.routes = {'/jobs/1': (200, page(''))}
+        rec = {'feed': 'jobs', 'id': '1', 'title': 'Staff Nurse',
+               'url': self.base + '/jobs/1', 'raw': {}}
+        old_hosts, old_adapter = self.lh.UNVERIFIABLE_HOSTS, self.lh.adapter_verdict
+        self.lh.UNVERIFIABLE_HOSTS = {self.lh.host_of(self.base)}
+        self.lh.adapter_verdict = lambda r: None
+        try:
+            v = self.lh.check_record('jobs', rec)
+        finally:
+            self.lh.UNVERIFIABLE_HOSTS, self.lh.adapter_verdict = old_hosts, old_adapter
+        self.assertEqual((v.kind, v.reason), ('unverifiable', 'unparseable_by_fetch'))
+
+    def test_parked_row_is_set_aside_then_retried(self):
+        rec = {'feed': 'jobs', 'id': '1', 'url': 'https://x/job/1'}
+        today = '2026-12-30'
+        st = {'records': {'jobs:1': {'url': rec['url'], 'verdict': 'unverifiable',
+                                     'last_check': today}}}
+        self.assertTrue(self.lh.parked_row(rec, st, today))
+        old = {'records': {'jobs:1': {'url': rec['url'], 'verdict': 'unverifiable',
+                                      'last_check': '2026-12-01'}}}
+        self.assertFalse(self.lh.parked_row(rec, old, today),
+                         'a row unreadable for longer than the retest window must be tried again')
+        moved = {'records': {'jobs:1': {'url': 'https://x/job/2',
+                                        'verdict': 'unverifiable', 'last_check': today}}}
+        self.assertFalse(self.lh.parked_row(rec, moved, today),
+                         'a record whose url changed has not been read at the new url')
+
+    def _verdict(self, listed, ends=None, complete=True, error=None):
+        old = self.lh.oracle_ce_list
+        self.lh.oracle_ce_list = lambda host, site: {
+            'ids': listed, 'end': ends or {}, 'total': len(listed),
+            'complete': complete, 'error': error}
+        try:
+            rec = {'feed': 'jobs', 'id': '398568', 'title': 'Registered Nurse',
+                   'url': 'https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com'
+                          '/hcmUI/CandidateExperience/en/sites/CX_1/job/398568', 'raw': {}}
+            return self.lh.adapter_verdict(rec)
+        finally:
+            self.lh.oracle_ce_list = old
+
+    def test_record_adapter_reads_the_board_list(self):
+        self.assertEqual(self._verdict({'398568': 'RN'}).kind, 'alive')
+        self.assertEqual(self._verdict({}).reason, 'source_delisted')
+        self.assertEqual(self._verdict({'398568': 'RN'}, ends={'398568': '2026-12-01'}).reason,
+                         'source_closed')
+        v = self._verdict({'398568': 'RN'}, complete=False)
+        self.assertEqual((v.kind, v.reason), ('unknown', 'adapter_incomplete'),
+                         'a list that did not end cannot prove an absence')
+        v = self._verdict({}, error='HTTP 503')
+        self.assertEqual((v.kind, v.reason), ('unknown', 'adapter_error'))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
