@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-29T14:38:23.203385Z",
+ "built_at": "2026-12-30T01:42:38.325894Z",
  "vocabulary_version": 1,
  "min_sample": 15,
  "countries": {
@@ -172,23 +172,23 @@
      }
     }
    },
-   "built_at": "2026-12-29T14:38:23.203385Z"
+   "built_at": "2026-12-30T01:42:38.325894Z"
   },
   "GB": {
-   "total": 140,
-   "described": 140,
+   "total": 145,
+   "described": 143,
    "source": "advert pages on the employers' own boards",
    "items": {
-    "reg_nmc_uk": 127,
+    "reg_nmc_uk": 130,
+    "soft_shift": 57,
+    "cert_iv": 35,
+    "sk_wound": 28,
+    "cert_infection": 11,
     "cl_theatre": 18,
-    "soft_shift": 55,
-    "cert_iv": 32,
     "sk_medication": 38,
     "cl_oncology": 16,
-    "sk_wound": 25,
     "sk_triage": 16,
     "sk_emr": 1,
-    "cert_infection": 10,
     "cert_ils": 2,
     "cl_ortho": 3,
     "edu_bsn": 1,
@@ -201,11 +201,30 @@
    },
    "years": {
     "1": 2,
-    "2": 5,
+    "2": 6,
     "3": 1,
-    "unstated": 132
+    "unstated": 134
    },
    "specialties": {
+    "general": {
+     "total": 103,
+     "items": {
+      "reg_nmc_uk": 94,
+      "soft_shift": 40,
+      "cert_iv": 28,
+      "sk_wound": 27,
+      "cert_infection": 10,
+      "sk_medication": 26,
+      "sk_triage": 10,
+      "sk_emr": 1,
+      "cert_ils": 2,
+      "edu_bsn": 1,
+      "cert_acls": 2,
+      "edu_masters": 2,
+      "edu_postbasic": 2,
+      "sk_ventilator": 2
+     }
+    },
     "theatre": {
      "total": 18,
      "items": {
@@ -213,25 +232,6 @@
       "cl_theatre": 18,
       "soft_shift": 12,
       "cl_ortho": 3
-     }
-    },
-    "general": {
-     "total": 100,
-     "items": {
-      "reg_nmc_uk": 91,
-      "soft_shift": 38,
-      "sk_medication": 26,
-      "cert_iv": 25,
-      "sk_wound": 24,
-      "sk_triage": 10,
-      "sk_emr": 1,
-      "cert_infection": 9,
-      "cert_ils": 2,
-      "edu_bsn": 1,
-      "cert_acls": 2,
-      "edu_masters": 2,
-      "edu_postbasic": 2,
-      "sk_ventilator": 2
      }
     },
     "primary": {
@@ -272,10 +272,10 @@
      }
     }
    },
-   "built_at": "2026-12-29T14:39:32.305376Z"
+   "built_at": "2026-12-30T01:43:56.108151Z"
   },
   "SA": {
-   "total": 20,
+   "total": 21,
    "described": 17,
    "source": "advert pages on the employers' own boards; 13 of 27 read earlier and not re-read in this build",
    "items": {
@@ -326,7 +326,7 @@
      }
     }
    },
-   "built_at": "2026-12-29T14:39:57.080799Z"
+   "built_at": "2026-12-30T01:44:30.147713Z"
   }
  }
 }
