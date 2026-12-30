@@ -1750,7 +1750,16 @@ node "$SRC_TREE/scripts/check-publish-inputs.mjs" --tree "$SRC_TREE" --main "$IN
 INPUTS_RC=$?
 git -C "$SRC_TREE" update-ref -d "$INPUTS_RUN" 2>/dev/null || true
 if [ "$INPUTS_RC" -ne 0 ]; then
-  echo "STOPPED: the inputs this build derived from have moved on main since the build started (exit $INPUTS_RC). Rebuild from the current source and publish again. Nothing committed, nothing pushed." >&2
+  echo "STOPPED: the inputs this build derived from have moved on main since the build started (exit $INPUTS_RC). Rebuild from the current source and publish again." >&2
+  # WHICH PHASE STOPPED DECIDES WHETHER ANYTHING IS ALREADY ON MAIN. This gate runs inside push_main,
+  # which is called for the assets phase first and the pages phase after it. On 30 December the pages
+  # phase stopped here and the message said "nothing committed, nothing pushed" - while main already
+  # carried this run's assets commit (2714469017f) and github.io's build-id named a bundle its pages did
+  # not load. A stop message that is wrong about that sends the next person looking in the wrong place.
+  case "$what" in
+    assets) echo "         Nothing has been pushed: this was the assets phase, the first one." >&2 ;;
+    *)      echo "         THE ASSETS PHASE OF THIS RUN MAY ALREADY BE ON MAIN: this is the $what phase, which runs after it. Read main's newest commit before rebuilding." >&2 ;;
+  esac
   exit 10
 fi
 
