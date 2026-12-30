@@ -1717,7 +1717,13 @@ if [ ! -f "$SRC_TREE/scripts/check-publish-inputs.mjs" ]; then
 fi
 INPUTS_MAIN=refs/remotes/pubcheck/main
 git -C "$TREE" rev-parse --verify -q "$INPUTS_MAIN" >/dev/null 2>&1 || INPUTS_MAIN=origin/main
-node "$SRC_TREE/scripts/check-publish-inputs.mjs" --tree "$TREE" --main "$INPUTS_MAIN"
+# THE TREE IS THE ONE THE BUILD READ, NOT THE DEPLOY TREE (30 December 2026). --tree was "$TREE" here,
+# and the deploy tree's copies of these inputs are refreshed from main during the publish itself, so both
+# sides of the comparison were main-now: the build's own copy was on neither side. On 30 December a jobs
+# sweep landed at 01:54:43Z between the two halves of a publish, this gate printed "ok ... this tree is
+# still the snapshot the build read", and the hosts ended up stating 2,825 and 2,824 postings on /cv/.
+# $SRC_TREE is the tree the build ran in and its copies are not touched after the build.
+node "$SRC_TREE/scripts/check-publish-inputs.mjs" --tree "$SRC_TREE" --main "$INPUTS_MAIN"
 INPUTS_RC=$?
 if [ "$INPUTS_RC" -ne 0 ]; then
   echo "STOPPED: the inputs this build derived from have moved on main since the build started (exit $INPUTS_RC). Rebuild from the current source and publish again. Nothing committed, nothing pushed." >&2

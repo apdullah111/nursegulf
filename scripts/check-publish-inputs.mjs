@@ -10,6 +10,14 @@
 // bank/index.json declaring 1,663 gulf items while that bundle held 1,657. A candidate saw a count six
 // higher than the bank could serve.
 //
+// 30 DECEMBER 2026: THE TREE THIS COMPARES MUST BE THE ONE THE BUILD READ. The publisher ran it with
+// --tree $TREE (the deploy tree), whose copies of these files are refreshed from main during the publish
+// itself - so both sides were main-now, the build tree's older copy was on neither side, and a jobs
+// sweep that landed at 01:54:43Z between two builds went through as "ok ... this tree is still the
+// snapshot the build read" while the two hosts ended up stating 2,825 and 2,824 postings. It is now run
+// with --tree $SRC_TREE. A caller that points this at a tree the build did not read gets a comparison
+// against the wrong thing, which is why the flag is named in that comment and not just in the caller.
+//
 // The deeper cause is the one the whole night kept producing: a build is a snapshot of main, and the
 // collectors do not stop while it runs. The build carries main's collector files at its start and
 // derives served files from them; if main's copy moves after that, the tree holds a generation that
@@ -45,6 +53,14 @@ const INPUTS = [
   // "nothing moved".
   { tree: ['public/cv/req-*.json', 'cv/req-*.json'], main: 'cv/req-*.json' },
   { tree: ['jobs/index.json', 'public/jobs/index.json'], main: 'jobs/index.json' },
+  // THE THREE FEEDS THE DAILY REFRESH WRITES, added 30 December 2026. They were outside this list
+  // while the /cv/ page's own sentence ("N postings across 17 countries") is derived from the jobs
+  // feed, and a refresh landing between two builds left the two hosts stating different numbers. The
+  // jobs feed was already listed; these are the three a refresh actually moves, so a sweep that lands
+  // mid-build now refuses instead of shipping a page one sweep behind.
+  { tree: ['courses/index.json', 'public/courses/index.json'], main: 'courses/index.json' },
+  { tree: ['events/index.json', 'public/events/index.json'], main: 'events/index.json' },
+  { tree: ['scholarships/index.json', 'public/scholarships/index.json'], main: 'scholarships/index.json' },
 ];
 
 function gitShow(ref, p, cwd) {
@@ -172,6 +188,33 @@ function selfTest() {
   treeWrite('public/cv/req-NEW.json', '{"n":9}\n');
   const fresh = check({ tree: repo, main: 'main-one' });
   check_('an input main does not carry yet is a note, not a refusal', fresh.bad === 0 && fresh.lines.some((l) => l.includes('not on main-one')), fresh.lines.join(' | '));
+
+  /* 30 DECEMBER 2026: THE TREE CHOICE IS THE WHOLE GATE. Tonight the publisher pointed this at the
+     deploy tree, whose copies are refreshed from main during the publish, so both sides were main-now
+     and the build tree's older copy - the bytes the build actually read - was on neither side. This
+     case pins that down: the SAME ref, two trees, one generation apart. The deploy tree passes, the
+     build tree refuses. If a caller ever points --tree back at the deploy tree, this is the case that
+     says what it lost. */
+  {
+    /* Inside the repository, because gitShow runs `git -C <tree> show` and a fixture tree outside a
+       repository cannot answer a ref at all - which would make both sides fail and prove nothing. */
+    const buildTree = path.join(repo, 'buildtree');
+    const deployTree = path.join(repo, 'deploytree');
+    /* buildTree holds the bytes the build read (main-one); deployTree holds what a publish refreshes
+       into the deploy tree (main-two). main-two changed only cv/req-AE.json in the fixture above, so
+       jobs/index.json is the same on both generations and the case turns on the cv record. */
+    const writeTree = (t, cvBody, jobsBody) => {
+      fs.mkdirSync(path.join(t, 'cv'), { recursive: true });
+      fs.mkdirSync(path.join(t, 'jobs'), { recursive: true });
+      fs.writeFileSync(path.join(t, 'cv/req-AE.json'), cvBody);
+      fs.writeFileSync(path.join(t, 'jobs/index.json'), jobsBody);
+    };
+    writeTree(buildTree, '{"n":1}\n', '{"n":1}\n');
+    writeTree(deployTree, '{"n":2}\n', '{"n":1}\n');
+    const freshTree = check({ tree: deployTree, main: 'main-two' });
+    const staleTree = check({ tree: buildTree, main: 'main-two' });
+    check_('a deploy tree refreshed from main passes while the build tree refuses', freshTree.bad === 0 && staleTree.bad > 0 && staleTree.lines.some((l) => l.includes('MOVED cv/req-AE.json')), '');
+  }
 
   fs.rmSync(dir, { recursive: true, force: true });
   for (const l of out) console.log(` ${l}`);
