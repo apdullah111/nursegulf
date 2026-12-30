@@ -350,7 +350,7 @@
       "paths": [
         "scripts/publish-lock-hold.sh"
       ],
-      "sha256": "8f294818b96f149cb49452d8e4fd81ea681c4c44014d09466c86de43702942a0",
+      "sha256": "4834f98f035621b0686b458d00a3092942c5b1985024f5885469fe80f1462e8c",
       "authoritative": "source",
       "authoritative_why": "scripts/ is where the file lives and where the live cache installs it from; the copy that EXECUTES is main's, because discovery, documents-recheck, forms-recheck and feeds-refresh all check out ref: main. It is pinned because those four workflows call it in front of every commit that pushes to main (29 December 2026), so a drift between the two copies would change how the floors wait for a publish without any workflow file changing. The sha moved on 30 December 2026: the publish lock staleness bound became the helper's single default (1800s) and the callers stopped passing --max-age, so both copies carry these bytes from the guarded carry onward."
     }

@@ -34,7 +34,13 @@ lock_file=/tmp/nursegulf-publish.lock
 lock_remote=""
 lock_refname=""
 max_wait=180      # seconds the carry will wait before going anyway
-max_age=720       # a lock older than this is stale: nobody is holding it
+max_age=1800      # a lock older than this is stale: nobody is holding it
+# THE NUMBER LIVES HERE, ONCE (30 December 2026, main). It was 720, and five dispatch scripts and
+# eight workflow steps each passed their own copy of it, so the bound was written in nine places and
+# a publish running longer than 720s read as abandoned to every floor waiting on it. 1800 is three
+# times the slowest publish measured that day (630s: lock 11:22:21 to PUBLISH COMPLETE 11:31:52) and
+# still short enough that a lock nobody holds reads stale within half an hour. Callers no longer pass
+# --max-age: change the bound here and every floor and workflow takes it.
 data_age=""
 data_bound=""
 record=""
