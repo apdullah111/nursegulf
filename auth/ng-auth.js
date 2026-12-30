@@ -86,6 +86,17 @@
   var phase = 'unknown';
   var progressReady = false;
   var progressState = 'idle';   /* idle | loading | ready | failed */
+  /* A save that has not landed. The answers are on this device and not on the account, which is
+     the same thing a failed read means, so the page says it the same way instead of the console
+     being the only witness. Cleared when a save lands, or when the connection returns and the
+     held save goes up. */
+  var saveFailed = false;
+  var pendingSave = false;
+  var saveRetryTimer = null;
+  /* Which half of the progress path owns the 'failed' state on screen. A save that lands must not
+     clear a failed READ: the account's copy still has not been read, and 'ready' would claim it
+     had. */
+  var failedSource = '';
 
   function announce() {
     try { window.dispatchEvent(new Event('ng:auth')); } catch (e) { /* no window yet */ }
@@ -97,6 +108,7 @@
   }
 
   function setProgressState(next) {
+    if (next === 'ready') failedSource = '';
     progressState = next;
     progressReady = next === 'ready';
     announce();
@@ -1312,6 +1324,7 @@
     state.session = null; state.profile = null; state.verified = false;
     forgetAccess();
     progressReady = false; progressState = 'idle';
+    saveFailed = false; pendingSave = false; failedSource = '';
     setPhase('out');
     renderChip();
     paintAllowance();
@@ -1435,6 +1448,51 @@
     return out;
   }
 
+  /* A write the server refuses as unauthenticated is the one honest signal that the session in
+     this browser is dead - signed out somewhere else, or its token revoked. Nothing else is
+     allowed to end a session: a request that gets no answer at all is a network problem, and an
+     offline reader keeps the session they have. */
+  function isAuthFailure(err) {
+    if (!err) return false;
+    var status = err.status || err.statusCode || 0;
+    if (status === 401) return true;
+    return /jwt|token|unauthor|expired/i.test(String(err.message || err.code || ''));
+  }
+
+  var rechecking = false;
+  async function recheckSession() {
+    if (rechecking) return;
+    rechecking = true;
+    try {
+      /* getUser asks the server, which is the point: getSession would answer out of storage and
+         tell us what we already believe. */
+      var res = await client.auth.getUser();
+      var err = res && res.error;
+      if (!err) return;                       /* the server still knows this session */
+      var status = err.status || err.statusCode || 0;
+      /* No status is no answer: a fetch that never reached the server says nothing about the
+         token, so an offline reader is left signed in with the save held. */
+      if (!status) return;
+      if (status === 401 || isAuthFailure(err)) endDeadSession();
+    } catch (e) {
+      /* offline or blocked: not a verdict, keep the session */
+    } finally { rechecking = false; }
+  }
+
+  /* The session the server has already rejected. Ending it locally rather than by signOut():
+     a signOut posts to the server, and a request that just failed is not one to send again. */
+  async function endDeadSession() {
+    try { await client.auth.signOut({ scope: 'local' }); } catch (e) { /* storage blocked */ }
+    state.session = null; state.profile = null; state.verified = false;
+    forgetAccess();
+    progressReady = false; progressState = 'idle';
+    saveFailed = false; pendingSave = false; failedSource = '';
+    setPhase('out');
+    renderChip();
+    paintAllowance();
+    toast('Your sign-in has expired. Sign in again and your answers go with you.');
+  }
+
   async function pushProgress(attempt) {
     if (!state.session || !state.verified) return;
     var uid = state.session.user.id;
@@ -1463,10 +1521,28 @@
     }, { onConflict: 'user_id' });
     if (res.error) {
       if (window.console) console.warn('[NurseGulf] progress save failed', res.error.message);
+      /* The answers are on this device and not on the account yet. That is what a failed read
+         means too, and the screens already label it that way, so the same state is set here:
+         a reader whose saves are failing is told, not left with a console line. */
+      saveFailed = true;
+      pendingSave = true;
+      if (!failedSource) failedSource = 'save';
+      setProgressState('failed');
+      /* A refused token is not retried: asking again with the same dead session only writes
+         the same failure. Ask the server who we are instead, and let that answer decide. */
+      if (isAuthFailure(res.error)) { recheckSession(); return; }
       /* One retry: an answer that failed to save on a bad moment is still an
-         answer the person believes was saved. */
-      if ((attempt || 0) < 1) setTimeout(function () { pushProgress((attempt || 0) + 1); }, 4000);
+         answer the person believes was saved. The held save is not dropped when the retry
+         misses - the connection coming back takes it up (see the online listener below). */
+      if (saveRetryTimer) clearTimeout(saveRetryTimer);
+      if ((attempt || 0) < 1) saveRetryTimer = setTimeout(function () { saveRetryTimer = null; pushProgress((attempt || 0) + 1); }, 4000);
       return;
+    }
+    pendingSave = false;
+    if (saveRetryTimer) { clearTimeout(saveRetryTimer); saveRetryTimer = null; }
+    if (saveFailed) {
+      saveFailed = false;
+      if (failedSource === 'save') { failedSource = ''; setProgressState('ready'); }
     }
     cloudSnapshot = data;
     writeOwner(uid);
@@ -1499,6 +1575,7 @@
       if (window.console) console.warn('[NurseGulf] progress read failed', res.error.message);
       /* The account could not be read. This device's copy still works, and the
          analytics screen keeps saying so rather than labelling it the account's. */
+      failedSource = 'read';
       setProgressState('failed');
       return false;
     }
@@ -1529,6 +1606,7 @@
     writeStoreQuietly(merged);
     writeOwner(uid);
     await pushProgress();
+    if (failedSource === 'read') failedSource = '';
     setProgressState('ready');
     return before !== after;
   }
@@ -1575,6 +1653,9 @@
     if (document.visibilityState === 'hidden') flushPush();
   });
   window.addEventListener('pagehide', flushPush);
+  /* A save held from a dead connection goes up when the connection comes back, without the
+     reader redoing the answer. One timer and a drop is how an answer disappeared. */
+  window.addEventListener('online', function () { if (pendingSave) pushProgress(); });
 
   /* ------------------------------------------------------------ interaction gate */
 
