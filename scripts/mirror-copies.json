@@ -120,7 +120,7 @@
       "paths": [
         "scripts/dispatch-documents-floor.sh"
       ],
-      "sha256": "054c112234b94faf7730c6f5c35c3d589a9b4db53ab5aa7ed388ea3cb9f0c7a9",
+      "sha256": "599be30de8630a9fe3da722a13948799c799646c904d6cd268f215e0681e1ab4",
       "authoritative": "source",
       "authoritative_why": "Flipped to source on 28 December 2026, with the publisher's guarded carry. Until today the publish did not carry scripts/ at all, so main was the only writer of this file and the pin recorded that. The publisher now carries it from source on every publish and REFUSES to replace a main copy that has moved since the last carry, so source is the side that moves and main follows by a recorded route rather than by hand. The sha does not change with the flip: both copies hold these bytes today. The sha moved on 30 December 2026: the publish lock staleness bound became the helper's single default (1800s) and the callers stopped passing --max-age, so both copies carry these bytes from the guarded carry onward."
     },
@@ -270,7 +270,7 @@
       "paths": [
         "scripts/dispatch-forms-floor.sh"
       ],
-      "sha256": "799c73d5ab48ae36e786667e9971872b750c85026d7af22771e8df468063b363",
+      "sha256": "621fc75bc3ab3c590f9ea5ab78f068ce6b46cfa9f37a37b394a4a1d19dcccd77",
       "authoritative": "source",
       "authoritative_why": "Flipped to source on 28 December 2026, with the publisher's guarded carry. The derived set still names this file - floors.yml runs it from main's checkout - but the direction of travel is now source to main by the publisher's carry, which keeps a record of the bytes it last wrote and refuses to replace a main copy that has moved away from it. A main-side edit is refused and reported, not silently reverted. The sha does not change with the flip: both copies hold these bytes today. The sha moved on 30 December 2026: the publish lock staleness bound became the helper's single default (1800s) and the callers stopped passing --max-age, so both copies carry these bytes from the guarded carry onward."
     },

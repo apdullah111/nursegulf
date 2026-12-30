@@ -87,12 +87,22 @@ for attempt in 1 2 3; do
     bash "$(dirname "$0")/publish-lock-hold.sh" \
       --lock-file "${PUBLISH_LOCK:-/tmp/nursegulf-publish.lock}" \
       --lock-ref "${PUBLISH_LOCK_REMOTE:-git@github.com:apdullah111/nursegulf.git}" "${PUBLISH_LOCK_REF:-refs/locks/publish}" \
+      --max-wait "${HOLD_MAX_WAIT:-180}" --max-age "${HOLD_MAX_AGE:-720}" \
       ${HOLD_DATA_AGE:+--data-age "$HOLD_DATA_AGE"} ${HOLD_DATA_BOUND:+--data-bound "$HOLD_DATA_BOUND"} \
       --record "${HOLD_RECORD:-/tmp/floor-publish-hold.json}" || true
   fi
-  if git push -q "$REMOTE" HEAD:main; then break; fi
-  echo "push rejected (attempt $attempt), rebasing on main"
-  git fetch -q origin main && git rebase -q origin/main || { echo "FAIL rebase after rejection"; exit 1; }
+  # Same rule as the four floors with a push_main(): a lost race is retried, a divergence is not
+  # pushed (31 December 2026, main).
+  if git merge-base --is-ancestor origin/main HEAD; then
+    if git push -q "$REMOTE" HEAD:main; then break; fi
+    echo "push rejected (attempt $attempt): main moved under this run, which is the race this retries"
+  else
+    echo "FAIL origin/main is not an ancestor of HEAD, so this is a divergence and not a lost race; refusing to push it"
+    exit 1
+  fi
+  sleep $(( attempt * 5 ))
+  git fetch -q origin main || { echo "FAIL fetch after rejection"; exit 1; }
+  git rebase -q --autostash origin/main || { git rebase --abort 2>/dev/null; echo "FAIL rebase after rejection conflicted; aborted it rather than leaving the tree mid-rebase - every later fire will refuse until someone rebases it"; exit 1; }
   [ "$attempt" = "3" ] && { echo "FAIL push after 3 attempts"; exit 1; }
 done
 echo "dispatched: $line"

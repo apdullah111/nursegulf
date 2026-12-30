@@ -180,20 +180,34 @@ push_main() {
     bash "$HOLD_HELPER" \
       --lock-file "${PUBLISH_LOCK:-/tmp/nursegulf-publish.lock}" \
       --lock-ref "${PUBLISH_LOCK_REMOTE:-git@github.com:apdullah111/nursegulf.git}" "${PUBLISH_LOCK_REF:-refs/locks/publish}" \
+      --max-wait "${HOLD_MAX_WAIT:-180}" --max-age "${HOLD_MAX_AGE:-720}" \
       --data-age "${HOLD_DATA_AGE:-$(( ${age_min:-0} * 60 ))}" --data-bound "${HOLD_DATA_BOUND:-$(( ${WINDOW_MIN:-300} * 60 ))}" \
       --record "${HOLD_RECORD:-/tmp/floor-publish-hold.json}" || true
   else
     echo "WARN publish-lock-hold.sh not found in $(dirname "$0") or ${REPO:-<no REPO>}/scripts - pushing without waiting out a publish" >&2
   fi
-    if git push -q "$REMOTE" HEAD:main; then return 0; fi
-    echo "push rejected (attempt $attempt), rebasing on main"
+    # THE RETRY IS FOR A LOST RACE, NEVER FOR A DIRTY TREE (31 December 2026, main). Three attempts
+    # were already here and they did not save the two fires this failed, because the loop rebased
+    # WITHOUT --autostash and gave up when that conflicted - leaving the tree ahead of an older main
+    # with main moved on, which is a divergence the pre-run guard then refused at the top of every
+    # later fire, so no later fire could reach this loop to fix it. Two changes, both narrow: the
+    # ancestry check below is the guard's own refusal, moved to the one place where it can still be
+    # acted on, and the rebase now autostashes so an uncommitted write cannot make it fail.
+    if git merge-base --is-ancestor origin/main HEAD; then
+      if git push -q "$REMOTE" HEAD:main; then return 0; fi
+      echo "push rejected (attempt $attempt): main moved under this run, which is the race this retries"
+    else
+      echo "FAIL origin/main is not an ancestor of HEAD, so this is a divergence and not a lost race; refusing to push it"
+      return 1
+    fi
+    sleep $(( attempt * 5 ))
     git fetch -q origin main || return 1
     # A rebase that conflicts used to be left in place, and a tree mid-rebase makes every other
     # dispatch in this repository refuse with "does not rebase cleanly" - the publisher and the feeds
     # floor included. Abort it here so a failed floor push costs one stamp and not the deploy tree.
-    if ! git rebase -q origin/main; then
+    if ! git rebase -q --autostash origin/main; then
       git rebase --abort 2>/dev/null
-      echo "FAIL the rebase onto main conflicted; aborted it rather than leaving the tree mid-rebase"
+      echo "FAIL the rebase onto main conflicted; aborted it rather than leaving the tree mid-rebase - the tree is now ahead of an older main, so every later fire will refuse until someone rebases it, and this run's stamp is still in its commit"
       return 1
     fi
   done
