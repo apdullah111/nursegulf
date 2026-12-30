@@ -56,7 +56,7 @@
       "paths": [
         "package.json"
       ],
-      "sha256": "ed5220f1e10a15965514345a2cb705bb0127d1283592b81cf45837131a2edc75",
+      "sha256": "e7df4b0355074841458e9a2e1e3d1c334dde4d70d9b9d01e99f25bb06a45c43f",
       "authoritative": "source",
       "authoritative_why": "source is the tree CI builds and the tree the publish builds from; main is the served output tree and nothing runs its package.json, so main's copy is a stale description of a build that never happens."
     },
@@ -83,7 +83,7 @@
       "paths": [
         ".github/workflows/feeds-refresh.yml"
       ],
-      "sha256": "9f5919c5221a858764145f6249ef365a01398c68e2fdd366c4c680f8acbe3c62",
+      "sha256": "be4d9b9cc2c31725ae94ac1e740bcbaf82608fd9452d95ff1889445c86e17f23",
       "authoritative": "main",
       "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line. Re-pinned 20 December 2026 to the bytes both copies carry after the events and scholarships carry retry landed (main 58af99069, source b64b60ea2): the pin was not updated in that change, so build-and-smoke went red at 04:48:55Z on a byte comparison of two identical files and no publish since could find a green build. Re-pinned 24 December 2026 to the bytes both copies carry (main 373772aab, source bc0f06992): the cron phase moved so nothing sweeps between midnight and the 03:00 Cairo refresh, and each job gained a daily-delta step. The pin was not updated in that change and the gate caught it within the hour - which is the gate working, not a defect in it."
     },
@@ -92,7 +92,7 @@
       "paths": [
         ".github/workflows/forms-recheck.yml"
       ],
-      "sha256": "ddc2d0b36b03fa76f6f05b5db1a6c3abcb4d61a663c43ec26518333e2b7b075e",
+      "sha256": "93c8ae012d7adb3985a3b18056a3758a64b310d1f0a7f662aa11f416ab25e27d",
       "authoritative": "main",
       "authoritative_why": "Same rule as feeds-refresh: a schedule event runs main's copy, which carries the state-persistence fix (a clean sweep still commits the state, so the page cannot claim a date the job no longer means). Source mirrors it. Re-pinned 22 December 2026 when the carry began writing cf-root's root forms/manifest.json: build.py's stamp takes the manifest already in the tree before sweep.json, and the manifest was the one file the carry excluded, so the Cloudflare build re-rendered /forms/ at the last publish's date while a fresh sweep.json sat beside it - pages.dev read 07:48 UTC for five hours after the carry wrote 19:29. The root copy is build input and reaches no reader; public/forms/manifest.json is untouched. Re-pinned again the same evening when both rsyncs began excluding cache/: the carry had been publishing build.py's per-form etags and probe blobs to the primary host (456 files, 197.5 MB on cf-root; /forms/cache/probe.json answered 200) because the forms carry never had the exclude documents' carry has. Removing the copies already there is a separate change."
     },
@@ -344,6 +344,15 @@
       ],
       "intentional": true,
       "why": "MEANT to differ, and the difference is the one thing the two branches do not share: source's copy resolves its base through scripts/host-base.mjs, while cf-root's carries base '/' baked as a literal because that is the base Cloudflare serves it under. Every other line is the same program. Declared intentional 24 December 2026 - this is the file the five missing pins were about, and the honest entry for it is this one rather than a sha256 that would refuse one of the two builds."
+    },
+    {
+      "name": "the publish lock hold",
+      "paths": [
+        "scripts/publish-lock-hold.sh"
+      ],
+      "sha256": "cb8503e90d4863544c7fb7b4aee4c3f2e51d7b0f576f29a8f249abc324541b13",
+      "authoritative": "source",
+      "authoritative_why": "scripts/ is where the file lives and where the live cache installs it from; the copy that EXECUTES is main's, because discovery, documents-recheck, forms-recheck and feeds-refresh all check out ref: main. It is pinned because those four workflows call it in front of every commit that pushes to main (29 December 2026), so a drift between the two copies would change how the floors wait for a publish without any workflow file changing."
     }
   ]
 }
