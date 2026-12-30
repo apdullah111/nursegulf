@@ -86,6 +86,19 @@ function check({ tree, main }) {
   const lines = [];
   let moved = 0;
   let unknown = 0;
+  /* WHICH MAIN THIS IS. A ref name says nothing about the commit behind it, and on 30 December the
+     publisher read a ref that existed and was eight hours old: the gate then printed "main now holds"
+     about a commit main had already left, three times, and the sentence was untrue. The commit and its
+     date go on every line now, so a stale ref reads as a stale ref. */
+  let mainSha = '';
+  try { mainSha = execFileSync('git', ['-C', tree, 'rev-parse', '--verify', '-q', `${main}^{commit}`], { encoding: 'utf8' }).trim(); } catch (e) { mainSha = ''; }
+  if (!mainSha) {
+    return { bad: 1, lines: [`publish-inputs: FAIL cannot read ${main} as a commit in ${tree}, so what main holds cannot be answered`] };
+  }
+  const mainShort = mainSha.slice(0, 12);
+  let mainWhen = '';
+  try { mainWhen = execFileSync('git', ['-C', tree, 'log', '-1', '--format=%cI', mainSha], { encoding: 'utf8' }).trim(); } catch (e) { mainWhen = 'unknown date'; }
+  lines.push(`publish-inputs: comparing against ${main} = ${mainShort} (committed ${mainWhen})`);
   const paths = INPUTS.flatMap(({ tree: candidates, main: m }) => {
     for (const t of candidates) {
       const mainPathOf = (f) => {
@@ -120,7 +133,7 @@ function check({ tree, main }) {
     const a = sha(fs.readFileSync(mine));
     const b = sha(theirs.buf);
     if (a !== b) {
-      lines.push(`publish-inputs: MOVED ${p} - the build read ${a}, ${main} now holds ${b}`);
+      lines.push(`publish-inputs: MOVED ${p} - the build read ${a}, main ${mainShort} holds ${b}`);
       moved++;
     }
   }
@@ -130,7 +143,7 @@ function check({ tree, main }) {
     lines.push('  Rebuild from the current source and publish again. Nothing was committed and nothing was pushed.');
     return { bad: 1, lines };
   }
-  lines.push(`publish-inputs: ok ${paths.length} input(s) are the bytes ${main} holds - this tree is still the snapshot the build read`);
+  lines.push(`publish-inputs: ok ${paths.length} input(s) are the bytes main ${mainShort} (${mainWhen}) holds - this tree is still the snapshot the build read`);
   return { bad: 0, lines };
 }
 
