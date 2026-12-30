@@ -1,12 +1,28 @@
 {
  "job": "forms-floor",
- "phase": "evaluating",
- "started_at": "2026-12-30T15:13:09Z",
- "checked_at": "2026-12-30T15:13:09Z",
+ "phase": "decided",
+ "checked_at": "2026-12-30T15:13:12Z",
+ "last_success": "2026-12-30T15:13:12Z",
+ "collector_last_success": "2026-12-30T10:57:52Z",
  "decision": "stale-unattempted",
  "probe_note": "",
+ "blind": false,
+ "blind_reason": "",
  "age_minutes": 255,
  "cadence_minutes": 240,
- "last_success": null,
- "collector_last_success": "2026-12-30T10:57:52Z"
+ "retry_minutes": 30,
+ "runs_in_flight": "0",
+ "attempts_since_success": 0,
+ "last_attempt": {
+  "id": "",
+  "created_at": "",
+  "status": "",
+  "conclusion": "",
+  "age_minutes": 0,
+  "url": ""
+ },
+ "dispatched": true,
+ "started_by": "workflow_dispatch",
+ "run_id": "52778036547",
+ "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/52778036547"
 }
