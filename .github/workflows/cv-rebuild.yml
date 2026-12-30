@@ -231,7 +231,7 @@ jobs:
               print('  %-12s %s  %d postings, %d with items' % (name, stamp, n, items))
           EOF
           cat /tmp/msg.txt
-          bash scripts/publish-lock-hold.sh --lock-ref origin refs/locks/publish --max-wait 180 --max-age 720 --poll 10
+          bash scripts/publish-lock-hold.sh --lock-ref origin refs/locks/publish --max-wait 180 --poll 10
           git commit -F /tmp/msg.txt
           echo "changed=true" >> "$GITHUB_OUTPUT"
           # The site's own build writes cv/sets.json on every publish, so by the time a thirty-minute
