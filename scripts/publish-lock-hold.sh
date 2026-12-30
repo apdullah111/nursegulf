@@ -25,7 +25,7 @@
 # publish that dies without clearing it leaves a lock that goes stale on the same --max-age.
 #
 #   bash scripts/publish-lock-hold.sh --lock-file /tmp/nursegulf-publish.lock \
-#        --max-wait 180 --max-age 720 --data-age 900 --data-bound 300 --record /tmp/floor-hold.json
+#        --max-wait 180 --data-age 900 --data-bound 300 --record /tmp/floor-hold.json
 #
 # Exit 0 always: this is a wait, not a gate. A publish lock must never be able to stop a feed.
 set -u
@@ -45,7 +45,7 @@ while [ $# -gt 0 ]; do
     --lock-file) lock_file=${2:-}; shift 2;;
     --lock-ref)  lock_remote=${2:-}; lock_refname=${3:-}; shift 3;;
     --max-wait)  max_wait=${2:-180}; shift 2;;
-    --max-age)   max_age=${2:-720}; shift 2;;
+    --max-age)   max_age=${2:-1800}; shift 2;;
     --data-age)  data_age=${2:-}; shift 2;;
     --data-bound) data_bound=${2:-}; shift 2;;
     --record)    record=${2:-}; shift 2;;

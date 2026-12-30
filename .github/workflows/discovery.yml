@@ -104,7 +104,7 @@ jobs:
           echo "Nothing changed; the candidates file is identical to main's."
           exit 0
         fi
-        bash scripts/publish-lock-hold.sh --lock-ref origin refs/locks/publish --max-wait 180 --max-age 720 --poll 10
+        bash scripts/publish-lock-hold.sh --lock-ref origin refs/locks/publish --max-wait 180 --poll 10
         git commit -m "discovery: candidates for review, $(date -u +%Y-%m-%dT%H:%MZ)"
         for attempt in 1 2 3; do
           if git pull --rebase --autostash origin main && git push origin HEAD:main; then
