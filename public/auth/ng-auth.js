@@ -1448,6 +1448,51 @@
     return out;
   }
 
+  /* A write the server refuses as unauthenticated is the one honest signal that the session in
+     this browser is dead - signed out somewhere else, or its token revoked. Nothing else is
+     allowed to end a session: a request that gets no answer at all is a network problem, and an
+     offline reader keeps the session they have. */
+  function isAuthFailure(err) {
+    if (!err) return false;
+    var status = err.status || err.statusCode || 0;
+    if (status === 401) return true;
+    return /jwt|token|unauthor|expired/i.test(String(err.message || err.code || ''));
+  }
+
+  var rechecking = false;
+  async function recheckSession() {
+    if (rechecking) return;
+    rechecking = true;
+    try {
+      /* getUser asks the server, which is the point: getSession would answer out of storage and
+         tell us what we already believe. */
+      var res = await client.auth.getUser();
+      var err = res && res.error;
+      if (!err) return;                       /* the server still knows this session */
+      var status = err.status || err.statusCode || 0;
+      /* No status is no answer: a fetch that never reached the server says nothing about the
+         token, so an offline reader is left signed in with the save held. */
+      if (!status) return;
+      if (status === 401 || isAuthFailure(err)) endDeadSession();
+    } catch (e) {
+      /* offline or blocked: not a verdict, keep the session */
+    } finally { rechecking = false; }
+  }
+
+  /* The session the server has already rejected. Ending it locally rather than by signOut():
+     a signOut posts to the server, and a request that just failed is not one to send again. */
+  async function endDeadSession() {
+    try { await client.auth.signOut({ scope: 'local' }); } catch (e) { /* storage blocked */ }
+    state.session = null; state.profile = null; state.verified = false;
+    forgetAccess();
+    progressReady = false; progressState = 'idle';
+    saveFailed = false; pendingSave = false; failedSource = '';
+    setPhase('out');
+    renderChip();
+    paintAllowance();
+    toast('Your sign-in has expired. Sign in again and your answers go with you.');
+  }
+
   async function pushProgress(attempt) {
     if (!state.session || !state.verified) return;
     var uid = state.session.user.id;
@@ -1483,6 +1528,9 @@
       pendingSave = true;
       if (!failedSource) failedSource = 'save';
       setProgressState('failed');
+      /* A refused token is not retried: asking again with the same dead session only writes
+         the same failure. Ask the server who we are instead, and let that answer decide. */
+      if (isAuthFailure(res.error)) { recheckSession(); return; }
       /* One retry: an answer that failed to save on a bad moment is still an
          answer the person believes was saved. The held save is not dropped when the retry
          misses - the connection coming back takes it up (see the online listener below). */
