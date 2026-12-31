@@ -39,7 +39,17 @@ max_wait=900      # seconds a held carry waits for a live lock before going anyw
 # this file exists to prevent, and raising max_age alone would have made the lock honest while the
 # wait still gave up. 900 covers the slowest publish measured (630s) with a third again in hand; the
 # cost is a floor delayed up to fifteen minutes on a rare collision, against a shortest cadence of
-# four hours. Callers no longer pass --max-wait: this is the only place the number lives.
+# four hours.
+#
+# THE NUMBER LIVES IN ONE PLACE, AND THAT IS NOW CHECKED RATHER THAN CLAIMED (31 December 2026). The
+# 30 December change fixed this file and its comment said callers no longer pass --max-wait. They did:
+# all five dispatch scripts still passed --max-wait 180 --max-age 720, so for a day the repository
+# asserted a fact about itself that was false and every floor kept giving up at three minutes. The
+# flags are stripped from all five, and scripts/check-floor-holds.mjs now FAILS if any script that
+# calls this helper passes --max-wait or --max-age, so a reintroduced flag is caught by the build
+# rather than by a reader of this comment. The grep that proves it today:
+#   grep -rn 'publish-lock-hold.sh' scripts/ | xargs grep -l 'max-wait\|max-age'   -> no matches
+# Write this kind of sentence from the diff, never from the intention.
 max_age=1800      # a lock older than this is stale: nobody is holding it
 # THE NUMBER LIVES HERE, ONCE (30 December 2026, main). It was 720, and five dispatch scripts and
 # eight workflow steps each passed their own copy of it, so the bound was written in nine places and
