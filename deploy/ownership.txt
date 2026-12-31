@@ -18,6 +18,15 @@
 #   carry!   always taken: main is the only copy, so it is taken unconditionally and never compared.
 #            The old lists wrote this as a `!` prefix; direction stays a separate column, so `!` has
 #            moved into the role rather than being folded into main.
+#            ONE ROW IS NOT "THE ONLY COPY" (30 December 2026). scholarships/refresh.py is carry! AND
+#            mirror: there are two copies and they ARE compared, by scripts/check-mirror-copies
+#            against the pin in scripts/mirror-copies.json, not by the publisher's carry. The reason
+#            it may still be taken from main is a fact about that file, not about the role: nothing
+#            fetches it at runtime. It is served on both hosts (200, 30,987 bytes,
+#            application/octet-stream, identical bytes) and no page, script or feed references it -
+#            the only reference in the tree is scripts/mirror-copies.json - and main's copy is the
+#            one feeds-refresh.yml executes. forms/state.json is the row the sentence above does
+#            describe: it is not served at all (404 on both hosts).
 #   carry?   taken when present: reported and skipped when missing, never a reason to stop.
 #   protect  a publish never commits this path unless its bytes are the direction side's. On the
 #            github.io half that restores the collector's copy before staging; on the pages.dev half
@@ -26,6 +35,14 @@
 #   sync     the build tree receives this path from source before it builds. The publisher derives its
 #            sweep from these rows (publish-cfroot.sh, the loop that reads `_own sync`), so the list of
 #            directories a publish delivers is written here once and nowhere else.
+#
+# GITHUB.IO SERVES MAIN'S REPO ROOT, SO ITS PUBLIC SURFACE IS WIDER THAN PAGES.DEV'S (30 December
+# 2026). Measured that day: scripts/courses_refresh.py, scripts/liveness_stamp.py and forms/build.py
+# answer 200 on github.io and 404 on pages.dev - pages.dev's 404s come from the publisher's excludes,
+# and github.io has no excludes. main's ruling: leave it. The repo is public by design, so a URL adds
+# discoverability rather than disclosure, every one of those files is already readable at
+# raw.githubusercontent, and narrowing it would be a tree change to close a door the house has no
+# wall behind. If the repo ever goes private this reopens, and this note is the place it reopens from.
 #
 # WHAT THE BUILD TREE RECEIVES FROM SOURCE, AND WHY IT IS WRITTEN DOWN HERE (25 December). The cf-root
 # publisher used to carry this as a literal list in its own code - `for d in public src scripts docs
@@ -180,7 +197,11 @@ package-lock.json                      source  mirror
 scripts/check-keys-present.mjs         source  mirror
 scripts/dispatch-smoke.mjs             source  mirror
 scripts/site.mjs                      source  mirror
-scripts/dispatch-documents-floor.sh     main    mirror
+# FLIPPED TO SOURCE 30 December 2026, because two records disagreed: this row said main while
+# scripts/mirror-copies.json says source, flipped there on 28 December with the publisher's
+# guarded carry. The publisher follows the pin, so the row was the thing that was wrong - and a
+# row a person reads first and the publisher ignores is worse than either answer.
+scripts/dispatch-documents-floor.sh     source  mirror
 forms/RUNBOOK.md                        source  carry
 scripts/dispatch-forms-floor.sh         source  carry
 scripts/events_recheck.py             	main	mirror

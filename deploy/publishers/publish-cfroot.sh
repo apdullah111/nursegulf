@@ -40,6 +40,29 @@ if ! flock -n 9; then
   exit 1
 fi
 
+# THE HALF MUST BE THE SAME GENERATION THE OTHER HALF ALREADY SERVES (30 December 2026).
+# This script can run on its own, and on 30 December it did: pages.dev was published at 11:52 from a
+# tree a generation behind github.io, so the two hosts served different snapshots and the cross-host
+# check called it green - two hosts agreeing with each other while neither agreed with itself. The
+# premise of a standalone run is stated above, that the github.io half has already passed the gate for
+# the same generation, and nothing enforced it. This enforces it: the source this tree holds must be
+# the source main's build-id names, or the run stops before it builds anything.
+SRC_NOW=$(git -C "$PUB" rev-parse HEAD 2>/dev/null || true)
+MAIN_SRC=""
+if git -C "$RT" fetch -q origin "+refs/heads/main:refs/remotes/origin/main" 2>/dev/null; then
+  MAIN_SRC=$(git -C "$RT" show origin/main:build-id.json 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin).get("source_sha",""))' 2>/dev/null || true)
+fi
+if [ -z "$MAIN_SRC" ]; then
+  echo "STOPPED: main's build-id could not be read, so whether this half matches the generation github.io serves cannot be answered. Nothing was built or committed." >&2
+  exit 1
+fi
+if [ -n "$SRC_NOW" ] && [ "$MAIN_SRC" != "$SRC_NOW" ]; then
+  echo "STOPPED: this tree holds source ${SRC_NOW:0:10} and github.io serves a build of source ${MAIN_SRC:0:10}. Publishing this half now would put the two hosts on different generations - the split this script exists to prevent. Run a full publish instead." >&2
+  exit 1
+fi
+echo "== half-leg guard: this tree is source ${SRC_NOW:0:10} and github.io serves a build of the same, so the halves match"
+
+
 step() { printf '%s\n' "== $*" >> "$LOG"; }
 
 # THE FAST-FORWARD COMES FIRST, BEFORE ANYTHING WRITES TO THE TREE.
