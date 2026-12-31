@@ -11,6 +11,12 @@ Reads each university's own careers site and keeps the entry academic grades
 Professorial grades are a different job and are not taken.
 
 Usage: python3 jobs/demonstrator_build.py
+
+Hang test, so one board cannot stop the track (2026-12-31):
+  DEMO_SQU_URL='https://10.255.255.1/JobListing.aspx' DEMO_BOARD_TIMEOUT=6 \
+    python3 jobs/demonstrator_build.py
+  Expect exit 0, the file written, and boards_not_swept naming squ as unread with the date its
+  carried rows were last read. A normal run afterwards must fetch or cache every board.
 """
 import html
 import json
@@ -19,6 +25,7 @@ import re
 import ssl
 import subprocess
 import sys
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -44,7 +51,12 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'demonstrator', '
 DMU_LIST = 'https://qa.dmu.ae/careers'
 
 SQU_BASE = 'https://careers.squ.edu.om/'
-SQU_LIST = SQU_BASE + 'JobListing.aspx?lang=e'
+# The listing URL the builder used to call carries ?lang=e and hangs past 30 seconds, while the
+# site's own front door redirects to JobListing.aspx and answers in about four seconds (measured
+# 2026-12-31: 734,614 bytes, "Job Listing" and "Position" text present). A hanging URL was being
+# read as a slow board for two nights. DEMO_SQU_URL exists so the hang can be reproduced on purpose
+# when testing that one board cannot stop the whole track (see DEMO_BOARD_TIMEOUT).
+SQU_LIST = os.environ.get('DEMO_SQU_URL') or (SQU_BASE + 'JobListing.aspx')
 
 TITLES = [
     'Professor/Associate Professor/Assistant Professor',
@@ -1163,6 +1175,52 @@ DEMO_SOURCES = [('squ', squ), ('dmu', dmu), ('egypt', egypt), ('united_states', 
 # the previous generation's still-open rows are carried below for anything no source produced. A run
 # that refreshes three boards is a section that moved; a run that dies before writing is not.
 DEMO_BUDGET = float(os.environ.get('DEMO_BUDGET', '95'))
+# One board's fetch may not hold the whole track. Before this, the file was written only after the
+# last board, so a single board that hung past the command window meant no file at all: the section
+# stood at 30 December for two days while every run was killed before the write (owner, 2026-12-31).
+# A board that exceeds this is abandoned, its cache is used, and the file names it as unread.
+DEMO_BOARD_TIMEOUT = float(os.environ.get('DEMO_BOARD_TIMEOUT', '45'))
+# A board's window is per board, because "slow" is not the same as "hung". squ's listing carries
+# 87 detail links and a cold read fetches up to 80 of them at about 0.7s each, so a first read is
+# legitimately ~60s and a 45s window would cut a working board; after that its cache and rotation
+# make it fast. Measured 2026-12-31.
+DEMO_BOARD_TIMEOUTS = {'squ': float(os.environ.get('DEMO_SQU_TIMEOUT', '100'))}
+
+
+def _board_window(name):
+    return DEMO_BOARD_TIMEOUTS.get(name, DEMO_BOARD_TIMEOUT)
+
+
+class _BoardTimeout(Exception):
+    pass
+
+
+_TIMEOUT = object()
+
+
+def _fetch_with_timeout(fn, seconds):
+    """Run one board's fetch under a wall clock; return _TIMEOUT if it will not finish.
+
+    The thread is a daemon: a board that is hanging on a socket is abandoned rather than waited on,
+    and the run carries that board's cache with its real age. Nothing here can raise except the
+    board's own exception, which the caller already handles.
+    """
+    box = {}
+
+    def run():
+        try:
+            box['value'] = fn()
+        except BaseException as e:  # noqa: BLE001 - handed to the caller, never swallowed
+            box['error'] = e
+
+    t = threading.Thread(target=run, daemon=True)
+    t.start()
+    t.join(seconds)
+    if t.is_alive():
+        return _TIMEOUT
+    if 'error' in box:
+        raise box['error']
+    return box.get('value')
 DEMO_MAX_AGE_H = float(os.environ.get('DEMO_MAX_AGE_H', '20'))
 
 
@@ -1222,13 +1280,24 @@ def demo_sources(budget=None):
                 status.append((name, 'not-reached', 0, None))
             continue
         try:
-            got = fn()
+            _window = _board_window(name)
+            got = _fetch_with_timeout(fn, _window)
         except Exception as e:
             if cached:
                 rows += cached['rows']
                 status.append((name, 'failed:' + type(e).__name__, len(cached['rows']), round(age_h, 1)))
             else:
                 status.append((name, 'failed:' + type(e).__name__, 0, None))
+            continue
+        if got is _TIMEOUT:
+            # Abandoned on the clock, not on a verdict about the board: the cache stands and the
+            # file says which board it could not read and when it was last read.
+            if cached:
+                rows += cached['rows']
+                status.append((name, 'timed-out after %ds' % int(_window),
+                               len(cached['rows']), round(age_h, 1)))
+            else:
+                status.append((name, 'timed-out after %ds' % int(_window), 0, None))
             continue
         _demo_cache_save(name, got)
         rows += got
@@ -1253,8 +1322,15 @@ def _board_report(status):
                        'age_hours': age_h,
                        'within_window': (age_h is not None and age_h <= DEMO_MAX_AGE_H)})
         if state not in ('fetched', 'cached') or age_h is None or age_h > DEMO_MAX_AGE_H:
-            stale.append('%s (%s%s)' % (name, state,
-                                        '' if age_h is None else ', last read %.1fh ago' % age_h))
+            if state.startswith('timed-out') and age_h is not None:
+                # Named as unread and dated, not counted as carried: "squ unread, carrying rows
+                # from 29 Dec" is a fact a reader can act on; a silent stop is not (owner, 2026-12-31).
+                _read_at = (datetime.now(timezone.utc) - timedelta(hours=age_h)).strftime('%d %b %H:%M')
+                stale.append('%s (unread: %s; carrying %d rows last read %s)'
+                             % (name, state, count, _read_at))
+            else:
+                stale.append('%s (%s%s)' % (name, state,
+                                            '' if age_h is None else ', last read %.1fh ago' % age_h))
     if stale:
         sentence = ('These boards were not read in this run and their rows are the last ones we have: '
                     + '; '.join(stale) + '.')

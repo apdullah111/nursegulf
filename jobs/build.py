@@ -3048,7 +3048,13 @@ def emit(rows,probe=False):
 import os,time
 from throttle import pace
 CACHE='/downloads/nursegulf/cache'
-STAGE_SOURCES=['jobbank','mayo','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','jojobhub','saudihosp','juh','amh','ibnalnafees','laumc','mowasat','daralshifa','taiba','egypt','italy','hse','gulfinbound','au','nz','chuv','andalusia','sidra','hmg','spire','ramsay_uk','hca_uk']
+STAGE_SOURCES=['jobbank','mayo','chs','umich','kfshrc','fakeeh','jhah','orc1','orc2','orc3','astergulf','asterin','germany','aubmc','ahd','saudihosp','juh','amh','ibnalnafees','laumc','mowasat','daralshifa','taiba','egypt','italy','hse','gulfinbound','au','nz','chuv','andalusia','sidra','hmg','spire','ramsay_uk','hca_uk']
+# Retired fetches: still read from cache so their rows keep standing, never fetched again.
+# jojobhub has returned nothing for 35 consecutive runs since its last success on 13 Dec 2026.
+# Its one row ("Nurse", posted 6 Dec, closing 5 Jan) still answers 200 on its own page, so the
+# posting is not dead and the row stays; what is retired is the fetch that costs a slot every
+# night and returns nothing. Link health owns that row from here (owner, 2026-12-31).
+RETIRED_STAGES=['jojobhub']
 NHS_CHUNKS={'nhs1':(1,8),'nhs2':(9,16),'nhs3':(17,24),'nhs4':(25,700)}
 
 def _richness(r):
@@ -3071,7 +3077,7 @@ def _advert_key(url):
 
 def load_caches():
     seen={}; order=[]
-    files=[n for n in STAGE_SOURCES+['nhs']]+list(NHS_CHUNKS)
+    files=[n for n in STAGE_SOURCES+RETIRED_STAGES+['nhs']]+list(NHS_CHUNKS)
     for n in files:
         p=os.path.join(CACHE,n+'.json')
         if not os.path.exists(p): continue
