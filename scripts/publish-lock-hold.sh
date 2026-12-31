@@ -51,6 +51,7 @@ data_age=""
 data_bound=""
 record=""
 poll=2
+floor_name=$(basename "${0:-publish-lock-hold.sh}")
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -61,6 +62,7 @@ while [ $# -gt 0 ]; do
     --data-age)  data_age=${2:-}; shift 2;;
     --data-bound) data_bound=${2:-}; shift 2;;
     --record)    record=${2:-}; shift 2;;
+    --floor-name) floor_name=${2:-}; shift 2;;
     --poll)      poll=${2:-2}; shift 2;;
     *) echo "publish-lock-hold: unknown argument $1" >&2; exit 0;;
   esac
@@ -90,23 +92,33 @@ if [ -n "$lock_remote" ] && [ -n "$lock_refname" ]; then
 fi
 
 if [ -z "$lock_age" ]; then
-  say "no publish in progress - carrying"
-  [ -n "$record" ] && printf '{"held":false,"reason":"no-lock","at":"%s"}\n' "$(date -Is)" > "$record"
+  say "no publish in progress (consulted file ${lock_file}${lock_refname:+ and ref ${lock_refname}}) - carrying"
+  [ -n "$record" ] && printf '{"held":false,"reason":"no-lock","consulted":"file:%s ref:%s","at":"%s"}\n' "$lock_file" "${lock_refname:-none}" "$(date -Is)" > "$record"
   exit 0
 fi
 
 if [ "$lock_age" -ge "$max_age" ]; then
-  say "lock is STALE (${lock_age}s old, max ${max_age}s) - nobody is holding it, carrying"
-  [ -n "$record" ] && printf '{"held":false,"reason":"stale-lock","lock_age_s":%s,"at":"%s"}\n' "$lock_age" "$(date -Is)" > "$record"
+  say "lock is STALE (${lock_age}s old, from ${lock_src}, max ${max_age}s) - nobody is holding it, carrying"
+  [ -n "$record" ] && printf '{"held":false,"reason":"stale-lock","lock_age_s":%s,"lock_src":"%s","at":"%s"}\n' "$lock_age" "$lock_src" "$(date -Is)" > "$record"
   exit 0
 fi
 
 # Rule 3: reader-facing data past its bound does not wait.
 if [ -n "$data_age" ] && [ -n "$data_bound" ] && [ "$data_age" -ge "$data_bound" ]; then
-  say "data is ${data_age}s old against a ${data_bound}s bound - carrying now, the publish waits instead"
-  [ -n "$record" ] && printf '{"held":false,"reason":"data-past-bound","data_age_s":%s,"bound_s":%s,"lock_age_s":%s,"at":"%s"}\n' "$data_age" "$data_bound" "$lock_age" "$(date -Is)" > "$record"
+  say "data is ${data_age}s old against a ${data_bound}s bound - carrying now, the publish waits instead (lock seen in ${lock_src})"
+  [ -n "$record" ] && printf '{"held":false,"reason":"data-past-bound","data_age_s":%s,"bound_s":%s,"lock_age_s":%s,"lock_src":"%s","at":"%s"}\n' "$data_age" "$data_bound" "$lock_age" "$lock_src" "$(date -Is)" > "$record"
   exit 0
 fi
+
+# THE LOCK IS RE-READ IN BOTH PLACES, EVERY POLL (31 December 2026). The first check above read the
+# file and the ref; the loop re-read only the FILE. A lane in another sandbox has no
+# /tmp/nursegulf-publish.lock - its lock is the ref - so the loop's first poll found no file, decided
+# the lock had been cleared, and carried two seconds into a live publish while writing "lock-cleared"
+# into its record. Two floor stamps landed on main at 03:37:18Z and 03:37:25Z inside a publish that
+# then refused. The guard was present, ran, and could not see the thing it was guarding against.
+_ref_age() {
+  bash "$(dirname "$0")/publish-lock-ref.sh" age "$lock_remote" "$lock_refname" 2>/dev/null | head -1
+}
 
 # Rule 1 and 2: wait while it is live, bounded, then carry anyway.
 start=$now
@@ -114,23 +126,35 @@ deadline=$(( now + max_wait ))
 while :; do
   sleep "$poll"
   now=$(date +%s)
+  live_age=""
+  live_src=""
   if [ -n "$lock_file" ] && [ -e "$lock_file" ]; then
     m=$(stat -c %Y "$lock_file" 2>/dev/null || echo 0)
-    age=$(( now - m ))
-    if [ "$age" -ge "$max_age" ]; then
-      say "lock went stale while waiting (${age}s old) - carrying after $(( now - start ))s"
-      break
+    if [ "$m" -gt 0 ]; then live_age=$(( now - m )); live_src="file:$lock_file"; fi
+  fi
+  if [ -n "$lock_remote" ] && [ -n "$lock_refname" ]; then
+    ref_age=$(_ref_age)
+    if [ -n "$ref_age" ] && [ "$ref_age" -ge 0 ] 2>/dev/null; then
+      if [ -z "$live_age" ] || [ "$ref_age" -lt "$live_age" ]; then live_age=$ref_age; live_src="ref:$lock_refname"; fi
     fi
-  else
-    say "held $(( now - start ))s while a publish held the lock - carrying now"
-    [ -n "$record" ] && printf '{"held":true,"reason":"lock-cleared","held_s":%s,"lock_age_s":%s,"at":"%s"}\n' "$(( now - start ))" "$lock_age" "$(date -Is)" > "$record"
+  fi
+  if [ -z "$live_age" ]; then
+    say "held $(( now - start ))s and the publish lock is gone (was ${lock_src}) - carrying now"
+    [ -n "$record" ] && printf '{"held":true,"reason":"lock-cleared","held_s":%s,"lock_age_s":%s,"lock_src":"%s","at":"%s"}\n' "$(( now - start ))" "$lock_age" "$lock_src" "$(date -Is)" > "$record"
     exit 0
   fi
+  if [ "$live_age" -ge "$max_age" ]; then
+    say "lock went stale while waiting (${live_age}s old, from ${live_src}) - carrying after $(( now - start ))s"
+    break
+  fi
   if [ "$now" -ge "$deadline" ]; then
-    say "held $(( now - start ))s and the lock is still live - carrying anyway, a carry is never dropped"
-    [ -n "$record" ] && printf '{"held":true,"reason":"cap-reached","held_s":%s,"cap_s":%s,"lock_age_s":%s,"at":"%s"}\n' "$(( now - start ))" "$max_wait" "$lock_age" "$(date -Is)" > "$record"
+    # A CAP-REACHED CARRY IS NOT QUIET (31 December 2026, main). Reaching the cap means a publish and a
+    # floor collided and the floor went anyway: that is the event that puts a stamp on main under a
+    # publisher, and it deserves a line naming both sides rather than a carry that looks ordinary.
+    say "CAP-REACHED: ${floor_name} is carrying while a publish still holds the lock (${live_age}s old, from ${live_src}) after holding $(( now - start ))s - a floor and a publish collided"
+    [ -n "$record" ] && printf '{"held":true,"reason":"cap-reached","floor":"%s","held_s":%s,"cap_s":%s,"lock_age_s":%s,"lock_src":"%s","at":"%s"}\n' "$floor_name" "$(( now - start ))" "$max_wait" "$live_age" "$live_src" "$(date -Is)" > "$record"
     exit 0
   fi
 done
-[ -n "$record" ] && printf '{"held":true,"reason":"lock-went-stale","held_s":%s,"at":"%s"}\n' "$(( now - start ))" "$(date -Is)" > "$record"
+[ -n "$record" ] && printf '{"held":true,"reason":"lock-went-stale","held_s":%s,"lock_src":"%s","at":"%s"}\n' "$(( $(date +%s) - start ))" "$live_src" "$(date -Is)" > "$record"
 exit 0
