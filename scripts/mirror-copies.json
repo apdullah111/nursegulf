@@ -120,7 +120,7 @@
    "paths": [
     "scripts/dispatch-documents-floor.sh"
    ],
-   "sha256": "599be30de8630a9fe3da722a13948799c799646c904d6cd268f215e0681e1ab4",
+   "sha256": "f47bea260ac4e4bd405e50fae4898b2bae1c3d622ef2f8c975d2a817110661e8",
    "authoritative": "source",
    "authoritative_why": "Flipped to source on 28 December 2026, with the publisher's guarded carry. Until today the publish did not carry scripts/ at all, so main was the only writer of this file and the pin recorded that. The publisher now carries it from source on every publish and REFUSES to replace a main copy that has moved since the last carry, so source is the side that moves and main follows by a recorded route rather than by hand. The sha does not change with the flip: both copies hold these bytes today. The sha moved on 30 December 2026: the publish lock staleness bound became the helper's single default (1800s) and the callers stopped passing --max-age, so both copies carry these bytes from the guarded carry onward."
   },
@@ -270,7 +270,7 @@
    "paths": [
     "scripts/dispatch-forms-floor.sh"
    ],
-   "sha256": "621fc75bc3ab3c590f9ea5ab78f068ce6b46cfa9f37a37b394a4a1d19dcccd77",
+   "sha256": "72a0df4ec77728d0a402e11bbd33fabf73438ac4a0b77a9fd2bd955c7e7f18c6",
    "authoritative": "source",
    "authoritative_why": "Flipped to source on 28 December 2026, with the publisher's guarded carry. The derived set still names this file - floors.yml runs it from main's checkout - but the direction of travel is now source to main by the publisher's carry, which keeps a record of the bytes it last wrote and refuses to replace a main copy that has moved away from it. A main-side edit is refused and reported, not silently reverted. The sha does not change with the flip: both copies hold these bytes today. The sha moved on 30 December 2026: the publish lock staleness bound became the helper's single default (1800s) and the callers stopped passing --max-age, so both copies carry these bytes from the guarded carry onward."
   },
@@ -350,7 +350,7 @@
    "paths": [
     "scripts/publish-lock-hold.sh"
    ],
-   "sha256": "48d9190e7244b3cade6e992bc6e45709d7726246d39dd97a7ab82d44ae551b7e",
+   "sha256": "41e790bc00e04b4c38c972514bb11eb861d9364c6e80ad7eebfec67cbd63e391",
    "authoritative": "source",
    "authoritative_why": "scripts/ is where the file lives and where the live cache installs it from; the copy that EXECUTES is main's, because discovery, documents-recheck, forms-recheck and feeds-refresh all check out ref: main. It is pinned because those four workflows call it in front of every commit that pushes to main (29 December 2026), so a drift between the two copies would change how the floors wait for a publish without any workflow file changing. The sha moved on 30 December 2026: the publish lock staleness bound became the helper's single default (1800s) and the callers stopped passing --max-age, so both copies carry these bytes from the guarded carry onward."
   }
