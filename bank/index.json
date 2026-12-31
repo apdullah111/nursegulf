@@ -5,7 +5,7 @@
     "gulf": {
       "adult": 613,
       "maternal_child": 508,
-      "fundamentals": 348,
+      "fundamentals": 353,
       "management": 161,
       "community_health": 48
     },
@@ -836,7 +836,8 @@
         "illegible_prescription_action": 1,
         "blood_test_preparation": 1,
         "wound_assessment_documentation": 1,
-        "urinary_retention": 5
+        "urinary_retention": 5,
+        "urinary_tract_infection": 5
       },
       "management": {
         "delegation": 8,
@@ -2249,7 +2250,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1517,
+      "mcq": 1522,
       "sata": 71,
       "cloze": 18,
       "highlight": 18,
@@ -2267,19 +2268,19 @@
     }
   },
   "totals": {
-    "gulf": 1678,
+    "gulf": 1683,
     "nclex": 1723,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3401,
+    "items": 3406,
     "cases": 43,
     "files": 26,
     "counted_from": "src/generated/bank (26 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1638,
+    "gulf": 1643,
     "nclex": 1513
   },
   "casesByTrack": {
