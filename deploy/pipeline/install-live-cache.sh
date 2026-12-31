@@ -23,6 +23,10 @@
 #   deploy/pipeline/check-hosts-agree.sh         -> /downloads/nightly/check-hosts-agree.sh
 #   deploy/pipeline/ledger-publish-rows.sh       -> /downloads/nightly/ledger-publish-rows.sh
 #   deploy/pipeline/ledger-fold.sh               -> /downloads/nightly/ledger-fold.sh
+#   deploy/pipeline/assets-union.py              -> /downloads/nightly/assets-union.py
+#       (added 31 December 2026: the live copy carried a 26 December change that never reached the
+#        repository, and the preflight could only record it as live-only. A file that runs on every
+#        publish belongs in this list.)
 #   scripts/publish-lock-hold.sh, publish-lock-ref.sh, dispatch-feeds-floor.sh,
 #       dispatch-liveness-floor.sh, dispatch-scholarships-floor.sh -> /downloads/ng-final/scripts/
 #
@@ -86,6 +90,7 @@ install_one "$REPO_TREE/deploy/publishers/carry-collector-owned.sh"   "$ROOT/car
 install_one "$REPO_TREE/deploy/pipeline/check-hosts-agree.sh"         "$NIGHTLY/check-hosts-agree.sh"
 install_one "$REPO_TREE/deploy/pipeline/ledger-publish-rows.sh"       "$NIGHTLY/ledger-publish-rows.sh"
 install_one "$REPO_TREE/deploy/pipeline/ledger-fold.sh"               "$NIGHTLY/ledger-fold.sh"
+install_one "$REPO_TREE/deploy/pipeline/assets-union.py"              "$NIGHTLY/assets-union.py"
 
 for f in publish-lock-hold.sh publish-lock-ref.sh dispatch-feeds-floor.sh dispatch-liveness-floor.sh dispatch-scholarships-floor.sh; do
   install_one "$REPO_TREE/scripts/$f" "$DEPLOY_TREE/scripts/$f"
@@ -112,6 +117,7 @@ _verify "$REPO_TREE/deploy/publishers/carry-collector-owned.sh" "$ROOT/carry-col
 _verify "$REPO_TREE/deploy/pipeline/check-hosts-agree.sh"       "$NIGHTLY/check-hosts-agree.sh"
 _verify "$REPO_TREE/deploy/pipeline/ledger-publish-rows.sh"     "$NIGHTLY/ledger-publish-rows.sh"
 _verify "$REPO_TREE/deploy/pipeline/ledger-fold.sh"             "$NIGHTLY/ledger-fold.sh"
+_verify "$REPO_TREE/deploy/pipeline/assets-union.py"            "$NIGHTLY/assets-union.py"
 for f in publish-lock-hold.sh publish-lock-ref.sh dispatch-feeds-floor.sh dispatch-liveness-floor.sh dispatch-scholarships-floor.sh; do
   _verify "$REPO_TREE/scripts/$f" "$DEPLOY_TREE/scripts/$f"
 done

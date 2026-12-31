@@ -32,7 +32,15 @@ import sys
 import time
 import urllib.request
 
-STATE = '/downloads/nightly/state/assets-prev.json'
+STATE = os.environ.get('ASSETS_STATE') or '/downloads/nightly/state/assets-prev.json'
+# INGRESS (31 December 2026): a generation enters the record only when it is SERVED. This file is
+# written with the generation this build produced, and the next run promotes it into the record only
+# if every one of its files is then present in the served tree - which is proof the deploy happened.
+# Before this, the record was written here, at build time, so a build that was made and never
+# published entered the record and its unreferenced chunks were pruned as orphans: the record then
+# claimed six generations, five were intact, and the floor refused every later deploy. The floor's
+# arithmetic was right; its input was wrong.
+PENDING = os.environ.get('ASSETS_PENDING') or '/downloads/nightly/state/assets-pending.json'
 KEEP_GENERATIONS = 12      # twelve: HTML is cached ten minutes and publishes are frequent
 RECORD_GENERATIONS = 6     # how many generations the state file remembers
 RECORD_MAX_AGE_HOURS = 72  # a record older than this is dropped whatever its position
@@ -84,6 +92,22 @@ def load_generations():
 want = set(os.listdir(src))
 have = set(os.listdir(dst))
 generations = load_generations()
+
+
+def load_pending():
+    if not os.path.isfile(PENDING):
+        return None
+    try:
+        with open(PENDING, encoding='utf-8') as fh:
+            data = json.load(fh)
+        if isinstance(data, dict) and isinstance(data.get('files'), list) and data.get('entry'):
+            return data
+    except Exception:
+        pass
+    return None
+
+
+pending = load_pending()
 
 # A withdrawn file is one we have decided not to serve any more - an older entry bundle that still
 # hands out answer keys, for instance. Retention exists so a tab open across a publish keeps
@@ -141,7 +165,8 @@ retained_files = set()
 for gen in recent:
     retained_files |= set(gen.get('files') or [])
 prev_files = set(retained['files']) if retained else set()
-keep = want | retained_files | prev_files
+pending_files = set(pending.get('files') or []) if pending else set()
+keep = want | retained_files | prev_files | pending_files
 orphans = sorted(have - keep)
 freed = 0
 for name in orphans:
@@ -155,9 +180,22 @@ if live and live not in want and live not in set(os.listdir(dst)):
     print('assets: WARNING the served entry %s is not in this build and was not retained' % live)
 
 now = time.time()
-generations = [{'entry': newest_entry, 'files': sorted(want), 'policy': KEEP_GENERATIONS,
-                 'at': time.strftime('%Y-%m-%dT%H:%M:%S%z')}] + \
-              [g for g in generations if g.get('entry') != newest_entry]
+# Promote the generation the previous run built, but only if the served tree now carries every one
+# of its files: that is what makes it a generation a visitor could be holding. A build that was made
+# and never deployed is dropped here, unrecorded, with a line saying so.
+promoted = None
+if pending:
+    pf = [f for f in pending.get('files') or [] if f not in withdrawn]
+    absent = [f for f in pf if f not in have]
+    if pf and not absent:
+        promoted = {'entry': pending.get('entry'), 'files': sorted(pf),
+                    'policy': KEEP_GENERATIONS, 'served': True,
+                    'at': pending.get('at') or time.strftime('%Y-%m-%dT%H:%M:%S%z')}
+        generations = [promoted] + [g for g in generations if g.get('entry') != promoted['entry']]
+        print('assets: generation %s was served and enters the record' % promoted['entry'])
+    else:
+        print('assets: generation %s was built and NOT served (%d of %d file(s) absent from the '
+              'served tree); not recorded' % (pending.get('entry'), len(absent), len(pf)))
 
 
 def _age_hours(gen):
@@ -169,8 +207,26 @@ def _age_hours(gen):
 
 kept_records = [g for g in generations[:RECORD_GENERATIONS] if _age_hours(g) <= RECORD_MAX_AGE_HOURS]
 os.makedirs(os.path.dirname(STATE), exist_ok=True)
+# A DROPPED RECORD IS A FACT ABOUT THE TREE, NOT A SCRATCH VALUE (26 December 2026). The note written
+# when a generation's record is dropped explains why the tree is allowed to hold fewer generations than
+# the policy names; rewriting the file without it loses the only record of that decision.
+_prev_dropped = []
+try:
+    with open(STATE, encoding='utf-8') as fh:
+        _prev_dropped = json.load(fh).get('dropped') or []
+except Exception:
+    _prev_dropped = []
+_out = {'generations': kept_records}
+if _prev_dropped:
+    _out['dropped'] = _prev_dropped
 with open(STATE, 'w', encoding='utf-8') as fh:
-    json.dump({'generations': kept_records}, fh, indent=1)
+    json.dump(_out, fh, indent=1)
+# this build's generation waits here until a later run can see it in the served tree
+if newest_entry:
+    os.makedirs(os.path.dirname(PENDING), exist_ok=True)
+    with open(PENDING, 'w', encoding='utf-8') as fh:
+        json.dump({'entry': newest_entry, 'files': sorted(want), 'policy': KEEP_GENERATIONS,
+                   'at': time.strftime('%Y-%m-%dT%H:%M:%S%z')}, fh, indent=1)
 
 print('assets: %d kept (this build %d, retained across %d generation(s), served generation %d files from %s), %d orphan(s) removed, %.2f MB freed'
       % (len(have & keep) + len(want - have), len(want), len(recent), len(prev_files),
@@ -238,8 +294,24 @@ present = set(os.listdir(dst))
 # Only records written under this exact policy count: an older record describes a tree that was
 # pruned on purpose under a different rule, and holding the new rule against it would refuse
 # every deploy until history rebuilt itself.
-policy_records = [g for g in kept_records if g.get('policy') == KEEP_GENERATIONS]
-intact = sum(1 for g in policy_records if all(f in present for f in (g.get('files') or [])))
+# A generation enters the record only when it was served, so every record under this policy is one a
+# visitor could be holding. A record whose files are not all present is therefore not a count to
+# adjust quietly - it is a served generation that has lost files, and it refuses by name. That is the
+# loud version of the check that had to be done by hand on 31 December.
+policy_records = [g for g in kept_records if g.get('served') and g.get('policy') == KEEP_GENERATIONS]
+pre_policy = [g for g in kept_records if not g.get('served')]
+if pre_policy:
+    print('assets: %d record(s) written before the ingress rule name no served generation and are not '
+          'counted: %s' % (len(pre_policy), ', '.join(str(g.get('entry')) for g in pre_policy)))
+thin = [g for g in policy_records if not all(f in present for f in (g.get('files') or []))]
+if thin:
+    for g in thin:
+        absent = [f for f in (g.get('files') or []) if f not in present]
+        sys.stderr.write('REFUSED: the served generation %s is missing %d of its %d file(s) from the '
+                         'tree: %s\n' % (g.get('entry'), len(absent), len(g.get('files') or []),
+                                          ', '.join(absent[:6])))
+    sys.exit(7)
+intact = len(policy_records)
 floor = min(KEEP_GENERATIONS, len(policy_records))
 print('assets: retention %d generation(s) intact, floor %d' % (intact, floor))
 if intact < floor:
