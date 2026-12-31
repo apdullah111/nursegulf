@@ -754,14 +754,39 @@ except Exception:
 fi
 # The trap writes only while the record still exists: the completion block removes it, and a trap that
 # recreated it on the way out would block every publish after a successful one.
-trap '[ -f "$PUB_STATE" ] && printf "phase=aborted at=%s source=%s run=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" "$PUB_RUN_ID" > "$PUB_STATE"; [ -n "${LOCK_REF:-}" ] && [ -f "$TREE/scripts/publish-lock-ref.sh" ] && bash "$TREE/scripts/publish-lock-ref.sh" clear "$URL" "$LOCK_REF" >/dev/null 2>&1' EXIT
+# AND IT RUNS ON A SIGNAL TOO (31 December 2026). A publish stopped by SIGTERM ran no trap at all, so it
+# left both the local lock file and the lock ref other sandboxes read. The handler is one function fired
+# from EXIT and from TERM/INT, guarded so a signalled run does not clear twice on its way out.
+_publish_cleanup() {
+  [ -n "${_CLEANUP_DONE:-}" ] && return 0
+  _CLEANUP_DONE=1
+  [ -n "${PUB_STATE:-}" ] && [ -f "$PUB_STATE" ] && printf "phase=aborted at=%s source=%s run=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SRC:-unknown}" "${PUB_RUN_ID:-unknown}" > "$PUB_STATE"
+  [ -n "${LOCK_REF:-}" ] && [ -n "${TREE:-}" ] && [ -f "${TREE}/scripts/publish-lock-ref.sh" ] && bash "${TREE}/scripts/publish-lock-ref.sh" clear "${URL:-}" "$LOCK_REF" >/dev/null 2>&1
+  if [ -n "${LOCK_OWN_INODE:-}" ] && [ "$(stat -c %i "$LOCK_FILE" 2>/dev/null || true)" = "$LOCK_OWN_INODE" ]; then rm -f "$LOCK_FILE"; fi
+  return 0
+}
+trap '_publish_cleanup' EXIT
+trap '_publish_cleanup; exit 143' TERM
+trap '_publish_cleanup; exit 130' INT
 URL=git@github.com:apdullah111/nursegulf.git
 
 
 # One publish at a time. A second invocation exits with a clear line rather than racing the first:
 # two writers to main is what stopped the 17:14 publish between its two pushes.
-exec 9>/tmp/nursegulf-publish.lock
+# THE LOCAL LOCK FILE IS THIS RUN'S TO REMOVE (31 December 2026). The EXIT trap cleared the lock ref other
+# sandboxes read but left this file behind, so a killed or refused run left a 0-byte
+# /tmp/nursegulf-publish.lock that the next run read as a live lock until it aged out (06:17 to 09:55
+# today: read as STALE at 13,058s). The trap now removes it, and only when the path still points at the
+# inode this run holds - an unlink of a path another run has since recreated would delete a live lock.
+LOCK_FILE=/tmp/nursegulf-publish.lock
+exec 9>"$LOCK_FILE"
+# THE INODE IS READ AFTER THE OPEN, NOT BEFORE (31 December 2026). Read from the path first, it was empty
+# on the run that created the file - so the guard that keeps the trap from deleting someone else's lock
+# also kept it from deleting its own, and the file survived every clean run. It is read from fd 9, which
+# is the inode this run actually holds, whatever the path has been replaced with since.
+LOCK_OWN_INODE=$(stat -Lc %i /proc/$$/fd/9 2>/dev/null || true)
 if ! flock -n 9; then
+  LOCK_OWN_INODE=''   # not ours: this run holds no lock, so it removes nothing on the way out
   # A LOCK THAT CANNOT NAME ITS HOLDER IS A DEAD END (27 December 2026). At 12:45 the publisher rebased
   # after a rejected push, re-exec'd itself, and the restarted run stopped on this lock - "another
   # publish holds it" - when the holder was the run it had just replaced. flock is kernel-held, so a dead
@@ -894,7 +919,13 @@ ledger_phase() {
 }
 
 push_main() {
-  what=$1
+  # THE PHASE THIS CALL IS, NAMED SO THE STOP LINES CANNOT FAIL TO READ IT (31 December 2026).
+  # It was `what=$1`, and the inputs gate below printed its own stop message and then died on
+  # `line 1759: what: unbound variable` - a shell error printed AFTER the stop line, which is how a real
+  # refusal gets read as noise. A stop path is the one path that must not fail; it may not depend on a
+  # variable the caller happened to pass, so it defaults here and the gate treats "not known" as its own
+  # case rather than as an empty string that falls through to a guess.
+  what=${1:-}
   # THE TIP CHECK, AND WHY IT EXISTS (24 December 2026). Everything above compares this tree against
   # MAIN_SHA - the tip read when the carry began. Between that read and this push, main can move: on
   # 24 December a lane rebuilt twice in nine minutes while a publish was in flight, so a carry that was
@@ -1756,9 +1787,11 @@ if [ "$INPUTS_RC" -ne 0 ]; then
   # phase stopped here and the message said "nothing committed, nothing pushed" - while main already
   # carried this run's assets commit (2714469017f) and github.io's build-id named a bundle its pages did
   # not load. A stop message that is wrong about that sends the next person looking in the wrong place.
-  case "$what" in
+  case "${what:-}" in
     assets) echo "         Nothing has been pushed: this was the assets phase, the first one." >&2 ;;
-    *)      echo "         THE ASSETS PHASE OF THIS RUN MAY ALREADY BE ON MAIN: this is the $what phase, which runs after it. Read main's newest commit before rebuilding." >&2
+    '')     echo "         THIS RUN CANNOT SAY WHICH PHASE STOPPED, so it cannot say whether main already carries part of it. Check main's newest commit before rebuilding: if it carries this run's assets commit, the pages phase is what stopped." >&2 ;;
+    *)      echo "         THE ASSETS PHASE OF THIS RUN IS ALREADY ON MAIN: this is the ${what} phase, which runs after it, and main's newest commit is ${ASSETS_PUSHED:-a commit this line could not read}." >&2
+            echo "         Read that commit before rebuilding: it is this run's, not a collector lane's." >&2
             # AND IT LEAVES A LIE UNTIL THE NEXT PUBLISH: the assets phase writes build-id.json, so a stop
             # here leaves github.io's stamp naming a bundle its pages do not load (30 December 2026: stamp
             # entry_sha256 023fffd0d85c, pages still naming index-CD0MDQwY.js). Nothing is broken - both
@@ -2047,7 +2080,12 @@ else
     exit 1
   fi
   push_main assets || { echo "STOPPED: the assets push failed." >&2; report_half_published in-run || true; exit 1; }
-  ledger_phase assets "$(git rev-parse HEAD)"
+  # WHAT THIS RUN HAS ALREADY PUT ON MAIN (31 December 2026). The pages phase's input gate can stop after
+  # the assets commit is on main, and its stop line has to name that commit rather than quote a sha from
+  # a previous incident: a reader who is told "read main's newest commit" without being told which one is
+  # this run's goes looking at whatever the collector lanes pushed last.
+  ASSETS_PUSHED=$(git rev-parse HEAD)
+  ledger_phase assets "$ASSETS_PUSHED"
 fi
 
 # What main serves now, and what this build would replace it with. Both are read here, before any
