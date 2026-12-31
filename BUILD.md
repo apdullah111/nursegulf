@@ -348,3 +348,25 @@ the trap is closed at the source. Two things still worth knowing:
 * A build that derives from a copy the host does not serve is caught by `scripts/check-cv-index-agrees.mjs`
   at publish time. If that gate refuses, read the numbers before assuming the gate is wrong: the index is
   derived, the requirement files are carried, and the disagreement is real until both come from main.
+
+## sitemap-github.xml is served on BOTH hosts on purpose (31 December 2026)
+
+`scripts/sitemap.mjs` writes two files from one route list: `public/sitemap.xml` with the canonical
+origin, and `public/sitemap-github.xml` with the mirror origin swapped in and nothing else changed. One
+`urlset(origin)` builder called twice, so the two cannot drift - adding a route to `scripts/routes.mjs`
+adds it to both, and the trailing-slash rules apply to both identically (the mirror 301s `/pathways` to
+`/pathways/`, so an entry without the slash would hand a crawler a redirect).
+
+The mirror copy exists because Google has never fetched the pages.dev sitemap - 72 hours after
+submission it still read could-not-fetch with no read date - while it has crawled and indexed
+github.io once. A sitemap on the mirror host, submitted under that property, gives it a second set of
+URLs to crawl, and every one of those pages declares the pages.dev URL as its canonical, so a crawl of
+the mirror discovers the real site.
+
+**It is present on pages.dev too, and that is deliberate.** The publish rsyncs `public/` to both
+branches, so `https://nursegulf.pages.dev/sitemap-github.xml` answers as well. It is inert there:
+pages.dev's `robots.txt` names only `/sitemap.xml`, nothing links to the mirror file from that host, and
+the only submission anywhere is the github.io one in Search Console. Do not "fix" this by excluding the
+file from the cf-root sync - that is publisher surgery to hide a file nothing requests - and do not
+reference it from a pages.dev page or robots.txt, which is the one change that would make it live in the
+wrong place.
