@@ -120,7 +120,7 @@
    "paths": [
     "scripts/dispatch-documents-floor.sh"
    ],
-   "sha256": "f47bea260ac4e4bd405e50fae4898b2bae1c3d622ef2f8c975d2a817110661e8",
+   "sha256": "6ac2c6b44cf61c973543a97ce14fec7352a8480b134bf76847ecee2dec5c9e4f",
    "authoritative": "source",
    "authoritative_why": "Flipped to source on 28 December 2026, with the publisher's guarded carry. Until today the publish did not carry scripts/ at all, so main was the only writer of this file and the pin recorded that. The publisher now carries it from source on every publish and REFUSES to replace a main copy that has moved since the last carry, so source is the side that moves and main follows by a recorded route rather than by hand. The sha does not change with the flip: both copies hold these bytes today. The sha moved on 30 December 2026: the publish lock staleness bound became the helper's single default (1800s) and the callers stopped passing --max-age, so both copies carry these bytes from the guarded carry onward."
   },
@@ -270,7 +270,7 @@
    "paths": [
     "scripts/dispatch-forms-floor.sh"
    ],
-   "sha256": "72a0df4ec77728d0a402e11bbd33fabf73438ac4a0b77a9fd2bd955c7e7f18c6",
+   "sha256": "e8d0042994dc5350910bead13013762c53afff5434bbb0ecf5ba200752204a90",
    "authoritative": "source",
    "authoritative_why": "Flipped to source on 28 December 2026, with the publisher's guarded carry. The derived set still names this file - floors.yml runs it from main's checkout - but the direction of travel is now source to main by the publisher's carry, which keeps a record of the bytes it last wrote and refuses to replace a main copy that has moved away from it. A main-side edit is refused and reported, not silently reverted. The sha does not change with the flip: both copies hold these bytes today. The sha moved on 30 December 2026: the publish lock staleness bound became the helper's single default (1800s) and the callers stopped passing --max-age, so both copies carry these bytes from the guarded carry onward."
   },
@@ -306,7 +306,7 @@
    "paths": [
     "scripts/prerender.mjs"
    ],
-   "sha256": "a9243bfffd2db4bf547073e27d1d7905c34b9056bc6ff10259c7769b3396b6be",
+   "sha256": "451cad52b47b4b7efb19fff509c99cf77502c26874224f9474b99803aac153bd",
    "authoritative": "source",
    "authoritative_why": "it runs in BOTH builds - source's build:site and the chain Cloudflare runs on cf-root - so the two copies must be one program. It resolves the site base through scripts/host-base.mjs rather than carrying a literal, which is what let the two branches hold the same bytes."
   },
