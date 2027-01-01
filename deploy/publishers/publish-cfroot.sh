@@ -40,6 +40,23 @@ if ! flock -n 9; then
   exit 1
 fi
 
+# THE LOCK FILE IS REMOVED BY THE RUN THAT HOLDS IT (1 January 2027). The comment above says the lock "is
+# released however this exits", and flock does release the kernel lock - but the 0-byte file stays, and
+# every floor reads a file younger than 1800s as a LIVE publish. On 1 January a publish that completed at
+# 17:32 left this file (17:26) and /tmp/nursegulf-publish.lock (17:25) behind, and each floor in the next
+# half hour waited up to 900s for a publish that had already finished. Removal is guarded by the inode
+# this run opened, so a path another run has since recreated is left alone.
+CFROOT_LOCK_OWN_INODE=$(stat -Lc %i /proc/$$/fd/9 2>/dev/null || true)
+_cfroot_cleanup() {
+  if [ -n "${CFROOT_LOCK_OWN_INODE:-}" ] && [ "$(stat -c %i "$LOCK" 2>/dev/null || true)" = "$CFROOT_LOCK_OWN_INODE" ]; then
+    rm -f "$LOCK"
+  fi
+  return 0
+}
+trap '_cfroot_cleanup' EXIT
+trap '_cfroot_cleanup; exit 143' TERM
+trap '_cfroot_cleanup; exit 130' INT
+
 # THE HALF MUST BE THE SAME GENERATION THE OTHER HALF ALREADY SERVES (30 December 2026).
 # This script can run on its own, and on 30 December it did: pages.dev was published at 11:52 from a
 # tree a generation behind github.io, so the two hosts served different snapshots and the cross-host
