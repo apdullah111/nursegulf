@@ -1,25 +1,25 @@
 {
- "built_at": "2026-12-31T12:21:37.547233Z",
+ "built_at": "2027-01-01T01:55:05.873426Z",
  "vocabulary_version": 1,
  "min_sample": 15,
  "countries": {
   "AE": {
-   "total": 104,
-   "described": 104,
+   "total": 105,
+   "described": 105,
    "source": "advert pages on the employers' own boards",
    "items": {
-    "cert_bls": 104,
-    "cert_iv": 25,
+    "reg_nmc_uk": 15,
+    "cert_bls": 105,
+    "cert_acls": 84,
+    "cert_pals": 84,
+    "cert_iv": 26,
+    "sk_emr": 35,
+    "sk_triage": 3,
+    "sk_wound": 28,
+    "sk_medication": 92,
+    "lang_arabic": 24,
+    "lang_english": 33,
     "edu_bsn": 60,
-    "sk_emr": 34,
-    "sk_wound": 27,
-    "sk_medication": 91,
-    "lang_arabic": 23,
-    "lang_english": 32,
-    "reg_nmc_uk": 14,
-    "cert_acls": 83,
-    "cert_pals": 83,
-    "sk_triage": 2,
     "cert_infection": 42,
     "edu_diploma": 16,
     "cl_icu": 4,
@@ -40,24 +40,24 @@
     "8": 5,
     "10": 1,
     "12": 1,
-    "unstated": 33
+    "unstated": 34
    },
    "specialties": {
     "general": {
-     "total": 75,
+     "total": 76,
      "items": {
-      "cert_bls": 75,
-      "cert_iv": 19,
+      "reg_nmc_uk": 10,
+      "cert_bls": 76,
+      "cert_acls": 57,
+      "cert_pals": 57,
+      "cert_iv": 20,
+      "sk_emr": 26,
+      "sk_triage": 3,
+      "sk_wound": 22,
+      "sk_medication": 65,
+      "lang_arabic": 17,
+      "lang_english": 25,
       "edu_bsn": 41,
-      "sk_emr": 25,
-      "sk_wound": 21,
-      "sk_medication": 64,
-      "lang_arabic": 16,
-      "lang_english": 24,
-      "reg_nmc_uk": 9,
-      "cert_acls": 56,
-      "cert_pals": 56,
-      "sk_triage": 2,
       "cert_infection": 32,
       "edu_diploma": 14,
       "sk_ventilator": 1,
@@ -172,24 +172,24 @@
      }
     }
    },
-   "built_at": "2026-12-31T12:21:37.547233Z"
+   "built_at": "2027-01-01T01:55:05.873426Z"
   },
   "GB": {
-   "total": 152,
-   "described": 152,
+   "total": 147,
+   "described": 147,
    "source": "advert pages on the employers' own boards",
    "items": {
-    "reg_nmc_uk": 139,
+    "reg_nmc_uk": 135,
     "cl_theatre": 21,
     "cl_ortho": 4,
     "soft_shift": 60,
-    "cert_infection": 13,
-    "cert_iv": 36,
-    "sk_wound": 30,
-    "sk_triage": 17,
+    "cert_infection": 11,
+    "cert_iv": 32,
+    "sk_wound": 28,
+    "sk_triage": 15,
     "cert_pals": 1,
     "sk_medication": 38,
-    "cl_oncology": 16,
+    "cl_oncology": 15,
     "sk_emr": 1,
     "cert_ils": 2,
     "edu_bsn": 1,
@@ -202,28 +202,19 @@
    },
    "years": {
     "1": 2,
-    "2": 6,
+    "2": 7,
     "3": 1,
-    "unstated": 143
+    "unstated": 137
    },
    "specialties": {
-    "theatre": {
-     "total": 21,
-     "items": {
-      "reg_nmc_uk": 19,
-      "cl_theatre": 21,
-      "cl_ortho": 4,
-      "soft_shift": 13
-     }
-    },
     "general": {
-     "total": 109,
+     "total": 105,
      "items": {
-      "reg_nmc_uk": 100,
-      "cert_infection": 12,
-      "cert_iv": 29,
-      "sk_wound": 29,
-      "sk_triage": 11,
+      "reg_nmc_uk": 96,
+      "cert_infection": 11,
+      "cert_iv": 26,
+      "sk_wound": 27,
+      "sk_triage": 9,
       "cert_pals": 1,
       "soft_shift": 42,
       "sk_medication": 26,
@@ -236,6 +227,15 @@
       "sk_ventilator": 2
      }
     },
+    "theatre": {
+     "total": 21,
+     "items": {
+      "reg_nmc_uk": 19,
+      "cl_theatre": 21,
+      "cl_ortho": 4,
+      "soft_shift": 13
+     }
+    },
     "primary": {
      "total": 1,
      "items": {
@@ -245,15 +245,14 @@
      }
     },
     "oncology": {
-     "total": 16,
+     "total": 15,
      "items": {
       "reg_nmc_uk": 14,
-      "cl_oncology": 16,
+      "cl_oncology": 15,
       "soft_shift": 5,
-      "cert_iv": 6,
+      "cert_iv": 5,
       "sk_triage": 6,
-      "sk_medication": 7,
-      "cert_infection": 1
+      "sk_medication": 7
      }
     },
     "periop_other": {
@@ -274,7 +273,7 @@
      }
     }
    },
-   "built_at": "2026-12-31T12:22:54.858134Z"
+   "built_at": "2027-01-01T01:56:18.824586Z"
   },
   "SA": {
    "total": 20,
@@ -328,7 +327,7 @@
      }
     }
    },
-   "built_at": "2026-12-31T12:23:25.031718Z"
+   "built_at": "2027-01-01T01:56:46.183378Z"
   }
  }
 }
