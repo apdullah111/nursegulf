@@ -1,13 +1,49 @@
 {
- "built_at": "2026-12-31T12:21:37.547233Z",
+ "built_at": "2027-01-01T01:55:05.873426Z",
  "country": "AE",
  "source": "advert pages on the employers' own boards",
  "full_text": true,
- "note": "Requirement records for 104 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
- "postings_with_items": 104,
+ "note": "Requirement records for 105 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked.",
+ "postings_with_items": 105,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
+  {
+   "key": "AE|nmc healthcare|registered nurse er|abu dhabi",
+   "posting_id": "ae-nmc-healthca-aae8333d49",
+   "id": "ae-nmc-healthca-aae8333d49",
+   "title": "Registered Nurse - ER",
+   "employer": "NMC Healthcare",
+   "city": "Abu Dhabi",
+   "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13506",
+   "posted": "2026-12-31",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "reg_nmc_uk",
+    "cert_bls",
+    "cert_acls",
+    "cert_pals",
+    "cert_iv",
+    "sk_emr",
+    "sk_triage",
+    "sk_wound",
+    "sk_medication",
+    "lang_arabic",
+    "lang_english"
+   ],
+   "chars": 5045,
+   "text_source": "advert body",
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "ae-nmc-healthca-22960d8c6d",
+     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13364",
+     "posted": "2026-12-23"
+    }
+   ]
+  },
   {
    "key": "AE|nmc healthcare|registered nurse ltc|al ain",
    "posting_id": "ae-nmc-healthca-17c6143eec",
@@ -125,7 +161,14 @@
    ],
    "chars": 5045,
    "text_source": "advert body",
-   "cv_indexable": true
+   "cv_indexable": true,
+   "also": [
+    {
+     "id": "ae-nmc-healthca-aae8333d49",
+     "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13506",
+     "posted": "2026-12-31"
+    }
+   ]
   },
   {
    "key": "AE|nmc healthcare|registered nurse ent|abu dhabi",

@@ -1,10 +1,10 @@
 {
- "built_at": "2026-12-31T12:22:55.281385Z",
+ "built_at": "2027-01-01T01:56:19.055998Z",
  "country": "IE",
- "source": "advert pages on the employers' own boards; 37 of 43 are the board's summary page, the advert itself being behind a JavaScript application form",
+ "source": "advert pages on the employers' own boards; 29 of 35 are the board's summary page, the advert itself being behind a JavaScript application form",
  "full_text": false,
- "note": "43 postings recorded for this country. 6 were read from their own advert text and 3 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. 37 were read on the board's own page, which carries the post's grade, category and location and links the advert itself to a JavaScript application form at api.occupop.com, careers-hsedne.icims.com, www.rezoomo.com that was not read. 16 of those records carry items that page alone supports, so their items are thin and they are not indexed for ranking. A posting with no record here cannot be ranked.",
- "postings_with_items": 19,
+ "note": "35 postings recorded for this country. 6 were read from their own advert text and 3 of those carry requirement items. 3 were read and the advert stated no requirement we could assign, so they carry no items. 29 were read on the board's own page, which carries the post's grade, category and location and links the advert itself to a JavaScript application form at api.occupop.com, careers-hsedne.icims.com, www.rezoomo.com that was not read. 10 of those records carry items that page alone supports, so their items are thin and they are not indexed for ranking. A posting with no record here cannot be ranked.",
+ "postings_with_items": 13,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
@@ -456,26 +456,6 @@
    "advert_url": "https://www.rezoomo.com/job/107085/"
   },
   {
-   "key": "IE|health service executive|clinical nurse specialist mental health camhs hsemw26199|limerick",
-   "posting_id": "ie-hse-5291a97e31",
-   "id": "ie-hse-5291a97e31",
-   "title": "Clinical Nurse Specialist Mental Health, CAMHS HSEMW26199",
-   "employer": "Health Service Executive",
-   "city": "Limerick",
-   "url": "https://about.hse.ie/jobs/job-search/clinical-nurse-specialist-mental-health-camhs-hsemw26199/",
-   "posted": "2026-12-17",
-   "spec": "mental",
-   "level": "specialist",
-   "years": null,
-   "items": [
-    "cl_mental"
-   ],
-   "chars": 2033,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/company/community-healthcare-mid-west/jobs/"
-  },
-  {
    "key": "IE|health service executive|enhanced staff nurse general altra foirne ginearalta dml1126298|kildare",
    "posting_id": "ie-hse-0a9e459c00",
    "id": "ie-hse-0a9e459c00",
@@ -585,24 +565,6 @@
    "advert_url": "https://careers-hsedne.icims.com/jobs/5820/enhanced-nurse-general/job?mode=view"
   },
   {
-   "key": "IE|health service executive|clinical nurse manager 1 placement planning and review team bainisteoir altrai cliniciula 1 hsemw26189|tipperary north",
-   "posting_id": "ie-hse-b8bec6d449",
-   "id": "ie-hse-b8bec6d449",
-   "title": "Clinical Nurse Manager 1 Placement Planning and Review Team Bainisteoir Altraí Cliniciúla 1 HSEMW26189",
-   "employer": "Health Service Executive",
-   "city": "Tipperary (North)",
-   "url": "https://about.hse.ie/jobs/job-search/clinical-nurse-manager-1-placement-planning-and-review-team-bainisteoir-altraí-cliniciúla-1-hsemw26189/",
-   "posted": "2026-12-08",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [],
-   "chars": 2934,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/company/community-healthcare-mid-west/jobs/"
-  },
-  {
    "key": "IE|health service executive|student public health nurse recruitment scheme sponsorship programme nrs15689|all",
    "posting_id": "ie-hse-f5b25a7c85",
    "id": "ie-hse-f5b25a7c85",
@@ -662,44 +624,6 @@
    "advert_url": "https://careers-hsedne.icims.com/jobs/5158/job"
   },
   {
-   "key": "IE|health service executive|staff nurse theatre anaesthetics recovery supplementary campaign altra foirne amharclann aineisteiseach tearnamh feachtas forliontach 26uhwnroll amended|waterford",
-   "posting_id": "ie-hse-86b3cdf310",
-   "id": "ie-hse-86b3cdf310",
-   "title": "Staff Nurse Theatre/Anaesthetics & Recovery – Supplementary Campaign Altra Foirne Amharclann/Ainéistéiseach & Téarnamh – Feachtas Forlíontach 26UHWNROLL - Amended",
-   "employer": "Health Service Executive",
-   "city": "Waterford",
-   "url": "https://about.hse.ie/jobs/job-search/staff-nurse-theatreanaesthetics-recovery-supplementary-campaign-altra-foirne-amharclannaineisteiseach-tearnamh-feachtas-forlíontach-26uhwnroll/",
-   "posted": "2026-10-23",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_theatre"
-   ],
-   "chars": 2073,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/100070/"
-  },
-  {
-   "key": "IE|health service executive|staff bank nurse hse mid west health region hsemw27026 amended|limerick",
-   "posting_id": "ie-hse-769ddba5f2",
-   "id": "ie-hse-769ddba5f2",
-   "title": "Staff Bank Nurse HSE Mid West Health Region HSEMW27026 Amended",
-   "employer": "Health Service Executive",
-   "city": "Limerick",
-   "url": "https://about.hse.ie/jobs/job-search/staff-bank-nurse-hse-mid-west-health-region-hsemw27026/",
-   "posted": "2026-10-23",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 1573,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/103035/"
-  },
-  {
    "key": "IE|health service executive|nursing and midwifery staff bank hse southwest sbnmsw1 amended|kerry",
    "posting_id": "ie-hse-1adaaff349",
    "id": "ie-hse-1adaaff349",
@@ -720,26 +644,6 @@
    "advert_url": "https://www.rezoomo.com/job/103540"
   },
   {
-   "key": "IE|health service executive|staff midwife acute services bean chabhrach foirne seirbhisi gearmhiochaine 26uhwsmrol amended|waterford",
-   "posting_id": "ie-hse-968b210cec",
-   "id": "ie-hse-968b210cec",
-   "title": "Staff Midwife (Acute Services) Bean Chabhrach Foirne (Seirbhísí Géarmhíochaine) 26UHWSMROL- Amended",
-   "employer": "Health Service Executive",
-   "city": "Waterford",
-   "url": "https://about.hse.ie/jobs/job-search/staff-midwife-acute-services-bean-chabhrach-foirne-seirbhísí-géarmhíochaine-26uhwsmrol/",
-   "posted": "2026-09-03",
-   "spec": "maternity",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_midwifery"
-   ],
-   "chars": 1925,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/96670/"
-  },
-  {
    "key": "IE|health service executive|staff nurse children s snchild26|galway",
    "posting_id": "ie-hse-7e9f717515",
    "id": "ie-hse-7e9f717515",
@@ -756,66 +660,6 @@
    "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
    "cv_indexable": false,
    "advert_url": "https://www.rezoomo.com/job/99637/"
-  },
-  {
-   "key": "IE|health service executive|staff midwife rolling campaign wgh202628|wexford",
-   "posting_id": "ie-hse-a68b7ea7bf",
-   "id": "ie-hse-a68b7ea7bf",
-   "title": "Staff Midwife Rolling Campaign WGH202628",
-   "employer": "Health Service Executive",
-   "city": "Wexford",
-   "url": "https://about.hse.ie/jobs/job-search/staff-midwife-rolling-campaign-wgh202628/",
-   "posted": "2026-05-27",
-   "spec": "maternity",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_midwifery"
-   ],
-   "chars": 1830,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/98513/"
-  },
-  {
-   "key": "IE|health service executive|clinical nurse manager 1 emergency directorate hsemw05026|limerick",
-   "posting_id": "ie-hse-87801f2e6f",
-   "id": "ie-hse-87801f2e6f",
-   "title": "Clinical Nurse Manager 1 Emergency Directorate HSEMW05026",
-   "employer": "Health Service Executive",
-   "city": "Limerick",
-   "url": "https://about.hse.ie/jobs/job-search/clinical-nurse-manager-1-emergency-directorate-hsemw05026/",
-   "posted": "2026-02-10",
-   "spec": "ed",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "cl_ed"
-   ],
-   "chars": 1357,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/92767/"
-  },
-  {
-   "key": "IE|health service executive|staff midwife hsemw1626|limerick",
-   "posting_id": "ie-hse-03fcf6da1f",
-   "id": "ie-hse-03fcf6da1f",
-   "title": "Staff Midwife HSEMW1626",
-   "employer": "Health Service Executive",
-   "city": "Limerick",
-   "url": "https://about.hse.ie/jobs/job-search/staff-midwife-hsemw1626/",
-   "posted": "2026-02-06",
-   "spec": "maternity",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_midwifery"
-   ],
-   "chars": 1276,
-   "text_source": "board summary only: the advert sits behind a JavaScript application form at www.rezoomo.com, which a plain fetch cannot read",
-   "cv_indexable": false,
-   "advert_url": "https://www.rezoomo.com/job/92496/"
   }
  ]
 }
