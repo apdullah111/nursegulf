@@ -5,7 +5,7 @@
     "gulf": {
       "adult": 613,
       "maternal_child": 508,
-      "fundamentals": 353,
+      "fundamentals": 358,
       "management": 161,
       "community_health": 48
     },
@@ -837,7 +837,12 @@
         "blood_test_preparation": 1,
         "wound_assessment_documentation": 1,
         "urinary_retention": 5,
-        "urinary_tract_infection": 5
+        "urinary_tract_infection": 5,
+        "constipation_bowel_regimen_outcome": 1,
+        "constipation_bulk_forming_teaching": 1,
+        "constipation_fecal_impaction": 1,
+        "constipation_obstruction_bowel_sounds": 1,
+        "constipation_post_op_ileus": 1
       },
       "management": {
         "delegation": 8,
@@ -2250,7 +2255,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1522,
+      "mcq": 1527,
       "sata": 71,
       "cloze": 18,
       "highlight": 18,
@@ -2268,19 +2273,19 @@
     }
   },
   "totals": {
-    "gulf": 1683,
+    "gulf": 1688,
     "nclex": 1723,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3406,
+    "items": 3411,
     "cases": 43,
     "files": 26,
     "counted_from": "src/generated/bank (26 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1643,
+    "gulf": 1648,
     "nclex": 1513
   },
   "casesByTrack": {
