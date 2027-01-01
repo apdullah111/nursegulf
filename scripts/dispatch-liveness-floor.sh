@@ -26,11 +26,15 @@
 # the field the bound is stated in is the field the bound is measured in. (The documents floor learned
 # this the hard way on 18 December, one field away from its property.)
 #
-# THE WINDOW IS 1200 MINUTES, not the checker's 1440 cadence. The check runs once a day; twenty hours
-# leaves four hours of slack before a missed day, and it means a fire that arrives "only" six hours late
-# is not counted as a miss. The checker's own tolerance (stale_after 2880) is twice its cadence and is
-# deliberately not this number: that one is how long a job may be silent before the gate names it, this
-# one is when the lane stops waiting for the cron and starts the job itself.
+# THE WINDOW IS 120 MINUTES (main, 1 January 2027). It was 1200, and that was the wrong number for what
+# this check is for: twenty hours of silence from the one job that watches every other stamp is a daily
+# check wearing a shorter name, so a site that went down inside that window would have been noticed last
+# by the thing that exists to notice. Two hours is the cadence, and state/liveness/registry.json now
+# bounds the check at 180 minutes, so a miss is named inside three hours and a healthy check leaves its
+# stamp about an hour inside that bound. What the change costs: the check now runs about twelve times a
+# day instead of once. It is read-only, reads the stamps and one run list, writes nothing but its own
+# stamp, and its job timeout is five minutes, so the cost is runs and a stamp commit each, not a build.
+# The cron at 40 6 * * * stays as the backstop for the day this lane is not running.
 #
 # Why it reads the API before it pushes: a run that started minutes ago has not stamped yet, so a blind
 # push would start a second check on top of it. It no-ops while any liveness.yml run is queued or in
@@ -75,7 +79,14 @@ start_workflow() {
     *) echo "dispatch of $1 failed: HTTP ${code:-none} $(head -c 300 /tmp/liveness-floor-dispatch.json 2>/dev/null)"; return 1 ;;
   esac
 }
-WINDOW_MIN=${WINDOW_MIN:-1200}
+#
+# THE RULE FOR ANY WINDOW IN THIS FILE (learned 1 January 2027, when this one was wrong twice in an hour).
+# A bound must exceed the threshold it is measured against, plus the granularity of whatever triggers the
+# decision, plus the time the job itself takes, plus real slack. This floor only decides at its own wake
+# times, so a 120-minute threshold with a 30-minute wake is a 120-to-150-minute cadence and not a 120 one:
+# the first bound of 180 left 29 minutes of margin and was moved to 210. A bound set to the nominal
+# interval describes an intention rather than the system, and it will sit on the edge every time.
+WINDOW_MIN=${WINDOW_MIN:-120}
 RETRY_MIN=${RETRY_MIN:-30}
 BLIND_MIN=${BLIND_MIN:-60}
 BLIND_MARKER=${BLIND_MARKER:-/tmp/nursegulf-liveness-floor-blind.json}
@@ -93,6 +104,15 @@ if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
   git rebase --abort 2>/dev/null || true
 fi
 # Start on main, not on whatever the checkout holds: this run commits state the collectors also write.
+# A SHALLOW CHECKOUT MAKES AN OLD HEAD LOOK LIKE A REWRITE. The ancestry test below asks whether HEAD is
+# an ancestor of origin/main, and in a shallow clone the graft cuts that ancestry short, so a tree whose
+# HEAD is older than the graft reads as "commits that are not on origin/main" while holding nothing of its
+# own. Measured 1 January 2027: this tree carried 8 commits of history, and the guard refused twice in one
+# afternoon over floor stamps a few hours old. Deepen before deciding, so the test answers about the
+# repository rather than about the depth of the clone.
+if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = "true" ]; then
+  git fetch -q --deepen=300 origin main 2>/dev/null || true
+fi
 if git fetch -q origin main 2>/dev/null; then
   if git merge-base --is-ancestor HEAD origin/main; then
     if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
@@ -269,7 +289,11 @@ if [ "$inflight" = "unreadable" ]; then
     # to decide inside-cadence or stale-unattempted, the same words this floor uses when it HAS read the
     # run list and made a judgement - so from outside, a floor that could not see was indistinguishable
     # from one that looked and found nothing to do. It names itself now, and says which case it was.
-    decision=probe-unreadable
+    # THE DECISION NAMES ITS SOURCE (main, 1 January 2027). When the run list cannot be read the
+    # record still decides: the stamp in this tree says whether the job is inside its window, and
+    # that answer needs no token. The word says which source it came from, so a reader can tell a
+    # stamp decision from an API one - the same reason the blind dispatch has its own word.
+    decision=inside-cadence-from-stamp
     if [ "$age_min" -gt "$WINDOW_MIN" ]; then
       api_note="probe unreadable: overdue by $(( age_min - WINDOW_MIN ))m, and a blind dispatch inside the last ${BLIND_MIN}m was withheld - this floor could not see the run list, so it did not dispatch"
     else

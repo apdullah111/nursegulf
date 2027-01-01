@@ -35,6 +35,12 @@ import { computeLedger, cardCredits, cardCreditsHtml } from './credits-ledger.mj
    sentence that says why the site does what it does is the reason the page is worth indexing, so
    it is read from the same file the page renders and written into the served HTML. */
 const CREDITS_NOTE = JSON.parse(fs.readFileSync('src/credits-note.json', 'utf8'));
+/* The credits hero, read from the same file src/Credits.tsx imports, so the served words and the
+   rendered words cannot drift: there is one copy of them. Measured 1 January: /credits/ painted its
+   largest element (P.ui-lede, 31,230 px2) at 5,328-5,652 ms on a throttled phone because the hero
+   was the one thing on the page not in the document, so the largest paint waited behind a 620 KB
+   parse, a hydration pass and the route chunk. */
+const CREDITS_HERO = JSON.parse(fs.readFileSync('src/credits-hero.json', 'utf8'));
 /* The practice question sources. An attribution that exists only after JavaScript is not one a
    crawler or a reader without it ever gets, and these cards credit work under the licence it
    comes with. The records are the same file the practice items are joined against. */
@@ -405,7 +411,11 @@ for (const rel of APP_PATHS || []) {
      into the served HTML as well. It sits inside #root, so React replaces it on mount and a reader
      never sees it twice. */
   const license = rel === 'credits'
-    ? '<div class="wrap"><h1>Credits</h1><p>3D anatomy models: Bodyparts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Source: <a href="https://lifesciencedb.jp/bp3d/">Bodyparts3D</a>.</p>' + '<p>' + esc(CREDITS_NOTE.thinCard) + '</p>'
+    ? '<div class="wrap">'
+      + '<div class="ui-head"><p class="ui-kicker">' + esc(CREDITS_HERO.kicker) + '</p>'
+      + '<h1 class="ui-title">' + esc(CREDITS_HERO.title) + '</h1>'
+      + '<p class="ui-lede">' + esc(CREDITS_HERO.lede) + '</p></div>'
+      + '<p>3D anatomy models: Bodyparts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Source: <a href="https://lifesciencedb.jp/bp3d/">Bodyparts3D</a>.</p>' + '<p>' + esc(CREDITS_NOTE.thinCard) + '</p>'
       + cardCreditsHtml(CARD_CREDITS) + practiceSourcesHtml(PRACTICE_CREDITS) + documentsSectionHtml(citedDocuments(INTERVIEW_BANK), CREDITS_NOTE.hostNotes) + '</div>'
     : '';
   /* App routes get their block from scripts/app-blocks.mjs. It sits inside #root, so React replaces

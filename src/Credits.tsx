@@ -121,6 +121,9 @@ import { hostNoteFor } from '../scripts/credits-sources.mjs';
 const CITED = CITED_ROWS as { label: string; url: string; licence: string; sets: string[] }[];
 
 import note from './credits-note.json';
+/* The page's own hero, in one file: the prerender writes the same words into the served document so the
+   largest paint can land with the first paint instead of waiting for this component to mount. */
+import HERO from './credits-hero.json';
 import { PracticeSources } from './practiceCredit';
 import { useEffect } from 'react';
 
@@ -136,12 +139,9 @@ export function Credits() {
   return (
     <>
       <div className="ui-head">
-        <p className="ui-kicker">Credits</p>
-        <h1 className="ui-title">What this site is built on</h1>
-        <p className="ui-lede">
-          The models, the typefaces and the icons, each with the licence it comes under and where it
-          came from. Everything else here was written and drawn for NurseGulf.
-        </p>
+        <p className="ui-kicker">{HERO.kicker}</p>
+        <h1 className="ui-title">{HERO.title}</h1>
+        <p className="ui-lede">{HERO.lede}</p>
       </div>
 
       <ul className="credit-list">

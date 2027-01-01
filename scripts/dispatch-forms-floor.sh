@@ -123,6 +123,15 @@ fi
 # first, while nothing of ours is at stake. Behind: move to origin/main. Equal: nothing to do. DIVERGED
 # (commits of ours on a base main has since rewritten, which should never be true at the start of a run):
 # stop and say so rather than clobber them.
+# A SHALLOW CHECKOUT MAKES AN OLD HEAD LOOK LIKE A REWRITE. The ancestry test below asks whether HEAD is
+# an ancestor of origin/main, and in a shallow clone the graft cuts that ancestry short, so a tree whose
+# HEAD is older than the graft reads as "commits that are not on origin/main" while holding nothing of its
+# own. Measured 1 January 2027: this tree carried 8 commits of history, and the guard refused twice in one
+# afternoon over floor stamps a few hours old. Deepen before deciding, so the test answers about the
+# repository rather than about the depth of the clone.
+if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = "true" ]; then
+  git fetch -q --deepen=300 origin main 2>/dev/null || true
+fi
 if git fetch -q origin main 2>/dev/null; then
   if git merge-base --is-ancestor HEAD origin/main; then
     if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
@@ -347,7 +356,11 @@ if [ "$has_runs" != "yes" ]; then
     # read the run list and made a judgement - so from outside, a floor that could not see was
     # indistinguishable from a floor that looked and found nothing to do. It names itself now, and the
     # note says which of the two situations it was in. A green run must never be a blind run.
-    decision=probe-unreadable
+    # THE DECISION NAMES ITS SOURCE (main, 1 January 2027). When the run list cannot be read the
+    # record still decides: the stamp in this tree says whether the job is inside its window, and
+    # that answer needs no token. The word says which source it came from, so a reader can tell a
+    # stamp decision from an API one - the same reason the blind dispatch has its own word.
+    decision=inside-cadence-from-stamp
     if [ "$age_min" -gt "$CADENCE_MIN" ]; then
       if [ "$age_min" -gt "$blind_after_min" ]; then
         api_note="probe unreadable: overdue by $(( age_min - CADENCE_MIN ))m, past the ${blind_after_min}m blind threshold, and a blind dispatch inside the last ${BLIND_MIN}m was withheld - this floor could not see the run list, so it did not dispatch"
