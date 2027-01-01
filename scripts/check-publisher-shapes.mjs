@@ -67,7 +67,7 @@ if (process.argv.includes('--self-test')) {
     }
   };
   const CF = 'deploy/publishers/publish-cfroot.sh';
-  expect('a tree that holds all four shapes passes', null, 0, '4 shape(s) hold');
+  expect('a tree that holds all five shapes passes', null, 0, '5 shape(s) hold');
   expect('a carry loop that strips a path component is refused',
     (root) => edit(root, CF, (t) => t.replace('  COLLECTOR_MAIN_ONLY+=("$_p")', '  _p=${_p%/*}\n  COLLECTOR_MAIN_ONLY+=("$_p")')), 1, 'strips the last path component');
   expect('a carry loop that carries a directory row is refused',
@@ -76,6 +76,22 @@ if (process.argv.includes('--self-test')) {
     (root) => edit(root, CF, (t) => t.replace('_own sync', 'for d in public src scripts docs deploy tests; do')), 1, 'does not read its sync set');
   expect('a shell keyword glued to the next word is refused',
     (root) => edit(root, CF, (t) => t.replace("done < <(_own 'carry!')", "done < <(_own 'carry!')\ndonethen echo glued")), 1, 'shell keyword run into the next word');
+  const DP = 'deploy/publishers/deploy-publish.sh';
+  // THE FAULT IS PLANTED IN THE LAST EXIT TRAP, WHICH IS THE ONE THE SHELL RUNS (1 January 2027).
+  // Deleting the early trap instead would leave the late one in place and the check would pass, which is
+  // exactly the blind test this case exists to prevent.
+  expect('a publisher whose LAST exit trap drops the cleanup is refused',
+    (root) => edit(root, DP, (t) => {
+      const lines = t.split('\n');
+      const idx = lines.map((l, i) => (/^\s*trap\s/.test(l) && /\bEXIT\b/.test(l) ? i : -1)).filter((i) => i >= 0).pop();
+      lines[idx] = lines[idx].replace(/\s*;?\s*_publish_cleanup/, '');
+      return lines.join('\n');
+    }), 1, 'does not call _publish_cleanup');
+  // The EXIT trap alone is removed, not all three: a file that still cleans up on TERM and INT is
+  // exactly the state the shipped script was in, and the check must refuse it.
+  expect('a cf-root publisher whose EXIT trap drops the cleanup is refused',
+    (root) => edit(root, CF, (t) => t.split('\n').filter((l) => !/^\s*trap\s+'_cfroot_cleanup'\s+EXIT\s*$/.test(l)).join('\n')),
+    1, 'sets no EXIT trap, so a clean run leaves /tmp/publish-cfroot.lock behind');
   expect('an ownership manifest with no deploy sync row is refused',
     (root) => edit(root, 'deploy/ownership.txt', (t) => t.split('\n').filter((l) => !/^deploy\s+source\s+sync\s*$/.test(l)).join('\n')), 1, 'no sync row for deploy/');
   if (cases.length) {
@@ -83,7 +99,7 @@ if (process.argv.includes('--self-test')) {
     for (const c of cases) console.error('  ' + c);
     process.exit(2);
   }
-  console.log('check-publisher-shapes: self-test passes - 6 case(s), five planted shapes and a control');
+  console.log('check-publisher-shapes: self-test passes - 8 case(s), seven planted shapes and a control');
   process.exit(0);
 }
 
@@ -213,7 +229,35 @@ if (glued.length) {
   fail(`publish-cfroot.sh has a shell keyword run into the next word at line(s) ${glued.map((g) => g.n).join(', ')}: ${glued[0].line.slice(0, 60)}`);
 }
 
+// 5. THE LOCK FILE IS REMOVED BY THE RUN THAT HOLDS IT (1 January 2027).
+// deploy-publish.sh opens /tmp/nursegulf-publish.lock and holds a flock on it, and every floor reads a
+// file younger than 1800s as a LIVE publish and waits up to 900s for it. A trap that removes the file is
+// therefore only worth anything if it is the trap the shell actually runs: _publish_cleanup was set on
+// EXIT early and then REPLACED by a later `trap ... EXIT`, so a clean publish exited 0 and left both lock
+// files behind. This asserts the LAST EXIT trap still calls the cleanup, and that publish-cfroot.sh has a
+// trap that unlinks its own lock.
+const dp = read('deploy-publish.sh');
+const exitTraps = shellOnly(dp).split('\n').filter((l) => /^\s*trap\s/.test(l) && /\bEXIT\b/.test(l));
+if (!exitTraps.length) {
+  fail('deploy-publish.sh sets no EXIT trap, so nothing removes its lock file');
+} else if (!/_publish_cleanup/.test(exitTraps[exitTraps.length - 1])) {
+  fail('deploy-publish.sh\'s LAST EXIT trap does not call _publish_cleanup, so a later trap has replaced the one that unlinks /tmp/nursegulf-publish.lock');
+}
+if (!/rm -f "\$LOCK"/.test(cf)) {
+  fail('publish-cfroot.sh never removes its own lock file; a 0-byte /tmp/publish-cfroot.lock outlives the run and every floor reads it as a live publish');
+}
+// THE EXIT TRAP IS THE ONE THAT MATTERS, and asking for "any trap" was the first version of this check -
+// it passed on a file whose TERM and INT traps still called the cleanup while a clean exit ran none,
+// which is the defect itself. A publish that finishes normally is the common case, so the shape is the
+// LAST EXIT trap, exactly as for deploy-publish.sh above.
+const cfExitTraps = shellOnly(cf).split('\n').filter((l) => /^\s*trap\s/.test(l) && /\bEXIT\b/.test(l));
+if (!cfExitTraps.length) {
+  fail('publish-cfroot.sh sets no EXIT trap, so a clean run leaves /tmp/publish-cfroot.lock behind');
+} else if (!/_cfroot_cleanup/.test(cfExitTraps[cfExitTraps.length - 1])) {
+  fail('publish-cfroot.sh\'s LAST EXIT trap does not call _cfroot_cleanup, so a clean run leaves /tmp/publish-cfroot.lock behind');
+}
+
 console.log(bad
   ? `publisher-shapes: ${bad} shape(s) broken`
-  : `publisher-shapes: 4 shape(s) hold - directory rows carried whole, source paths resolved on the source side, the sync set derived from the manifest (${syncRows.length} rows, deploy/ among them)`);
+  : `publisher-shapes: 5 shape(s) hold - directory rows carried whole, source paths resolved on the source side, the sync set derived from the manifest (${syncRows.length} rows, deploy/ among them), and the lock file removed by the run that holds it`);
 process.exit(bad ? 1 : 0);
