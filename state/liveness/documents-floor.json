@@ -1,29 +1,12 @@
 {
  "job": "documents-floor",
- "phase": "decided",
- "checked_at": "2027-01-01T05:36:07Z",
- "last_success": "2027-01-01T05:36:07Z",
- "decision": "inside-cadence",
+ "phase": "evaluating",
+ "started_at": "2027-01-01T06:36:13Z",
+ "checked_at": "2027-01-01T06:36:13Z",
+ "decision": "stale-unattempted",
  "probe_note": "",
- "blind": false,
- "blind_reason": "",
- "age_minutes": 252,
+ "age_minutes": 312,
  "cadence_minutes": 300,
- "retry_minutes": 30,
- "basis": "documents/manifest.json probe_at (completed probe, not a run timestamp)",
- "last_probe_at": "2027-01-01T01:23:32Z",
- "runs_in_flight": "0",
- "attempts_since_probe": 0,
- "last_attempt": {
-  "id": "",
-  "created_at": "",
-  "status": "",
-  "conclusion": "",
-  "age_minutes": 0,
-  "url": ""
- },
- "dispatched": false,
- "started_by": "none",
- "run_id": "",
- "run_url": ""
+ "last_success": null,
+ "collector_last_success": "2027-01-01T01:23:32Z"
 }
