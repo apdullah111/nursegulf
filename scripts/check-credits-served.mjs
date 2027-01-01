@@ -17,6 +17,12 @@ import { computeLedger, cardCredits } from './credits-ledger.mjs';
 const FILE = 'dist/credits/index.html';
 const bank = JSON.parse(fs.readFileSync('public/interview/bank.json', 'utf8'));
 const rows = JSON.parse(fs.readFileSync('public/credits/assets.json', 'utf8'));
+/* The page's hero, read from the one file src/Credits.tsx renders and scripts/prerender.mjs writes into
+   the served document. It is the page's largest paint, so it has to be in the document; and because both
+   sides read this file, a served hero that does not match it means the page will flash one hero and then
+   the other. */
+const HERO = JSON.parse(fs.readFileSync('src/credits-hero.json', 'utf8'));
+const escHtml = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const CARDS = cardCredits(bank, computeLedger(rows, bank, 'public').rows);
 const expectedBlocks = CARDS.length;
 const expectedEntries = CARDS.reduce((n, c) => n + c.entries.length, 0);
@@ -61,6 +67,12 @@ function judge(html) {
     failures.push(`the hospital credits print ${paths.length} image path(s) where a reader should see a credit: ${paths.slice(0, 3).join(', ')}`);
   }
 
+  /* The hero is in the served document, and its words are the ones src/credits-hero.json holds. A served
+     page without it is the page that painted its largest element at 5.4 s because React had to render it. */
+  for (const field of ['kicker', 'title', 'lede']) {
+    if (!html.includes(escHtml(HERO[field]))) failures.push(`the served page does not carry the hero ${field} from src/credits-hero.json`);
+  }
+
   /* One card named by hand: its logo has no recorded source, so its sentence has to be there. */
   const b = html.indexOf('data-credit-collection="baheya"');
   if (b < 0) failures.push('baheya: no block on the served page');
@@ -97,8 +109,25 @@ if (!teethPath.length) {
   process.exit(1);
 }
 
+/* Teeth for the hero rule: the same page with the hero title taken out must fail, or this check is not
+   comparing the thing it names. */
+const noHero = html.replace(/<h1 class="ui-title">[\s\S]*?<\/h1>/, '');
+if (noHero === html) {
+  /* No hero in the document at all: the substantive failure is the one worth printing, not a complaint
+     about the teeth of a rule that had nothing to bite. */
+  console.error('FAIL: the served credits page carries no hero (no h1.ui-title), so the largest paint cannot land with the first paint:');
+  for (const f of real.failures) console.error(`  ${f}`);
+  process.exit(1);
+}
+const teethHero = judge(noHero).failures.filter((f) => f.includes('src/credits-hero.json'));
+if (!teethHero.length) {
+  console.error('FAIL: taking the hero out of the served page did not fail this check');
+  process.exit(1);
+}
+
 console.log(`credits served: ${real.blocks} block(s), ${real.entries} source(s), ${real.sentences} block(s) with no recorded source, `
   + `most in one block ${biggest.hospital} at ${biggest.entries.length}`);
+console.log(`credits served: the hero (${HERO.title}) is in the served document and matches src/credits-hero.json; the check fails when it is taken out (${teethHero.length} failure(s) on that input)`);
 console.log(`credits served: the check fails on a page missing a source (${teeth.length} failure(s) on broken input) and on an image path put back into a block (${teethPath.length}), so it is comparing something`);
 if (real.failures.length) {
   console.error('FAIL: the served credits page does not match the cards:');
