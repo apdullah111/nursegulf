@@ -26,11 +26,15 @@
 # the field the bound is stated in is the field the bound is measured in. (The documents floor learned
 # this the hard way on 18 December, one field away from its property.)
 #
-# THE WINDOW IS 1200 MINUTES, not the checker's 1440 cadence. The check runs once a day; twenty hours
-# leaves four hours of slack before a missed day, and it means a fire that arrives "only" six hours late
-# is not counted as a miss. The checker's own tolerance (stale_after 2880) is twice its cadence and is
-# deliberately not this number: that one is how long a job may be silent before the gate names it, this
-# one is when the lane stops waiting for the cron and starts the job itself.
+# THE WINDOW IS 120 MINUTES (main, 1 January 2027). It was 1200, and that was the wrong number for what
+# this check is for: twenty hours of silence from the one job that watches every other stamp is a daily
+# check wearing a shorter name, so a site that went down inside that window would have been noticed last
+# by the thing that exists to notice. Two hours is the cadence, and state/liveness/registry.json now
+# bounds the check at 180 minutes, so a miss is named inside three hours and a healthy check leaves its
+# stamp about an hour inside that bound. What the change costs: the check now runs about twelve times a
+# day instead of once. It is read-only, reads the stamps and one run list, writes nothing but its own
+# stamp, and its job timeout is five minutes, so the cost is runs and a stamp commit each, not a build.
+# The cron at 40 6 * * * stays as the backstop for the day this lane is not running.
 #
 # Why it reads the API before it pushes: a run that started minutes ago has not stamped yet, so a blind
 # push would start a second check on top of it. It no-ops while any liveness.yml run is queued or in
@@ -75,7 +79,7 @@ start_workflow() {
     *) echo "dispatch of $1 failed: HTTP ${code:-none} $(head -c 300 /tmp/liveness-floor-dispatch.json 2>/dev/null)"; return 1 ;;
   esac
 }
-WINDOW_MIN=${WINDOW_MIN:-1200}
+WINDOW_MIN=${WINDOW_MIN:-120}
 RETRY_MIN=${RETRY_MIN:-30}
 BLIND_MIN=${BLIND_MIN:-60}
 BLIND_MARKER=${BLIND_MARKER:-/tmp/nursegulf-liveness-floor-blind.json}
