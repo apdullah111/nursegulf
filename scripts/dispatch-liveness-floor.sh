@@ -289,7 +289,11 @@ if [ "$inflight" = "unreadable" ]; then
     # to decide inside-cadence or stale-unattempted, the same words this floor uses when it HAS read the
     # run list and made a judgement - so from outside, a floor that could not see was indistinguishable
     # from one that looked and found nothing to do. It names itself now, and says which case it was.
-    decision=probe-unreadable
+    # THE DECISION NAMES ITS SOURCE (main, 1 January 2027). When the run list cannot be read the
+    # record still decides: the stamp in this tree says whether the job is inside its window, and
+    # that answer needs no token. The word says which source it came from, so a reader can tell a
+    # stamp decision from an API one - the same reason the blind dispatch has its own word.
+    decision=inside-cadence-from-stamp
     if [ "$age_min" -gt "$WINDOW_MIN" ]; then
       api_note="probe unreadable: overdue by $(( age_min - WINDOW_MIN ))m, and a blind dispatch inside the last ${BLIND_MIN}m was withheld - this floor could not see the run list, so it did not dispatch"
     else
