@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2027-01-01T02:23:23.468Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2027-01-01T11:17:55.818Z
 
 Pages audited: **129** (failed to load: 0)
 
@@ -29,7 +29,7 @@ Pages audited: **129** (failed to load: 0)
 - **https://nursegulf.pages.dev/interview/saudi-german/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/royal-hospital/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/cleveland-clinic-abu-dhabi/** — score 0 — 
+- **https://nursegulf.pages.dev/interview/licensing/** — score 0 — 
 
 ## Page facts (language, title, headings)
 
