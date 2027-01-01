@@ -48,6 +48,17 @@ const stateAt = args.indexOf('--assets-state');
    say "reachable from the current document", which is not the same question as "needed by anything
    the site still serves". Default is the file assets-union.py writes. */
 const ASSETS_STATE = stateAt >= 0 ? args[stateAt + 1] : '/downloads/nightly/state/assets-prev.json';
+
+/* THE GENERATION THIS TREE CARRIES (1 January 2027). assets-union.py writes the generation this build
+   produced to assets-pending.json, and INGRESS keeps it out of the retention record until it is
+   SERVED - a build that was made and never published must not enter the record. This audit runs
+   before the push, on the very tree that carries that generation, so judging "every file the document
+   reaches is in a retained generation" against the record alone refuses every publish whose build
+   differs from the live one: on 1 January 2027 it refused a green build and named 26 files, all 26 of
+   them the pending generation's. The pending generation is therefore an explicit input, and it counts
+   only when it describes THIS tree - its entry must be the entry this document names. */
+const pendingAt = args.indexOf('--assets-pending');
+const ASSETS_PENDING = pendingAt >= 0 ? args[pendingAt + 1] : '/downloads/nightly/state/assets-pending.json';
 const BASE = '/nursegulf/';
 
 const hard = [];
@@ -157,6 +168,22 @@ if (!existsSync(ASSETS_STATE)) {
   }
 }
 
+/* The pending generation: what this build produced, written by assets-union.py before this audit. */
+let pendingFiles = [];
+let pendingEntry = '';
+let pendingState = 'absent';
+if (existsSync(ASSETS_PENDING)) {
+  try {
+    const p = JSON.parse(readFileSync(ASSETS_PENDING, 'utf8'));
+    const pf = Array.isArray(p?.files) ? p.files : [];
+    pendingFiles = pf.filter((f) => typeof f === 'string').map((f) => `assets/${f}`);
+    pendingEntry = typeof p?.entry === 'string' ? p.entry : '';
+    pendingState = pendingFiles.length ? 'ok' : 'empty';
+  } catch (e) {
+    pendingState = 'unreadable';
+  }
+}
+
 /* WHICH TREE THE RECORD DESCRIBES. The record is written by the publish, from the tree it is
    publishing; a fresh build tree names assets the record has never seen. Running the split there
    would report every live chunk as a live-page risk, which is the same mistake in the other
@@ -176,9 +203,28 @@ const recordDescribesTree = assetsStateState === 'ok' && liveAssets.length > 0 &
 })();
 if (assetsStateState === 'ok' && !recordDescribesTree) assetsStateState = 'describes-another-tree';
 
+/* It counts only if it describes this tree: its entry has to be the entry the current document names
+   and that entry has to be on disk. A pending record about another build is ignored and said so - a
+   stale record that quietly widened the retained set would be the same defect one layer over. */
+const documentEntry = (() => {
+  const html = existsSync(join(ROOT, 'index.html')) ? read('index.html') : '';
+  const m = html.match(/assets\/(index-[A-Za-z0-9_-]+\.js)/);
+  return m ? `assets/${m[1]}` : '';
+})();
+const pendingApplies = pendingState === 'ok' && pendingEntry !== '' && `assets/${pendingEntry}` === documentEntry && onDisk.has(documentEntry);
+const retained = pendingApplies ? [...generations, pendingFiles] : generations;
+
 const split = recordDescribesTree
-  ? classifyAssets({ onDisk: assetsOnDisk, currentClosure: liveAssets, generations })
+  ? classifyAssets({ onDisk: assetsOnDisk, currentClosure: liveAssets, generations: retained })
   : null;
+
+if (pendingApplies) {
+  softNote('the generation this tree carries counts as retained',
+    `${pendingFiles.length} file(s), entry ${pendingEntry} - it is not in the retention record yet, because a generation enters the record only when it is served`);
+} else if (pendingState === 'ok') {
+  softNote('the pending generation is not this tree and was not counted',
+    `its entry is ${pendingEntry || '(none)'} and the current document names ${documentEntry || '(none)'}`);
+}
 
 if (!split) {
   softNote('the orphan split cannot be computed: the retention record is not readable',
@@ -587,6 +633,41 @@ function selfTest() {
   check('an indexable page with no canonical is a hard failure', out.includes('page is indexable, names no canonical'), true);
   check('a canonical pointing at nothing served is a hard failure', out.includes('canonical points at nothing that is served'), true);
   check('two pages sharing a title with different canonicals is a hard failure', out.includes('two pages share a title and point at different canonicals'), true);
+
+  // THE PENDING GENERATION (1 January 2027), run as a caller runs it. The audit gates a publish before
+  // the push, on the tree that carries the generation this build produced, and INGRESS keeps that
+  // generation out of the record until it is served. Both outcomes are planted: with the pending
+  // generation the live file is not a risk, and with a pending record that names the right entry but
+  // omits the file, the same tree is refused. A check that only ever passes is not a check.
+  const dir2 = mkdtempSync(join(os.tmpdir(), 'audit-pending-'));
+  const w2 = (rel, text) => { const q = join(dir2, rel); mkdirSync(dirname(q), { recursive: true }); writeFileSync(q, text); };
+  w2('index.html', '<html><head><title>Home</title><link rel="canonical" href="/nursegulf/" /><script src="assets/index-AAAA1111.js"></script></head><body>home</body></html>');
+  w2('sitemap.xml', '<urlset><url><loc>https://nursegulf.pages.dev/</loc></url></urlset>');
+  w2('sitemap-excluded.json', '[]');
+  w2('assets/index-AAAA1111.js', 'export const a = 1;\n');
+  w2('assets/index-OLD00000.js', 'export const b = 2;\n');
+  const prevState = join(dir2, 'state-prev.json');
+  writeFileSync(prevState, JSON.stringify({ generations: [{ entry: 'index-OLD00000.js', files: ['index-OLD00000.js'] }] }));
+  const pendOk = join(dir2, 'state-pending-ok.json');
+  writeFileSync(pendOk, JSON.stringify({ entry: 'index-AAAA1111.js', files: ['index-AAAA1111.js'] }));
+  const pendShort = join(dir2, 'state-pending-short.json');
+  writeFileSync(pendShort, JSON.stringify({ entry: 'index-AAAA1111.js', files: ['index-OTHER01.js'] }));
+  const pendOther = join(dir2, 'state-pending-other.json');
+  writeFileSync(pendOther, JSON.stringify({ entry: 'index-OTHER02.js', files: ['index-AAAA1111.js'] }));
+  const run2 = (pending) => spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--dir', dir2, '--assets-state', prevState, '--assets-pending', pending], { encoding: 'utf8' });
+  const RISK = 'a file the current document reaches is in no retained generation';
+  const okRun = run2(pendOk);
+  const okOut = (okRun.stdout || '') + (okRun.stderr || '');
+  check('a live file the pending generation names is not a live-page risk', okOut.includes(RISK), false);
+  const shortRun = run2(pendShort);
+  const shortOut = (shortRun.stdout || '') + (shortRun.stderr || '');
+  check('a live file in neither the pending generation nor a retained one is refused', shortOut.includes(RISK), true);
+  check('and the refusal exits non-zero', shortRun.status !== 0, true);
+  const otherRun = run2(pendOther);
+  const otherOut = (otherRun.stdout || '') + (otherRun.stderr || '');
+  check('a pending record about another build does not widen the retained set', otherOut.includes(RISK), true);
+  check('and it says so', otherOut.includes('the pending generation is not this tree and was not counted'), true);
+  rmSync(dir2, { recursive: true, force: true });
   const bad = cases.filter((c) => !c[1]);
   for (const [name, ok, got, want] of cases) console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ` - got ${JSON.stringify(got)}, wanted ${JSON.stringify(want)}`}`);
   if (bad.length) { console.log('audit-served: SELF-TEST FAILED - the check does not behave as claimed'); process.exit(2); }

@@ -77,7 +77,9 @@ fi
 # failures stop the deploy here, before anything is pushed: a warning on a served-tree check is a
 # check nobody reads.
 if [ -f /downloads/block/scripts/audit-served.mjs ]; then
-  if ! node /downloads/block/scripts/audit-served.mjs --dir "$2"; then
+  if ! node /downloads/block/scripts/audit-served.mjs --dir "$2" \
+       --assets-state /downloads/nightly/state/assets-prev.json \
+       --assets-pending /downloads/nightly/state/assets-pending.json; then
     echo "REFUSED: the served tree failed its audit." >&2
     exit 4
   fi

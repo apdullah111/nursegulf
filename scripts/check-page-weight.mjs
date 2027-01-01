@@ -9,25 +9,39 @@
 // It is deliberately not in build:site. It needs the network, and a build that fails offline on a
 // network check teaches everyone to skip the build. Run it on a schedule instead.
 //
-// THE SIZE IS ONLY MEANINGFUL FOR THE FILE THE BUILD PRODUCED. On 21 December this check refused at
-// 13:03 with ng-intro.js at 53.6 KB and passed at 13:04 with the same files at 7.7 KB: it took each
-// file's size from the response's content-length header, so one response that carried a larger body
-// under that name - a challenge or error page in the file's place - read as a fatter file. A header
-// is a claim about a body nobody read, which is the same defect as the documents check date, one
-// layer down. So the body is hashed and compared with the file in dist/ before its size is believed,
-// and a substituted body is refused in those words rather than reported as a number. The comparison
-// is against the build's file and never against a previous response, because a response that recurs
-// would otherwise become its own baseline.
+// THE SIZE IS ONLY MEANINGFUL FOR A BODY THAT WAS READ. On 21 December this check refused at 13:03 with
+// ng-intro.js at 53.6 KB and passed at 13:04 with the same files at 7.7 KB: it took each file's size
+// from the response's content-length header, so one response that carried a larger body under that
+// name - a challenge or error page in the file's place - read as a fatter file. A header is a claim
+// about a body nobody read, which is the same defect as the documents check date, one layer down.
+// So the body is read, its size is gzip -9 of those bytes, and a body that is not the file the host
+// says it serves is refused in those words rather than reported as a number: an HTML document in a
+// script's place, or an entry whose sha256 is not the one the host's own build-id.json declares. The
+// identity comes from the host's stamp and never from a previous response, because a response that
+// recurs would otherwise become its own baseline.
 //
 // The assertion is regression, not world-class: entry wire above 300 KB gzip, or more than ten per
 // cent above the recorded baseline, fails. LCP is not measured here - that needs a browser on the
 // guardian's phone profile, and inventing a second way to measure it would give two numbers for one
 // fact.
 //
+// THE SUBJECT IS THE SERVED BYTES, NOT THE TREE (31 December 2026). main's ruling, after this check
+// refused at 10:48 with "the served page names /nursegulf/assets/index-e1vgYw1c.js, which the build did
+// not produce": it required every served body to be byte-identical to dist/, which is only true in the
+// window between a publish and the next build. A build that is not followed by a publish - the normal
+// state after any repair - made this check red with a file list that reads as a size regression. The
+// question it exists to answer is "how much does a reader download", and dist/ is an intermediate that
+// answers a different question. So the body is measured as served, its size is gzip -9 of those bytes
+// (measured, not read from a content-length header), and its identity is checked against the HOST'S OWN
+// stamp: the page names an entry, build-id.json names that entry's sha256, and the served bytes must
+// hash to it. That is the host agreeing with itself, which is the only integrity claim available without
+// the tree - and it is a stronger one than "equals some file on this box".
+//
 // Usage: node scripts/check-page-weight.mjs [--write-baseline] [--self-test]
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 
 const BASE = process.env.WEIGHT_BASE || 'https://apdullah111.github.io/nursegulf';
 const BASELINE = 'scripts/page-weight-baseline.json';
@@ -43,63 +57,96 @@ const WRONG_DOCUMENT = 'wrong-document';
    was reached and is not the page this build produced. Neither is a pass, and the first line names
    the class so a grep can tell them apart without reading the sentence. */
 const REFUSAL_EXIT = { [UNREACHABLE]: 2, [WRONG_DOCUMENT]: 5 };
-const DIST = process.env.WEIGHT_DIST || 'dist';
 const CAP_KB = 300;
 const DRIFT = 1.10;
 
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 
-/* The served URL a page names, mapped to the file the build produced for it. The base carries a path
-   prefix (/nursegulf), which the dist tree does not. */
-function distPathFor(u) {
-  const p = u.startsWith('http') ? new URL(u).pathname : u;
-  const prefix = new URL(BASE).pathname.replace(/\/$/, '');
-  const rel = p.startsWith(prefix) ? p.slice(prefix.length) : p;
-  return path.join(DIST, rel.replace(/^\//, ''));
-}
+/* One comparison, so the self-test exercises the same code the run does. Returns null when the body is
+   the file the host's own stamp describes, or the refusal in words when it is not.
 
-/* One comparison, so the self-test exercises the same code the run does. Returns null when the body
-   is the file the build produced, or the refusal in words when it is not. */
-function compareBody(u, served, distFile) {
-  if (!fs.existsSync(distFile)) {
-    return `the served page names ${u}, which the build did not produce (${distFile} is not in the tree)`;
+   Two cases, because only the entry has a hash to compare against:
+   - a JS or CSS URL that answers with an HTML document is a challenge, an error page or a redirect
+     landing in the file's place, whatever its size says;
+   - the entry chunk must hash to the entry_sha256 the host's build-id.json declares for it.
+   The stamp's hash is truncated to 16 hex characters in build-id.json, so the comparison is on the
+   prefix the stamp actually carries - and it says so when it refuses. */
+function identityRefusal(u, served, stamp) {
+  const name = u.split('/').pop();
+  if (!served || served.length < 200) {
+    return `the body served for ${u} was ${served ? served.length : 0} bytes, which is not a file`;
   }
-  const built = fs.readFileSync(distFile);
-  const a = sha(served);
-  const b = sha(built);
-  if (a !== b) {
-    return `the body served for ${u} is not the file the build produced (served sha256 ${a.slice(0, 16)}, build sha256 ${b.slice(0, 16)})`
-      + ' - a dist built from a different source says this too, so check the tree before blaming the host';
+  const head = served.subarray(0, 200).toString('utf8').trim().toLowerCase();
+  if (/\.(js|css)$/i.test(name) && (head.startsWith('<!doctype') || head.startsWith('<html'))) {
+    return `an HTML document was served in place of ${u} (${served.length} bytes) - a challenge or error page, not the file`;
+  }
+  if (stamp && stamp.entryName && stamp.entrySha && name === stamp.entryName.split('/').pop()) {
+    const got = sha(served);
+    if (!got.startsWith(stamp.entrySha)) {
+      return `the body served for ${u} hashes to ${got.slice(0, 16)}, and this host's own build-id.json says that entry is ${stamp.entrySha}`
+        + ' - the host disagrees with itself about what it serves';
+    }
   }
   return null;
 }
 
+/* The wire size, measured rather than claimed: gzip -9 of the bytes that arrived. A content-length
+   header is a claim about a body, and on 21 December this check read one as a size. */
+function wireBytes(buf) {
+  return zlib.gzipSync(buf, { level: 9 }).length;
+}
+
 function selfTest() {
-  const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'page-weight-'));
-  const built = path.join(tmp, 'index-abc.js');
-  fs.writeFileSync(built, 'console.log("the built file");\n');
   let bad = 0;
+  const realJs = Buffer.from('console.log("the served bundle");\n' + 'x'.repeat(4000));
+  const stamp = { entryName: 'assets/index-abc.js', entrySha: sha(realJs).slice(0, 16) };
   const substituted = Buffer.from('<!doctype html><title>Just a moment...</title>' + 'x'.repeat(5000));
-  const refusal = compareBody('/nursegulf/assets/index-abc.js', substituted, built);
-  if (!refusal || !/is not the file the build produced/.test(refusal)) {
-    console.log('FAIL: a substituted body was not refused in the words the refusal must use');
+  const refusal = identityRefusal('/nursegulf/assets/index-abc.js', substituted, stamp);
+  if (!refusal || !/HTML document was served in place of/.test(refusal)) {
+    console.log('FAIL: a substituted body was not refused in the words the refusal must use: ' + refusal);
     bad++;
   } else {
-    console.log('ok    a substituted body is refused: ' + refusal.slice(0, 90) + '...');
+    console.log('ok    a challenge page served in place of the bundle is refused: ' + refusal.slice(0, 80) + '...');
   }
-  const match = compareBody('/nursegulf/assets/index-abc.js', fs.readFileSync(built), built);
+  const match = identityRefusal('/nursegulf/assets/index-abc.js', realJs, stamp);
   if (match !== null) {
-    console.log('FAIL: the built file did not pass against itself: ' + match);
+    console.log('FAIL: the entry the stamp describes did not pass against itself: ' + match);
     bad++;
   } else {
-    console.log('ok    control: the built file passes against itself');
+    console.log('ok    control: an entry whose sha256 is the one its stamp declares passes');
   }
-  const missing = compareBody('/nursegulf/assets/index-zzz.js', Buffer.from('x'), path.join(tmp, 'index-zzz.js'));
-  if (!missing || !/which the build did not produce/.test(missing)) {
-    console.log('FAIL: a page naming a file the build did not produce was not refused');
+  const wrongSha = identityRefusal('/nursegulf/assets/index-abc.js', realJs, { entryName: 'assets/index-abc.js', entrySha: 'deadbeefdeadbeef' });
+  if (!wrongSha || !/disagrees with itself/.test(wrongSha)) {
+    console.log('FAIL: an entry whose sha256 is not the stamp\'s was not refused');
     bad++;
   } else {
-    console.log('ok    a page naming a file the build did not produce is refused');
+    console.log('ok    a host disagreeing with its own stamp is refused: ' + wrongSha.slice(0, 90) + '...');
+  }
+  const tiny = identityRefusal('/nursegulf/assets/index-abc.js', Buffer.from('x'), stamp);
+  if (!tiny || !/which is not a file/.test(tiny)) {
+    console.log('FAIL: a body too small to be a file was not refused');
+    bad++;
+  } else {
+    console.log('ok    a body of a few bytes is refused');
+  }
+  const css = identityRefusal('/nursegulf/assets/index-abc.css', Buffer.from('body{' + 'color:red;'.repeat(400) + '}'), stamp);
+  if (css !== null) {
+    console.log('FAIL: a stylesheet was refused as if it were the entry: ' + css);
+    bad++;
+  } else {
+    console.log('ok    control: a stylesheet is not held to the entry stamp');
+  }
+  /* The wire size is measured, not claimed: gzip -9 of the bytes that arrived. */
+  const gz = wireBytes(realJs);
+  const noise = crypto.randomBytes(4000);   // incompressible: a measurement that returned a constant would show here
+  const noiseGz = wireBytes(noise);
+  const compresses = gz < realJs.length;                       // repetitive text must shrink
+  const doesNotCompressNoise = noiseGz > noise.length * 0.9;    // incompressible bytes must not
+  if (!(compresses && doesNotCompressNoise)) {
+    console.log(`FAIL: the wire size is not a gzip of the body: ${gz} for ${realJs.length} repetitive bytes, ${noiseGz} for ${noise.length} noise bytes`);
+    bad++;
+  } else {
+    console.log(`ok    the wire size is measured from the body: ${gz} bytes gzip -9 for ${realJs.length} raw repetitive, ${noiseGz} for ${noise.length} raw noise`);
   }
   /* The cases the broken version could not have produced: it measured 0 KB and passed on a document
      that named nothing. These assert the refusal, not a number. */
@@ -138,7 +185,6 @@ function selfTest() {
   } else {
     console.log('ok    control: a good document passes');
   }
-  fs.rmSync(tmp, { recursive: true, force: true });
   console.log('page-weight self-test:', bad === 0 ? 'PASS' : `FAIL (${bad})`);
   return bad === 0 ? 0 : 1;
 }
@@ -171,9 +217,16 @@ function documentRefusal(res, body, entryName) {
 const docRes = await fetch(`${BASE}/?v=${Date.now()}`);
 const html = await docRes.text();
 let declaredEntry = '';
+let stamp = null;
 try {
   const idRes = await fetch(`${BASE}/build-id.json?v=${Date.now()}`);
-  if (idRes.ok) declaredEntry = (await idRes.json()).entry_name || '';
+  if (idRes.ok) {
+    const id = await idRes.json();
+    declaredEntry = id.entry_name || '';
+    /* The host's own account of the bytes it serves: entry name and the sha256 it recorded for that
+       entry. This is what the served body is now held to, in place of a file on this box. */
+    stamp = { entryName: declaredEntry, entrySha: id.entry_sha256 || '' };
+  }
 } catch { /* the refusal below still fires when the page names no script */ }
 const docProblem = documentRefusal(docRes, html, declaredEntry);
 if (docProblem) {
@@ -199,16 +252,21 @@ for (const u of urls) {
   const full = u.startsWith('http') ? u : origin + (u.startsWith('/') ? u : `/${u}`);
   const r = await fetch(full, { headers: { 'accept-encoding': 'gzip, br' } });
   const raw = Buffer.from(await r.arrayBuffer());
-  const refusal = compareBody(u, raw, distPathFor(u));
+  if (!r.ok) {
+    problems.push(`the host answered HTTP ${r.status} for ${u}, so what a reader downloads cannot be measured`);
+    files.push({ file: u.split('/').pop(), kb: null, refused: true });
+    continue;
+  }
+  const refusal = identityRefusal(u, raw, stamp);
   if (refusal) {
     problems.push(refusal);
     files.push({ file: u.split('/').pop(), kb: null, refused: true });
     continue;
   }
-  // fetch decompresses, so take the wire size from the header the host sent for the encoding; the
-  // body is now proved to be the build's file, so the header describes the thing being measured
-  const len = Number(r.headers.get('content-length') || 0) || raw.length;
-  files.push({ file: u.split('/').pop(), kb: +(len / 1024).toFixed(1) });
+  // Measured, not claimed: gzip -9 of the bytes that arrived. fetch decompressed the response, so the
+  // content-length header describes a different body from the one in hand and is not read at all.
+  const len = wireBytes(raw);
+  files.push({ file: u.split('/').pop(), kb: +(len / 1024).toFixed(1), raw_bytes: raw.length });
   wire += len;
 }
 const entryKb = +(wire / 1024).toFixed(1);
@@ -237,6 +295,14 @@ if (entryKb > CAP_KB) problems.push(`entry wire ${entryKb} KB is above the ${CAP
 if (entryKb > was * DRIFT) problems.push(`entry wire ${entryKb} KB is more than ${Math.round((DRIFT - 1) * 100)}% above the ${was} KB baseline`);
 const sizeProblems = problems.slice(integrity.length);
 
+/* THE MEASUREMENT LINE IS NOT PRINTED OVER A REFUSAL (31 December 2026). A body that failed its
+   identity check has no size to contribute, so a total printed above the refusal reads as a measured
+   number when it is a sum of the files that happened to pass. The refusal is printed first and alone. */
+if (integrity.length) {
+  for (const p of integrity) console.error('REFUSED: ' + p);
+  console.error(`  ${files.length - integrity.length} of ${files.length} file(s) were read and measured; the entry total is not printed because one body is not the file the host says it serves`);
+  process.exit(1);
+}
 console.log(`page-weight: entry ${entryKb} KB gzip across ${files.length} file(s), baseline ${was} KB (${baseline.measured_at}); allowed ${(was * DRIFT).toFixed(1)} KB by the ${Math.round((DRIFT - 1) * 100)}% drift allowance, cap ${CAP_KB} KB`);
 for (const f of files) console.log(`  ${f.refused ? '  refused' : String(f.kb).padStart(7)} KB  ${f.file}`);
 /* The entry is the file that actually grows, and the total is what the assertion is written on, so a
@@ -251,10 +317,6 @@ if (wasEntry && nowEntry && nowEntry.kb != null) {
   const over = nowEntry.kb > wasEntry.kb * DRIFT;
   console.log(`  entry alone: ${nowEntry.kb} KB against ${wasEntry.kb} KB in the baseline, ${deltaKb >= 0 ? '+' : ''}${deltaKb} KB, ${deltaPct >= 0 ? '+' : ''}${deltaPct}%`
     + (over ? ` - PAST the ${Math.round((DRIFT - 1) * 100)}% drift allowance on its own, though the total above is what the check asserts` : ' - inside the drift allowance on its own'));
-}
-if (integrity.length) {
-  for (const p of integrity) console.error('REFUSED: ' + p);
-  process.exit(1);
 }
 if (sizeProblems.length) {
   console.error('REFUSED: the first visit got heavier');

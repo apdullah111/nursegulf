@@ -91,3 +91,25 @@ if (missing.length) {
   process.exit(1);
 }
 console.log(`check-floor-holds: every workflow that pushes to main holds the publish lock (${holding.length} of ${files.length})`);
+
+// THE BOUND LIVES IN ONE PLACE (31 December 2026). The hold helper owns --max-wait and --max-age so
+// that changing the number once changes it everywhere. On 30 December the helper was fixed and its
+// comment said callers no longer passed them; all five dispatch scripts still did, so every floor kept
+// giving up at three minutes into a publish and the comment was a claim the code did not honour. This
+// asserts the callers instead of trusting the comment.
+const CALLERS_DIR = 'scripts';
+const stray = (existsSync(CALLERS_DIR) ? readdirSync(CALLERS_DIR).filter((f) => f.endsWith('.sh')) : [])
+  .filter((f) => {
+    if (f === 'publish-lock-hold.sh') return false;  // the helper owns the flags; it is not a caller
+    const body = readFileSync(join(CALLERS_DIR, f), 'utf8');
+    if (!body.includes('publish-lock-hold.sh')) return false;
+    return /--max-wait|--max-age/.test(body);
+  });
+if (stray.length) {
+  console.error(`check-floor-holds: ${stray.length} script(s) pass their own lock bounds to publish-lock-hold.sh:`);
+  for (const f of stray) console.error(`  scripts/${f}`);
+  console.error('  Fix: pass no --max-wait or --max-age. The helper owns both numbers; a caller that sets them');
+  console.error('  silently shortens the wait for every floor that runs through it.');
+  process.exit(1);
+}
+console.log(`check-floor-holds: no caller overrides the hold helper's bounds (${(existsSync(CALLERS_DIR) ? readdirSync(CALLERS_DIR).filter((f) => f.endsWith('.sh')) : []).length} script(s) read)`);
