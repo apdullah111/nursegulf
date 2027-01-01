@@ -1,17 +1,17 @@
 {
  "job": "forms-floor",
  "phase": "decided",
- "checked_at": "2027-01-01T14:07:31Z",
- "last_success": "2027-01-01T14:07:31Z",
+ "checked_at": "2027-01-01T14:36:40Z",
+ "last_success": "2027-01-01T14:36:40Z",
  "collector_last_success": "2027-01-01T12:58:31Z",
- "decision": "inside-cadence-from-stamp",
- "probe_note": "probe unreadable: the record is 69m old, inside the 240m cadence, but the run list could not be read - nothing was dispatched",
+ "decision": "inside-cadence",
+ "probe_note": "",
  "blind": false,
  "blind_reason": "",
- "age_minutes": 69,
+ "age_minutes": 98,
  "cadence_minutes": 240,
  "retry_minutes": 30,
- "runs_in_flight": "unreadable",
+ "runs_in_flight": "0",
  "attempts_since_success": 0,
  "last_attempt": {
   "id": "",
@@ -23,6 +23,6 @@
  },
  "dispatched": false,
  "started_by": "none",
- "run_id": "",
- "run_url": ""
+ "run_id": "53152779591",
+ "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53152779591"
 }
