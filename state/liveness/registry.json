@@ -26,14 +26,14 @@
    "job": "documents-recheck.recheck",
    "workflow": "documents-recheck.yml",
    "cadence_minutes": 300,
-   "stale_after_minutes": 420,
+   "stale_after_minutes": 480,
    "gates": true,
    "state": {
     "file": "documents/state.json",
     "field": "last_emit",
-    "stale_after_minutes": 420
+    "stale_after_minutes": 480
    },
-   "note": "Five-hourly on purpose, decided 13 December 2026. These are official forms - immigration, licensing, examination - and a reader acting on a superseded one is worse off than a reader finding a dead link, so the window that keeps a changed document from sitting there as truth is the point of the cadence, not the page's freshness: the page only ever claims a sweep date to the day, and daily would satisfy that. The cost is about five requests a day per publisher across 67 documents, which no publisher notices. The counter-argument - that five-hourly is 350 requests a day against sites that do not need them - was weighed and rejected on that ground: it is the staleness, not the traffic, that decides. RETIGHTENED 1 JANUARY 2027 (main): the bound was 720 on a 300-minute cadence, which is tolerance measured in whole intervals rather than in lateness - the sweep could be twelve hours old before the gate named it. It is 420 now: the five-hour cadence plus the deploy lane's 30-minute wake granularity, the few minutes a sweep takes, and about an hour and a half of slack. A healthy sweep stamps at about 5h05, which is nearly two hours inside the bound, and a miss is named at seven hours. This gates, so the consequence is that a documents sweep delayed past seven hours now refuses a publish where it used to refuse one at twelve."
+   "note": "Five-hourly on purpose, decided 13 December 2026. These are official forms - immigration, licensing, examination - and a reader acting on a superseded one is worse off than a reader finding a dead link, so the window that keeps a changed document from sitting there as truth is the point of the cadence, not the page's freshness: the page only ever claims a sweep date to the day, and daily would satisfy that. The cost is about five requests a day per publisher across 67 documents, which no publisher notices. The counter-argument - that five-hourly is 350 requests a day against sites that do not need them - was weighed and rejected on that ground: it is the staleness, not the traffic, that decides. RETIGHTENED 1 JANUARY 2027 (main): the bound was 720 on a 300-minute cadence, which is tolerance measured in whole intervals rather than in lateness - the sweep could be twelve hours old before the gate named it. MOVED TO 480 THE SAME HOUR (main): 420 left 120 minutes of margin against a 30-minute wake granularity, which is four missed wakes, and this bound gates - being slightly late is cheap, refusing a publish early is not. 480 is the five-hour cadence plus the 30-minute wake, the few minutes a sweep takes, and about two and a half hours of slack: a healthy sweep stamps at about 5h05, which is nearly three hours inside the bound, and a miss is named at eight hours. The consequence of it gating stands, but at eight hours rather than seven or twelve."
   },
   {
    "job": "documents-floor",
