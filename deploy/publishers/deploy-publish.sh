@@ -880,7 +880,18 @@ with open(tmp, 'w', encoding='utf-8') as fh:
 os.replace(tmp, state_path)
 PY
 }
-trap 'finalize_warnings; rm -f "$WARN_RUN"' EXIT
+# THE CLEANUP TRAP IS RE-ARMED HERE, NOT REPLACED (1 January 2027). This line used to be
+#   trap 'finalize_warnings; rm -f "$WARN_RUN"' EXIT
+# which REPLACED the _publish_cleanup trap set above it: on a clean exit the shell ran only this one, so
+# the local lock file was never unlinked. The publish of 17:25-17:32 that day logged "PUBLISH COMPLETE
+# ... EXIT=0" and "publish-lock-ref: cleared refs/locks/publish" and still left
+# /tmp/nursegulf-publish.lock (17:25:38) and /tmp/publish-cfroot.lock (17:26:12) on disk; the next forms
+# floor read the file as a LIVE lock and sat in a 900s hold it could never win, and the floor after that
+# refused with "FAIL HEAD has commits that are not on origin/main" because the hold had killed a stamp
+# commit mid-push. The success path removes PUB_STATE before it exits, so _publish_cleanup writes no
+# "aborted" record here: what it does is clear a ref that is already clear and unlink the lock file whose
+# inode this run still holds.
+trap 'finalize_warnings; rm -f "$WARN_RUN"; _publish_cleanup' EXIT
 # Read before anything else runs: what previous publishes kept printing.
 if [ -f "$WARN_STATE" ]; then
   python3 - "$WARN_STATE" <<'PY'
