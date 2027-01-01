@@ -1,20 +1,20 @@
 {
   "cadence_minutes": 300,
   "gates": true,
-  "head_sha": "86b5ae16a1eed2c74255f6c3e8b5371fea1547c5",
+  "head_sha": "4e35bc206ba9581f88219a2e1a69a6a470cb8dab",
   "job": "documents-recheck.recheck",
-  "last_success": "2027-01-01T06:36:18Z",
-  "previous_success": "2027-01-01T01:23:32Z",
-  "run_id": "53101521539",
-  "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53101521539",
-  "stale_after_minutes": 720,
+  "last_success": "2027-01-01T11:37:52Z",
+  "previous_success": "2027-01-01T06:36:18Z",
+  "run_id": "53133067624",
+  "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53133067624",
+  "stale_after_minutes": 480,
   "state": {
-    "as_of": "2027-01-01T06:38:12+00:00",
+    "as_of": "2027-01-01T11:39:40+00:00",
     "field": "last_emit",
     "file": "documents/state.json",
-    "previous_as_of": "2027-01-01T01:25:01+00:00",
-    "stale_after_minutes": 720
+    "previous_as_of": "2027-01-01T06:38:12+00:00",
+    "stale_after_minutes": 480
   },
   "workflow": "documents-recheck.yml",
-  "written_at": "2027-01-01T06:38:33Z"
+  "written_at": "2027-01-01T11:39:57Z"
 }
