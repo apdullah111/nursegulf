@@ -348,6 +348,50 @@ def run_pool(items, fn, workers=PARALLEL):
 
 # ------------------------------------------------------------------ stages
 
+def needs_bytes(rec):
+    """Does this row need its bytes fetched, or does the tree already hold them?
+
+    A recorded sha256 used to stand for "already mirrored". That is true right up until the bytes
+    are moved out of the tree: a row quarantined as missing keeps its sha256, so the fetch stage
+    never looked at it again, the probe then saw the publisher answer 200 with the same bytes, and
+    emit logged the row as restored before failing its own assertion - because there was no file to
+    restore. sa-scfhs-defer-withdraw is that row on 1 January 2027: 235,464 bytes on the publisher,
+    a matching hash on record, and nothing served since it went missing.
+
+    So the question is about bytes, not hashes. Fetched when there is no hash at all, or when the
+    hash is on record and neither the served file nor a cached body exists for it. A retired row is
+    never fetched: it is superseded on purpose and its bytes are not wanted.
+    """
+    sha = (rec or {}).get('sha256')
+    if not sha:
+        return True
+    if (rec or {}).get('status') == 'retired':
+        return False
+    served = os.path.join(FILES, sha[:16] + '.pdf')
+    bodies = [os.path.join(CACHE, 'bodies', sha + ext) for ext in ('.pdf', '.bin')]
+    return not (os.path.exists(served) or any(os.path.exists(p) for p in bodies))
+
+
+def restore_from_quarantine(sha, target):
+    """Put the served copy back from quarantine when the bytes are the ones on record.
+
+    Emit quarantines a row's file when the row stops being ok, and it is still there when the
+    publisher starts answering again with the same bytes. Restoring is better than re-fetching: it
+    is the same file, it needs no publisher, and the hash check makes it a fact rather than a hope.
+    """
+    cand = os.path.join(QUAR, (sha or '')[:16] + '.pdf')
+    if not sha or not os.path.exists(cand):
+        return False
+    try:
+        with open(cand, 'rb') as fh:
+            if hashlib.sha256(fh.read()).hexdigest() != sha:
+                return False
+        os.makedirs(FILES, exist_ok=True)
+        os.replace(cand, target)
+    except OSError:
+        return False
+    return True
+
 def stage_fetch(n):
     """First mirror: fetch a chunk of documents and store the bytes in the cache."""
     cat = load_json(CATALOG, {})
@@ -357,7 +401,7 @@ def stage_fetch(n):
     if not chunk:
         print(f'fetch{n}: nothing in this chunk', file=sys.stderr)
         return
-    fresh = [d for d in chunk if not st['documents'].get(d['url'], {}).get('sha256')]
+    fresh = [d for d in chunk if needs_bytes(st['documents'].get(d['url'], {}))]
     if not fresh and not os.environ.get('FORCE'):
         print(f'fetch{n}: all {len(chunk)} already mirrored, skipped', file=sys.stderr)
         return
@@ -395,7 +439,15 @@ def stage_fetch(n):
         # it as a probe, and nothing does any more.
         prev['last_mirror'] = now()
         prev['last_mirror_status'] = rec.get('status')
-        if rec.get('status') == 200 and rec.get('sha256'):
+        if rec.get('status') == 200 and rec.get('sha256') and prev.get('sha256') \
+                and prev['sha256'] != rec['sha256']:
+            # The row carries bytes on record and the publisher now serves different ones. That is
+            # the confirmation path's business, not this stage's: emit quarantines the served copy
+            # and only adopts a new hash once two sweeps agree. This stage may now re-fetch a row it
+            # used to skip (needs_bytes), so it must not turn that re-fetch into an adoption - the
+            # body stays in the cache under its own hash and the record keeps the hash it had.
+            pass
+        elif rec.get('status') == 200 and rec.get('sha256'):
             prev.update(sha256=rec['sha256'], bytes=rec.get('size'), ct=rec.get('ct'),
                         etag=rec.get('etag'), last_modified=rec.get('last_modified'),
                         kind=rec.get('kind'), tls=rec.get('tls'))
@@ -730,6 +782,11 @@ def stage_emit():
                 os.replace(cand, target)
         if want and r.get('cached') and os.path.exists(r['cached']) and not os.path.exists(target):
             os.replace(r['cached'], target)
+        # A copy the publisher now confirms, held in quarantine, comes back rather than failing the
+        # build for a file we still have. Only for a row this emit is calling ok: a row still
+        # quarantined stays quarantined, and the guard below still refuses an ok row with no file.
+        if want and target and not os.path.exists(target) and s.get('status') == 'ok':
+            restore_from_quarantine(want, target)
         s['file'] = os.path.basename(target) if (target and os.path.exists(target)) else None
         if (s['status'] in ('changed', 'missing', 'retired') or s.get('copy_truncated')) and s['file']:
             # remove it from the site: the download goes, a warning takes its place
