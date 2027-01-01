@@ -34,7 +34,7 @@ QUALIFIERS = [
     'where the publisher does not allow a copy',
     "where a publisher's terms do not allow a copy",
 ]
-COUNTER = re.compile(r"(\d+)\s+documents\s+·\s+(\d+)\s+verified(?:\s+·\s+(\d+)\s+open on the publisher's site)?")
+COUNTER = re.compile(r"(\d+)\s+documents\s+·\s+(\d+)\s+verified(?:\s+·\s+(\d+)\s+open on the publisher's site)?(?:\s+·\s+(\d+)\s+taken down)?")
 
 
 def get(url):
@@ -91,6 +91,11 @@ def check(host, base, path, parser):
     st, html = get(base + path)
     if st != 200:
         return {'host': host, 'path': path, 'status': st, 'verdict': 'NOT-RUN'}
+    return check_html(host, path, html, parser)
+
+
+def check_html(host, path, html, parser):
+    st = 200
     plain = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', html))
     # The served HTML writes the apostrophe as an entity in places, so "publisher's site" arrives
     # broken and the counter's third clause silently fails to match. Normalise before matching.
@@ -105,7 +110,8 @@ def check(host, base, path, parser):
     counter = None
     if m:
         counter = {'documents': int(m.group(1)), 'verified': int(m.group(2)),
-                   'open_on_publisher': int(m.group(3)) if m.group(3) else None}
+                   'open_on_publisher': int(m.group(3)) if m.group(3) else None,
+                   'taken_down': int(m.group(4)) if m.group(4) else 0}
     problems = []
     # A header saying every document is served here, against rows that are not, is the 14 Dec bug.
     if claims and not_mirrored and not qualified:
@@ -115,17 +121,85 @@ def check(host, base, path, parser):
     if counter and counter['documents'] != len(rows):
         problems.append('counter says %d documents, the page carries %d rows'
                         % (counter['documents'], len(rows)))
-    if counter and counter.get('open_on_publisher') is not None \
-            and counter['open_on_publisher'] != not_mirrored:
-        problems.append("counter says %d open on the publisher's site, %d rows are not mirrored"
-                        % (counter['open_on_publisher'], not_mirrored))
+    # A row leaves this site for one of two reasons the page now counts separately: the publisher
+    # does not allow a copy, or the document was taken down. Both are legitimate; the sum is what
+    # has to match the rows that carry no copy of ours. 31 Dec 2026: one document moved from
+    # verified to taken down, the counter gained "1 taken down", and the old rule - open alone
+    # against not-mirrored - called a correct page contradictory.
+    if counter and counter.get('open_on_publisher') is not None:
+        taken_down = counter.get('taken_down') or 0
+        accounted = counter['open_on_publisher'] + taken_down
+        if accounted != not_mirrored:
+            if taken_down:
+                detail = ('counter accounts for %d rows not on this site (%d open on the '
+                          "publisher's site, %d taken down)" % (accounted, counter['open_on_publisher'], taken_down))
+            else:
+                detail = ("counter says %d open on the publisher's site, no taken-down rows"
+                          % counter['open_on_publisher'])
+            def plural(n, one, many):
+                return '%d %s' % (n, one if n == 1 else many)
+            if not_mirrored > accounted:
+                detail += '; %s not mirrored and unaccounted' % plural(not_mirrored - accounted, 'row is', 'rows are')
+            else:
+                detail += '; only %s not mirrored, %s more than the page carries' % (
+                    plural(not_mirrored, 'row is', 'rows are'),
+                    ('one row' if accounted - not_mirrored == 1 else '%d rows' % (accounted - not_mirrored)))
+            problems.append(detail)
     return {'host': host, 'path': path, 'status': st, 'rows': len(rows), 'mirrored': mirrored,
             'not_mirrored': not_mirrored, 'withheld': withheld, 'claims': claims,
             'qualified': qualified, 'counter': counter,
             'verdict': 'CONTRADICTS' if problems else 'CONSISTENT', 'problems': problems}
 
 
+def selftest():
+    """Two fabricated pages, because a widened rule that cannot fail is not a rule.
+
+    Page A is today's shape: one row open at the publisher, one taken down, two mirrored. It must
+    pass. Page B is the case the widening must never let through: the counter says one taken down,
+    and that document's copy is still on this site, so the rows carry a mirror the header says is
+    gone. It must fail, and its message must name the category.
+    """
+    def card(own):
+        link = '<a href="/documents/files/x.pdf">copy</a>' if own else '<a href="https://pub.example/x.pdf">publisher</a>'
+        return '<article class="doc-card"><h3>A document</h3>%s</article>' % link
+
+    def page(cards, counter):
+        return ('<p>Most are mirrored here and served from this site, where the publisher does not '
+                'allow a copy.</p><p>%s</p>%s' % (counter, ''.join(cards)))
+
+    cases = [
+        ('A today: 2 mirrored, 1 open, 1 taken down',
+         page([card(True), card(True), card(False), card(False)],
+              "4 documents · 2 verified · 1 open on the publisher's site · 1 taken down"),
+         'CONSISTENT'),
+        ('B taken-down document still mirrored',
+         page([card(True), card(True), card(True), card(False)],
+              "4 documents · 2 verified · 1 open on the publisher's site · 1 taken down"),
+         'CONTRADICTS'),
+        ('C no taken-down clause, one row open',
+         page([card(True), card(True), card(False)],
+              "3 documents · 2 verified · 1 open on the publisher's site"),
+         'CONSISTENT'),
+        ('D no taken-down clause, a row unaccounted',
+         page([card(True), card(False), card(False)],
+              "3 documents · 2 verified · 1 open on the publisher's site"),
+         'CONTRADICTS'),
+    ]
+    bad = 0
+    for name, html, want in cases:
+        r = check_html('selftest', '/documents/', html, doc_cards)
+        ok = r['verdict'] == want
+        print('  %-4s %-44s %-11s (want %s)' % ('ok' if ok else 'FAIL', name, r['verdict'], want))
+        for p in r['problems']:
+            print('        - %s' % p)
+        if not ok:
+            bad = 1
+    sys.exit(bad)
+
+
 def main():
+    if '--selftest' in sys.argv:
+        selftest()
     results = [check(h, b, p, f) for h, b in HOSTS for p, f in (('/forms/', forms_rows), ('/documents/', doc_cards))]
     print('claimscheck: what the pages claim about what this site hosts, read %sZ'
           % time.strftime('%H:%M:%S', time.gmtime()))
