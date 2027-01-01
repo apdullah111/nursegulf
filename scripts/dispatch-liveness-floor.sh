@@ -79,6 +79,13 @@ start_workflow() {
     *) echo "dispatch of $1 failed: HTTP ${code:-none} $(head -c 300 /tmp/liveness-floor-dispatch.json 2>/dev/null)"; return 1 ;;
   esac
 }
+#
+# THE RULE FOR ANY WINDOW IN THIS FILE (learned 1 January 2027, when this one was wrong twice in an hour).
+# A bound must exceed the threshold it is measured against, plus the granularity of whatever triggers the
+# decision, plus the time the job itself takes, plus real slack. This floor only decides at its own wake
+# times, so a 120-minute threshold with a 30-minute wake is a 120-to-150-minute cadence and not a 120 one:
+# the first bound of 180 left 29 minutes of margin and was moved to 210. A bound set to the nominal
+# interval describes an intention rather than the system, and it will sit on the edge every time.
 WINDOW_MIN=${WINDOW_MIN:-120}
 RETRY_MIN=${RETRY_MIN:-30}
 BLIND_MIN=${BLIND_MIN:-60}
