@@ -104,6 +104,15 @@ if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
   git rebase --abort 2>/dev/null || true
 fi
 # Start on main, not on whatever the checkout holds: this run commits state the collectors also write.
+# A SHALLOW CHECKOUT MAKES AN OLD HEAD LOOK LIKE A REWRITE. The ancestry test below asks whether HEAD is
+# an ancestor of origin/main, and in a shallow clone the graft cuts that ancestry short, so a tree whose
+# HEAD is older than the graft reads as "commits that are not on origin/main" while holding nothing of its
+# own. Measured 1 January 2027: this tree carried 8 commits of history, and the guard refused twice in one
+# afternoon over floor stamps a few hours old. Deepen before deciding, so the test answers about the
+# repository rather than about the depth of the clone.
+if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = "true" ]; then
+  git fetch -q --deepen=300 origin main 2>/dev/null || true
+fi
 if git fetch -q origin main 2>/dev/null; then
   if git merge-base --is-ancestor HEAD origin/main; then
     if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
