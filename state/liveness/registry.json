@@ -26,14 +26,14 @@
    "job": "documents-recheck.recheck",
    "workflow": "documents-recheck.yml",
    "cadence_minutes": 300,
-   "stale_after_minutes": 720,
+   "stale_after_minutes": 420,
    "gates": true,
    "state": {
     "file": "documents/state.json",
     "field": "last_emit",
-    "stale_after_minutes": 720
+    "stale_after_minutes": 420
    },
-   "note": "Five-hourly on purpose, decided 13 December 2026. These are official forms - immigration, licensing, examination - and a reader acting on a superseded one is worse off than a reader finding a dead link, so the window that keeps a changed document from sitting there as truth is the point of the cadence, not the page's freshness: the page only ever claims a sweep date to the day, and daily would satisfy that. The cost is about five requests a day per publisher across 67 documents, which no publisher notices. The counter-argument - that five-hourly is 350 requests a day against sites that do not need them - was weighed and rejected on that ground: it is the staleness, not the traffic, that decides."
+   "note": "Five-hourly on purpose, decided 13 December 2026. These are official forms - immigration, licensing, examination - and a reader acting on a superseded one is worse off than a reader finding a dead link, so the window that keeps a changed document from sitting there as truth is the point of the cadence, not the page's freshness: the page only ever claims a sweep date to the day, and daily would satisfy that. The cost is about five requests a day per publisher across 67 documents, which no publisher notices. The counter-argument - that five-hourly is 350 requests a day against sites that do not need them - was weighed and rejected on that ground: it is the staleness, not the traffic, that decides. RETIGHTENED 1 JANUARY 2027 (main): the bound was 720 on a 300-minute cadence, which is tolerance measured in whole intervals rather than in lateness - the sweep could be twelve hours old before the gate named it. It is 420 now: the five-hour cadence plus the deploy lane's 30-minute wake granularity, the few minutes a sweep takes, and about an hour and a half of slack. A healthy sweep stamps at about 5h05, which is nearly two hours inside the bound, and a miss is named at seven hours. This gates, so the consequence is that a documents sweep delayed past seven hours now refuses a publish where it used to refuse one at twelve."
   },
   {
    "job": "documents-floor",
@@ -119,11 +119,11 @@
   {
    "job": "liveness-check",
    "workflow": "liveness.yml",
-   "cadence_minutes": 1440,
-   "stale_after_minutes": 2880,
+   "cadence_minutes": 120,
+   "stale_after_minutes": 180,
    "gates": false,
    "state": null,
-   "note": "Added 13 Dec 2026 on main's instruction. The daily read-only checker used to be outside the registry on the argument that a messenger needing a messenger is a loop; the flaw is that a dropped fire produces no run, so there is no red run to be the message. It now stamps itself and is watched, with gates false so a broken messenger can never refuse a publish - the gate prints WATCH naming it instead, and a publish happens most days, so a dropped fire is spoken within a day by something that is not the messenger. WHY 2880 AND NOT 2160 (main, 22 Dec 2026): a 1440 cadence plus the 11 hours of lateness this repo has recorded for a scheduled fire is 35 hours, so a 36-hour bound would red on a normal late fire by one hour. The bound has to clear the worst lateness the mechanism has actually produced, not the cadence plus a margin that sounds comfortable. The same arithmetic rules out gating at cadence, which is why the record line gates at stale_after and not at 1440."
+   "note": "Added 13 Dec 2026 on main's instruction. The daily read-only checker used to be outside the registry on the argument that a messenger needing a messenger is a loop; the flaw is that a dropped fire produces no run, so there is no red run to be the message. It now stamps itself and is watched, with gates false so a broken messenger can never refuse a publish - the gate prints WATCH naming it instead. RETIMED 1 JANUARY 2027 (main): the cadence was 1440 and the bound 2880, so the one check that watches every other stamp could be silent for two days before anything named it, and on 1 January it in fact ran 20h 15m apart while every bound it is measured against said healthy. The cadence is now 120 and the bound 180 - two hours of cadence plus the deploy lane's 30-minute floor wake, a five-minute job timeout, and about twenty-five minutes of slack. A miss is named inside three hours. The bound still has to clear the worst lateness the mechanism produces: the cron is best-effort, so the cron no longer sets the cadence at all, and the floor's push is what keeps the stamp inside the bound. gates stays false."
   },
   {
    "job": "publish.publish",

@@ -1,6 +1,6 @@
 name: liveness check
 
-# One read-only check a day: is every scheduled job still proving it is alive?
+# A read-only check every two hours: is every scheduled job still proving it is alive?
 #
 # The stamps in state/liveness/ are written by the jobs themselves. This reads them and says, in the
 # run summary and in the exit code, which job has crossed its tolerance and which has recovered.
@@ -13,10 +13,12 @@ name: liveness check
 # TWO WAYS IN, AND THE PUSH IS THE PRIMARY ONE. On 21 December 2026 this gate was red every cycle:
 # the stamp was 1,513.9 minutes old against a 1,500-minute bound while the workflow was active and its
 # cron was 40 6 * * *, because GitHub fired it six to eleven hours after the cron minute and one fire
-# had not arrived at all. A cron that is best-effort cannot be the thing a daily check depends on, so
-# the deploy lane's floor pushes liveness.trigger (below) when the stamp is more than twenty hours old,
-# exactly as it drives the forms, documents and feeds sweeps. The cron stays as a backstop for the day
-# the lane is not running.
+# had not arrived at all. A cron that is best-effort cannot be the thing this check depends on, so the
+# deploy lane's floor pushes liveness.trigger (below) when the stamp is more than two hours old, exactly
+# as it drives the forms, documents and feeds sweeps. The cron stays as a backstop for the day the lane
+# is not running. The cadence is the floor's, not the cron's (main, 1 January 2027): two hours of
+# cadence against a 180-minute bound in state/liveness/registry.json, so the check cannot sit silent
+# for a day while every bound it is measured against still says healthy.
 on:
   push:
     paths:
