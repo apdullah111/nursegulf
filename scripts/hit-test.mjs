@@ -20,14 +20,37 @@
  * Usage: node scripts/hit-test.mjs [--url http://127.0.0.1:4173/] [--width 1280]
  */
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { createServer } from 'vite';
 import puppeteer from 'puppeteer-core';
 
 const arg = (name, dflt) => {
   const i = process.argv.indexOf('--' + name);
   return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : dflt;
 };
-const url = arg('url', 'http://127.0.0.1:4173/');
 const width = Number(arg('width', '1280'));
+const root = fileURLToPath(new URL('../', import.meta.url));
+
+// IT SERVES ITSELF (2 January 2027). The first version pointed at a URL and expected a separate step to
+// have a server up; that step died twice in CI - a bare vite build served by python rendered no buttons,
+// and a backgrounded vite preview did not survive its own step - before the assertion ever ran. The
+// snle-dialog test already solved this: start vite's own server inside the test, navigate to what it
+// serves, close both in the finally. No step to die, no process to lose.
+const server = await createServer({
+  root,
+  logLevel: 'error',
+  server: { host: '127.0.0.1', port: 0, strictPort: false },
+});
+await server.listen();
+const { port } = server.httpServer.address();
+// THE APP LIVES UNDER ITS BASE PATH: the dev server answers / with a redirect to /nursegulf/ (source's
+// base), and a test that navigates to / and waits for buttons would be waiting on a page that only
+// arrives after the redirect. Navigating straight there removes the redirect from the question.
+// A ROUTE, NOT THE ARRIVAL PAGE. The intro overlay (.ngi-stage) belongs to the arrival page and
+// covers the whole viewport for its own few seconds - on the served site it clears, in a dev server with
+// no fonts it can sit there. The header is on every route, so the test asks on one where the intro is
+// not part of the page's job: /practice/.
+const url = arg('url', `http://127.0.0.1:${port}/nursegulf/practice/`);
 
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_BIN || '/usr/bin/google-chrome',
@@ -45,8 +68,10 @@ try {
   // run of this test the hit at the header's centre was div.ngi-stage, which is the intro, not a defect.
   // So the test waits for it to clear, and says so when it does not - a splash that never lifts is its
   // own finding and must not be mistaken for a covered control.
-  const cleared = await page.waitForFunction(() => !document.querySelector('.ngi-stage'), { timeout: 15000 })
-    .then(() => true).catch(() => false);
+  const hadStage = await page.evaluate(() => !!document.querySelector('.ngi-stage'));
+  const cleared = hadStage
+    ? await page.waitForFunction(() => !document.querySelector('.ngi-stage'), { timeout: 15000 }).then(() => true).catch(() => false)
+    : true;
   assert.equal(cleared, true, 'the arrival intro (.ngi-stage) was still covering the page after 15s');
   await new Promise(r => setTimeout(r, 600));
 
@@ -106,4 +131,5 @@ try {
     + 'control at rest, cover takes the hit, control back when removed');
 } finally {
   await browser.close();
+  await server.close();
 }

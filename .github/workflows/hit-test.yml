@@ -1,0 +1,40 @@
+name: hit test
+
+# THE HEADER'S ACCOUNT CONTROL MUST BE REACHABLE BY A POINTER (2 January 2027, main).
+# A probe clicked the signed-in chip, got clicked:true, and waited five seconds for a menu that never
+# opened: the click landed on an overlay covering the chip. Every other check stays green through that -
+# the DOM has the button, the accessibility tree has the button, and only a hit test at its own
+# coordinates knows the reader cannot press it.
+#
+# SOURCE ONLY, DECLARED. The test drives a real browser against the app's own vite dev server, and src/
+# exists only on this branch - a push event runs the pushed ref's workflow file, so source's copy is the
+# one that runs, and main has no src/ for a copy there to test. That is why this file is in
+# scripts/mirror-copies.json's workflow_only_on rather than mirrored: a file that exists on one branch
+# with nothing saying why is the shape the workflow-mirror check refuses, and it refused this one.
+on:
+  push:
+    branches: [source]
+    paths:
+      - 'scripts/hit-test.mjs'
+      - '.github/workflows/hit-test.yml'
+      - 'src/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hit-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: npm ci
+      # THE TEST SERVES ITSELF. It starts vite's createServer inside the file and navigates to what that
+      # serves, so there is no serve step to die and no background process to lose - the first version
+      # had both and was red twice before the assertion ever ran.
+      - name: the header control is hit at its own centre
+        run: node scripts/hit-test.mjs
