@@ -20,6 +20,10 @@
   ".github/workflows/snle-dialog.yml": {
    "branch": "source",
    "why": "it builds and checks the Vite source tree - src/, vite.config.ts, tests/ - which exists only on source; there is nothing on main for it to build"
+  },
+  ".github/workflows/hit-test.yml": {
+   "branch": "source",
+   "why": "it drives a real browser against the app's own vite dev server, and src/ exists only on source; a push event runs the pushed ref's workflow file, so source's copy is the one that runs and main has no src/ for a copy there to test. Declared 2 January 2027 in the same commit as the file, because the workflow-mirror check refused the file when it arrived without a declaration - which is the check working."
   }
  },
  "pairs": [
