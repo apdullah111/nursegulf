@@ -76,6 +76,16 @@ jobs:
         python-version: '3.12'
     - name: re-resolve every course source
       run: python3 scripts/courses_refresh.py --file courses/index.json | tee /tmp/sweep.txt
+    # THE CREDIT EXPIRY IS ENFORCED HERE, BEFORE THE COMMIT (main, 2 January 2027). On 2 January the
+    # served feed carried two CDC modules whose CE credit expired on 31 December, from a sweep generated
+    # that morning: the rule existed in the feed's own metadata and in each row's note, and nothing ran.
+    # This is the only place upstream of the commit, so it is the only place that can stop an expired
+    # row reaching main. A failure here fails the run rather than committing unpruned data - a sweep
+    # that quietly proceeds is the same prose problem in a new place.
+    - name: drop courses whose credit has expired
+      run: |
+        set -euo pipefail
+        python3 scripts/prune_expired.py --file courses/index.json | tee -a "$GITHUB_STEP_SUMMARY"
     # THE DAILY NUMBER, not the number since the last sweep (main, 24 Dec 2026). Every sweep used to
     # count against the copy it found, so a fire thirty-one minutes earlier made the 03:00 refresh
     # report half an hour of change as a day - and on 24 December that number was zero. This reads the
@@ -90,7 +100,7 @@ jobs:
     # publish. The script that did it is deleted from the tree.
     - name: commit main when a reader would see a difference
       id: commit
-      run: "set -euo pipefail\ngit config user.name \"nursegulf courses bot\"\ngit config user.email \"courses-bot@users.noreply.github.com\"\ngit add courses/index.json\nif git diff --cached\
+      run: "set -euo pipefail\nif git fetch -q origin refs/locks/publish:refs/locks/publish 2>/dev/null && lock_ct=$(git log -1 --format=%ct refs/locks/publish 2>/dev/null); then age=$(( $(date +%s) - lock_ct )); if [ \"$age\" -lt 1800 ]; then echo \"::notice::a publish holds refs/locks/publish (${age}s old); this cycle does not carry - the next sweep will\"; echo \"### carry skipped: a publish holds the lock (${age}s old)\" >> \"$GITHUB_STEP_SUMMARY\"; echo \"changed=false\" >> \"$GITHUB_OUTPUT\"; exit 0; fi; fi; git config user.name \"nursegulf courses bot\"\ngit config user.email \"courses-bot@users.noreply.github.com\"\ngit add courses/index.json\nif git diff --cached\
         \ --quiet; then\n  echo \"changed=false\" >> \"$GITHUB_OUTPUT\"\n  echo \"Nothing changed; nothing committed.\"\n  exit 0\nfi\npython3 - > /tmp/msg.txt <<'EOF'\nimport json\nf = json.load(open('courses/index.json'))\n\
         v = f['verification']\nprint('courses: daily refresh, %d rows, %d links answered, %d refused, %d gone, %d unreachable'\n      % (v['rows'], v['ok'], v['blocked'], v['gone'], v['unreachable']))\nprint('')\n\
         print('Built %s. generated_at is the build date; each row keeps the date its own facts were read.' % f['generated_at'])\nif v['gone'] or v['unreachable']:\n    print('')\n    print('Needs review:\
@@ -176,12 +186,19 @@ jobs:
         python-version: '3.12'
     - name: Re-check every event source
       run: python3 scripts/events_recheck.py --file events/index.json
+    # Same rule, and the same reason (main, 2 January 2027): an event that has finished is the courses
+    # defect wearing different clothes. The rule is the last date a row states, so a recurring series
+    # that began in the past and runs into next year stays, and a finished single event goes.
+    - name: drop events that have finished
+      run: |
+        set -euo pipefail
+        python3 scripts/prune_expired.py --file events/index.json --events | tee -a "$GITHUB_STEP_SUMMARY"
     - name: daily delta against yesterday's 03:00 snapshot
       run: python3 scripts/daily-delta.py --feed events/index.json
     - name: Commit the refreshed feed
       id: commit
       if: always()
-      run: "set -e\nif git diff --quiet -- events/index.json; then\n  echo \"events/index.json unchanged\"\n  echo \"changed=false\" >> \"$GITHUB_OUTPUT\"\n  exit 0\nfi\ngit config user.name \"nursegulf-bot\"\ngit config user.email \"nursegulf-bot@users.noreply.github.com\"\ngit add events/index.json\nbash scripts/publish-lock-hold.sh --lock-ref origin refs/locks/publish --poll 10\ngit commit -m \"events: daily recheck $(date -u +%Y-%m-%d)\"\n# main moves under this job: the publish pushes to it, and the plain push this step used to make\n# failed at 08:56Z on 12 Dec while its always() carry steps pushed the unlanded feed to cf-root.\nfor attempt in 1 2 3; do\n  if git pull --rebase --autostash origin main && git push origin HEAD:main; then\n    echo \"changed=true\" >> \"$GITHUB_OUTPUT\"\n    exit 0\n  fi\n  echo \"attempt $attempt rejected; main moved under this sweep\"\ndone\necho \"changed=false\" >> \"$GITHUB_OUTPUT\"\necho \"the events feed could not be pushed after 3 attempts\"; exit 1"
+      run: "set -e\nif git fetch -q origin refs/locks/publish:refs/locks/publish 2>/dev/null && lock_ct=$(git log -1 --format=%ct refs/locks/publish 2>/dev/null); then age=$(( $(date +%s) - lock_ct )); if [ \"$age\" -lt 1800 ]; then echo \"::notice::a publish holds refs/locks/publish (${age}s old); this cycle does not carry - the next sweep will\"; echo \"### carry skipped: a publish holds the lock (${age}s old)\" >> \"$GITHUB_STEP_SUMMARY\"; echo \"changed=false\" >> \"$GITHUB_OUTPUT\"; exit 0; fi; fi; if git diff --quiet -- events/index.json; then\n  echo \"events/index.json unchanged\"\n  echo \"changed=false\" >> \"$GITHUB_OUTPUT\"\n  exit 0\nfi\ngit config user.name \"nursegulf-bot\"\ngit config user.email \"nursegulf-bot@users.noreply.github.com\"\ngit add events/index.json\nbash scripts/publish-lock-hold.sh --lock-ref origin refs/locks/publish --poll 10\ngit commit -m \"events: daily recheck $(date -u +%Y-%m-%d)\"\n# main moves under this job: the publish pushes to it, and the plain push this step used to make\n# failed at 08:56Z on 12 Dec while its always() carry steps pushed the unlanded feed to cf-root.\nfor attempt in 1 2 3; do\n  if git pull --rebase --autostash origin main && git push origin HEAD:main; then\n    echo \"changed=true\" >> \"$GITHUB_OUTPUT\"\n    exit 0\n  fi\n  echo \"attempt $attempt rejected; main moved under this sweep\"\ndone\necho \"changed=false\" >> \"$GITHUB_OUTPUT\"\necho \"the events feed could not be pushed after 3 attempts\"; exit 1"
     - name: keep the build's copy in step
       if: steps.commit.outputs.changed == 'true'
       env:
