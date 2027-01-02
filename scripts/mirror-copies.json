@@ -371,6 +371,14 @@
    "sha256": "0b9b531530ccdbd3f7da0b9da71baeeeffa58bfe2996befa90b5fdd0791c0247",
    "authoritative": "main",
    "authoritative_why": "Named by the DERIVATION (2 January 2027): .github/workflows/feeds-refresh.yml checks out ref: main and runs it before its commit, so main is the copy that EXECUTES."
+  },
+  {
+   "name": "the page-claims checker",
+   "paths": [
+    "scripts/check-page-claims.mjs"
+   ],
+   "sha256": "b8f0e279eaff6902336e843faa538c28bb70290fd83b68820c8e1ed1c22163ef",
+   "why": "Named by the DERIVATION on 2 January 2027, when smoke.yml gained a job that checks out ref: main to write the build stamp. The derivation reads the workflow FILE, not the job, so every script that file runs became 'a script a main-checking-out workflow executes' - including this one, which the smoke job runs from the PUSHED ref's copy and which main never executes. Pinned to the bytes both branches carry (blob 276569fc7d59) so an edit to one copy cannot pass the build without this manifest moving; no authoritative side is declared, for the same reason the build-and-smoke entry above declares none. Two facts worth keeping: the two copies were identical on the day it was pinned, and the honest fix for the coarse derivation is a per-job read, not a wider pin."
   }
  ]
 }
