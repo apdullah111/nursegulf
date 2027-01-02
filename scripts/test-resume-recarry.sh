@@ -102,7 +102,12 @@ else
   if [ "$rc2" -eq 0 ] && [ "$same" = yes ]; then
     ok "GREEN: after the carry the same tree passes the same check, and the file is main's bytes"
   else
-    bad "GREEN: check rc=$rc2, tree file equals main: $same" "$(printf '%s' "$out2" | tail -1)"
+    # THE FAILURE HAS TO CARRY ITS OWN EVIDENCE. The run log needs admin on this repository, so a bare
+    # "rc=1, same=no" is unreadable from outside and cost a round trip. Everything that decides this
+    # verdict goes into the one line the annotation keeps: the carry's exit code and its last words,
+    # the check's first complaint, and what the tree actually holds against what main holds.
+    diag="carry_rc=$carry_rc carry_tail=$(tail -1 /tmp/resume-carry.log 2>/dev/null | cut -c1-120) check=$(printf '%s' "$out2" | grep -m1 -iE 'MOVED|FAIL|cannot' | cut -c1-140) tree_stamp=$(python3 -c "import json;print(json.load(open('$SCRATCH/courses/index.json')).get('build_at'))" 2>/dev/null) main_stamp=$(git -C "$SCRATCH" show "$MAIN_MOVED:courses/index.json" 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin).get('build_at'))" 2>/dev/null)"
+    bad "GREEN: check rc=$rc2, tree file equals main: $same" "$diag"
   fi
 fi
 
