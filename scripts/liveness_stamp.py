@@ -4,15 +4,8 @@
 A stamp answers one question: when did this job last succeed? It is written by the job itself, as
 its last step, after the work and after the content commit, and it is written on every successful
 run - a run that changed nothing still writes it, because the heartbeat is its own reason to commit.
-Only on success, for every job that reports a heartbeat: a job that dies at step five leaves the
-previous stamp standing, and that is the signal.
-
-ONE EXCEPTION, ADDED 2 JANUARY 2027. A job that reports an OUTCOME rather than a heartbeat - the build
-and smoke run on source - passes --outcome failure when its work failed, and then the stamp IS written
-with last_run.conclusion=failure and last_success carried forward unchanged. Without it a red build is
-invisible to every reader: the stamp simply does not move, which is indistinguishable from a quiet
-repository, and on 2 January 2027 twelve consecutive red builds went four hours with nothing but an
-unread mailbox to show for it.
+Only on success: a job that dies at step five leaves the previous stamp standing, and that is the
+signal.
 
 The time is the provider's run timestamp in UTC, never the runner's clock. The caller passes it with
 --timestamp; the workflows read it from the Actions API. If it cannot be read, the step fails and no
@@ -126,10 +119,6 @@ def main():
                          "stamp used to carry a dispatch instant even when the push failed.")
     ap.add_argument('--commit', action='store_true',
                     help='commit and push the stamp; the step fails if it does not land')
-    ap.add_argument('--outcome', choices=['success', 'failure'], default='success',
-                    help='what this run concluded. success advances last_success. failure records '
-                         'the run WITHOUT advancing last_success, so a red build is a fact in the '
-                         'stamp rather than an absence the reader has to infer (2 January 2027).')
     ap.add_argument('--dry-run', action='store_true', help='print the stamp, write and commit nothing')
     ap.add_argument('--push-url', default=os.environ.get('NG_PUSH_URL') or 'origin',
                     help='the remote the stamp is pushed to. Default origin, which is right inside a '
@@ -162,28 +151,19 @@ def main():
         except Exception:
             previous = None
 
-    failed = args.outcome == 'failure'
     witness = state_witness(root, entry.get('state'))
     # A job that cannot show the state it owns has not proved it did its work, and a stamp saying
     # "succeeded" would be the crash-read-as-a-value failure with a signature on it: an empty or
     # unreadable value consumed as a clean result. So this step fails, no stamp is written, and the
     # previous stamp stands - which is what a dead job looks like to the checker and the gate.
-    if entry.get('state') and not (witness or {}).get('as_of') and not failed:
+    if entry.get('state') and not (witness or {}).get('as_of'):
         die('the state this job owns cannot be read (%s); no stamp written. %s'
             % (witness.get('file') if witness else 'no state spec',
                (witness or {}).get('error') or 'it carries no value'))
-    last_run = dict(conclusion=args.outcome, at=iso(ts), run_id=args.run_id or None,
-                    run_url=args.run_url or None, head_sha=args.head_sha or None)
     stamp = dict(
         job=args.job,
         workflow=entry.get('workflow'),
-        # A FAILED RUN IS NOT A SUCCESS AND MUST NOT MOVE last_success. It is written anyway, because
-        # the alternative is that a red build leaves the previous stamp standing and reads as an old
-        # success - which is exactly how nine red runs went unnoticed on 2 January 2027. last_success
-        # carries the previous value forward unchanged (null if there has never been one, which is how
-        # "ran and has never passed" stays distinguishable from "never ran" - the latter has no file).
-        last_success=((previous or {}).get('last_success') if failed else iso(ts)),
-        last_run=last_run,
+        last_success=iso(ts),
         previous_success=(previous or {}).get('last_success'),
         run_id=args.run_id or None,
         run_url=args.run_url or None,
@@ -213,13 +193,8 @@ def main():
         f.write(body)
     os.replace(tmp, out_path)
     rel = os.path.relpath(out_path, root)
-    if failed:
-        print('liveness-stamp: wrote %s (FAILED run at %s; last_success left at %s, state %s)' %
-              (rel, stamp['last_run']['at'], stamp['last_success'] or 'never',
-               (witness or {}).get('as_of') or 'none'))
-    else:
-        print('liveness-stamp: wrote %s (%s, state %s)' %
-              (rel, stamp['last_success'], (witness or {}).get('as_of') or 'none'))
+    print('liveness-stamp: wrote %s (%s, state %s)' %
+          (rel, stamp['last_success'], (witness or {}).get('as_of') or 'none'))
 
     if not args.commit:
         return
@@ -231,8 +206,7 @@ def main():
     if staged.returncode == 0:
         print('liveness-stamp: nothing staged; the stamp on disk is already in the commit')
         return
-    msg = ('liveness: %s FAILED at %s' % (args.job, stamp['last_run']['at']) if failed
-           else 'liveness: %s succeeded at %s' % (args.job, stamp['last_success']))
+    msg = 'liveness: %s succeeded at %s' % (args.job, stamp['last_success'])
     detail = ['', 'Run: %s' % (stamp['run_url'] or 'unknown'),
               'State this job owns: %s' % (
                   ('%s %s = %s' % (witness['file'], witness['field'], witness['as_of']))
