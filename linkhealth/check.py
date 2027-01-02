@@ -281,6 +281,51 @@ def mark_throttled(host):
         THROTTLED.add(host)
 
 
+COOLDOWN_MINUTES = 20
+
+
+def cooldown_path():
+    """Where the cool-down list lives. A function, not a constant, so it follows REPO - the tests
+    point REPO at a scratch tree and a constant captured at import would write into the real repo."""
+    return os.path.join(REPO, 'linkhealth', 'throttle.json')
+_cooldown_lock = threading.Lock()
+
+
+def _cooldowns():
+    return load_json(cooldown_path(), {}) or {}
+
+
+def cooldown_active(host):
+    """Is this host still cooling down after a 429? A host that tells us to stop gets twenty
+    quiet minutes, not a retry in the next window: hitting a throttling board harder is how a
+    board becomes a permanent block (owner, 2026-01-02)."""
+    until = _cooldowns().get((host or '').lower())
+    if not until:
+        return False
+    return until > datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def set_cooldown(host, minutes=COOLDOWN_MINUTES):
+    host = (host or '').lower()
+    if not host:
+        return
+    try:
+        with _cooldown_lock:
+            cd = _cooldowns()
+            until = (datetime.datetime.now(datetime.timezone.utc)
+                     + datetime.timedelta(minutes=minutes)).replace(microsecond=0).isoformat()
+            cd[host] = until
+            # Drop expired entries so the file stays a short list of hosts actually cooling.
+            now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            cd = {k: v for k, v in cd.items() if v > now}
+            os.makedirs(os.path.dirname(cooldown_path()), exist_ok=True)
+            save_json(cooldown_path(), cd)
+    except Exception:
+        # The cool-down is a courtesy to the host, not a reading: if it cannot be written, the
+        # 429 still stands and nothing about the record changes.
+        pass
+
+
 def reset_throttles():
     """Forget which hosts parked us. Parking is a decision about one pass: the rest of that
     host's records wait for a LATER pass, and a later pass is a later sweep. THROTTLED is
@@ -355,6 +400,10 @@ def fetch(url, method='GET'):
         res.status = 429
         res.error_kind = 'throttled_429'
         return res
+    if cooldown_active(host):
+        res.status = 429
+        res.error_kind = 'throttled_cooldown'
+        return res
     for attempt in range(RETRIES_429 + 1):
         chain = _Chain()
         opener = urllib.request.build_opener(chain)
@@ -383,6 +432,7 @@ def fetch(url, method='GET'):
                 # One 429 is the host telling us to stop. Park it and keep the reading:
                 # the rest of its records wait for a later pass, unread, not marked dead.
                 mark_throttled(host)
+                set_cooldown(host)
                 return res
             if e.code in (502, 503, 504) and attempt < RETRIES_429:
                 GATE.penalise(host, 4.0 * (attempt + 1))
@@ -691,6 +741,13 @@ def classify(feed, rec, res):
         return Verdict(UNKNOWN, f'http_{status}', status, res.final_url, '')
     body = res.body
     if not body or len(body) < 400:
+        # A job board that answers 200 and hands over nothing to read is not the same fact as a
+        # host refusing us. It is a page this reader cannot see inside - usually a client-rendered
+        # shell - so it gets the unverifiable state rather than being folded into unknown, where it
+        # would read like a failed read and be re-tried forever (owner, 2026-01-02).
+        if feed == 'jobs':
+            return Verdict(UNVERIFIABLE, 'app_shell_by_fetch', status, res.final_url,
+                           f'{len(body)} bytes with nothing a reader can see; the page answered')
         return Verdict(UNKNOWN, 'empty_body', status, res.final_url, f'{len(body)} bytes')
     text = visible_text(body)
     pt = page_title(body)
@@ -894,12 +951,87 @@ def oracle_ce_verdict(rec):
                    "listed on the board's requisition list" + (f', ends {ends}' if ends else ''))
 
 
+# --- Workday boards ------------------------------------------------------------------
+# Measured 2026-01-02: a Workday job page answers 200 with an app shell - <title></title>, no
+# readable text - so a fetch-based reading is UNKNOWN forever, which is not the same fact as a
+# 429. Workday's own client API answers the liveness question in JSON: /wday/cxs/<tenant>/<site>/job/
+# <path> returns jobPostingInfo for a live posting and 404 for one that is gone (verified on a live
+# and a bogus id). So these rows are read from the record, like the Oracle Cloud boards.
+WORKDAY_URL = re.compile(r'^https?://(?P<host>[^/]+\.myworkday(?:jobs|site)\.com)/(?P<rest>.+)', re.I)
+_LOCALE = re.compile(r'^[a-z]{2}(-[A-Za-z]{2})?$')
+_WORKDAY_CACHE = {}
+_WORKDAY_LOCK = threading.Lock()
+
+
+def workday_api_url(url):
+    """The client API URL for a Workday job page, or None if this is not one."""
+    m = WORKDAY_URL.match(url or '')
+    if not m:
+        return None
+    host, rest = m.group('host').lower(), m.group('rest')
+    segs = [s for s in rest.split('/') if s]
+    if segs and _LOCALE.match(segs[0]):
+        segs = segs[1:]
+    if len(segs) >= 4 and segs[0] == 'recruiting':
+        tenant, site, tail = segs[1], segs[2], segs[3:]
+    elif len(segs) >= 2 and segs[1] == 'job':
+        tenant, site, tail = host.split('.')[0], segs[0], segs[1:]
+    else:
+        return None
+    if not tail or tail[0] != 'job':
+        return None
+    return f'https://{host}/wday/cxs/{tenant}/{site}/' + '/'.join(tail)
+
+
+def workday_verdict(rec):
+    """A verdict from the board's own client API, or None if this URL is not a Workday page."""
+    api = workday_api_url(rec.get('url'))
+    if not api:
+        return None
+    with _WORKDAY_LOCK:
+        cached = _WORKDAY_CACHE.get(api)
+    if cached is None:
+        res = fetch(api)
+        if res.error or res.status != 200:
+            if res.status in (429, 403) or res.error_kind in ('throttled_429', 'blocked_403'):
+                return Verdict(UNKNOWN, 'throttled_429', res.status, rec['url'],
+                               'the board\'s client API refused this pass')
+            if res.status in (404, 410):
+                cached = {'gone': True}
+            else:
+                return Verdict(UNKNOWN, 'adapter_error', res.status, rec['url'],
+                               f'Workday client API: {res.error or res.status}')
+        else:
+            try:
+                info = (json.loads(res.body).get('jobPostingInfo') or {})
+            except Exception as e:
+                return Verdict(UNKNOWN, 'adapter_error', res.status, rec['url'],
+                               f'Workday client API: {type(e).__name__}: {e}')
+            if not info:
+                return Verdict(UNKNOWN, 'adapter_error', res.status, rec['url'],
+                               'the API answered without jobPostingInfo')
+            cached = {'title': info.get('title') or '', 'ends': (info.get('endDate') or '')[:10] or None}
+        with _WORKDAY_LOCK:
+            _WORKDAY_CACHE[api] = cached
+    if cached.get('gone'):
+        return Verdict(DEAD, 'source_delisted', 404, rec['url'],
+                       "the board's client API answers 404 for this posting")
+    ends = cached.get('ends')
+    if ends and ends < datetime.date.today().isoformat():
+        return Verdict(DEAD, 'source_closed', 200, rec['url'], f'board posting end date {ends}')
+    return Verdict(ALIVE, 'source_listed', 200, rec['url'],
+                   "listed in the board's client API" + (f', ends {ends}' if ends else ''))
+
+
 def adapter_verdict(rec):
     """A verdict from the source's own list, or None when no adapter owns this host."""
     host = host_of(rec['url'])
     ov = oracle_ce_verdict(rec)
     if ov is not None:
         return ov
+    wv = workday_verdict(rec)
+    if wv is not None:
+        return wv
     if host in SPA_HOSTS and 'mycareersfuture' in host:
         data = mcf_open_set()
         if data['error']:

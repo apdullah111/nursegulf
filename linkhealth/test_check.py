@@ -174,7 +174,18 @@ class Base(unittest.TestCase):
         return [r['id'] for r in doc[key]]
 
     def sweep(self, feeds=('courses',), **kw):
+        # A sweep in these tests stands for a later pass, which in production is hours away: clear
+        # the 429 cool-down so one throttled reading does not silently skip the next test sweep.
+        self.clear_cooldowns()
         return self.lh.sweep(list(feeds), budget=30, force=True, **kw)
+
+    def clear_cooldowns(self):
+        try:
+            path = self.lh.cooldown_path()
+            if os.path.exists(path):
+                os.remove(path)
+        except Exception:
+            pass
 
     def state(self):
         return json.load(open(os.path.join(self.home, 'state.json'), encoding='utf8'))
@@ -576,6 +587,90 @@ class TestUnverifiable(Base):
                          'a list that did not end cannot prove an absence')
         v = self._verdict({}, error='HTTP 503')
         self.assertEqual((v.kind, v.reason), ('unknown', 'adapter_error'))
+
+
+class TestWorkdayAndShells(Base):
+    """A Workday job page answers 200 with a shell; its client API answers the real question.
+
+    Measured 2026-01-02: 38 served rows came back 200 with nothing readable, 33 more were 429s, and
+    both were being counted as one "unknown". They are different facts - one is a page we cannot see
+    inside, the other is a host refusing us - and the first has a record to read instead.
+    """
+
+    def test_workday_api_url_both_shapes(self):
+        site = ('https://wd3.myworkdaysite.com/en-US/recruiting/hcahealthcare/hcacareers/job/'
+                'The-Lister-Hospital/Senior-Staff-Nurse---Endosopy_0054167')
+        self.assertEqual(
+            self.lh.workday_api_url(site),
+            'https://wd3.myworkdaysite.com/wday/cxs/hcahealthcare/hcacareers/job/'
+            'The-Lister-Hospital/Senior-Staff-Nurse---Endosopy_0054167')
+        jobs = ('https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/'
+                'Nottingham/Senior-Staff-Nurse_R123')
+        self.assertEqual(
+            self.lh.workday_api_url(jobs),
+            'https://ramsayhealthcare.wd3.myworkdayjobs.com/wday/cxs/ramsayhealthcare/'
+            'Ramsay_Careers/job/Nottingham/Senior-Staff-Nurse_R123')
+        self.assertIsNone(self.lh.workday_api_url('https://example.com/job/1'))
+
+    def _wd(self, status, body='{}'):
+        rec = {'feed': 'jobs', 'id': '1', 'title': 'Staff Nurse',
+               'url': 'https://ramsayhealthcare.wd3.myworkdayjobs.com/en-US/Ramsay_Careers/job/'
+                      'Nottingham/Senior-Staff-Nurse_R123', 'raw': {}}
+        old_fetch, old_cache = self.lh.fetch, dict(self.lh._WORKDAY_CACHE)
+        self.lh._WORKDAY_CACHE.clear()
+
+        def fake(url):
+            res = self.lh.Response()
+            res.status, res.body, res.final_url = status, body, url
+            return res
+        self.lh.fetch = fake
+        try:
+            return self.lh.adapter_verdict(rec)
+        finally:
+            self.lh.fetch = old_fetch
+            self.lh._WORKDAY_CACHE.clear()
+            self.lh._WORKDAY_CACHE.update(old_cache)
+
+    def test_workday_verdicts(self):
+        v = self._wd(200, '{"jobPostingInfo": {"title": "Senior Staff Nurse", "endDate": "2027-02-01"}}')
+        self.assertEqual((v.kind, v.reason), ('alive', 'source_listed'))
+        v = self._wd(200, '{"jobPostingInfo": {"title": "Senior Staff Nurse", "endDate": "2026-12-01"}}')
+        self.assertEqual((v.kind, v.reason), ('dead', 'source_closed'))
+        v = self._wd(404)
+        self.assertEqual((v.kind, v.reason), ('dead', 'source_delisted'))
+        v = self._wd(429)
+        self.assertEqual((v.kind, v.reason), ('unknown', 'throttled_429'),
+                         'a refused API is a refusal, never a closure')
+
+    def test_jobs_page_with_nothing_to_read_is_its_own_state(self):
+        Handler.routes = {'/jobs/shell': (200, '')}
+        rec = {'feed': 'jobs', 'id': '1', 'title': 'Staff Nurse',
+               'url': self.base + '/jobs/shell', 'raw': {}}
+        v = self.lh.check_record('jobs', rec)
+        self.assertEqual((v.kind, v.reason), ('unverifiable', 'app_shell_by_fetch'))
+
+    def test_a_throttled_host_cools_down_without_another_request(self):
+        Handler.routes = {'/jobs/x': (200, page('Staff Nurse'))}
+        Handler.hits = []
+        host = self.lh.host_of(self.base)
+        self.lh.reset_throttles()
+        self.lh.set_cooldown(host, minutes=5)
+        try:
+            rec = {'feed': 'jobs', 'id': '1', 'title': 'Staff Nurse',
+                   'url': self.base + '/jobs/x', 'raw': {}}
+            self.assertTrue(self.lh.cooldown_active(host), 'the host must be cooling')
+            v = self.lh.check_record('jobs', rec)
+            self.assertEqual(v.kind, 'unknown')
+            self.assertEqual(Handler.hits, [], 'a cooling host must not be hit again')
+        finally:
+            self.lh._cooldowns  # noqa: B018 - keep the helper referenced
+            import json as _j, os as _o
+            try:
+                cd = _j.load(open(self.lh.cooldown_path()))
+                cd.pop(host, None)
+                _j.dump(cd, open(self.lh.cooldown_path(), 'w'))
+            except Exception:
+                pass
 
 
 if __name__ == '__main__':
