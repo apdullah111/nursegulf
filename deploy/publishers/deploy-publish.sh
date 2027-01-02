@@ -779,13 +779,38 @@ URL=git@github.com:apdullah111/nursegulf.git
 # /tmp/nursegulf-publish.lock that the next run read as a live lock until it aged out (06:17 to 09:55
 # today: read as STALE at 13,058s). The trap now removes it, and only when the path still points at the
 # inode this run holds - an unlink of a path another run has since recreated would delete a live lock.
-LOCK_FILE=/tmp/nursegulf-publish.lock
+# --- lock: take-or-adopt (scripts/test-lock-across-restart.sh runs exactly these lines) ---
+LOCK_FILE=${PUBLISH_LOCK_FILE:-/tmp/nursegulf-publish.lock}
+# THE LOCK CROSSES THE RESTART (2 January 2027). A rejected push makes this publisher rebase and exec
+# itself, and the old restart closed fd 9 first (exec 9>&-), which releases the flock. Between that
+# close and the restarted process taking the lock again, the publish held nothing - and a floor that
+# was waiting on the lock took it and carried a tree the publish was still writing. On 2 January at
+# 06:17 a floor waited twelve minutes and carried the moment the lock vanished, which is the lock
+# working and then not existing. So the restart now KEEPS fd 9 open across the exec, and the restarted
+# process ADOPTS the lock it already holds instead of taking it a second time. The window in which the
+# lock does not exist becomes zero, which is the only thing "one publish at a time" can mean.
+# scripts/test-lock-across-restart.sh executes this block and the restart line verbatim and proves both
+# halves: with the old shape a blocked waiter gets the lock mid-restart, with this shape it cannot.
+if [ "${PUBLISH_LOCK_HELD:-0}" = 1 ] && : >&9 2>/dev/null; then
+  # fd 9 came across the exec. It is the descriptor this run has held since before the restart.
+  LOCK_OWN_INODE=$(stat -Lc %i /proc/$$/fd/9 2>/dev/null || true)
+  if flock -n 9; then
+    echo "== the publish lock came across the restart on fd 9 (inode ${LOCK_OWN_INODE:-unknown}); it was never released, so nothing could take it in between"
+  else
+    # Should be impossible. If it ever happens, say so and take the lock the ordinary way below rather
+    # than publishing without one - and the WARN is the line that says a gap was possible here.
+    echo "WARN: the inherited publish lock is not held on fd 9 - taking the lock again, and a gap was possible before it" >&2
+    PUBLISH_LOCK_HELD=0
+  fi
+fi
+if [ "${PUBLISH_LOCK_HELD:-0}" != 1 ]; then
 exec 9>"$LOCK_FILE"
 # THE INODE IS READ AFTER THE OPEN, NOT BEFORE (31 December 2026). Read from the path first, it was empty
 # on the run that created the file - so the guard that keeps the trap from deleting someone else's lock
 # also kept it from deleting its own, and the file survived every clean run. It is read from fd 9, which
 # is the inode this run actually holds, whatever the path has been replaced with since.
 LOCK_OWN_INODE=$(stat -Lc %i /proc/$$/fd/9 2>/dev/null || true)
+fi
 if ! flock -n 9; then
   LOCK_OWN_INODE=''   # not ours: this run holds no lock, so it removes nothing on the way out
   # A LOCK THAT CANNOT NAME ITS HOLDER IS A DEAD END (27 December 2026). At 12:45 the publisher rebased
@@ -821,6 +846,7 @@ if ! flock -n 9; then
     exit 1
   fi
 fi
+# --- end lock: take-or-adopt ---
 # THE LOCK OTHER SANDBOXES CAN SEE (main, 28 December 2026). /tmp/nursegulf-publish.lock is invisible
 # outside this box, and the pushes that diverged main twice today came from lanes in their own
 # sandboxes. This ref is the same lock written where any lane can read it. Best effort in every
@@ -1082,10 +1108,12 @@ RECONCILE_CARRY
     return 1
   fi
   git rebase "$MAIN_TIP" || { echo "STOPPED: could not rebase the deploy tree onto main; nothing pushed." >&2; return 1; }
-  exec 9>&-
+  # THE LOCK IS NOT CLOSED HERE (2 January 2027). This line used to be `exec 9>&-`, which released the
+  # flock before the restart; a waiter took the lock in that gap and carried while the publish was still
+  # writing. fd 9 stays open across the exec and the restarted run adopts it in the lock block at the top.
   # The run id is what lets the restarted process recognise its own record and resume instead of
   # refusing itself. Without it this exec was a dead end for any publish whose push was rejected.
-  PUBLISH_RUN_ID=$PUB_RUN_ID PUBLISH_ATTEMPT=$((ATTEMPT + 1)) exec bash "$0" "$DIST" "$TREE" "$MSG"
+  PUBLISH_LOCK_HELD=1 PUBLISH_RUN_ID=$PUB_RUN_ID PUBLISH_ATTEMPT=$((ATTEMPT + 1)) exec bash "$0" "$DIST" "$TREE" "$MSG"
   return 1
 }
 SITE=https://apdullah111.github.io/nursegulf
