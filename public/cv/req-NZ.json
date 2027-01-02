@@ -1,27 +1,663 @@
 {
- "built_at": "2026-12-21T01:55:31.649743Z",
+ "built_at": "2027-01-02T01:59:12.949765Z",
  "country": "NZ",
  "source": "advert pages on the employers' own boards",
  "full_text": false,
- "note": "234 postings recorded for this country. 234 were read from their own advert text and 165 of those carry requirement items. 69 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
- "postings_with_items": 165,
+ "note": "209 postings recorded for this country. 209 were read from their own advert text and 145 of those carry requirement items. 64 were read and the advert stated no requirement we could assign, so they carry no items. A posting with no record here cannot be ranked.",
+ "postings_with_items": 145,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
   {
-   "key": "NZ|health new zealand te whatu ora te matau a maui hawke s bay|registered nurse maxillofacial ent|hastings",
-   "posting_id": "nz-te-whatu-ora-b44717440d",
-   "id": "nz-te-whatu-ora-b44717440d",
-   "title": "Registered Nurse - Maxillofacial/ENT",
-   "employer": "Health New Zealand - Te Whatu Ora Te Matau a Māui Hawke's Bay",
-   "city": "Hastings",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226747559&in_orderby=originaldate%20desc",
-   "posted": "2026-12-21",
+   "key": "NZ|health new zealand te whatu ora te tai tokerau|registered nurse general ward|dargaville",
+   "posting_id": "nz-te-whatu-ora-d090326dd0",
+   "id": "nz-te-whatu-ora-d090326dd0",
+   "title": "Registered Nurse - General Ward",
+   "employer": "Health New Zealand - Te Whatu Ora Te Tai Tokerau",
+   "city": "Dargaville",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226750253&in_orderby=originaldate%20desc",
+   "posted": "2026-12-31",
+   "spec": "general",
+   "level": "entry",
+   "years": 2,
+   "items": [],
+   "chars": 5435,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora te pae hauora o ruahine o tararua midcentral|charge nurse manager emergency department|palmerston north",
+   "posting_id": "nz-te-whatu-ora-e01a1a3892",
+   "id": "nz-te-whatu-ora-e01a1a3892",
+   "title": "Charge Nurse Manager, Emergency Department",
+   "employer": "Health New Zealand - Te Whatu Ora Te Pae Hauora o Ruahine o Tararua MidCentral",
+   "city": "Palmerston North",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/1952818",
+   "posted": "2026-12-31",
+   "spec": "ed",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "edu_postbasic",
+    "cl_ed"
+   ],
+   "chars": 7474,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora lakes|duty nurse manager|rotorua",
+   "posting_id": "nz-te-whatu-ora-d6f288824f",
+   "id": "nz-te-whatu-ora-d6f288824f",
+   "title": "Duty Nurse Manager",
+   "employer": "Health New Zealand - Te Whatu Ora Lakes",
+   "city": "Rotorua",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226721876&in_orderby=originaldate%20desc",
+   "posted": "2026-12-31",
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": [],
+   "chars": 4038,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora waitaha canterbury|community mental health nurse caf access team|christchurch",
+   "posting_id": "nz-te-whatu-ora-93d2aa7412",
+   "id": "nz-te-whatu-ora-93d2aa7412",
+   "title": "Community Mental Health Nurse - CAF Access Team",
+   "employer": "Health New Zealand - Te Whatu Ora Waitaha Canterbury",
+   "city": "Christchurch",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226736524&in_orderby=originaldate%20desc",
+   "posted": "2026-12-31",
+   "spec": "mental",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 1008,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|charge nurse ward 71|central auckland",
+   "posting_id": "nz-te-whatu-ora-0acd943a38",
+   "id": "nz-te-whatu-ora-0acd943a38",
+   "title": "Charge Nurse - Ward 71",
+   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
+   "city": "Central Auckland",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226727539&in_orderby=originaldate%20desc",
+   "posted": "2026-12-30",
+   "spec": "general",
+   "level": "advanced",
+   "years": 3,
+   "items": [],
+   "chars": 5060,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|clinical nurse specialist sct outpatients|central auckland",
+   "posting_id": "nz-te-whatu-ora-15577a61df",
+   "id": "nz-te-whatu-ora-15577a61df",
+   "title": "Clinical Nurse Specialist SCT Outpatients",
+   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
+   "city": "Central Auckland",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226750065&in_orderby=originaldate%20desc",
+   "posted": "2026-12-30",
+   "spec": "general",
+   "level": "specialist",
+   "years": null,
+   "items": [
+    "cert_iv",
+    "edu_masters",
+    "sk_medication"
+   ],
+   "chars": 6716,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora waitaha canterbury|community mental health nurse single point of entry|christchurch",
+   "posting_id": "nz-te-whatu-ora-5d01c9bc9c",
+   "id": "nz-te-whatu-ora-5d01c9bc9c",
+   "title": "Community Mental Health Nurse - Single Point of Entry",
+   "employer": "Health New Zealand - Te Whatu Ora Waitaha Canterbury",
+   "city": "Christchurch",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226749925&in_orderby=originaldate%20desc",
+   "posted": "2026-12-30",
+   "spec": "mental",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_mental",
+    "sk_triage"
+   ],
+   "chars": 4025,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|nurse specialist ostomy|central auckland",
+   "posting_id": "nz-te-whatu-ora-6bb4a7f812",
+   "id": "nz-te-whatu-ora-6bb4a7f812",
+   "title": "Nurse Specialist - Ostomy",
+   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
+   "city": "Central Auckland",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226727971&in_orderby=originaldate%20desc",
+   "posted": "2026-12-29",
+   "spec": "general",
+   "level": "specialist",
+   "years": null,
+   "items": [],
+   "chars": 4662,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|registered nurse district nursing|central auckland",
+   "posting_id": "nz-te-whatu-ora-8cbe2b4731",
+   "id": "nz-te-whatu-ora-8cbe2b4731",
+   "title": "Registered Nurse - District Nursing",
+   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
+   "city": "Central Auckland",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226729645&in_orderby=originaldate%20desc",
+   "posted": "2026-12-29",
+   "spec": "community",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cert_iv",
+    "cl_community",
+    "sk_wound",
+    "sk_medication"
+   ],
+   "chars": 3993,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora lakes|registered nurse agency permanent flexi|rotorua",
+   "posting_id": "nz-te-whatu-ora-2e22cbee48",
+   "id": "nz-te-whatu-ora-2e22cbee48",
+   "title": "Registered Nurse Agency Permanent Flexi",
+   "employer": "Health New Zealand - Te Whatu Ora Lakes",
+   "city": "Rotorua",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226402690&in_orderby=originaldate%20desc",
+   "posted": "2026-12-29",
+   "spec": "general",
+   "level": "entry",
+   "years": 3,
+   "items": [],
+   "chars": 3971,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora counties manukau|registered nurse emergency department|south east auckland",
+   "posting_id": "nz-te-whatu-ora-e3db36d176",
+   "id": "nz-te-whatu-ora-e3db36d176",
+   "title": "Registered Nurse, Emergency Department",
+   "employer": "Health New Zealand - Te Whatu Ora Counties Manukau",
+   "city": "South & East Auckland",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226503493&in_orderby=originaldate%20desc",
+   "posted": "2026-12-29",
+   "spec": "ed",
+   "level": "entry",
+   "years": 2,
+   "items": [
+    "cl_ed"
+   ],
+   "chars": 3966,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|te whatu ora|public health nurse palmerston north nphs|palmerston north",
+   "posting_id": "nz-te-whatu-ora-defcf58cb7",
+   "id": "nz-te-whatu-ora-defcf58cb7",
+   "title": "Public Health Nurse - Palmerston North - NPHS",
+   "employer": "Te Whatu Ora",
+   "city": "Palmerston North",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/HNZ-1961469",
+   "posted": "2026-12-28",
+   "spec": "community",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_community"
+   ],
+   "chars": 5047,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora waitemata|nurse educator theatre services|north shore west auckland",
+   "posting_id": "nz-te-whatu-ora-892135530d",
+   "id": "nz-te-whatu-ora-892135530d",
+   "title": "Nurse Educator, Theatre Services",
+   "employer": "Health New Zealand - Te Whatu Ora Waitematā",
+   "city": "North Shore/West Auckland",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226749758&in_orderby=originaldate%20desc",
+   "posted": "2026-12-27",
+   "spec": "theatre",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "edu_postbasic",
+    "cl_theatre"
+   ],
+   "chars": 3196,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora waitemata|associate clinical charge nurse ward 12 older adults mental health ipu|north shore west auckland",
+   "posting_id": "nz-te-whatu-ora-77e95c5b4a",
+   "id": "nz-te-whatu-ora-77e95c5b4a",
+   "title": "Associate Clinical Charge Nurse - Ward 12 Older Adults Mental Health IPU",
+   "employer": "Health New Zealand - Te Whatu Ora Waitematā",
+   "city": "North Shore/West Auckland",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226749756&in_orderby=originaldate%20desc",
+   "posted": "2026-12-27",
+   "spec": "mental",
+   "level": "advanced",
+   "years": 5,
+   "items": [
+    "cl_mental"
+   ],
+   "chars": 3485,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora waitemata|clinical nurse specialist respiratory maori|north shore west auckland",
+   "posting_id": "nz-te-whatu-ora-7d12ce6444",
+   "id": "nz-te-whatu-ora-7d12ce6444",
+   "title": "Clinical Nurse Specialist, Respiratory, Maori",
+   "employer": "Health New Zealand - Te Whatu Ora Waitematā",
+   "city": "North Shore/West Auckland",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226733273&in_orderby=originaldate%20desc",
+   "posted": "2026-12-24",
+   "spec": "general",
+   "level": "specialist",
+   "years": null,
+   "items": [
+    "edu_postbasic",
+    "sk_ventilator"
+   ],
+   "chars": 4826,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora waitemata|charge nurse manager emergency department north shore hospital|north shore west auckland",
+   "posting_id": "nz-te-whatu-ora-209ef9eedc",
+   "id": "nz-te-whatu-ora-209ef9eedc",
+   "title": "Charge Nurse Manager, Emergency Department, North Shore Hospital",
+   "employer": "Health New Zealand - Te Whatu Ora Waitematā",
+   "city": "North Shore/West Auckland",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226749410&in_orderby=originaldate%20desc",
+   "posted": "2026-12-24",
+   "spec": "ed",
+   "level": "advanced",
+   "years": 5,
+   "items": [
+    "cl_ed"
+   ],
+   "chars": 3152,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora waitemata|registered nurse youth aod general focus kingsland|central auckland",
+   "posting_id": "nz-te-whatu-ora-56cb1069d3",
+   "id": "nz-te-whatu-ora-56cb1069d3",
+   "title": "Registered Nurse - Youth AOD General Focus - Kingsland",
+   "employer": "Health New Zealand - Te Whatu Ora Waitematā",
+   "city": "Central Auckland",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226749409&in_orderby=originaldate%20desc",
+   "posted": "2026-12-24",
    "spec": "general",
    "level": "entry",
    "years": null,
    "items": [],
-   "chars": 4700,
+   "chars": 4760,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora waitemata|nurse educator supported first year of practise|north shore west auckland",
+   "posting_id": "nz-te-whatu-ora-a6326af687",
+   "id": "nz-te-whatu-ora-a6326af687",
+   "title": "Nurse Educator, Supported First Year of Practise",
+   "employer": "Health New Zealand - Te Whatu Ora Waitematā",
+   "city": "North Shore/West Auckland",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226749338&in_orderby=originaldate%20desc",
+   "posted": "2026-12-23",
+   "spec": "general",
+   "level": "entry",
+   "years": 5,
+   "items": [],
+   "chars": 3091,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|registered nurse motutapu ward|central auckland",
+   "posting_id": "nz-te-whatu-ora-beb499f6e4",
+   "id": "nz-te-whatu-ora-beb499f6e4",
+   "title": "Registered Nurse: Motutapu Ward",
+   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
+   "city": "Central Auckland",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226749413&in_orderby=originaldate%20desc",
+   "posted": "2026-12-23",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 4055,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora waitaha canterbury|community mental health nurse psaid outpatients|christchurch",
+   "posting_id": "nz-te-whatu-ora-9c16918c18",
+   "id": "nz-te-whatu-ora-9c16918c18",
+   "title": "Community Mental Health Nurse - PSAID Outpatients",
+   "employer": "Health New Zealand - Te Whatu Ora Waitaha Canterbury",
+   "city": "Christchurch",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226629211&in_orderby=originaldate%20desc",
+   "posted": "2026-12-23",
+   "spec": "mental",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_mental"
+   ],
+   "chars": 5230,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora waitaha canterbury|maori clinical nurse specialist acute inpatient group hillmorton hospital|christchurch",
+   "posting_id": "nz-te-whatu-ora-84c0cf6b74",
+   "id": "nz-te-whatu-ora-84c0cf6b74",
+   "title": "Māori Clinical Nurse Specialist - Acute Inpatient Group Hillmorton Hospital",
+   "employer": "Health New Zealand - Te Whatu Ora Waitaha Canterbury",
+   "city": "Christchurch",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226635269&in_orderby=originaldate%20desc",
+   "posted": "2026-12-22",
+   "spec": "general",
+   "level": "specialist",
+   "years": null,
+   "items": [],
+   "chars": 5622,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora taranaki|clinical nurse specialist diabetes|new plymouth",
+   "posting_id": "nz-te-whatu-ora-009f6ad4cd",
+   "id": "nz-te-whatu-ora-009f6ad4cd",
+   "title": "Clinical Nurse Specialist - Diabetes",
+   "employer": "Health New Zealand - Te Whatu Ora Taranaki",
+   "city": "New Plymouth",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226721108&in_orderby=originaldate%20desc",
+   "posted": "2026-12-22",
+   "spec": "general",
+   "level": "specialist",
+   "years": null,
+   "items": [],
+   "chars": 5983,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|te whatu ora|public health nurse dunstan nphs|queenstown",
+   "posting_id": "nz-te-whatu-ora-815520c323",
+   "id": "nz-te-whatu-ora-815520c323",
+   "title": "Public Health Nurse - Dunstan - NPHS",
+   "employer": "Te Whatu Ora",
+   "city": "Queenstown",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/HNZ-1953778A",
+   "posted": "2026-12-22",
+   "spec": "community",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_community"
+   ],
+   "chars": 5115,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora lakes|registered nurse emergency department|whakatane",
+   "posting_id": "nz-te-whatu-ora-d1f1ba5dcf",
+   "id": "nz-te-whatu-ora-d1f1ba5dcf",
+   "title": "Registered Nurse - Emergency Department",
+   "employer": "Health New Zealand - Te Whatu Ora Lakes",
+   "city": "Whakatane",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226748674&in_orderby=originaldate%20desc",
+   "posted": "2026-12-22",
+   "spec": "ed",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_ed"
+   ],
+   "chars": 4391,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora te tai tokerau|registered nurse medical services whangarei|whangarei",
+   "posting_id": "nz-te-whatu-ora-60b4223842",
+   "id": "nz-te-whatu-ora-60b4223842",
+   "title": "Registered Nurse - Medical Services - Whangarei",
+   "employer": "Health New Zealand - Te Whatu Ora Te Tai Tokerau",
+   "city": "Whangarei",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226748971&in_orderby=originaldate%20desc",
+   "posted": "2026-12-22",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "soft_shift"
+   ],
+   "chars": 4619,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora lakes|district nurse rotorua casual|rotorua",
+   "posting_id": "nz-te-whatu-ora-8c25a75011",
+   "id": "nz-te-whatu-ora-8c25a75011",
+   "title": "District Nurse Rotorua - Casual",
+   "employer": "Health New Zealand - Te Whatu Ora Lakes",
+   "city": "Rotorua",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226432502&in_orderby=originaldate%20desc",
+   "posted": "2026-12-22",
+   "spec": "community",
+   "level": "entry",
+   "years": null,
+   "items": [
+    "cl_community",
+    "sk_wound"
+   ],
+   "chars": 4086,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora te tai tokerau|nurse unit manager ioc|whangarei",
+   "posting_id": "nz-te-whatu-ora-cebf7e0f86",
+   "id": "nz-te-whatu-ora-cebf7e0f86",
+   "title": "Nurse Unit Manager - IOC",
+   "employer": "Health New Zealand - Te Whatu Ora Te Tai Tokerau",
+   "city": "Whangarei",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226748676&in_orderby=originaldate%20desc",
+   "posted": "2026-12-22",
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "edu_postbasic",
+    "edu_masters"
+   ],
+   "chars": 4536,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora waitemata|clinical nurse specialist respiratory|north shore west auckland",
+   "posting_id": "nz-te-whatu-ora-e713430e43",
+   "id": "nz-te-whatu-ora-e713430e43",
+   "title": "Clinical Nurse Specialist, Respiratory",
+   "employer": "Health New Zealand - Te Whatu Ora Waitematā",
+   "city": "North Shore/West Auckland",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226748852&in_orderby=originaldate%20desc",
+   "posted": "2026-12-22",
+   "spec": "general",
+   "level": "specialist",
+   "years": null,
+   "items": [
+    "sk_ventilator"
+   ],
+   "chars": 3594,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora lakes|registered nurse surgical|rotorua",
+   "posting_id": "nz-te-whatu-ora-01582b2f36",
+   "id": "nz-te-whatu-ora-01582b2f36",
+   "title": "Registered Nurse - Surgical",
+   "employer": "Health New Zealand - Te Whatu Ora Lakes",
+   "city": "Rotorua",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226748854&in_orderby=originaldate%20desc",
+   "posted": "2026-12-22",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 3838,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora southern|clinical nurse coordinator|timaru and south canterbury",
+   "posting_id": "nz-te-whatu-ora-dc1bfe7cfb",
+   "id": "nz-te-whatu-ora-dc1bfe7cfb",
+   "title": "Clinical Nurse Coordinator",
+   "employer": "Health New Zealand - Te Whatu Ora Southern",
+   "city": "Timaru and South Canterbury",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/944",
+   "posted": "2026-12-22",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 4044,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora waitaha canterbury|registered nurse psaid aroha pai|christchurch",
+   "posting_id": "nz-te-whatu-ora-d514ea2c2f",
+   "id": "nz-te-whatu-ora-d514ea2c2f",
+   "title": "Registered Nurse - PSAID (Aroha Pai)",
+   "employer": "Health New Zealand - Te Whatu Ora Waitaha Canterbury",
+   "city": "Christchurch",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226731160&in_orderby=originaldate%20desc",
+   "posted": "2026-12-22",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 3861,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora lakes|clinical nurse manager district nursing|tauranga",
+   "posting_id": "nz-te-whatu-ora-6860c2b5e0",
+   "id": "nz-te-whatu-ora-6860c2b5e0",
+   "title": "Clinical Nurse Manager - District Nursing",
+   "employer": "Health New Zealand - Te Whatu Ora Lakes",
+   "city": "Tauranga",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226748260&in_orderby=originaldate%20desc",
+   "posted": "2026-12-22",
+   "spec": "community",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "edu_bsn",
+    "edu_postbasic",
+    "edu_masters",
+    "cl_community",
+    "sk_ventilator",
+    "sk_wound"
+   ],
+   "chars": 5651,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora taranaki|director of nursing|new plymouth",
+   "posting_id": "nz-te-whatu-ora-3aad104c4b",
+   "id": "nz-te-whatu-ora-3aad104c4b",
+   "title": "Director of Nursing",
+   "employer": "Health New Zealand - Te Whatu Ora Taranaki",
+   "city": "New Plymouth",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226747946&in_orderby=originaldate%20desc",
+   "posted": "2026-12-21",
+   "spec": "general",
+   "level": "advanced",
+   "years": null,
+   "items": [
+    "cert_infection"
+   ],
+   "chars": 6863,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora lakes|registered nurse lichs rotorua casual|rotorua",
+   "posting_id": "nz-te-whatu-ora-a33888f066",
+   "id": "nz-te-whatu-ora-a33888f066",
+   "title": "Registered Nurse (LICHS) Rotorua - Casual",
+   "employer": "Health New Zealand - Te Whatu Ora Lakes",
+   "city": "Rotorua",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226622481&in_orderby=originaldate%20desc",
+   "posted": "2026-12-21",
+   "spec": "general",
+   "level": "entry",
+   "years": 5,
+   "items": [
+    "cert_iv"
+   ],
+   "chars": 6042,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora lakes|registered nurse lichs taupo casual|taupo",
+   "posting_id": "nz-te-whatu-ora-95036dc2ef",
+   "id": "nz-te-whatu-ora-95036dc2ef",
+   "title": "Registered Nurse (LICHS) Taupo - Casual",
+   "employer": "Health New Zealand - Te Whatu Ora Lakes",
+   "city": "Taupo",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226623625&in_orderby=originaldate%20desc",
+   "posted": "2026-12-21",
+   "spec": "general",
+   "level": "entry",
+   "years": 5,
+   "items": [
+    "cert_iv"
+   ],
+   "chars": 6077,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -45,6 +681,23 @@
    "cv_indexable": true
   },
   {
+   "key": "NZ|health new zealand te whatu ora te matau a maui hawke s bay|registered nurse maxillofacial ent|hastings",
+   "posting_id": "nz-te-whatu-ora-b44717440d",
+   "id": "nz-te-whatu-ora-b44717440d",
+   "title": "Registered Nurse - Maxillofacial/ENT",
+   "employer": "Health New Zealand - Te Whatu Ora Te Matau a Māui Hawke's Bay",
+   "city": "Hastings",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226747559&in_orderby=originaldate%20desc",
+   "posted": "2026-12-21",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 4700,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
    "key": "NZ|health new zealand te whatu ora whanganui|registered nurse medical fixed term|whanganui",
    "posting_id": "nz-te-whatu-ora-a6cbdbe95b",
    "id": "nz-te-whatu-ora-a6cbdbe95b",
@@ -52,6 +705,23 @@
    "employer": "Health New Zealand - Te Whatu Ora Whanganui",
    "city": "Whanganui",
    "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/1959994",
+   "posted": "2026-12-21",
+   "spec": "general",
+   "level": "entry",
+   "years": null,
+   "items": [],
+   "chars": 1008,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
+  {
+   "key": "NZ|health new zealand te whatu ora whanganui|registered nurse medical ward|whanganui",
+   "posting_id": "nz-te-whatu-ora-2d23ef5754",
+   "id": "nz-te-whatu-ora-2d23ef5754",
+   "title": "Registered Nurse - Medical Ward",
+   "employer": "Health New Zealand - Te Whatu Ora Whanganui",
+   "city": "Whanganui",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/1959992",
    "posted": "2026-12-21",
    "spec": "general",
    "level": "entry",
@@ -79,19 +749,21 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora whanganui|registered nurse medical ward|whanganui",
-   "posting_id": "nz-te-whatu-ora-2d23ef5754",
-   "id": "nz-te-whatu-ora-2d23ef5754",
-   "title": "Registered Nurse - Medical Ward",
-   "employer": "Health New Zealand - Te Whatu Ora Whanganui",
-   "city": "Whanganui",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/1959992",
+   "key": "NZ|health new zealand te whatu ora te matau a maui hawke s bay|registered nurse intensive care unit|hastings",
+   "posting_id": "nz-te-whatu-ora-ae73183f93",
+   "id": "nz-te-whatu-ora-ae73183f93",
+   "title": "Registered Nurse - Intensive Care Unit",
+   "employer": "Health New Zealand - Te Whatu Ora Te Matau a Māui Hawke's Bay",
+   "city": "Hastings",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226748129&in_orderby=originaldate%20desc",
    "posted": "2026-12-21",
-   "spec": "general",
+   "spec": "icu",
    "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 1008,
+   "years": 4,
+   "items": [
+    "cl_icu"
+   ],
+   "chars": 4597,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -111,25 +783,6 @@
     "cert_iv"
    ],
    "chars": 4850,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora taranaki|director of nursing|new plymouth",
-   "posting_id": "nz-te-whatu-ora-63c461cfd4",
-   "id": "nz-te-whatu-ora-63c461cfd4",
-   "title": "Director of Nursing",
-   "employer": "Health New Zealand - Te Whatu Ora Taranaki",
-   "city": "New Plymouth",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226683636&in_orderby=originaldate%20desc",
-   "posted": "2026-12-18",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "cert_infection"
-   ],
-   "chars": 6863,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -231,26 +884,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora whanganui|registered nurse theatre services|whanganui",
-   "posting_id": "nz-te-whatu-ora-fad1833629",
-   "id": "nz-te-whatu-ora-fad1833629",
-   "title": "Registered Nurse - Theatre Services",
-   "employer": "Health New Zealand - Te Whatu Ora Whanganui",
-   "city": "Whanganui",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/1962468",
-   "posted": "2026-12-18",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_theatre",
-    "soft_shift"
-   ],
-   "chars": 5165,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora taranaki|registered nurse ward 3b|new plymouth",
    "posting_id": "nz-te-whatu-ora-9972a23233",
    "id": "nz-te-whatu-ora-9972a23233",
@@ -272,24 +905,22 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora tairawhiti|registered nurse district nursing service 0 7fte|gisborne",
-   "posting_id": "nz-te-whatu-ora-0afdea20a0",
-   "id": "nz-te-whatu-ora-0afdea20a0",
-   "title": "Registered Nurse, District Nursing Service, 0.7FTE",
-   "employer": "Health New Zealand - Te Whatu Ora Tairāwhiti",
-   "city": "Gisborne",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226747133&in_orderby=originaldate%20desc",
+   "key": "NZ|health new zealand te whatu ora whanganui|registered nurse theatre services|whanganui",
+   "posting_id": "nz-te-whatu-ora-fad1833629",
+   "id": "nz-te-whatu-ora-fad1833629",
+   "title": "Registered Nurse - Theatre Services",
+   "employer": "Health New Zealand - Te Whatu Ora Whanganui",
+   "city": "Whanganui",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/1962468",
    "posted": "2026-12-18",
-   "spec": "community",
+   "spec": "theatre",
    "level": "entry",
    "years": null,
    "items": [
-    "cert_iv",
-    "cl_community",
-    "sk_wound",
+    "cl_theatre",
     "soft_shift"
    ],
-   "chars": 4029,
+   "chars": 5165,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -339,23 +970,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora waitemata|associate clinical charge nurse adu|north shore west auckland",
-   "posting_id": "nz-te-whatu-ora-b5e4115539",
-   "id": "nz-te-whatu-ora-b5e4115539",
-   "title": "Associate Clinical Charge Nurse, ADU",
-   "employer": "Health New Zealand - Te Whatu Ora Waitematā",
-   "city": "North Shore/West Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226747131&in_orderby=originaldate%20desc",
-   "posted": "2026-12-18",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [],
-   "chars": 3860,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora te matau a maui hawke s bay|clinical nurse coordinator nga rau rakau|hastings",
    "posting_id": "nz-te-whatu-ora-45ad8477c6",
    "id": "nz-te-whatu-ora-45ad8477c6",
@@ -369,25 +983,6 @@
    "years": null,
    "items": [],
    "chars": 5614,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|registered nurse post anaesthesia care unit pacu level 8 operating rooms|central auckland",
-   "posting_id": "nz-te-whatu-ora-66421d424a",
-   "id": "nz-te-whatu-ora-66421d424a",
-   "title": "Registered Nurse Post Anaesthesia Care Unit (PACU) Level 8 Operating Rooms",
-   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
-   "city": "Central Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226747558&in_orderby=originaldate%20desc",
-   "posted": "2026-12-18",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_theatre"
-   ],
-   "chars": 5745,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -441,25 +1036,6 @@
    "years": null,
    "items": [],
    "chars": 6456,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora waitemata|registered nurse clinical coach icu north shore hospital|north shore west auckland",
-   "posting_id": "nz-te-whatu-ora-9366f8b4ae",
-   "id": "nz-te-whatu-ora-9366f8b4ae",
-   "title": "Registered Nurse, Clinical Coach, ICU, North Shore Hospital",
-   "employer": "Health New Zealand - Te Whatu Ora Waitematā",
-   "city": "North Shore/West Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226746818&in_orderby=originaldate%20desc",
-   "posted": "2026-12-18",
-   "spec": "icu",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_icu"
-   ],
-   "chars": 4159,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -537,30 +1113,6 @@
    "chars": 8502,
    "text_source": "advert body",
    "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora counties manukau|nurse educator people and professional development|south east auckland",
-   "posting_id": "nz-te-whatu-ora-ae4e481b02",
-   "id": "nz-te-whatu-ora-ae4e481b02",
-   "title": "Nurse Educator, People and Professional Development",
-   "employer": "Health New Zealand - Te Whatu Ora Counties Manukau",
-   "city": "South & East Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226746470&in_orderby=originaldate%20desc",
-   "posted": "2026-12-17",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 4120,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "nz-te-whatu-ora-d5ac42941c",
-     "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226742785&in_orderby=originaldate%20desc",
-     "posted": "2026-12-10"
-    }
-   ]
   },
   {
    "key": "NZ|health new zealand te whatu ora lakes|registered nurse anaesthetic assistant operating theatre or pacu|rotorua",
@@ -659,25 +1211,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|registered nurse cardiothoracic and vascular intensive care unit ward 48|central auckland",
-   "posting_id": "nz-te-whatu-ora-59ae362dc7",
-   "id": "nz-te-whatu-ora-59ae362dc7",
-   "title": "Registered Nurse - Cardiothoracic and Vascular Intensive Care Unit (Ward 48)",
-   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
-   "city": "Central Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226690128&in_orderby=originaldate%20desc",
-   "posted": "2026-12-17",
-   "spec": "icu",
-   "level": "entry",
-   "years": 3,
-   "items": [
-    "cl_icu"
-   ],
-   "chars": 5086,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora waitaha canterbury|registered nurse community stroke rehab|christchurch",
    "posting_id": "nz-te-whatu-ora-d15a4201a5",
    "id": "nz-te-whatu-ora-d15a4201a5",
@@ -771,23 +1304,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora whanganui|acting clinical nurse coordinator|whanganui",
-   "posting_id": "nz-te-whatu-ora-a4946fba47",
-   "id": "nz-te-whatu-ora-a4946fba47",
-   "title": "Acting Clinical Nurse Coordinator",
-   "employer": "Health New Zealand - Te Whatu Ora Whanganui",
-   "city": "Whanganui",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/1962040",
-   "posted": "2026-12-16",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 4787,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora te pae hauora o ruahine o tararua midcentral|nurse practitioner emergency department|palmerston north",
    "posting_id": "nz-te-whatu-ora-7974b75122",
    "id": "nz-te-whatu-ora-7974b75122",
@@ -820,23 +1336,6 @@
    "years": null,
    "items": [],
    "chars": 4538,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora te matau a maui hawke s bay|clinical nurse specialist acute pain service|hastings",
-   "posting_id": "nz-te-whatu-ora-3ae37feed4",
-   "id": "nz-te-whatu-ora-3ae37feed4",
-   "title": "Clinical Nurse Specialist - Acute Pain Service",
-   "employer": "Health New Zealand - Te Whatu Ora Te Matau a Māui Hawke's Bay",
-   "city": "Hastings",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226745462&in_orderby=originaldate%20desc",
-   "posted": "2026-12-16",
-   "spec": "general",
-   "level": "specialist",
-   "years": null,
-   "items": [],
-   "chars": 4561,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -890,25 +1389,6 @@
    "years": null,
    "items": [],
    "chars": 4644,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora te matau a maui hawke s bay|registered nurse surgical sub specialties|hastings",
-   "posting_id": "nz-te-whatu-ora-8fd9bd9679",
-   "id": "nz-te-whatu-ora-8fd9bd9679",
-   "title": "Registered Nurse - Surgical Sub-Specialties",
-   "employer": "Health New Zealand - Te Whatu Ora Te Matau a Māui Hawke's Bay",
-   "city": "Hastings",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226745461&in_orderby=originaldate%20desc",
-   "posted": "2026-12-16",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_iv"
-   ],
-   "chars": 4786,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -971,23 +1451,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora waitaha canterbury|community mental health nurse caf access team|christchurch",
-   "posting_id": "nz-te-whatu-ora-93d2aa7412",
-   "id": "nz-te-whatu-ora-93d2aa7412",
-   "title": "Community Mental Health Nurse - CAF Access Team",
-   "employer": "Health New Zealand - Te Whatu Ora Waitaha Canterbury",
-   "city": "Christchurch",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226736524&in_orderby=originaldate%20desc",
-   "posted": "2026-12-16",
-   "spec": "mental",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 1008,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora waitaha canterbury|registered nurses and enrolled nurse te awakura adult inpatient group|christchurch",
    "posting_id": "nz-te-whatu-ora-0e1f1cb9e8",
    "id": "nz-te-whatu-ora-0e1f1cb9e8",
@@ -1001,42 +1464,6 @@
    "years": null,
    "items": [],
    "chars": 4593,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora waikato|registered nurse forensic prison team|hamilton",
-   "posting_id": "nz-te-whatu-ora-34bf114e73",
-   "id": "nz-te-whatu-ora-34bf114e73",
-   "title": "Registered Nurse - Forensic Prison team",
-   "employer": "Health New Zealand - Te Whatu Ora Waikato",
-   "city": "Hamilton",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226745714&in_orderby=originaldate%20desc",
-   "posted": "2026-12-16",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 5204,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora lakes|registered nurse emergency department|tauranga",
-   "posting_id": "nz-te-whatu-ora-440cb371a0",
-   "id": "nz-te-whatu-ora-440cb371a0",
-   "title": "Registered Nurse - Emergency Department",
-   "employer": "Health New Zealand - Te Whatu Ora Lakes",
-   "city": "Tauranga",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226745715&in_orderby=originaldate%20desc",
-   "posted": "2026-12-16",
-   "spec": "ed",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_ed"
-   ],
-   "chars": 4342,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1382,23 +1809,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|clinical nurse specialist general surgery trauma|central auckland",
-   "posting_id": "nz-te-whatu-ora-c6623095de",
-   "id": "nz-te-whatu-ora-c6623095de",
-   "title": "Clinical Nurse Specialist:General Surgery & Trauma",
-   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
-   "city": "Central Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226744324&in_orderby=originaldate%20desc",
-   "posted": "2026-12-14",
-   "spec": "general",
-   "level": "specialist",
-   "years": 5,
-   "items": [],
-   "chars": 5038,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora te tai tokerau|nurse practitioner general surgery|",
    "posting_id": "nz-te-whatu-ora-8b87a222f6",
    "id": "nz-te-whatu-ora-8b87a222f6",
@@ -1494,26 +1904,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora nelson marlborough|district nurse registered nurse nelson casual|nelson",
-   "posting_id": "nz-te-whatu-ora-807654e5a7",
-   "id": "nz-te-whatu-ora-807654e5a7",
-   "title": "District Nurse/Registered Nurse Nelson casual",
-   "employer": "Health New Zealand - Te Whatu Ora Nelson Marlborough",
-   "city": "Nelson",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226743928&in_orderby=originaldate%20desc",
-   "posted": "2026-12-14",
-   "spec": "community",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_community",
-    "sk_wound"
-   ],
-   "chars": 3920,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora te tai o poutini west coast|rural nurse specialist karamea west coast|buller",
    "posting_id": "nz-te-whatu-ora-b3358606c5",
    "id": "nz-te-whatu-ora-b3358606c5",
@@ -1584,39 +1974,22 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora taranaki|registered nurse pacu 1 recovery|new plymouth",
-   "posting_id": "nz-te-whatu-ora-3e62ba5219",
-   "id": "nz-te-whatu-ora-3e62ba5219",
-   "title": "Registered Nurse PACU 1/Recovery",
-   "employer": "Health New Zealand - Te Whatu Ora Taranaki",
-   "city": "New Plymouth",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226744020&in_orderby=originaldate%20desc",
+   "key": "NZ|health new zealand te whatu ora nelson marlborough|district nurse registered nurse nelson casual|nelson",
+   "posting_id": "nz-te-whatu-ora-807654e5a7",
+   "id": "nz-te-whatu-ora-807654e5a7",
+   "title": "District Nurse/Registered Nurse Nelson casual",
+   "employer": "Health New Zealand - Te Whatu Ora Nelson Marlborough",
+   "city": "Nelson",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226743928&in_orderby=originaldate%20desc",
    "posted": "2026-12-14",
-   "spec": "general",
+   "spec": "community",
    "level": "entry",
    "years": null,
-   "items": [],
-   "chars": 4492,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora waikato|clinical nurse specialist incentre dialysis|hamilton",
-   "posting_id": "nz-te-whatu-ora-f6b4c7dc6b",
-   "id": "nz-te-whatu-ora-f6b4c7dc6b",
-   "title": "Clinical Nurse Specialist - Incentre Dialysis",
-   "employer": "Health New Zealand - Te Whatu Ora Waikato",
-   "city": "Hamilton",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226744315&in_orderby=originaldate%20desc",
-   "posted": "2026-12-14",
-   "spec": "renal",
-   "level": "specialist",
-   "years": 5,
    "items": [
-    "edu_diploma",
-    "cl_dialysis"
+    "cl_community",
+    "sk_wound"
    ],
-   "chars": 4707,
+   "chars": 3920,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1636,23 +2009,6 @@
     "sk_triage"
    ],
    "chars": 4120,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora te tai tokerau|registered nurse resource team ioc whangarei|whangarei",
-   "posting_id": "nz-te-whatu-ora-a8c94b296a",
-   "id": "nz-te-whatu-ora-a8c94b296a",
-   "title": "Registered Nurse - Resource Team - IOC - Whangarei",
-   "employer": "Health New Zealand - Te Whatu Ora Te Tai Tokerau",
-   "city": "Whangarei",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226744327&in_orderby=originaldate%20desc",
-   "posted": "2026-12-14",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 5047,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -1731,23 +2087,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora te matau a maui hawke s bay|registered nurse surgical assessment unit|hastings",
-   "posting_id": "nz-te-whatu-ora-6545a12a31",
-   "id": "nz-te-whatu-ora-6545a12a31",
-   "title": "Registered Nurse - Surgical Assessment Unit",
-   "employer": "Health New Zealand - Te Whatu Ora Te Matau a Māui Hawke's Bay",
-   "city": "Hastings",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226526919&in_orderby=originaldate%20desc",
-   "posted": "2026-12-11",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 4935,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora te pae hauora o ruahine o tararua midcentral|registered nurse radiation oncology|palmerston north",
    "posting_id": "nz-te-whatu-ora-d31b12275c",
    "id": "nz-te-whatu-ora-d31b12275c",
@@ -1804,23 +2143,6 @@
     "edu_postbasic"
    ],
    "chars": 6513,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora waikato|clinical nurse specialist puna maatai puawai inpatient forensic service|hamilton",
-   "posting_id": "nz-te-whatu-ora-20ee5020a3",
-   "id": "nz-te-whatu-ora-20ee5020a3",
-   "title": "Clinical Nurse Specialist - Puna Maatai - Puawai Inpatient Forensic Service",
-   "employer": "Health New Zealand - Te Whatu Ora Waikato",
-   "city": "Hamilton",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226542189&in_orderby=originaldate%20desc",
-   "posted": "2026-12-11",
-   "spec": "general",
-   "level": "specialist",
-   "years": 4,
-   "items": [],
-   "chars": 5653,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2068,25 +2390,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|clinical nurse specialist|central auckland",
-   "posting_id": "nz-te-whatu-ora-ba9ca48d29",
-   "id": "nz-te-whatu-ora-ba9ca48d29",
-   "title": "Clinical Nurse Specialist",
-   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
-   "city": "Central Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226743075&in_orderby=originaldate%20desc",
-   "posted": "2026-12-10",
-   "spec": "general",
-   "level": "specialist",
-   "years": 5,
-   "items": [
-    "edu_postbasic"
-   ],
-   "chars": 4799,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora counties manukau|nurse educator people and professional development|south east auckland",
    "posting_id": "nz-te-whatu-ora-d5ac42941c",
    "id": "nz-te-whatu-ora-d5ac42941c",
@@ -2100,33 +2403,6 @@
    "years": null,
    "items": [],
    "chars": 4120,
-   "text_source": "advert body",
-   "cv_indexable": true,
-   "also": [
-    {
-     "id": "nz-te-whatu-ora-ae4e481b02",
-     "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226746470&in_orderby=originaldate%20desc",
-     "posted": "2026-12-17"
-    }
-   ]
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora lakes|clinical nurse coordinator emergency department|whakatane",
-   "posting_id": "nz-te-whatu-ora-900e106004",
-   "id": "nz-te-whatu-ora-900e106004",
-   "title": "Clinical Nurse Coordinator - Emergency Department",
-   "employer": "Health New Zealand - Te Whatu Ora Lakes",
-   "city": "Whakatane",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226742793&in_orderby=originaldate%20desc",
-   "posted": "2026-12-10",
-   "spec": "ed",
-   "level": "entry",
-   "years": 5,
-   "items": [
-    "cl_ed",
-    "sk_triage"
-   ],
-   "chars": 5293,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2150,44 +2426,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora tairawhiti|registered nurse theatre 0 9 fte parental leave cover|gisborne",
-   "posting_id": "nz-te-whatu-ora-c70e8e7ec2",
-   "id": "nz-te-whatu-ora-c70e8e7ec2",
-   "title": "Registered Nurse, Theatre 0.9 FTE (Parental Leave Cover)",
-   "employer": "Health New Zealand - Te Whatu Ora Tairāwhiti",
-   "city": "Gisborne",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226742786&in_orderby=originaldate%20desc",
-   "posted": "2026-12-10",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_theatre"
-   ],
-   "chars": 4343,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora tairawhiti|registered nurse theatre 0 8 fte|gisborne",
-   "posting_id": "nz-te-whatu-ora-767ca10800",
-   "id": "nz-te-whatu-ora-767ca10800",
-   "title": "Registered Nurse, Theatre 0.8 FTE",
-   "employer": "Health New Zealand - Te Whatu Ora Tairāwhiti",
-   "city": "Gisborne",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226742787&in_orderby=originaldate%20desc",
-   "posted": "2026-12-10",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_theatre"
-   ],
-   "chars": 4284,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora waitemata|registered nurse forensic psychiatry prison team northland|central auckland",
    "posting_id": "nz-te-whatu-ora-1b31e7623e",
    "id": "nz-te-whatu-ora-1b31e7623e",
@@ -2204,25 +2442,6 @@
     "sk_triage"
    ],
    "chars": 4908,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|registered nurse oncology|central auckland",
-   "posting_id": "nz-te-whatu-ora-04694a300f",
-   "id": "nz-te-whatu-ora-04694a300f",
-   "title": "Registered Nurse - Oncology",
-   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
-   "city": "Central Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226732315&in_orderby=originaldate%20desc",
-   "posted": "2026-12-10",
-   "spec": "oncology",
-   "level": "entry",
-   "years": 3,
-   "items": [
-    "cl_oncology"
-   ],
-   "chars": 5146,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2276,25 +2495,6 @@
    "years": null,
    "items": [],
    "chars": 6378,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora te tai o poutini west coast|registered nurse acute zone greymouth|greymouth",
-   "posting_id": "nz-te-whatu-ora-ef7add0b0c",
-   "id": "nz-te-whatu-ora-ef7add0b0c",
-   "title": "Registered Nurse - Acute Zone, Greymouth",
-   "employer": "Health New Zealand - Te Whatu Ora Te Tai o Poutini West Coast",
-   "city": "Greymouth",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226742484&in_orderby=originaldate%20desc",
-   "posted": "2026-12-09",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "sk_triage"
-   ],
-   "chars": 4455,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2382,26 +2582,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora waikato|registered nurse tokoroa emergency department|tokoroa",
-   "posting_id": "nz-te-whatu-ora-fb89ae7065",
-   "id": "nz-te-whatu-ora-fb89ae7065",
-   "title": "Registered Nurse - Tokoroa Emergency Department",
-   "employer": "Health New Zealand - Te Whatu Ora Waikato",
-   "city": "Tokoroa",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226742487&in_orderby=originaldate%20desc",
-   "posted": "2026-12-09",
-   "spec": "ed",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cl_ed",
-    "sk_triage"
-   ],
-   "chars": 4834,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora nelson marlborough|research nurse iccu hdu 0 3 perm|nelson",
    "posting_id": "nz-te-whatu-ora-50c1040d30",
    "id": "nz-te-whatu-ora-50c1040d30",
@@ -2453,26 +2633,6 @@
     "cl_mental"
    ],
    "chars": 4978,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora waitemata|clinical nurse specialist rheumatic fever|north shore west auckland",
-   "posting_id": "nz-te-whatu-ora-a09355589d",
-   "id": "nz-te-whatu-ora-a09355589d",
-   "title": "Clinical Nurse Specialist - Rheumatic Fever",
-   "employer": "Health New Zealand - Te Whatu Ora Waitematā",
-   "city": "North Shore/West Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226741628&in_orderby=originaldate%20desc",
-   "posted": "2026-12-08",
-   "spec": "general",
-   "level": "specialist",
-   "years": null,
-   "items": [
-    "edu_postbasic",
-    "edu_masters"
-   ],
-   "chars": 5883,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2529,26 +2689,6 @@
     "soft_shift"
    ],
    "chars": 7035,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora waitemata|clinical nurse specialist respiratory maori|north shore west auckland",
-   "posting_id": "nz-te-whatu-ora-7d12ce6444",
-   "id": "nz-te-whatu-ora-7d12ce6444",
-   "title": "Clinical Nurse Specialist, Respiratory, Maori",
-   "employer": "Health New Zealand - Te Whatu Ora Waitematā",
-   "city": "North Shore/West Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226733273&in_orderby=originaldate%20desc",
-   "posted": "2026-12-08",
-   "spec": "general",
-   "level": "specialist",
-   "years": null,
-   "items": [
-    "edu_postbasic",
-    "sk_ventilator"
-   ],
-   "chars": 4826,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2631,25 +2771,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora waikato|clinical nurse coordinator theatres|hamilton",
-   "posting_id": "nz-te-whatu-ora-eb1a9145b0",
-   "id": "nz-te-whatu-ora-eb1a9145b0",
-   "title": "Clinical Nurse Coordinator - Theatres",
-   "employer": "Health New Zealand - Te Whatu Ora Waikato",
-   "city": "Hamilton",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226741623&in_orderby=originaldate%20desc",
-   "posted": "2026-12-08",
-   "spec": "theatre",
-   "level": "entry",
-   "years": 5,
-   "items": [
-    "cl_theatre"
-   ],
-   "chars": 6222,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora te tai tokerau|registered nurse emergency|whangarei",
    "posting_id": "nz-te-whatu-ora-4444676583",
    "id": "nz-te-whatu-ora-4444676583",
@@ -2690,45 +2811,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|nurse specialist ostomy|central auckland",
-   "posting_id": "nz-te-whatu-ora-6bb4a7f812",
-   "id": "nz-te-whatu-ora-6bb4a7f812",
-   "title": "Nurse Specialist - Ostomy",
-   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
-   "city": "Central Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226727971&in_orderby=originaldate%20desc",
-   "posted": "2026-12-08",
-   "spec": "general",
-   "level": "specialist",
-   "years": null,
-   "items": [],
-   "chars": 4662,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|registered nurse district nursing|central auckland",
-   "posting_id": "nz-te-whatu-ora-8cbe2b4731",
-   "id": "nz-te-whatu-ora-8cbe2b4731",
-   "title": "Registered Nurse - District Nursing",
-   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
-   "city": "Central Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226729645&in_orderby=originaldate%20desc",
-   "posted": "2026-12-08",
-   "spec": "community",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_iv",
-    "cl_community",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 3993,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora tairawhiti|registered nurse icu hdu ccu 0 8fte|gisborne",
    "posting_id": "nz-te-whatu-ora-695148c0f4",
    "id": "nz-te-whatu-ora-695148c0f4",
@@ -2765,25 +2847,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora waitaha canterbury|community mental health nurse psaid outpatients|christchurch",
-   "posting_id": "nz-te-whatu-ora-9c16918c18",
-   "id": "nz-te-whatu-ora-9c16918c18",
-   "title": "Community Mental Health Nurse - PSAID Outpatients",
-   "employer": "Health New Zealand - Te Whatu Ora Waitaha Canterbury",
-   "city": "Christchurch",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226629211&in_orderby=originaldate%20desc",
-   "posted": "2026-12-08",
-   "spec": "mental",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_mental"
-   ],
-   "chars": 5230,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora te pae hauora o ruahine o tararua midcentral|registered nurse early intervention in psychosis service|palmerston north",
    "posting_id": "nz-te-whatu-ora-8c6d39b21a",
    "id": "nz-te-whatu-ora-8c6d39b21a",
@@ -2797,42 +2860,6 @@
    "years": null,
    "items": [],
    "chars": 6108,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora waitaha canterbury|registered nurse kaikoura health|north canterbury",
-   "posting_id": "nz-te-whatu-ora-e0019decdf",
-   "id": "nz-te-whatu-ora-e0019decdf",
-   "title": "Registered Nurse - Kaikōura Health",
-   "employer": "Health New Zealand - Te Whatu Ora Waitaha Canterbury",
-   "city": "North Canterbury",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226609276&in_orderby=originaldate%20desc",
-   "posted": "2026-12-08",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 3885,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora counties manukau|registered nurse critical care complex|south east auckland",
-   "posting_id": "nz-te-whatu-ora-8ef5b08b11",
-   "id": "nz-te-whatu-ora-8ef5b08b11",
-   "title": "Registered Nurse, Critical Care Complex",
-   "employer": "Health New Zealand - Te Whatu Ora Counties Manukau",
-   "city": "South & East Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226741278&in_orderby=originaldate%20desc",
-   "posted": "2026-12-07",
-   "spec": "icu",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cl_icu"
-   ],
-   "chars": 4331,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -2884,61 +2911,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|nurse educator theatres level 4|central auckland",
-   "posting_id": "nz-te-whatu-ora-1ebf5f4d4e",
-   "id": "nz-te-whatu-ora-1ebf5f4d4e",
-   "title": "Nurse Educator - Theatres Level 4",
-   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
-   "city": "Central Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226665446&in_orderby=originaldate%20desc",
-   "posted": "2026-12-07",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_theatre"
-   ],
-   "chars": 4893,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora taranaki|specialty clinical nurse paediatric community|new plymouth",
-   "posting_id": "nz-te-whatu-ora-f86247b3da",
-   "id": "nz-te-whatu-ora-f86247b3da",
-   "title": "Specialty Clinical Nurse - Paediatric Community",
-   "employer": "Health New Zealand - Te Whatu Ora Taranaki",
-   "city": "New Plymouth",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226708378&in_orderby=originaldate%20desc",
-   "posted": "2026-12-07",
-   "spec": "paeds",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_paeds"
-   ],
-   "chars": 4260,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora waitemata|charge nurse manager assessment and diagnostic unit fixed term|north shore west auckland",
-   "posting_id": "nz-te-whatu-ora-aa97a6e4d1",
-   "id": "nz-te-whatu-ora-aa97a6e4d1",
-   "title": "Charge Nurse Manager, Assessment and Diagnostic Unit, fixed term",
-   "employer": "Health New Zealand - Te Whatu Ora Waitematā",
-   "city": "North Shore/West Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226741284&in_orderby=originaldate%20desc",
-   "posted": "2026-12-07",
-   "spec": "general",
-   "level": "advanced",
-   "years": 5,
-   "items": [],
-   "chars": 4233,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora te matau a maui hawke s bay|registered nurse pacu dosa pre ads casual|hastings",
    "posting_id": "nz-te-whatu-ora-bf01cb9365",
    "id": "nz-te-whatu-ora-bf01cb9365",
@@ -2952,23 +2924,6 @@
    "years": null,
    "items": [],
    "chars": 4412,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora waikato|nurse director women s and children s health|hamilton",
-   "posting_id": "nz-te-whatu-ora-7c2eec565d",
-   "id": "nz-te-whatu-ora-7c2eec565d",
-   "title": "Nurse Director - Women's and Children's Health",
-   "employer": "Health New Zealand - Te Whatu Ora Waikato",
-   "city": "Hamilton",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226741501&in_orderby=originaldate%20desc",
-   "posted": "2026-12-07",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [],
-   "chars": 8212,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3045,23 +3000,6 @@
     "cl_icu"
    ],
    "chars": 4463,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora waikato|registered nurse thoracic vascular ward m14|hamilton",
-   "posting_id": "nz-te-whatu-ora-fe49e33169",
-   "id": "nz-te-whatu-ora-fe49e33169",
-   "title": "Registered Nurse - Thoracic Vascular, Ward M14",
-   "employer": "Health New Zealand - Te Whatu Ora Waikato",
-   "city": "Hamilton",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226741500&in_orderby=originaldate%20desc",
-   "posted": "2026-12-07",
-   "spec": "general",
-   "level": "entry",
-   "years": 3,
-   "items": [],
-   "chars": 5924,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3273,25 +3211,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora lakes|associate clinical nurse manager mental health services for older people|tauranga",
-   "posting_id": "nz-te-whatu-ora-4cc83e579d",
-   "id": "nz-te-whatu-ora-4cc83e579d",
-   "title": "Associate Clinical Nurse Manager - Mental Health Services for Older People",
-   "employer": "Health New Zealand - Te Whatu Ora Lakes",
-   "city": "Tauranga",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226694423&in_orderby=originaldate%20desc",
-   "posted": "2026-12-03",
-   "spec": "mental",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "cl_mental"
-   ],
-   "chars": 4185,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|te whatu ora|public health nurse tauranga nphs|whakatane",
    "posting_id": "nz-te-whatu-ora-dda14ed617",
    "id": "nz-te-whatu-ora-dda14ed617",
@@ -3324,25 +3243,6 @@
    "years": null,
    "items": [],
    "chars": 5000,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora southern|registered nurse oamaru|oamaru",
-   "posting_id": "nz-te-whatu-ora-c465225cc8",
-   "id": "nz-te-whatu-ora-c465225cc8",
-   "title": "Registered Nurse - Oamaru",
-   "employer": "Health New Zealand - Te Whatu Ora Southern",
-   "city": "Oamaru",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/1960438",
-   "posted": "2026-12-03",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "sk_triage"
-   ],
-   "chars": 4160,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3414,25 +3314,6 @@
     "sk_triage"
    ],
    "chars": 3886,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora waikato|associate charge nurse manager puawai midland regional forensic psychiatric service|hamilton",
-   "posting_id": "nz-te-whatu-ora-cda671b0c4",
-   "id": "nz-te-whatu-ora-cda671b0c4",
-   "title": "Associate Charge Nurse Manager - Puāwai, Midland Regional Forensic Psychiatric Service",
-   "employer": "Health New Zealand - Te Whatu Ora Waikato",
-   "city": "Hamilton",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226739082&in_orderby=originaldate%20desc",
-   "posted": "2026-12-02",
-   "spec": "mental",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "cl_mental"
-   ],
-   "chars": 5675,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3524,25 +3405,6 @@
    ]
   },
   {
-   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|community mental health nurse care recovery|central auckland",
-   "posting_id": "nz-te-whatu-ora-ee12e74281",
-   "id": "nz-te-whatu-ora-ee12e74281",
-   "title": "Community Mental Health Nurse - Care & Recovery",
-   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
-   "city": "Central Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226738685&in_orderby=originaldate%20desc",
-   "posted": "2026-12-02",
-   "spec": "mental",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cl_mental"
-   ],
-   "chars": 4844,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora te tai tokerau|clinical nurse coordinator emergency|whangarei",
    "posting_id": "nz-te-whatu-ora-f6aa80327a",
    "id": "nz-te-whatu-ora-f6aa80327a",
@@ -3558,26 +3420,6 @@
     "cl_ed"
    ],
    "chars": 5735,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora southern|registered nurse district nurse oncology and haematology|dunedin",
-   "posting_id": "nz-te-whatu-ora-57c7d7393a",
-   "id": "nz-te-whatu-ora-57c7d7393a",
-   "title": "Registered Nurse - District Nurse Oncology and Haematology",
-   "employer": "Health New Zealand - Te Whatu Ora Southern",
-   "city": "Dunedin",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/245445",
-   "posted": "2026-12-01",
-   "spec": "oncology",
-   "level": "entry",
-   "years": 5,
-   "items": [
-    "cl_oncology",
-    "cl_community"
-   ],
-   "chars": 4779,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3622,45 +3464,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora te matau a maui hawke s bay|registered nurse opioid substitution treatment|hastings",
-   "posting_id": "nz-te-whatu-ora-7270d697be",
-   "id": "nz-te-whatu-ora-7270d697be",
-   "title": "Registered Nurse - Opioid Substitution Treatment",
-   "employer": "Health New Zealand - Te Whatu Ora Te Matau a Māui Hawke's Bay",
-   "city": "Hastings",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226684770&in_orderby=originaldate%20desc",
-   "posted": "2026-12-01",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "sk_medication"
-   ],
-   "chars": 4963,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora te pae hauora o ruahine o tararua midcentral|charge nurse emergency department|palmerston north",
-   "posting_id": "nz-te-whatu-ora-e01a1a3892",
-   "id": "nz-te-whatu-ora-e01a1a3892",
-   "title": "Charge Nurse Emergency Department",
-   "employer": "Health New Zealand - Te Whatu Ora Te Pae Hauora o Ruahine o Tararua MidCentral",
-   "city": "Palmerston North",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/1952818",
-   "posted": "2026-12-01",
-   "spec": "ed",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "edu_postbasic",
-    "cl_ed"
-   ],
-   "chars": 7503,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora capital coast hutt valley|registered mental health nurse wellington central community mental health service|",
    "posting_id": "nz-te-whatu-ora-3aacd6355b",
    "id": "nz-te-whatu-ora-3aacd6355b",
@@ -3701,26 +3504,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora capital coast hutt valley|mental health nurse crisis resolution service|",
-   "posting_id": "nz-te-whatu-ora-18a089f700",
-   "id": "nz-te-whatu-ora-18a089f700",
-   "title": "Mental Health Nurse - Crisis Resolution Service",
-   "employer": "Health New Zealand - Te Whatu Ora Capital, Coast & Hutt Valley",
-   "city": "",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226440424&in_orderby=originaldate%20desc",
-   "posted": "2026-12-01",
-   "spec": "mental",
-   "level": "entry",
-   "years": 3,
-   "items": [
-    "cl_mental",
-    "soft_shift"
-   ],
-   "chars": 4794,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora wairarapa|registered nurse casual pool|masterton",
    "posting_id": "nz-te-whatu-ora-9e06760074",
    "id": "nz-te-whatu-ora-9e06760074",
@@ -3755,115 +3538,22 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|te whatu ora|public health nurse dunstan nphs|queenstown",
-   "posting_id": "nz-te-whatu-ora-815520c323",
-   "id": "nz-te-whatu-ora-815520c323",
-   "title": "Public Health Nurse - Dunstan - NPHS",
-   "employer": "Te Whatu Ora",
-   "city": "Queenstown",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/HNZ-1953778A",
-   "posted": "2026-11-30",
-   "spec": "community",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_community"
-   ],
-   "chars": 5115,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora te matau a maui hawke s bay|clinical nurse coordinator assessment treatment rehabilitation unit|hastings",
-   "posting_id": "nz-te-whatu-ora-1ffc8aa197",
-   "id": "nz-te-whatu-ora-1ffc8aa197",
-   "title": "Clinical Nurse Coordinator - Assessment Treatment & Rehabilitation Unit",
-   "employer": "Health New Zealand - Te Whatu Ora Te Matau a Māui Hawke's Bay",
-   "city": "Hastings",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226737546&in_orderby=originaldate%20desc",
-   "posted": "2026-11-30",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 4601,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora southern|registered nurse continence district nursing|invercargill",
-   "posting_id": "nz-te-whatu-ora-c2de6f88a5",
-   "id": "nz-te-whatu-ora-c2de6f88a5",
-   "title": "Registered Nurse - Continence District Nursing",
-   "employer": "Health New Zealand - Te Whatu Ora Southern",
-   "city": "Invercargill",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/243088",
-   "posted": "2026-11-30",
-   "spec": "community",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_community"
-   ],
-   "chars": 4204,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora counties manukau|registered nurse eating disorders service mental health addictions|south east auckland",
-   "posting_id": "nz-te-whatu-ora-430b8e0f03",
-   "id": "nz-te-whatu-ora-430b8e0f03",
-   "title": "Registered Nurse, Eating Disorders Service, Mental Health & Addictions",
-   "employer": "Health New Zealand - Te Whatu Ora Counties Manukau",
-   "city": "South & East Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226682581&in_orderby=originaldate%20desc",
-   "posted": "2026-11-27",
+   "key": "NZ|health new zealand te whatu ora capital coast hutt valley|mental health nurse crisis resolution service|",
+   "posting_id": "nz-te-whatu-ora-18a089f700",
+   "id": "nz-te-whatu-ora-18a089f700",
+   "title": "Mental Health Nurse - Crisis Resolution Service",
+   "employer": "Health New Zealand - Te Whatu Ora Capital, Coast & Hutt Valley",
+   "city": "",
+   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226440424&in_orderby=originaldate%20desc",
+   "posted": "2026-12-01",
    "spec": "mental",
    "level": "entry",
-   "years": null,
+   "years": 3,
    "items": [
-    "cl_mental"
+    "cl_mental",
+    "soft_shift"
    ],
-   "chars": 5065,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|nurse unit manager adult community services|central auckland",
-   "posting_id": "nz-te-whatu-ora-0cca076a45",
-   "id": "nz-te-whatu-ora-0cca076a45",
-   "title": "Nurse Unit Manager Adult Community Services",
-   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
-   "city": "Central Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226736673&in_orderby=originaldate%20desc",
-   "posted": "2026-11-27",
-   "spec": "general",
-   "level": "advanced",
-   "years": null,
-   "items": [
-    "edu_diploma",
-    "edu_postbasic"
-   ],
-   "chars": 7555,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora taranaki|community mental health nurse camhs|new plymouth",
-   "posting_id": "nz-te-whatu-ora-82395fa351",
-   "id": "nz-te-whatu-ora-82395fa351",
-   "title": "Community Mental Health Nurse - CAMHS",
-   "employer": "Health New Zealand - Te Whatu Ora Taranaki",
-   "city": "New Plymouth",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226736670&in_orderby=originaldate%20desc",
-   "posted": "2026-11-27",
-   "spec": "mental",
-   "level": "entry",
-   "years": 2,
-   "items": [
-    "cl_mental"
-   ],
-   "chars": 4307,
+   "chars": 4794,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -3907,25 +3597,6 @@
    "cv_indexable": true
   },
   {
-   "key": "NZ|health new zealand te whatu ora nelson marlborough|registered nurse murchison health centre 0 7 fte perm|nelson",
-   "posting_id": "nz-te-whatu-ora-ddfdc9e1c0",
-   "id": "nz-te-whatu-ora-ddfdc9e1c0",
-   "title": "Registered Nurse Murchison Health Centre 0.7 FTE perm",
-   "employer": "Health New Zealand - Te Whatu Ora Nelson Marlborough",
-   "city": "Nelson",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226735642&in_orderby=originaldate%20desc",
-   "posted": "2026-11-26",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_acls"
-   ],
-   "chars": 3975,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora southern|clinical nurse specialist southern dialysis unit|dunedin",
    "posting_id": "nz-te-whatu-ora-0fe590462c",
    "id": "nz-te-whatu-ora-0fe590462c",
@@ -3960,23 +3631,6 @@
     "cl_dialysis"
    ],
    "chars": 5321,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora nelson marlborough|registered nurse endoscopy nelson 0 5fte fixed term|nelson",
-   "posting_id": "nz-te-whatu-ora-e3c4c294e9",
-   "id": "nz-te-whatu-ora-e3c4c294e9",
-   "title": "Registered Nurse Endoscopy Nelson 0.5FTE fixed term",
-   "employer": "Health New Zealand - Te Whatu Ora Nelson Marlborough",
-   "city": "Nelson",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226734816&in_orderby=originaldate%20desc",
-   "posted": "2026-11-25",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 4083,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4031,23 +3685,6 @@
      "posted": "2026-11-25"
     }
    ]
-  },
-  {
-   "key": "NZ|te whatu ora|registered nurse immunisation outreach rotorua nphs|rotorua",
-   "posting_id": "nz-te-whatu-ora-89a13e0d55",
-   "id": "nz-te-whatu-ora-89a13e0d55",
-   "title": "Registered Nurse, Immunisation Outreach - Rotorua - NPHS",
-   "employer": "Te Whatu Ora",
-   "city": "Rotorua",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/HNZ-1958307",
-   "posted": "2026-11-24",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [],
-   "chars": 5016,
-   "text_source": "advert body",
-   "cv_indexable": true
   },
   {
    "key": "NZ|health new zealand te whatu ora hutt valley|registered nurse hutt south and central community mental health team|hutt valley",
@@ -4121,26 +3758,6 @@
     "cl_mental"
    ],
    "chars": 4585,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora lakes|registered nurse neonatal|tauranga",
-   "posting_id": "nz-te-whatu-ora-d9958ac4fb",
-   "id": "nz-te-whatu-ora-d9958ac4fb",
-   "title": "Registered Nurse - Neonatal",
-   "employer": "Health New Zealand - Te Whatu Ora Lakes",
-   "city": "Tauranga",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226730064&in_orderby=originaldate%20desc",
-   "posted": "2026-11-18",
-   "spec": "paeds",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_paeds",
-    "cl_nicu"
-   ],
-   "chars": 4093,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4229,46 +3846,6 @@
    ]
   },
   {
-   "key": "NZ|health new zealand te whatu ora te toka tumai auckland|registered nurse intermediate care team|central auckland",
-   "posting_id": "nz-te-whatu-ora-f1a752efa3",
-   "id": "nz-te-whatu-ora-f1a752efa3",
-   "title": "Registered Nurse - Intermediate Care Team",
-   "employer": "Health New Zealand - Te Whatu Ora Te Toka Tumai Auckland",
-   "city": "Central Auckland",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226708187&in_orderby=originaldate%20desc",
-   "posted": "2026-10-30",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_iv",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 4034,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora te matau a maui hawke s bay|registered nurse napier community mental health and addictions service|napier",
-   "posting_id": "nz-te-whatu-ora-83921153f6",
-   "id": "nz-te-whatu-ora-83921153f6",
-   "title": "Registered Nurse - Napier Community Mental Health and Addictions Service",
-   "employer": "Health New Zealand - Te Whatu Ora Te Matau a Māui Hawke's Bay",
-   "city": "Napier",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226610775&in_orderby=originaldate%20desc",
-   "posted": "2026-10-30",
-   "spec": "mental",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_mental"
-   ],
-   "chars": 4331,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
    "key": "NZ|health new zealand te whatu ora tairawhiti|registered nurse mental health|gisborne",
    "posting_id": "nz-te-whatu-ora-ab0bb17e80",
    "id": "nz-te-whatu-ora-ab0bb17e80",
@@ -4284,47 +3861,6 @@
     "cl_mental"
    ],
    "chars": 3907,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|health new zealand te whatu ora nelson marlborough|registered nurse theatre wairau hospital 0 6fte fixed term 12 mths|blenheim",
-   "posting_id": "nz-te-whatu-ora-cbc58ac3f0",
-   "id": "nz-te-whatu-ora-cbc58ac3f0",
-   "title": "Registered Nurse Theatre Wairau Hospital 0.6FTE fixed term 12 mths",
-   "employer": "Health New Zealand - Te Whatu Ora Nelson Marlborough",
-   "city": "Blenheim",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_organid=19739&in_jnCounter=226716211&in_orderby=originaldate%20desc",
-   "posted": "2026-10-28",
-   "spec": "theatre",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cl_theatre"
-   ],
-   "chars": 3873,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|te whatu ora|registered nurse new graduate|ashburton",
-   "posting_id": "nz-te-whatu-ora-214319e472",
-   "id": "nz-te-whatu-ora-214319e472",
-   "title": "Registered Nurse- New Graduate",
-   "employer": "Te Whatu Ora",
-   "city": "Ashburton",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/HNZ-1954521",
-   "posted": "2026-10-27",
-   "spec": "general",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "cert_infection",
-    "edu_bsn",
-    "sk_wound",
-    "sk_medication"
-   ],
-   "chars": 10768,
    "text_source": "advert body",
    "cv_indexable": true
   },
@@ -4366,27 +3902,6 @@
    "years": null,
    "items": [],
    "chars": 4314,
-   "text_source": "advert body",
-   "cv_indexable": true
-  },
-  {
-   "key": "NZ|te whatu ora|new graduate registered nurse position in primary care|new plymouth",
-   "posting_id": "nz-te-whatu-ora-57580cc5ec",
-   "id": "nz-te-whatu-ora-57580cc5ec",
-   "title": "New graduate registered nurse position in Primary Care",
-   "employer": "Te Whatu Ora",
-   "city": "New Plymouth",
-   "url": "https://jobs.tewhatuora.govt.nz/jobtools//jobs/HNZ-1945200",
-   "posted": "2026-09-02",
-   "spec": "primary",
-   "level": "entry",
-   "years": null,
-   "items": [
-    "edu_bsn",
-    "cl_primary",
-    "sk_triage"
-   ],
-   "chars": 5239,
    "text_source": "advert body",
    "cv_indexable": true
   },
