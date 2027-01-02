@@ -95,6 +95,91 @@ def self_test():
     return 0 if fails == 0 else 1
 
 
+DATE_FIELDS = ("ends", "starts")
+
+
+def last_stated_date(row):
+    """The last date a row states, or None when it states none that can be read.
+
+    EVENTS ARE NOT COURSES (main, 2 January 2027). A course carries one credit expiry; an event carries
+    a run of dates, and a recurring series that started last month and runs to the end of next year must
+    survive its first session. So the rule is "the last date the row states", taken from `ends` when it
+    has one and `starts` otherwise - a finished single event goes, a series that is still running stays.
+    """
+    seen = []
+    for field in DATE_FIELDS:
+        raw = row.get(field)
+        if raw is None or str(raw).strip() == "":
+            continue
+        try:
+            seen.append(parse_date(raw))
+        except ValueError:
+            raise ValueError(f"{field}={raw!r}")
+    return max(seen) if seen else None
+
+
+def prune_events(rows, today):
+    """(kept, dropped, malformed) for an events feed, by the last date each row states."""
+    kept, dropped, malformed = [], [], []
+    for row in rows:
+        try:
+            when = last_stated_date(row)
+        except ValueError as e:
+            malformed.append({"id": row.get("id"), "why": str(e)})
+            kept.append(row)
+            continue
+        if when is None:
+            malformed.append({"id": row.get("id"), "why": "no readable starts/ends date"})
+            kept.append(row)
+            continue
+        if when < today:
+            dropped.append({
+                "id": row.get("id"),
+                "title": row.get("title"),
+                "last_date": when.isoformat(),
+                "recurring": bool(row.get("recurring")),
+            })
+            continue
+        kept.append(row)
+    return kept, dropped, malformed
+
+
+def self_test_events():
+    """A finished single event, a live one, and a series that began in the past and runs into next year."""
+    today = dt.date(2027, 1, 2)
+    rows = [
+        {"id": "finished-single", "title": "Over", "starts": "2026-12-10", "ends": "2026-12-20", "recurring": False},
+        {"id": "live-single", "title": "Soon", "starts": "2027-01-20", "ends": "2027-01-20", "recurring": False},
+        {"id": "series-running", "title": "Monthly series", "starts": "2026-12-08", "ends": "2027-06-08", "recurring": True},
+        {"id": "starts-only-future", "title": "One day, no end", "starts": "2027-03-01", "ends": None, "recurring": False},
+        {"id": "starts-only-past", "title": "One day, gone", "starts": "2026-11-01", "ends": None, "recurring": False},
+        {"id": "undated", "title": "No dates at all", "starts": None, "ends": None},
+        {"id": "broken", "title": "Not a date", "starts": "2027-13-40", "ends": None},
+    ]
+    kept, dropped, malformed = prune_events(rows, today)
+    fails = 0
+
+    def check(desc, got, want):
+        nonlocal fails
+        if got == want:
+            print(f"  ok   {desc}")
+        else:
+            print(f"  FAIL {desc}: got {got!r}, want {want!r}")
+            fails += 1
+
+    check("a finished single event is dropped", [d["id"] for d in dropped], ["finished-single", "starts-only-past"])
+    check("a live single event stays", "live-single" in [r["id"] for r in kept], True)
+    check("a series that began in the past and runs into next year STAYS",
+          "series-running" in [r["id"] for r in kept], True)
+    check("a future start with no end stays", "starts-only-future" in [r["id"] for r in kept], True)
+    check("a row with no readable date is a fault, not a keep",
+          sorted(m["id"] for m in malformed), ["broken", "undated"])
+    check("nothing is lost: kept + dropped == rows in", len(kept) + len(dropped), len(rows))
+
+    print("events self-test:", "PASS" if fails == 0 else f"FAIL ({fails})")
+    return 0 if fails == 0 else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", default="courses/index.json")
@@ -103,15 +188,58 @@ def main():
     ap.add_argument("--check", action="store_true",
                     help="report and exit 1 if any row is expired; write nothing")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--self-test-events", action="store_true")
+    ap.add_argument("--events", action="store_true",
+                    help="prune an events feed by the last date each row states, instead of a courses feed")
     args = ap.parse_args()
 
     if args.self_test:
         return self_test()
+    if args.self_test_events:
+        return self_test_events()
 
     today = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(dt.timezone.utc).date()
 
     with open(args.file, encoding="utf-8") as f:
         feed = json.load(f)
+
+    if args.events:
+        rows = feed.get("events") or []
+        kept, dropped, malformed = prune_events(rows, today)
+        for m in malformed:
+            print(f"FAIL {args.file}: {m['id']} - {m['why']} - a row with no readable date is a data fault, not a keep",
+                  file=sys.stderr)
+        if malformed:
+            return 1
+        if args.check:
+            for d in dropped:
+                print(f"FAIL finished: {d['id']} - {d['title']} - last date {d['last_date']} (run date {today})",
+                      file=sys.stderr)
+            if dropped:
+                print(f"FAIL {args.file}: {len(dropped)} event(s) have finished", file=sys.stderr)
+                return 1
+            print(f"{args.file}: {len(rows)} events, none finished at {today}")
+            return 0
+        if not dropped:
+            print(f"{args.file}: {len(rows)} events, none finished at {today}; nothing to prune")
+            return 0
+        for d in dropped:
+            print(f"dropped: {d['id']} - {d['title']} - last date {d['last_date']}")
+        if args.dry_run:
+            print("--dry-run set: nothing written.")
+            return 0
+        feed["events"] = kept
+        feed["event_prune"] = {
+            "at": today.isoformat(),
+            "rule": "a row whose last stated date (ends, else starts) is before the run date is dropped; a recurring series survives while it still has a date ahead of it",
+            "dropped": dropped,
+        }
+        with open(args.file, "w", encoding="utf-8") as f:
+            json.dump(feed, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        print(f"wrote {args.file}: {len(kept)} events (dropped {len(dropped)})")
+        return 0
+
     rows = feed.get("courses") or []
     kept, dropped, malformed = prune(rows, today)
 
