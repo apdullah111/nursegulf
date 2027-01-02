@@ -58,7 +58,8 @@
    ],
    "sha256": "1783489c2eff5b0ab6602e514d84e009b8fc089c1989a7c6633eec1870fcdc98",
    "authoritative": "source",
-   "authoritative_why": "source is the tree CI builds and the tree the publish builds from; main is the served output tree and nothing runs its package.json, so main's copy is a stale description of a build that never happens."
+   "authoritative_why": "source is the tree CI builds and the tree the publish builds from; main is the served output tree and nothing runs its package.json, so main's copy is a stale description of a build that never happens.",
+   "why": " 2 January 2027: the deliberate red proof added a stray key to package.json and the next commit restored the file byte for byte. The pin's sha256 did not move, because the bytes it records never changed - but the pin file moves in this commit so that scripts/check-pin-same-commit.mjs, which reads the commits rather than the tree, sees the pin carried with the change it belongs to. A revert of a pinned file is a change to a pinned file, and it has to say so."
   },
   {
    "name": "the bank key guard",
