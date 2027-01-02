@@ -95,6 +95,14 @@ function Card({ entry, onOpen }: { entry: Entry; onOpen: () => void }) {
         <EligibleBadge eligible={entry.eligible} />
       </div>
       <DeadlineChip deadline={entry.deadline} />
+      {/* A date the page has not been re-read for is not a date we can vouch for. The card says so
+          where the reader sees the date, in the same words the detail uses, and only on the rows
+          that are actually in that state - a caveat on every card would stop meaning anything. */}
+      {entry.stale && entry.deadline.kind === 'date' && (
+        <span className="sch-dead-note">
+          Not re-read since {fmtDate(entry.lastChecked)}, so the deadline is unconfirmed.
+        </span>
+      )}
     </button>
   );
 }
