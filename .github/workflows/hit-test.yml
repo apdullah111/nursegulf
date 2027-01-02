@@ -32,14 +32,19 @@ jobs:
       # deploy left there, which is the deploy lane's question and not this one.
       - name: build the tree this test runs against
         run: npx vite build
-      - name: serve it
+      # SERVE AND TEST IN ONE STEP. A server started in one step does not survive into the next - the
+      # first version started vite preview and the test step found nothing listening, which is why this
+      # is a single step with the server's own pid in a trap.
+      - name: serve the built tree and hit-test the header control
         run: |
           set -euo pipefail
-          npx vite preview --port 4173 --strictPort > /tmp/preview.log 2>&1 &
+          cd dist
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/serve.log 2>&1 &
+          SERVER=$!
+          trap 'kill $SERVER 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do
-            if curl -sf -o /dev/null http://127.0.0.1:4173/; then echo "preview is up"; exit 0; fi
-            sleep 2
+            if curl -sf -o /dev/null http://127.0.0.1:4173/; then break; fi
+            sleep 1
           done
-          echo "::error title=preview-never-started::vite preview did not answer on 4173 in 60s"; tail -20 /tmp/preview.log; exit 1
-      - name: the header control is hit at its own centre
-        run: node scripts/hit-test.mjs --url http://127.0.0.1:4173/
+          curl -sf -o /dev/null http://127.0.0.1:4173/ || { echo "::error title=serve-never-started::nothing answered on 4173"; tail -20 /tmp/serve.log; exit 1; }
+          node ../scripts/hit-test.mjs --url http://127.0.0.1:4173/
