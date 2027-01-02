@@ -14,7 +14,15 @@ behind.
 ## The account
 
 `ngcanary2288c3@euploading.com`, excluded from every signup count in
-`admin-queries.sql` the same way the owner's own account is. Its password is in
+`admin-queries.sql` the same way the owner's own account is.
+
+**The exclusion is a pattern, not this address (2 January 2027, main).** Every count in
+`admin-queries.sql` leaves out any address whose local part contains `canary`, because the
+procedure below says that when this canary is lost the answer is to make a new one - and a new
+one with an ordinary-looking address would have landed inside the number he reads as students
+without anyone noticing. So **a new canary must use an address whose local part contains
+`canary`**; that is what keeps it out of the counts, and `scripts/check-canary-exclusions.mjs`
+fails the build if the queries drift back to an address list. Its password is in
 the vault as "NurseGulf canary account 2". It is a test account: it holds no
 questions, no answers and no personal data, and its `progress` row is created
 and deleted inside the same run.

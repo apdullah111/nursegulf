@@ -100,7 +100,7 @@ function Card({ entry, onOpen }: { entry: Entry; onOpen: () => void }) {
           that are actually in that state - a caveat on every card would stop meaning anything. */}
       {entry.stale && entry.deadline.kind === 'date' && (
         <span className="sch-dead-note">
-          Not re-read since {fmtDate(entry.lastChecked)}, so the deadline is unconfirmed.
+          Not re-read since {fmtDate(entry.lastChecked)}, so the date is unconfirmed.
         </span>
       )}
     </button>
@@ -195,7 +195,7 @@ function Detail({ entry, onBack }: { entry: Entry; onBack: () => void }) {
           )}
           {entry.stale && (
             <p className="sch-dead-note">
-              Not re-read since {fmtDate(entry.lastChecked)}, so the deadline is unconfirmed.
+              Not re-read since {fmtDate(entry.lastChecked)}, so the date is unconfirmed.
             </p>
           )}
         </div>
