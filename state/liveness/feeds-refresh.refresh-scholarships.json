@@ -1,20 +1,20 @@
 {
   "cadence_minutes": 300,
   "gates": true,
-  "head_sha": "59e04e71116ec4250a4729a270432cbb3710b53a",
+  "head_sha": "76d14a9892d729f38849a009bfa59c9d4fcaf63c",
   "job": "feeds-refresh.refresh-scholarships",
-  "last_success": "2027-01-02T09:53:39Z",
-  "previous_success": "2027-01-02T05:01:29Z",
-  "run_id": "53281061908",
-  "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53281061908",
+  "last_success": "2027-01-02T10:00:38Z",
+  "previous_success": "2027-01-02T09:53:39Z",
+  "run_id": "53281755562",
+  "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53281755562",
   "stale_after_minutes": 720,
   "state": {
     "as_of": "2027-01-02T09:54:32+00:00",
     "field": "generated_at",
     "file": "scholarships/index.json",
-    "previous_as_of": "2027-01-02T05:02:25+00:00",
+    "previous_as_of": "2027-01-02T09:54:32+00:00",
     "stale_after_minutes": 720
   },
   "workflow": "feeds-refresh.yml",
-  "written_at": "2027-01-02T10:01:55Z"
+  "written_at": "2027-01-02T10:02:24Z"
 }
