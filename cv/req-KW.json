@@ -1,13 +1,39 @@
 {
- "built_at": "2026-12-14T01:34:08.146926Z",
+ "built_at": "2027-01-02T02:03:45.013299Z",
  "country": "KW",
  "source": "advert pages on the employers' own boards",
  "full_text": true,
- "note": "Requirement records for 2 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked. 2 postings are a small sample: this file describes those adverts, not a national standard, and it states no frequency for any requirement.",
- "postings_with_items": 2,
+ "note": "Requirement records for 3 postings, each read from its own advert text, each carrying the requirement items that advert states. A posting with no record here cannot be ranked. 3 postings are a small sample: this file describes those adverts, not a national standard, and it states no frequency for any requirement.",
+ "postings_with_items": 3,
  "title_only": 0,
  "vocabulary_md5": "1c51c2f05e10be7c43d4239931a7fe07",
  "postings": [
+  {
+   "key": "KW|new mowasat hospital|staff nurse|salmiya",
+   "posting_id": "kw-new-mowasat-79e9e6382d",
+   "id": "kw-new-mowasat-79e9e6382d",
+   "title": "Staff Nurse",
+   "employer": "New Mowasat Hospital",
+   "city": "Salmiya",
+   "url": "https://www.newmowasat.com/careers/job-opportunities",
+   "posted": null,
+   "spec": "general",
+   "level": "entry",
+   "years": 8,
+   "items": [
+    "cert_bls",
+    "cert_acls",
+    "cert_infection",
+    "edu_diploma",
+    "sk_wound",
+    "sk_medication",
+    "lang_arabic",
+    "lang_english"
+   ],
+   "chars": 76199,
+   "text_source": "advert body",
+   "cv_indexable": true
+  },
   {
    "key": "KW|taiba hospital|registered nurse|sabah al salem",
    "posting_id": "kw-taiba-cb0973403d",
