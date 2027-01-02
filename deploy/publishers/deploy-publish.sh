@@ -1842,6 +1842,21 @@ if [ "${RESUMED:-0}" = 1 ]; then
     echo "WARNING (resume): the carry failed, so this run still compares the tree it built from; the check below decides"
   fi
 fi
+# NO FEED THIS PUBLISH CARRIES MAY BE OLDER THAN THE ONE LIVE (2 January 2027). The feeds exist twice in
+# this tree: public/<feed>/index.json is the generation this publish will serve, and the root copy is the
+# one main carries and github.io serves. Divergence between them is what a publish is FOR, so that is not
+# a fault - but a tree copy OLDER than main's would move a live host backwards, which is what nearly
+# happened today when the tree's root courses feed was a 21 December generation. The check finds its
+# pairs by enumeration, not from a list, so a feed added later cannot arrive outside it, and it prints
+# which pairs it compared so the next reader can see it covered what it claims to.
+if [ -f "$SRC_TREE/scripts/check-feed-parity.mjs" ]; then
+  node "$SRC_TREE/scripts/check-feed-parity.mjs" --tree "$SRC_TREE" --main-ref "$INPUTS_MAIN"
+  FEED_PARITY_RC=$?
+  if [ "$FEED_PARITY_RC" -ne 0 ]; then
+    echo "STOPPED: a feed this publish would carry is older than the one main serves (exit $FEED_PARITY_RC). Nothing pushed: carrying it would move a live host backwards. Refresh the feed in the tree and publish again." >&2
+    return 1
+  fi
+fi
 node "$SRC_TREE/scripts/check-publish-inputs.mjs" --tree "$SRC_TREE" --main "$INPUTS_MAIN"
 INPUTS_RC=$?
 git -C "$SRC_TREE" update-ref -d "$INPUTS_RUN" 2>/dev/null || true
