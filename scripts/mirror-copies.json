@@ -371,15 +371,6 @@
    "sha256": "0b9b531530ccdbd3f7da0b9da71baeeeffa58bfe2996befa90b5fdd0791c0247",
    "authoritative": "main",
    "authoritative_why": "Named by the DERIVATION (2 January 2027): .github/workflows/feeds-refresh.yml checks out ref: main and runs it before its commit, so main is the copy that EXECUTES."
-  },
-  {
-   "name": "the page-claims check",
-   "paths": [
-    "scripts/check-page-claims.mjs"
-   ],
-   "sha256": "b8f0e279eaff6902336e843faa538c28bb70290fd83b68820c8e1ed1c22163ef",
-   "authoritative": "main",
-   "authoritative_why": "Named by the DERIVATION (2 January 2027): .github/workflows/smoke.yml checks out ref: main and runs it, so main is the copy that EXECUTES; the gate refused a build for its absence and this is the entry it asked for."
   }
  ]
 }
