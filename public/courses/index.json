@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T11:54:13+02:00",
+ "generated_at": "2027-01-02T12:04:19+02:00",
  "courses": [
   {
    "id": "unmc-npqic-obstetric-hemorrhage-beyond-atony",
@@ -1287,7 +1287,7 @@
    "show_language_on_card": true,
    "review_by": "2027-01-09",
    "review_cadence_days": 30,
-   "link_status": 200,
+   "link_status": 403,
    "link_checked": "2027-01-02",
    "unreadable_streak": 0
   },
@@ -1330,7 +1330,7 @@
    "show_language_on_card": true,
    "review_by": "2027-01-09",
    "review_cadence_days": 30,
-   "link_status": 200,
+   "link_status": 403,
    "link_checked": "2027-01-02",
    "unreadable_streak": 0
   },
@@ -1373,7 +1373,7 @@
    "show_language_on_card": true,
    "review_by": "2027-01-09",
    "review_cadence_days": 30,
-   "link_status": 200,
+   "link_status": 403,
    "link_checked": "2027-01-02",
    "unreadable_streak": 0
   },
@@ -4600,12 +4600,12 @@
  ],
  "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit.",
  "verification": {
-  "at": "2027-01-02T11:54:13+02:00",
-  "rows": 107,
-  "ok": 96,
-  "blocked": 11,
+  "at": "2027-01-02T12:04:19+02:00",
+  "rows": 108,
+  "ok": 93,
+  "blocked": 14,
   "gone": 0,
-  "unreachable": 0,
+  "unreachable": 1,
   "login_wall": 0,
   "retired": 0,
   "note": "ok means the source URL answered. It does not mean the contact hours or the certificate wording were re-read; a row's own last_checked carries that date. login_wall means the URL redirected to an authentication host on a row that declares account_required true: counted and named, never silent."
@@ -4733,10 +4733,16 @@
   ]
  },
  "recheck": {
-  "at": "2027-01-02T11:54:13+02:00",
+  "at": "2027-01-02T12:04:19+02:00",
   "checked": 8,
   "advanced": [],
   "kept": [
+   {
+    "id": "zz-prune-proof-2026",
+    "kind": "no-answer",
+    "reason": "page did not answer 200 (code None)",
+    "last_checked": null
+   },
    {
     "id": "achievece-recognizing-and-responding-to-ebola-virus-disease-a-clinicia",
     "kind": "disagrees",
@@ -4775,12 +4781,6 @@
    },
    {
     "id": "ana-how-respiratory-viruses-spread-from-surfaces-to-pe",
-    "kind": "not-stated",
-    "reason": "page does not state duration_hours",
-    "last_checked": "2026-12-08"
-   },
-   {
-    "id": "ana-injection-safety-a-focus-on-infection-prevention-",
     "kind": "not-stated",
     "reason": "page does not state duration_hours",
     "last_checked": "2026-12-08"
@@ -4916,14 +4916,20 @@
   "rule": "a row whose credit_expires is before the run date is dropped: the credit it advertises has expired",
   "dropped": [
    {
-    "id": "cdc-ycts-vaccine-storage-handling-2026",
-    "title": "Immunization: You Call the Shots - Module Ten: Storage and Handling 2026",
-    "credit_expires": "2026-12-31"
-   },
+    "id": "zz-prune-proof-2026",
+    "title": "PRUNE PROOF - planted 2 Jan 2027, credit expired 2026-12-01",
+    "credit_expires": "2026-12-01"
+   }
+  ]
+ },
+ "needs_review": {
+  "at": "2027-01-02T12:04:19+02:00",
+  "gone": [],
+  "unreachable": [
    {
-    "id": "cdc-ycts-vaccines-for-children-2026",
-    "title": "Immunization: You Call the Shots - Module Sixteen: Vaccines for Children Program 2026",
-    "credit_expires": "2026-12-31"
+    "id": "zz-prune-proof-2026",
+    "url": "https://example.invalid/prune-proof",
+    "status": null
    }
   ]
  }
