@@ -1437,7 +1437,7 @@ fi
   #                       (3) proved with the hand-edited-pin control before it is trusted.
   # scripts/dispatch-forms-floor.sh left this list on 28 December 2026 and joined GUARDED_CARRY, where
   # main's copy is refused rather than replaced when it has moved. It is carried once, by one rule.
-  CARRIED_SCRIPTS="scripts/liveness_stamp.py scripts/courses_refresh.py forms/build.py forms/RUNBOOK.md scripts/mirror-copies.json"
+  CARRIED_SCRIPTS="scripts/liveness_stamp.py forms/build.py forms/RUNBOOK.md scripts/mirror-copies.json"
   SRC_TREE=$(cd "$(dirname "$DIST")" && pwd)
   # AN EXPLICIT REFSPEC, because `git fetch <url> source` updates FETCH_HEAD and nothing else -
   # origin/source stays at whatever the tree last fetched, and the copy below reads origin/source.

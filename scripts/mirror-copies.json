@@ -216,9 +216,9 @@
    "paths": [
     "scripts/courses_refresh.py"
    ],
-   "sha256": "564ee7856c844b3a59a6097ceb54dc61c1a655838d64e2b38ed34de4da3dee61",
-   "authoritative": "source",
-   "authoritative_why": "SOURCE IS AUTHORITATIVE, AND THE PUBLISH CARRIES IT (main, 2 January 2027). main is still the copy that EXECUTES - feeds-refresh.yml checks out ref: main and runs python3 scripts/courses_refresh.py - but the only gated route from source to main is the publish, and a file outside CARRIED_SCRIPTS can only reach main by a hand commit that bypasses every gate. So the file is carried: CI goes green on the source sha, the publish carries it to main, and feeds-refresh picks it up on its next run. The pin below is the safety: a publish refuses to overwrite main's copy when the two sides have genuinely diverged, so carrying cannot silently discard a main-side edit. This entry existed because main's copy had never carried the English-only rule (22 December); it now carries the credit-expiry prune as well, which is why it had to move."
+   "sha256": "736fbe8f4b539110f59761272929a9d3cf14aa892e675bb65ca9cc464b9c8372",
+   "authoritative": "main",
+   "authoritative_why": "SOURCE IS AUTHORITATIVE, AND THE PUBLISH CARRIES IT (main, 2 January 2027). main is still the copy that EXECUTES - feeds-refresh.yml checks out ref: main and runs python3 scripts/courses_refresh.py - but the only gated route from source to main is the publish, and a file outside CARRIED_SCRIPTS can only reach main by a hand commit that bypasses every gate. So the file is carried: CI goes green on the source sha, the publish carries it to main, and feeds-refresh picks it up on its next run. The pin below is the safety: a publish refuses to overwrite main's copy when the two sides have genuinely diverged, so carrying cannot silently discard a main-side edit. This entry existed because main's copy had never carried the English-only rule (22 December); it now carries the credit-expiry prune as well, which is why it had to move. 2 January 2027: source's copy briefly carried a credit-expiry prune and a CARRIED_SCRIPTS entry for it; both were reverted (main, 2 Jan 11:16) because a change to a main-authoritative file cannot be delivered by the publish - it is a note to self, not a fix. The prune is re-routed to the workflow instead."
   },
   {
    "name": "the documents recheck driver",
