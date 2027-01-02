@@ -48,7 +48,7 @@
    "paths": [
     ".github/workflows/smoke.yml"
    ],
-   "sha256": "9befd074ce866a7e94b41a6d43831599198389d21b6bd1e30b129a75dfd909d3",
+   "sha256": "29c0018245a3a90de232da832e5d503ad33089755fd951c44f6671af34d0fb62",
    "why": "A push event runs the PUSHED ref's workflow file and a schedule event runs the default branch's, so this file exists twice and the two copies are two different programs. On 15 December two guards were added to main's copy and neither ever ran, because source's copy is the one CI executes on a push. scripts/check-workflow-mirror.mjs compares the branches; this entry pins the content so an edit to one copy cannot pass the build without the manifest moving with it."
   },
   {
@@ -288,7 +288,7 @@
    "paths": [
     "scripts/liveness_stamp.py"
    ],
-   "sha256": "2d1a1f4a809c98937bc3f3c1152eabe94d3837e6195663ff96e28f7f2379faf4",
+   "sha256": "b69723f75064c7f0babd31f066f22c7c9c85e6f434f6d7cb4185563d273f9351",
    "authoritative": "main",
    "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned."
   },
