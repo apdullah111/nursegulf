@@ -48,6 +48,7 @@ computable from the stamps alone, and the checker cannot drift out of step with 
 import argparse
 import glob as globmod
 import json
+import re
 import os
 import sys
 from datetime import datetime, timedelta, timezone
@@ -88,6 +89,55 @@ def _gh(path, token):
     })
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.loads(r.read().decode('utf-8'))
+
+
+def failed_gate(run_id, repo=None, token=None):
+    """The gate a failed run stopped at, or '' when it cannot be read.
+
+    AN ENRICHMENT, NEVER A PREREQUISITE (2 January 2027, main). Every failure path returns '', so the
+    RED line prints exactly as it did before this existed. A reader that fails when the API is slow is
+    worse than a reader that says less, and the line already answers when, what, which commit and which
+    run. This adds the one thing it could not answer: which gate refused.
+
+    The annotation is where the failing step says why, and it is what a person would read by opening the
+    run. Its message leads with the gate's own name - "mirror-copies: FAIL the build definition" - so
+    that is what is taken. With no annotation, the failing step's name is still better than nothing.
+    """
+    import os as _os
+    repo = repo or _os.environ.get('GITHUB_REPOSITORY') or 'apdullah111/nursegulf'
+    token = token or _os.environ.get('GH_TOKEN') or _os.environ.get('GITHUB_TOKEN')
+    if not run_id or not token:
+        return ''
+    try:
+        jobs = _gh('/repos/%s/actions/runs/%s/jobs' % (repo, run_id), token).get('jobs') or []
+        bad = [j for j in jobs if j.get('conclusion') == 'failure']
+        for j in bad:
+            anns = _gh('/repos/%s/check-runs/%s/annotations' % (repo, j.get('id')), token)
+            for a in (anns if isinstance(anns, list) else []):
+                msg = (a.get('message') or '').strip()
+                title = (a.get('title') or '').strip()
+                m = re.match(r'([a-z][a-z0-9-]{2,30}):', msg)
+                if m:
+                    return m.group(1)
+                if title and title != 'failure':
+                    return title[:40]
+        for j in bad:
+            for st in (j.get('steps') or []):
+                if st.get('conclusion') == 'failure':
+                    return (st.get('name') or '').strip()[:40]
+    except Exception:
+        return ''
+    return ''
+
+
+def red_note(last_run, stamp, gate=None):
+    """The RED line's words. One line, because the whole value is that one line answers the question."""
+    return ('the last run of this job failed at %s (sha %s, run %s)%s; last success %s'
+            % (last_run.get('at') or 'unrecorded',
+               (last_run.get('head_sha') or 'unrecorded')[:12],
+               last_run.get('run_url') or 'unrecorded',
+               (' at gate %s' % gate) if gate else '',
+               (stamp or {}).get('last_success') or 'never'))
 
 
 def scheduler_fact(workflow, since, repo=None, token=None):
@@ -190,6 +240,49 @@ def self_test():
     else:
         print('FAIL  own run      -> %s (must be scheduler-late)' % got)
         bad += 1
+    # THE ENRICHMENT AND ITS CONTROL (2 January 2027, main). The gate name must appear when the run can
+    # be asked, and the line must be EXACTLY what it was when it cannot - an enrichment that can fail the
+    # reader is worse than a reader that says less.
+    def fake_ann(path, token):
+        if path.endswith('/jobs'):
+            return {'jobs': [dict(id=7, conclusion='failure', steps=[dict(name='build the site', conclusion='failure')])]}
+        return [dict(title='build-site-failed', message='mirror-copies: FAIL the build definition (a copy differs)')]
+    _gh = fake_ann
+    gate = failed_gate('123', repo='x/y', token='t')
+    if gate == 'mirror-copies':
+        print('ok    gate name    -> mirror-copies, taken from the annotation the run carries')
+    else:
+        print('FAIL  gate name    -> %r (must be mirror-copies)' % gate)
+        bad += 1
+    def fake_step(path, token):
+        if path.endswith('/jobs'):
+            return {'jobs': [dict(id=7, conclusion='failure', steps=[dict(name='build the site', conclusion='failure')])]}
+        return []
+    _gh = fake_step
+    gate2 = failed_gate('123', repo='x/y', token='t')
+    if gate2 == 'build the site':
+        print('ok    no annotation -> the failing step name, rather than nothing')
+    else:
+        print('FAIL  no annotation -> %r (must be the failing step name)' % gate2)
+        bad += 1
+    def fake_dead(path, token):
+        raise RuntimeError('the API did not answer')
+    _gh = fake_dead
+    gate3 = failed_gate('123', repo='x/y', token='t')
+    line = red_note(dict(at='2027-01-02T12:14:15Z', head_sha='3fdb671b4c6789ff', run_url='u'), dict(last_success='2027-01-02T11:31:42Z'), gate3)
+    want = 'the last run of this job failed at 2027-01-02T12:14:15Z (sha 3fdb671b4c67, run u); last success 2027-01-02T11:31:42Z'
+    if gate3 == '' and line == want:
+        print('ok    dead API     -> no gate, and the line is word for word what it was before')
+    else:
+        print('FAIL  dead API     -> %r / %r' % (gate3, line))
+        bad += 1
+    _gh = real
+    line2 = red_note(dict(at='2027-01-02T12:14:15Z', head_sha='3fdb671b4c6789ff', run_url='u'), dict(last_success='2027-01-02T11:31:42Z'), 'mirror-copies')
+    if 'at gate mirror-copies;' in line2 and '\n' not in line2:
+        print('ok    one line     -> the gate sits in the line, not on a second one')
+    else:
+        print('FAIL  one line     -> %r' % line2)
+        bad += 1
     print('liveness self-test:', 'PASS' if bad == 0 else 'FAIL (%d)' % bad)
     return 0 if bad == 0 else 1
 
@@ -255,11 +348,10 @@ def main():
         # one word - the same fault as a check date standing in for a check.
         last_run = (stamp or {}).get('last_run') or {}
         if last_run.get('conclusion') == 'failure':
-            return ('RED', 'the last run of this job failed at %s (sha %s, run %s); last success %s'
-                    % (last_run.get('at') or 'unrecorded',
-                       (last_run.get('head_sha') or 'unrecorded')[:12],
-                       last_run.get('run_url') or 'unrecorded',
-                       (stamp or {}).get('last_success') or 'never'), True, False)
+            # WHICH GATE REFUSED, when the run can be asked. failed_gate returns '' on every failure
+            # path, so an unreadable or slow API costs the enrichment and nothing else.
+            gate = failed_gate(last_run.get('run_id'))
+            return ('RED', red_note(last_run, stamp, gate), True, False)
         if stamp is None:
             return ('MISSING', 'no stamp yet: this job has not recorded a success since the stamp '
                                'was introduced', None, False)
