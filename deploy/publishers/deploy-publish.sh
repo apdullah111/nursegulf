@@ -1801,7 +1801,13 @@ fi
 # carry does not cover still refuses, which is the case it exists for.
 if [ "${RESUMED:-0}" = 1 ]; then
   echo "== resuming: re-carrying main's inputs into $SRC_TREE before the inputs check"
-  if CARRY_TREE="$SRC_TREE" python3 "$SRC_TREE/scripts/carry-before-build.py"; then
+  # THE CARRY MUST READ THE SAME COMMIT THE CHECK WILL READ. The first version of this passed only
+  # CARRY_TREE and left the carry on its default refs/remotes/origin/main, which is fetched at BUILD
+  # time - so on 2 January at 06:17 the carry re-read a stale main, the check fetched main fresh into
+  # INPUTS_RUN, and the run still stopped with "MOVED courses/index.json": the same two-sides-read-at-
+  # different-times defect this block exists to fix, one layer in. CARRY_MAIN is the commit the check
+  # just resolved, so both sides are the same read.
+  if CARRY_TREE="$SRC_TREE" CARRY_MAIN="$INPUTS_MAIN" python3 "$SRC_TREE/scripts/carry-before-build.py"; then
     echo "== resuming: re-deriving public/cv/sets.json from the carried requirement files"
     node "$SRC_TREE/scripts/cv/index-requirement-sets.mjs" || echo "WARNING (resume): the cv index could not be re-derived; the check below decides"
   else
