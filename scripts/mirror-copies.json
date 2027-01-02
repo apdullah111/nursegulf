@@ -52,8 +52,8 @@
    "paths": [
     ".github/workflows/smoke.yml"
    ],
-   "sha256": "4381e355815cb1ec98151cc123dd76ec52c72e3183e842c0f73a7d3184747b09",
-   "why": "A push event runs the PUSHED ref's workflow file and a schedule event runs the default branch's, so this file exists twice and the two copies are two different programs. On 15 December two guards were added to main's copy and neither ever ran, because source's copy is the one CI executes on a push. scripts/check-workflow-mirror.mjs compares the branches; this entry pins the content so an edit to one copy cannot pass the build without the manifest moving with it. Re-pinned 2 January 2027 when the workflow gained the stamp job: a red build now writes its outcome into state/liveness/build-and-smoke.json instead of leaving the previous stamp standing. Both branches carry these bytes and this pin."
+   "sha256": "bc987c128aef2b4ef968d7b2d91a6a74aeb503c2be5ac1b0a1508d9bb2c439f6",
+   "why": "A push event runs the PUSHED ref's workflow file and a schedule event runs the default branch's, so this file exists twice and the two copies are two different programs. On 15 December two guards were added to main's copy and neither ever ran, because source's copy is the one CI executes on a push. scripts/check-workflow-mirror.mjs compares the branches; this entry pins the content so an edit to one copy cannot pass the build without the manifest moving with it. Re-pinned 2 January 2027 when the workflow gained the stamp job: a red build now writes its outcome into state/liveness/build-and-smoke.json instead of leaving the previous stamp standing. Both branches carry these bytes and this pin. Re-pinned 2 January 2027: the stamp step is continue-on-error, because a reporter must never be able to fail the run it reports on. The pairing check in liveness_check.py is what catches a stamp that stops landing."
   },
   {
    "name": "the build definition",
