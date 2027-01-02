@@ -1,21 +1,21 @@
 {
   "cadence_minutes": 60,
   "gates": false,
-  "head_sha": "3fdb671b4c6789ff2244a34747a980a0cd2f4ae9",
+  "head_sha": "29200da678e51e0cd90c0e2f31e175ab8794413d",
   "job": "build-and-smoke",
   "last_run": {
-    "at": "2027-01-02T12:14:15Z",
-    "conclusion": "failure",
-    "head_sha": "3fdb671b4c6789ff2244a34747a980a0cd2f4ae9",
-    "run_id": "53295842068",
-    "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53295842068"
+    "at": "2027-01-02T12:13:42Z",
+    "conclusion": "success",
+    "head_sha": "29200da678e51e0cd90c0e2f31e175ab8794413d",
+    "run_id": "53295782971",
+    "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53295782971"
   },
-  "last_success": "2027-01-02T11:31:42Z",
+  "last_success": "2027-01-02T12:13:42Z",
   "previous_success": "2027-01-02T11:31:42Z",
-  "run_id": "53295842068",
-  "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53295842068",
+  "run_id": "53295782971",
+  "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53295782971",
   "stale_after_minutes": 10080,
   "state": null,
   "workflow": "smoke.yml",
-  "written_at": "2027-01-02T12:15:30Z"
+  "written_at": "2027-01-02T12:17:34Z"
 }
