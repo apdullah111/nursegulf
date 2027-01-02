@@ -29,7 +29,7 @@ const opt = (name, dflt = null) => {
   return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : dflt;
 };
 const EVENTS = args.includes('--events');
-const FILE = opt('file', EVENTS ? 'public/events/index.json' : 'courses/index.json');
+const FILE = opt('file', EVENTS ? 'public/events/index.json' : 'public/courses/index.json');
 const DATE = opt('date', null);
 
 function todayUtc() {
