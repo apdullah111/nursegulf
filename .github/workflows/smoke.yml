@@ -180,3 +180,70 @@ jobs:
           run_one page-text-test node scripts/page-text-test.mjs
           run_one page-words-test node scripts/page-words-test.mjs
           run_one bank-inline-test node scripts/bank-inline-test.mjs
+
+  # THE RESULT OF THIS BUILD MUST OUTLIVE THIS RUN (2 January 2027, main). Until now nothing read a
+  # red build-and-smoke except the publisher, and only when someone tried to publish: twelve red runs
+  # sat on source for four hours while the site was healthy, because the site being healthy is not the
+  # same fact as the build being green, and the only other witness was one failure mail per commit to
+  # a mailbox where the previous sixty were unread. So this job writes the outcome into the liveness
+  # stamp the two-hourly check already reads, in the vocabulary it already uses.
+  #
+  # IT RUNS WHETHER THE BUILD PASSED OR FAILED, and it is the build workflow writing it, not a poller:
+  # a watcher that asks about this workflow inherits the same blindness if it is the thing that stops.
+  # `if: always()` plus `needs.smoke.result` is the whole mechanism.
+  #
+  # IT CANNOT GATE ANYTHING. The registry entry is gates:false, so a red build never refuses a publish
+  # here - the publisher's own CI gate already does that, and it is the right place for it. This only
+  # makes the state visible to a reader that runs on a clock.
+  #
+  # contents: write, because the stamp is committed to main like every other stamp. actions: read, for
+  # the run's created_at: the provider's own timestamp, not the runner's clock.
+  stamp:
+    needs: smoke
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    timeout-minutes: 10
+    steps:
+      # ref: main, because state/liveness/ lives on the served tree: the registry and the stamps are
+      # read there by scripts/liveness_check.py, and a stamp written on source would be a second copy
+      # of the truth, which is the defect this repository keeps paying for.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: write the build-and-smoke stamp
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ needs.smoke.result }}
+        run: |
+          set -euo pipefail
+          # needs.smoke.result is success, failure, cancelled or skipped. Only the first is a success;
+          # everything else is recorded as a failure, because "cancelled" and "skipped" both mean this
+          # build did not prove the site, and a stamp that quietly omitted them would let a cancelled
+          # run read as a green one.
+          case "$OUTCOME" in
+            success) verdict=success ;;
+            *)       verdict=failure ;;
+          esac
+          created=""
+          for attempt in 1 2 3; do
+            created=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .created_at 2>/dev/null || true)
+            [ -n "$created" ] && break
+            echo "attempt $attempt to read this run's created_at failed; retrying"
+            sleep $((attempt * 5))
+          done
+          if [ -z "$created" ]; then
+            echo "::warning::could not read this run's created_at from the API; stamping with the runner's clock instead"
+            created=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          fi
+          echo "recording build and smoke on ${{ github.sha }} as $verdict"
+          python3 scripts/liveness_stamp.py \
+            --job build-and-smoke \
+            --timestamp "$created" \
+            --outcome "$verdict" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --run-id "${{ github.run_id }}" --head-sha "${{ github.sha }}" \
+            --commit
