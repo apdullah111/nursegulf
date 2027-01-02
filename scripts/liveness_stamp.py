@@ -219,8 +219,17 @@ def main():
     # push" and nothing else, so the one log line the next person gets names neither the failing
     # command nor its error - and the run that exposed it failed three times in a row with that
     # sentence as the whole evidence. The last line of stderr from the command that failed goes in.
+    # EVERY COMMAND IN THIS LOOP CARRIES THE IDENTITY (1 January 2027). `who` was passed to add and
+    # commit but not to the pull, so a pull that had to REBASE - which happens only when main moved
+    # under the checkout - needed a committer ident and git refused it:
+    #   fatal: empty ident name (for <runner@ip-...>) not allowed
+    # Three attempts, the same fatal each time, the job red, and the stamp never landed. Every earlier
+    # run was green because main had not moved, so the pull fast-forwarded and never asked. It went red
+    # at 17:38:25 on 1 January in the minute the floors pushed their own stamps. A command that needs an
+    # identity it does not have is the defect, so the flags go on every command here, not just the ones
+    # that needed them the day this was written.
     for attempt in (1, 2, 3):
-        pull = git(root, 'pull', '--rebase', '--autostash', args.push_url, 'main', check=False)
+        pull = git(root, *who, 'pull', '--rebase', '--autostash', args.push_url, 'main', check=False)
         why = ''
         if pull.returncode == 0:
             push = git(root, 'push', args.push_url, 'HEAD:main', check=False)
@@ -234,7 +243,7 @@ def main():
         print('liveness-stamp: attempt %d did not push (%s); retrying' % (attempt, why), file=sys.stderr)
         # A shallow checkout (actions/checkout fetch-depth 1) has no base to rebase onto, so the
         # next attempt needs ancestry before it can do anything. Deepening is cheap and idempotent.
-        git(root, 'fetch', '--deepen=50', args.push_url, 'main', check=False)
+        git(root, *who, 'fetch', '--deepen=50', args.push_url, 'main', check=False)
     die('the stamp did not reach main after three attempts; the job is red on purpose')
 
 

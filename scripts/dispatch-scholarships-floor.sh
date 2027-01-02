@@ -91,20 +91,9 @@ if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
   echo "note a rebase was left in progress by an earlier run; aborting it before this one starts"
   git rebase --abort 2>/dev/null || true
 fi
-if git fetch -q origin main 2>/dev/null; then
-  if git merge-base --is-ancestor HEAD origin/main; then
-    if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
-      echo "note the checkout is behind origin/main; moving to it before this run decides anything"
-      git reset -q --hard origin/main || { echo "FAIL could not move the checkout to origin/main"; exit 1; }
-    fi
-  else
-    echo "FAIL HEAD has commits that are not on origin/main; refusing to move it"
-    exit 1
-  fi
-else
-  echo "FAIL could not fetch origin main"
-  exit 1
-fi
+# THE REFRESH IS A STEP, NOT A JUDGEMENT (main, 1 January 2027). It lives in one helper so the
+# rule for a tree holding only its own stamps is written once and tested once.
+bash scripts/floor-refresh.sh scholarships state/liveness/scholarships-floor.json || exit 1
 
 # Run the body main says. A shell reads a script as it goes, so a run that resets this tree mid-script
 # keeps executing the copy it had already loaded. Read it out of origin/main after the fetch above.

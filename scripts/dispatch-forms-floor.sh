@@ -129,23 +129,9 @@ fi
 # own. Measured 1 January 2027: this tree carried 8 commits of history, and the guard refused twice in one
 # afternoon over floor stamps a few hours old. Deepen before deciding, so the test answers about the
 # repository rather than about the depth of the clone.
-if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = "true" ]; then
-  git fetch -q --deepen=300 origin main 2>/dev/null || true
-fi
-if git fetch -q origin main 2>/dev/null; then
-  if git merge-base --is-ancestor HEAD origin/main; then
-    if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
-      echo "note the checkout is behind origin/main; moving to it before this run decides anything"
-      git reset -q --hard origin/main || { echo "FAIL could not move the checkout to origin/main"; exit 1; }
-    fi
-  else
-    echo "FAIL HEAD has commits that are not on origin/main; refusing to move it"
-    exit 1
-  fi
-else
-  echo "FAIL could not fetch origin main"
-  exit 1
-fi
+# THE REFRESH IS A STEP, NOT A JUDGEMENT (main, 1 January 2027). It lives in one helper so the
+# rule for a tree holding only its own stamps is written once and tested once.
+bash scripts/floor-refresh.sh forms state/liveness/forms-floor.json || exit 1
 # RUN THE BODY MAIN SAYS. This script moves its own tree to origin/main in the sync just above, and a
 # shell reads a script as it goes: a run that resets the tree mid-script keeps executing the copy it
 # had already loaded. So the first run after any change to this file would run the OLD body while the
