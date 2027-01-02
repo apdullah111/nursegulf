@@ -293,9 +293,9 @@
    "paths": [
     "scripts/liveness_stamp.py"
    ],
-   "sha256": "b69723f75064c7f0babd31f066f22c7c9c85e6f434f6d7cb4185563d273f9351",
+   "sha256": "2809b0c4104c69ba12b8ab4e4a36d03f3c3faf8fb304fde6e2ce7df45f794683",
    "authoritative": "main",
-   "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned. Re-pinned 2 January 2027 when the script gained --outcome: a failed run is written into the stamp with last_success carried forward, instead of leaving the previous success standing. Both branches carry these bytes and this pin."
+   "authoritative_why": "Named by the DERIVATION, not by hand: this is a script a workflow that checks out ref: main executes, and it exists on both branches, so a divergence between the copies would be invisible - which is exactly how scripts/courses_refresh.py ran for weeks on main without the owner's English-only rule while source carried it. main is authoritative because the workflow runs main's copy from its own checkout and never carries scripts back. Added 22 December 2026 when the check started deriving this set from the workflows instead of trusting a list; the two copies were byte-identical on the day it was pinned. Re-pinned 2 January 2027 when the script gained --outcome: a failed run is written into the stamp with last_success carried forward, instead of leaving the previous success standing. Both branches carry these bytes and this pin. Re-pinned 2 January 2027: the push retry became five attempts with a doubling backoff, because three attempts inside a second is one attempt against the four other writers sharing that minute."
   },
   {
    "name": "the daily delta",
