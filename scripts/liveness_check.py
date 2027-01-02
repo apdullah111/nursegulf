@@ -28,6 +28,10 @@ Two conditions per job:
 
           --self-test proves all four against a stubbed API, including the case that made the old
           gate useless: a healthy job whose scheduler is late must not read as a stopped collector.
+  RED     the job's last run concluded failure, and the stamp says so. Reported on every read until
+          a run passes, because the state is red until it is not. A stamp with last_success: null and
+          a failed last_run is RED, not MISSING: it has run, and it has never passed.
+
   STUCK   the job is succeeding, but the state it owns has not moved within its own tolerance. The
           sharper failure: a green run that did no work reads as healthy to every other reader.
           forms-recheck on 12 December was this - green at 06:13Z, and forms/state.json still said
@@ -231,7 +235,31 @@ def main():
     findings, recoveries, rows = [], [], []
 
     def judge(job, entry, stamp):
-        paused = bool((entry or {}).get('paused'))
+        # PAUSED IS CHECKED FIRST, and the order is the whole reason this line moved on 2 January 2027:
+        # the check used to sit below the MISSING return, so a job paused precisely because it has not
+        # run yet was still reported MISSING - the pause did nothing for the one case it was added for.
+        # A job paused in the registry is not judged at all until it is unpaused.
+        if (entry or {}).get('paused'):
+            return ('PAUSED', 'paused in the registry: not judged until it is unpaused', None, False)
+        paused = False
+        # A FAILED LAST RUN IS A FACT, NOT AN ABSENCE (2 January 2027, main). Every other verdict here
+        # is inferred from how long ago the last SUCCESS was, which means a red build is invisible: the
+        # stamp simply stops moving, and a stamp that stops moving is indistinguishable from a quiet
+        # repository. Twelve consecutive red builds on source sat for four hours that way on 2 January,
+        # with the site healthy the whole time - the site being healthy is a different fact from the
+        # build being green, and only the publisher ever read the second one. The build workflow now
+        # writes last_run.conclusion into its own stamp, so the reader can say RED and name the run.
+        #
+        # RED IS CHECKED BEFORE MISSING on purpose. A job that has run and always failed carries
+        # last_success: null, and calling that MISSING would fold "never ran" and "never passed" into
+        # one word - the same fault as a check date standing in for a check.
+        last_run = (stamp or {}).get('last_run') or {}
+        if last_run.get('conclusion') == 'failure':
+            return ('RED', 'the last run of this job failed at %s (sha %s, run %s); last success %s'
+                    % (last_run.get('at') or 'unrecorded',
+                       (last_run.get('head_sha') or 'unrecorded')[:12],
+                       last_run.get('run_url') or 'unrecorded',
+                       (stamp or {}).get('last_success') or 'never'), True, False)
         if stamp is None:
             return ('MISSING', 'no stamp yet: this job has not recorded a success since the stamp '
                                'was introduced', None, False)
@@ -305,8 +333,8 @@ def main():
         row = dict(job=job, status=status, note=note, run_url=stamp.get('run_url'),
                    last_success=stamp.get('last_success'))
         rows.append(row)
-        if status in ('STALE', 'STUCK', 'MISSING', 'UNPROVEN'):
-            if status in ('MISSING', 'UNPROVEN') or crossed:
+        if status in ('STALE', 'STUCK', 'MISSING', 'UNPROVEN', 'RED'):
+            if status in ('MISSING', 'UNPROVEN', 'RED') or crossed:
                 findings.append(row)
         if recovered:
             recoveries.append(row)
@@ -332,7 +360,15 @@ def main():
         if not findings and not recoveries and not args.all:
             print('liveness: nothing crossed and nothing recovered')
 
-    return 1 if (args.strict and findings) else 0
+    # RED DOES NOT TURN THIS WORKFLOW RED (2 January 2027, main). A red run of the liveness check is
+    # a GitHub notification to the owner's mailbox, and a red build must not arrive at him as mail: he
+    # is nineteen, this is the sixtieth failure notice of the week, and the point of the stamp was to
+    # take the signal away from a mailbox that is already wallpaper. So RED is printed, carried in
+    # --json and written to the run summary - which is where the guardian reads it - and it does not
+    # refuse anything. It is not a silent pass: it is a verdict routed to a reader, not to a red run.
+    # Every other verdict still fails this workflow exactly as before.
+    blocking = [f for f in findings if f['status'] != 'RED']
+    return 1 if (args.strict and blocking) else 0
 
 
 if __name__ == '__main__':

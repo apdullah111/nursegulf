@@ -2,6 +2,16 @@
  "note": "Every job that must prove it is alive, and the state it owns. One entry per job; state/liveness/README.md owns the contract. Edit an entry to pause a job, not the workflow.",
  "jobs": [
   {
+   "job": "build-and-smoke",
+   "workflow": "smoke.yml",
+   "cadence_minutes": 60,
+   "stale_after_minutes": 10080,
+   "gates": false,
+   "state": null,
+   "note": "Added 2 January 2027 on main's instruction, after twelve consecutive red builds on source sat for four hours with nothing but one unread failure mail per commit to show for them. WHAT THIS ENTRY MEASURES: the outcome of the last build and smoke run on source, which the build workflow writes itself as its final job (smoke.yml job 'stamp', if: always(), so a red build stamps too). The alarm is the RED verdict from last_run.conclusion, not the age: smoke.yml is push-triggered, so a quiet repository produces no runs and no staleness worth reporting, and a stale_after that fired on a quiet weekend would train the next reader to skip the column. 10080 (a week) is therefore not a cadence bound - it is the shape of 'smoke.yml was disabled or deleted', which the reader reports as STOPPED when the API says so. gates false: a red build must never refuse a publish from here; the publisher already gates on CI for the exact sha it is publishing, and that is the right place. DISTINCT FROM NEVER-RUN: no stamp file at all means the build workflow has not recorded a run since this entry existed; a stamp with last_success null and last_run.conclusion failure means it ran and never passed. LANDED PAUSED ON PURPOSE: the registry entry arrives before the workflow that writes its stamp, and an unpaused entry with no stamp reads MISSING, which turns the two-hourly liveness run red and mails the owner about a job that has simply not run yet. Unpause it with one line once the first build has written a stamp and the checker reads it as OK - state/liveness/README.md owns the contract.",
+   "paused": true
+  },
+  {
    "job": "forms-recheck.recheck",
    "workflow": "forms-recheck.yml",
    "cadence_minutes": 300,
