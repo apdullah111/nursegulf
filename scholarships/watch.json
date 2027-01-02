@@ -1,5 +1,5 @@
 {
- "note": "The university scholarship watch. A hash move alone is not a change: open the page and confirm it states a new award. 2026-12-28: normalise gains the Subscribe button label, the EPNU news-ticker mask and the loading placeholder; drop[] added for Future University's duplicated stylesheet; all 20 hashable pages re-baselined once under the merged rules. asnu.edu.eg and sgu.edu.eg stay unhashable by plain fetch and are read in a browser: asnu's static HTML carries an 'open, 9 days left' banner drawn from a stale timestamp while the render says the window closed on 30 November 2026, so asnu must never be judged by a fetcher.",
+ "note": "The university scholarship watch. A hash move alone is not a change: open the page and confirm it states a new award. 2026-12-28: normalise gains the Subscribe button label, the EPNU news-ticker mask and the loading placeholder; drop[] added for Future University's duplicated stylesheet; all 20 hashable pages re-baselined once under the merged rules. asnu.edu.eg and sgu.edu.eg stay unhashable by plain fetch and are read in a browser: asnu's static HTML carries an 'open, 9 days left' banner drawn from a stale timestamp while the render says the window closed on 30 November 2026, so asnu must never be judged by a fetcher. 2026-12-30: normalise gains EPNU's relabelling view counter and Alsalam's megamenu mask; both pages re-hashed on that day's text. Page texts are now kept per day outside the scratch disk (--save-texts), so a move is read as a diff against the previous day.",
  "hash_of": "main text, not HTML: script/style/noscript/svg/template removed, tags removed, whitespace collapsed; sha256 and sha256_alpha (digits collapsed to #). Numbers after a label in strip_after are replaced by # because they are live visitor counters. The text is also passed through the normalise rules below before hashing, so a rotating form label cannot move a page's hash. The text is passed through the normalise rules below before hashing, so a rotating form label cannot move a page's hash; drop[] removes per-host defect elements before the text is taken.",
  "thin_below_chars": 600,
  "baseline_at": "2026-12-28T04:33Z",
@@ -8,11 +8,11 @@
   {
    "url": "http://scholarships.merit.edu.eg/",
    "state": "read",
-   "chars": 202,
-   "sha256": "893fdc2a76eeaaad66780a0683a5dae12c4ee3bbd72fee45bfdcd489f648bfd8",
-   "sha256_alpha": "893fdc2a76eeaaad66780a0683a5dae12c4ee3bbd72fee45bfdcd489f648bfd8",
+   "chars": 215,
+   "sha256": "31b85160db8d0467a99bad53d7e13e2ebeb9ce9aafba6bb39e98aeb220264fd0",
+   "sha256_alpha": "31b85160db8d0467a99bad53d7e13e2ebeb9ce9aafba6bb39e98aeb220264fd0",
    "numbers": [],
-   "baseline_at": "2026-12-28T04:33Z"
+   "baseline_at": "2026-12-31T04:32Z"
   },
   {
    "url": "https://anu.edu.eg/ar/scholarship-aid",
@@ -99,9 +99,9 @@
   {
    "url": "https://msa.edu.eg/msauniversity/admission-guide/scholarships-programs/",
    "state": "read",
-   "chars": 18138,
-   "sha256": "78b2f87d837005ab9d3231b3ea11a586d55338ba22df118de071ad5af0efbd6b",
-   "sha256_alpha": "b0e69056d60577d36c686fb517882f5866933dabb037ccc83d54a8b4b6ee6077",
+   "chars": 18128,
+   "sha256": "119616978d33600aaf97a2a35834b426275abb05dfda881d1f4058ca37c5c25b",
+   "sha256_alpha": "6cec47cc2a0a7db7ffcb7d125cf62e73f2bc94797e47719ec27e8c6a4895b78d",
    "numbers": [
     "00",
     "002",
@@ -144,7 +144,7 @@
     "70",
     "75"
    ],
-   "baseline_at": "2026-12-28T04:33Z"
+   "baseline_at": "2027-01-01T04:44Z"
   },
   {
    "url": "https://ngu.edu.eg/ng-news-events/important-scholarships-updates/",
@@ -168,9 +168,9 @@
   {
    "url": "https://nmu.edu.eg/ar/students/scholarships",
    "state": "read",
-   "chars": 8635,
-   "sha256": "e679e127c2ed6232a6cfbf85d7e8fae90c68e1f905022a6297c1040c631ae88d",
-   "sha256_alpha": "df580f3fc1fa7e7884ab1d0219a8312ca4555c344d572d68052b699a874410be",
+   "chars": 8699,
+   "sha256": "e9375558be5360446255734427e14c45fee67d704fbb3f90fb549fa0c9c8c2dd",
+   "sha256_alpha": "3f653ba8f9a9c62f05c09f243228ad33df64399e44392d47d8fc785a3816c94e",
    "numbers": [
     "0",
     "01070004148",
@@ -214,7 +214,7 @@
     "98",
     "99"
    ],
-   "baseline_at": "2026-12-28T04:33Z"
+   "baseline_at": "2027-01-02T04:32Z"
   },
   {
    "url": "https://nu.edu.eg/scholarship",
@@ -263,9 +263,9 @@
   {
    "url": "https://sue.edu.eg/ar/scholarships/",
    "state": "read",
-   "chars": 9322,
-   "sha256": "051ecc2585a3b28cca31aafa29690fed21845672c645c8ca59362d5fb5ee764d",
-   "sha256_alpha": "df6b2ca1e446dcb7aae74c5668fed10616128c1895dbf4a8010fb3219a03e9c6",
+   "chars": 4900,
+   "sha256": "e87696cca1e9f1dee0887899b3a457e2c1faf815baebe60d5f646c796c05bf59",
+   "sha256_alpha": "3c640fa283072ad705f0194588adb552c493b8f047b4e9138c0b01a5b806de92",
    "numbers": [
     "1,500",
     "1.",
@@ -296,7 +296,7 @@
     "9,000",
     "97,500"
    ],
-   "baseline_at": "2026-12-28T04:33Z"
+   "baseline_at": "2027-01-02T04:32Z"
   },
   {
    "url": "https://uec.edu.eg/tuition",
@@ -376,7 +376,7 @@
    "url": "https://www.fue.edu.eg/admissions/undergraduate_applicants/scholarships",
    "state": "read",
    "chars": 8712,
-   "sha256": "c8f6c315703b0f22ca004b812a6b5574fab6156b015318318d3ebee15322dac6",
+   "sha256": "445bc28a5b18ba097731c7f1914cbe3cd2f13819602581f6c436e58621bd21bb",
    "sha256_alpha": "dd36af7bc522f6cd0c45c9a5902d857b1e2b5d12c7d14af9970d72d388f3589b",
    "numbers": [
     "01",
@@ -449,7 +449,7 @@
     "97.99",
     "98"
    ],
-   "baseline_at": "2026-12-28T04:33Z"
+   "baseline_at": "2027-01-01T04:44Z"
   },
   {
    "url": "https://bnu.edu.eg/ar/page/scholarships",
@@ -483,9 +483,9 @@
   {
    "url": "https://epnu.edu.eg/%D8%A7%D9%84%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D9%8A%D8%A9/",
    "state": "read",
-   "chars": 5196,
-   "sha256": "74ea59ecb5e60ee0f245f917416fbd8f28e46bd2de63bca5f167c7f05babaedb",
-   "sha256_alpha": "6f7ef4425db289f050767b12afbe0b7e87d930fd764a6952c9b7e2897664b32f",
+   "chars": 5190,
+   "sha256": "57f1fd0cbaa55ce16802b20fcfa4868123488243ac698c0845f8357771f33bca",
+   "sha256_alpha": "17d7b6bbc7c3989b40b38bec16f7141971512db37fdd4bb504a93f2a7606355f",
    "numbers": [
     "1",
     "10",
@@ -508,7 +508,7 @@
     "٢٤",
     "٥٠"
    ],
-   "baseline_at": "2026-12-28T04:33Z"
+   "baseline_at": "2026-12-30T04:43Z"
   },
   {
    "url": "https://tnu.edu.eg/Scholarships.aspx",
@@ -546,9 +546,9 @@
   {
    "url": "https://ufe.edu.eg/tuition-fees-amp-scholarships/",
    "state": "read",
-   "chars": 8792,
-   "sha256": "687fbfdc6d8db15f8e45082a14592b90f560c464679501e0a1a044002f0bb4eb",
-   "sha256_alpha": "4331df9c407bbca4f5575302034e8608ffe72a83eab2d840bb2eee881f8e6ecb",
+   "chars": 8942,
+   "sha256": "79407f400fb84ae8bc344affb08923e989cdfca30b15f7c58a257651538c7030",
+   "sha256_alpha": "14a5123fae4a5e12ee0358a217b4497c3ce8db5feb42f77214f63b5765ede567",
    "numbers": [
     "0",
     "01",
@@ -608,7 +608,7 @@
     "90",
     "95"
    ],
-   "baseline_at": "2026-12-28T04:33Z"
+   "baseline_at": "2026-12-31T04:32Z"
   },
   {
    "url": "https://www.badyauni.edu.eg/admissions/scholarships/",
@@ -712,6 +712,16 @@
    "pattern": "جارٍ تحميل الصفحة…",
    "replace": "",
    "why": "A script-drawn loading placeholder that is present in the HTML on some renders and absent on others. It carries no information and no date."
+  },
+  {
+   "pattern": "(?:المشاهدات:|مشاهدات الصفحة)\\s*[٠-٩0-9٬,]+",
+   "replace": "VIEWS #",
+   "why": "East Port Said prints a page-view counter that changes wording as well as digits - 'المشاهدات:' on 29 December, 'مشاهدات الصفحة' on 30 December - so stripping digits alone does not settle it. Anchored to those two labels only, never to a number on its own, so it cannot touch an award percentage or a date. Identified on 30 December 2026 by diffing the 29 December saved text against the 30 December saved text, where the relabelled counter was the only digit-shaped change on the page."
+  },
+  {
+   "pattern": "انتقل إلى المحتوى.*?فئات منح",
+   "replace": "NAV فئات منح",
+   "why": "Alsalam's megamenu prints every faculty and section, with per-section article counts, ahead of the page's own content; the menu reorders and its counts tick by one or two, so the page moved on 30 December for nav order and article counts with not one award line changed. Masked from the skip-link 'انتقل إلى المحتوى' to the first words of the content intro 'فئات منح', both literal and both unique on the page. Checked on 30 December: all 33 percentage tokens on the page survive the mask, and the award lines are untouched. It fails open - if either anchor ever disappears the mask does nothing and the page moves, which is the safe direction. What it does not see: a new menu entry or a change in article counts, neither of which is an award."
   }
  ],
  "drop": [
