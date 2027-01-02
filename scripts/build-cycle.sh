@@ -34,7 +34,7 @@ set -uo pipefail
 LOG=${1:?usage: build-cycle.sh <log-path> [subject]}
 SUBJ=${2:-build}
 TREE=/downloads/pub
-RECORD=/downloads/.build-dirt-$(basename "$TREE").json
+RECORD=$(dirname "$TREE")/.build-dirt-$(basename "$TREE").json
 BRANCH=build-$(date -u +%H%M)
 
 export GIT_SSH_COMMAND='ssh -i /home/sandbox/.ssh/nursegulf_pages -o IdentitiesOnly=yes -o StrictHostKeyChecking=no'

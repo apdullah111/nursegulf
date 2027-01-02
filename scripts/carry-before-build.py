@@ -92,18 +92,33 @@ MAPPED = [
 # drift the way the first one did, so the record is generated: this script appends each file it writes
 # with its sha256, the build appends the tracked paths it left modified, and the check accepts a path
 # only when the record is about this tree at this HEAD and the file still hashes to what the cycle left.
+# THE RECORD LIVES BESIDE THE TREE, not at a sandbox path. It was '/downloads/.build-dirt-<tree>.json',
+# which is right where the tree is /downloads/pub and fatal anywhere else: on a GitHub runner the first
+# write raised "PermissionError: [Errno 13] Permission denied: '/downloads'" and the carry died before it
+# carried anything, so scripts/test-resume-recarry.sh could never prove its GREEN case in CI. The parent
+# of the tree is the same directory in the sandbox and a writable one everywhere else, and the build's
+# own writer (scripts/build-cycle.sh) now derives it the same way, so the two still agree on the file.
 RECORD = os.environ.get('NG_CYCLE_RECORD') or os.path.join(
-    '/downloads', '.build-dirt-%s.json' % os.path.basename(TREE.rstrip('/')))
+    os.path.dirname(os.path.abspath(TREE.rstrip('/'))) or '.',
+    '.build-dirt-%s.json' % os.path.basename(TREE.rstrip('/')))
 
 
 def _record_write(rec):
-    d = os.path.dirname(os.path.abspath(RECORD)) or '.'
-    os.makedirs(d, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=d, prefix='.cycle-record-')
-    with os.fdopen(fd, 'w', encoding='utf-8') as fh:
-        json.dump(rec, fh, indent=2, sort_keys=True)
-        fh.write('\n')
-    os.replace(tmp, RECORD)
+    # A RECORD THAT CANNOT BE WRITTEN IS NOT A CARRY THAT FAILED. The record exists so the tree-clean
+    # check can tell this carry's writes from someone else's; losing it costs that check its evidence, not
+    # the carry its work. So this warns and returns, and the carry carries.
+    try:
+        d = os.path.dirname(os.path.abspath(RECORD)) or '.'
+        os.makedirs(d, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=d, prefix='.cycle-record-')
+        with os.fdopen(fd, 'w', encoding='utf-8') as fh:
+            json.dump(rec, fh, indent=2, sort_keys=True)
+            fh.write('\n')
+        os.replace(tmp, RECORD)
+    except OSError as e:
+        sys.stderr.write('carry: WARN could not write the cycle record at %s (%s); the carry itself is '
+                         'unaffected, but the tree-clean check loses its evidence for this run\n'
+                         % (RECORD, e))
 
 
 def _record_load():
