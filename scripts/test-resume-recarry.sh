@@ -57,11 +57,23 @@ git add -A && git commit -qm "the tree the build ran in"
 BUILT=$(git rev-parse HEAD)
 
 # MAIN MOVES: a collector stamps courses/index.json after the build. This is the 04:06 collision.
+# THE STAMP IS DERIVED FROM THE TREE'S OWN, NEVER HARDCODED. The first version wrote a literal
+# 2027-01-02T04:07:31+02:00 because that was the sweep that collided at 04:06. By 14:30 the feed in the
+# repository carried a NEWER stamp than that literal, so the carry correctly refused to write an older
+# file over a newer one and the GREEN case failed in CI - a test that ages out within a day of being
+# written. Now the collector's sweep is always one hour after whatever this tree holds, which is the
+# collision the test exists to arrange, on any day.
 python3 - <<'PYJSON'
 import json
+from datetime import datetime, timedelta
 p = 'courses/index.json'
 d = json.load(open(p))
-d['build_at'] = '2027-01-02T04:07:31+02:00'
+for key in ('build_at', 'generated_at'):
+    v = d.get(key)
+    if not v:
+        continue
+    t = datetime.fromisoformat(v)
+    d[key] = (t + timedelta(hours=1)).isoformat()
 json.dump(d, open(p, 'w'), indent=1)
 PYJSON
 git checkout -q -b fakemain && git commit -qam "collector: a sweep lands on main" && MAIN_MOVED=$(git rev-parse HEAD)
