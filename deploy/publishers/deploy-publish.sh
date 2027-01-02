@@ -1226,20 +1226,53 @@ for i in $(seq 1 "$CI_TRIES"); do
     exit 1
   fi
   if [ -n "$body" ] && [ "$code" = "200" ]; then
+    # THE GATE READS THE SMOKE JOB'S CONCLUSION, NOT THE RUN'S (2 January 2027, main).
+    #
+    # A run's conclusion is failure if ANY job in it failed, and since 2 January the build workflow has a
+    # second job, stamp, whose whole purpose is to REPORT the build's outcome on a clock. On 37050b46b
+    # smoke succeeded and the stamp job failed at its push, so the run concluded failure and the publish
+    # stopped on a reporting job's bad minute - a mechanism that can block the thing it reports on has
+    # inverted itself, and the registry entry is gates:false precisely to avoid that. The run-level query
+    # undid it from the other side.
+    #
+    # So the question this asks is the one the gate exists to ask: did the job that HOLDS THE GATES pass?
+    # A post-build check failing inside smoke still blocks, because it fails smoke. The stamp job cannot
+    # block anything, because it is not read here at all.
+    #
+    # FAIL CLOSED ON EVERY UNKNOWN. A jobs list that will not parse, a run with no job called smoke, an
+    # API that will not answer - each prints a word the case below refuses, because "no answer yet" is
+    # not a pass. Do not "simplify" this back to the run's conclusion: the run's conclusion includes a
+    # reporter.
     ci_conclusion=$(printf '%s' "$body" | python3 -c '
-import json, sys
-sha = sys.argv[1]
+import json, sys, urllib.request
+sha, repo = sys.argv[1], sys.argv[2]
 try:
     d = json.load(sys.stdin)
 except Exception:
     print("")
     raise SystemExit
-runs = [r for r in d.get("workflow_runs", [])
-        if r.get("name") == "build and smoke" and str(r.get("head_sha", "")).startswith(sha)]
-done = [r for r in runs if r.get("status") == "completed"]
-if done:
-    print(done[0].get("conclusion") or "null")
-' "$SRC" 2>/dev/null)
+done = [r for r in d.get("workflow_runs", [])
+        if r.get("name") == "build and smoke" and str(r.get("head_sha", "")).startswith(sha)
+        and r.get("status") == "completed"]
+if not done:
+    print("")
+    raise SystemExit
+run_id = done[0].get("id")
+req = urllib.request.Request(
+    "https://api.github.com/repos/%s/actions/runs/%s/jobs?per_page=50" % (repo, run_id),
+    headers={"Accept": "application/vnd.github+json", "User-Agent": "nursegulf-publish"})
+try:
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        jobs = (json.load(resp) or {}).get("jobs") or []
+except Exception:
+    print("jobs-unreadable")
+    raise SystemExit
+smoke = [j for j in jobs if j.get("name") == "smoke"]
+if not smoke:
+    print("no-smoke-job")
+    raise SystemExit
+print(smoke[0].get("conclusion") or "null")
+' "$SRC" apdullah111/nursegulf 2>/dev/null)
     case "$ci_conclusion" in
       success)
         echo "== ci gate: build and smoke on $SRC is success"
@@ -1249,8 +1282,13 @@ if done:
         rl_now=$(grep -i '^x-ratelimit-remaining:' /tmp/ci-head.$$ 2>/dev/null | tr -d '\r' | awk '{print $2}')
         echo "  ci gate: waiting for a completed build and smoke run on $SRC ($i/$CI_TRIES, allowance ${rl_now:-?}/60 left)"
         ;;
+      jobs-unreadable|no-smoke-job)
+        echo "STOPPED: the run for source $SRC answered '$ci_conclusion', so the job that holds the gates cannot be read." >&2
+        echo "         An unreadable gate is not a pass. Nothing committed, nothing pushed." >&2
+        exit 1
+        ;;
       *)
-        echo "STOPPED: CI for source $SRC concluded '$ci_conclusion', not success." >&2
+        echo "STOPPED: the smoke job for source $SRC concluded '$ci_conclusion', not success." >&2
         echo "         Nothing committed, nothing pushed. Fix the build, push, then publish again." >&2
         exit 1
         ;;

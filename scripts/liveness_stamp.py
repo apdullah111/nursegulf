@@ -35,6 +35,7 @@ import glob as globmod
 import json
 import os
 import subprocess
+import time
 import sys
 from datetime import datetime, timezone
 
@@ -254,7 +255,19 @@ def main():
     # at 17:38:25 on 1 January in the minute the floors pushed their own stamps. A command that needs an
     # identity it does not have is the defect, so the flags go on every command here, not just the ones
     # that needed them the day this was written.
-    for attempt in (1, 2, 3):
+    # FIVE ATTEMPTS, AND A BACKOFF BETWEEN THEM (2 January 2027). Three attempts with no pause at all
+    # is a thin race against the four other writers that share this minute - the floors, the collectors,
+    # the a11y sweep and a person's own commits all push to main, and three pull-rebase-push attempts
+    # inside a second are really one attempt written three times. On 37050b46b all three failed and the
+    # stamp for that build never landed, while the build itself was green: the previous stamp simply
+    # stood, and the run went red on the reporter rather than on the site. So the attempts spread out
+    # instead of repeating, and the pause doubles, which is what makes a second attempt different from
+    # the first rather than a copy of it.
+    BACKOFF = (0, 3, 8, 20, 40)
+    for attempt in range(1, len(BACKOFF) + 1):
+        pause = BACKOFF[attempt - 1]
+        if pause:
+            time.sleep(pause)
         pull = git(root, *who, 'pull', '--rebase', '--autostash', args.push_url, 'main', check=False)
         why = ''
         if pull.returncode == 0:
@@ -270,7 +283,7 @@ def main():
         # A shallow checkout (actions/checkout fetch-depth 1) has no base to rebase onto, so the
         # next attempt needs ancestry before it can do anything. Deepening is cheap and idempotent.
         git(root, *who, 'fetch', '--deepen=50', args.push_url, 'main', check=False)
-    die('the stamp did not reach main after three attempts; the job is red on purpose')
+    die('the stamp did not reach main after %d attempts; the job is red on purpose' % len(BACKOFF))
 
 
 if __name__ == '__main__':
