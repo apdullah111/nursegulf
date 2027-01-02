@@ -1,6 +1,6 @@
 # NurseGulf accessibility report
 
-Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2027-01-02T03:58:25.926Z
+Base: https://nursegulf.pages.dev  |  viewport 1280x800  |  axe-core 4.14.1  |  generated 2027-01-02T04:05:22.609Z
 
 Pages audited: **129** (failed to load: 0)
 
@@ -29,7 +29,7 @@ Pages audited: **129** (failed to load: 0)
 - **https://nursegulf.pages.dev/documents/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/general/** — score 0 — 
 - **https://nursegulf.pages.dev/interview/khoula-hospital/** — score 0 — 
-- **https://nursegulf.pages.dev/interview/nizwa-hospital/** — score 0 — 
+- **https://nursegulf.pages.dev/interview/dubai-hospital/** — score 0 — 
 
 ## Page facts (language, title, headings)
 
