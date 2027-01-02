@@ -4914,13 +4914,8 @@
  "credit_prune": {
   "at": "2027-01-02",
   "rule": "a row whose credit_expires is before the run date is dropped: the credit it advertises has expired",
-  "dropped": [
-   {
-    "id": "zz-prune-proof-2026",
-    "title": "PRUNE PROOF - planted 2 Jan 2027, credit expired 2026-12-01",
-    "credit_expires": "2026-12-01"
-   }
-  ]
+  "dropped": [],
+  "note": "the synthetic row planted on 2 January to prove this step runs was dropped by it in run 53282113742 and is removed from this record so a proof id never ships in a public feed"
  },
  "needs_review": {
   "at": "2027-01-02T12:04:19+02:00",
