@@ -214,7 +214,15 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      # THE STAMP CAN NEVER BLOCK ANYTHING (2 January 2027, main). This job reports the build's outcome;
+      # a reporter that can fail the run it reports on inverts itself, and on 37050b46b it did - smoke
+      # succeeded, the stamp's push lost a race with the floors, the step went red, the run concluded
+      # failure and a publish stopped on it. continue-on-error is the mechanical half. The other half is
+      # scripts/liveness_check.py's pairing check: a stamp that silently stops landing is caught by the
+      # NEXT build rather than by a week-old staleness bound, so making this step non-blocking does not
+      # make the loop blind.
       - name: write the build-and-smoke stamp
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           OUTCOME: ${{ needs.smoke.result }}
