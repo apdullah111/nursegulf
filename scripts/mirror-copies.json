@@ -56,7 +56,7 @@
    "paths": [
     "package.json"
    ],
-   "sha256": "e7df4b0355074841458e9a2e1e3d1c334dde4d70d9b9d01e99f25bb06a45c43f",
+   "sha256": "1d722e1d64a124149f1c41fd84f5870634ae1f3b893b4b9c52b12fecb4e80faa",
    "authoritative": "source",
    "authoritative_why": "source is the tree CI builds and the tree the publish builds from; main is the served output tree and nothing runs its package.json, so main's copy is a stale description of a build that never happens."
   },
