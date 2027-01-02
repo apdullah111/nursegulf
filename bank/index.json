@@ -5,7 +5,7 @@
     "gulf": {
       "adult": 613,
       "maternal_child": 508,
-      "fundamentals": 358,
+      "fundamentals": 363,
       "management": 161,
       "community_health": 48
     },
@@ -842,7 +842,12 @@
         "constipation_bulk_forming_teaching": 1,
         "constipation_fecal_impaction": 1,
         "constipation_obstruction_bowel_sounds": 1,
-        "constipation_post_op_ileus": 1
+        "constipation_post_op_ileus": 1,
+        "diarrhea_cdiff_precautions": 1,
+        "diarrhea_definition": 1,
+        "diarrhea_hydration_teaching": 1,
+        "diarrhea_mechanism": 1,
+        "diarrhea_rectal_tube_risk": 1
       },
       "management": {
         "delegation": 8,
@@ -2255,7 +2260,7 @@
   },
   "types": {
     "gulf": {
-      "mcq": 1527,
+      "mcq": 1532,
       "sata": 71,
       "cloze": 18,
       "highlight": 18,
@@ -2273,19 +2278,19 @@
     }
   },
   "totals": {
-    "gulf": 1688,
+    "gulf": 1693,
     "nclex": 1723,
     "nclex_cases": 35,
     "gulf_cases": 8
   },
   "summary": {
-    "items": 3411,
+    "items": 3416,
     "cases": 43,
     "files": 26,
     "counted_from": "src/generated/bank (26 emitted group file(s))"
   },
   "standalone": {
-    "gulf": 1648,
+    "gulf": 1653,
     "nclex": 1513
   },
   "casesByTrack": {
