@@ -1,14 +1,21 @@
 {
   "cadence_minutes": 120,
   "gates": false,
-  "head_sha": "f1313198dd08988c91deb2875124b22feb6f1d13",
+  "head_sha": "c1ece5054b88773d3ce9cc05e05041ff7c206f62",
   "job": "liveness-check",
-  "last_success": "2027-01-02T08:19:53Z",
-  "previous_success": "2027-01-02T06:10:58Z",
-  "run_id": "53271416495",
-  "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53271416495",
+  "last_run": {
+    "at": "2027-01-02T10:27:39Z",
+    "conclusion": "success",
+    "head_sha": "c1ece5054b88773d3ce9cc05e05041ff7c206f62",
+    "run_id": "53284621459",
+    "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53284621459"
+  },
+  "last_success": "2027-01-02T10:27:39Z",
+  "previous_success": "2027-01-02T08:19:53Z",
+  "run_id": "53284621459",
+  "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53284621459",
   "stale_after_minutes": 210,
   "state": null,
   "workflow": "liveness.yml",
-  "written_at": "2027-01-02T08:20:05Z"
+  "written_at": "2027-01-02T10:27:49Z"
 }
