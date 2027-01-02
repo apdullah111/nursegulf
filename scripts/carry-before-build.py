@@ -26,8 +26,8 @@ import sys
 import tempfile
 from datetime import datetime, timezone
 
-TREE = '/downloads/pub'
-MAIN = 'refs/remotes/origin/main'
+TREE = os.environ.get('CARRY_TREE', '/downloads/pub')
+MAIN = os.environ.get('CARRY_MAIN', 'refs/remotes/origin/main')
 
 SAME = [
     'documents/manifest.json', 'documents/state.json', 'documents/log.jsonl',

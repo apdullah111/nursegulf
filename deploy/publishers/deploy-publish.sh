@@ -650,6 +650,7 @@ if [ -f "$PUB_STATE" ]; then
   REC_RUN=$(sed -n 's/.*run=\([A-Za-z0-9-]*\).*/\1/p' "$PUB_STATE" 2>/dev/null | head -1)
   if [ -n "$REC_RUN" ] && [ "$REC_RUN" = "$PUB_RUN_ID" ]; then
     echo "== resuming this publish (run $PUB_RUN_ID): the record on disk is this run's own, written before the restart"
+    RESUMED=1
   else
     echo "STOPPED: a previous publish did not finish. $PUB_STATE says:" >&2
     sed 's/^/  /' "$PUB_STATE" >&2 || true
@@ -1788,6 +1789,31 @@ fi
 # sweep landed at 01:54:43Z between the two halves of a publish, this gate printed "ok ... this tree is
 # still the snapshot the build read", and the hosts ended up stating 2,825 and 2,824 postings on /cv/.
 # $SRC_TREE is the tree the build ran in and its copies are not touched after the build.
+# A RESUMED RUN COMPARES A TREE IT DID NOT BUILD (2 January 2027). A rejected pages push makes this
+# script rebase and restart itself, and the restart reuses the build tree the first run built from. If a
+# collector landed on main in between, that tree is one generation behind the main this check reads - so
+# the check refuses and names a foreign write when the difference is this publish's own gap. That is what
+# happened at 04:06 on 2 January: the tree's courses/index.json was the copy it built from, main held the
+# copy its own assets commit had just stamped, and the run stopped with "MOVED courses/index.json".
+# So a resumed run re-carries main's inputs into the tree it is about to compare, and re-derives what the
+# build derives from them (public/cv/sets.json is written from the req files beside it, so a carried req
+# file with the old index is its own refusal). The check itself is NOT widened: a main moved by a file the
+# carry does not cover still refuses, which is the case it exists for.
+if [ "${RESUMED:-0}" = 1 ]; then
+  echo "== resuming: re-carrying main's inputs into $SRC_TREE before the inputs check"
+  # THE CARRY MUST READ THE SAME COMMIT THE CHECK WILL READ. The first version of this passed only
+  # CARRY_TREE and left the carry on its default refs/remotes/origin/main, which is fetched at BUILD
+  # time - so on 2 January at 06:17 the carry re-read a stale main, the check fetched main fresh into
+  # INPUTS_RUN, and the run still stopped with "MOVED courses/index.json": the same two-sides-read-at-
+  # different-times defect this block exists to fix, one layer in. CARRY_MAIN is the commit the check
+  # just resolved, so both sides are the same read.
+  if CARRY_TREE="$SRC_TREE" CARRY_MAIN="$INPUTS_MAIN" python3 "$SRC_TREE/scripts/carry-before-build.py"; then
+    echo "== resuming: re-deriving public/cv/sets.json from the carried requirement files"
+    node "$SRC_TREE/scripts/cv/index-requirement-sets.mjs" || echo "WARNING (resume): the cv index could not be re-derived; the check below decides"
+  else
+    echo "WARNING (resume): the carry failed, so this run still compares the tree it built from; the check below decides"
+  fi
+fi
 node "$SRC_TREE/scripts/check-publish-inputs.mjs" --tree "$SRC_TREE" --main "$INPUTS_MAIN"
 INPUTS_RC=$?
 git -C "$SRC_TREE" update-ref -d "$INPUTS_RUN" 2>/dev/null || true
