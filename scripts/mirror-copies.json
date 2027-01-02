@@ -83,7 +83,7 @@
    "paths": [
     ".github/workflows/feeds-refresh.yml"
    ],
-   "sha256": "31fca8b48c2f8551362d757d50caa271907b64e2144d09baa1ab99013cc607d3",
+   "sha256": "4299c801762ab8145287152e3159768b1ce5c366f81ef3bc7b68522ab2b3524d",
    "authoritative": "main",
    "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line. Re-pinned 20 December 2026 to the bytes both copies carry after the events and scholarships carry retry landed (main 58af99069, source b64b60ea2): the pin was not updated in that change, so build-and-smoke went red at 04:48:55Z on a byte comparison of two identical files and no publish since could find a green build. Re-pinned 24 December 2026 to the bytes both copies carry (main 373772aab, source bc0f06992): the cron phase moved so nothing sweeps between midnight and the 03:00 Cairo refresh, and each job gained a daily-delta step. The pin was not updated in that change and the gate caught it within the hour - which is the gate working, not a defect in it."
   },
