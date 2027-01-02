@@ -6,21 +6,34 @@
 -- table is revoked from every site visitor, and these run as the project owner.
 
 -- 1. The numbers. Always returns one row, even on a brand new site.
---    His own account and the canary test account are left out of every count here, because a signup number
---    that starts at 1 because it is counting the owner tells him nothing. His
---    row is reported separately in owner_account so it is never a mystery.
+--    His own account and every canary test account are left out of every count here, because a signup
+--    number that starts at 1 because it is counting the owner tells him nothing. His row is reported
+--    separately in owner_account so it is never a mystery.
+--
+--    TEST ACCOUNTS ARE EXCLUDED BY PATTERN, NOT BY ADDRESS (2 January 2027, main). The rule used to be
+--    an exact list - his address and two canary addresses - and that list is exactly the kind of thing
+--    that rots: the documented answer to a lost canary password is to make a NEW canary account, so the
+--    next one would have landed inside a number he reads as students and nobody would have noticed,
+--    because the number would still have looked plausible. So the rule is now the pattern:
+--
+--        any address whose local part contains "canary" is a test account
+--
+--    and the canary-creation step is required to use one. A canary cannot then exist inside a counted
+--    number by accident. The predicate is written out in each query rather than wrapped in a function
+--    because these run by hand in the dashboard, where a missing function is a broken query.
+--    scripts/check-canary-exclusions.mjs fails if this file goes back to an address list.
 select
   (select count(*) from public.profiles
-     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test','ngcanary2288c3@euploading.com'))                                        as signups,
+     where email !~* '^[^@]*canary' and email <> 'apdullahhassan8@gmail.com')                                        as signups,
   (select count(*) from public.profiles
-     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test','ngcanary2288c3@euploading.com') and verified_at is not null)            as verified,
+     where email !~* '^[^@]*canary' and email <> 'apdullahhassan8@gmail.com' and verified_at is not null)            as verified,
   (select count(*) from public.profiles
-     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test','ngcanary2288c3@euploading.com') and verified_at is null)                as waiting,
+     where email !~* '^[^@]*canary' and email <> 'apdullahhassan8@gmail.com' and verified_at is null)                as waiting,
   (select count(*) from public.profiles
-     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test','ngcanary2288c3@euploading.com')
+     where email !~* '^[^@]*canary' and email <> 'apdullahhassan8@gmail.com'
        and created_at >= now() - interval '1 day')                                      as last_24h,
   (select count(*) from public.profiles
-     where email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test','ngcanary2288c3@euploading.com')
+     where email !~* '^[^@]*canary' and email <> 'apdullahhassan8@gmail.com'
        and created_at >= now() - interval '7 days')                                     as last_7d,
   (select count(*) from public.profiles
      where email = 'apdullahhassan8@gmail.com')                                         as owner_account,
@@ -67,7 +80,7 @@ order by p.created_at desc;
 select date_trunc('day', created_at)::date as day, count(*) as signups
 from public.profiles
 where created_at >= now() - interval '30 days'
-  and email not in ('apdullahhassan8@gmail.com','canary@nursegulf.test','ngcanary2288c3@euploading.com')
+  and email !~* '^[^@]*canary' and email <> 'apdullahhassan8@gmail.com'
 group by 1
 order by 1 desc;
 
