@@ -4601,7 +4601,7 @@
  "credit_expiry_rule": "Rows carry credit_expires (YYYY-MM-DD) where the provider prints a credit expiry date. scripts/prune_expired.py drops any row whose credit_expires is before the run date. Rows with null have no expiry printed by the provider: open-access courses, or providers that do not date their credit.",
  "verification": {
   "at": "2027-01-02T12:04:19+02:00",
-  "rows": 108,
+  "rows": 107,
   "ok": 93,
   "blocked": 14,
   "gone": 0,
@@ -4914,18 +4914,6 @@
  "credit_prune": {
   "at": "2027-01-02",
   "rule": "a row whose credit_expires is before the run date is dropped: the credit it advertises has expired",
-  "dropped": [],
-  "note": "the synthetic row planted on 2 January to prove this step runs was dropped by it in run 53282113742 and is removed from this record so a proof id never ships in a public feed"
- },
- "needs_review": {
-  "at": "2027-01-02T12:04:19+02:00",
-  "gone": [],
-  "unreachable": [
-   {
-    "id": "zz-prune-proof-2026",
-    "url": "https://example.invalid/prune-proof",
-    "status": null
-   }
-  ]
+  "dropped": []
  }
 }

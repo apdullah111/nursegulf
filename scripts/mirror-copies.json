@@ -83,7 +83,7 @@
    "paths": [
     ".github/workflows/feeds-refresh.yml"
    ],
-   "sha256": "31fca8b48c2f8551362d757d50caa271907b64e2144d09baa1ab99013cc607d3",
+   "sha256": "10270466c9412fa2f12f05847fd1c5b9e6fea72f73a131e026d3b07c51497e3a",
    "authoritative": "main",
    "authoritative_why": "SCHEDULED triggers run the DEFAULT BRANCH's workflow file, so main's copy is the one that actually runs the sweep; it carries the one-writer rule and actions: read. Source's copy is the mirror here - the reverse of smoke.yml, where a push event runs the pushed ref's file. Do not 'fix' this direction without reading this line. Re-pinned 20 December 2026 to the bytes both copies carry after the events and scholarships carry retry landed (main 58af99069, source b64b60ea2): the pin was not updated in that change, so build-and-smoke went red at 04:48:55Z on a byte comparison of two identical files and no publish since could find a green build. Re-pinned 24 December 2026 to the bytes both copies carry (main 373772aab, source bc0f06992): the cron phase moved so nothing sweeps between midnight and the 03:00 Cairo refresh, and each job gained a daily-delta step. The pin was not updated in that change and the gate caught it within the hour - which is the gate working, not a defect in it."
   },
@@ -362,6 +362,15 @@
    "sha256": "612c88d7a65bcd3cc786137bfd680ae9053826c221c9f307ee2cbbd6926b50a1",
    "authoritative": "main",
    "authoritative_why": "Named by the DERIVATION and by hand (2 January 2027): .github/workflows/feeds-refresh.yml checks out ref: main and runs python3 scripts/prune_expired.py before its commit, so main is the copy that EXECUTES. The script did not exist on main when the workflow first called it and the events job failed with exit 2 - a step that names a file the runner does not have. Both branches carry the same bytes at this sha."
+  },
+  {
+   "name": "the feed recount",
+   "paths": [
+    "scripts/recount-feed.py"
+   ],
+   "sha256": "0b9b531530ccdbd3f7da0b9da71baeeeffa58bfe2996befa90b5fdd0791c0247",
+   "authoritative": "main",
+   "authoritative_why": "Named by the DERIVATION (2 January 2027): .github/workflows/feeds-refresh.yml checks out ref: main and runs it before its commit, so main is the copy that EXECUTES."
   }
  ]
 }
