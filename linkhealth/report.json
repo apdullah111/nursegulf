@@ -1,36 +1,53 @@
 {
- "alive": 101,
- "budget": 100.0,
+ "alive": 43,
+ "budget": 45.0,
  "by_feed": {
   "jobs": {
-   "alive": 101,
-   "checked": 203,
-   "dead": 5,
+   "alive": 43,
+   "checked": 96,
+   "dead": 2,
    "flagged": 0,
-   "removed": 0,
-   "unknown": 97
+   "removed": 1,
+   "unknown": 51,
+   "unverifiable": 0
   }
  },
- "checked": 203,
+ "checked": 96,
  "confirmed_alive": 0,
- "dead": 5,
+ "dead": 2,
  "dry_run": false,
- "due": 2409,
+ "due": 2488,
  "errors": 0,
  "feeds": [
   "jobs"
  ],
- "finished_at": "2026-12-18T01:34:47+00:00",
+ "finished_at": "2027-01-02T12:53:47+00:00",
  "flagged": 0,
  "flags": [],
- "records_in_feeds": 3028,
- "removals": [],
- "removed": 0,
- "seconds": 102.8,
- "started_at": "2026-12-18T01:33:04+00:00",
- "strikes": 5,
- "throttled": 0,
- "throttled_hosts": [],
- "unchecked": 2206,
- "unknown": 97
+ "records_in_feeds": 2773,
+ "removals": [
+  {
+   "detail": "",
+   "failure_type": "http_404",
+   "feed": "jobs",
+   "final_url": "https://karriere.vivantes.de/stellenangebote/detail/pflegekraft-altenpflege-berlin-neukoelln-ffs2196/",
+   "http_status": 404,
+   "id": "de-vivantes-ber-e98bf28ab4",
+   "key": "jobs:de-vivantes-ber-e98bf28ab4",
+   "title": "Pflegekraft - Altenpflege - Berlin Neukölln",
+   "url": "https://karriere.vivantes.de/stellenangebote/detail/pflegekraft-altenpflege-berlin-neukoelln-ffs2196/"
+  }
+ ],
+ "removed": 1,
+ "seconds": 85.5,
+ "started_at": "2027-01-02T12:52:21+00:00",
+ "strikes": 1,
+ "throttled": 20,
+ "throttled_hosts": [
+  "ramsayhealthcare.wd3.myworkdayjobs.com"
+ ],
+ "unchecked": 2392,
+ "unknown": 51,
+ "unverifiable": 0,
+ "unverifiable_skipped": 0
 }
