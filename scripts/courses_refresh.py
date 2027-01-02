@@ -84,6 +84,10 @@ AUTH_HOST_PREFIXES = ("login.", "signin.", "sign-in.", "accounts.", "auth.", "ss
 REDIRECTS = {301, 302, 303, 307, 308}
 
 
+# prune_expired.py sits beside this file; scripts/ is sys.path[0] when this runs.
+import prune_expired
+
+
 def is_auth_location(location):
     """True when a Location header points at an authentication host."""
     if not location:
@@ -135,6 +139,30 @@ MIN_REACHED_RATIO = 0.6
 # share are printed, and the rows themselves are recorded in the feed's language_filter block so
 # a later reader can see what left and why.
 ENGLISH = "English"
+
+
+def apply_credit_prune(feed, today_date):
+    """Drop rows whose credit has expired, and record what went.
+
+    THE RULE WAS PROSE UNTIL 2 JANUARY 2027. The feed has carried `credit_expiry_rule` for weeks and
+    named scripts/prune_expired.py as the thing that enforces it; that script did not exist, so two CDC
+    modules whose credit expired 2026-12-31 sat on /courses/ on both hosts, from a feed generated that
+    morning. The rule is now code that the daily writer calls, and scripts/check-credit-expiry.mjs fails
+    a build if an expired row reaches the tree.
+
+    Returns (kept_rows, dropped, malformed). A malformed date is returned rather than guessed at: the
+    caller must fail on it, because a row whose expiry cannot be read is a data fault.
+    """
+    kept, dropped, malformed = prune_expired.prune(feed.get("courses") or [], today_date)
+    if dropped:
+        for d in dropped:
+            print(f"dropped (credit expired {d['credit_expires']}): {d['id']} - {d.get('title')}")
+        feed["credit_prune"] = {
+            "at": today_date.isoformat(),
+            "rule": "a row whose credit_expires is before the run date is dropped: the credit it advertises has expired",
+            "dropped": dropped,
+        }
+    return kept, dropped, malformed
 
 
 def english_only(rows):
@@ -436,6 +464,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--self-test-retire", action="store_true",
                     help="run the retirement rule's planted cases and exit; no network")
+    ap.add_argument("--credit-only", action="store_true",
+                    help="apply the credit-expiry prune to the feed and write it; no network")
     ap.add_argument("--filter-only", action="store_true",
                     help="apply the English-only rule to the feed and write it; no network")
     ap.add_argument("--recheck-oldest", type=int, default=8,
@@ -446,8 +476,36 @@ def main():
 
     feed = json.load(open(args.file, encoding="utf-8"))
     now = datetime.now(ZoneInfo("Africa/Cairo")).replace(microsecond=0).isoformat()
+    if args.credit_only:
+        today_date = datetime.now(ZoneInfo("Africa/Cairo")).date()
+        kept_rows, credit_dropped, credit_malformed = apply_credit_prune(feed, today_date)
+        if credit_malformed:
+            for m in credit_malformed:
+                print(f"refusing to commit: {m['id']} carries credit_expires={m['credit_expires']!r}, which is not a date",
+                      file=sys.stderr)
+            return 1
+        if not credit_dropped:
+            print("--credit-only: nothing expired; nothing written.")
+            return 0
+        feed["courses"] = kept_rows
+        feed["generated_at"] = now
+        feed["written_by"] = "scripts/courses_refresh.py --credit-only (credit-expiry prune)"
+        with open(args.file, "w", encoding="utf-8") as f:
+            json.dump(feed, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        print(f"wrote {args.file}: {len(feed['courses'])} rows, dropped {len(credit_dropped)} expired")
+        return 0
+
     kept, dropped = english_only(feed["courses"])
     report_dropped(dropped)
+    today_date = datetime.now(ZoneInfo("Africa/Cairo")).date()
+    feed["courses"] = kept
+    kept, credit_dropped, credit_malformed = apply_credit_prune(feed, today_date)
+    if credit_malformed:
+        for m in credit_malformed:
+            print(f"refusing to commit: {m['id']} carries credit_expires={m['credit_expires']!r}, which is not a date",
+                  file=sys.stderr)
+        return 1
     feed["courses"] = kept
 
     if args.filter_only:
