@@ -32,6 +32,12 @@ Two conditions per job:
           a run passes, because the state is red until it is not. A stamp with last_success: null and
           a failed last_run is RED, not MISSING: it has run, and it has never passed.
 
+  UNPAIRED        the stamp does not record the newest completed run of its own workflow. Independent
+          of age, so a stamp that stopped landing is caught on the next build rather than a week later
+          when the staleness bound expires. Only for entries that declare pair_with_runs.
+  UNPAIRED-NOT-RUN  the pairing could not be read: no token, or the API answered nothing. Named rather
+          than passed, because a comparison that could not happen is not a comparison that agreed.
+
   STUCK   the job is succeeding, but the state it owns has not moved within its own tolerance. The
           sharper failure: a green run that did no work reads as healthy to every other reader.
           forms-recheck on 12 December was this - green at 06:13Z, and forms/state.json still said
@@ -138,6 +144,59 @@ def red_note(last_run, stamp, gate=None):
                last_run.get('run_url') or 'unrecorded',
                (' at gate %s' % gate) if gate else '',
                (stamp or {}).get('last_success') or 'never'))
+
+
+def pairing_fact(stamp, runs):
+    """Does the stamp record the newest completed run of its own workflow?
+
+    Returns (verdict, detail): 'paired', 'unpaired', or 'unknown' when the API gave nothing to compare.
+
+    WHY THIS EXISTS, AND WHY IT IS NOT AN AGE CHECK (2 January 2027, main). build-and-smoke's
+    stale_after is a week on purpose - smoke.yml is push-triggered, so a tight bound would fire on
+    every quiet weekend until the column stopped being read. But that means a stamp that silently
+    stopped landing would take a week to surface, and a week of a blind loop is exactly what this
+    file exists to prevent. A pairing check is independent of cadence: the newest completed run must
+    be the run the stamp names, with the conclusion the stamp records. A build that runs and is not
+    stamped shows up on the very next build rather than seven days later.
+
+    It compares two things and says which two: the run id the stamp carries against the newest
+    completed run's id, and then the conclusion against the one recorded. A stamp with no run id is
+    unpaired rather than unknown - it has a last_run and it cannot name it, which is the failure the
+    comparison is for, not a limitation of the reader.
+    """
+    last_run = (stamp or {}).get('last_run') or {}
+    if not runs:
+        return 'unknown', 'the API returned no completed run of this workflow to pair against'
+    newest = runs[0]
+    rid = str(newest.get('id') or '')
+    rec = str(last_run.get('run_id') or '')
+    if not rec:
+        return 'unpaired', ('the stamp records no run id, and the newest completed run is %s (%s, %s)'
+                            % (rid, newest.get('conclusion'), newest.get('created_at')))
+    if rid != rec:
+        return 'unpaired', ('the newest completed run is %s (%s, %s) and the stamp records run %s (%s)'
+                            % (rid, newest.get('conclusion'), newest.get('created_at'),
+                               rec, last_run.get('conclusion') or 'no conclusion'))
+    if (newest.get('conclusion') or '') != (last_run.get('conclusion') or ''):
+        return 'unpaired', ('run %s concluded %s and the stamp records %s'
+                            % (rid, newest.get('conclusion'), last_run.get('conclusion')))
+    return 'paired', ('the newest completed run (%s, %s) is the one the stamp records'
+                      % (rid, newest.get('conclusion')))
+
+
+def pairing_runs(workflow, branch='source', repo=None, token=None, limit=5):
+    """The newest completed runs of a workflow on a branch, newest first. [] when it cannot be read."""
+    import os as _os
+    repo = repo or _os.environ.get('GITHUB_REPOSITORY') or 'apdullah111/nursegulf'
+    token = token or _os.environ.get('GH_TOKEN') or _os.environ.get('GITHUB_TOKEN')
+    if not workflow or not token:
+        return []
+    try:
+        got = _gh('/repos/%s/actions/workflows/%s/runs?branch=%s&per_page=%d'
+                  % (repo, workflow, branch, limit), token).get('workflow_runs') or []
+    except Exception:
+        return []
+    return [r for r in got if r.get('status') == 'completed']
 
 
 def scheduler_fact(workflow, since, repo=None, token=None):
@@ -347,6 +406,18 @@ def main():
         # last_success: null, and calling that MISSING would fold "never ran" and "never passed" into
         # one word - the same fault as a check date standing in for a check.
         last_run = (stamp or {}).get('last_run') or {}
+        # THE STAMP MUST RECORD THE NEWEST RUN (2 January 2027, main). Only for entries that declare
+        # pair_with_runs: it costs an API call per read, and it is meaningless for a job whose stamp is
+        # written by something other than the workflow's own runs. Placed before the age verdicts
+        # because it is the sharper fact - a stale-but-paired stamp is healthy, and a fresh-looking
+        # stamp that names an older run than the newest is the failure an age bound cannot see.
+        if (entry or {}).get('pair_with_runs') and stamp:
+            runs = pairing_runs((entry or {}).get('workflow'))
+            verdict_pair, pair_why = pairing_fact(stamp, runs)
+            if verdict_pair == 'unpaired':
+                return ('UNPAIRED', pair_why, True, False)
+            if verdict_pair == 'unknown':
+                return ('UNPAIRED-NOT-RUN', 'the pairing could not be read: %s' % pair_why, True, False)
         if last_run.get('conclusion') == 'failure':
             # WHICH GATE REFUSED, when the run can be asked. failed_gate returns '' on every failure
             # path, so an unreadable or slow API costs the enrichment and nothing else.
@@ -425,8 +496,9 @@ def main():
         row = dict(job=job, status=status, note=note, run_url=stamp.get('run_url'),
                    last_success=stamp.get('last_success'))
         rows.append(row)
-        if status in ('STALE', 'STUCK', 'MISSING', 'UNPROVEN', 'RED'):
-            if status in ('MISSING', 'UNPROVEN', 'RED') or crossed:
+        if status in ('STALE', 'STUCK', 'MISSING', 'UNPROVEN', 'RED', 'UNPAIRED',
+                      'UNPAIRED-NOT-RUN'):
+            if status in ('MISSING', 'UNPROVEN', 'RED', 'UNPAIRED', 'UNPAIRED-NOT-RUN') or crossed:
                 findings.append(row)
         if recovered:
             recoveries.append(row)
@@ -459,7 +531,7 @@ def main():
     # --json and written to the run summary - which is where the guardian reads it - and it does not
     # refuse anything. It is not a silent pass: it is a verdict routed to a reader, not to a red run.
     # Every other verdict still fails this workflow exactly as before.
-    blocking = [f for f in findings if f['status'] != 'RED']
+    blocking = [f for f in findings if f['status'] not in ('RED', 'UNPAIRED', 'UNPAIRED-NOT-RUN')]
     return 1 if (args.strict and blocking) else 0
 
 
