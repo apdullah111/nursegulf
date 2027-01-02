@@ -92,6 +92,10 @@ jobs:
     # feed as it stood twenty-four hours ago out of main's own history, which at a 03:00 Cairo run is
     # yesterday's 03:00 snapshot exactly. A missing baseline is reported as missing and falls back to
     # the window since the previous commit, labelled as a window; it never prints a zero.
+    - name: make the feed's own numbers describe the rows it holds
+      run: |
+        set -euo pipefail
+        python3 scripts/recount-feed.py --file courses/index.json | tee -a "$GITHUB_STEP_SUMMARY"
     - name: daily delta against yesterday's 03:00 snapshot
       run: python3 scripts/daily-delta.py --feed courses/index.json
     # The page is not this job's output. courses/index.html is a build artefact carrying hashed asset
@@ -193,6 +197,10 @@ jobs:
       run: |
         set -euo pipefail
         python3 scripts/prune_expired.py --file events/index.json --events | tee -a "$GITHUB_STEP_SUMMARY"
+    - name: make the feed's own numbers describe the rows it holds
+      run: |
+        set -euo pipefail
+        python3 scripts/recount-feed.py --file events/index.json --key events | tee -a "$GITHUB_STEP_SUMMARY"
     - name: daily delta against yesterday's 03:00 snapshot
       run: python3 scripts/daily-delta.py --feed events/index.json
     - name: Commit the refreshed feed
