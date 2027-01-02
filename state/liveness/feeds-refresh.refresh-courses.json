@@ -1,20 +1,27 @@
 {
   "cadence_minutes": 300,
   "gates": true,
-  "head_sha": "7bd4b933177b565057741a5c0d8dd92424787201",
+  "head_sha": "8f93bc8bd558814905e11fbd9cb056e427d9a597",
   "job": "feeds-refresh.refresh-courses",
-  "last_success": "2027-01-02T10:20:12Z",
-  "previous_success": "2027-01-02T10:16:23Z",
-  "run_id": "53283835847",
-  "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53283835847",
+  "last_run": {
+    "at": "2027-01-02T12:12:35Z",
+    "conclusion": "success",
+    "head_sha": "8f93bc8bd558814905e11fbd9cb056e427d9a597",
+    "run_id": "53295662385",
+    "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53295662385"
+  },
+  "last_success": "2027-01-02T12:12:35Z",
+  "previous_success": "2027-01-02T10:20:12Z",
+  "run_id": "53295662385",
+  "run_url": "https://github.com/apdullah111/nursegulf/actions/runs/53295662385",
   "stale_after_minutes": 720,
   "state": {
-    "as_of": "2027-01-02T12:24:57+02:00",
+    "as_of": "2027-01-02T14:12:57+02:00",
     "field": "generated_at",
     "file": "courses/index.json",
-    "previous_as_of": "2027-01-02T12:16:50+02:00",
+    "previous_as_of": "2027-01-02T12:24:57+02:00",
     "stale_after_minutes": 720
   },
   "workflow": "feeds-refresh.yml",
-  "written_at": "2027-01-02T10:28:58Z"
+  "written_at": "2027-01-02T12:15:05Z"
 }
