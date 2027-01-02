@@ -52,11 +52,18 @@ for (const block of blocks) {
   const first = body.split('\n')[0].slice(0, 80);
   failures.push(`a counted query does not exclude test accounts: ${first}`);
 }
+// 3. The collateral report must still be there. The pattern can catch a real address that happens to
+//    contain the word, and that person has to be visible rather than silently dropped from the numbers.
+if (!/email ~\* '\^\[\^@\]\*canary'/.test(sql) || !/nursegulf\\.test\|euploading\\.com/.test(sql)) {
+  failures.push(`the collateral query is missing from ${FILE}: nothing reports which accounts the canary pattern excludes beyond the known canary domains, so a real signup caught by it would vanish from the counts without a trace`);
+}
+
 if (counted === 0) {
   failures.push(`no "select count(*) from public.profiles" query found in ${FILE} - either the file moved or this check is looking at the wrong shape`);
 }
 
 console.log(`checked ${FILE}: ${counted} counted queries, ${carrying} carry the canary pattern, ${uniq.length} literal canary address(es)`);
+console.log(`collateral: the pattern excludes any local part containing "canary"; query 1b reports every such account that is NOT from the known canary domains, so a real signup caught by the pattern shows up there instead of vanishing into the gap`);
 if (failures.length) {
   for (const f of failures) console.log(`FAIL: ${f}`);
   console.log(`RESULT: FAIL - ${failures.length} problem(s)`);

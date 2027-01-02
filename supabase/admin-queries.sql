@@ -41,6 +41,18 @@ select
      Reported here rather than filtered in, so the gap shows instead of disappearing. */
   (select count(*) from public.profiles where email is null)                           as rows_without_email;
 
+-- 1b. WHAT THE CANARY PATTERN IS ACTUALLY EXCLUDING (main, 2 January 2027). Every count above drops any
+--     address whose local part contains "canary". That is the right rule, and it has one failure mode: a
+--     real signup whose address happens to contain the word would vanish from the numbers, and the
+--     numbers would still look plausible. So this lists every match that is NOT from the two canary
+--     domains. No rows is the normal, healthy answer. A row here is a person who needs counting, and
+--     seeing them is the whole point - do not delete this query to tidy the file.
+select created_at, full_name, email
+from public.profiles
+where email ~* '^[^@]*canary'
+  and email !~* '@(nursegulf\.test|euploading\.com)$'
+order by created_at desc;
+
 -- 2. Who is waiting, newest first, with the code to send by hand.
 --    One line per person: when they signed up, their name, email and phone,
 --    the code, and when it stops working.
